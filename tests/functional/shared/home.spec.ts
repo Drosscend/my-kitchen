@@ -45,6 +45,7 @@ test.group('Home page', (group) => {
 
     robots.assertStatus(200)
     robots.assertHeader('content-type', 'text/plain; charset=utf-8')
+    assert.include(robots.text(), 'Disallow: /mcp\n')
     assert.include(robots.text(), 'Sitemap: http://localhost:3333/sitemap.xml')
 
     const sitemap = await client.get('/sitemap.xml')
