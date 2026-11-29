@@ -23,6 +23,7 @@ FROM base AS production
 ENV NODE_ENV=production
 ENV PORT=3333
 ENV HOST=0.0.0.0
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/build ./
 USER node
