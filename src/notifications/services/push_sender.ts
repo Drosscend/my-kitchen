@@ -1,4 +1,4 @@
-import webPush, { WebPushError } from 'web-push'
+import { sendNotification, WebPushError } from 'web-push'
 import { webPushConfig } from '#config/web_push'
 import type { PushMessage } from '#notifications/domain/push_message'
 
@@ -24,7 +24,7 @@ export class PushSender {
     }
 
     try {
-      await webPush.sendNotification(
+      await sendNotification(
         { endpoint: target.endpoint, keys: { p256dh: target.p256dh, auth: target.auth } },
         JSON.stringify(message),
         { vapidDetails: webPushConfig, TTL: 86_400 }
