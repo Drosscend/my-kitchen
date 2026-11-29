@@ -196,7 +196,7 @@ export async function registerRecipeTools(server: McpServer, userId: UserIdentif
       outputSchema: z.object({ recipe: recipeOutput }),
       annotations: {
         readOnlyHint: false,
-        destructiveHint: false,
+        destructiveHint: true,
         idempotentHint: true,
         openWorldHint: false,
       },

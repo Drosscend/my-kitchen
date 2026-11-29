@@ -224,7 +224,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       outputSchema: z.object({ ingredient: ingredientOutput }),
       annotations: {
         readOnlyHint: false,
-        destructiveHint: false,
+        destructiveHint: true,
         idempotentHint: true,
         openWorldHint: false,
       },
@@ -278,7 +278,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       outputSchema: z.object({ ingredient: ingredientOutput }),
       annotations: {
         readOnlyHint: false,
-        destructiveHint: false,
+        destructiveHint: true,
         idempotentHint: true,
         openWorldHint: false,
       },
@@ -312,7 +312,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
           .min(1),
       }),
       outputSchema: z.object({ ingredients: z.array(ingredientOutput) }),
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
     },
     async (input) => {
       const result = await consumeIngredients.execute({ userId, items: input.items })
