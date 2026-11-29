@@ -2,6 +2,7 @@ import mail from '@adonisjs/mail/services/main'
 import { test } from '@japa/runner'
 import ConnectedApplicationMail from '#identity/mails/connected_application_mail'
 import { db } from '#shared/services/db'
+import env from '#start/env'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { queuedMessage } from '#tests/helpers/mail'
 import {
@@ -20,6 +21,7 @@ import { createUser } from '#tests/helpers/users'
 import type { ApiClient } from '@japa/api-client'
 
 const ISSUER = 'http://localhost:3333'
+const SERVER = `http://${env.get('HOST')}:${env.get('PORT')}`
 
 function listTools(client: ApiClient, token: string) {
   return client
@@ -67,9 +69,9 @@ test.group('OAuth discovery', (group) => {
     response.assertStatus(200)
     assert.containsSubset(response.body(), {
       issuer: ISSUER,
-      authorization_endpoint: `${ISSUER}/oauth/authorize`,
-      token_endpoint: `${ISSUER}/oauth/token`,
-      registration_endpoint: `${ISSUER}/oauth/register`,
+      authorization_endpoint: `${SERVER}/oauth/authorize`,
+      token_endpoint: `${SERVER}/oauth/token`,
+      registration_endpoint: `${SERVER}/oauth/register`,
       code_challenge_methods_supported: ['S256'],
       client_id_metadata_document_supported: true,
       authorization_response_iss_parameter_supported: true,
