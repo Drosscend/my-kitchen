@@ -34,8 +34,12 @@ function assertTestDatabase() {
   }
 }
 
+function terminateAppOnExit() {
+  return () => app.terminate()
+}
+
 export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
-  setup: [assertTestDatabase, migrateTestDatabase],
+  setup: [terminateAppOnExit, assertTestDatabase, migrateTestDatabase],
   teardown: [],
 }
 
