@@ -25,6 +25,17 @@ const DEFAULT_FILTERS: InventoryFilters = {
 
 const DESCENDING: SortField[] = ['updatedAt']
 
+/**
+ * Freezing suspends expiry: a frozen ingredient keeps its printed date,
+ * often long past, yet it comes after every running date.
+ */
+function expiryRank(ingredient: Ingredient) {
+  if (ingredient.expiresOn === null) {
+    return 2
+  }
+  return ingredient.expiryStatus === 'none' ? 1 : 0
+}
+
 function compare(a: Ingredient, b: Ingredient, field: SortField) {
   switch (field) {
     case 'name':
@@ -34,10 +45,7 @@ function compare(a: Ingredient, b: Ingredient, field: SortField) {
     case 'category':
       return a.categoryLabel.localeCompare(b.categoryLabel, 'fr')
     case 'expiry':
-      if (a.expiresOn === null || b.expiresOn === null) {
-        return Number(a.expiresOn === null) - Number(b.expiresOn === null)
-      }
-      return a.expiresOn.localeCompare(b.expiresOn)
+      return expiryRank(a) - expiryRank(b) || (a.expiresOn ?? '').localeCompare(b.expiresOn ?? '')
     case 'updatedAt':
       return new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime()
   }
