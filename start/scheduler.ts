@@ -5,15 +5,16 @@ import { SendExpiryDigests } from '#notifications/actions/send_expiry_digests'
 
 const expiryDigests = new Cron(
   '0 8 * * *',
-  { timezone: 'Europe/Paris', protect: true, name: 'expiry-digests' },
+  {
+    timezone: 'Europe/Paris',
+    protect: true,
+    name: 'expiry-digests',
+    catch: (error) => logger.error({ err: error }, 'expiry digests failed'),
+  },
   async () => {
-    try {
-      const sendExpiryDigests = await app.container.make(SendExpiryDigests)
-      const { sent, failed } = await sendExpiryDigests.execute()
-      logger.info({ sent, failed }, 'expiry digests sent')
-    } catch (error) {
-      logger.error({ err: error }, 'expiry digests failed')
-    }
+    const sendExpiryDigests = await app.container.make(SendExpiryDigests)
+    const { sent, failed } = await sendExpiryDigests.execute()
+    logger.info({ sent, failed }, 'expiry digests sent')
   }
 )
 

@@ -11,7 +11,6 @@ import { categoryIcon, stateIcon } from '~/inventory/option_icons'
 const DEFAULTS = { unit: 'g', category: 'vegetables', state: 'fresh' }
 
 export function IngredientForm({ catalog }: { catalog: Catalog }) {
-  const [name, setName] = useState('')
   const [unit, setUnit] = useState(DEFAULTS.unit)
   const [category, setCategory] = useState(DEFAULTS.category)
   const [state, setState] = useState(DEFAULTS.state)
@@ -34,8 +33,7 @@ export function IngredientForm({ catalog }: { catalog: Catalog }) {
   return (
     <Form
       route="inventory.store"
-      onSuccess={() => setName('')}
-      resetOnSuccess={['expiresOn']}
+      resetOnSuccess={['name', 'expiresOn']}
       className="flex flex-col gap-4"
     >
       {({ errors, processing }) => (
@@ -46,8 +44,6 @@ export function IngredientForm({ catalog }: { catalog: Catalog }) {
               id="new-name"
               name="name"
               placeholder="Ex : Tomates cerises"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
               required
               aria-invalid={Boolean(errors.name)}
             />

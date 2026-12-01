@@ -12,15 +12,9 @@ function expiries(item: IngredientView) {
 }
 
 function section(items: IngredientView[], title: string) {
-  const byCategory = new Map<string, IngredientView[]>()
-
-  for (const item of items) {
-    byCategory.set(item.categoryLabel, [...(byCategory.get(item.categoryLabel) ?? []), item])
-  }
-
   const lines = [`## ${title}`]
 
-  for (const [categoryLabel, categoryItems] of byCategory) {
+  for (const [categoryLabel, categoryItems] of Map.groupBy(items, (item) => item.categoryLabel)) {
     lines.push('', `### ${categoryLabel}`)
 
     for (const item of categoryItems) {

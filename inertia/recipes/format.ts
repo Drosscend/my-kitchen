@@ -123,6 +123,29 @@ export function splitStep(
   return parts
 }
 
+/**
+ * A line of notes split around its **bold** markers.
+ */
+export function splitBold(line: string) {
+  const parts: { text: string; bold: boolean }[] = []
+  let lastIndex = 0
+
+  for (const match of line.matchAll(/\*\*(.+?)\*\*/g)) {
+    if (match.index > lastIndex) {
+      parts.push({ text: line.slice(lastIndex, match.index), bold: false })
+    }
+
+    parts.push({ text: match[1], bold: true })
+    lastIndex = match.index + match[0].length
+  }
+
+  if (lastIndex < line.length) {
+    parts.push({ text: line.slice(lastIndex), bold: false })
+  }
+
+  return parts
+}
+
 export function resolveStep(step: RecipeStep, ingredients: Map<string, RecipeIngredient>) {
   return splitStep(step, ingredients, { appendTimer: false })
     .map((part) => {

@@ -7,6 +7,7 @@ import { Placeholder, UndoRedo } from '@tiptap/extensions'
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react'
 import { BoldIcon } from 'lucide-react'
 import { Toggle } from '~/components/ui/toggle'
+import { splitBold } from '~/recipes/format'
 
 const NOTES_EXTENSIONS = [
   Document,
@@ -23,25 +24,12 @@ const NOTES_EXTENSIONS = [
 function toDocument(notes: string): JSONContent {
   return {
     type: 'doc',
-    content: notes.split('\n').map((line) => {
-      const content: JSONContent[] = []
-      let lastIndex = 0
-
-      for (const match of line.matchAll(/\*\*(.+?)\*\*/g)) {
-        if (match.index > lastIndex) {
-          content.push({ type: 'text', text: line.slice(lastIndex, match.index) })
-        }
-
-        content.push({ type: 'text', text: match[1], marks: [{ type: 'bold' }] })
-        lastIndex = match.index + match[0].length
-      }
-
-      if (lastIndex < line.length) {
-        content.push({ type: 'text', text: line.slice(lastIndex) })
-      }
-
-      return { type: 'paragraph', content }
-    }),
+    content: notes.split('\n').map((line) => ({
+      type: 'paragraph',
+      content: splitBold(line).map(({ text, bold }) =>
+        bold ? { type: 'text', text, marks: [{ type: 'bold' }] } : { type: 'text', text }
+      ),
+    })),
   }
 }
 

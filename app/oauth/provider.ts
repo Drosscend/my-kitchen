@@ -1,4 +1,5 @@
 import { generateKeyPairSync } from 'node:crypto'
+import string from '@adonisjs/core/helpers/string'
 import logger from '@adonisjs/core/services/logger'
 import Provider, { errors, interactionPolicy, type Configuration } from 'oidc-provider'
 import { OAuthAdapter } from '#app/oauth/adapter'
@@ -56,10 +57,6 @@ function buildPolicy() {
 function signingKeys() {
   const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 })
   return { keys: [{ ...privateKey.export({ format: 'jwk' }), use: 'sig', alg: 'RS256' }] }
-}
-
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`)
 }
 
 const configuration: Configuration = {
@@ -145,7 +142,7 @@ const configuration: Configuration = {
 <body>
 <h1>Connexion impossible</h1>
 <p>L'assistant n'a pas pu être relié à Mon Garde-Manger. Relance la connexion depuis l'assistant.</p>
-<pre>${escapeHtml(String(description))}</pre>
+<pre>${string.escapeHTML(String(description))}</pre>
 </body>
 </html>`
   },
