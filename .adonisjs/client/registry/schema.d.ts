@@ -385,6 +385,45 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/home_controller').default['render']>>>
     }
   }
+  'features.recipes': {
+    methods: ["GET","HEAD"]
+    pattern: '/recipe-app'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/recipe_app_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/recipe_app_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/recipe_app_controller').default['render']>>>
+    }
+  }
+  'features.expiry': {
+    methods: ["GET","HEAD"]
+    pattern: '/expiry-dates'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
+    }
+  }
+  'features.assistant': {
+    methods: ["GET","HEAD"]
+    pattern: '/ai-assistant'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/ai_assistant_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/ai_assistant_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/ai_assistant_controller').default['render']>>>
+    }
+  }
   'up': {
     methods: ["GET","HEAD"]
     pattern: '/up'

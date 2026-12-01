@@ -33,6 +33,9 @@ export type ScannedRoutes = {
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'home': { paramsTuple?: []; params?: {} }
+    'features.recipes': { paramsTuple?: []; params?: {} }
+    'features.expiry': { paramsTuple?: []; params?: {} }
+    'features.assistant': { paramsTuple?: []; params?: {} }
     'up': { paramsTuple?: []; params?: {} }
     'health': { paramsTuple?: []; params?: {} }
     'legal.show': { paramsTuple?: []; params?: {} }
@@ -79,6 +82,9 @@ export type ScannedRoutes = {
     'mcp.protected_resource.root': { paramsTuple?: []; params?: {} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'home': { paramsTuple?: []; params?: {} }
+    'features.recipes': { paramsTuple?: []; params?: {} }
+    'features.expiry': { paramsTuple?: []; params?: {} }
+    'features.assistant': { paramsTuple?: []; params?: {} }
     'up': { paramsTuple?: []; params?: {} }
     'health': { paramsTuple?: []; params?: {} }
     'legal.show': { paramsTuple?: []; params?: {} }
@@ -109,6 +115,9 @@ export type ScannedRoutes = {
     'mcp.protected_resource.root': { paramsTuple?: []; params?: {} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'home': { paramsTuple?: []; params?: {} }
+    'features.recipes': { paramsTuple?: []; params?: {} }
+    'features.expiry': { paramsTuple?: []; params?: {} }
+    'features.assistant': { paramsTuple?: []; params?: {} }
     'up': { paramsTuple?: []; params?: {} }
     'health': { paramsTuple?: []; params?: {} }
     'legal.show': { paramsTuple?: []; params?: {} }

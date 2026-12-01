@@ -1,53 +1,17 @@
 import { Link } from '@adonisjs/inertia/react'
-import { type ReactNode } from 'react'
 import { ConnectorGuide } from '~/components/connector_guide'
 import { JsonLd, Seo, type SeoMeta } from '~/components/seo'
-import { Button } from '~/components/ui/button'
 import { AssistantChat } from '~/home/assistant_chat'
 import { CookingDevices } from '~/home/cooking_devices'
 import { Faq } from '~/home/faq'
 import { FridgeCompare } from '~/home/fridge_compare'
-import { type Swatch } from '~/swatch'
+import { InventoryScreens } from '~/home/inventory_screens'
+import { Point } from '~/home/point'
+import { RecipeScreen } from '~/home/recipe_screen'
+import { SignupActions } from '~/home/signup_actions'
 import { type InertiaProps } from '~/types'
 
 type PageProps = InertiaProps<{ mcpUrl: string; seo: SeoMeta }>
-
-function Point({ swatch, children }: { swatch: Swatch; children: ReactNode }) {
-  return (
-    <li className="grid grid-cols-[1rem_1fr] items-start gap-3">
-      <span
-        aria-hidden
-        data-swatch={swatch}
-        className="magnet mt-[calc((1lh-0.875rem)/2)] size-3.5"
-      />
-      <span>{children}</span>
-    </li>
-  )
-}
-
-function SignupActions() {
-  return (
-    <div className="flex flex-wrap gap-3">
-      <Button
-        size="lg"
-        className="h-13 px-6 text-base"
-        nativeButton={false}
-        render={<Link route="new_account.create" />}
-      >
-        Créer mon garde-manger
-      </Button>
-      <Button
-        variant="outline"
-        size="lg"
-        className="h-13 bg-card px-6 text-base"
-        nativeButton={false}
-        render={<Link route="session.create" />}
-      >
-        J'ai déjà un compte
-      </Button>
-    </div>
-  )
-}
 
 export default function Home({ mcpUrl, seo }: PageProps) {
   return (
@@ -73,12 +37,12 @@ export default function Home({ mcpUrl, seo }: PageProps) {
       <section className="page-width grid grid-cols-1 items-center gap-10 pt-8 pb-16 sm:pt-12 lg:grid-cols-2 lg:gap-16 lg:pb-24">
         <div className="flex flex-col gap-6">
           <h1 className="text-5xl leading-[0.98] sm:text-6xl xl:text-7xl">
-            Ce que tu as en cuisine, et quoi en faire avant que ça se perde.
+            Ton garde-manger et tes recettes, dans une seule application.
           </h1>
           <p className="max-w-xl text-lg text-pretty text-muted-foreground sm:text-xl">
-            Mon Garde-Manger tient l'inventaire de ta cuisine avec les dates de péremption et range
-            tes recettes. Relié à Claude ou à ChatGPT, il se met à jour d'une photo de tes courses
-            et te propose des recettes avec ce qu'il te reste.
+            Mon Garde-Manger est une application gratuite qui tient l'inventaire de ta cuisine avec
+            les dates de péremption et range tes recettes. Reliée à Claude ou à ChatGPT, elle se met
+            à jour d'une photo de tes courses et te propose des recettes avec ce qu'il te reste.
           </p>
           <SignupActions />
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
@@ -116,39 +80,19 @@ export default function Home({ mcpUrl, seo }: PageProps) {
                 <strong>Un seuil de stock bas</strong> te signale ce qu'il faut racheter.
               </Point>
             </ul>
+            <Link
+              route="features.expiry"
+              className="w-fit font-semibold text-primary hover:underline"
+            >
+              Le suivi des dates de péremption en détail
+            </Link>
           </div>
-          <div className="relative pb-10">
-            <img
-              src="/landing/inventory-desktop.webp"
-              width={2560}
-              height={1640}
-              loading="lazy"
-              alt="Inventaire avec la rangée « À consommer vite » : fraises, courgettes et mozzarella périmées, champignons de Paris à manger aujourd'hui."
-              className="w-full rounded-xl paper-stack"
-            />
-            <img
-              src="/landing/inventory-mobile.webp"
-              width={780}
-              height={1688}
-              loading="lazy"
-              alt="Le même inventaire sur téléphone, avec la barre d'onglets en bas."
-              className="absolute right-[-0.5rem] bottom-0 w-[32%] max-w-52 rounded-[1.75rem] border-[6px] border-[#2b2520] shadow-[0_30px_50px_-24px_rgb(41_35_30/0.55)]"
-            />
-          </div>
+          <InventoryScreens />
         </div>
       </section>
 
       <section className="page-width grid grid-cols-1 items-center gap-12 py-16 sm:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-        <div className="rounded-2xl border bg-card p-2 shadow-[0_30px_50px_-24px_rgb(41_35_30/0.45)] max-lg:order-last sm:p-3">
-          <img
-            src="/landing/recipe-desktop.webp"
-            width={2560}
-            height={1850}
-            loading="lazy"
-            alt="Recette de ratatouille : les ingrédients et leurs quantités surlignés dans le texte des étapes."
-            className="w-full rounded-lg border"
-          />
-        </div>
+        <RecipeScreen className="max-lg:order-last" />
         <div className="flex flex-col gap-5">
           <h2 className="text-4xl sm:text-5xl">Des recettes faciles à suivre en cuisinant.</h2>
           <p className="text-lg text-muted-foreground">
@@ -165,6 +109,12 @@ export default function Home({ mcpUrl, seo }: PageProps) {
               <strong>« Copier la recette »</strong> la met en texte pour l'envoyer à un proche.
             </Point>
           </ul>
+          <Link
+            route="features.recipes"
+            className="w-fit font-semibold text-primary hover:underline"
+          >
+            L'application de recettes en détail
+          </Link>
         </div>
       </section>
 
@@ -209,6 +159,12 @@ export default function Home({ mcpUrl, seo }: PageProps) {
                 Tu l'autorises une fois, tu le révoques quand tu veux depuis ton compte.
               </Point>
             </ul>
+            <Link
+              route="features.assistant"
+              className="w-fit font-semibold text-primary hover:underline"
+            >
+              L'assistant IA en détail
+            </Link>
           </div>
         </div>
 

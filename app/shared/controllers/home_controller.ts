@@ -15,8 +15,8 @@ export default class HomeController {
       mcpUrl: mcpResourceUrl,
       seo: seo(
         '/',
-        'Inventaire de cuisine, recettes et mode cuisine',
-        'Mon Garde-Manger tient l’inventaire de ta cuisine avec les dates de péremption, range tes recettes et se relie à Claude ou à ChatGPT. Gratuit et sans publicité.'
+        'Application garde-manger et recettes avec Claude ou ChatGPT',
+        'Application gratuite pour tenir l’inventaire de ton garde-manger avec les dates de péremption et ranger tes recettes. Se relie à Claude ou à ChatGPT.'
       ),
     })
   }

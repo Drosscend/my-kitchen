@@ -11,6 +11,9 @@ export default class SitemapController {
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${new URL('/', appUrl).href}</loc></url>
+<url><loc>${new URL('/recipe-app', appUrl).href}</loc></url>
+<url><loc>${new URL('/expiry-dates', appUrl).href}</loc></url>
+<url><loc>${new URL('/ai-assistant', appUrl).href}</loc></url>
 <url><loc>${new URL('/legal', appUrl).href}</loc></url>
 </urlset>
 `

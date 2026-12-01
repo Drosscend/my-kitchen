@@ -24,13 +24,34 @@ test.group('Home page', (group) => {
     const html = response.text()
     assert.include(
       html,
-      '<title data-inertia>Inventaire de cuisine, recettes et mode cuisine · Mon Garde-Manger</title>'
+      '<title data-inertia>Application garde-manger et recettes avec Claude ou ChatGPT · Mon Garde-Manger</title>'
     )
     assert.include(html, '<link rel="canonical" href="http://localhost:3333/"')
     assert.include(html, '<meta property="og:image" content="http://localhost:3333/og.png"')
     assert.include(html, '"@type":"FAQPage"')
-    assert.include(html, 'Ce que tu as en cuisine, et quoi en faire avant que ça se perde.')
+    assert.include(html, 'Ton garde-manger et tes recettes, dans une seule application.')
     assert.notInclude(html, 'noindex')
+  })
+
+  test('renders each feature page on the server with its search tags', async ({
+    client,
+    assert,
+  }) => {
+    const pages = [
+      ['/recipe-app', 'Une application pour ranger tes recettes et les cuisiner.'],
+      ['/expiry-dates', 'Suis les dates de péremption de ton frigo et de tes placards.'],
+      ['/ai-assistant', 'Ton garde-manger dans Claude et ChatGPT.'],
+    ]
+
+    for (const [path, heading] of pages) {
+      const response = await client.get(path)
+
+      response.assertStatus(200)
+      const html = response.text()
+      assert.include(html, `<link rel="canonical" href="http://localhost:3333${path}"`)
+      assert.include(html, heading)
+      assert.notInclude(html, 'noindex')
+    }
   })
 
   test('keeps the pages with nothing to rank out of search engines', async ({ client, assert }) => {
@@ -54,6 +75,9 @@ test.group('Home page', (group) => {
     sitemap.assertHeader('content-type', 'application/xml; charset=utf-8')
     assert.include(sitemap.text(), '<loc>http://localhost:3333/</loc>')
     assert.include(sitemap.text(), '<loc>http://localhost:3333/legal</loc>')
+    assert.include(sitemap.text(), '<loc>http://localhost:3333/recipe-app</loc>')
+    assert.include(sitemap.text(), '<loc>http://localhost:3333/expiry-dates</loc>')
+    assert.include(sitemap.text(), '<loc>http://localhost:3333/ai-assistant</loc>')
   })
 
   test('sends a signed-in user to the pantry', async ({ client }) => {

@@ -23,6 +23,9 @@ declare module '@adonisjs/inertia/types' {
     'cook/show': ExtractProps<(typeof import('../../inertia/pages/cook/show.tsx'))['default']>
     'errors/not_found': ExtractProps<(typeof import('../../inertia/pages/errors/not_found.tsx'))['default']>
     'errors/server_error': ExtractProps<(typeof import('../../inertia/pages/errors/server_error.tsx'))['default']>
+    'features/assistant': ExtractProps<(typeof import('../../inertia/pages/features/assistant.tsx'))['default']>
+    'features/expiry': ExtractProps<(typeof import('../../inertia/pages/features/expiry.tsx'))['default']>
+    'features/recipes': ExtractProps<(typeof import('../../inertia/pages/features/recipes.tsx'))['default']>
     'home': ExtractProps<(typeof import('../../inertia/pages/home.tsx'))['default']>
     'inventory/index': ExtractProps<(typeof import('../../inertia/pages/inventory/index.tsx'))['default']>
     'legal/show': ExtractProps<(typeof import('../../inertia/pages/legal/show.tsx'))['default']>

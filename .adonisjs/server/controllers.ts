@@ -66,10 +66,13 @@ export const controllers = {
     UpdateRecipe: () => import('#app/recipes/controllers/update_recipe_controller'),
   },
   shared: {
+    AiAssistant: () => import('#app/shared/controllers/ai_assistant_controller'),
+    ExpiryDates: () => import('#app/shared/controllers/expiry_dates_controller'),
     HealthChecks: () => import('#app/shared/controllers/health_checks_controller'),
     Home: () => import('#app/shared/controllers/home_controller'),
     Legal: () => import('#app/shared/controllers/legal_controller'),
     Liveness: () => import('#app/shared/controllers/liveness_controller'),
+    RecipeApp: () => import('#app/shared/controllers/recipe_app_controller'),
     Robots: () => import('#app/shared/controllers/robots_controller'),
     Sitemap: () => import('#app/shared/controllers/sitemap_controller'),
   },

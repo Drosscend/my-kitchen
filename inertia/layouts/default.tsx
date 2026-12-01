@@ -148,6 +148,19 @@ export default function Layout({ children }: { children: ReactElement }) {
           >
             Données personnelles
           </a>
+          {!props.user && (
+            <>
+              <Link route="features.recipes" className="hover:text-foreground hover:underline">
+                Application de recettes
+              </Link>
+              <Link route="features.expiry" className="hover:text-foreground hover:underline">
+                Dates de péremption
+              </Link>
+              <Link route="features.assistant" className="hover:text-foreground hover:underline">
+                Assistant IA
+              </Link>
+            </>
+          )}
         </div>
       </footer>
 

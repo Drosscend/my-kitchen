@@ -182,6 +182,24 @@ const routes = {
     tokens: [[0,"/"]],
     types: placeholder as Registry['home']['types'],
   },
+  'features.recipes': {
+    methods: ["GET","HEAD"],
+    pattern: '/recipe-app',
+    tokens: [[0,"recipe-app"]],
+    types: placeholder as Registry['features.recipes']['types'],
+  },
+  'features.expiry': {
+    methods: ["GET","HEAD"],
+    pattern: '/expiry-dates',
+    tokens: [[0,"expiry-dates"]],
+    types: placeholder as Registry['features.expiry']['types'],
+  },
+  'features.assistant': {
+    methods: ["GET","HEAD"],
+    pattern: '/ai-assistant',
+    tokens: [[0,"ai-assistant"]],
+    types: placeholder as Registry['features.assistant']['types'],
+  },
   'up': {
     methods: ["GET","HEAD"],
     pattern: '/up',

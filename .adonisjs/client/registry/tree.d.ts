@@ -67,6 +67,11 @@ export interface ApiDefinition {
     }
   }
   home: typeof routes['home']
+  features: {
+    recipes: typeof routes['features.recipes']
+    expiry: typeof routes['features.expiry']
+    assistant: typeof routes['features.assistant']
+  }
   up: typeof routes['up']
   health: typeof routes['health']
   legal: {
