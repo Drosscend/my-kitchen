@@ -118,13 +118,7 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
           value={sort}
           ariaLabel="Tri"
           triggerClassName="w-44 shrink-0 bg-card sm:w-full"
-          onValueChange={(value) => {
-            const option = SORT_OPTIONS.find((candidate) => candidate.value === value)
-
-            if (option) {
-              setSort(option.value)
-            }
-          }}
+          onValueChange={setSort}
         />
       </div>
 

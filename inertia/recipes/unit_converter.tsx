@@ -50,13 +50,7 @@ function UnitSelect({
       value={value}
       ariaLabel={label}
       triggerClassName="min-w-0 flex-1"
-      onValueChange={(next) => {
-        const option = UNIT_OPTIONS.find((candidate) => candidate.value === next)
-
-        if (option) {
-          onChange(option.value)
-        }
-      }}
+      onValueChange={onChange}
     />
   )
 }

@@ -84,13 +84,7 @@ export function InventoryToolbar({
         value={sort}
         ariaLabel="Tri"
         triggerClassName="w-full bg-card"
-        onValueChange={(value) => {
-          const option = SORT_OPTIONS.find((candidate) => candidate.value === value)
-
-          if (option) {
-            onSort(option.value)
-          }
-        }}
+        onValueChange={onSort}
       />
     </>
   )

@@ -6,23 +6,22 @@ import {
   SelectTrigger,
   SelectValue,
 } from '~/components/ui/select'
-import { type CatalogOption } from '~/inventory/catalog'
 
-interface CatalogSelectProps {
-  options: CatalogOption[]
-  value: string
-  onValueChange: (value: string) => void
+interface CatalogSelectProps<T extends string> {
+  options: { value: T; label: string }[]
+  value: T
+  onValueChange: (value: T) => void
   id?: string
   ariaLabel?: string
   name?: string
   allLabel?: string
-  icon?: (value: string) => ReactNode
+  icon?: (value: T) => ReactNode
   triggerClassName?: string
   open?: boolean
   onOpenChange?: (open: boolean) => void
 }
 
-export function CatalogSelect({
+export function CatalogSelect<T extends string>({
   options,
   value,
   onValueChange,
@@ -34,7 +33,7 @@ export function CatalogSelect({
   triggerClassName,
   open,
   onOpenChange,
-}: CatalogSelectProps) {
+}: CatalogSelectProps<T>) {
   const label =
     value === 'all' ? allLabel : (options.find((option) => option.value === value)?.label ?? value)
 
