@@ -2,9 +2,9 @@ import { Form, useRouter } from '@adonisjs/inertia/react'
 import { PlusIcon, Trash2Icon } from 'lucide-react'
 import { useState, type KeyboardEvent } from 'react'
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog'
-import { DialogSheet } from '~/components/dialog_sheet'
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Button } from '~/components/ui/button'
-import { Dialog, DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog'
+import { DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog'
 import { Field, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
 import { defaultExpiryKind, type Batch, type Catalog, type Ingredient } from '~/inventory/catalog'
@@ -169,8 +169,8 @@ export function IngredientDialog({
   const { update, updateField, destroy } = useIngredientActions(ingredient)
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogSheet className="sm:max-w-lg">
+    <DialogSheet open={open} onOpenChange={onOpenChange}>
+      <DialogSheetContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">{ingredient.name}</DialogTitle>
         </DialogHeader>
@@ -277,7 +277,7 @@ export function IngredientDialog({
             }
           />
         </DialogFooter>
-      </DialogSheet>
-    </Dialog>
+      </DialogSheetContent>
+    </DialogSheet>
   )
 }

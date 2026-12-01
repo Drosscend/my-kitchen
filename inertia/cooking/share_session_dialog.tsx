@@ -1,6 +1,6 @@
 import { QRCodeSVG } from 'qrcode.react'
-import { DialogSheet } from '~/components/dialog_sheet'
-import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '~/components/ui/dialog'
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
+import { DialogDescription, DialogHeader, DialogTitle } from '~/components/ui/dialog'
 
 interface ShareSessionDialogProps {
   code: string
@@ -11,8 +11,8 @@ interface ShareSessionDialogProps {
 
 export function ShareSessionDialog({ code, url, open, onOpenChange }: ShareSessionDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogSheet className="text-center">
+    <DialogSheet open={open} onOpenChange={onOpenChange}>
+      <DialogSheetContent className="text-center">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">Scanner pour rejoindre</DialogTitle>
           <DialogDescription>
@@ -24,7 +24,7 @@ export function ShareSessionDialog({ code, url, open, onOpenChange }: ShareSessi
         </div>
         <p className="text-3xl font-bold tracking-[0.3em] tabular-nums">{code}</p>
         <p className="text-xs break-all text-muted-foreground">{url}</p>
-      </DialogSheet>
-    </Dialog>
+      </DialogSheetContent>
+    </DialogSheet>
   )
 }

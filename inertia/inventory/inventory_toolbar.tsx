@@ -1,7 +1,7 @@
 import { SearchIcon, SlidersHorizontalIcon, XIcon } from 'lucide-react'
-import { DialogSheet } from '~/components/dialog_sheet'
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Button } from '~/components/ui/button'
-import { Dialog, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
+import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group'
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group'
 import { type Catalog, type CatalogOption, type Ingredient } from '~/inventory/catalog'
@@ -111,7 +111,7 @@ export function InventoryToolbar({
           />
         </InputGroup>
         <div className="hidden sm:contents">{selects}</div>
-        <Dialog>
+        <DialogSheet>
           <DialogTrigger
             render={
               <Button
@@ -124,13 +124,13 @@ export function InventoryToolbar({
               </Button>
             }
           />
-          <DialogSheet>
+          <DialogSheetContent>
             <DialogHeader>
               <DialogTitle className="text-xl font-extrabold">Filtres et tri</DialogTitle>
             </DialogHeader>
             <div className="flex flex-col gap-3">{selects}</div>
-          </DialogSheet>
-        </Dialog>
+          </DialogSheetContent>
+        </DialogSheet>
       </div>
 
       <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">

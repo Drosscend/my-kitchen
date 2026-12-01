@@ -1,20 +1,46 @@
+import { Drawer } from '@base-ui/react/drawer'
 import { cn } from 'cn'
-import { type ComponentProps } from 'react'
-import { DialogContent } from '~/components/ui/dialog'
+import { XIcon } from 'lucide-react'
+import { Button } from '~/components/ui/button'
 
 /**
  * A dialog that docks to the bottom of the screen on phones, within thumb reach,
- * without raising the keyboard when opened by touch.
+ * where a swipe down dismisses it. Dialog parts (trigger, title, header) work inside.
  */
-export function DialogSheet({ className, ...props }: ComponentProps<typeof DialogContent>) {
+export const DialogSheet = Drawer.Root
+
+/**
+ * Opened by touch, it leaves the focus alone so the keyboard stays down.
+ */
+export function DialogSheetContent({ className, children, ...props }: Drawer.Popup.Props) {
   return (
-    <DialogContent
-      initialFocus={(openType) => openType !== 'touch'}
-      className={cn(
-        'max-h-[90dvh] overflow-y-auto max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none max-sm:pb-[calc(1.5rem+env(safe-area-inset-bottom))]',
-        className
-      )}
-      {...props}
-    />
+    <Drawer.Portal>
+      <Drawer.Backdrop className="fixed inset-0 z-50 min-h-dvh bg-black/10 opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] supports-backdrop-filter:backdrop-blur-xs data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-swiping:duration-0 sm:duration-100" />
+      <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
+        <Drawer.Popup
+          initialFocus={(openType) => openType !== 'touch'}
+          className={cn(
+            'relative max-h-[90dvh] w-full translate-y-(--drawer-swipe-movement-y) overflow-y-auto overscroll-contain rounded-t-xl bg-popover p-6 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-sm text-popover-foreground ring-1 ring-foreground/10 transition-[translate,opacity,scale] duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] outline-none data-starting-style:translate-y-full data-ending-style:translate-y-full data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-swiping:duration-0 data-swiping:select-none sm:max-w-md sm:rounded-xl sm:pt-6 sm:pb-6 sm:duration-100 sm:data-starting-style:translate-y-0 sm:data-starting-style:scale-95 sm:data-starting-style:opacity-0 sm:data-ending-style:translate-y-0 sm:data-ending-style:scale-95 sm:data-ending-style:opacity-0',
+            className
+          )}
+          {...props}
+        >
+          <div aria-hidden className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-muted sm:hidden" />
+          <Drawer.Content className="grid gap-6">{children}</Drawer.Content>
+          <Drawer.Close
+            render={
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="absolute top-4 right-4 max-sm:top-6"
+              />
+            }
+          >
+            <XIcon />
+            <span className="sr-only">Fermer</span>
+          </Drawer.Close>
+        </Drawer.Popup>
+      </Drawer.Viewport>
+    </Drawer.Portal>
   )
 }

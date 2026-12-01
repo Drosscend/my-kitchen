@@ -1,8 +1,8 @@
 import { ArrowRightLeftIcon, ScaleIcon } from 'lucide-react'
 import { useState } from 'react'
-import { DialogSheet } from '~/components/dialog_sheet'
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Button } from '~/components/ui/button'
-import { Dialog, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
+import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
 import { Input } from '~/components/ui/input'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import {
@@ -79,7 +79,7 @@ export function UnitConverter() {
         )
 
   return (
-    <Dialog>
+    <DialogSheet>
       <DialogTrigger
         render={
           <Button variant="outline" size="lg">
@@ -88,7 +88,7 @@ export function UnitConverter() {
           </Button>
         }
       />
-      <DialogSheet>
+      <DialogSheetContent>
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">Convertisseur</DialogTitle>
         </DialogHeader>
@@ -138,7 +138,7 @@ export function UnitConverter() {
             )}
           </div>
         </div>
-      </DialogSheet>
-    </Dialog>
+      </DialogSheetContent>
+    </DialogSheet>
   )
 }

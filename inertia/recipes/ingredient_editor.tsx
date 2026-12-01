@@ -1,8 +1,8 @@
 import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon, Trash2Icon } from 'lucide-react'
 import { useState } from 'react'
-import { DialogSheet } from '~/components/dialog_sheet'
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Button } from '~/components/ui/button'
-import { Dialog, DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog'
+import { DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog'
 import { Field, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
 import { formatAmount } from '~/recipes/format'
@@ -123,8 +123,8 @@ function IngredientDialog({
   onClose,
 }: IngredientDialogProps) {
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogSheet className="sm:max-w-md">
+    <DialogSheet open onOpenChange={(open) => !open && onClose()}>
+      <DialogSheetContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">{ingredient.name}</DialogTitle>
         </DialogHeader>
@@ -193,8 +193,8 @@ function IngredientDialog({
           </Button>
           <Button onClick={onClose}>OK</Button>
         </DialogFooter>
-      </DialogSheet>
-    </Dialog>
+      </DialogSheetContent>
+    </DialogSheet>
   )
 }
 
