@@ -120,7 +120,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
   )
 
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-3.5 py-2.75 transition-colors hover:bg-muted/60 lg:grid-cols-(--row-columns) lg:gap-x-4 lg:px-5 lg:py-1.75">
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-3.5 py-2.75 transition-colors hover:bg-muted/60 lg:grid-cols-(--row-columns) lg:gap-x-4 lg:px-5 lg:py-1.75">
       <div className="min-w-0">
         <button
           type="button"
@@ -128,14 +128,11 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
           className="flex w-full min-w-0 items-center gap-2.5 text-left lg:hidden"
         >
           <CategoryMark category={ingredient.category} size="sm" />
-          <span className="flex min-w-0 flex-col items-start gap-1.5">
-            <span className="flex max-w-full items-center gap-2">
-              <span className="truncate text-[15.5px] font-semibold">{ingredient.name}</span>
-              {lowStock}
-            </span>
-            <span className="flex items-center gap-2 text-xs text-muted-foreground">
+          <span className="flex min-w-0 flex-col items-start gap-1">
+            <span className="max-w-full truncate text-base font-semibold">{ingredient.name}</span>
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
               {expiry}
-              <span className="truncate">{ingredient.categoryLabel}</span>
+              {lowStock}
               {frozen && <SnowflakeIcon className="size-3.5 text-primary" aria-label="Congelé" />}
             </span>
           </span>
@@ -166,12 +163,12 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5">
-        <InputGroup className="h-9 w-30 rounded-full bg-card">
-          <InputGroupAddon align="inline-start">
+      <div className="flex flex-col items-center lg:flex-row lg:gap-1.5">
+        <InputGroup className="h-9 w-30 rounded-full bg-card max-lg:h-8 max-lg:w-auto max-lg:border-transparent max-lg:bg-transparent max-lg:shadow-none">
+          <InputGroupAddon align="inline-start" className="max-lg:pl-0">
             <InputGroupButton
               size="icon-sm"
-              className="rounded-full text-muted-foreground"
+              className="rounded-full text-muted-foreground max-lg:size-7"
               aria-label="Retirer une unité"
               onClick={() => adjust(-1)}
               disabled={ingredient.quantity <= 0}
@@ -191,12 +188,12 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
             onKeyDown={(event) =>
               onKeyDown(event, commitQuantity, () => setDraftQuantity(String(ingredient.quantity)))
             }
-            className="text-center font-semibold tabular-nums"
+            className="text-center font-semibold tabular-nums max-lg:w-11 max-lg:flex-none max-lg:px-0! max-lg:text-base max-lg:font-bold"
           />
-          <InputGroupAddon align="inline-end">
+          <InputGroupAddon align="inline-end" className="max-lg:pr-0">
             <InputGroupButton
               size="icon-sm"
-              className="rounded-full bg-muted"
+              className="rounded-full bg-muted max-lg:size-7"
               aria-label="Ajouter une unité"
               onClick={() => adjust(1)}
             >
@@ -204,7 +201,9 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-        <span className="w-6 text-xs text-muted-foreground lg:hidden">{ingredient.unitLabel}</span>
+        <span className="-mt-0.5 text-[11px] leading-none text-muted-foreground lg:hidden">
+          {ingredient.unitLabel}
+        </span>
       </div>
 
       <div className="hidden lg:block">
