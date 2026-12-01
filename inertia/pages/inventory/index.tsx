@@ -35,7 +35,7 @@ export default function Inventory({ ingredients, catalog }: PageProps) {
           }
         />
 
-        <UrgentShelf ingredients={ingredients} />
+        <UrgentShelf ingredients={ingredients} catalog={catalog} />
 
         <div className="flex flex-col gap-4">
           <InventoryToolbar

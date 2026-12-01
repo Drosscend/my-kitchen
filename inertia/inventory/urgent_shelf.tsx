@@ -1,8 +1,9 @@
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Button } from '~/components/ui/button'
-import { type Batch, type Ingredient } from '~/inventory/catalog'
+import { type Batch, type Catalog, type Ingredient } from '~/inventory/catalog'
 import { isExpiringSoon } from '~/inventory/expiry'
+import { IngredientDialog } from '~/inventory/ingredient_dialog'
 import { StickyNote } from '~/inventory/sticky_note'
 
 const URGENCY_RANKS = {
@@ -13,10 +14,40 @@ const URGENCY_RANKS = {
   none: 4,
 } satisfies Record<Batch['expiryStatus'], number>
 
+function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
+  const [dialogOpen, setDialogOpen] = useState(false)
+
+  return (
+    <StickyNote
+      ingredient={ingredient}
+      className="w-40 shrink-0 snap-start transition-transform has-[button:active]:scale-[0.97] sm:w-53 nth-[4n+1]:-rotate-2 nth-[4n+2]:rotate-[1.5deg] nth-[4n+3]:-rotate-1 nth-[4n]:rotate-2"
+    >
+      <button
+        type="button"
+        onClick={() => setDialogOpen(true)}
+        aria-label={`Modifier ${ingredient.name}`}
+        className="absolute inset-0 cursor-pointer rounded-[inherit] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      />
+      <IngredientDialog
+        ingredient={ingredient}
+        catalog={catalog}
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+      />
+    </StickyNote>
+  )
+}
+
 /**
  * The ingredients to eat first, most urgent on the left.
  */
-export function UrgentShelf({ ingredients }: { ingredients: Ingredient[] }) {
+export function UrgentShelf({
+  ingredients,
+  catalog,
+}: {
+  ingredients: Ingredient[]
+  catalog: Catalog
+}) {
   const shelf = useRef<HTMLUListElement>(null)
   const [edges, setEdges] = useState({ start: true, end: true })
   const urgent = ingredients
@@ -88,11 +119,7 @@ export function UrgentShelf({ ingredients }: { ingredients: Ingredient[] }) {
         className="-mx-4 flex snap-x scroll-px-4 gap-3.5 overflow-x-auto px-4 pt-4 pb-5 [scrollbar-width:none] sm:mx-0 sm:gap-4.5 sm:scroll-px-1 sm:px-1"
       >
         {urgent.map((ingredient) => (
-          <StickyNote
-            key={ingredient.id}
-            ingredient={ingredient}
-            className="w-40 shrink-0 snap-start sm:w-53 nth-[4n+1]:-rotate-2 nth-[4n+2]:rotate-[1.5deg] nth-[4n+3]:-rotate-1 nth-[4n]:rotate-2"
-          />
+          <UrgentNote key={ingredient.id} ingredient={ingredient} catalog={catalog} />
         ))}
       </ul>
     </section>
