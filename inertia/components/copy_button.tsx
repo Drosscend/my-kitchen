@@ -5,6 +5,7 @@ import { Button } from '~/components/ui/button'
 
 interface CopyButtonProps extends Omit<ComponentProps<typeof Button>, 'onClick' | 'children'> {
   text: () => string | Promise<string>
+  onCopy?: () => void
   label: string
   iconOnly?: boolean
   children?: ReactNode
@@ -14,6 +15,7 @@ const COPIED_LABEL = 'Copié !'
 
 export function CopyButton({
   text,
+  onCopy,
   label,
   iconOnly = false,
   children,
@@ -27,6 +29,7 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(await text())
       setCopied(true)
+      onCopy?.()
       setTimeout(() => setCopied(false), 2000)
     } catch {
       toast.error('Impossible de copier')

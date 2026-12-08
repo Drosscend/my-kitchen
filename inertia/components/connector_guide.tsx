@@ -3,6 +3,7 @@ import { type ReactNode, useState } from 'react'
 import { CopyButton } from '~/components/copy_button'
 import { Button } from '~/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group'
+import { trackEvent } from '~/track_event'
 
 function Label({ children }: { children: ReactNode }) {
   return (
@@ -68,7 +69,13 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
             <code className="min-w-0 flex-1 truncate rounded-md bg-card px-3 py-2.5 font-mono text-sm shadow-[inset_0_0_0_1px_var(--color-input)]">
               {mcpUrl}
             </code>
-            <CopyButton text={() => mcpUrl} label="Copier l'adresse" size="lg" className="bg-card">
+            <CopyButton
+              text={() => mcpUrl}
+              onCopy={() => trackEvent('connector-copy', { assistant })}
+              label="Copier l'adresse"
+              size="lg"
+              className="bg-card"
+            >
               Copier
             </CopyButton>
           </div>
@@ -80,6 +87,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
             className="h-12 w-fit px-5 text-base"
             nativeButton={false}
             render={<a href={claudeLink} target="_blank" rel="noreferrer" />}
+            onClick={() => trackEvent('connector-open', { assistant })}
           >
             Ajouter à Claude <ExternalLinkIcon data-icon="inline-end" />
           </Button>
@@ -89,6 +97,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
             className="h-12 w-fit px-5 text-base"
             nativeButton={false}
             render={<a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer" />}
+            onClick={() => trackEvent('connector-open', { assistant })}
           >
             Ouvrir les plugins ChatGPT <ExternalLinkIcon data-icon="inline-end" />
           </Button>

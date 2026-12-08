@@ -18,6 +18,7 @@ export default class StartCookingSessionController {
       return response.redirect().toRoute('recipes.index')
     }
 
+    session.flash('event', { name: 'cooking-start' })
     return response.redirect().toRoute('cooking.show', { code: result.value })
   }
 }

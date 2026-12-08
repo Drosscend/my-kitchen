@@ -35,6 +35,7 @@ test.group('Cooking sessions', (group) => {
 
     assert.match(code, /^\d{6}$/)
     assertRedirectedTo(response, `/cook/${code}`)
+    response.assertFlashMessage('event', { name: 'cooking-start' })
     page.assertInertiaComponent('cook/show')
     page.assertInertiaPropsContains({
       session: {
@@ -102,6 +103,7 @@ test.group('Cooking sessions', (group) => {
     const expired = await client.get(`/cook/${code}`).withInertia()
 
     assertRedirectedTo(joined, `/cook/${code}`)
+    joined.assertFlashMessage('event', { name: 'cooking-join' })
     assertRedirectedTo(unknown, '/cook/join')
     unknown.assertFlashMessage('error', 'Session introuvable ou expirée')
     expired.assertStatus(404)

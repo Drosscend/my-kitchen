@@ -8,6 +8,7 @@ import { client } from '~/client'
 import { Button } from '~/components/ui/button'
 import { Toaster } from '~/components/ui/sonner'
 import { type Swatch } from '~/swatch'
+import { trackEvent } from '~/track_event'
 
 type Route = 'inventory.index' | 'recipes.index' | 'account.show'
 
@@ -65,6 +66,10 @@ export default function Layout({ children }: { children: ReactElement }) {
     if (flash.success) {
       toast.success(flash.success)
     }
+
+    if (flash.event) {
+      trackEvent(flash.event.name, flash.event.data)
+    }
   }, [flash])
 
   return (
@@ -111,7 +116,11 @@ export default function Layout({ children }: { children: ReactElement }) {
               >
                 Se connecter
               </Button>
-              <Button nativeButton={false} render={<Link route="new_account.create" />}>
+              <Button
+                nativeButton={false}
+                render={<Link route="new_account.create" />}
+                onClick={() => trackEvent('signup-click', { location: 'header' })}
+              >
                 Créer un compte
               </Button>
             </div>

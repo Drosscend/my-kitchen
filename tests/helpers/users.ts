@@ -63,7 +63,7 @@ export async function createGoogleUser(email: string, googleId = 'google-ada') {
     throw new Error(`Cannot create the Google test user: ${result.error.type}`)
   }
 
-  return result.value
+  return result.value.user
 }
 
 export function storedUser(email: string) {

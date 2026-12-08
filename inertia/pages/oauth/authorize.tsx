@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/react'
 import { TriangleAlertIcon } from 'lucide-react'
 import { AuthShell } from '~/components/auth_shell'
 import { Button } from '~/components/ui/button'
+import { trackEvent } from '~/track_event'
 import { type InertiaProps } from '~/types'
 
 type PageProps = InertiaProps<{
@@ -41,7 +42,11 @@ export default function Authorize({ uid, clientName, redirectHost, local }: Page
                 </Button>
               )}
             </Form>
-            <Form route="oauth.authorization.approve" routeParams={{ uid }}>
+            <Form
+              route="oauth.authorization.approve"
+              routeParams={{ uid }}
+              onStart={() => trackEvent('assistant-authorize', { client: clientName })}
+            >
               {({ processing }) => (
                 <Button type="submit" disabled={processing} className="w-full">
                   Autoriser

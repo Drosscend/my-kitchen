@@ -32,7 +32,7 @@ export type SignInWithGoogleError =
   | AccountEmailUnverifiedError
   | InvalidEmailAddressError
   | EmailAlreadyTakenError
-export type SignInWithGoogleResult = Result<User, SignInWithGoogleError>
+export type SignInWithGoogleResult = Result<{ user: User; created: boolean }, SignInWithGoogleError>
 
 /**
  * Finds the account of a Google user by its Google subject, else links
@@ -48,7 +48,7 @@ export class SignInWithGoogle {
     const linked = await this.users.findUserByGoogleId(params.googleId)
 
     if (linked) {
-      return ok(linked)
+      return ok({ user: linked, created: false })
     }
 
     if (!params.emailVerified) {
@@ -64,7 +64,7 @@ export class SignInWithGoogle {
     const existing = await this.users.findUserByEmail(email.value)
 
     if (!existing) {
-      return this.users.createUser({
+      const created = await this.users.createUser({
         id: UserIdentifier.generate(),
         name: normalizeName(params.name),
         email: email.value,
@@ -72,6 +72,8 @@ export class SignInWithGoogle {
         googleId: params.googleId,
         emailVerifiedAt: new Date(),
       })
+
+      return created.ok ? ok({ user: created.value, created: true }) : created
     }
 
     if (!existing.isEmailVerified) {
@@ -86,6 +88,9 @@ export class SignInWithGoogle {
       return err({ type: 'email_already_taken' })
     }
 
-    return ok(await this.users.linkGoogleAccount(existing.getIdentifier(), params.googleId))
+    return ok({
+      user: await this.users.linkGoogleAccount(existing.getIdentifier(), params.googleId),
+      created: false,
+    })
   }
 }

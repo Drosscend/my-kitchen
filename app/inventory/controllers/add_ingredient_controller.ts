@@ -18,7 +18,9 @@ export default class AddIngredientController {
       ...params,
     })
 
-    if (!result.ok) {
+    if (result.ok) {
+      session.flash('event', { name: 'ingredient-add' })
+    } else {
       session.flash('error', ingredientErrorMessages[result.error.type])
     }
 

@@ -17,14 +17,14 @@
       <meta name="robots" content="noindex" />
     @end
 
+    @if(umamiScriptUrl && umamiWebsiteId && request.url() !== '/cook/demo')
+      <script defer src="{{ umamiScriptUrl }}" data-website-id="{{ umamiWebsiteId }}"></script>
+    @end
+
     @viteReactRefresh()
     @vite(['inertia/app.tsx'])
     @inertiaHead()
     @stack('dumper')
-
-    @if(umamiScriptUrl && umamiWebsiteId && request.url() !== '/cook/demo')
-      <script defer src="{{ umamiScriptUrl }}" data-website-id="{{ umamiWebsiteId }}"></script>
-    @end
   </head>
 
   <body>

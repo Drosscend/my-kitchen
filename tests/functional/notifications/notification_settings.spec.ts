@@ -116,6 +116,7 @@ test.group('Notification settings', (group) => {
       })
       .redirects(0)
     assertRedirectedTo(added, '/account')
+    added.assertFlashMessage('event', { name: 'push-enable' })
 
     const page = await client.get('/account').loginAs(user).withInertia()
     page.assertInertiaPropsContains({

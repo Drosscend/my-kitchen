@@ -86,6 +86,7 @@ test.group('Recipes', (group) => {
     const [recipe] = await storedRecipes(ada)
     assertRedirectedTo(response, `/recipes/${recipe.id}`)
     response.assertFlashMessage('success', 'Recette enregistrée')
+    response.assertFlashMessage('event', { name: 'recipe-create' })
     const steps = await db
       .selectFrom('recipe_steps')
       .select(['content', 'timer_seconds'])

@@ -1,5 +1,6 @@
 import { client } from '~/client'
 import { Button } from '~/components/ui/button'
+import { trackEvent } from '~/track_event'
 
 /**
  * The official multicolour "G": Google's branding rules ask for it on a
@@ -41,6 +42,7 @@ export function GoogleSignIn() {
         className="w-full"
         nativeButton={false}
         render={<a href={client.urlFor('google.redirect')} />}
+        onClick={() => trackEvent('google-click')}
       >
         <GoogleLogo />
         Continuer avec Google

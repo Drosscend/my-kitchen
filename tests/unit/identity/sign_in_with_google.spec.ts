@@ -21,7 +21,7 @@ test.group('SignInWithGoogle', (group) => {
 
     const result = await signInWithGoogle.execute(profile)
 
-    assert.isTrue(result.ok)
+    assert.isTrue(result.ok && result.value.created)
     const stored = await storedUser('ada@example.com')
     assert.equal(stored?.name, 'Ada')
     assert.equal(stored?.google_id, 'google-ada')
@@ -37,8 +37,8 @@ test.group('SignInWithGoogle', (group) => {
 
     const result = await signInWithGoogle.execute({ ...profile, email: 'ada@gmail.com' })
 
-    assert.isTrue(result.ok)
-    assert.equal(result.ok && result.value.id, user.id)
+    assert.isTrue(result.ok && !result.value.created)
+    assert.equal(result.ok && result.value.user.id, user.id)
     assert.isUndefined(await storedUser('ada@gmail.com'))
   })
 
@@ -50,8 +50,8 @@ test.group('SignInWithGoogle', (group) => {
 
     const result = await signInWithGoogle.execute({ ...profile, email: 'ADA@example.com' })
 
-    assert.isTrue(result.ok)
-    assert.equal(result.ok && result.value.id, user.id)
+    assert.isTrue(result.ok && !result.value.created)
+    assert.equal(result.ok && result.value.user.id, user.id)
     const stored = await storedUser('ada@example.com')
     assert.equal(stored?.google_id, 'google-ada')
     assert.isNotNull(stored?.password)

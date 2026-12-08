@@ -5,6 +5,7 @@ import { GoogleSignIn } from '~/components/google_sign_in'
 import { Button } from '~/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
+import { trackEvent } from '~/track_event'
 import { type InertiaProps } from '~/types'
 
 type PageProps = InertiaProps<{
@@ -20,7 +21,11 @@ export default function Login({ googleSignIn }: PageProps) {
         footer={
           <>
             Pas encore de compte ?{' '}
-            <Link route="new_account.create" className="font-medium text-primary hover:underline">
+            <Link
+              route="new_account.create"
+              className="font-medium text-primary hover:underline"
+              onClick={() => trackEvent('signup-click', { location: 'login' })}
+            >
               Créer un compte
             </Link>
           </>

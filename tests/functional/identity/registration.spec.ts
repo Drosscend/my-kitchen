@@ -27,6 +27,7 @@ test.group('Registration', (group) => {
     const response = await client.post('/signup').withCsrfToken().form(SIGNUP_FORM).redirects(0)
 
     assertRedirectedTo(response, '/verify-email')
+    response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'email' } })
     assert.isNull((await storedUser('ada@example.com'))?.email_verified_at)
     const message = await queuedMessage(mailer)
     message.assertTo('ada@example.com')
@@ -45,6 +46,7 @@ test.group('Registration', (group) => {
 
     assertRedirectedTo(response, '/signup')
     response.assertFlashMessage('error', 'Un compte existe déjà pour cette adresse')
+    response.assertFlashMissing('event')
   })
 
   test('reports a confirmation that differs from the password', async ({ client, assert }) => {
@@ -72,7 +74,9 @@ test.group('Registration', (group) => {
 
     assertRedirectedTo(first, '/login')
     first.assertFlashMessage('success', 'Adresse e-mail confirmée')
+    first.assertFlashMessage('event', { name: 'email-verify' })
     second.assertFlashMessage('error', 'Ce lien est invalide ou a expiré')
+    second.assertFlashMissing('event')
     assert.isNotNull((await storedUser('ada@example.com'))?.email_verified_at)
   })
 

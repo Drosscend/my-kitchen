@@ -25,6 +25,7 @@ export default class JoinCookingSessionController {
       return response.redirect().toRoute('cooking.join')
     }
 
+    session.flash('event', { name: 'cooking-join' })
     return response.redirect().toRoute('cooking.show', { code })
   }
 }

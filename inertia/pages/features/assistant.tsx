@@ -23,7 +23,7 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
             ton inventaire et tes recettes, et les met à jour quand tu le lui demandes. Leurs offres
             gratuites suffisent.
           </p>
-          <SignupActions />
+          <SignupActions location="hero" />
         </div>
         <AssistantChat />
       </section>

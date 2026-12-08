@@ -21,7 +21,7 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
             Garde-Manger place en haut ce qui périme d'abord et te prévient le matin lorsqu'un
             produit approche de sa date.
           </p>
-          <SignupActions />
+          <SignupActions location="hero" />
         </div>
         <FridgeCompare />
       </section>
@@ -116,7 +116,7 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
         <h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-7xl">
           Commence par ce qui traîne dans ton frigo.
         </h2>
-        <SignupActions />
+        <SignupActions location="footer" />
       </section>
     </main>
   )

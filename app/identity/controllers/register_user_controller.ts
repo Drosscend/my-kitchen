@@ -37,6 +37,7 @@ export default class RegisterUserController {
     await this.sendEmailVerification.execute({ user: result.value })
     await auth.use('web').login(result.value)
     session.flash('success', "Un e-mail de confirmation vient de t'être envoyé")
+    session.flash('event', { name: 'signup-complete', data: { method: 'email' } })
     return response.redirect().toRoute('verification.notice')
   }
 }

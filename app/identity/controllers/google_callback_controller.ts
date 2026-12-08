@@ -53,7 +53,11 @@ export default class GoogleCallbackController {
       return response.redirect().withQs(false).toRoute('session.create')
     }
 
-    await auth.use('web').login(result.value)
+    if (result.value.created) {
+      session.flash('event', { name: 'signup-complete', data: { method: 'google' } })
+    }
+
+    await auth.use('web').login(result.value.user)
     return redirectAfterLogin(ctx)
   }
 }

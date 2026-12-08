@@ -6,6 +6,7 @@ import { GoogleSignIn } from '~/components/google_sign_in'
 import { Button } from '~/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
+import { trackEvent } from '~/track_event'
 import { type InertiaProps } from '~/types'
 
 type PageProps = InertiaProps<{
@@ -28,7 +29,7 @@ export default function Signup({ googleSignIn }: PageProps) {
         }
       >
         {googleSignIn && <GoogleSignIn />}
-        <Form route="new_account.store">
+        <Form route="new_account.store" onStart={() => trackEvent('signup-submit')}>
           {({ errors, processing }) => (
             <FieldGroup>
               <Field data-invalid={Boolean(errors.name)}>

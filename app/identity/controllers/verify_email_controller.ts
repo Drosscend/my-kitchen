@@ -16,6 +16,7 @@ export default class VerifyEmailController {
     }
 
     session.flash('success', 'Adresse e-mail confirmée')
+    session.flash('event', { name: 'email-verify' })
     return response.redirect().toRoute(auth.user ? 'inventory.index' : 'session.create')
   }
 }

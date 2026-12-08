@@ -71,6 +71,8 @@ A controller may:
 
 A controller does not own business calculations or persistence. Private helpers are acceptable when they only support delivery mapping.
 
+Umami counts kebab-case events. An outcome the server confirms is flashed under `event` (`session.flash('event', { name: 'signup-complete', data: { method: 'email' } })`) and the layout hands it to `trackEvent`; an intent the server never sees, such as a click on a link that leaves the page, calls `trackEvent` from its event handler. Event data never carries personal data.
+
 ## Actions and commands
 
 An Action is the executable command-side use case. Use one whenever a use case changes application state.

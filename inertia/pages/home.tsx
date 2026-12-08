@@ -44,7 +44,7 @@ export default function Home({ mcpUrl, seo }: PageProps) {
             les dates de péremption et range tes recettes. Reliée à Claude ou à ChatGPT, elle se met
             à jour d'une photo de tes courses et te propose des recettes avec ce qu'il te reste.
           </p>
-          <SignupActions />
+          <SignupActions location="hero" />
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <Point swatch="mustard">Gratuit</Point>
             <Point swatch="tomato">Sans publicité</Point>
@@ -200,7 +200,7 @@ export default function Home({ mcpUrl, seo }: PageProps) {
         <h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-7xl">
           Commence par ce qui traîne dans ton frigo.
         </h2>
-        <SignupActions />
+        <SignupActions location="footer" />
       </section>
     </main>
   )

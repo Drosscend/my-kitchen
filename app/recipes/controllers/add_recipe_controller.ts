@@ -21,6 +21,7 @@ export default class AddRecipeController {
     }
 
     session.flash('success', 'Recette enregistrée')
+    session.flash('event', { name: 'recipe-create' })
     return response.redirect().toRoute('recipes.show', { id: result.value.id })
   }
 }

@@ -72,6 +72,7 @@ test.group('Inventory', (group) => {
       .form(TOMATOES)
       .redirects(0)
     assertRedirectedTo(added, '/inventory')
+    added.assertFlashMessage('event', { name: 'ingredient-add' })
     const [ingredient] = await storedIngredients(user)
     assert.equal(ingredient.name, 'Tomates cerises')
 

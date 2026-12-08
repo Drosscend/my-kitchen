@@ -21,7 +21,7 @@ export default function RecipeApp({ seo }: InertiaProps<{ seo: SeoMeta }>) {
             affiche les ingrédients qu'elle utilise, les minuteurs se lancent depuis la recette et
             tes proches la suivent sur leur téléphone pendant que tu cuisines.
           </p>
-          <SignupActions />
+          <SignupActions location="hero" />
         </div>
         <RecipeScreen />
       </section>
@@ -107,7 +107,7 @@ export default function RecipeApp({ seo }: InertiaProps<{ seo: SeoMeta }>) {
         <h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-7xl">
           Commence par ta recette préférée.
         </h2>
-        <SignupActions />
+        <SignupActions location="footer" />
       </section>
     </main>
   )
