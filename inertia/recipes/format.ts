@@ -14,30 +14,15 @@ const FRACTIONS: [number, string][] = [
 ]
 
 export function formatAmount(value: number) {
-  if (value === 0) {
-    return '0'
-  }
-
   if (Number.isInteger(value)) {
     return String(value)
   }
 
   const whole = Math.floor(value)
-  const fraction = value - whole
-  let closest = ''
-  let smallestGap = Number.POSITIVE_INFINITY
+  const fraction = FRACTIONS.find(([ratio]) => Math.abs(value - whole - ratio) < 0.01)
 
-  for (const [ratio, symbol] of FRACTIONS) {
-    const gap = Math.abs(fraction - ratio)
-
-    if (gap < smallestGap) {
-      smallestGap = gap
-      closest = symbol
-    }
-  }
-
-  if (smallestGap < 0.01) {
-    return whole > 0 ? `${whole}${closest}` : closest
+  if (fraction) {
+    return `${whole || ''}${fraction[1]}`
   }
 
   return value.toLocaleString('fr-FR', {
@@ -95,56 +80,32 @@ export function splitStep(
     options.appendTimer && timerSeconds && !step.content.includes('{timer}')
       ? `${step.content} {timer}`
       : step.content
-  const parts: StepPart[] = []
-  let lastIndex = 0
 
-  for (const match of text.matchAll(/\{([^}]+)\}/g)) {
-    if (match.index > lastIndex) {
-      parts.push({ kind: 'text', text: text.slice(lastIndex, match.index) })
-    }
+  return text
+    .split(/\{([^}]+)\}/)
+    .map((part, index): StepPart => {
+      if (index % 2 === 0) {
+        return { kind: 'text', text: part }
+      }
 
-    const ref = match[1]
-    const ingredient = ingredients.get(ref)
+      if (part === 'timer' && timerSeconds) {
+        return { kind: 'timer', seconds: timerSeconds }
+      }
 
-    if (ref === 'timer' && timerSeconds) {
-      parts.push({ kind: 'timer', seconds: timerSeconds })
-    } else if (ingredient) {
-      parts.push({ kind: 'ingredient', ingredient })
-    } else {
-      parts.push({ kind: 'text', text: match[0] })
-    }
-
-    lastIndex = match.index + match[0].length
-  }
-
-  if (lastIndex < text.length) {
-    parts.push({ kind: 'text', text: text.slice(lastIndex) })
-  }
-
-  return parts
+      const ingredient = ingredients.get(part)
+      return ingredient ? { kind: 'ingredient', ingredient } : { kind: 'text', text: `{${part}}` }
+    })
+    .filter((part) => part.kind !== 'text' || part.text)
 }
 
 /**
  * A line of notes split around its **bold** markers.
  */
 export function splitBold(line: string) {
-  const parts: { text: string; bold: boolean }[] = []
-  let lastIndex = 0
-
-  for (const match of line.matchAll(/\*\*(.+?)\*\*/g)) {
-    if (match.index > lastIndex) {
-      parts.push({ text: line.slice(lastIndex, match.index), bold: false })
-    }
-
-    parts.push({ text: match[1], bold: true })
-    lastIndex = match.index + match[0].length
-  }
-
-  if (lastIndex < line.length) {
-    parts.push({ text: line.slice(lastIndex), bold: false })
-  }
-
-  return parts
+  return line
+    .split(/\*\*(.+?)\*\*/)
+    .map((text, index) => ({ text, bold: index % 2 === 1 }))
+    .filter(({ text }) => text)
 }
 
 export function resolveStep(step: RecipeStep, ingredients: Map<string, RecipeIngredient>) {

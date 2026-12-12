@@ -158,30 +158,22 @@ const STEP_EXTENSIONS = [
  * "{timer}" places the step's timer.
  */
 function toDocument(content: string, ingredients: RecipeIngredient[]): JSONContent {
-  const nodes: JSONContent[] = []
-  let lastIndex = 0
+  const nodes = content
+    .split(/\{([^}]+)\}/)
+    .map((part, index): JSONContent => {
+      if (index % 2 === 0) {
+        return { type: 'text', text: part }
+      }
 
-  for (const match of content.matchAll(/\{([^}]+)\}/g)) {
-    if (match.index > lastIndex) {
-      nodes.push({ type: 'text', text: content.slice(lastIndex, match.index) })
-    }
+      if (part === 'timer') {
+        return { type: 'stepTimer' }
+      }
 
-    const ref = match[1]
-
-    if (ref === 'timer') {
-      nodes.push({ type: 'stepTimer' })
-    } else if (ingredients.some((ingredient) => ingredient.ref === ref)) {
-      nodes.push({ type: 'mention', attrs: { id: ref } })
-    } else {
-      nodes.push({ type: 'text', text: match[0] })
-    }
-
-    lastIndex = match.index + match[0].length
-  }
-
-  if (lastIndex < content.length) {
-    nodes.push({ type: 'text', text: content.slice(lastIndex) })
-  }
+      return ingredients.some((ingredient) => ingredient.ref === part)
+        ? { type: 'mention', attrs: { id: part } }
+        : { type: 'text', text: `{${part}}` }
+    })
+    .filter((node) => node.type !== 'text' || node.text)
 
   return { type: 'doc', content: [{ type: 'paragraph', content: nodes }] }
 }

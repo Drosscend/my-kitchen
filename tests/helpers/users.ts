@@ -11,15 +11,15 @@ export const TEST_PASSWORD = 'a-secure-password'
 /**
  * An in-memory user for unit tests, never persisted.
  */
-export function makeUser(overrides: Partial<{ id: UserIdentifier; email: string }> = {}) {
-  const email = EmailAddress.create(overrides.email ?? 'ada@example.com')
+export function makeUser() {
+  const email = EmailAddress.create('ada@example.com')
 
   if (!email.ok) {
     throw new Error('The test email address must be valid')
   }
 
   return User.create({
-    id: overrides.id ?? UserIdentifier.generate(),
+    id: UserIdentifier.generate(),
     name: 'Ada Lovelace',
     email: email.value,
     passwordHash: 'hashed',

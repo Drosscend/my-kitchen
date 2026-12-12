@@ -14,8 +14,4 @@ export abstract class Entity<TProperties extends EntityProperties> {
   getIdentifier(): TProperties['id'] {
     return this.props.id
   }
-
-  equals(entity?: Entity<TProperties> | null) {
-    return entity ? this === entity || this.getIdentifier().equals(entity.getIdentifier()) : false
-  }
 }
