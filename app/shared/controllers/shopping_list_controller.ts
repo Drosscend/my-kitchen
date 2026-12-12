@@ -10,7 +10,7 @@ export default class ShoppingListController {
       seo: seo(
         '/shopping-list',
         'Application de liste de courses reliée à ton garde-manger',
-        'Un produit terminé s’ajoute tout seul à ta liste de courses, triée par rayon. Au retour, tes achats passent dans l’inventaire avec leur date. Application gratuite.'
+        'Application gratuite : les produits terminés et les ingrédients d’une recette rejoignent ta liste de courses, triée par rayon, puis tes achats passent dans l’inventaire.'
       ),
     })
   }

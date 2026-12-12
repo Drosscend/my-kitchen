@@ -44,7 +44,7 @@ test.group('Home page', (group) => {
         '/expiry-dates',
         'application qui suit les dates de péremption de ton frigo et de tes placards.',
       ],
-      ['/shopping-list', 'Une liste de courses qui connaît ton garde-manger.'],
+      ['/shopping-list', 'Une liste de courses reliée à ton garde-manger.'],
       ['/ai-assistant', 'Ton garde-manger dans Claude et ChatGPT.'],
     ]
 

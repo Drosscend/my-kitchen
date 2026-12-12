@@ -15,7 +15,7 @@ export function InventoryScreens() {
         height={1688}
         loading="lazy"
         alt="Le même inventaire sur téléphone, avec la barre d'onglets en bas."
-        className="absolute right-[-0.5rem] bottom-0 w-[32%] max-w-52 rounded-[1.75rem] border-[6px] border-[#2b2520] shadow-[0_30px_50px_-24px_rgb(41_35_30/0.55)]"
+        className="absolute right-[-0.5rem] bottom-0 w-[32%] max-w-52 phone-frame"
       />
     </div>
   )
