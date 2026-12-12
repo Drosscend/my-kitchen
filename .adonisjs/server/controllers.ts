@@ -76,4 +76,12 @@ export const controllers = {
     Robots: () => import('#app/shared/controllers/robots_controller'),
     Sitemap: () => import('#app/shared/controllers/sitemap_controller'),
   },
+  shopping: {
+    AddRecipeToShoppingList: () => import('#app/shopping/controllers/add_recipe_to_shopping_list_controller'),
+    AddShoppingItem: () => import('#app/shopping/controllers/add_shopping_item_controller'),
+    RemoveShoppingItem: () => import('#app/shopping/controllers/remove_shopping_item_controller'),
+    ShoppingList: () => import('#app/shopping/controllers/shopping_list_controller'),
+    StorePurchases: () => import('#app/shopping/controllers/store_purchases_controller'),
+    UpdateShoppingItem: () => import('#app/shopping/controllers/update_shopping_item_controller'),
+  },
 }

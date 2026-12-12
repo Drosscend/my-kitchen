@@ -8,8 +8,15 @@ import { formatAmount, formatRecipeText, ingredientsByRef } from '~/recipes/form
 import { NotesRenderer } from '~/recipes/notes_renderer'
 import { RecipeStepDisplay } from '~/recipes/recipe_step'
 import { type Recipe } from '~/recipes/types'
+import { RecipeShoppingDialog } from '~/shopping/recipe_shopping_dialog'
+import { type RecipeShoppingIngredient } from '~/shopping/types'
 
-export function RecipeDetail({ recipe }: { recipe: Recipe }) {
+interface RecipeDetailProps {
+  recipe: Recipe
+  shopping: RecipeShoppingIngredient[]
+}
+
+export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
   const [completed, setCompleted] = useState<string[]>([])
   const ingredients = ingredientsByRef(recipe.ingredients)
 
@@ -53,21 +60,24 @@ export function RecipeDetail({ recipe }: { recipe: Recipe }) {
               </span>
             </div>
             {recipe.ingredients.length > 0 && (
-              <ul className="divide-y divide-ruling">
-                {recipe.ingredients.map((ingredient) => (
-                  <li
-                    key={ingredient.ref}
-                    className="flex items-baseline justify-between gap-4 py-2.5"
-                  >
-                    <span>{ingredient.name}</span>
-                    {ingredient.amount !== null && (
-                      <span className="shrink-0 text-muted-foreground tabular-nums">
-                        {formatAmount(ingredient.amount)} {ingredient.unit}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className="divide-y divide-ruling">
+                  {recipe.ingredients.map((ingredient) => (
+                    <li
+                      key={ingredient.ref}
+                      className="flex items-baseline justify-between gap-4 py-2.5"
+                    >
+                      <span>{ingredient.name}</span>
+                      {ingredient.amount !== null && (
+                        <span className="shrink-0 text-muted-foreground tabular-nums">
+                          {formatAmount(ingredient.amount)} {ingredient.unit}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                <RecipeShoppingDialog recipeId={recipe.id} ingredients={shopping} />
+              </>
             )}
           </section>
         </aside>

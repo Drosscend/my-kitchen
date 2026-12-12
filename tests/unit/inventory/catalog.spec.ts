@@ -1,5 +1,11 @@
 import { test } from '@japa/runner'
-import { defaultExpiryKind, defaultState, isPerishable, unitLabel } from '#inventory/domain/catalog'
+import {
+  convertQuantity,
+  defaultExpiryKind,
+  defaultState,
+  isPerishable,
+  unitLabel,
+} from '#inventory/domain/catalog'
 
 test.group('Inventory catalog', () => {
   test('freezing suspends perishability', ({ assert }) => {
@@ -41,5 +47,13 @@ test.group('Inventory catalog', () => {
     assert.equal(unitLabel('box', 1), 'boîte')
     assert.equal(unitLabel('box', 3), 'boîtes')
     assert.equal(unitLabel('g', 250), 'g')
+  })
+
+  test('converts between units of the same measure only', ({ assert }) => {
+    assert.equal(convertQuantity(1.5, 'kg', 'g'), 1500)
+    assert.equal(convertQuantity(250, 'mL', 'L'), 0.25)
+    assert.equal(convertQuantity(3, 'piece', 'unit'), 3)
+    assert.isNull(convertQuantity(3, 'piece', 'g'))
+    assert.isNull(convertQuantity(1, 'packet', 'box'))
   })
 })

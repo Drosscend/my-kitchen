@@ -42,7 +42,19 @@ export interface ApiDefinition {
       destroy: typeof routes['account.oauth_connections.destroy']
     }
   }
+  shopping: {
+    index: typeof routes['shopping.index']
+    store: typeof routes['shopping.store']
+    purchases: {
+      store: typeof routes['shopping.purchases.store']
+    }
+    update: typeof routes['shopping.update']
+    destroy: typeof routes['shopping.destroy']
+  }
   recipes: {
+    shopping: {
+      store: typeof routes['recipes.shopping.store']
+    }
     index: typeof routes['recipes.index']
     create: typeof routes['recipes.create']
     store: typeof routes['recipes.store']

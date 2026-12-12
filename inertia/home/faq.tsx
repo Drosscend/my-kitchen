@@ -20,7 +20,7 @@ const questions = [
   {
     question: 'Que peut faire l’assistant dans mon garde-manger ?',
     answer:
-      'Il dispose de douze actions : lire l’inventaire et les recettes, ajouter, modifier ou retirer un ingrédient, retirer du stock ce qu’un plat a utilisé, et enregistrer, modifier ou supprimer une recette. Il ne voit que ton compte, et tu lui retires l’accès quand tu veux.',
+      'Il dispose de dix-sept actions : lire l’inventaire, la liste de courses et les recettes, ajouter, modifier ou retirer un ingrédient, retirer du stock ce qu’un plat a utilisé, remplir la liste de courses et ranger les achats, et enregistrer, modifier ou supprimer une recette. Il ne voit que ton compte, et tu lui retires l’accès quand tu veux.',
   },
   {
     question: 'Quelle différence entre une DLC et une DDM ?',

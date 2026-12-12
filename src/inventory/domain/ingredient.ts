@@ -39,6 +39,10 @@ interface IngredientProperties {
    * zero never alerts.
    */
   lowStockThreshold: number
+  /**
+   * What was bought last, the quantity the shopping list suggests.
+   */
+  lastBatchQuantity: number | null
   batches: IngredientBatchProperties[]
   createdAt: Date
   updatedAt: Date
@@ -166,6 +170,10 @@ export class Ingredient extends Entity<IngredientProperties> {
     return this.props.lowStockThreshold
   }
 
+  get lastBatchQuantity() {
+    return this.props.lastBatchQuantity
+  }
+
   /**
    * In consumption order.
    */
@@ -183,6 +191,19 @@ export class Ingredient extends Entity<IngredientProperties> {
 
   static create(properties: IngredientProperties) {
     return new Ingredient(properties)
+  }
+
+  /**
+   * Whether going from `before` to this stock emptied the shelf or crossed
+   * the low stock threshold. Staying low, or restocking, never counts.
+   */
+  ranOutSince(before: Ingredient) {
+    const wasEnough = before.quantity > 0 && before.quantity >= this.lowStockThreshold
+
+    return (
+      this.quantity < before.quantity &&
+      (this.quantity === 0 || (wasEnough && this.quantity < this.lowStockThreshold))
+    )
   }
 
   /**
@@ -212,20 +233,18 @@ export class Ingredient extends Entity<IngredientProperties> {
   withBatch(input: BatchInput, at: Date) {
     const expiry = this.#expiryOf(input, null)
     const twin = this.props.batches.find((batch) => sameExpiry(batch.expiry, expiry))
-
-    if (twin) {
-      return this.#withBatches(
-        this.props.batches.map((batch) =>
+    const batches = twin
+      ? this.props.batches.map((batch) =>
           batch === twin ? { ...batch, quantity: batch.quantity + input.quantity } : batch
-        ),
-        at
-      )
-    }
+        )
+      : [...this.props.batches, { id: createId(), quantity: input.quantity, expiry, createdAt: at }]
 
-    return this.#withBatches(
-      [...this.props.batches, { id: createId(), quantity: input.quantity, expiry, createdAt: at }],
-      at
-    )
+    return new Ingredient({
+      ...this.props,
+      batches,
+      lastBatchQuantity: input.quantity,
+      updatedAt: at,
+    })
   }
 
   withBatchChanges(
@@ -293,7 +312,10 @@ export class Ingredient extends Entity<IngredientProperties> {
     )
 
     if (!latest) {
-      return this.withBatch({ quantity: amount }, at)
+      return this.#withBatches(
+        [{ id: createId(), quantity: amount, expiry: null, createdAt: at }],
+        at
+      )
     }
 
     return this.#withBatches(

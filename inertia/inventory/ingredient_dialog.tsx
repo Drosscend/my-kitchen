@@ -1,5 +1,5 @@
 import { Form, useRouter } from '@adonisjs/inertia/react'
-import { PlusIcon, Trash2Icon } from 'lucide-react'
+import { PlusIcon, ShoppingBasketIcon, Trash2Icon } from 'lucide-react'
 import { useState, type KeyboardEvent } from 'react'
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog'
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
@@ -166,7 +166,7 @@ export function IngredientDialog({
   open,
   onOpenChange,
 }: IngredientDialogProps) {
-  const { update, updateField, destroy } = useIngredientActions(ingredient)
+  const { update, updateField, addToShoppingList, destroy } = useIngredientActions(ingredient)
 
   return (
     <DialogSheet open={open} onOpenChange={onOpenChange}>
@@ -264,7 +264,7 @@ export function IngredientDialog({
           <NewBatchForm ingredient={ingredient} catalog={catalog} />
         </section>
 
-        <DialogFooter className="border-t pt-5 sm:justify-start">
+        <DialogFooter className="border-t pt-5 sm:justify-between">
           <ConfirmDeleteDialog
             title="Supprimer cet ingrédient ?"
             description={`${ingredient.name} disparaît définitivement du garde-manger.`}
@@ -276,6 +276,16 @@ export function IngredientDialog({
               </Button>
             }
           />
+          <Button
+            variant="outline"
+            onClick={() => {
+              addToShoppingList()
+              onOpenChange(false)
+            }}
+          >
+            <ShoppingBasketIcon data-icon="inline-start" />
+            Ajouter aux courses
+          </Button>
         </DialogFooter>
       </DialogSheetContent>
     </DialogSheet>

@@ -1,0 +1,44 @@
+import { inject } from '@adonisjs/core'
+import { parseCatalogValues } from '#inventory/domain/catalog'
+import { TransactionManager } from '#shared/services/transaction_manager'
+import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { PantryProduct } from '#inventory/domain/pantry_product'
+
+/**
+ * Every product the pantry knows, the ones out of stock included, to
+ * recognize a name written elsewhere.
+ */
+@inject()
+export class PantryProductsQuery {
+  constructor(private readonly transactions: TransactionManager) {}
+
+  async execute(userId: UserIdentifier): Promise<PantryProduct[]> {
+    const records = await this.transactions
+      .currentDatabase()
+      .selectFrom('ingredients')
+      .leftJoin('ingredient_batches', 'ingredient_batches.ingredient_id', 'ingredients.id')
+      .select(({ fn, val }) => [
+        'ingredients.id',
+        'ingredients.name',
+        'ingredients.unit',
+        'ingredients.category',
+        'ingredients.state',
+        'ingredients.low_stock_threshold',
+        'ingredients.last_batch_quantity',
+        fn.coalesce(fn.sum<number>('ingredient_batches.quantity'), val(0)).as('quantity'),
+      ])
+      .where('ingredients.user_id', '=', userId.toString())
+      .groupBy('ingredients.id')
+      .orderBy('ingredients.name')
+      .execute()
+
+    return records.map((record) => ({
+      id: record.id,
+      name: record.name,
+      ...parseCatalogValues(record),
+      quantity: record.quantity,
+      lowStockThreshold: record.low_stock_threshold,
+      lastBatchQuantity: record.last_batch_quantity,
+    }))
+  }
+}

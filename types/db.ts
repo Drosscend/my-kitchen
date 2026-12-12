@@ -69,6 +69,7 @@ export interface Ingredients {
   category: string;
   created_at: Generated<Timestamp>;
   id: string;
+  last_batch_quantity: number | null;
   low_stock_threshold: Generated<number>;
   name: string;
   state: string;
@@ -148,6 +149,19 @@ export interface RecipeSteps {
   title: string | null;
 }
 
+export interface ShoppingItems {
+  category: string;
+  created_at: Generated<Timestamp>;
+  id: string;
+  in_basket: Generated<boolean>;
+  ingredient_id: string | null;
+  name: string;
+  quantity: number;
+  state: string;
+  unit: string;
+  user_id: string;
+}
+
 export interface Users {
   created_at: Generated<Timestamp>;
   email: string;
@@ -173,5 +187,6 @@ export interface DB {
   recipe_ingredients: RecipeIngredients;
   recipe_steps: RecipeSteps;
   recipes: Recipes;
+  shopping_items: ShoppingItems;
   users: Users;
 }

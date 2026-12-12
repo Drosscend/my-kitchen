@@ -77,6 +77,7 @@ export class AddIngredient {
       category: params.category,
       state: params.state,
       lowStockThreshold: lowStockThreshold.value,
+      lastBatchQuantity: null,
       batches: [],
       createdAt: now,
       updatedAt: now,

@@ -8,7 +8,7 @@ export type CatalogOption = { value: string; label: string }
 
 export type Catalog = {
   categories: (CatalogOption & { defaultState: string; defaultExpiryKind: string })[]
-  units: CatalogOption[]
+  units: (CatalogOption & { plural: string })[]
   states: CatalogOption[]
   expiryKinds: CatalogOption[]
 }

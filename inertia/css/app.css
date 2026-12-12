@@ -10,6 +10,7 @@
 @theme inline {
   --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-hand: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
+  --animate-just-added: just-added 1.6s ease-out;
   --animate-fridge-nudge: fridge-nudge 2.6s 0.7s ease-in-out both;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -196,6 +197,23 @@ input[type='number'] {
     0 3px 4px -1px rgb(41 35 30 / 0.35);
 }
 
+/* One child, folded after a moment that leaves time to take a tick back. */
+@utility foldable {
+  display: grid;
+  grid-template-rows: 1fr;
+
+  &[data-folded] {
+    display: none;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition-property: display, grid-template-rows, opacity;
+    transition-duration: 260ms;
+    transition-delay: 350ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
 @utility ruled {
   background-image: repeating-linear-gradient(
     to bottom,
@@ -211,6 +229,13 @@ input[type='number'] {
   syntax: '<percentage>';
   inherits: true;
   initial-value: 50%;
+}
+
+@keyframes just-added {
+  0%,
+  50% {
+    background-color: var(--accent);
+  }
 }
 
 @keyframes fridge-nudge {

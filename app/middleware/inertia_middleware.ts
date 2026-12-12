@@ -37,13 +37,17 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
     // SAFETY: Adonis may invoke this hook before session middleware hydrates the context.
     const { session } = ctx as Partial<HttpContext>
 
-    // SAFETY: This application only flashes strings under the `error` and `success` keys, and
-    // an analytics event under the `event` key.
+    // SAFETY: This application only flashes strings under the `error` and `success` keys,
+    // an analytics event under the `event` key, and the item that just joined the shopping list,
+    // or was there already, under the `listed` key.
     return {
       error: session?.flashMessages.get('error') as string | undefined,
       success: session?.flashMessages.get('success') as string | undefined,
       event: session?.flashMessages.get('event') as
         | { name: string; data?: Record<string, string | number | boolean> }
+        | undefined,
+      listed: session?.flashMessages.get('listed') as
+        | { id: string; name: string; added: boolean }
         | undefined,
     }
   }

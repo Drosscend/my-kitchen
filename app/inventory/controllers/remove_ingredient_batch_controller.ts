@@ -16,6 +16,9 @@ export default class RemoveIngredientBatchController {
 
     if (!result.ok) {
       session.flash('error', ingredientErrorMessages[result.error.type])
+    } else if (result.value.listed) {
+      const { id, name } = result.value.listed
+      session.flash('listed', { id, name, added: true })
     }
 
     return response.redirect().toRoute('inventory.index')

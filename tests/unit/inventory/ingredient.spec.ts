@@ -29,6 +29,7 @@ function makeIngredient(batches: IngredientBatchProperties[]) {
     category: 'dairy',
     state: 'fresh',
     lowStockThreshold: 0,
+    lastBatchQuantity: null,
     batches,
     createdAt: CREATED_AT,
     updatedAt: CREATED_AT,
@@ -50,6 +51,29 @@ test.group('Ingredient', () => {
     assert.lengthOf(consumed.batches, 0)
     assert.equal(restocked.quantity, 150)
     assert.equal(restocked.updatedAt, at)
+  })
+
+  test('runs out when it reaches zero or crosses its threshold downwards', ({ assert }) => {
+    const at = new Date()
+    const plenty = makeIngredient([batch('a', 10, null)]).with({ lowStockThreshold: 4 }, at)
+    const low = plenty.adjustedBy(-7, at)
+    const empty = low.adjustedBy(-3, at)
+
+    assert.isFalse(plenty.adjustedBy(-5, at).ranOutSince(plenty))
+    assert.isTrue(low.ranOutSince(plenty))
+    assert.isFalse(low.adjustedBy(-1, at).ranOutSince(low))
+    assert.isTrue(empty.ranOutSince(low))
+    assert.isFalse(low.adjustedBy(1, at).ranOutSince(low))
+    assert.isFalse(empty.ranOutSince(empty))
+  })
+
+  test('remembers the quantity of the last purchase, not of a correction', ({ assert }) => {
+    const at = new Date()
+    const bought = makeIngredient([]).withBatch({ quantity: 6 }, at)
+
+    assert.equal(bought.lastBatchQuantity, 6)
+    assert.equal(bought.adjustedBy(1, at).lastBatchQuantity, 6)
+    assert.isNull(makeIngredient([]).adjustedBy(1, at).lastBatchQuantity)
   })
 
   test('consumes the batches that expire first, undated ones last', ({ assert }) => {

@@ -3,6 +3,7 @@ import { toNodeHandler } from '@modelcontextprotocol/node'
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server'
 import { registerInventoryTools } from '#app/mcp/tools/inventory_tools'
 import { registerRecipeTools } from '#app/mcp/tools/recipe_tools'
+import { registerShoppingTools } from '#app/mcp/tools/shopping_tools'
 import { appUrl } from '#config/app'
 import { UserIdentifier } from '#identity/domain/user_identifier'
 
@@ -33,6 +34,7 @@ const mcpHandler = createMcpHandler(
       ],
     })
     await registerInventoryTools(server, userId)
+    await registerShoppingTools(server, userId)
     await registerRecipeTools(server, userId)
 
     return server

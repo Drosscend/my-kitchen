@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core'
 import { err, ok, type Result } from '#core/result'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
+import { StockWriter, type StockChange } from '#inventory/services/stock_writer'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { Ingredient, IngredientNotFoundError } from '#inventory/domain/ingredient'
@@ -11,7 +12,7 @@ export interface ConsumeIngredientsParams {
 }
 
 export type ConsumedIngredientNotFoundError = IngredientNotFoundError & { id: string }
-export type ConsumeIngredientsResult = Result<Ingredient[], ConsumedIngredientNotFoundError>
+export type ConsumeIngredientsResult = Result<StockChange[], ConsumedIngredientNotFoundError>
 
 /**
  * What a recipe used, taken off the shelves in one go: nothing changes
@@ -21,30 +22,34 @@ export type ConsumeIngredientsResult = Result<Ingredient[], ConsumedIngredientNo
 export class ConsumeIngredients {
   constructor(
     private readonly ingredients: IngredientRepository,
+    private readonly stock: StockWriter,
     private readonly transactions: TransactionManager
   ) {}
 
   async execute(params: ConsumeIngredientsParams): Promise<ConsumeIngredientsResult> {
     const now = new Date()
-    const consumed = new Map<string, Ingredient>()
+    const changes = new Map<string, { before: Ingredient; after: Ingredient }>()
 
     for (const item of params.items) {
-      const ingredient =
-        consumed.get(item.id) ?? (await this.ingredients.findForUser(params.userId, item.id))
+      const change = changes.get(item.id)
+      const before = change?.before ?? (await this.ingredients.findForUser(params.userId, item.id))
 
-      if (!ingredient) {
+      if (!before) {
         return err({ type: 'ingredient_not_found', id: item.id })
       }
 
-      consumed.set(item.id, ingredient.adjustedBy(-Math.abs(item.quantity), now))
+      const after = (change?.after ?? before).adjustedBy(-Math.abs(item.quantity), now)
+      changes.set(item.id, { before, after })
     }
 
-    await this.transactions.run(async () => {
-      for (const ingredient of consumed.values()) {
-        await this.ingredients.update(ingredient)
-      }
-    })
+    return this.transactions.run(async () => {
+      const consumed: StockChange[] = []
 
-    return ok([...consumed.values()])
+      for (const { before, after } of changes.values()) {
+        consumed.push(await this.stock.save(before, after))
+      }
+
+      return ok(consumed)
+    })
   }
 }

@@ -1,7 +1,13 @@
 import { Link } from '@adonisjs/inertia/react'
-import { usePage } from '@inertiajs/react'
+import { router as inertiaRouter, usePage } from '@inertiajs/react'
 import { cn } from 'cn'
-import { BookOpenIcon, CircleUserRoundIcon, type LucideIcon, ShelvingUnitIcon } from 'lucide-react'
+import {
+  BookOpenIcon,
+  CircleUserRoundIcon,
+  type LucideIcon,
+  ShelvingUnitIcon,
+  ShoppingBasketIcon,
+} from 'lucide-react'
 import { type ReactElement, useEffect } from 'react'
 import { toast } from 'sonner'
 import { client } from '~/client'
@@ -10,7 +16,7 @@ import { Toaster } from '~/components/ui/sonner'
 import { type Swatch } from '~/swatch'
 import { trackEvent } from '~/track_event'
 
-type Route = 'inventory.index' | 'recipes.index' | 'account.show'
+type Route = 'inventory.index' | 'shopping.index' | 'recipes.index' | 'account.show'
 
 const SECTIONS: {
   route: Route
@@ -25,6 +31,13 @@ const SECTIONS: {
     label: 'Inventaire',
     icon: ShelvingUnitIcon,
     swatch: 'mustard',
+  },
+  {
+    route: 'shopping.index',
+    path: '/shopping',
+    label: 'Courses',
+    icon: ShoppingBasketIcon,
+    swatch: 'cornflower',
   },
   {
     route: 'recipes.index',
@@ -53,6 +66,7 @@ function isActive(url: string, path: string) {
 
 export default function Layout({ children }: { children: ReactElement }) {
   const { url, flash, props } = usePage()
+  const shopping = isActive(url, '/shopping')
 
   useEffect(() => {
     toast.dismiss()
@@ -67,10 +81,25 @@ export default function Layout({ children }: { children: ReactElement }) {
       toast.success(flash.success)
     }
 
+    if (flash.listed && !shopping) {
+      const { id, name, added } = flash.listed
+      toast.success(`${name} : ${added ? 'ajouté aux courses' : 'déjà dans les courses'}`, {
+        duration: 6000,
+        action: added && {
+          label: 'Annuler',
+          onClick: () =>
+            inertiaRouter.delete(client.urlFor('shopping.destroy', { id }), {
+              preserveScroll: true,
+              preserveState: true,
+            }),
+        },
+      })
+    }
+
     if (flash.event) {
       trackEvent(flash.event.name, flash.event.data)
     }
-  }, [flash])
+  }, [flash, shopping])
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -176,7 +205,7 @@ export default function Layout({ children }: { children: ReactElement }) {
       {props.user && (
         <nav
           aria-label="Navigation"
-          className="fixed inset-x-0 bottom-0 isolate z-40 grid grid-cols-3 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
+          className="fixed inset-x-0 bottom-0 isolate z-40 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
         >
           {SECTIONS.map(({ route, path, label, icon: Icon, swatch }) => {
             const active = isActive(url, path)

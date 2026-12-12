@@ -26,9 +26,16 @@ export function useIngredientActions(ingredient: Ingredient) {
     router.visit({ route: 'inventory.adjust', routeParams }, { ...VISIT_OPTIONS, data: { delta } })
   }
 
+  function addToShoppingList() {
+    router.visit(
+      { route: 'shopping.store' },
+      { ...VISIT_OPTIONS, data: { name: ingredient.name, state: ingredient.state } }
+    )
+  }
+
   function destroy() {
     router.visit({ route: 'inventory.destroy', routeParams }, VISIT_OPTIONS)
   }
 
-  return { update, updateField, adjust, destroy }
+  return { update, updateField, adjust, addToShoppingList, destroy }
 }

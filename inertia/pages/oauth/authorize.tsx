@@ -20,8 +20,8 @@ export default function Authorize({ uid, clientName, redirectHost, local }: Page
       <AuthShell title={`Autoriser ${clientName} ?`}>
         <div className="flex flex-col gap-5">
           <p className="text-sm">
-            <strong>{clientName}</strong> pourra lire et modifier ton garde-manger et tes recettes
-            tant que tu ne révoques pas son accès depuis ton compte.
+            <strong>{clientName}</strong> pourra lire et modifier ton garde-manger, ta liste de
+            courses et tes recettes tant que tu ne révoques pas son accès depuis ton compte.
           </p>
           <p className="text-sm text-muted-foreground">
             Tu seras renvoyé vers{' '}

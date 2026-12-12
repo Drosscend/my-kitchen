@@ -1,14 +1,15 @@
 # Mon Garde-Manger
 
-Kitchen inventory, recipe library, shared cooking mode and an MCP server for assistants, one account per user. AdonisJS 7 with Inertia 3 and React 19, PostgreSQL through Kysely, deployed on a Dokploy VPS.
+Kitchen inventory, shopping list, recipe library, shared cooking mode and an MCP server for assistants, one account per user. AdonisJS 7 with Inertia 3 and React 19, PostgreSQL through Kysely, deployed on a Dokploy VPS.
 
 ## Features
 
 - Pantry with categories, units, fresh, frozen or dry state, batches with their own expiry date, a low stock threshold per ingredient, expiry alerts, Markdown copy for assistants.
+- Shopping list sorted by aisle, filled by what runs out or by the missing ingredients of a recipe, then stored back into the pantry.
 - Recipe library written in the app or by assistants through MCP, with ingredient mentions in the steps, timers and a unit converter.
 - Cooking mode step by step with synced timers, shared with any phone through a QR code or a six digit code.
 - Accounts with confirmed e-mail addresses and password reset by mail, or sign-in with Google.
-- MCP endpoint at `/mcp` exposing the pantry and the recipes as tools, authorized through the embedded OAuth server.
+- MCP endpoint at `/mcp` exposing the pantry, the shopping list and the recipes as tools, authorized through the embedded OAuth server.
 
 ## Requirements
 
@@ -55,7 +56,7 @@ Create a user with an already confirmed address from the command line:
 node ace create:user --name='Ada' --email='ada@example.com' --password='a-secure-password'
 ```
 
-Then replace its pantry and recipes with about a hundred sample ingredients and sixteen recipes (disabled in production):
+Then replace its pantry, shopping list and recipes with about a hundred sample ingredients, nine items and sixteen recipes (disabled in production):
 
 ```bash
 npm run db:seed -- --email=ada@example.com

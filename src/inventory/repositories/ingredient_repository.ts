@@ -16,6 +16,7 @@ const ingredientColumns = [
   'category',
   'state',
   'low_stock_threshold',
+  'last_batch_quantity',
   'created_at',
   'updated_at',
 ] as const
@@ -61,6 +62,7 @@ export class IngredientRepository {
         category: ingredient.category,
         state: ingredient.state,
         low_stock_threshold: ingredient.lowStockThreshold,
+        last_batch_quantity: ingredient.lastBatchQuantity,
         created_at: ingredient.createdAt,
         updated_at: ingredient.updatedAt,
       })
@@ -104,6 +106,7 @@ export class IngredientRepository {
         category: ingredient.category,
         state: ingredient.state,
         low_stock_threshold: ingredient.lowStockThreshold,
+        last_batch_quantity: ingredient.lastBatchQuantity,
         updated_at: ingredient.updatedAt,
       })
       .where('id', '=', ingredient.id)
@@ -153,6 +156,7 @@ export class IngredientRepository {
       name: record.name,
       ...parseCatalogValues(record),
       lowStockThreshold: record.low_stock_threshold,
+      lastBatchQuantity: record.last_batch_quantity,
       batches: batches.map((batch) => ({
         id: batch.id,
         quantity: batch.quantity,

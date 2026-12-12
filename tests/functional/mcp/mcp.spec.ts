@@ -165,6 +165,11 @@ test.group('MCP', (group) => {
       'update_ingredient_batch',
       'consume_ingredients',
       'remove_ingredient',
+      'list_shopping_items',
+      'add_shopping_items',
+      'update_shopping_item',
+      'remove_shopping_items',
+      'store_purchases',
       'list_recipes',
       'get_recipe',
       'add_recipe',
@@ -219,7 +224,10 @@ test.group('MCP', (group) => {
       arguments: { id: 'nope' },
     })
 
-    assert.containsSubset(structured(consumed), { ingredients: [{ id, quantity: 0 }] })
+    assert.containsSubset(structured(consumed), {
+      ingredients: [{ id, quantity: 0 }],
+      addedToShoppingList: ['Farine'],
+    })
     assert.include(errorText(unknown), 'Ingrédient introuvable')
   })
 
@@ -341,6 +349,67 @@ test.group('MCP', (group) => {
       ingredient: { quantity: 300, batches: [{ quantity: 300, expiresOn: tomorrow }] },
     })
     assert.containsSubset(structured(low), { ingredients: [{ id, lowStock: true }] })
+  })
+
+  test('fills the shopping list and stores what was bought', async ({ client, assert }) => {
+    const ada = await createUser('ada@example.com')
+    const token = await issueToken(client, ada)
+    await rpc(client, token, 'tools/call', { name: 'add_ingredient', arguments: FLOUR })
+
+    const added = await rpc(client, token, 'tools/call', {
+      name: 'add_shopping_items',
+      arguments: {
+        items: [
+          { name: 'farine', amount: { quantity: 1, unit: 'kg' } },
+          { name: 'Poireaux' },
+          { name: 'Éponges' },
+        ],
+      },
+    })
+    const [flour, leeks, sponges] = structured<{ added: { id: string }[] }>(added).added
+    await rpc(client, token, 'tools/call', {
+      name: 'update_shopping_item',
+      arguments: { id: leeks.id, quantity: 4, inBasket: true },
+    })
+    const listed = await rpc(client, token, 'tools/call', {
+      name: 'list_shopping_items',
+      arguments: {},
+    })
+    const undated = await rpc(client, token, 'tools/call', {
+      name: 'store_purchases',
+      arguments: { purchases: [{ id: leeks.id }] },
+    })
+    const stored = await rpc(client, token, 'tools/call', {
+      name: 'store_purchases',
+      arguments: { purchases: [{ id: flour.id }, { id: leeks.id, expiresOn: today() }] },
+    })
+    await rpc(client, token, 'tools/call', {
+      name: 'remove_shopping_items',
+      arguments: { ids: [sponges.id] },
+    })
+    const emptied = await rpc(client, token, 'tools/call', {
+      name: 'list_shopping_items',
+      arguments: {},
+    })
+
+    assert.containsSubset(structured(added), {
+      added: [{ name: 'Farine', quantity: 1000, unit: 'g' }, { name: 'Poireaux' }],
+      alreadyListed: [],
+    })
+    assert.containsSubset(structured(listed), {
+      items: [{ name: 'Poireaux', quantity: 4, aisle: 'Fruits et légumes', inBasket: true }],
+    })
+    assert.equal(
+      errorText(undated),
+      'Un produit frais demande une date de péremption, ou « Sans date » : Poireaux'
+    )
+    assert.containsSubset(structured(stored), {
+      ingredients: [
+        { name: 'Farine', quantity: 1500 },
+        { name: 'Poireaux', quantity: 4, batches: [{ expiresOn: today() }] },
+      ],
+    })
+    assert.deepEqual(structured(emptied), { items: [] })
   })
 
   test('adds, reads, replaces and deletes recipes as documents', async ({ client, assert }) => {

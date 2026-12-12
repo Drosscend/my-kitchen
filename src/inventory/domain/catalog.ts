@@ -153,7 +153,7 @@ export type IngredientUnit = keyof typeof INGREDIENT_UNITS
 export type IngredientState = keyof typeof INGREDIENT_STATES
 export type ExpiryKind = keyof typeof EXPIRY_KINDS
 
-function keysOf<TCatalog extends object>(catalog: TCatalog) {
+export function keysOf<TCatalog extends object>(catalog: TCatalog) {
   // SAFETY: The catalogs are object literals, so their runtime keys are exactly their key type.
   return Object.keys(catalog) as (keyof TCatalog)[]
 }
@@ -227,6 +227,26 @@ export function unitLabel(unit: IngredientUnit, quantity: number) {
   return quantity > 1 ? INGREDIENT_UNITS[unit].plural : INGREDIENT_UNITS[unit].label
 }
 
+const UNIT_SCALES = {
+  g: { measure: 'weight', scale: 1 },
+  kg: { measure: 'weight', scale: 1000 },
+  mL: { measure: 'volume', scale: 1 },
+  L: { measure: 'volume', scale: 1000 },
+  unit: { measure: 'count', scale: 1 },
+  piece: { measure: 'count', scale: 1 },
+  packet: { measure: 'packet', scale: 1 },
+  box: { measure: 'box', scale: 1 },
+} satisfies Record<IngredientUnit, { measure: string; scale: number }>
+
+/**
+ * Null when the units do not measure the same thing.
+ */
+export function convertQuantity(quantity: number, from: IngredientUnit, to: IngredientUnit) {
+  return UNIT_SCALES[from].measure === UNIT_SCALES[to].measure
+    ? (quantity * UNIT_SCALES[from].scale) / UNIT_SCALES[to].scale
+    : null
+}
+
 /**
  * Shape handed to the client for its select inputs.
  */
@@ -238,7 +258,7 @@ export function catalogOptions() {
       defaultState: INGREDIENT_CATEGORIES[value].defaultState,
       defaultExpiryKind: INGREDIENT_CATEGORIES[value].defaultExpiryKind,
     })),
-    units: INGREDIENT_UNIT_VALUES.map((value) => ({ value, label: INGREDIENT_UNITS[value].label })),
+    units: INGREDIENT_UNIT_VALUES.map((value) => ({ value, ...INGREDIENT_UNITS[value] })),
     states: INGREDIENT_STATE_VALUES.map((value) => ({
       value,
       label: INGREDIENT_STATES[value].label,

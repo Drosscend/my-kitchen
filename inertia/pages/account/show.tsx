@@ -630,7 +630,7 @@ export default function ShowAccount({
             </Group>
 
             <Group id="delete-account" title="Supprimer le compte" destructive>
-              <Section description="Le compte, son inventaire et ses recettes sont effacés immédiatement.">
+              <Section description="Le compte, son inventaire, sa liste de courses et ses recettes sont effacés immédiatement.">
                 <Form route="account.destroy" errorBag="delete">
                   {({ errors, processing }) => (
                     <FieldGroup className="max-w-md">

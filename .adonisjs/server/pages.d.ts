@@ -34,5 +34,6 @@ declare module '@adonisjs/inertia/types' {
     'recipes/edit': ExtractProps<(typeof import('../../inertia/pages/recipes/edit.tsx'))['default']>
     'recipes/index': ExtractProps<(typeof import('../../inertia/pages/recipes/index.tsx'))['default']>
     'recipes/show': ExtractProps<(typeof import('../../inertia/pages/recipes/show.tsx'))['default']>
+    'shopping/index': ExtractProps<(typeof import('../../inertia/pages/shopping/index.tsx'))['default']>
   }
 }

@@ -68,6 +68,42 @@ const routes = {
     tokens: [[0,"account"],[0,"expiry-warnings"]],
     types: placeholder as Registry['account.expiry_warnings.update']['types'],
   },
+  'shopping.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/shopping',
+    tokens: [[0,"shopping"]],
+    types: placeholder as Registry['shopping.index']['types'],
+  },
+  'shopping.store': {
+    methods: ["POST"],
+    pattern: '/shopping',
+    tokens: [[0,"shopping"]],
+    types: placeholder as Registry['shopping.store']['types'],
+  },
+  'shopping.purchases.store': {
+    methods: ["POST"],
+    pattern: '/shopping/purchases',
+    tokens: [[0,"shopping"],[0,"purchases"]],
+    types: placeholder as Registry['shopping.purchases.store']['types'],
+  },
+  'shopping.update': {
+    methods: ["PATCH"],
+    pattern: '/shopping/:id',
+    tokens: [[0,"shopping"],[1,"id"]],
+    types: placeholder as Registry['shopping.update']['types'],
+  },
+  'shopping.destroy': {
+    methods: ["DELETE"],
+    pattern: '/shopping/:id',
+    tokens: [[0,"shopping"],[1,"id"]],
+    types: placeholder as Registry['shopping.destroy']['types'],
+  },
+  'recipes.shopping.store': {
+    methods: ["POST"],
+    pattern: '/recipes/:id/shopping',
+    tokens: [[0,"recipes"],[1,"id"],[0,"shopping"]],
+    types: placeholder as Registry['recipes.shopping.store']['types'],
+  },
   'recipes.index': {
     methods: ["GET","HEAD"],
     pattern: '/recipes',

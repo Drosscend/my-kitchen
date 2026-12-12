@@ -1,9 +1,9 @@
 import { inject } from '@adonisjs/core'
 import { err, ok, type Result } from '#core/result'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
-import { TransactionManager } from '#shared/services/transaction_manager'
+import { StockWriter, type StockChange } from '#inventory/services/stock_writer'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
-import type { Ingredient, IngredientNotFoundError } from '#inventory/domain/ingredient'
+import type { IngredientNotFoundError } from '#inventory/domain/ingredient'
 
 export interface AdjustIngredientQuantityParams {
   userId: UserIdentifier
@@ -11,13 +11,13 @@ export interface AdjustIngredientQuantityParams {
   delta: number
 }
 
-export type AdjustIngredientQuantityResult = Result<Ingredient, IngredientNotFoundError>
+export type AdjustIngredientQuantityResult = Result<StockChange, IngredientNotFoundError>
 
 @inject()
 export class AdjustIngredientQuantity {
   constructor(
     private readonly ingredients: IngredientRepository,
-    private readonly transactions: TransactionManager
+    private readonly stock: StockWriter
   ) {}
 
   async execute(params: AdjustIngredientQuantityParams): Promise<AdjustIngredientQuantityResult> {
@@ -28,7 +28,6 @@ export class AdjustIngredientQuantity {
     }
 
     const adjusted = ingredient.adjustedBy(params.delta, new Date())
-    await this.transactions.run(() => this.ingredients.update(adjusted))
-    return ok(adjusted)
+    return ok(await this.stock.save(ingredient, adjusted))
   }
 }

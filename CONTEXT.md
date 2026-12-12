@@ -45,8 +45,31 @@ The fixed lists of categories, units, states and expiry kinds, with the perishab
 **Low stock**:
 An ingredient whose quantity is under its low stock threshold, a quantity in its unit set by the user on each ingredient. Without a threshold (zero), an ingredient is never low.
 
+**Common product**:
+A product most kitchens buy, written in the code with its usual unit, category, state and quantity. It fills in a shopping item the pantry does not know. The ones of the other category are household products, which never reach the pantry unless the user asks.
+
 **Perishable**:
 A fresh ingredient of a perishable category. Freezing suspends perishability; a dry ingredient, a can or a packet of pasta, is never perishable.
+
+## Shopping
+
+**Shopping item**:
+Something to buy: a name, a quantity, a unit, a category and a state. An item linked to an ingredient takes all but its quantity from it, and an ingredient has one item at most. "Article" in the interface.
+
+**Running out**:
+The moment an ingredient reaches zero or falls under its low stock threshold. It then joins the shopping list, with the quantity of its last purchase. An item removed from the list only comes back the next time its ingredient runs out.
+
+**Last purchase**:
+The quantity of the latest batch added to an ingredient, remembered once the batch is gone. A correction of the stock does not change it.
+
+**Aisle**:
+Where an item is found in a shop: fruits and vegetables, chilled, grocery, frozen or other. Derived from the category and the state. "Rayon" in the interface.
+
+**Basket**:
+The items ticked in the shop, still on the list until they are stored. "Panier" in the interface.
+
+**Storing the purchases**:
+Turning the basket into stock: each purchase becomes a batch of its ingredient, or a new ingredient, and leaves the list. A fresh product needs an expiry date, or the explicit choice of none. "Ranger les achats" in the interface.
 
 ## Recipes
 

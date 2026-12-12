@@ -5,6 +5,7 @@ import {
   type IngredientUnit,
 } from '#inventory/domain/catalog'
 import type { RecipeContentInput } from '#recipes/domain/recipe'
+import type { NewShoppingItem } from '#shopping/domain/shopping_item'
 
 /**
  * A batch expires `inDays` days from the seed date, or never when null.
@@ -196,6 +197,18 @@ export const SEED_INGREDIENTS: SeedIngredient[] = [
   ingredient('Amandes effilées', 'fruits', 'g', [[100, 120]], { state: 'dry' }),
   ingredient('Noix de cajou', 'fruits', 'g', [], { state: 'dry' }),
   ingredient('Pesto', 'condiments', 'g', [[190, -3]]),
+]
+
+export const SEED_SHOPPING_ITEMS: NewShoppingItem[] = [
+  { name: 'Poireaux' },
+  { name: 'Clémentines' },
+  { name: 'Jambon blanc' },
+  { name: 'Mozzarella' },
+  { name: 'Noix de cajou' },
+  { name: 'Pain de mie' },
+  { name: 'Riz arborio', amount: { quantity: 500, unit: 'g' } },
+  { name: 'Haricots verts' },
+  { name: 'Éponges' },
 ]
 
 export const SEED_RECIPES: RecipeContentInput[] = [

@@ -1,5 +1,12 @@
 import { Link } from '@adonisjs/inertia/react'
-import { BookOpenIcon, CarrotIcon, ChevronRightIcon, type LucideIcon, PlugIcon } from 'lucide-react'
+import {
+  BookOpenIcon,
+  CarrotIcon,
+  ChevronRightIcon,
+  type LucideIcon,
+  PlugIcon,
+  ShoppingBasketIcon,
+} from 'lucide-react'
 import { type ReactElement, useState } from 'react'
 import { client } from '~/client'
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
@@ -57,7 +64,7 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
     setOpen(false)
   }
 
-  function start(choice: 'ingredient' | 'recipe' | 'assistant') {
+  function start(choice: 'ingredient' | 'shopping' | 'recipe' | 'assistant') {
     trackEvent('welcome-start', { choice })
     close()
   }
@@ -83,6 +90,14 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
               start('ingredient')
               onAddIngredient()
             }}
+          />
+          <Starter
+            icon={ShoppingBasketIcon}
+            swatch="cornflower"
+            title="Faire ta liste de courses"
+            text="Tes achats remplissent l'inventaire."
+            link={<Link route="shopping.index" />}
+            onClick={() => start('shopping')}
           />
           <Starter
             icon={BookOpenIcon}

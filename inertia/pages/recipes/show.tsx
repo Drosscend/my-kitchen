@@ -6,9 +6,10 @@ import { Page } from '~/components/page'
 import { Button } from '~/components/ui/button'
 import { RecipeDetail } from '~/recipes/recipe_detail'
 import { type Recipe } from '~/recipes/types'
+import { type RecipeShoppingIngredient } from '~/shopping/types'
 import { type InertiaProps } from '~/types'
 
-type PageProps = InertiaProps<{ recipe: Recipe }>
+type PageProps = InertiaProps<{ recipe: Recipe; shopping: RecipeShoppingIngredient[] }>
 
 function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
   const router = useRouter()
@@ -27,7 +28,7 @@ function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
   )
 }
 
-export default function ShowRecipe({ recipe }: PageProps) {
+export default function ShowRecipe({ recipe, shopping }: PageProps) {
   return (
     <>
       <Head title={recipe.title} />
@@ -54,7 +55,7 @@ export default function ShowRecipe({ recipe }: PageProps) {
             <DeleteRecipeDialog id={recipe.id} title={recipe.title} />
           </div>
         </div>
-        <RecipeDetail recipe={recipe} />
+        <RecipeDetail recipe={recipe} shopping={shopping} />
       </Page>
     </>
   )

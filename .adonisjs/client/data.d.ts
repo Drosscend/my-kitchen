@@ -16,6 +16,8 @@ import type NotificationsNotificationSettingsTransformer from '#app/notification
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
 import type RecipesRecipeTransformer from '#app/recipes/transformers/recipe_transformer'
+import type ShoppingPantryProductTransformer from '#app/shopping/transformers/pantry_product_transformer'
+import type ShoppingShoppingItemTransformer from '#app/shopping/transformers/shopping_item_transformer'
 import type InertiaMiddleware from '#app/middleware/inertia_middleware'
 
 export namespace Data {
@@ -67,6 +69,16 @@ export namespace Data {
     export type Recipe = InferData<RecipesRecipeTransformer>
     export namespace Recipe {
       export type Variants = InferVariants<RecipesRecipeTransformer>
+    }
+  }
+  export namespace Shopping {
+    export type PantryProduct = InferData<ShoppingPantryProductTransformer>
+    export namespace PantryProduct {
+      export type Variants = InferVariants<ShoppingPantryProductTransformer>
+    }
+    export type ShoppingItem = InferData<ShoppingShoppingItemTransformer>
+    export namespace ShoppingItem {
+      export type Variants = InferVariants<ShoppingShoppingItemTransformer>
     }
   }
   export type SharedProps = InferSharedProps<InertiaMiddleware>

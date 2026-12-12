@@ -1,13 +1,9 @@
 import { inject } from '@adonisjs/core'
-import { err, type Result } from '#core/result'
+import { err, ok, type Result } from '#core/result'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
-import { TransactionManager } from '#shared/services/transaction_manager'
+import { StockWriter, type StockChange } from '#inventory/services/stock_writer'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
-import type {
-  BatchNotFoundError,
-  Ingredient,
-  IngredientNotFoundError,
-} from '#inventory/domain/ingredient'
+import type { BatchNotFoundError, IngredientNotFoundError } from '#inventory/domain/ingredient'
 
 export interface RemoveIngredientBatchParams {
   userId: UserIdentifier
@@ -16,13 +12,13 @@ export interface RemoveIngredientBatchParams {
 }
 
 export type RemoveIngredientBatchError = IngredientNotFoundError | BatchNotFoundError
-export type RemoveIngredientBatchResult = Result<Ingredient, RemoveIngredientBatchError>
+export type RemoveIngredientBatchResult = Result<StockChange, RemoveIngredientBatchError>
 
 @inject()
 export class RemoveIngredientBatch {
   constructor(
     private readonly ingredients: IngredientRepository,
-    private readonly transactions: TransactionManager
+    private readonly stock: StockWriter
   ) {}
 
   async execute(params: RemoveIngredientBatchParams): Promise<RemoveIngredientBatchResult> {
@@ -34,10 +30,10 @@ export class RemoveIngredientBatch {
 
     const updated = ingredient.withoutBatch(params.batchId, new Date())
 
-    if (updated.ok) {
-      await this.transactions.run(() => this.ingredients.update(updated.value))
+    if (!updated.ok) {
+      return updated
     }
 
-    return updated
+    return ok(await this.stock.save(ingredient, updated.value))
   }
 }

@@ -30,6 +30,7 @@
     "#inventory/*": "./src/inventory/*.js",
     "#recipes/*": "./src/recipes/*.js",
     "#cooking/*": "./src/cooking/*.js",
+    "#shopping/*": "./src/shopping/*.js",
     "#notifications/*": "./src/notifications/*.js",
     "#shared/*": "./src/shared/*.js",
     "#types/*": "./types/*.js",

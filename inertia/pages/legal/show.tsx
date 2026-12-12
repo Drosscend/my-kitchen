@@ -77,8 +77,8 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
               mention contraire. Toute reproduction demande son accord préalable.
             </p>
             <p>
-              L'inventaire et les recettes que tu saisis restent les tiens : ils ne servent qu'à te
-              rendre le service.
+              L'inventaire, la liste de courses et les recettes que tu saisis restent les tiens :
+              ils ne servent qu'à te rendre le service.
             </p>
           </Section>
 
@@ -170,11 +170,11 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
               </p>
             </Subsection>
 
-            <Subsection title="Inventaire et recettes">
+            <Subsection title="Inventaire, courses et recettes">
               <p>
-                Les ingrédients, leurs lots et dates de péremption, ainsi que tes recettes, sont
-                rattachés à ton compte. Personne d'autre n'y a accès, sauf ce que tu partages
-                toi-même en mode cuisine.
+                Les ingrédients, leurs lots et dates de péremption, ta liste de courses, ainsi que
+                tes recettes, sont rattachés à ton compte. Personne d'autre n'y a accès, sauf ce que
+                tu partages toi-même en mode cuisine.
               </p>
             </Subsection>
 
@@ -204,11 +204,12 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
             <Subsection title="Assistants connectés">
               <p>
                 Quand tu autorises un assistant (Claude, ChatGPT…) sur la page de consentement, il
-                peut lire et modifier ton inventaire et tes recettes en ton nom. L'application garde
-                cette autorisation, le nom de l'assistant, ses dates d'autorisation et de dernière
-                utilisation, et ses jetons sous forme hachée. Ce que l'assistant lit est ensuite
-                traité par son éditeur, selon sa propre politique de confidentialité, parfois hors
-                de l'Union européenne. Tu peux révoquer cet accès à tout moment depuis ton compte.
+                peut lire et modifier ton inventaire, ta liste de courses et tes recettes en ton
+                nom. L'application garde cette autorisation, le nom de l'assistant, ses dates
+                d'autorisation et de dernière utilisation, et ses jetons sous forme hachée. Ce que
+                l'assistant lit est ensuite traité par son éditeur, selon sa propre politique de
+                confidentialité, parfois hors de l'Union européenne. Tu peux révoquer cet accès à
+                tout moment depuis ton compte.
               </p>
             </Subsection>
 
@@ -269,8 +270,8 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
             <Subsection title="Durées de conservation">
               <ul className="list-disc space-y-1.5 pl-5">
                 <li>
-                  Compte, inventaire et recettes : tant que le compte existe. Le supprimer depuis la
-                  page compte efface tout immédiatement et définitivement.
+                  Compte, inventaire, liste de courses et recettes : tant que le compte existe. Le
+                  supprimer depuis la page compte efface tout immédiatement et définitivement.
                 </li>
                 <li>
                   Liens de confirmation d'adresse : 24 heures. Liens de réinitialisation du mot de

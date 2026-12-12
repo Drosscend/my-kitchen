@@ -19,14 +19,15 @@ import {
 import { InventoryQuery } from '#inventory/queries/inventory_query'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { Ingredient } from '#inventory/domain/ingredient'
+import type { StockChange } from '#inventory/services/stock_writer'
 import type { McpServer } from '@modelcontextprotocol/server'
 
-const category = z.enum(INGREDIENT_CATEGORY_VALUES)
-const unit = z.enum(INGREDIENT_UNIT_VALUES)
-const state = z
+export const category = z.enum(INGREDIENT_CATEGORY_VALUES)
+export const unit = z.enum(INGREDIENT_UNIT_VALUES)
+export const state = z
   .enum(INGREDIENT_STATE_VALUES)
   .describe('fresh : frais ; frozen : congelé ; dry : longue conservation, hors du réfrigérateur')
-const expiryKind = z
+export const expiryKind = z
   .enum(EXPIRY_KIND_VALUES)
   .describe("use_by : DLC, à consommer jusqu'au ; best_before : DDM, de préférence avant")
 const expiryStatus = z
@@ -34,7 +35,7 @@ const expiryStatus = z
   .describe(
     'expired : DLC dépassée ; soon : bientôt périmé ; check : DDM dépassée ; ok ; none : sans date ou congelé'
   )
-const expiresOn = z
+export const expiresOn = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/)
   .describe('Date de péremption au format AAAA-MM-JJ')
@@ -46,7 +47,7 @@ const batchOutput = z.object({
   expiryKind: expiryKind.nullable(),
 })
 
-const ingredientOutput = z.object({
+export const ingredientOutput = z.object({
   id: z.string(),
   name: z.string(),
   quantity: z.number(),
@@ -56,6 +57,14 @@ const ingredientOutput = z.object({
   lowStockThreshold: z.number(),
   batches: z.array(batchOutput),
 })
+
+const addedToShoppingList = z
+  .array(z.string())
+  .describe('Noms des ingrédients que ce changement a mis sur la liste de courses')
+
+function listedNames(changes: StockChange[]) {
+  return changes.flatMap(({ listed }) => (listed ? [listed.name] : []))
+}
 
 const ingredientListOutput = z.object({
   ingredients: z.array(
@@ -71,7 +80,7 @@ const ingredientListOutput = z.object({
   ),
 })
 
-function toOutput(ingredient: Ingredient) {
+export function toOutput(ingredient: Ingredient) {
   return {
     id: ingredient.id,
     name: ingredient.name,
@@ -89,7 +98,7 @@ function toOutput(ingredient: Ingredient) {
   }
 }
 
-const categoryHelp = INGREDIENT_CATEGORY_VALUES.map(
+export const categoryHelp = INGREDIENT_CATEGORY_VALUES.map(
   (value) => `${value} (${INGREDIENT_CATEGORIES[value].label})`
 ).join(', ')
 
@@ -175,7 +184,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
     'add_ingredient',
     {
       title: 'Ajouter un ingrédient',
-      description: `Ajoute un ingrédient au garde-manger. Pour racheter un ingrédient déjà présent, préférer add_ingredient_batch. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type par défaut de la catégorie.`,
+      description: `Ajoute un ingrédient au garde-manger. Pour racheter un ingrédient déjà présent, préférer add_ingredient_batch ; pour un article de la liste de courses, store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type par défaut de la catégorie.`,
       inputSchema: z.object({
         name: z.string().min(1).max(100),
         quantity: z.number().min(0),
@@ -211,7 +220,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
     {
       title: 'Modifier un ingrédient',
       description:
-        "Modifie un ingrédient : quantité absolue, unité, catégorie, état, seuil de stock bas ou nom. Une baisse vide d'abord les lots qui périment le plus tôt, une hausse rejoint le dernier lot ajouté. Pour retirer ce qui a été consommé, préférer consume_ingredients.",
+        "Modifie un ingrédient : quantité absolue, unité, catégorie, état, seuil de stock bas ou nom. Une baisse vide d'abord les lots qui périment le plus tôt, une hausse rejoint le dernier lot ajouté. Pour retirer ce qui a été consommé, préférer consume_ingredients. Un ingrédient qui tombe à zéro ou sous son seuil rejoint la liste de courses.",
       inputSchema: z.object({
         id: z.string(),
         name: z.string().min(1).max(100).optional(),
@@ -225,7 +234,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
           .optional()
           .describe("Stock bas sous cette quantité, dans l'unité de l'ingrédient ; 0 : jamais"),
       }),
-      outputSchema: z.object({ ingredient: ingredientOutput }),
+      outputSchema: z.object({ ingredient: ingredientOutput, addedToShoppingList }),
       annotations: {
         readOnlyHint: false,
         destructiveHint: true,
@@ -237,7 +246,10 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       const result = await updateIngredient.execute({ userId, id, changes })
 
       return result.ok
-        ? toolResult({ ingredient: toOutput(result.value) })
+        ? toolResult({
+            ingredient: toOutput(result.value.ingredient),
+            addedToShoppingList: listedNames([result.value]),
+          })
         : toolError(ingredientErrorMessages[result.error.type])
     }
   )
@@ -247,7 +259,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
     {
       title: 'Ajouter un lot',
       description:
-        'Ajoute un lot à un ingrédient existant, avec sa propre date de péremption, par exemple après des courses. Un lot de même date rejoint celui qui existe.',
+        'Ajoute un lot à un ingrédient existant, avec sa propre date de péremption, par exemple après des courses. Pour un article de la liste de courses, préférer store_purchases. Un lot de même date rejoint celui qui existe.',
       inputSchema: z.object({
         id: z.string(),
         quantity: z.number().positive().describe("Quantité du lot, dans l'unité de l'ingrédient"),
@@ -279,7 +291,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
         expiresOn: expiresOn.nullable().optional(),
         expiryKind: expiryKind.optional(),
       }),
-      outputSchema: z.object({ ingredient: ingredientOutput }),
+      outputSchema: z.object({ ingredient: ingredientOutput, addedToShoppingList }),
       annotations: {
         readOnlyHint: false,
         destructiveHint: true,
@@ -291,7 +303,10 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       const result = await updateIngredientBatch.execute({ userId, id, batchId, changes })
 
       return result.ok
-        ? toolResult({ ingredient: toOutput(result.value) })
+        ? toolResult({
+            ingredient: toOutput(result.value.ingredient),
+            addedToShoppingList: listedNames([result.value]),
+          })
         : toolError(ingredientErrorMessages[result.error.type])
     }
   )
@@ -301,7 +316,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
     {
       title: 'Consommer des ingrédients',
       description:
-        "Retire les quantités utilisées d'un ou plusieurs ingrédients, par exemple après une recette, en vidant d'abord les lots qui périment le plus tôt. Les quantités ne descendent jamais sous zéro.",
+        "Retire les quantités utilisées d'un ou plusieurs ingrédients, par exemple après une recette, en vidant d'abord les lots qui périment le plus tôt. Les quantités ne descendent jamais sous zéro. Un ingrédient qui tombe à zéro ou sous son seuil rejoint la liste de courses.",
       inputSchema: z.object({
         items: z
           .array(
@@ -315,14 +330,17 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
           )
           .min(1),
       }),
-      outputSchema: z.object({ ingredients: z.array(ingredientOutput) }),
+      outputSchema: z.object({ ingredients: z.array(ingredientOutput), addedToShoppingList }),
       annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
     },
     async (input) => {
       const result = await consumeIngredients.execute({ userId, items: input.items })
 
       return result.ok
-        ? toolResult({ ingredients: result.value.map(toOutput) })
+        ? toolResult({
+            ingredients: result.value.map(({ ingredient }) => toOutput(ingredient)),
+            addedToShoppingList: listedNames(result.value),
+          })
         : toolError(`${ingredientErrorMessages[result.error.type]} : ${result.error.id}`)
     }
   )

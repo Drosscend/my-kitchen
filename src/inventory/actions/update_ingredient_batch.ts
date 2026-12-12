@@ -1,15 +1,14 @@
 import { inject } from '@adonisjs/core'
-import { err, type Result } from '#core/result'
+import { err, ok, type Result } from '#core/result'
 import {
   validateBatch,
   type BatchChanges,
   type BatchNotFoundError,
-  type Ingredient,
   type IngredientNotFoundError,
   type InvalidIngredientError,
 } from '#inventory/domain/ingredient'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
-import { TransactionManager } from '#shared/services/transaction_manager'
+import { StockWriter, type StockChange } from '#inventory/services/stock_writer'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
 export interface UpdateIngredientBatchParams {
@@ -23,13 +22,13 @@ export type UpdateIngredientBatchError =
   | IngredientNotFoundError
   | BatchNotFoundError
   | InvalidIngredientError
-export type UpdateIngredientBatchResult = Result<Ingredient, UpdateIngredientBatchError>
+export type UpdateIngredientBatchResult = Result<StockChange, UpdateIngredientBatchError>
 
 @inject()
 export class UpdateIngredientBatch {
   constructor(
     private readonly ingredients: IngredientRepository,
-    private readonly transactions: TransactionManager
+    private readonly stock: StockWriter
   ) {}
 
   async execute(params: UpdateIngredientBatchParams): Promise<UpdateIngredientBatchResult> {
@@ -51,7 +50,6 @@ export class UpdateIngredientBatch {
       return updated
     }
 
-    await this.transactions.run(() => this.ingredients.update(updated.value))
-    return updated
+    return ok(await this.stock.save(ingredient, updated.value))
   }
 }

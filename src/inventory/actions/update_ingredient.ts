@@ -3,13 +3,12 @@ import { err, ok, type Result } from '#core/result'
 import {
   validateName,
   validateQuantity,
-  type Ingredient,
   type IngredientChanges,
   type IngredientNotFoundError,
   type InvalidIngredientError,
 } from '#inventory/domain/ingredient'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
-import { TransactionManager } from '#shared/services/transaction_manager'
+import { StockWriter, type StockChange } from '#inventory/services/stock_writer'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
 export interface UpdateIngredientParams {
@@ -19,13 +18,13 @@ export interface UpdateIngredientParams {
 }
 
 export type UpdateIngredientError = IngredientNotFoundError | InvalidIngredientError
-export type UpdateIngredientResult = Result<Ingredient, UpdateIngredientError>
+export type UpdateIngredientResult = Result<StockChange, UpdateIngredientError>
 
 @inject()
 export class UpdateIngredient {
   constructor(
     private readonly ingredients: IngredientRepository,
-    private readonly transactions: TransactionManager
+    private readonly stock: StockWriter
   ) {}
 
   async execute(params: UpdateIngredientParams): Promise<UpdateIngredientResult> {
@@ -64,7 +63,6 @@ export class UpdateIngredient {
     const now = new Date()
     const changed = ingredient.with(changes, now)
     const updated = quantity ? changed.withQuantity(quantity.value, now) : changed
-    await this.transactions.run(() => this.ingredients.update(updated))
-    return ok(updated)
+    return ok(await this.stock.save(ingredient, updated))
   }
 }
