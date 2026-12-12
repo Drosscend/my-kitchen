@@ -37,7 +37,7 @@ export default defineConfig({
     'anti-slop/no-widen-then-assert': 'error',
     'anti-slop/require-safety-comment-for-type-assertion': 'error',
     'eqeqeq': ['error', 'always'],
-    'project-style/blank-line-after-imports': 'error',
+    'import/newline-after-import': 'error',
     'project-style/blank-line-before-if': 'error',
     'project-style/no-em-dash': 'error',
     'project-style/no-typescript-private': 'error',

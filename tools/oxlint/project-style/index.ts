@@ -1,5 +1,4 @@
 import { eslintCompatPlugin } from '@oxlint/plugins'
-import { blankLineAfterImportsRule } from './rules/blank_line_after_imports.ts'
 import { blankLineBeforeIfRule } from './rules/blank_line_before_if.ts'
 import { noAppImportInCoreRule } from './rules/no_app_import_in_core.ts'
 import { noBackendImportInFrontendRule } from './rules/no_backend_import_in_frontend.ts'
@@ -18,7 +17,6 @@ import { requireLucideIconSuffixRule } from './rules/require_lucide_icon_suffix.
 const projectStylePlugin = eslintCompatPlugin({
   meta: { name: 'project-style' },
   rules: {
-    'blank-line-after-imports': blankLineAfterImportsRule,
     'blank-line-before-if': blankLineBeforeIfRule,
     'no-app-import-in-core': noAppImportInCoreRule,
     'no-backend-import-in-frontend': noBackendImportInFrontendRule,
