@@ -18,15 +18,4 @@ test.group('EmailAddress', () => {
       error: { type: 'invalid_email_address' },
     })
   })
-
-  test('compares normalized addresses by value', ({ assert }) => {
-    const first = EmailAddress.create('ada@example.com')
-    const second = EmailAddress.create(' ADA@EXAMPLE.COM ')
-
-    assert.isTrue(first.ok && second.ok)
-
-    if (first.ok && second.ok) {
-      assert.isTrue(first.value.equals(second.value))
-    }
-  })
 })

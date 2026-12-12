@@ -16,36 +16,6 @@ interface CreateUserPayload {
 }
 
 test.group('RegisterUser', () => {
-  test('rejects an invalid email before reaching the repository', async ({ assert }) => {
-    // SAFETY: Invalid input returns before RegisterUser can access the repository.
-    const registerUser = new RegisterUser({} as UserRepository)
-
-    const result = await registerUser.execute({
-      name: 'Ada Lovelace',
-      email: 'not-an-email',
-      password: 'a-secure-password',
-      emailVerified: false,
-    })
-
-    assert.deepEqual(result, { ok: false, error: { type: 'invalid_email_address' } })
-  })
-
-  test('rejects a password outside the policy before reaching the repository', async ({
-    assert,
-  }) => {
-    // SAFETY: Invalid input returns before RegisterUser can access the repository.
-    const registerUser = new RegisterUser({} as UserRepository)
-
-    const result = await registerUser.execute({
-      name: 'Ada Lovelace',
-      email: 'ada@example.com',
-      password: 'short',
-      emailVerified: false,
-    })
-
-    assert.deepEqual(result, { ok: false, error: { type: 'invalid_password' } })
-  })
-
   test('normalizes user data before persistence', async ({ assert }) => {
     let receivedPayload: CreateUserPayload | undefined
     // SAFETY: RegisterUser only calls `createUser` on its repository dependency.

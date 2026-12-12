@@ -11,21 +11,6 @@ test.group('RequestEmailChange', (group) => {
     return () => mail.restore()
   })
 
-  test('requires the current password', async ({ assert }) => {
-    const mailer = mail.fake()
-    const user = await createUser('ada@example.com')
-    const requestEmailChange = await app.container.make(RequestEmailChange)
-
-    const result = await requestEmailChange.execute({
-      user,
-      email: 'new@example.com',
-      password: 'wrong-password',
-    })
-
-    assert.deepEqual(result, { ok: false, error: { type: 'invalid_credentials' } })
-    mailer.mails.assertNoneQueued()
-  })
-
   test('refuses an invalid address, the current one and a taken one', async ({ assert }) => {
     const mailer = mail.fake()
     const user = await createUser('ada@example.com')

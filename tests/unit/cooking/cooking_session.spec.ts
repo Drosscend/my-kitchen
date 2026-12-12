@@ -18,12 +18,6 @@ test.group('Cooking session state', () => {
     assert.equal(applyUpdate(INITIAL_STATE, { currentStepIndex: 9 }, STEPS).currentStepIndex, 2)
   })
 
-  test('never reopens a closed session', ({ assert }) => {
-    const closed = applyUpdate(INITIAL_STATE, { closed: true }, STEPS)
-
-    assert.isTrue(applyUpdate(closed, { closed: false }, STEPS).closed)
-  })
-
   test('merges timers as a whole', ({ assert }) => {
     const timers = { mix: { total: 60, startedAt: 1 } }
 

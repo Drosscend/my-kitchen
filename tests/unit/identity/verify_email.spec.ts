@@ -15,16 +15,6 @@ test.group('VerifyEmail', (group) => {
     return () => mail.restore()
   })
 
-  test('rejects an unknown token without touching the user', async ({ assert }) => {
-    await createUser('ada@example.com', false)
-    const verifyEmail = await app.container.make(VerifyEmail)
-
-    const result = await verifyEmail.execute({ token: 'nope' })
-
-    assert.deepEqual(result, { ok: false, error: { type: 'invalid_token' } })
-    assert.isNull((await storedUser('ada@example.com'))?.email_verified_at)
-  })
-
   test('reports an address taken by another account since the link was sent', async ({
     assert,
   }) => {

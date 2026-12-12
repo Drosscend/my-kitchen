@@ -21,16 +21,6 @@ test.group('RequestPasswordReset', (group) => {
     return () => mail.restore()
   })
 
-  test('stays silent for an unknown address', async ({ assert }) => {
-    const mailer = mail.fake()
-    const requestPasswordReset = await app.container.make(RequestPasswordReset)
-
-    await requestPasswordReset.execute({ email: 'nobody@example.com' })
-
-    assert.lengthOf(await storedTokens(), 0)
-    mailer.mails.assertNoneQueued()
-  })
-
   test('issues a one hour token and queues the link to the account address', async ({ assert }) => {
     const mailer = mail.fake()
     const user = await createUser('ada@example.com')

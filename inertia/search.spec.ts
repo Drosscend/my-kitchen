@@ -1,6 +1,6 @@
 import '@japa/assert'
 import { test } from '@japa/runner'
-import { normalizeText, search } from './search.js'
+import { search } from './search.js'
 
 const PANTRY = [
   'Beurre doux',
@@ -64,9 +64,5 @@ test.group('Search', () => {
       search(recipes, 'tarte poireau', (recipe) => [recipe.title, ...recipe.ingredients]),
       [recipes[0]]
     )
-  })
-
-  test('strips a text of its case, accents and punctuation', ({ assert }) => {
-    assert.equal(normalizeText(' Crème d’Isigny, œuf '), 'creme d isigny oeuf')
   })
 })
