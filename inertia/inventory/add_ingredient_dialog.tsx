@@ -5,9 +5,15 @@ import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog
 import { type Catalog } from '~/inventory/catalog'
 import { IngredientForm } from '~/inventory/ingredient_form'
 
-export function AddIngredientDialog({ catalog }: { catalog: Catalog }) {
+interface AddIngredientDialogProps {
+  catalog: Catalog
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+export function AddIngredientDialog({ catalog, open, onOpenChange }: AddIngredientDialogProps) {
   return (
-    <DialogSheet>
+    <DialogSheet open={open} onOpenChange={onOpenChange}>
       <DialogTrigger
         render={
           <Button size="lg">

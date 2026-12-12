@@ -8,12 +8,18 @@ import type { HttpContext } from '@adonisjs/core/http'
 export default class InventoryController {
   constructor(private readonly inventory: InventoryQuery) {}
 
-  async render({ auth, inertia }: HttpContext) {
+  /**
+   * The browser writes the `pantry-welcome` cookie, in plain text, once the
+   * welcome dialog is closed.
+   */
+  async render({ auth, inertia, request }: HttpContext) {
     const ingredients = await this.inventory.execute(auth.getUserOrFail().getIdentifier())
 
     return inertia.render('inventory/index', {
       ingredients: IngredientTransformer.transform(ingredients),
       catalog: catalogOptions(),
+      showWelcome:
+        ingredients.length === 0 && !request.plainCookie('pantry-welcome', { encoded: false }),
     })
   }
 }

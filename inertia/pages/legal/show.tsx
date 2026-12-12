@@ -50,7 +50,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
     <>
       <Seo meta={seo} />
       <Page>
-        <PageHeader title="Mentions légales" meta="Mise à jour le 9 novembre 2026" />
+        <PageHeader title="Mentions légales" meta="Mise à jour le 12 décembre 2026" />
 
         <div className="max-w-3xl space-y-8 text-sm leading-relaxed">
           <Section title="Éditeur du site">
@@ -254,6 +254,10 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
                 <li>
                   <code>google_oauth_state</code> sécurise la connexion avec Google et disparaît à
                   ton retour sur le site ;
+                </li>
+                <li>
+                  <code>pantry-welcome</code> retient pendant un an que tu as fermé la fenêtre
+                  d'accueil ;
                 </li>
                 <li>
                   les cookies du serveur d'autorisation, sous <code>/oauth</code>, le temps

@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react'
+import { useState } from 'react'
 import { Page, PageHeader } from '~/components/page'
 import { AddIngredientDialog } from '~/inventory/add_ingredient_dialog'
 import { type Catalog, type Ingredient } from '~/inventory/catalog'
@@ -7,14 +8,20 @@ import { InventoryList } from '~/inventory/inventory_list'
 import { InventoryToolbar } from '~/inventory/inventory_toolbar'
 import { UrgentShelf } from '~/inventory/urgent_shelf'
 import { useInventoryFilter } from '~/inventory/use_inventory_filter'
+import { WelcomeDialog } from '~/inventory/welcome_dialog'
 import { plural } from '~/plural'
 import { type InertiaProps } from '~/types'
 
-type PageProps = InertiaProps<{ ingredients: Ingredient[]; catalog: Catalog }>
+type PageProps = InertiaProps<{
+  ingredients: Ingredient[]
+  catalog: Catalog
+  showWelcome: boolean
+}>
 
-export default function Inventory({ ingredients, catalog }: PageProps) {
+export default function Inventory({ ingredients, catalog, showWelcome }: PageProps) {
   const { filters, sort, filtered, hasActiveFilters, updateFilters, setSort, resetFilters } =
     useInventoryFilter(ingredients)
+  const [adding, setAdding] = useState(false)
 
   return (
     <>
@@ -30,7 +37,7 @@ export default function Inventory({ ingredients, catalog }: PageProps) {
           actions={
             <>
               <CopyPantryButton disabled={ingredients.length === 0} />
-              <AddIngredientDialog catalog={catalog} />
+              <AddIngredientDialog catalog={catalog} open={adding} onOpenChange={setAdding} />
             </>
           }
         />
@@ -38,18 +45,27 @@ export default function Inventory({ ingredients, catalog }: PageProps) {
         <UrgentShelf ingredients={ingredients} catalog={catalog} />
 
         <div className="flex flex-col gap-4">
-          <InventoryToolbar
-            ingredients={ingredients}
+          {ingredients.length > 0 && (
+            <InventoryToolbar
+              ingredients={ingredients}
+              catalog={catalog}
+              filters={filters}
+              sort={sort}
+              hasActiveFilters={hasActiveFilters}
+              onUpdateFilters={updateFilters}
+              onSort={setSort}
+              onResetFilters={resetFilters}
+            />
+          )}
+          <InventoryList
+            ingredients={filtered}
+            total={ingredients.length}
             catalog={catalog}
-            filters={filters}
-            sort={sort}
-            hasActiveFilters={hasActiveFilters}
-            onUpdateFilters={updateFilters}
-            onSort={setSort}
-            onResetFilters={resetFilters}
+            onAdd={() => setAdding(true)}
           />
-          <InventoryList ingredients={filtered} total={ingredients.length} catalog={catalog} />
         </div>
+
+        <WelcomeDialog defaultOpen={showWelcome} onAddIngredient={() => setAdding(true)} />
       </Page>
     </>
   )

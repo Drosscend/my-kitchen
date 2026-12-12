@@ -155,6 +155,23 @@ test.group('Inventory', (group) => {
     })
   })
 
+  test('welcomes an empty pantry until the browser closed the dialog', async ({ client }) => {
+    const user = await createUser('ada@example.com')
+
+    const first = await client.get('/inventory').loginAs(user).withInertia()
+    const closed = await client
+      .get('/inventory')
+      .loginAs(user)
+      .plainCookie('pantry-welcome', 'seen')
+      .withInertia()
+    await client.post('/inventory').loginAs(user).withCsrfToken().form(TOMATOES).redirects(0)
+    const filled = await client.get('/inventory').loginAs(user).withInertia()
+
+    first.assertInertiaPropsContains({ showWelcome: true })
+    closed.assertInertiaPropsContains({ showWelcome: false })
+    filled.assertInertiaPropsContains({ showWelcome: false })
+  })
+
   test('keeps a dry product out of the perishables with a best before date', async ({
     client,
     assert,

@@ -1,5 +1,6 @@
-import { PackageOpenIcon } from 'lucide-react'
-import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty'
+import { PackageOpenIcon, PlusIcon } from 'lucide-react'
+import { Button } from '~/components/ui/button'
+import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty'
 import { type Catalog, type Ingredient } from '~/inventory/catalog'
 import { InventoryRow } from '~/inventory/inventory_row'
 
@@ -7,11 +8,12 @@ interface InventoryListProps {
   ingredients: Ingredient[]
   total: number
   catalog: Catalog
+  onAdd: () => void
 }
 
 const COLUMNS = ['Nom', 'Quantité', 'Unité', 'Catégorie', 'État', 'Péremption']
 
-export function InventoryList({ ingredients, total, catalog }: InventoryListProps) {
+export function InventoryList({ ingredients, total, catalog, onAdd }: InventoryListProps) {
   if (ingredients.length === 0) {
     return (
       <Empty className="rounded-xl border bg-card">
@@ -25,6 +27,14 @@ export function InventoryList({ ingredients, total, catalog }: InventoryListProp
               : 'Aucun ingrédient ne correspond aux filtres'}
           </EmptyTitle>
         </EmptyHeader>
+        {total === 0 && (
+          <EmptyContent>
+            <Button onClick={onAdd}>
+              <PlusIcon data-icon="inline-start" />
+              Ajouter un ingrédient
+            </Button>
+          </EmptyContent>
+        )}
       </Empty>
     )
   }
