@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:26.14.0-alpine3.25 AS base
+FROM node:26.15.0-alpine3.25 AS base
 WORKDIR /app
 
 # All dependencies (build stage)
