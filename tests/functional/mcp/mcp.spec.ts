@@ -1,6 +1,7 @@
 import mail from '@adonisjs/mail/services/main'
 import { test } from '@japa/runner'
 import { today } from '#inventory/domain/expiry'
+import { addDays, formatISO, parseISO } from '#shared/dates'
 import { authorize } from '#tests/helpers/oauth'
 import { addRecipe, BREAD, storedRecipes } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
@@ -288,7 +289,7 @@ test.group('MCP', (group) => {
   test('restocks with dated batches and lists what expires soon', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const token = await issueToken(client, ada)
-    const tomorrow = new Date(Date.parse(today()) + 86_400_000).toISOString().slice(0, 10)
+    const tomorrow = formatISO(addDays(parseISO(today()), 1), { representation: 'date' })
     const milk = await rpc(client, token, 'tools/call', {
       name: 'add_ingredient',
       arguments: { name: 'Lait', quantity: 1, unit: 'L', category: 'dairy' },
@@ -320,7 +321,7 @@ test.group('MCP', (group) => {
   test('updates an ingredient and one of its batches', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const token = await issueToken(client, ada)
-    const tomorrow = new Date(Date.parse(today()) + 86_400_000).toISOString().slice(0, 10)
+    const tomorrow = formatISO(addDays(parseISO(today()), 1), { representation: 'date' })
     const added = await rpc(client, token, 'tools/call', {
       name: 'add_ingredient',
       arguments: FLOUR,

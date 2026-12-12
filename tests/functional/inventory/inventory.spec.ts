@@ -2,6 +2,7 @@ import { test } from '@japa/runner'
 import { sql } from 'kysely'
 import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog'
 import { today } from '#inventory/domain/expiry'
+import { addDays, formatISO, parseISO } from '#shared/dates'
 import { db } from '#shared/services/db'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
@@ -52,7 +53,7 @@ async function storedBatches(ingredientId: string) {
 }
 
 function inDays(days: number) {
-  return new Date(Date.parse(today()) + days * 86_400_000).toISOString().slice(0, 10)
+  return formatISO(addDays(parseISO(today()), days), { representation: 'date' })
 }
 
 test.group('Inventory', (group) => {

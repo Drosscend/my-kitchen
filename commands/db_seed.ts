@@ -11,16 +11,15 @@ import { AddIngredient } from '#inventory/actions/add_ingredient'
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch'
 import { today } from '#inventory/domain/expiry'
 import { AddRecipe } from '#recipes/actions/add_recipe'
+import { addDays, formatISO, parseISO, subDays } from '#shared/dates'
 import { db } from '#shared/services/db'
 import { AddShoppingItems } from '#shopping/actions/add_shopping_items'
 import type { CommandOptions } from '@adonisjs/core/types/ace'
 
-const DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000
-
 function expiresOn({ inDays }: SeedBatch, from: string) {
   return inDays === null
     ? null
-    : new Date(Date.parse(from) + inDays * DAY_IN_MILLISECONDS).toISOString().slice(0, 10)
+    : formatISO(addDays(parseISO(from), inDays), { representation: 'date' })
 }
 
 export default class DbSeed extends BaseCommand {
@@ -107,12 +106,12 @@ export default class DbSeed extends BaseCommand {
         throw new Error(`Invalid seed recipe ${content.title}`)
       }
 
-      const createdAt = new Date(Date.now() - index * 5 * DAY_IN_MILLISECONDS)
+      const createdAt = subDays(new Date(), index * 5)
       await db
         .updateTable('recipes')
         .set({
           created_at: createdAt,
-          updated_at: new Date(createdAt.getTime() + (index % 3) * DAY_IN_MILLISECONDS),
+          updated_at: addDays(createdAt, index % 3),
         })
         .where('id', '=', added.value.id)
         .execute()

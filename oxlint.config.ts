@@ -38,6 +38,13 @@ export default defineConfig({
     'anti-slop/require-safety-comment-for-type-assertion': 'error',
     'eqeqeq': ['error', 'always'],
     'import/newline-after-import': 'error',
+    'no-restricted-imports': [
+      'error',
+      {
+        name: 'date-fns',
+        message: 'Import it from ~/dates or #shared/dates, which set its defaults.',
+      },
+    ],
     'project-style/blank-line-before-if': 'error',
     'project-style/no-em-dash': 'error',
     'project-style/no-typescript-private': 'error',
@@ -52,6 +59,10 @@ export default defineConfig({
     'unicorn/prefer-node-protocol': 'error',
   },
   overrides: [
+    {
+      files: ['inertia/dates.ts', 'src/shared/dates.ts'],
+      rules: { 'no-restricted-imports': 'off' },
+    },
     {
       files: ['src/**/*.ts'],
       rules: { 'project-style/no-app-import-in-core': 'error' },

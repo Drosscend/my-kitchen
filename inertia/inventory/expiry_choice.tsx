@@ -8,24 +8,24 @@ import { dateIn } from '~/inventory/expiry'
 function durations(state: string) {
   if (state === 'frozen') {
     return [
-      { label: '1 mois', value: dateIn(0, 1) },
-      { label: '3 mois', value: dateIn(0, 3) },
-      { label: '6 mois', value: dateIn(0, 6) },
+      { label: '1 mois', value: dateIn({ months: 1 }) },
+      { label: '3 mois', value: dateIn({ months: 3 }) },
+      { label: '6 mois', value: dateIn({ months: 6 }) },
     ]
   }
 
   if (state === 'dry') {
     return [
-      { label: '6 mois', value: dateIn(0, 6) },
-      { label: '1 an', value: dateIn(0, 12) },
-      { label: '2 ans', value: dateIn(0, 24) },
+      { label: '6 mois', value: dateIn({ months: 6 }) },
+      { label: '1 an', value: dateIn({ years: 1 }) },
+      { label: '2 ans', value: dateIn({ years: 2 }) },
     ]
   }
 
   return [
-    { label: '3 jours', value: dateIn(3) },
-    { label: '1 semaine', value: dateIn(7) },
-    { label: '2 semaines', value: dateIn(14) },
+    { label: '3 jours', value: dateIn({ days: 3 }) },
+    { label: '1 semaine', value: dateIn({ weeks: 1 }) },
+    { label: '2 semaines', value: dateIn({ weeks: 2 }) },
   ]
 }
 

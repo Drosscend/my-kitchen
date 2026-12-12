@@ -1,4 +1,5 @@
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/types'
+import { differenceInCalendarDays, intlFormatDistance } from '../dates.js'
 
 const FRACTIONS: [number, string][] = [
   [1 / 8, '⅛'],
@@ -191,26 +192,13 @@ export function formatRecipeText(recipe: Recipe) {
   return lines.join('\n').trim()
 }
 
-const relativeDays = new Intl.RelativeTimeFormat('fr', { numeric: 'auto' })
-const DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000
-
 /**
  * "aujourd’hui", "hier", "il y a 3 jours", then weeks, months and years.
+ * Left to choose the unit, date-fns would also count hours and quarters.
  */
-export function formatSince(date: string | Date, now = new Date()) {
-  const days = Math.round((new Date(date).getTime() - now.getTime()) / DAY_IN_MILLISECONDS)
+export function formatSince(date: string, now = new Date()) {
+  const days = differenceInCalendarDays(now, date)
+  const unit = days < 7 ? 'day' : days < 31 ? 'week' : days < 366 ? 'month' : 'year'
 
-  if (days > -7) {
-    return relativeDays.format(days, 'day')
-  }
-
-  if (days > -30) {
-    return relativeDays.format(Math.round(days / 7), 'week')
-  }
-
-  if (days > -365) {
-    return relativeDays.format(Math.round(days / 30), 'month')
-  }
-
-  return relativeDays.format(Math.round(days / 365), 'year')
+  return intlFormatDistance(date, now, { locale: 'fr', unit })
 }

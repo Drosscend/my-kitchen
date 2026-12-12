@@ -1,6 +1,13 @@
 import { type Batch } from '~/inventory/catalog'
+import {
+  add,
+  differenceInCalendarDays,
+  formatISO,
+  parseISO,
+  subDays,
+  type Duration,
+} from '../dates.js'
 
-const DAY_IN_MILLISECONDS = 86_400_000
 const dateFormat = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',
   month: 'short',
@@ -19,23 +26,17 @@ const dateWithYearFormat = new Intl.DateTimeFormat('fr-FR', {
  */
 function formatExpiryDate(expiresOn: string, daysLeft: number) {
   const date = new Date(`${expiresOn}T12:00:00Z`)
-  const today = new Date(date.getTime() - daysLeft * DAY_IN_MILLISECONDS)
+  const today = subDays(date, daysLeft)
   const format = date.getUTCFullYear() === today.getUTCFullYear() ? dateFormat : dateWithYearFormat
   return format.format(date)
 }
 
-/**
- * The same day on the calendar, whatever the time zone.
- */
-export function dateIn(days: number, months = 0) {
-  const now = new Date()
-  return new Date(Date.UTC(now.getFullYear(), now.getMonth() + months, now.getDate() + days))
-    .toISOString()
-    .slice(0, 10)
+export function dateIn(duration: Duration, now = new Date()) {
+  return formatISO(add(now, duration), { representation: 'date' })
 }
 
 export function daysUntil(date: string) {
-  return (Date.parse(date) - Date.parse(dateIn(0))) / DAY_IN_MILLISECONDS
+  return differenceInCalendarDays(parseISO(date), new Date())
 }
 
 /**

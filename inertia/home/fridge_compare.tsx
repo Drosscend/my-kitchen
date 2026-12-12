@@ -1,6 +1,7 @@
 import { cn } from 'cn'
 import { ChevronsLeftRightIcon } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useState } from 'react'
+import { addDays } from '~/dates'
 import { type Ingredient } from '~/inventory/catalog'
 import { StickyNote } from '~/inventory/sticky_note'
 import { type Swatch } from '~/swatch'
@@ -12,10 +13,7 @@ declare module 'react' {
 }
 
 function inDays(days: number) {
-  const date = new Date()
-  date.setDate(date.getDate() + days)
-
-  return date.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })
+  return addDays(new Date(), days).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })
 }
 
 const notes: (Pick<

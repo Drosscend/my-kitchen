@@ -7,6 +7,7 @@ import {
   type IngredientCategory,
   type IngredientState,
 } from '#inventory/domain/catalog'
+import { differenceInCalendarDays, isValid, parseISO } from '#shared/dates'
 
 /**
  * A calendar date, `YYYY-MM-DD`, with no time nor time zone.
@@ -26,7 +27,6 @@ export interface InvalidExpiryDateError {
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
-const DAY_IN_MILLISECONDS = 86_400_000
 const URGENCY = { expired: 4, soon: 3, check: 2, ok: 1, none: 0 } satisfies Record<
   ExpiryStatus,
   number
@@ -39,9 +39,7 @@ const URGENCY = { expired: 4, soon: 3, check: 2, ok: 1, none: 0 } satisfies Reco
 const calendar = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' })
 
 export function validateExpiryDate(value: string): Result<string, InvalidExpiryDateError> {
-  const time = Date.parse(value)
-  const valid =
-    ISO_DATE.test(value) && !Number.isNaN(time) && new Date(time).toISOString().startsWith(value)
+  const valid = ISO_DATE.test(value) && isValid(parseISO(value))
   return valid ? ok(value) : err({ type: 'invalid_expiry_date' })
 }
 
@@ -50,7 +48,7 @@ export function today(at = new Date()) {
 }
 
 export function daysUntil(on: string, from: string) {
-  return Math.round((Date.parse(on) - Date.parse(from)) / DAY_IN_MILLISECONDS)
+  return differenceInCalendarDays(parseISO(on), parseISO(from))
 }
 
 /**
