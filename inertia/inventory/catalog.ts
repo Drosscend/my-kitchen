@@ -1,14 +1,3 @@
-import {
-  AppleIcon,
-  BeefIcon,
-  CarrotIcon,
-  FishIcon,
-  LeafIcon,
-  MilkIcon,
-  PackageIcon,
-  WheatIcon,
-  type LucideIcon,
-} from 'lucide-react'
 import { type Data } from '@generated/data'
 import { type Swatch } from '~/swatch'
 
@@ -24,25 +13,20 @@ export type Catalog = {
   expiryKinds: CatalogOption[]
 }
 
-export const CATEGORY_ICONS = {
-  vegetables: CarrotIcon,
-  fruits: AppleIcon,
-  meat: BeefIcon,
-  fish: FishIcon,
-  dairy: MilkIcon,
-  spices: LeafIcon,
-  starches: WheatIcon,
-  other: PackageIcon,
-} satisfies Record<Ingredient['category'], LucideIcon>
-
 export const CATEGORY_SWATCHES = {
   vegetables: 'sage',
   fruits: 'tomato',
   meat: 'tomato',
   fish: 'cornflower',
   dairy: 'cornflower',
-  spices: 'cinnamon',
+  bakery: 'cinnamon',
+  meals: 'cornflower',
   starches: 'mustard',
+  canned: 'sage',
+  condiments: 'sage',
+  spices: 'cinnamon',
+  sweets: 'mustard',
+  drinks: 'cornflower',
   other: 'neutral',
 } satisfies Record<Ingredient['category'], Swatch>
 
@@ -68,5 +52,5 @@ export function defaultState(catalog: Catalog, category: string) {
 }
 
 export function isCategory(value: string): value is Ingredient['category'] {
-  return Object.hasOwn(CATEGORY_ICONS, value)
+  return Object.hasOwn(CATEGORY_SWATCHES, value)
 }

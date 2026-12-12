@@ -53,7 +53,7 @@ export function CatalogSelect<T extends string>({
       </SelectTrigger>
       <SelectContent
         align="start"
-        className="min-w-0 rounded-lg shadow-[0_12px_24px_-12px_rgb(74_55_40/0.45)] ring-input"
+        className="w-max min-w-(--anchor-width) rounded-lg shadow-[0_12px_24px_-12px_rgb(74_55_40/0.45)] ring-input"
       >
         {allLabel && (
           <SelectItem value="all">

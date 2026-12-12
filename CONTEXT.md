@@ -22,7 +22,13 @@ An assistant a user authorized on the consent page to call the MCP endpoint in t
 ## Inventory
 
 **Ingredient**:
-An item of the pantry: a name, one of eight units, one of eight categories, a state, fresh, frozen or dry, a low stock threshold and its batches. Its quantity is the sum of its batches.
+An item of the pantry: a name, one of eight units, one of fourteen categories, a state, a low stock threshold and its batches. Its quantity is the sum of its batches.
+
+**Category**:
+What an ingredient is: a vegetable, a drink, a cooked meal. A product in a can belongs to the cans ("Conserves"), even a vegetable or a fish; fresh or frozen, it stays with its family. Eggs go with dairy.
+
+**State**:
+How an ingredient is kept: fresh, frozen or dry. Dry means kept for long outside the fridge, a can or a bottle of oil as well as pasta. "Longue conservation" in the interface.
 
 **Batch**:
 A part of the stock of an ingredient sharing one expiry date, or none. Taking from an ingredient empties the batches that expire first, undated ones last; adding to it grows the latest batch. An empty batch disappears. "Lot" in the interface.
@@ -31,7 +37,7 @@ A part of the stock of an ingredient sharing one expiry date, or none. Taking fr
 The date printed on a batch, of one of two kinds: a use by date (DLC) is a safety limit, a best before date (DDM) only a quality one. A new date takes the default kind of its category, a best before date for a dry ingredient. Dates are calendar days in the Paris time zone.
 
 **Expiring soon**:
-A batch whose use by date is past (expired), whose best before date is past (to check), or whose date falls within the warning days of its category. A batch that truly spoils, with a use by date or a perishable fresh product, warns a few days ahead; any other one, a best before date on a shelf stable product, two weeks ahead (a month for spices). A user may set their own warning days per category from the account page ("Alertes de péremption"); an unset one keeps the catalog's. An ingredient takes the status of its most urgent batch. Freezing suspends expiry.
+A batch whose use by date is past (expired), whose best before date is past (to check), or whose date falls within the warning days of its category. A batch that truly spoils, with a use by date or a perishable fresh product, warns a few days ahead; any other one, a best before date on a shelf stable product, two weeks ahead (a month for spices, cans and condiments). A user may set their own warning days per category from the account page ("Alertes de péremption"); an unset one keeps the catalog's. An ingredient takes the status of its most urgent batch. Freezing suspends expiry.
 
 **Catalog**:
 The fixed lists of categories, units, states and expiry kinds, with the perishability, the default state, the two default expiry warning days and the default expiry kind of each category. Constants of the code, never edited by users.

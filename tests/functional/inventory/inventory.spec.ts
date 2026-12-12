@@ -1,5 +1,6 @@
 import { test } from '@japa/runner'
 import { sql } from 'kysely'
+import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog'
 import { today } from '#inventory/domain/expiry'
 import { db } from '#shared/services/db'
 import { assertRedirectedTo } from '#tests/helpers/http'
@@ -200,7 +201,7 @@ test.group('Inventory', (group) => {
         {
           name: 'Thon au naturel',
           unitLabel: 'boîtes',
-          stateLabel: 'Sec',
+          stateLabel: 'Longue conservation',
           perishable: false,
           expiryStatus: 'ok',
         },
@@ -215,6 +216,25 @@ test.group('Inventory', (group) => {
         expiry_kind: 'best_before',
       },
     ])
+  })
+
+  test('stores an ingredient in every category of the catalog', async ({ client, assert }) => {
+    const user = await createUser('ada@example.com')
+
+    for (const category of INGREDIENT_CATEGORY_VALUES) {
+      await client
+        .post('/inventory')
+        .loginAs(user)
+        .withCsrfToken()
+        .form({ ...TOMATOES, name: category, category })
+        .redirects(0)
+    }
+
+    const stored = await storedIngredients(user)
+    assert.sameMembers(
+      stored.map(({ category }) => category),
+      INGREDIENT_CATEGORY_VALUES
+    )
   })
 
   test('flags an ingredient under its own threshold, never without one', async ({ client }) => {

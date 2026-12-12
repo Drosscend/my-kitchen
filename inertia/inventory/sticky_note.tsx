@@ -32,7 +32,7 @@ export function StickyNote({ ingredient, className, children, ...props }: Sticky
         <span className="line-clamp-2 leading-tight font-bold sm:text-[17px]">
           {ingredient.name}
         </span>
-        <CategoryMark category={ingredient.category} size="md" className="-mt-1" />
+        <CategoryMark category={ingredient.category} className="-mt-1 size-9" />
       </span>
       <span className="mt-auto flex items-center justify-between gap-2">
         <ExpiryStamp {...ingredient} className="-rotate-4 bg-transparent sm:h-6.5 sm:text-sm" />

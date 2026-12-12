@@ -41,12 +41,52 @@ export const INGREDIENT_CATEGORIES = {
     defaultExpiryKind: 'use_by',
   },
   dairy: {
-    label: 'Produits laitiers',
+    label: 'Produits laitiers et œufs',
     perishable: true,
     defaultState: 'fresh',
     perishableWarningDays: 3,
     shelfStableWarningDays: 14,
     defaultExpiryKind: 'use_by',
+  },
+  bakery: {
+    label: 'Boulangerie',
+    perishable: true,
+    defaultState: 'fresh',
+    perishableWarningDays: 2,
+    shelfStableWarningDays: 14,
+    defaultExpiryKind: 'best_before',
+  },
+  meals: {
+    label: 'Plats cuisinés',
+    perishable: true,
+    defaultState: 'fresh',
+    perishableWarningDays: 2,
+    shelfStableWarningDays: 14,
+    defaultExpiryKind: 'use_by',
+  },
+  starches: {
+    label: 'Féculents',
+    perishable: false,
+    defaultState: 'dry',
+    perishableWarningDays: 2,
+    shelfStableWarningDays: 14,
+    defaultExpiryKind: 'best_before',
+  },
+  canned: {
+    label: 'Conserves',
+    perishable: false,
+    defaultState: 'dry',
+    perishableWarningDays: 3,
+    shelfStableWarningDays: 30,
+    defaultExpiryKind: 'best_before',
+  },
+  condiments: {
+    label: 'Sauces et condiments',
+    perishable: false,
+    defaultState: 'dry',
+    perishableWarningDays: 3,
+    shelfStableWarningDays: 30,
+    defaultExpiryKind: 'best_before',
   },
   spices: {
     label: 'Épices',
@@ -56,11 +96,19 @@ export const INGREDIENT_CATEGORIES = {
     shelfStableWarningDays: 30,
     defaultExpiryKind: 'best_before',
   },
-  starches: {
-    label: 'Féculents',
+  sweets: {
+    label: 'Produits sucrés',
     perishable: false,
     defaultState: 'dry',
-    perishableWarningDays: 2,
+    perishableWarningDays: 3,
+    shelfStableWarningDays: 14,
+    defaultExpiryKind: 'best_before',
+  },
+  drinks: {
+    label: 'Boissons',
+    perishable: false,
+    defaultState: 'dry',
+    perishableWarningDays: 3,
     shelfStableWarningDays: 14,
     defaultExpiryKind: 'best_before',
   },
@@ -88,7 +136,7 @@ export const INGREDIENT_UNITS = {
 export const INGREDIENT_STATES = {
   fresh: { label: 'Frais' },
   frozen: { label: 'Congelé' },
-  dry: { label: 'Sec' },
+  dry: { label: 'Longue conservation' },
 } as const
 
 /**

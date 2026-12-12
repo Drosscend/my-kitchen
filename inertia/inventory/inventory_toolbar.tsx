@@ -62,7 +62,11 @@ export function InventoryToolbar({
   const selects = (
     <>
       <CatalogSelect
-        options={catalog.categories}
+        options={catalog.categories.filter(
+          ({ value }) =>
+            value === filters.category ||
+            ingredients.some((ingredient) => ingredient.category === value)
+        )}
         value={filters.category}
         icon={categoryIcon}
         allLabel="Toutes catégories"
@@ -91,7 +95,7 @@ export function InventoryToolbar({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex gap-2 sm:grid sm:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_12rem_9rem_10rem]">
+      <div className="flex gap-2 sm:grid sm:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_15.5rem_13.5rem_10rem]">
         <InputGroup className="flex-1 bg-card sm:col-span-full lg:col-span-1">
           <InputGroupAddon align="inline-start">
             <SearchIcon />

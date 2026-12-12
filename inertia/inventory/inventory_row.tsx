@@ -1,4 +1,4 @@
-import { MinusIcon, PlusIcon, SlidersHorizontalIcon, SnowflakeIcon } from 'lucide-react'
+import { MinusIcon, PlusIcon, SlidersHorizontalIcon } from 'lucide-react'
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Button } from '~/components/ui/button'
 import { Input } from '~/components/ui/input'
@@ -14,6 +14,7 @@ import { CategoryMark } from '~/inventory/category_mark'
 import { ExpiryStamp } from '~/inventory/expiry_stamp'
 import { IngredientDialog } from '~/inventory/ingredient_dialog'
 import { categoryIcon, stateIcon } from '~/inventory/option_icons'
+import { StateMark } from '~/inventory/state_mark'
 import { useIngredientActions } from '~/inventory/use_ingredient_actions'
 import { plural } from '~/plural'
 
@@ -120,26 +121,31 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
   )
 
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-3.5 py-2.75 transition-colors hover:bg-muted/60 lg:grid-cols-(--row-columns) lg:gap-x-4 lg:px-5 lg:py-1.75">
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-3.5 py-2.75 transition-colors hover:bg-muted/60 lg:grid-cols-(--row-columns) lg:px-5 lg:py-1.75 xl:gap-x-4">
       <div className="min-w-0">
         <button
           type="button"
           onClick={() => setDialogOpen(true)}
           className="flex w-full min-w-0 items-center gap-2.5 text-left lg:hidden"
         >
-          <CategoryMark category={ingredient.category} size="sm" />
+          <CategoryMark category={ingredient.category} className="size-7" />
           <span className="flex min-w-0 flex-col items-start gap-1">
             <span className="max-w-full truncate text-base font-semibold">{ingredient.name}</span>
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
               {expiry}
               {lowStock}
-              {frozen && <SnowflakeIcon className="size-3.5 text-primary" aria-label="Congelé" />}
+              {frozen && (
+                <>
+                  <StateMark state="frozen" className="size-3.5" />
+                  <span className="sr-only">Congelé</span>
+                </>
+              )}
             </span>
           </span>
         </button>
 
         <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
-          <CategoryMark category={ingredient.category} size="sm" />
+          <CategoryMark category={ingredient.category} className="size-7" />
           {editing === 'name' ? (
             <Input
               ref={(input) => input?.focus()}
@@ -229,7 +235,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
           catalog.states,
           `Modifier l'état : ${ingredient.stateLabel}`,
           <>
-            {frozen && <SnowflakeIcon className="size-3.5 text-primary" />}
+            <StateMark state={ingredient.state} className="size-4" />
             {ingredient.stateLabel}
           </>,
           stateIcon

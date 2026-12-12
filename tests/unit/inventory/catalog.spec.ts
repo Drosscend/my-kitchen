@@ -13,6 +13,12 @@ test.group('Inventory catalog', () => {
     assert.isFalse(isPerishable('dry', 'vegetables'))
   })
 
+  test('treats bread and cooked meals as perishables, unlike cans', ({ assert }) => {
+    assert.isTrue(isPerishable(defaultState('bakery'), 'bakery'))
+    assert.isTrue(isPerishable(defaultState('meals'), 'meals'))
+    assert.isFalse(isPerishable(defaultState('canned'), 'canned'))
+  })
+
   test('dates dry products with a best before date', ({ assert }) => {
     assert.equal(defaultExpiryKind('fish', 'fresh'), 'use_by')
     assert.equal(defaultExpiryKind('fish', 'dry'), 'best_before')
@@ -23,6 +29,7 @@ test.group('Inventory catalog', () => {
     assert.equal(defaultState('starches'), 'dry')
     assert.equal(defaultState('spices'), 'dry')
     assert.equal(defaultState('other'), 'dry')
+    assert.equal(defaultState('canned'), 'dry')
     assert.equal(defaultState('meat'), 'fresh')
   })
 

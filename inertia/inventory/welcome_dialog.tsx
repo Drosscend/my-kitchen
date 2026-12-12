@@ -3,7 +3,6 @@ import { BookOpenIcon, CarrotIcon, ChevronRightIcon, type LucideIcon, PlugIcon }
 import { type ReactElement, useState } from 'react'
 import { client } from '~/client'
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
-import { IconMark } from '~/components/icon_mark'
 import { Button } from '~/components/ui/button'
 import { DialogClose, DialogHeader, DialogTitle } from '~/components/ui/dialog'
 import { type Swatch } from '~/swatch'
@@ -18,7 +17,7 @@ interface StarterProps {
   onClick: () => void
 }
 
-function Starter({ icon, swatch, title, text, link, onClick }: StarterProps) {
+function Starter({ icon: Icon, swatch, title, text, link, onClick }: StarterProps) {
   return (
     <li className="py-1">
       <Button
@@ -28,7 +27,13 @@ function Starter({ icon, swatch, title, text, link, onClick }: StarterProps) {
         onClick={onClick}
         className="h-auto w-full gap-3.5 py-2.5 text-left whitespace-normal"
       >
-        <IconMark icon={icon} swatch={swatch} size="md" />
+        <span
+          aria-hidden
+          data-swatch={swatch}
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-(--swatch)/80"
+        >
+          <Icon className="size-5.5" strokeWidth={1.75} />
+        </span>
         <span className="flex flex-1 flex-col">
           <span className="text-base font-semibold">{title}</span>
           <span className="font-normal text-muted-foreground">{text}</span>

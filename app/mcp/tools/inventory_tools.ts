@@ -23,7 +23,9 @@ import type { McpServer } from '@modelcontextprotocol/server'
 
 const category = z.enum(INGREDIENT_CATEGORY_VALUES)
 const unit = z.enum(INGREDIENT_UNIT_VALUES)
-const state = z.enum(INGREDIENT_STATE_VALUES)
+const state = z
+  .enum(INGREDIENT_STATE_VALUES)
+  .describe('fresh : frais ; frozen : congelé ; dry : longue conservation, hors du réfrigérateur')
 const expiryKind = z
   .enum(EXPIRY_KIND_VALUES)
   .describe("use_by : DLC, à consommer jusqu'au ; best_before : DDM, de préférence avant")
@@ -117,7 +119,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
     'list_ingredients',
     {
       title: 'Lister le garde-manger',
-      description: `Liste les ingrédients du garde-manger avec leur quantité, leur état (frais, congelé ou sec), les alertes de stock bas et leurs lots, dans l'ordre de consommation. expiryStatus, expiresOn et daysLeft résument le lot le plus urgent. Catégories : ${categoryHelp}.`,
+      description: `Liste les ingrédients du garde-manger avec leur quantité, leur état (frais, congelé ou longue conservation), les alertes de stock bas et leurs lots, dans l'ordre de consommation. expiryStatus, expiresOn et daysLeft résument le lot le plus urgent. Catégories : ${categoryHelp}.`,
       inputSchema: z.object({
         search: z.string().optional().describe('Filtre sur le nom, insensible à la casse'),
         category: category.optional(),
@@ -170,8 +172,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
     'add_ingredient',
     {
       title: 'Ajouter un ingrédient',
-      description:
-        "Ajoute un ingrédient au garde-manger. Pour racheter un ingrédient déjà présent, préférer add_ingredient_batch. Sans state, l'ingrédient prend l'état par défaut de sa catégorie (sec pour les épices, féculents et autres, frais sinon). Sans expiryKind, une date prend le type par défaut de la catégorie.",
+      description: `Ajoute un ingrédient au garde-manger. Pour racheter un ingrédient déjà présent, préférer add_ingredient_batch. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type par défaut de la catégorie.`,
       inputSchema: z.object({
         name: z.string().min(1).max(100),
         quantity: z.number().min(0),
