@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { normalizeText } from '~/recipes/format'
 import { type RecipeSummary } from '~/recipes/types'
+import { search as searchItems } from '~/search'
 
 export type RecipeSort = 'createdAt' | 'updatedAt' | 'title' | 'duration'
 
@@ -22,22 +22,16 @@ function compare(a: RecipeSummary, b: RecipeSummary, sort: RecipeSort) {
 }
 
 /**
- * The search matches the title and the ingredient names, accents ignored.
+ * The search matches the title and the ingredient names.
  */
 export function useRecipeFilter(recipes: RecipeSummary[]) {
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState<RecipeSort>('createdAt')
-  const query = normalizeText(search.trim())
 
-  const filtered = recipes
-    .filter(
-      (recipe) =>
-        !query ||
-        [recipe.title, ...recipe.ingredientNames].some((text) =>
-          normalizeText(text).includes(query)
-        )
-    )
-    .sort((a, b) => compare(a, b, sort))
+  const filtered = searchItems(recipes, search, (recipe) => [
+    recipe.title,
+    ...recipe.ingredientNames,
+  ]).toSorted((a, b) => compare(a, b, sort))
 
   return { search, setSearch, sort, setSort, filtered }
 }

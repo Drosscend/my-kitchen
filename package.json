@@ -54,6 +54,7 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/caveat": "^5.3.0",
     "@inertiajs/react": "^3.11.0",
+    "@leeoniya/ufuzzy": "^1.0.19",
     "@modelcontextprotocol/node": "^2.1.2",
     "@modelcontextprotocol/server": "^2.4.0",
     "@paralleldrive/cuid2": "^3.3.0",

@@ -178,6 +178,26 @@ test.group('MCP', (group) => {
     )
   })
 
+  test('finds an ingredient whatever its accents and ligatures', async ({ client, assert }) => {
+    const ada = await createUser('ada@example.com')
+    const token = await issueToken(client, ada)
+    await rpc(client, token, 'tools/call', {
+      name: 'add_ingredient',
+      arguments: { ...FLOUR, name: 'Œufs' },
+    })
+    await rpc(client, token, 'tools/call', { name: 'add_ingredient', arguments: FLOUR })
+
+    const listed = await rpc(client, token, 'tools/call', {
+      name: 'list_ingredients',
+      arguments: { search: 'oeuf' },
+    })
+
+    assert.deepEqual(
+      structured<{ ingredients: { name: string }[] }>(listed).ingredients.map((item) => item.name),
+      ['Œufs']
+    )
+  })
+
   test('consumes ingredients and reports business errors as tool errors', async ({
     client,
     assert,

@@ -1,5 +1,5 @@
-import { normalizeText } from '~/recipes/format'
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/types'
+import { normalizeText } from '~/search'
 
 export interface RecipeDraft {
   title: string
@@ -74,14 +74,8 @@ export function toPayload(draft: RecipeDraft) {
   }
 }
 
-function slugify(value: string) {
-  return normalizeText(value)
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
 function uniqueRef(name: string, taken: string[]) {
-  const base = slugify(name).slice(0, 80) || 'ingredient'
+  const base = normalizeText(name).replaceAll(' ', '-').slice(0, 80) || 'ingredient'
   let ref = base
 
   for (let suffix = 2; taken.includes(ref); suffix++) {

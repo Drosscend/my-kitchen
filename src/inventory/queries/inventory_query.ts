@@ -93,7 +93,7 @@ function expiresWithin(item: IngredientView, days: number) {
 /**
  * The pantry of one user, with the stock and expiry rules already applied
  * so the client only filters and sorts. The search matches the name
- * literally, case insensitively. Batches come in consumption order.
+ * literally, whatever its case and accents. Batches come in consumption order.
  */
 @inject()
 export class InventoryQuery {
@@ -112,7 +112,9 @@ export class InventoryQuery {
       .where('user_id', '=', userId.toString())
 
     if (search) {
-      query = query.where('name', 'ilike', `%${escapeLikePattern(search)}%`)
+      query = query.where(
+        sql<boolean>`unaccent(name) ilike unaccent(${`%${escapeLikePattern(search)}%`})`
+      )
     }
 
     if (filters.category) {

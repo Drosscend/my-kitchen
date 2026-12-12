@@ -121,7 +121,10 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       title: 'Lister le garde-manger',
       description: `Liste les ingrédients du garde-manger avec leur quantité, leur état (frais, congelé ou longue conservation), les alertes de stock bas et leurs lots, dans l'ordre de consommation. expiryStatus, expiresOn et daysLeft résument le lot le plus urgent. Catégories : ${categoryHelp}.`,
       inputSchema: z.object({
-        search: z.string().optional().describe('Filtre sur le nom, insensible à la casse'),
+        search: z
+          .string()
+          .optional()
+          .describe('Filtre sur le nom, insensible à la casse et aux accents'),
         category: category.optional(),
         state: state.optional(),
         lowStockOnly: z.boolean().optional().describe('Ne garder que les ingrédients en stock bas'),

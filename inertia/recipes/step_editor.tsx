@@ -28,6 +28,7 @@ import { createContext, use, useImperativeHandle, useState, type Ref } from 'rea
 import { Button } from '~/components/ui/button'
 import { formatIngredient } from '~/recipes/format'
 import { type RecipeIngredient, type RecipeStep } from '~/recipes/types'
+import { search } from '~/search'
 
 /**
  * Mentions and the suggestion menu read the ingredients from here, so a
@@ -51,17 +52,12 @@ interface MentionMenuHandle {
   onKeyDown: (props: SuggestionKeyDownProps) => boolean
 }
 
-function matching(ingredients: RecipeIngredient[], query: string) {
-  const needle = query.toLowerCase()
-  return ingredients.filter((ingredient) => ingredient.name.toLowerCase().includes(needle))
-}
-
 function MentionMenu({
   query,
   command,
   ref,
 }: SuggestionProps<RecipeIngredient, { id: string }> & { ref?: Ref<MentionMenuHandle> }) {
-  const items = matching(use(RecipeIngredientsContext), query)
+  const items = search(use(RecipeIngredientsContext), query, (ingredient) => [ingredient.name])
   const [selected, setSelected] = useState(0)
   const active = Math.min(selected, items.length - 1)
 
