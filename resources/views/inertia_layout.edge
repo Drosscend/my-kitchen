@@ -18,7 +18,7 @@
     @end
 
     @if(umamiScriptUrl && umamiWebsiteId && request.url() !== '/cook/demo')
-      <script defer src="{{ umamiScriptUrl }}" data-website-id="{{ umamiWebsiteId }}"></script>
+      <script defer src="{{ umamiScriptUrl }}" data-website-id="{{ umamiWebsiteId }}" data-performance="true"></script>
     @end
 
     @viteReactRefresh()
