@@ -2,7 +2,7 @@ import { Head } from '@inertiajs/react'
 import { useState } from 'react'
 import { Page, PageHeader } from '~/components/page'
 import { AddIngredientDialog } from '~/inventory/add_ingredient_dialog'
-import { type Catalog, type Ingredient } from '~/inventory/catalog'
+import { type Catalog, type CommonProduct, type Ingredient } from '~/inventory/catalog'
 import { CopyPantryButton } from '~/inventory/copy_pantry_button'
 import { InventoryList } from '~/inventory/inventory_list'
 import { InventoryToolbar } from '~/inventory/inventory_toolbar'
@@ -15,10 +15,16 @@ import { type InertiaProps } from '~/types'
 type PageProps = InertiaProps<{
   ingredients: Ingredient[]
   catalog: Catalog
+  commonProducts: CommonProduct[]
   showWelcome: boolean
 }>
 
-export default function Inventory({ ingredients, catalog, showWelcome }: PageProps) {
+export default function Inventory({
+  ingredients,
+  catalog,
+  commonProducts,
+  showWelcome,
+}: PageProps) {
   const { filters, sort, filtered, hasActiveFilters, updateFilters, setSort, resetFilters } =
     useInventoryFilter(ingredients)
   const [adding, setAdding] = useState(false)
@@ -37,7 +43,13 @@ export default function Inventory({ ingredients, catalog, showWelcome }: PagePro
           actions={
             <>
               <CopyPantryButton disabled={ingredients.length === 0} />
-              <AddIngredientDialog catalog={catalog} open={adding} onOpenChange={setAdding} />
+              <AddIngredientDialog
+                ingredients={ingredients}
+                catalog={catalog}
+                commonProducts={commonProducts}
+                open={adding}
+                onOpenChange={setAdding}
+              />
             </>
           }
         />

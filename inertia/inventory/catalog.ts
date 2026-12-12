@@ -13,6 +13,16 @@ export type Catalog = {
   expiryKinds: CatalogOption[]
 }
 
+export type CommonProduct = {
+  name: string
+  aliases: string[]
+  category: Ingredient['category']
+  state: Ingredient['state']
+  quantity: number
+  unit: Ingredient['unit']
+  expiryKind: Batch['expiryKind']
+}
+
 export const CATEGORY_SWATCHES = {
   vegetables: 'sage',
   fruits: 'tomato',

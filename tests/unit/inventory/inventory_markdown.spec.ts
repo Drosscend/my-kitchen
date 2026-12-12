@@ -15,6 +15,7 @@ function view(overrides: Partial<IngredientView>): IngredientView {
     stateLabel: 'Frais',
     lowStockThreshold: 0,
     lowStock: false,
+    lastBatchQuantity: null,
     perishable: true,
     batches: [],
     expiryStatus: 'none',

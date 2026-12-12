@@ -34,7 +34,7 @@ How an ingredient is kept: fresh, frozen or dry. Dry means kept for long outside
 A part of the stock of an ingredient sharing one expiry date, or none. Taking from an ingredient empties the batches that expire first, undated ones last; adding to it grows the latest batch. An empty batch disappears. "Lot" in the interface.
 
 **Expiry date**:
-The date printed on a batch, of one of two kinds: a use by date (DLC) is a safety limit, a best before date (DDM) only a quality one. A new date takes the default kind of its category, a best before date for a dry ingredient. Dates are calendar days in the Paris time zone.
+The date printed on a batch, or the end of a duration chosen when adding it, of one of two kinds: a use by date (DLC) is a safety limit, a best before date (DDM) only a quality one. A new date takes the default kind of its category, a best before date for a dry ingredient. Dates are calendar days in the Paris time zone.
 
 **Expiring soon**:
 A batch whose use by date is past (expired), whose best before date is past (to check), or whose date falls within the warning days of its category. A batch that truly spoils, with a use by date or a perishable fresh product, warns a few days ahead; any other one, a best before date on a shelf stable product, two weeks ahead (a month for spices, cans and condiments). A user may set their own warning days per category from the account page ("Alertes de péremption"); an unset one keeps the catalog's. An ingredient takes the status of its most urgent batch. Freezing suspends expiry.
@@ -46,7 +46,7 @@ The fixed lists of categories, units, states and expiry kinds, with the perishab
 An ingredient whose quantity is under its low stock threshold, a quantity in its unit set by the user on each ingredient. Without a threshold (zero), an ingredient is never low.
 
 **Common product**:
-A product most kitchens buy, written in the code with its usual unit, category, state and quantity. It fills in a shopping item the pantry does not know. The ones of the other category are household products, which never reach the pantry unless the user asks.
+A product most kitchens buy, written in the code with its usual unit, category, state and quantity. It fills in the form that adds an ingredient, and a shopping item the pantry does not know. The ones of the other category are household products, which never reach the pantry unless the user asks.
 
 **Perishable**:
 A fresh ingredient of a perishable category. Freezing suspends perishability; a dry ingredient, a can or a packet of pasta, is never perishable.

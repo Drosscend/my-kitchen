@@ -184,7 +184,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
     'add_ingredient',
     {
       title: 'Ajouter un ingrédient',
-      description: `Ajoute un ingrédient au garde-manger. Pour racheter un ingrédient déjà présent, préférer add_ingredient_batch ; pour un article de la liste de courses, store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type par défaut de la catégorie.`,
+      description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité comme nouveau lot, sans doublon. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type par défaut de la catégorie.`,
       inputSchema: z.object({
         name: z.string().min(1).max(100),
         quantity: z.number().min(0),

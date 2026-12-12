@@ -51,6 +51,7 @@ export interface IngredientView {
   stateLabel: string
   lowStockThreshold: number
   lowStock: boolean
+  lastBatchQuantity: number | null
   perishable: boolean
   batches: BatchView[]
   expiryStatus: ExpiryStatus
@@ -108,7 +109,16 @@ export class InventoryQuery {
     const { expiringWithinDays } = filters
     let query = database
       .selectFrom('ingredients')
-      .select(['id', 'name', 'unit', 'category', 'state', 'low_stock_threshold', 'updated_at'])
+      .select([
+        'id',
+        'name',
+        'unit',
+        'category',
+        'state',
+        'low_stock_threshold',
+        'last_batch_quantity',
+        'updated_at',
+      ])
       .where('user_id', '=', userId.toString())
 
     if (search) {
@@ -183,6 +193,7 @@ export class InventoryQuery {
           stateLabel: INGREDIENT_STATES[state].label,
           lowStockThreshold: record.low_stock_threshold,
           lowStock: quantity < record.low_stock_threshold,
+          lastBatchQuantity: record.last_batch_quantity,
           perishable: isPerishable(state, category),
           batches,
           expiryStatus: urgent?.expiryStatus ?? 'none',

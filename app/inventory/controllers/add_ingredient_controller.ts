@@ -7,7 +7,11 @@ import type { HttpContext } from '@adonisjs/core/http'
 
 @inject()
 export default class AddIngredientController {
-  static readonly validator = vine.create({ ...ingredientFields, ...expiryFields })
+  static readonly validator = vine.create({
+    ...ingredientFields,
+    quantity: vine.number().positive(),
+    ...expiryFields,
+  })
 
   constructor(private readonly addIngredient: AddIngredient) {}
 
@@ -16,6 +20,7 @@ export default class AddIngredientController {
     const result = await this.addIngredient.execute({
       userId: auth.getUserOrFail().getIdentifier(),
       ...params,
+      lowStockThreshold: 0,
     })
 
     if (result.ok) {

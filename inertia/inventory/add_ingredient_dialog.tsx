@@ -1,17 +1,28 @@
 import { PlusIcon } from 'lucide-react'
+import { useRef } from 'react'
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Button } from '~/components/ui/button'
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
-import { type Catalog } from '~/inventory/catalog'
+import { type Catalog, type CommonProduct, type Ingredient } from '~/inventory/catalog'
 import { IngredientForm } from '~/inventory/ingredient_form'
 
 interface AddIngredientDialogProps {
+  ingredients: Ingredient[]
   catalog: Catalog
+  commonProducts: CommonProduct[]
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-export function AddIngredientDialog({ catalog, open, onOpenChange }: AddIngredientDialogProps) {
+export function AddIngredientDialog({
+  ingredients,
+  catalog,
+  commonProducts,
+  open,
+  onOpenChange,
+}: AddIngredientDialogProps) {
+  const nameInput = useRef<HTMLInputElement>(null)
+
   return (
     <DialogSheet open={open} onOpenChange={onOpenChange}>
       <DialogTrigger
@@ -22,11 +33,19 @@ export function AddIngredientDialog({ catalog, open, onOpenChange }: AddIngredie
           </Button>
         }
       />
-      <DialogSheetContent className="sm:max-w-lg">
+      <DialogSheetContent
+        initialFocus={() => !matchMedia('(pointer: fine)').matches || nameInput.current}
+        className="sm:max-w-lg"
+      >
         <DialogHeader>
-          <DialogTitle className="text-xl font-extrabold">Ajouter un ingrédient</DialogTitle>
+          <DialogTitle className="text-xl font-extrabold">Ajouter au garde-manger</DialogTitle>
         </DialogHeader>
-        <IngredientForm catalog={catalog} />
+        <IngredientForm
+          ingredients={ingredients}
+          catalog={catalog}
+          commonProducts={commonProducts}
+          nameInput={nameInput}
+        />
       </DialogSheetContent>
     </DialogSheet>
   )

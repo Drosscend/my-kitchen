@@ -14,7 +14,6 @@ const TOMATOES = {
   unit: 'g',
   category: 'vegetables',
   state: 'fresh',
-  lowStockThreshold: 0,
 }
 
 const YOGURTS = {
@@ -23,7 +22,6 @@ const YOGURTS = {
   unit: 'piece',
   category: 'dairy',
   state: 'fresh',
-  lowStockThreshold: 0,
 }
 
 async function storedIngredients(user: User) {
@@ -96,6 +94,50 @@ test.group('Inventory', (group) => {
     assert.lengthOf(await storedIngredients(user), 0)
   })
 
+  test('restocks the product already there, in the same state', async ({ client, assert }) => {
+    const user = await createUser('ada@example.com')
+    const butter = {
+      name: 'Beurre doux',
+      quantity: 250,
+      unit: 'g',
+      category: 'dairy',
+      state: 'fresh',
+      expiresOn: inDays(7),
+    }
+    for (const product of [
+      butter,
+      { ...butter, name: 'beurre  Doux', quantity: 0.5, unit: 'kg', expiresOn: inDays(14) },
+      { ...butter, state: 'frozen' },
+      { ...butter, quantity: 2, unit: 'packet' },
+    ]) {
+      await client.post('/inventory').loginAs(user).withCsrfToken().form(product).redirects(0)
+    }
+
+    const page = await client.get('/inventory').loginAs(user).withInertia()
+
+    const stored = await storedIngredients(user)
+    assert.sameDeepMembers(
+      stored.map(({ name, quantity, unit, state }) => ({ name, quantity, unit, state })),
+      [
+        { name: 'Beurre doux', quantity: 750, unit: 'g', state: 'fresh' },
+        { name: 'Beurre doux', quantity: 250, unit: 'g', state: 'frozen' },
+        { name: 'Beurre doux', quantity: 2, unit: 'packet', state: 'fresh' },
+      ]
+    )
+    const fresh = stored.find(({ quantity }) => quantity === 750)
+    assert.deepEqual(
+      (await storedBatches(fresh?.id ?? '')).map(({ quantity, expiresOn }) => [
+        quantity,
+        expiresOn,
+      ]),
+      [
+        [250, inDays(7)],
+        [500, inDays(14)],
+      ]
+    )
+    page.assertInertiaPropsContains({ commonProducts: [{ name: 'Ail', category: 'vegetables' }] })
+  })
+
   test('never touches another account', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
@@ -141,7 +183,6 @@ test.group('Inventory', (group) => {
         unit: 'piece',
         category: 'meat',
         state: 'frozen',
-        lowStockThreshold: 6,
       })
       .redirects(0)
 
@@ -150,7 +191,7 @@ test.group('Inventory', (group) => {
     page.assertInertiaComponent('inventory/index')
     page.assertInertiaPropsContains({
       ingredients: [
-        { name: 'Boulettes', unitLabel: 'pièces', lowStock: true, perishable: false },
+        { name: 'Boulettes', unitLabel: 'pièces', lowStock: false, perishable: false },
         { name: 'Tomates cerises', unitLabel: 'g', lowStock: false, perishable: true },
       ],
     })
@@ -188,7 +229,6 @@ test.group('Inventory', (group) => {
         unit: 'box',
         category: 'fish',
         state: 'dry',
-        lowStockThreshold: 1,
         expiresOn: inDays(400),
       })
       .redirects(0)

@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core'
 import { err, ok, type Result } from '#core/result'
+import { convertQuantity } from '#inventory/domain/catalog'
 import { validateExpiryDate } from '#inventory/domain/expiry'
 import {
   Ingredient,
@@ -8,6 +9,8 @@ import {
   type InvalidIngredientError,
 } from '#inventory/domain/ingredient'
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier'
+import { findProduct } from '#inventory/domain/pantry_product'
+import { PantryProductsQuery } from '#inventory/queries/pantry_products_query'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
@@ -33,13 +36,16 @@ export interface AddIngredientParams {
 export type AddIngredientResult = Result<Ingredient, InvalidIngredientError>
 
 /**
- * The quantity becomes the first batch, with the expiry date if any; an
+ * The quantity becomes a batch, with the expiry date if any. A product the
+ * pantry already keeps in that state gets it, and only a new one, or one
+ * counted in a unit that does not convert, becomes another ingredient; an
  * empty ingredient starts with no batch.
  */
 @inject()
 export class AddIngredient {
   constructor(
     private readonly ingredients: IngredientRepository,
+    private readonly pantryProducts: PantryProductsQuery,
     private readonly transactions: TransactionManager
   ) {}
 
@@ -69,28 +75,43 @@ export class AddIngredient {
     }
 
     const now = new Date()
-    const empty = Ingredient.create({
-      id: IngredientIdentifier.generate(),
-      userId: params.userId,
-      name: name.value,
-      unit: params.unit,
-      category: params.category,
-      state: params.state,
-      lowStockThreshold: lowStockThreshold.value,
-      lastBatchQuantity: null,
-      batches: [],
-      createdAt: now,
-      updatedAt: now,
-    })
+    const known = await this.#findKnown(params, name.value)
     const ingredient =
-      quantity.value > 0
-        ? empty.withBatch(
-            { quantity: quantity.value, expiresOn: expiresOn.value, expiryKind: params.expiryKind },
-            now
-          )
-        : empty
+      known ??
+      Ingredient.create({
+        id: IngredientIdentifier.generate(),
+        userId: params.userId,
+        name: name.value,
+        unit: params.unit,
+        category: params.category,
+        state: params.state,
+        lowStockThreshold: lowStockThreshold.value,
+        lastBatchQuantity: null,
+        batches: [],
+        createdAt: now,
+        updatedAt: now,
+      })
+    const converted = convertQuantity(quantity.value, params.unit, ingredient.unit)
+    const stocked = converted
+      ? ingredient.withBatch(
+          { quantity: converted, expiresOn: expiresOn.value, expiryKind: params.expiryKind },
+          now
+        )
+      : ingredient
 
-    await this.transactions.run(() => this.ingredients.insert(ingredient))
-    return ok(ingredient)
+    await this.transactions.run(() =>
+      known ? this.ingredients.update(stocked) : this.ingredients.insert(stocked)
+    )
+    return ok(stocked)
+  }
+
+  async #findKnown({ userId, unit, state }: AddIngredientParams, name: string) {
+    const products = await this.pantryProducts.execute(userId)
+    const product = findProduct(
+      products.filter((candidate) => convertQuantity(1, unit, candidate.unit) !== null),
+      name,
+      state
+    )
+    return product ? this.ingredients.findForUser(userId, product.id) : null
   }
 }

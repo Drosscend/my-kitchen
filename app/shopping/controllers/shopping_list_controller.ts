@@ -20,9 +20,7 @@ export default class ShoppingListController {
     return inertia.render('shopping/index', {
       items: ShoppingItemTransformer.transform(await this.shoppingList.execute(userId)),
       pantry: PantryProductTransformer.transform(await this.pantryProducts.execute(userId)),
-      commonProducts: inertia.once(() =>
-        COMMON_PRODUCTS.map(({ name, category, state }) => ({ name, category, state }))
-      ),
+      commonProducts: inertia.once(() => COMMON_PRODUCTS),
       catalog: catalogOptions(),
     })
   }

@@ -1,11 +1,12 @@
 import { useRouter } from '@adonisjs/inertia/react'
-import { CalendarIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '~/components/ui/button'
 import { FieldError } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
 import { defaultState, type Catalog } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
+import { daysUntil } from '~/inventory/expiry'
+import { ExpiryChoice } from '~/inventory/expiry_choice'
 import { ExpiryStamp } from '~/inventory/expiry_stamp'
 import { categoryIcon } from '~/inventory/option_icons'
 import { plural } from '~/plural'
@@ -25,22 +26,9 @@ interface Purchase {
   expiresOn: string | null | undefined
 }
 
-/**
- * The same day on the calendar, whatever the time zone.
- */
-function inDays(days: number) {
-  const now = new Date()
-  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + days))
-    .toISOString()
-    .slice(0, 10)
-}
-
-function daysUntil(date: string) {
-  return (Date.parse(date) - Date.parse(inDays(0))) / 86_400_000
-}
-
 interface PurchaseRowProps {
   purchase: Purchase
+  state: string
   undated: boolean
   open: boolean
   invalid: boolean
@@ -51,6 +39,7 @@ interface PurchaseRowProps {
 
 function PurchaseRow({
   purchase,
+  state,
   undated,
   open,
   invalid,
@@ -60,7 +49,6 @@ function PurchaseRow({
 }: PurchaseRowProps) {
   const { item, kept, quantity, unit, category, expiresOn } = purchase
   const [editing, setEditing] = useState(false)
-  const [picking, setPicking] = useState(false)
 
   return (
     <li
@@ -140,55 +128,11 @@ function PurchaseRow({
         </div>
       )}
       {open && (
-        <div role="group" aria-label={`Péremption : ${item.name}`} className="flex gap-1">
-          {[
-            { label: '3 jours', value: inDays(3) },
-            { label: '1 semaine', value: inDays(7) },
-            { label: '2 semaines', value: inDays(14) },
-          ].map(({ label, value }) => (
-            <Button
-              key={label}
-              variant="outline"
-              size="lg"
-              aria-pressed={expiresOn === value}
-              onClick={() => onChange({ expiresOn: value })}
-              className="flex-auto rounded-full border-input bg-card px-1.5 text-xs font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:px-3 sm:text-[13px]"
-            >
-              {label}
-            </Button>
-          ))}
-          <Button
-            variant="outline"
-            size="lg"
-            aria-label="Date exacte"
-            aria-expanded={picking}
-            onClick={() => setPicking(!picking)}
-            className="flex-auto rounded-full border-input bg-card px-1.5 sm:px-3"
-          >
-            <CalendarIcon />
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            aria-pressed={expiresOn === null}
-            onClick={() => onChange({ expiresOn: null })}
-            className="flex-auto rounded-full border-input bg-card px-1.5 text-xs font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:px-3 sm:text-[13px]"
-          >
-            Sans date
-          </Button>
-        </div>
-      )}
-      {open && picking && (
-        <Input
-          type="date"
-          aria-label="Date exacte"
-          defaultValue={expiresOn ?? ''}
-          onChange={(event) => {
-            // A year typed on a keyboard goes through 0002, 0020 and 0202.
-            if (event.target.value > '2000') {
-              onChange({ expiresOn: event.target.value })
-            }
-          }}
+        <ExpiryChoice
+          label={`Péremption : ${item.name}`}
+          state={state}
+          expiresOn={expiresOn}
+          onChange={(date) => onChange({ expiresOn: date })}
         />
       )}
       {invalid && <FieldError>Choisis une date, ou « Sans date »</FieldError>}
@@ -225,9 +169,12 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
   const [storing, setStoring] = useState(false)
   const kept = purchases.filter((purchase) => purchase.kept)
 
-  function isUndated({ item, kept, category, expiresOn }: Purchase) {
-    const state = category === item.category ? item.state : defaultState(catalog, category)
-    return kept && state === 'fresh' && expiresOn === undefined
+  function stateOf({ item, category }: Purchase) {
+    return category === item.category ? item.state : defaultState(catalog, category)
+  }
+
+  function isUndated(purchase: Purchase) {
+    return purchase.kept && stateOf(purchase) === 'fresh' && purchase.expiresOn === undefined
   }
 
   function change(id: string, changes: Partial<Purchase>) {
@@ -282,6 +229,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
           <PurchaseRow
             key={purchase.item.id}
             purchase={purchase}
+            state={stateOf(purchase)}
             undated={isUndated(purchase)}
             open={purchase.kept && openId === purchase.item.id}
             invalid={submitted && openId === purchase.item.id && isUndated(purchase)}

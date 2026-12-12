@@ -35,7 +35,9 @@ export function CatalogSelect<T extends string>({
   onOpenChange,
 }: CatalogSelectProps<T>) {
   const label =
-    value === 'all' ? allLabel : (options.find((option) => option.value === value)?.label ?? value)
+    value === 'all'
+      ? allLabel
+      : (options.find((option) => option.value === value)?.label ?? 'Choisir')
 
   return (
     <Select

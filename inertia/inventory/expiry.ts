@@ -25,6 +25,20 @@ function formatExpiryDate(expiresOn: string, daysLeft: number) {
 }
 
 /**
+ * The same day on the calendar, whatever the time zone.
+ */
+export function dateIn(days: number, months = 0) {
+  const now = new Date()
+  return new Date(Date.UTC(now.getFullYear(), now.getMonth() + months, now.getDate() + days))
+    .toISOString()
+    .slice(0, 10)
+}
+
+export function daysUntil(date: string) {
+  return (Date.parse(date) - Date.parse(dateIn(0))) / DAY_IN_MILLISECONDS
+}
+
+/**
  * What a row says about its most urgent batch.
  */
 export function expiryLabel({
