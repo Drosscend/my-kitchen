@@ -1,5 +1,5 @@
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/types'
-import { normalizeText } from '~/search'
+import { normalizeText } from '../search.js'
 
 export interface RecipeDraft {
   title: string
@@ -112,7 +112,7 @@ export function parseIngredient(text: string, taken: string[]): RecipeIngredient
   if (amount !== null) {
     const words = rest.split(/\s+/)
 
-    for (let length = Math.min(3, words.length - 1); length > 0; length--) {
+    for (let length = Math.min(3, words.length); length > 0; length--) {
       const candidate = unitFrom(words.slice(0, length).join(' '))
 
       if (candidate) {
@@ -120,7 +120,7 @@ export function parseIngredient(text: string, taken: string[]): RecipeIngredient
         rest = words
           .slice(length)
           .join(' ')
-          .replace(/^(de |d’|d')/i, '')
+          .replace(/^(de( |$)|d’|d')/i, '')
         break
       }
     }
