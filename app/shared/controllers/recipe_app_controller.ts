@@ -9,7 +9,7 @@ export default class RecipeAppController {
     return inertia.render('features/recipes', {
       seo: seo(
         '/recipe-app',
-        'Application de recettes gratuite, avec mode cuisine partagé',
+        'Application gratuite pour ranger ses recettes et cuisiner',
         'Range tes recettes dans une application gratuite : recherche par ingrédient, étapes avec leurs quantités, minuteurs et mode cuisine sur plusieurs écrans.'
       ),
     })

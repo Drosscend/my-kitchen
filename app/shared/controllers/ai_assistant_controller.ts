@@ -11,7 +11,7 @@ export default class AiAssistantController {
       mcpUrl: mcpResourceUrl,
       seo: seo(
         '/ai-assistant',
-        'Ton garde-manger et tes recettes dans Claude ou ChatGPT',
+        'Connecteur Claude et ChatGPT pour ton frigo et tes recettes',
         'Relie ton garde-manger à Claude ou à ChatGPT : ajoute tes courses d’une photo, demande une recette avec ce qui périme et laisse l’assistant mettre le stock à jour.'
       ),
     })

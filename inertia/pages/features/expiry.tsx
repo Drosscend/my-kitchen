@@ -14,7 +14,7 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
       <section className="page-width grid grid-cols-1 items-center gap-10 pt-8 pb-16 sm:pt-12 lg:grid-cols-2 lg:gap-16 lg:pb-24">
         <div className="flex flex-col gap-6">
           <h1 className="text-5xl leading-[0.98] sm:text-6xl">
-            Suis les dates de péremption de ton frigo et de tes placards.
+            L'application qui suit les dates de péremption de ton frigo et de tes placards.
           </h1>
           <p className="max-w-xl text-lg text-pretty text-muted-foreground sm:text-xl">
             Tu notes chaque produit avec sa quantité et la date imprimée sur le paquet. Mon

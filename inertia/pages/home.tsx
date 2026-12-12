@@ -20,6 +20,14 @@ export default function Home({ mcpUrl, seo }: PageProps) {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          'name': 'Mon Garde-Manger',
+          'url': seo.canonical,
+        }}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
           '@type': 'WebApplication',
           'name': 'Mon Garde-Manger',
           'url': seo.canonical,

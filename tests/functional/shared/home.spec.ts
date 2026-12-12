@@ -24,10 +24,11 @@ test.group('Home page', (group) => {
     const html = response.text()
     assert.include(
       html,
-      '<title data-inertia>Application garde-manger et recettes avec Claude ou ChatGPT · Mon Garde-Manger</title>'
+      '<title data-inertia>Application d’inventaire garde-manger et recettes, avec Claude · Mon Garde-Manger</title>'
     )
     assert.include(html, '<link rel="canonical" href="http://localhost:3333/"')
     assert.include(html, '<meta property="og:image" content="http://localhost:3333/og.png"')
+    assert.include(html, '"@type":"WebSite"')
     assert.include(html, '"@type":"FAQPage"')
     assert.include(html, 'Ton garde-manger et tes recettes, dans une seule application.')
     assert.notInclude(html, 'noindex')
@@ -39,7 +40,10 @@ test.group('Home page', (group) => {
   }) => {
     const pages = [
       ['/recipe-app', 'Une application pour ranger tes recettes et les cuisiner.'],
-      ['/expiry-dates', 'Suis les dates de péremption de ton frigo et de tes placards.'],
+      [
+        '/expiry-dates',
+        'application qui suit les dates de péremption de ton frigo et de tes placards.',
+      ],
       ['/ai-assistant', 'Ton garde-manger dans Claude et ChatGPT.'],
     ]
 
