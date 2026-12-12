@@ -44,6 +44,7 @@ test.group('Home page', (group) => {
         '/expiry-dates',
         'application qui suit les dates de péremption de ton frigo et de tes placards.',
       ],
+      ['/shopping-list', 'Une liste de courses qui connaît ton garde-manger.'],
       ['/ai-assistant', 'Ton garde-manger dans Claude et ChatGPT.'],
     ]
 
@@ -81,6 +82,7 @@ test.group('Home page', (group) => {
     assert.include(sitemap.text(), '<loc>http://localhost:3333/legal</loc>')
     assert.include(sitemap.text(), '<loc>http://localhost:3333/recipe-app</loc>')
     assert.include(sitemap.text(), '<loc>http://localhost:3333/expiry-dates</loc>')
+    assert.include(sitemap.text(), '<loc>http://localhost:3333/shopping-list</loc>')
     assert.include(sitemap.text(), '<loc>http://localhost:3333/ai-assistant</loc>')
   })
 

@@ -48,8 +48,14 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
                 <strong>Après le repas</strong>, il retire du stock ce que le plat a utilisé.
               </Point>
               <Point swatch="sage">
-                <strong>Avant de faire les courses</strong>, il prépare ta liste à partir du stock
-                bas et des recettes que tu veux faire.
+                <strong>Avant de faire les courses</strong>, il remplit{' '}
+                <Link
+                  route="features.shopping"
+                  className="font-medium text-primary hover:underline"
+                >
+                  ta liste de courses
+                </Link>{' '}
+                à partir du stock bas et des recettes que tu veux faire.
               </Point>
               <Point swatch="cinnamon">
                 <strong>Depuis un lien ou la photo d'un livre</strong>, il écrit la recette et la
@@ -62,11 +68,12 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
             </ul>
           </div>
           <div className="flex flex-col gap-5">
-            <h2 className="text-4xl sm:text-5xl">Douze actions, sur ton compte seulement.</h2>
+            <h2 className="text-4xl sm:text-5xl">Dix-sept actions, sur ton compte seulement.</h2>
             <p className="text-lg text-muted-foreground">
-              L'assistant peut lire l'inventaire et les recettes, ajouter, modifier ou retirer un
-              ingrédient et ses paquets, retirer du stock ce qu'un plat a utilisé, et enregistrer,
-              modifier ou supprimer une recette. Il ne fait rien d'autre et ne voit que ton compte.
+              L'assistant peut lire l'inventaire, la liste de courses et les recettes, ajouter,
+              modifier ou retirer un ingrédient et ses paquets, retirer du stock ce qu'un plat a
+              utilisé, remplir la liste de courses et ranger les achats, et enregistrer, modifier ou
+              supprimer une recette. Il ne fait rien d'autre et ne voit que ton compte.
             </p>
             <ul className="flex flex-col gap-3.5">
               <Point swatch="tomato">

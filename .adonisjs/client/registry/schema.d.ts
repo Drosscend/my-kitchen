@@ -489,6 +489,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
     }
   }
+  'features.shopping': {
+    methods: ["GET","HEAD"]
+    pattern: '/shopping-list'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
+    }
+  }
   'features.assistant': {
     methods: ["GET","HEAD"]
     pattern: '/ai-assistant'

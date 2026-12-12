@@ -230,6 +230,12 @@ const routes = {
     tokens: [[0,"expiry-dates"]],
     types: placeholder as Registry['features.expiry']['types'],
   },
+  'features.shopping': {
+    methods: ["GET","HEAD"],
+    pattern: '/shopping-list',
+    tokens: [[0,"shopping-list"]],
+    types: placeholder as Registry['features.shopping']['types'],
+  },
   'features.assistant': {
     methods: ["GET","HEAD"],
     pattern: '/ai-assistant',

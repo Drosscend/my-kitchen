@@ -194,6 +194,9 @@ export default function Layout({ children }: { children: ReactElement }) {
               <Link route="features.expiry" className="hover:text-foreground hover:underline">
                 Dates de péremption
               </Link>
+              <Link route="features.shopping" className="hover:text-foreground hover:underline">
+                Liste de courses
+              </Link>
               <Link route="features.assistant" className="hover:text-foreground hover:underline">
                 Assistant IA
               </Link>

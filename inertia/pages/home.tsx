@@ -85,7 +85,14 @@ export default function Home({ mcpUrl, seo }: PageProps) {
                 g, le stock se vide dans l'ordre des dates.
               </Point>
               <Point swatch="sage">
-                <strong>Un seuil de stock bas</strong> te signale ce qu'il faut racheter.
+                <strong>Un produit terminé</strong> s'ajoute à ta{' '}
+                <Link
+                  route="features.shopping"
+                  className="font-medium text-primary hover:underline"
+                >
+                  liste de courses
+                </Link>
+                .
               </Point>
             </ul>
             <Link

@@ -68,7 +68,11 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
               quand tu le sors du congélateur.
             </Point>
             <Point swatch="cinnamon">
-              <strong>Un seuil de stock bas</strong> te signale ce qu'il faut racheter.
+              <strong>Un seuil de stock bas</strong> ajoute le produit à ta{' '}
+              <Link route="features.shopping" className="font-medium text-primary hover:underline">
+                liste de courses
+              </Link>
+              .
             </Point>
           </ul>
         </div>

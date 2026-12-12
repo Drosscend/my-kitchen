@@ -13,6 +13,7 @@ export default class SitemapController {
 <url><loc>${new URL('/', appUrl).href}</loc></url>
 <url><loc>${new URL('/recipe-app', appUrl).href}</loc></url>
 <url><loc>${new URL('/expiry-dates', appUrl).href}</loc></url>
+<url><loc>${new URL('/shopping-list', appUrl).href}</loc></url>
 <url><loc>${new URL('/ai-assistant', appUrl).href}</loc></url>
 <url><loc>${new URL('/legal', appUrl).href}</loc></url>
 </urlset>

@@ -74,6 +74,7 @@ export const controllers = {
     Liveness: () => import('#app/shared/controllers/liveness_controller'),
     RecipeApp: () => import('#app/shared/controllers/recipe_app_controller'),
     Robots: () => import('#app/shared/controllers/robots_controller'),
+    ShoppingList: () => import('#app/shared/controllers/shopping_list_controller'),
     Sitemap: () => import('#app/shared/controllers/sitemap_controller'),
   },
   shopping: {
