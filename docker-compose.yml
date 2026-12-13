@@ -59,7 +59,7 @@ services:
       - VAPID_PRIVATE_KEY=${VAPID_PRIVATE_KEY}
 
   db:
-    image: postgres:17.12-alpine3.24
+    image: postgres:17.12-alpine3.25
     restart: always
     networks:
       - internal

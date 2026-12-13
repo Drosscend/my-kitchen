@@ -78,7 +78,7 @@
     "edge.js": "^6.5.2",
     "kysely": "^0.29.9",
     "kysely-postgres-js": "^5.1.0",
-    "lucide-react": "^1.90.0",
+    "lucide-react": "^1.91.0",
     "oidc-provider": "^9.16.1",
     "postgres": "^4.3.0",
     "qrcode.react": "^4.2.0",
