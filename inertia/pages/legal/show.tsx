@@ -50,7 +50,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
     <>
       <Seo meta={seo} />
       <Page>
-        <PageHeader title="Mentions légales" meta="Mise à jour le 12 décembre 2026" />
+        <PageHeader title="Mentions légales" meta="Mise à jour le 13 décembre 2026" />
 
         <div className="max-w-3xl space-y-8 text-sm leading-relaxed">
           <Section title="Éditeur du site">
@@ -294,8 +294,8 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
                 <Link route="account.show" className="font-medium text-primary hover:underline">
                   Mon compte
                 </Link>
-                , copier ton inventaire au format Markdown depuis l'inventaire. Pour le reste, écris
-                à <Contact />.
+                , copier ton inventaire au format Markdown depuis l'inventaire, sur ordinateur. Pour
+                le reste, écris à <Contact />.
               </p>
               <p>
                 Tu peux aussi adresser une réclamation à la{' '}

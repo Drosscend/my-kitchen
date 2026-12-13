@@ -15,6 +15,12 @@ async function fetchMarkdown() {
 
 export function CopyPantryButton({ disabled }: { disabled: boolean }) {
   return (
-    <CopyButton text={fetchMarkdown} label="Copier pour une IA" size="lg" disabled={disabled} />
+    <CopyButton
+      text={fetchMarkdown}
+      label="Copier mon garde-manger"
+      size="lg"
+      disabled={disabled}
+      className="max-md:hidden"
+    />
   )
 }
