@@ -34,6 +34,7 @@ import {
 import { ProductField } from '~/inventory/product_field'
 import { VISIT_OPTIONS } from '~/inventory/use_ingredient_actions'
 import { formatAmount } from '~/recipes/format'
+import { usesTouch } from '~/touch'
 
 interface Draft {
   name: string
@@ -60,23 +61,8 @@ const EMPTY_DRAFT: Draft = {
 }
 
 /**
- * On a touch screen, the on-screen keyboard docks the sheet higher: whenever it
- * goes down, everything in the sheet drops under the finger.
- */
-function usesTouch() {
-  return !matchMedia('(pointer: fine)').matches
-}
-
-/**
- * Keeps the focus, hence the keyboard, where it is while a button is pressed.
- */
-function keepFocus(event: MouseEvent) {
-  event.preventDefault()
-}
-
-/**
- * On a touch screen, the keyboard key closes the keyboard rather than submitting:
- * the date is still to be chosen below.
+ * On a touch screen, the keyboard key only puts the keyboard away: the rest
+ * of the form is picked by touch.
  */
 function closeKeyboardOnEnter(event: KeyboardEvent<HTMLInputElement>) {
   if (event.key === 'Enter' && usesTouch()) {
@@ -151,8 +137,8 @@ export function IngredientForm({
   function adopt(next: Product) {
     flushSync(() => setDraft(draftOf(next)))
 
-    // On a touch screen, the keyboard goes down with the pick, while the eyes are on
-    // the product, rather than at the next press, under the finger.
+    // The keyboard goes down with the pick, while the eyes are on the product,
+    // rather than at the next press, when the sheet would drop under the finger.
     if (usesTouch()) {
       nameInput.current?.blur()
     } else if (next.category !== '') {
@@ -178,6 +164,14 @@ export function IngredientForm({
       } else {
         changeProduct(next, { editing: !product.ingredient })
       }
+    }
+  }
+
+  function keepQuantityFocus(event: MouseEvent) {
+    // A typed quantity nudged with a button keeps its keyboard, hence the sheet, in place.
+    // Pressed while naming, the button still blurs the name, which recognizes the product.
+    if (document.activeElement === quantityInput.current) {
+      event.preventDefault()
     }
   }
 
@@ -375,7 +369,7 @@ export function IngredientForm({
                     size="icon-sm"
                     aria-label="Diminuer la quantité"
                     disabled={Number(quantity) <= pack}
-                    onMouseDown={keepFocus}
+                    onMouseDown={keepQuantityFocus}
                     onClick={() => changeQuantity(-pack)}
                     className="rounded-full bg-muted"
                   >
@@ -384,7 +378,7 @@ export function IngredientForm({
                   <InputGroupButton
                     size="icon-sm"
                     aria-label="Augmenter la quantité"
-                    onMouseDown={keepFocus}
+                    onMouseDown={keepQuantityFocus}
                     onClick={() => changeQuantity(pack)}
                     className="rounded-full bg-muted"
                   >
