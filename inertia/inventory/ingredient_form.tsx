@@ -1,7 +1,7 @@
 import { Form } from '@adonisjs/inertia/react'
 import { type Page } from '@inertiajs/core'
 import { CheckIcon, MinusIcon, PlusIcon } from 'lucide-react'
-import { type RefObject, useRef, useState } from 'react'
+import { type KeyboardEvent, type MouseEvent, type RefObject, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Button } from '~/components/ui/button'
 import { Field, FieldError, FieldLabel, FieldTitle } from '~/components/ui/field'
@@ -57,6 +57,32 @@ const EMPTY_DRAFT: Draft = {
   expiresOn: undefined,
   editing: false,
   missing: null,
+}
+
+/**
+ * On a touch screen, the on-screen keyboard docks the sheet higher: whenever it
+ * goes down, everything in the sheet drops under the finger.
+ */
+function usesTouch() {
+  return !matchMedia('(pointer: fine)').matches
+}
+
+/**
+ * Keeps the focus, hence the keyboard, where it is while a button is pressed.
+ */
+function keepFocus(event: MouseEvent) {
+  event.preventDefault()
+}
+
+/**
+ * On a touch screen, the keyboard key closes the keyboard rather than submitting:
+ * the date is still to be chosen below.
+ */
+function closeKeyboardOnEnter(event: KeyboardEvent<HTMLInputElement>) {
+  if (event.key === 'Enter' && usesTouch()) {
+    event.preventDefault()
+    event.currentTarget.blur()
+  }
 }
 
 function draftOf(product: Product): Draft {
@@ -125,7 +151,11 @@ export function IngredientForm({
   function adopt(next: Product) {
     flushSync(() => setDraft(draftOf(next)))
 
-    if (next.category !== '') {
+    // On a touch screen, the keyboard goes down with the pick, while the eyes are on
+    // the product, rather than at the next press, under the finger.
+    if (usesTouch()) {
+      nameInput.current?.blur()
+    } else if (next.category !== '') {
       quantityInput.current?.select()
     }
   }
@@ -314,11 +344,13 @@ export function IngredientForm({
                   ref={quantityInput}
                   type="number"
                   inputMode="decimal"
+                  enterKeyHint="done"
                   min={0}
                   step="any"
                   required={product !== null}
                   value={quantity}
                   onFocus={(event) => event.target.select()}
+                  onKeyDown={closeKeyboardOnEnter}
                   onChange={(event) => change({ quantity: event.target.value })}
                   aria-invalid={Boolean(errors.quantity)}
                   className="tabular-nums"
@@ -343,6 +375,7 @@ export function IngredientForm({
                     size="icon-sm"
                     aria-label="Diminuer la quantité"
                     disabled={Number(quantity) <= pack}
+                    onMouseDown={keepFocus}
                     onClick={() => changeQuantity(-pack)}
                     className="rounded-full bg-muted"
                   >
@@ -351,6 +384,7 @@ export function IngredientForm({
                   <InputGroupButton
                     size="icon-sm"
                     aria-label="Augmenter la quantité"
+                    onMouseDown={keepFocus}
                     onClick={() => changeQuantity(pack)}
                     className="rounded-full bg-muted"
                   >
