@@ -5,6 +5,7 @@ import { Button } from '~/components/ui/button'
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
 import { type Catalog, type CommonProduct, type Ingredient } from '~/inventory/catalog'
 import { IngredientForm } from '~/inventory/ingredient_form'
+import { usesTouch } from '~/touch'
 
 interface AddIngredientDialogProps {
   ingredients: Ingredient[]
@@ -37,7 +38,7 @@ export function AddIngredientDialog({
         }
       />
       <DialogSheetContent
-        initialFocus={() => !matchMedia('(pointer: fine)').matches || nameInput.current}
+        initialFocus={() => usesTouch() || nameInput.current}
         className="sm:max-w-lg"
       >
         <DialogHeader>

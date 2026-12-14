@@ -1,7 +1,7 @@
 import { Form } from '@adonisjs/inertia/react'
 import { type Page } from '@inertiajs/core'
 import { CheckIcon, MinusIcon, PlusIcon } from 'lucide-react'
-import { type RefObject, useRef, useState } from 'react'
+import { type KeyboardEvent, type MouseEvent, type RefObject, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Button } from '~/components/ui/button'
 import { Field, FieldError, FieldLabel, FieldTitle } from '~/components/ui/field'
@@ -34,6 +34,7 @@ import {
 import { ProductField } from '~/inventory/product_field'
 import { VISIT_OPTIONS } from '~/inventory/use_ingredient_actions'
 import { formatAmount } from '~/recipes/format'
+import { usesTouch } from '~/touch'
 
 interface Draft {
   name: string
@@ -57,6 +58,17 @@ const EMPTY_DRAFT: Draft = {
   expiresOn: undefined,
   editing: false,
   missing: null,
+}
+
+/**
+ * On a touch screen, the keyboard key only puts the keyboard away: the rest
+ * of the form is picked by touch.
+ */
+function closeKeyboardOnEnter(event: KeyboardEvent<HTMLInputElement>) {
+  if (event.key === 'Enter' && usesTouch()) {
+    event.preventDefault()
+    event.currentTarget.blur()
+  }
 }
 
 function draftOf(product: Product): Draft {
@@ -125,7 +137,11 @@ export function IngredientForm({
   function adopt(next: Product) {
     flushSync(() => setDraft(draftOf(next)))
 
-    if (next.category !== '') {
+    // The keyboard goes down with the pick, while the eyes are on the product,
+    // rather than at the next press, when the sheet would drop under the finger.
+    if (usesTouch()) {
+      nameInput.current?.blur()
+    } else if (next.category !== '') {
       quantityInput.current?.select()
     }
   }
@@ -148,6 +164,14 @@ export function IngredientForm({
       } else {
         changeProduct(next, { editing: !product.ingredient })
       }
+    }
+  }
+
+  function keepQuantityFocus(event: MouseEvent) {
+    // A typed quantity nudged with a button keeps its keyboard, hence the sheet, in place.
+    // Pressed while naming, the button still blurs the name, which recognizes the product.
+    if (document.activeElement === quantityInput.current) {
+      event.preventDefault()
     }
   }
 
@@ -314,11 +338,13 @@ export function IngredientForm({
                   ref={quantityInput}
                   type="number"
                   inputMode="decimal"
+                  enterKeyHint="done"
                   min={0}
                   step="any"
                   required={product !== null}
                   value={quantity}
                   onFocus={(event) => event.target.select()}
+                  onKeyDown={closeKeyboardOnEnter}
                   onChange={(event) => change({ quantity: event.target.value })}
                   aria-invalid={Boolean(errors.quantity)}
                   className="tabular-nums"
@@ -343,6 +369,7 @@ export function IngredientForm({
                     size="icon-sm"
                     aria-label="Diminuer la quantité"
                     disabled={Number(quantity) <= pack}
+                    onMouseDown={keepQuantityFocus}
                     onClick={() => changeQuantity(-pack)}
                     className="rounded-full bg-muted"
                   >
@@ -351,6 +378,7 @@ export function IngredientForm({
                   <InputGroupButton
                     size="icon-sm"
                     aria-label="Augmenter la quantité"
+                    onMouseDown={keepQuantityFocus}
                     onClick={() => changeQuantity(pack)}
                     className="rounded-full bg-muted"
                   >
