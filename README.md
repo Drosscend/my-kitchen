@@ -79,7 +79,7 @@ Add `https://<domain>/mcp` as a server in the client, without any header: it dis
 
 The account page lists the connected assistants and revokes their access. The authorization server lives under `/oauth`: discovery at `/.well-known/oauth-authorization-server`, protected resource metadata at `/.well-known/oauth-protected-resource/mcp`, clients identified by a metadata document or registered dynamically, PKCE required, rotating refresh tokens.
 
-Tools: `list_ingredients`, `add_ingredient`, `update_ingredient`, `add_ingredient_batch`, `update_ingredient_batch`, `consume_ingredients`, `remove_ingredient`, `list_recipes`, `get_recipe`, `add_recipe`, `update_recipe`, `delete_recipe`. Recipes are JSON documents with `title`, `description`, `baseServings`, `ingredients` with `id`, `name`, `amount`, `unit`, `steps` with `id`, `title`, `content` mentioning ingredients as `{id}` and the step timer as `{timer}`, `timerSeconds`, and `notes`.
+Tools: `list_ingredients`, `add_ingredient`, `update_ingredient`, `add_ingredient_batch`, `update_ingredient_batch`, `consume_ingredients`, `remove_ingredient`, `list_shopping_items`, `add_shopping_items`, `update_shopping_item`, `remove_shopping_items`, `store_purchases`, `list_recipes`, `get_recipe`, `add_recipe`, `update_recipe`, `delete_recipe`. Recipes are JSON documents with `title`, `description`, `baseServings`, `ingredients` with `id`, `name`, `amount`, `unit`, `steps` with `id`, `title`, `content` mentioning ingredients as `{id}` and the step timer as `{timer}`, `timerSeconds`, and `notes`.
 
 ## Deployment
 
@@ -89,5 +89,6 @@ Tools: `list_ingredients`, `add_ingredient`, `update_ingredient`, `add_ingredien
 
 - [Agent instructions](AGENTS.md): repository-wide rules and verification commands.
 - [Domain glossary](CONTEXT.md): canonical language of the capabilities.
-- [Application architecture](docs/architecture/application.md): dependency direction, controllers, Actions, Queries, domain modeling, Results, and transactions.
+- [Application architecture](docs/architecture/application.md): controllers, Actions, Queries, persistence and Results.
+- [Code quality](docs/code-quality.md): comments, names, duplication and where logic goes.
 - [Decision records](docs/adr): the choices behind the structure.
