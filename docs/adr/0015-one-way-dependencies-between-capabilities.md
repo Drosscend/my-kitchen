@@ -10,3 +10,7 @@ cooking -> recipes -> inventory -> identity
 ```
 
 A capability may call the Actions and Queries of a capability below it and use its domain types, never its repositories, and never one above it. Adding a recipe to the shopping list belongs to `recipes`, which reads the recipe and asks the pantry to list what is missing, so that recipes can later read and use the pantry without a cycle. `src/core`, `src/shared`, `utils/` and `types/` sit under every capability.
+
+`identity` announces account changes through the `account:alert` event, which `notifications` listens to: an import would point upward.
+
+Two reads of `notifications` cross into the tables below it, inside a single query where calling a Query would load whole accounts or pantries: the digest recipients read `users`, and the notices of batches that no longer exist are found against `ingredient_batches`. Writes never cross.

@@ -2,10 +2,9 @@ import { inject } from '@adonisjs/core'
 import logger from '@adonisjs/core/services/logger'
 import { err, ok, type Result } from '#core/result'
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository'
-import { PushSender } from '#notifications/services/push_sender'
+import { PushSender, type PushMessage } from '#notifications/services/push_sender'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { PushDeviceNotFoundError } from '#notifications/actions/remove_push_device'
-import type { PushMessage } from '#notifications/domain/push_message'
 
 interface PushDeviceGoneError {
   type: 'push_device_gone'

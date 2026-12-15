@@ -1,10 +1,5 @@
 import { test } from '@japa/runner'
-import {
-  applyUpdate,
-  generateSessionCode,
-  INITIAL_STATE,
-  SESSION_CODE_PATTERN,
-} from '#cooking/domain/cooking_session'
+import { applyUpdate, INITIAL_STATE } from '#cooking/domain/cooking_session'
 
 const STEPS = [
   { ref: 'mix', title: null, content: 'Mélanger', timerSeconds: 60 },
@@ -35,11 +30,5 @@ test.group('Cooking session state', () => {
     )
 
     assert.deepEqual(Object.keys(state.activeTimers), ['mix'])
-  })
-
-  test('draws six digit codes', ({ assert }) => {
-    for (let draw = 0; draw < 20; draw++) {
-      assert.match(generateSessionCode(), SESSION_CODE_PATTERN)
-    }
   })
 })

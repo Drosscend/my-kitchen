@@ -2,6 +2,9 @@ import { errors } from 'oidc-provider'
 import { LOOPBACK_HOSTS, oauthProvider } from '#app/oauth/provider'
 import type { HttpContext } from '@adonisjs/core/http'
 
+export const EXPIRED_AUTHORIZATION_MESSAGE =
+  "La demande de connexion a expiré : relance-la depuis l'assistant"
+
 /**
  * Loads the authorization request the provider parked behind its
  * interaction cookie. Null when the cookie is missing, expired, or

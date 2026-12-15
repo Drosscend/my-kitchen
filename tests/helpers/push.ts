@@ -1,12 +1,11 @@
 import app from '@adonisjs/core/services/app'
-import { PushSender, type PushTarget } from '#notifications/services/push_sender'
-import type { PushMessage } from '#notifications/domain/push_message'
+import { PushSender, type PushMessage, type PushTarget } from '#notifications/services/push_sender'
 
 /**
  * Records the messages instead of calling push services. An endpoint
  * listed in `gone` answers like a device that unsubscribed.
  */
-export class FakePushSender extends PushSender {
+class FakePushSender extends PushSender {
   readonly sent: { endpoint: string; message: PushMessage }[] = []
   readonly gone = new Set<string>()
 

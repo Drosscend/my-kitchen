@@ -7,15 +7,11 @@ import { SendExpiryDigests } from '#notifications/actions/send_expiry_digests'
 import { UpdateNotificationSettings } from '#notifications/actions/update_notification_settings'
 import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail'
 import { db } from '#shared/services/db'
+import { inDays } from '#tests/helpers/dates'
 import { fakePushSender, restorePushSender } from '#tests/helpers/push'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
-import { addDays, formatISO, parseISO, today } from '#utils/dates'
 import type { User } from '#identity/domain/user'
-
-function inDays(days: number) {
-  return formatISO(addDays(parseISO(today()), days), { representation: 'date' })
-}
 
 async function addIngredient(user: User, params: Partial<AddIngredientParams>) {
   const addIngredient = await app.container.make(AddIngredient)

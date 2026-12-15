@@ -63,3 +63,33 @@ export function recognizeName<TItem extends { name: string; aliases: string[] }>
       .toSorted((a, b) => b.name.length - a.name.length)[0]
   )
 }
+
+const FRACTIONS: [number, string][] = [
+  [1 / 8, '⅛'],
+  [1 / 4, '¼'],
+  [1 / 3, '⅓'],
+  [3 / 8, '⅜'],
+  [1 / 2, '½'],
+  [5 / 8, '⅝'],
+  [2 / 3, '⅔'],
+  [3 / 4, '¾'],
+  [7 / 8, '⅞'],
+]
+
+export function formatAmount(value: number) {
+  if (Number.isInteger(value)) {
+    return String(value)
+  }
+
+  const whole = Math.floor(value)
+  const fraction = FRACTIONS.find(([ratio]) => Math.abs(value - whole - ratio) < 0.01)
+
+  if (fraction) {
+    return `${whole || ''}${fraction[1]}`
+  }
+
+  return value.toLocaleString('fr-FR', {
+    maximumFractionDigits: value < 10 ? 1 : 0,
+    useGrouping: false,
+  })
+}

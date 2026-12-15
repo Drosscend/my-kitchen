@@ -2,9 +2,8 @@ import { inject } from '@adonisjs/core'
 import logger from '@adonisjs/core/services/logger'
 import { NotificationSettingsQuery } from '#notifications/queries/notification_settings_query'
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository'
-import { PushSender } from '#notifications/services/push_sender'
+import { PushSender, type PushMessage } from '#notifications/services/push_sender'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
-import type { PushMessage } from '#notifications/domain/push_message'
 
 export interface NotifyDevicesParams {
   userId: UserIdentifier

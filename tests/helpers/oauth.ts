@@ -77,7 +77,7 @@ export async function registerClient(client: ApiClient, name = 'Claude') {
   return body.client_id
 }
 
-export function authorizationUrl(clientId: string, challenge: string, state = 'state-value') {
+function authorizationUrl(clientId: string, challenge: string, state = 'state-value') {
   const query = new URLSearchParams({
     client_id: clientId,
     redirect_uri: CLAUDE_CALLBACK,

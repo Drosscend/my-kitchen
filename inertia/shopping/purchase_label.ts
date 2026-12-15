@@ -1,5 +1,5 @@
+import { formatAmount } from '#utils/text'
 import { type Catalog } from '~/inventory/catalog'
-import { formatAmount } from '~/recipes/format'
 
 /**
  * "500 g", "2 sachets", and "× 3" for what is counted by the piece.

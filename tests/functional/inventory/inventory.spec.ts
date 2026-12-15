@@ -2,10 +2,10 @@ import { test } from '@japa/runner'
 import { sql } from 'kysely'
 import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog'
 import { db } from '#shared/services/db'
+import { inDays } from '#tests/helpers/dates'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
-import { addDays, formatISO, parseISO, today } from '#utils/dates'
 import type { User } from '#identity/domain/user'
 
 const TOMATOES = {
@@ -49,10 +49,6 @@ async function storedBatches(ingredientId: string) {
     .where('ingredient_id', '=', ingredientId)
     .orderBy(sql`expires_on asc nulls last`)
     .execute()
-}
-
-function inDays(days: number) {
-  return formatISO(addDays(parseISO(today()), days), { representation: 'date' })
 }
 
 test.group('Inventory', (group) => {
@@ -302,7 +298,9 @@ test.group('Inventory', (group) => {
     withoutThreshold.assertInertiaPropsContains({
       ingredients: [{ lowStockThreshold: 0, isLowStock: false }],
     })
-    under.assertInertiaPropsContains({ ingredients: [{ lowStockThreshold: 300, isLowStock: true }] })
+    under.assertInertiaPropsContains({
+      ingredients: [{ lowStockThreshold: 300, isLowStock: true }],
+    })
     negative.assertFlashMessage('inputErrorsBag', {
       lowStockThreshold: ['Ce champ doit valoir au moins 0'],
     })

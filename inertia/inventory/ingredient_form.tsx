@@ -5,6 +5,7 @@ import { CheckIcon, MinusIcon, PlusIcon } from 'lucide-react'
 import { type KeyboardEvent, type MouseEvent, type RefObject, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { daysUntil } from '#utils/dates'
+import { formatAmount } from '#utils/text'
 import { Button } from '~/components/ui/button'
 import { Field, FieldError, FieldLabel, FieldTitle } from '~/components/ui/field'
 import {
@@ -28,7 +29,6 @@ import { categoryIcon, stateIcon } from '~/inventory/option_icons'
 import { inState, recognizeProduct, suggestProducts, type Product } from '~/inventory/product'
 import { ProductField } from '~/inventory/product_field'
 import { VISIT_OPTIONS } from '~/inventory/use_ingredient_actions'
-import { formatAmount } from '~/recipes/format'
 import { usesTouch } from '~/touch'
 
 interface Draft {

@@ -122,7 +122,7 @@ export const INGREDIENT_CATEGORIES = {
   },
 } as const
 
-export const INGREDIENT_UNITS = {
+const INGREDIENT_UNITS = {
   g: { label: 'g', plural: 'g' },
   kg: { label: 'kg', plural: 'kg' },
   mL: { label: 'mL', plural: 'mL' },
@@ -163,15 +163,15 @@ export const INGREDIENT_UNIT_VALUES = keysOf(INGREDIENT_UNITS)
 export const INGREDIENT_STATE_VALUES = keysOf(INGREDIENT_STATES)
 export const EXPIRY_KIND_VALUES = keysOf(EXPIRY_KINDS)
 
-export function isIngredientCategory(value: string): value is IngredientCategory {
+function isIngredientCategory(value: string): value is IngredientCategory {
   return Object.hasOwn(INGREDIENT_CATEGORIES, value)
 }
 
-export function isIngredientUnit(value: string): value is IngredientUnit {
+function isIngredientUnit(value: string): value is IngredientUnit {
   return Object.hasOwn(INGREDIENT_UNITS, value)
 }
 
-export function isIngredientState(value: string): value is IngredientState {
+function isIngredientState(value: string): value is IngredientState {
   return Object.hasOwn(INGREDIENT_STATES, value)
 }
 

@@ -7,7 +7,6 @@ interface CopyButtonProps extends Omit<ComponentProps<typeof Button>, 'onClick' 
   text: () => string | Promise<string>
   onCopy?: () => void
   label: string
-  iconOnly?: boolean
   children?: ReactNode
 }
 
@@ -17,13 +16,11 @@ export function CopyButton({
   text,
   onCopy,
   label,
-  iconOnly = false,
   children,
   variant = 'outline',
   ...props
 }: CopyButtonProps) {
   const [isCopied, setCopied] = useState(false)
-  const iconSlot = iconOnly ? undefined : 'inline-start'
 
   async function copy() {
     try {
@@ -49,11 +46,11 @@ export function CopyButton({
       {...props}
     >
       {isCopied ? (
-        <CheckIcon data-icon={iconSlot} className="text-primary" />
+        <CheckIcon data-icon="inline-start" className="text-primary" />
       ) : (
-        <CopyIcon data-icon={iconSlot} />
+        <CopyIcon data-icon="inline-start" />
       )}
-      {!iconOnly && (children ?? (isCopied ? COPIED_LABEL : label))}
+      {children ?? (isCopied ? COPIED_LABEL : label)}
     </Button>
   )
 }

@@ -1,11 +1,11 @@
 import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon, Trash2Icon } from 'lucide-react'
 import { useState } from 'react'
+import { formatAmount } from '#utils/text'
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Button } from '~/components/ui/button'
 import { DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog'
 import { Field, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
-import { formatAmount } from '~/recipes/format'
 import { parseIngredient, UNIT_SUGGESTIONS } from '~/recipes/recipe_document'
 import { type RecipeIngredient } from '~/recipes/types'
 

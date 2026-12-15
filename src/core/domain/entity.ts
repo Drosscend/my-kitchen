@@ -1,6 +1,6 @@
 import type { Identifier } from '#core/domain/identifier'
 
-export interface EntityProperties {
+interface EntityProperties {
   id: Identifier<string>
 }
 

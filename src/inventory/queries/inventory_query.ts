@@ -27,7 +27,7 @@ import { TransactionManager } from '#shared/services/transaction_manager'
 import { daysUntil, today } from '#utils/dates'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
-export interface BatchView {
+interface BatchView {
   id: string
   quantity: number
   expiresOn: string | null
