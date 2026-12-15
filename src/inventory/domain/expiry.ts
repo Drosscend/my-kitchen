@@ -51,11 +51,16 @@ export interface WarningDays {
 }
 
 /**
+ * The days a user set, null where the catalog value applies.
+ */
+export type CustomWarningDays = Record<keyof WarningDays, number | null>
+
+/**
  * The warning days of a category, the user's own where set.
  */
 export function warningDaysFor(
   category: IngredientCategory,
-  custom?: { perishable: number | null; shelfStable: number | null }
+  custom?: CustomWarningDays
 ): WarningDays {
   const defaults = INGREDIENT_CATEGORIES[category]
   return {

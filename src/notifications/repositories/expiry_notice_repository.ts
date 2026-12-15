@@ -50,7 +50,9 @@ export class ExpiryNoticeRepository {
   }
 
   /**
-   * Forgets the batches that were used up or removed since.
+   * Forgets the batches that were used up or removed since. A cascading
+   * foreign key would also forget them on every edit of an ingredient,
+   * whose batches are rewritten whole under the same identifiers.
    */
   async deleteOrphans() {
     await this.transactions

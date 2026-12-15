@@ -27,7 +27,7 @@ export default class AuthorizeClientController {
       uid: authorization.uid,
       clientName: authorization.clientName,
       redirectHost: authorization.redirectHost,
-      local: authorization.local,
+      isLocal: authorization.isLocal,
     })
   }
 

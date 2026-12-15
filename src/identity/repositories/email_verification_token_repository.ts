@@ -12,11 +12,6 @@ interface IssueTokenPayload {
   expiresAt: Date
 }
 
-export interface ValidEmailVerificationToken {
-  userId: string
-  email: string
-}
-
 @inject()
 export class EmailVerificationTokenRepository {
   constructor(private readonly transactions: TransactionManager) {}
@@ -44,16 +39,16 @@ export class EmailVerificationTokenRepository {
       .execute()
   }
 
-  async findValid(tokenHash: string, now: Date): Promise<ValidEmailVerificationToken | null> {
+  async findValid(tokenHash: string, now: Date) {
     const record = await this.transactions
       .currentDatabase()
       .selectFrom('email_verification_tokens')
-      .select(['user_id', 'email'])
+      .select(['user_id as userId', 'email'])
       .where('token_hash', '=', tokenHash)
       .where('expires_at', '>', now)
       .executeTakeFirst()
 
-    return record ? { userId: record.user_id, email: record.email } : null
+    return record ?? null
   }
 
   /**

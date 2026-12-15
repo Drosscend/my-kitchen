@@ -3,14 +3,6 @@ import { PushSubscriptionIdentifier } from '#notifications/domain/push_subscript
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
-export interface NewPushSubscription {
-  userId: UserIdentifier
-  endpoint: string
-  p256dh: string
-  auth: string
-  label: string
-}
-
 @inject()
 export class PushSubscriptionRepository {
   constructor(private readonly transactions: TransactionManager) {}
@@ -19,7 +11,13 @@ export class PushSubscriptionRepository {
    * A browser keeps its endpoint across accounts: adding it again moves
    * the device to the account that added it last, with its new keys.
    */
-  async save(subscription: NewPushSubscription) {
+  async save(subscription: {
+    userId: UserIdentifier
+    endpoint: string
+    p256dh: string
+    auth: string
+    label: string
+  }) {
     await this.transactions
       .currentDatabase()
       .insertInto('push_subscriptions')

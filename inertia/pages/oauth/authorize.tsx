@@ -10,10 +10,10 @@ type PageProps = InertiaProps<{
   uid: string
   clientName: string
   redirectHost: string
-  local: boolean
+  isLocal: boolean
 }>
 
-export default function Authorize({ uid, clientName, redirectHost, local }: PageProps) {
+export default function Authorize({ uid, clientName, redirectHost, isLocal }: PageProps) {
   return (
     <>
       <Head title="Autoriser un assistant" />
@@ -27,7 +27,7 @@ export default function Authorize({ uid, clientName, redirectHost, local }: Page
             Tu seras renvoyé vers{' '}
             <strong className="break-all text-foreground">{redirectHost}</strong>.
           </p>
-          {local && (
+          {isLocal && (
             <p className="flex gap-2 rounded-md border border-warning bg-warning/15 p-3 text-sm text-warning-foreground">
               <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" />
               Cette application tourne sur ton ordinateur. Autorise-la seulement si tu viens de
