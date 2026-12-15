@@ -93,8 +93,8 @@ export function expiryStatus(expiry: Expiry | null, context: ExpiryContext): Exp
     return expiry.kind === 'use_by' ? 'expired' : 'check'
   }
 
-  const spoils = expiry.kind === 'use_by' || isPerishable(context.state, context.category)
-  const warning = spoils ? context.warningDays.perishable : context.warningDays.shelfStable
+  const canSpoil = expiry.kind === 'use_by' || isPerishable(context.state, context.category)
+  const warning = canSpoil ? context.warningDays.perishable : context.warningDays.shelfStable
   return daysLeft <= warning ? 'soon' : 'ok'
 }
 

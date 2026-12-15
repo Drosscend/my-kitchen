@@ -101,7 +101,7 @@ function NotificationSettings({
   const router = useRouter()
   const push = usePushSubscription()
   const hasDevice = pushDevices.length > 0
-  const thisDeviceAdded = pushDevices.some((device) => device.endpoint === push.endpoint)
+  const isThisDeviceAdded = pushDevices.some((device) => device.endpoint === push.endpoint)
 
   function update(changes: Partial<Data.Notifications.NotificationSettings>) {
     router.visit(
@@ -263,7 +263,7 @@ function NotificationSettings({
               </span>
             </p>
           )}
-          {push.support === 'available' && !thisDeviceAdded && (
+          {push.support === 'available' && !isThisDeviceAdded && (
             <Button variant="outline" onClick={() => addThisDevice(vapidPublicKey)}>
               <BellPlusIcon />
               Ajouter cet appareil

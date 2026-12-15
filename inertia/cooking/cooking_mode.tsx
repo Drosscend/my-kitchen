@@ -43,16 +43,16 @@ export function CookingMode({
   onShare,
 }: CookingModeProps) {
   const totalSteps = recipe.steps.length
-  const onIngredients = currentStepIndex === -1
-  const currentStep = onIngredients ? null : recipe.steps[currentStepIndex]
+  const isOnIngredients = currentStepIndex === -1
+  const currentStep = isOnIngredients ? null : recipe.steps[currentStepIndex]
   const ingredients = ingredientsByRef(recipe.ingredients)
-  const lastStep = currentStepIndex >= totalSteps - 1
+  const isLastStep = currentStepIndex >= totalSteps - 1
   const { handleTouchStart, handleTouchEnd } = useCookingNavigation({
     onPrevious: onPreviousStep,
     onNext: onNextStep,
     onExit,
-    canGoPrevious: !onIngredients,
-    canGoNext: !lastStep,
+    canGoPrevious: !isOnIngredients,
+    canGoNext: !isLastStep,
   })
   const otherRunningTimers = recipe.steps
     .map((step, index) => ({ step, index, timer: activeTimers[step.ref] }))
@@ -65,7 +65,7 @@ export function CookingMode({
           <XIcon data-icon="inline-start" /> Quitter
         </Button>
         <span className="text-sm font-medium text-muted-foreground tabular-nums">
-          {onIngredients ? 'Ingrédients' : `Étape ${currentStepIndex + 1} / ${totalSteps}`}
+          {isOnIngredients ? 'Ingrédients' : `Étape ${currentStepIndex + 1} / ${totalSteps}`}
         </span>
         <div className="flex w-16 justify-end">
           <Button variant="ghost" size="icon-lg" onClick={onShare} aria-label="Partager la session">
@@ -88,7 +88,7 @@ export function CookingMode({
       >
         <div className="flex min-h-full items-center justify-center px-6 py-8 sm:px-8">
           <div className="w-full max-w-3xl">
-            {onIngredients ? (
+            {isOnIngredients ? (
               <>
                 <h2 className="mb-8 text-3xl sm:text-4xl lg:text-5xl">Ingrédients</h2>
                 <ul className="divide-y divide-ruling text-xl sm:text-2xl lg:text-3xl">
@@ -147,16 +147,16 @@ export function CookingMode({
           size="lg"
           className="h-14 flex-1 text-base sm:min-w-44 sm:flex-none"
           onClick={onPreviousStep}
-          disabled={onIngredients}
+          disabled={isOnIngredients}
         >
           <ArrowLeftIcon data-icon="inline-start" /> Précédent
         </Button>
         <Button
           size="lg"
           className="h-14 flex-[2] text-base sm:min-w-44 sm:flex-none"
-          onClick={lastStep ? onFinish : onNextStep}
+          onClick={isLastStep ? onFinish : onNextStep}
         >
-          {lastStep ? (
+          {isLastStep ? (
             <>
               Terminer <CheckIcon data-icon="inline-end" />
             </>

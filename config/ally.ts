@@ -9,7 +9,7 @@ const googleClientSecret = env.get('GOOGLE_CLIENT_SECRET')
  * Google sign-in stays off until both credentials are set, so a local
  * setup without a Google Cloud project keeps working.
  */
-export const googleSignInEnabled = Boolean(googleClientId && googleClientSecret)
+export const isGoogleSignInEnabled = Boolean(googleClientId && googleClientSecret)
 
 const allyConfig = defineConfig({
   google: services.google({

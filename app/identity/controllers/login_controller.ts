@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
 import vine from '@vinejs/vine'
 import { emailField, passwordField } from '#app/identity/validators'
-import { googleSignInEnabled } from '#config/ally'
+import { isGoogleSignInEnabled } from '#config/ally'
 import { VerifyUserCredentials } from '#identity/actions/verify_user_credentials'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -15,7 +15,7 @@ export default class LoginController {
   constructor(private readonly verifyUserCredentials: VerifyUserCredentials) {}
 
   render({ inertia }: HttpContext) {
-    return inertia.render('auth/login', { canSignInWithGoogle: googleSignInEnabled })
+    return inertia.render('auth/login', { canSignInWithGoogle: isGoogleSignInEnabled })
   }
 
   async execute({ request, response, auth, session }: HttpContext) {

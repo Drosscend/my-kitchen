@@ -18,9 +18,14 @@ export default class HttpExceptionHandler extends ExceptionHandler {
     /**
      * The auth package flashes its English message before redirecting.
      * The page asked for, such as the consent page of an assistant, is
-     * reached again after login.
+     * reached again after login. `withIntendedUrl` skips ajax requests,
+     * which an Inertia visit is too.
      */
     if (error instanceof authErrors.E_UNAUTHORIZED_ACCESS && ctx.session) {
+      if (ctx.request.method() === 'GET' && ctx.request.header('x-inertia')) {
+        ctx.session.setIntendedUrl(ctx.request.url(true))
+      }
+
       ctx.session.flash('error', 'Connecte-toi pour continuer')
       return ctx.response.redirect().withIntendedUrl().toRoute('session.create')
     }

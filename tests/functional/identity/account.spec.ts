@@ -13,6 +13,22 @@ test.group('Account', (group) => {
     return () => mail.restore()
   })
 
+  test('brings a guest back to the page a link of the app asked for', async ({ client }) => {
+    const user = await createUser('ada@example.com')
+
+    const guest = await client.get('/recipes').withInertia().redirects(0)
+    const login = await client
+      .post('/login')
+      .withSession({ redirect: { intendedUrl: '/recipes' } })
+      .withCsrfToken()
+      .form({ email: user.email, password: TEST_PASSWORD })
+      .redirects(0)
+
+    assertRedirectedTo(guest, '/login')
+    guest.assertSession('redirect.intendedUrl', '/recipes')
+    assertRedirectedTo(login, '/recipes')
+  })
+
   test('shows the account details', async ({ client }) => {
     const user = await createUser('ada@example.com')
 

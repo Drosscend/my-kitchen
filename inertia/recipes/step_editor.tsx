@@ -295,19 +295,19 @@ export function StepEditor({
                 className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 sm:mx-0 sm:flex-wrap sm:px-0"
               >
                 {ingredients.map((ingredient) => {
-                  const used = step.content.includes(`{${ingredient.ref}}`)
+                  const isUsed = step.content.includes(`{${ingredient.ref}}`)
 
                   return (
                     <li key={ingredient.ref} className="shrink-0">
                       <Button
                         variant="outline"
                         size="sm"
-                        data-used={used}
+                        data-used={isUsed}
                         className="rounded-full data-[used=true]:border-mustard data-[used=true]:bg-mustard/30"
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={() => insertMention(editor, ingredient.ref)}
                       >
-                        {used ? (
+                        {isUsed ? (
                           <CheckIcon data-icon="inline-start" />
                         ) : (
                           <PlusIcon data-icon="inline-start" />

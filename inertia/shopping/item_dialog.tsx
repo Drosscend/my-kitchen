@@ -23,7 +23,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
   const router = useRouter()
   const [unit, setUnit] = useState<string>(item.unit)
   const [category, setCategory] = useState<string>(item.category)
-  const linked = item.ingredientId !== null
+  const isLinked = item.ingredientId !== null
 
   return (
     <Form
@@ -38,11 +38,11 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
           <div className="grid grid-cols-2 gap-4">
             <Field
               data-invalid={Boolean(errors.quantity)}
-              data-linked={linked ? '' : undefined}
+              data-linked={isLinked ? '' : undefined}
               className="data-linked:col-span-2"
             >
               <FieldLabel htmlFor={`item-quantity-${item.id}`}>
-                {linked
+                {isLinked
                   ? `Quantité, en ${catalog.units.find(({ value }) => value === item.unit)?.plural}`
                   : 'Quantité'}
               </FieldLabel>
@@ -60,7 +60,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
               />
               {errors.quantity && <FieldError>{errors.quantity}</FieldError>}
             </Field>
-            {!linked && (
+            {!isLinked && (
               <>
                 <Field>
                   <FieldLabel htmlFor={`item-unit-${item.id}`}>Unité</FieldLabel>

@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core'
 import { identityErrorMessages } from '#app/identity/error_messages'
-import { googleSignInEnabled } from '#config/ally'
+import { isGoogleSignInEnabled } from '#config/ally'
 import { SignInWithGoogle, type SignInWithGoogleError } from '#identity/actions/sign_in_with_google'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -20,7 +20,7 @@ export default class GoogleCallbackController {
    * Redirects drop the query string: it carries the authorization code.
    */
   async execute({ ally, auth, response, session }: HttpContext) {
-    if (!googleSignInEnabled) {
+    if (!isGoogleSignInEnabled) {
       session.flash('error', "La connexion avec Google n'est pas disponible")
       return response.redirect().withQs(false).toRoute('session.create')
     }

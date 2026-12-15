@@ -25,9 +25,9 @@ export default class AddShoppingItemController {
     })
 
     if (result.ok) {
-      const added = result.value.added.length > 0
-      const [{ id, name }] = added ? result.value.added : result.value.alreadyListed
-      session.flash('listed', { id, name, added })
+      const isAdded = result.value.added.length > 0
+      const [{ id, name }] = isAdded ? result.value.added : result.value.alreadyListed
+      session.flash('listed', { id, name, isAdded })
       session.flash('event', { name: 'shopping-item-add' })
     } else {
       session.flash('error', shoppingErrorMessages[result.error.type])

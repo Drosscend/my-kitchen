@@ -55,7 +55,7 @@ function isActive(url: string, route: (typeof SECTIONS)[number]['route']) {
 export default function Layout({ children }: { children: ReactElement }) {
   const { url, flash, props } = usePage()
   const router = useRouter()
-  const shopping = isActive(url, 'shopping.index')
+  const isOnShoppingList = isActive(url, 'shopping.index')
 
   useEffect(() => {
     toast.dismiss()
@@ -70,11 +70,11 @@ export default function Layout({ children }: { children: ReactElement }) {
       toast.success(flash.success)
     }
 
-    if (flash.listed && !shopping) {
-      const { id, name, added } = flash.listed
-      toast.success(`${name} : ${added ? 'ajouté aux courses' : 'déjà dans les courses'}`, {
+    if (flash.listed && !isOnShoppingList) {
+      const { id, name, isAdded } = flash.listed
+      toast.success(`${name} : ${isAdded ? 'ajouté aux courses' : 'déjà dans les courses'}`, {
         duration: 6000,
-        action: added && {
+        action: isAdded && {
           label: 'Annuler',
           onClick: () =>
             router.delete(
@@ -88,7 +88,7 @@ export default function Layout({ children }: { children: ReactElement }) {
     if (flash.event) {
       trackEvent(flash.event.name, flash.event.data)
     }
-  }, [flash, shopping, router])
+  }, [flash, isOnShoppingList, router])
 
   return (
     <div className="flex min-h-dvh flex-col">

@@ -30,7 +30,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
         | { name: string; data?: Record<string, string | number | boolean> }
         | undefined,
       listed: session?.flashMessages.get('listed') as
-        | { id: string; name: string; added: boolean }
+        | { id: string; name: string; isAdded: boolean }
         | undefined,
       stored: session?.flashMessages.get('stored') as { id: string } | undefined,
     }

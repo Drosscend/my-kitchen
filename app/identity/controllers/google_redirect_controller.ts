@@ -1,9 +1,9 @@
-import { googleSignInEnabled } from '#config/ally'
+import { isGoogleSignInEnabled } from '#config/ally'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class GoogleRedirectController {
   async execute({ ally, response, session }: HttpContext) {
-    if (!googleSignInEnabled) {
+    if (!isGoogleSignInEnabled) {
       session.flash('error', "La connexion avec Google n'est pas disponible")
       return response.redirect().toRoute('session.create')
     }

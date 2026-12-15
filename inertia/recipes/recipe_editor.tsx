@@ -56,7 +56,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
   const [refusals, setRefusals] = useState<Record<string, string>>({})
   const payload = toPayload(draft)
   const isDirty = JSON.stringify(payload) !== saved
-  const empty = payload.ingredients.length === 0 && payload.steps.length === 0
+  const isEmpty = payload.ingredients.length === 0 && payload.steps.length === 0
 
   useLeaveGuard(isDirty && !processing)
 
@@ -166,7 +166,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
       <Button variant="outline" size="lg" nativeButton={false} render={backLink}>
         Annuler
       </Button>
-      <Button size="lg" className="flex-1" disabled={empty || processing} onClick={save}>
+      <Button size="lg" className="flex-1" disabled={isEmpty || processing} onClick={save}>
         <CheckIcon data-icon="inline-start" />
         Enregistrer
       </Button>

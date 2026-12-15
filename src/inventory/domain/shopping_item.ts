@@ -190,10 +190,10 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
     isInBasket,
     ...details
   }: ShoppingItemChanges): Result<ShoppingItem, InvalidShoppingItemError> {
-    const linked = this.props.ingredientId !== null
-    const { category, state } = linked ? {} : details
+    const isLinked = this.props.ingredientId !== null
+    const { category, state } = isLinked ? {} : details
     const converted =
-      linked && unit && quantity !== undefined
+      isLinked && unit && quantity !== undefined
         ? convertQuantity(quantity, unit, this.props.unit)
         : quantity
 
@@ -211,7 +211,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
       new ShoppingItem({
         ...this.props,
         quantity: validQuantity.value,
-        unit: linked ? this.props.unit : (unit ?? this.props.unit),
+        unit: isLinked ? this.props.unit : (unit ?? this.props.unit),
         category: category ?? this.props.category,
         state:
           state ??
