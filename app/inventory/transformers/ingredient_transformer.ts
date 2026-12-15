@@ -19,8 +19,11 @@ export default class IngredientTransformer extends BaseTransformer<IngredientVie
       'perishable',
       'batches',
       'expiryStatus',
+      'isUrgent',
+      'urgency',
       'expiresOn',
       'daysLeft',
+      'defaultExpiryKind',
       'updatedAt',
     ])
   }

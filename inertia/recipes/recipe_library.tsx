@@ -12,14 +12,13 @@ import { plural } from '#utils/text'
 import { Button } from '~/components/ui/button'
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group'
-import { type CatalogOption } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import { formatDuration, formatSince } from '~/recipes/format'
 import { type RecipeSummary } from '~/recipes/types'
 import { type RecipeSort, useRecipeFilter } from '~/recipes/use_recipe_filter'
 import { type Swatch } from '~/swatch'
 
-const SORT_OPTIONS: (CatalogOption & { value: RecipeSort })[] = [
+const SORT_OPTIONS: { value: RecipeSort; label: string }[] = [
   { value: 'createdAt', label: 'Plus récentes' },
   { value: 'updatedAt', label: 'Modifiées récemment' },
   { value: 'title', label: 'De A à Z' },

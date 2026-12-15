@@ -9,17 +9,17 @@ import { Input } from '~/components/ui/input'
 import { type Catalog } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import { categoryIcon } from '~/inventory/option_icons'
+import { purchaseLabel } from '~/shopping/purchase_label'
 import { type ShoppingItem } from '~/shopping/types'
 
 interface ItemDialogProps {
   item: ShoppingItem
-  stock: string | null
   catalog: Catalog
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-function ItemForm({ item, stock, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
+function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
   const router = useRouter()
   const [unit, setUnit] = useState<string>(item.unit)
   const [category, setCategory] = useState<string>(item.category)
@@ -85,7 +85,11 @@ function ItemForm({ item, stock, catalog, onOpenChange }: Omit<ItemDialogProps, 
                 </Field>
               </>
             )}
-            {stock && <p className="col-span-2 text-muted-foreground">Il t'en reste {stock}.</p>}
+            {item.stock && (
+              <p className="col-span-2 text-muted-foreground">
+                Il t'en reste {purchaseLabel(item.stock, item.unit, catalog)}.
+              </p>
+            )}
           </div>
           <div className="flex justify-between gap-2">
             <Button

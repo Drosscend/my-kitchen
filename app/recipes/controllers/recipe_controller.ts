@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core'
 import RecipeTransformer from '#app/recipes/transformers/recipe_transformer'
+import ShoppingIngredientTransformer from '#app/recipes/transformers/shopping_ingredient_transformer'
 import { RecipeQuery } from '#recipes/queries/recipe_query'
 import { RecipeShoppingQuery } from '#recipes/queries/recipe_shopping_query'
 import type { HttpContext } from '@adonisjs/core/http'
@@ -22,7 +23,9 @@ export default class RecipeController {
 
     return inertia.render('recipes/show', {
       recipe: RecipeTransformer.transform(recipe),
-      shopping: await this.recipeShopping.execute(userId, recipe.ingredients),
+      shopping: ShoppingIngredientTransformer.transform(
+        await this.recipeShopping.execute(userId, recipe.ingredients)
+      ),
     })
   }
 }

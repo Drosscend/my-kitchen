@@ -193,7 +193,7 @@ function NotificationSettings({
                 >
                   <div className="min-w-0">
                     <p className="flex items-start gap-2 text-sm font-medium">
-                      {/iPhone|iPad|Android/.test(device.label) ? (
+                      {device.isMobile ? (
                         <SmartphoneIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                       ) : (
                         <MonitorIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />

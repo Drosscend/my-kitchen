@@ -21,7 +21,10 @@ function ingredient(name: string, state: Ingredient['state'] = 'fresh'): Ingredi
     perishable: true,
     expiresOn: null,
     expiryStatus: 'none',
+    isUrgent: false,
+    urgency: 0,
     daysLeft: null,
+    defaultExpiryKind: 'use_by',
     batches: [],
   }
 }

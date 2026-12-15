@@ -1,4 +1,4 @@
-import { normalizeText, productKey } from '#utils/text'
+import { findByName, normalizeText, recognizeName } from '#utils/text'
 import { type CommonProduct, type Ingredient } from '~/inventory/catalog'
 import { search } from '../search.js'
 
@@ -16,41 +16,10 @@ export interface Product {
   ingredient: Ingredient | null
 }
 
-/**
- * The very spelling wins over a close one: "Pâté" is not "Pâtes".
- */
-function findByName<TProduct extends { name: string }>(
-  products: TProduct[],
-  name: string
-): TProduct | undefined {
-  const matches = products.filter((product) => productKey(product.name) === productKey(name))
-  const spelling = name.trim().toLowerCase()
-  return matches.find((product) => product.name.toLowerCase() === spelling) ?? matches[0]
-}
-
 export function findIngredient(ingredients: Ingredient[], name: string, state: string) {
   return findByName(
     ingredients.filter((ingredient) => ingredient.state === state),
     name
-  )
-}
-
-/**
- * Failing the product itself, the longest one the name holds: "Lasagnes
- * maison" are lasagne.
- */
-function findCommonProduct(
-  commonProducts: CommonProduct[],
-  name: string
-): CommonProduct | undefined {
-  const key = productKey(name)
-
-  return (
-    findByName(commonProducts, name) ??
-    commonProducts.find(({ aliases }) => aliases.some((alias) => productKey(alias) === key)) ??
-    commonProducts
-      .filter((product) => ` ${key} `.includes(` ${productKey(product.name)} `))
-      .toSorted((a, b) => b.name.length - a.name.length)[0]
   )
 }
 
@@ -61,7 +30,7 @@ function toProduct(ingredient: Ingredient, commonProducts: CommonProduct[]): Pro
     state: ingredient.state,
     unit: ingredient.unit,
     quantity: ingredient.lastBatchQuantity,
-    expiryKind: findCommonProduct(commonProducts, ingredient.name)?.expiryKind ?? null,
+    expiryKind: recognizeName(commonProducts, ingredient.name)?.expiryKind ?? null,
     ingredient,
   }
 }
@@ -90,7 +59,7 @@ export function recognizeProduct(
   ingredients: Ingredient[],
   commonProducts: CommonProduct[]
 ): Product {
-  const common = findCommonProduct(commonProducts, name)
+  const common = recognizeName(commonProducts, name)
   const ingredient =
     findIngredient(ingredients, name, common?.state ?? 'fresh') ?? findByName(ingredients, name)
 

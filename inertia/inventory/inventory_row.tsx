@@ -9,7 +9,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '~/components/ui/input-group'
-import { type Catalog, type CatalogOption, type Ingredient } from '~/inventory/catalog'
+import { type Catalog, type Ingredient } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import { CategoryMark } from '~/inventory/category_mark'
 import { ExpiryStamp } from '~/inventory/expiry_stamp'
@@ -69,7 +69,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 
   function selectCell(
     field: 'unit' | 'category' | 'state',
-    options: CatalogOption[],
+    options: { value: string; label: string }[],
     editLabel: string,
     label: ReactNode,
     icon?: (value: string) => ReactNode

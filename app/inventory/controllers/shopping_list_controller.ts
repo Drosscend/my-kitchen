@@ -1,4 +1,6 @@
 import { inject } from '@adonisjs/core'
+import CatalogTransformer from '#app/inventory/transformers/catalog_transformer'
+import CommonProductTransformer from '#app/inventory/transformers/common_product_transformer'
 import PantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer'
 import ShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer'
 import { catalogOptions } from '#inventory/domain/catalog'
@@ -20,8 +22,8 @@ export default class ShoppingListController {
     return inertia.render('shopping/index', {
       items: ShoppingItemTransformer.transform(await this.shoppingList.execute(userId)),
       pantry: PantryProductTransformer.transform(await this.pantryProducts.execute(userId)),
-      commonProducts: inertia.once(() => COMMON_PRODUCTS),
-      catalog: catalogOptions(),
+      commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS)),
+      catalog: CatalogTransformer.transform(catalogOptions()),
     })
   }
 }

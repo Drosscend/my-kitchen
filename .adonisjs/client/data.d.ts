@@ -10,6 +10,8 @@ import type CookingCookingSessionTransformer from '#app/cooking/transformers/coo
 import type IdentityAccountDetailsTransformer from '#app/identity/transformers/account_details_transformer'
 import type IdentityOauthConnectionTransformer from '#app/identity/transformers/oauth_connection_transformer'
 import type IdentityUserTransformer from '#app/identity/transformers/user_transformer'
+import type InventoryCatalogTransformer from '#app/inventory/transformers/catalog_transformer'
+import type InventoryCommonProductTransformer from '#app/inventory/transformers/common_product_transformer'
 import type InventoryExpiryWarningTransformer from '#app/inventory/transformers/expiry_warning_transformer'
 import type InventoryIngredientTransformer from '#app/inventory/transformers/ingredient_transformer'
 import type InventoryPantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer'
@@ -18,6 +20,7 @@ import type NotificationsNotificationSettingsTransformer from '#app/notification
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
 import type RecipesRecipeTransformer from '#app/recipes/transformers/recipe_transformer'
+import type RecipesShoppingIngredientTransformer from '#app/recipes/transformers/shopping_ingredient_transformer'
 import type InertiaMiddleware from '#app/middleware/inertia_middleware'
 
 export namespace Data {
@@ -42,6 +45,14 @@ export namespace Data {
     }
   }
   export namespace Inventory {
+    export type Catalog = InferData<InventoryCatalogTransformer>
+    export namespace Catalog {
+      export type Variants = InferVariants<InventoryCatalogTransformer>
+    }
+    export type CommonProduct = InferData<InventoryCommonProductTransformer>
+    export namespace CommonProduct {
+      export type Variants = InferVariants<InventoryCommonProductTransformer>
+    }
     export type ExpiryWarning = InferData<InventoryExpiryWarningTransformer>
     export namespace ExpiryWarning {
       export type Variants = InferVariants<InventoryExpiryWarningTransformer>
@@ -77,6 +88,10 @@ export namespace Data {
     export type Recipe = InferData<RecipesRecipeTransformer>
     export namespace Recipe {
       export type Variants = InferVariants<RecipesRecipeTransformer>
+    }
+    export type ShoppingIngredient = InferData<RecipesShoppingIngredientTransformer>
+    export namespace ShoppingIngredient {
+      export type Variants = InferVariants<RecipesShoppingIngredientTransformer>
     }
   }
   export type SharedProps = InferSharedProps<InertiaMiddleware>

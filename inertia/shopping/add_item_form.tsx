@@ -4,11 +4,11 @@ import { PlusIcon } from 'lucide-react'
 import { useState } from 'react'
 import { normalizeText } from '#utils/text'
 import { Button } from '~/components/ui/button'
-import { type Catalog } from '~/inventory/catalog'
+import { type Catalog, type CommonProduct } from '~/inventory/catalog'
 import { CategoryMark } from '~/inventory/category_mark'
 import { search } from '~/search'
 import { purchaseLabel } from '~/shopping/purchase_label'
-import { type CommonProduct, type PantryProduct, type ShoppingItem } from '~/shopping/types'
+import { type PantryProduct, type ShoppingItem } from '~/shopping/types'
 
 interface AddItemFormProps {
   items: ShoppingItem[]
@@ -17,9 +17,7 @@ interface AddItemFormProps {
   catalog: Catalog
 }
 
-interface Suggestion extends CommonProduct {
-  note: string
-}
+type Suggestion = Pick<CommonProduct, 'name' | 'category' | 'state'> & { note: string }
 
 /**
  * The list first, then the pantry, then what everyone buys, each product

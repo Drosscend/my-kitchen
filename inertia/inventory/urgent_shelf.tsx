@@ -1,18 +1,9 @@
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Button } from '~/components/ui/button'
-import { type Batch, type Catalog, type Ingredient } from '~/inventory/catalog'
-import { isExpiringSoon } from '~/inventory/expiry'
+import { type Catalog, type Ingredient } from '~/inventory/catalog'
 import { IngredientDialog } from '~/inventory/ingredient_dialog'
 import { StickyNote } from '~/inventory/sticky_note'
-
-const URGENCY_RANKS = {
-  expired: 0,
-  soon: 1,
-  check: 2,
-  ok: 3,
-  none: 4,
-} satisfies Record<Batch['expiryStatus'], number>
 
 function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -51,12 +42,8 @@ export function UrgentShelf({
   const shelf = useRef<HTMLUListElement>(null)
   const [edges, setEdges] = useState({ start: true, end: true })
   const urgent = ingredients
-    .filter((ingredient) => isExpiringSoon(ingredient.expiryStatus))
-    .sort(
-      (a, b) =>
-        URGENCY_RANKS[a.expiryStatus] - URGENCY_RANKS[b.expiryStatus] ||
-        (a.daysLeft ?? 0) - (b.daysLeft ?? 0)
-    )
+    .filter((ingredient) => ingredient.isUrgent)
+    .sort((a, b) => b.urgency - a.urgency || (a.daysLeft ?? 0) - (b.daysLeft ?? 0))
 
   if (urgent.length === 0) {
     return null

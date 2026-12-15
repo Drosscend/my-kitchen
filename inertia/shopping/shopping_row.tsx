@@ -9,7 +9,6 @@ import { useBasketToggle } from '~/shopping/use_basket_toggle'
 
 interface ShoppingRowProps {
   item: ShoppingItem
-  stock: string | null
   catalog: Catalog
   shown: boolean
   justAdded?: boolean
@@ -22,7 +21,7 @@ function scrollToRow(row: HTMLLIElement | null) {
 /**
  * A ticked row stays a moment, long enough to take it back, then folds away.
  */
-export function ShoppingRow({ item, stock, catalog, shown, justAdded = false }: ShoppingRowProps) {
+export function ShoppingRow({ item, catalog, shown, justAdded = false }: ShoppingRowProps) {
   const toggle = useBasketToggle(item)
   const [editing, setEditing] = useState(false)
 
@@ -56,13 +55,7 @@ export function ShoppingRow({ item, stock, catalog, shown, justAdded = false }: 
           </Button>
         </div>
       </div>
-      <ItemDialog
-        item={item}
-        stock={stock}
-        catalog={catalog}
-        open={editing}
-        onOpenChange={setEditing}
-      />
+      <ItemDialog item={item} catalog={catalog} open={editing} onOpenChange={setEditing} />
     </li>
   )
 }

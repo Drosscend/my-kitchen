@@ -4,15 +4,16 @@ import {
   findCommonProduct,
   isHouseholdProduct,
 } from '#inventory/domain/common_products'
-import { findProduct, isSameProduct } from '#inventory/domain/pantry_product'
+import { findProduct } from '#inventory/domain/pantry_product'
+import { productKey } from '#utils/text'
 
 test.group('Pantry product', () => {
   test('recognizes a name whatever its case, accents and plural', ({ assert }) => {
-    assert.isTrue(isSameProduct('Œufs', 'oeuf'))
-    assert.isTrue(isSameProduct('Poireaux', 'poireau'))
-    assert.isTrue(isSameProduct("Huile d'olive", 'huile d’olive'))
-    assert.isTrue(isSameProduct('Chou-fleur', 'chou fleur'))
-    assert.isFalse(isSameProduct('Riz', 'Riz basmati'))
+    assert.equal(productKey('Œufs'), productKey('oeuf'))
+    assert.equal(productKey('Poireaux'), productKey('poireau'))
+    assert.equal(productKey("Huile d'olive"), productKey('huile d’olive'))
+    assert.equal(productKey('Chou-fleur'), productKey('chou fleur'))
+    assert.notEqual(productKey('Riz'), productKey('Riz basmati'))
   })
 
   test('tells a frozen product from a fresh one when asked', ({ assert }) => {
@@ -39,7 +40,7 @@ test.group('Pantry product', () => {
           (other, position) =>
             position > index &&
             product.state === other.state &&
-            isSameProduct(product.name, other.name)
+            productKey(product.name) === productKey(other.name)
         ),
         product.name
       )

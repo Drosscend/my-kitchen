@@ -19,8 +19,11 @@ function view(overrides: Partial<IngredientView>): IngredientView {
     perishable: true,
     batches: [],
     expiryStatus: 'none',
+    isUrgent: false,
+    urgency: 0,
     expiresOn: null,
     daysLeft: null,
+    defaultExpiryKind: 'use_by',
     updatedAt: new Date('2026-01-01T00:00:00Z'),
     ...overrides,
   }

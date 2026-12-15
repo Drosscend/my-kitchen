@@ -23,6 +23,7 @@ export default class AddIngredientController {
     })
 
     if (result.ok) {
+      session.flash('stored', { id: result.value.id })
       session.flash('event', { name: 'ingredient-add' })
     } else {
       session.flash('error', ingredientErrorMessages[result.error.type])

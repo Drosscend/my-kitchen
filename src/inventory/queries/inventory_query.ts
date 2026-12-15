@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core'
 import { sql } from 'kysely'
 import {
+  defaultExpiryKind,
   EXPIRY_KINDS,
   INGREDIENT_CATEGORIES,
   INGREDIENT_STATES,
@@ -16,8 +17,10 @@ import {
   daysUntil,
   expiryStatus,
   isMoreUrgent,
+  isUrgent,
   parseExpiry,
   today,
+  urgencyOf,
   warningDaysFor,
   type ExpiryStatus,
 } from '#inventory/domain/expiry'
@@ -55,8 +58,20 @@ export interface IngredientView {
   perishable: boolean
   batches: BatchView[]
   expiryStatus: ExpiryStatus
+  /**
+   * Expired, soon or to check.
+   */
+  isUrgent: boolean
+  /**
+   * The higher, the sooner to eat.
+   */
+  urgency: number
   expiresOn: string | null
   daysLeft: number | null
+  /**
+   * The kind a new batch starts with.
+   */
+  defaultExpiryKind: ExpiryKind
   updatedAt: Date
 }
 
@@ -197,8 +212,11 @@ export class InventoryQuery {
           perishable: isPerishable(state, category),
           batches,
           expiryStatus: urgent?.expiryStatus ?? 'none',
+          isUrgent: isUrgent(urgent?.expiryStatus ?? 'none'),
+          urgency: urgencyOf(urgent?.expiryStatus ?? 'none'),
           expiresOn: urgent?.expiresOn ?? null,
           daysLeft: urgent?.daysLeft ?? null,
+          defaultExpiryKind: defaultExpiryKind(category, state),
           updatedAt: record.updated_at,
         }
       })

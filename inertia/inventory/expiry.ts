@@ -62,7 +62,3 @@ export function expiryLabel({
       return formatExpiryDate(expiresOn, daysLeft)
   }
 }
-
-export function isExpiringSoon(expiryStatus: Batch['expiryStatus']) {
-  return expiryStatus === 'expired' || expiryStatus === 'soon' || expiryStatus === 'check'
-}

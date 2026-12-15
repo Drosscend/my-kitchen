@@ -15,6 +15,7 @@ export default class ShoppingItemTransformer extends BaseTransformer<ShoppingIte
       'aisleLabel',
       'inBasket',
       'household',
+      'stock',
     ])
   }
 }

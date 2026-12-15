@@ -7,7 +7,7 @@ import { Button } from '~/components/ui/button'
 import { DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog'
 import { Field, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
-import { defaultExpiryKind, type Batch, type Catalog, type Ingredient } from '~/inventory/catalog'
+import { type Batch, type Catalog, type Ingredient } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import { ExpiryStamp } from '~/inventory/expiry_stamp'
 import { categoryIcon, stateIcon } from '~/inventory/option_icons'
@@ -101,9 +101,7 @@ function BatchRow({
 }
 
 function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
-  const [expiryKind, setExpiryKind] = useState(
-    defaultExpiryKind(catalog, ingredient.category, ingredient.state)
-  )
+  const [expiryKind, setExpiryKind] = useState<string>(ingredient.defaultExpiryKind)
 
   return (
     <Form

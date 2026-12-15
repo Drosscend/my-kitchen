@@ -103,6 +103,23 @@ export function expiryStatus(expiry: Expiry | null, context: ExpiryContext): Exp
   return daysLeft <= warning ? 'soon' : 'ok'
 }
 
+/**
+ * Expired, soon or to check: what the pantry shows first and the digest
+ * sends, from the most urgent.
+ */
+export const URGENT_STATUSES = ['expired', 'soon', 'check'] as const
+
+export function isUrgent(status: ExpiryStatus) {
+  return URGENT_STATUSES.some((urgent) => urgent === status)
+}
+
+/**
+ * The higher, the sooner to eat: expired first, no date last.
+ */
+export function urgencyOf(status: ExpiryStatus) {
+  return URGENCY[status]
+}
+
 export function isMoreUrgent(status: ExpiryStatus, than: ExpiryStatus) {
   return URGENCY[status] > URGENCY[than]
 }

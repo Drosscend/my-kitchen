@@ -18,6 +18,10 @@ export interface ShoppingItemView {
   aisleLabel: string
   inBasket: boolean
   household: boolean
+  /**
+   * What the pantry still holds of a linked item, in its unit.
+   */
+  stock: number | null
 }
 
 /**
@@ -32,15 +36,20 @@ export class ShoppingListQuery {
       .currentDatabase()
       .selectFrom('shopping_items')
       .leftJoin('ingredients', 'ingredients.id', 'shopping_items.ingredient_id')
-      .select(({ fn }) => [
+      .select((eb) => [
         'shopping_items.id',
         'shopping_items.ingredient_id',
         'shopping_items.quantity',
         'shopping_items.in_basket',
-        fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
-        fn.coalesce('ingredients.unit', 'shopping_items.unit').as('unit'),
-        fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
-        fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
+        eb.fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
+        eb.fn.coalesce('ingredients.unit', 'shopping_items.unit').as('unit'),
+        eb.fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
+        eb.fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
+        eb
+          .selectFrom('ingredient_batches')
+          .select((batches) => batches.fn.sum<number>('ingredient_batches.quantity').as('stock'))
+          .whereRef('ingredient_batches.ingredient_id', '=', 'shopping_items.ingredient_id')
+          .as('stock'),
       ])
       .where('shopping_items.user_id', '=', userId.toString())
       .orderBy('shopping_items.created_at')
@@ -63,6 +72,7 @@ export class ShoppingListQuery {
           aisleLabel: AISLES[aisle].label,
           inBasket: record.in_basket,
           household: record.ingredient_id === null && isHouseholdProduct(record.name),
+          stock: record.stock,
         }
       })
       .sort((a, b) => AISLE_VALUES.indexOf(a.aisle) - AISLE_VALUES.indexOf(b.aisle))

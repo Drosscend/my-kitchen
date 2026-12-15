@@ -110,9 +110,9 @@ test.group('Shopping list', (group) => {
   }) => {
     const user = await createUser('ada@example.com')
 
-    await listItems(user, [{ name: 'pommes de terre' }, { name: 'tofu fumé' }])
+    await listItems(user, [{ name: 'pommes de terre' }, { name: 'gomasio' }])
 
-    const [potatoes, tofu] = await storedItems(user)
+    const [potatoes, gomasio] = await storedItems(user)
     assert.include(potatoes, {
       name: 'Pommes de terre',
       quantity: 1,
@@ -120,7 +120,7 @@ test.group('Shopping list', (group) => {
       category: 'vegetables',
       ingredient_id: null,
     })
-    assert.include(tofu, { name: 'Tofu fumé', quantity: 1, unit: 'piece', category: 'other' })
+    assert.include(gomasio, { name: 'Gomasio', quantity: 1, unit: 'piece', category: 'other' })
   })
 
   test('lists a product when it runs out or falls under its threshold, once', async ({

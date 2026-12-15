@@ -24,13 +24,7 @@ import { daysUntil } from '~/inventory/expiry'
 import { ExpiryChoice } from '~/inventory/expiry_choice'
 import { ExpiryStamp } from '~/inventory/expiry_stamp'
 import { categoryIcon, stateIcon } from '~/inventory/option_icons'
-import {
-  findIngredient,
-  inState,
-  recognizeProduct,
-  suggestProducts,
-  type Product,
-} from '~/inventory/product'
+import { inState, recognizeProduct, suggestProducts, type Product } from '~/inventory/product'
 import { ProductField } from '~/inventory/product_field'
 import { VISIT_OPTIONS } from '~/inventory/use_ingredient_actions'
 import { formatAmount } from '~/recipes/format'
@@ -206,14 +200,10 @@ export function IngredientForm({
       return
     }
 
-    // SAFETY: The form only lives on the pantry page, where the server sends it back.
-    const stored = page.props.ingredients as Ingredient[]
-    const added = product.ingredient ?? findIngredient(stored, product.name, product.state)
-
-    if (added) {
+    if (page.flash.stored) {
       setAdditions([
         {
-          ingredientId: added.id,
+          ingredientId: page.flash.stored.id,
           quantity: Number(quantity),
           unit: product.unit,
           expiresOn: expiresOn ?? null,

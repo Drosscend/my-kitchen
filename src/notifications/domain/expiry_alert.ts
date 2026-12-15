@@ -1,11 +1,7 @@
+import { URGENT_STATUSES } from '#inventory/domain/expiry'
 import type { ExpiryKind, IngredientUnit } from '#inventory/domain/catalog'
 
-/**
- * From the most to the least urgent, the order of the digest.
- */
-export const EXPIRY_ALERT_STATUSES = ['expired', 'soon', 'check'] as const
-
-export type ExpiryAlertStatus = (typeof EXPIRY_ALERT_STATUSES)[number]
+export type ExpiryAlertStatus = (typeof URGENT_STATUSES)[number]
 
 export interface ExpiryAlert {
   batchId: string
@@ -19,7 +15,7 @@ export interface ExpiryAlert {
 }
 
 export function isExpiryAlertStatus(status: string): status is ExpiryAlertStatus {
-  return EXPIRY_ALERT_STATUSES.some((alertStatus) => alertStatus === status)
+  return URGENT_STATUSES.some((alertStatus) => alertStatus === status)
 }
 
 export function expiryAlertTitle(status: ExpiryAlertStatus) {
@@ -30,7 +26,7 @@ export function expiryAlertTitle(status: ExpiryAlertStatus) {
  * Alerts grouped by status, most urgent first, each group by date.
  */
 export function groupExpiryAlerts(alerts: ExpiryAlert[]) {
-  return EXPIRY_ALERT_STATUSES.map((status) => ({
+  return URGENT_STATUSES.map((status) => ({
     status,
     alerts: alerts
       .filter((alert) => alert.status === status)
