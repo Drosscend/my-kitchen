@@ -22,9 +22,6 @@ function permissionSupport(): PushSupport {
   return Notification.permission === 'denied' ? 'blocked' : 'available'
 }
 
-/**
- * The push subscription of this browser, read from its service worker.
- */
 export function usePushSubscription() {
   const [support, setSupport] = useState(initialSupport)
   const [endpoint, setEndpoint] = useState<string | null>(null)

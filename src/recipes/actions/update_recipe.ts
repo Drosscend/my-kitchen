@@ -20,9 +20,6 @@ export interface UpdateRecipeParams {
 export type UpdateRecipeError = RecipeNotFoundError | InvalidRecipeError
 export type UpdateRecipeResult = Result<Recipe, UpdateRecipeError>
 
-/**
- * A recipe is replaced as a whole document, the way it was written.
- */
 @inject()
 export class UpdateRecipe {
   constructor(

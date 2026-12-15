@@ -154,10 +154,6 @@ interface IngredientDialogProps {
   onOpenChange: (open: boolean) => void
 }
 
-/**
- * Everything about one ingredient: its details, then its batches in
- * consumption order, each with its own expiry date.
- */
 export function IngredientDialog({
   ingredient,
   catalog,

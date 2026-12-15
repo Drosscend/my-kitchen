@@ -17,7 +17,6 @@ const shieldConfig = defineConfig({
    */
   csp: {
     enabled: app.inProduction,
-
     directives: {
       defaultSrc: [`'self'`],
       scriptSrc: [`'self'`, '@nonce', ...(umamiOrigin ? [umamiOrigin] : [])],
@@ -32,18 +31,9 @@ const shieldConfig = defineConfig({
       baseUri: [`'self'`],
       formAction: [`'self'`],
     },
-
     reportOnly: false,
   },
-
-  /**
-   * Configure CSRF protection options. Refer documentation
-   * to learn more.
-   */
   csrf: {
-    /**
-     * Enable CSRF token verification for state-changing requests.
-     */
     enabled: true,
 
     /**
@@ -53,26 +43,10 @@ const shieldConfig = defineConfig({
      * carry a CSRF token.
      */
     exceptRoutes: ['/cook/:code/state', '/cook/demo', '/mcp', '/notifications/unsubscribe/:token'],
-
-    /**
-     * Expose an encrypted XSRF-TOKEN cookie for frontend HTTP clients.
-     */
     enableXsrfCookie: true,
-
-    /**
-     * HTTP methods protected by CSRF validation.
-     */
     methods: ['POST', 'PUT', 'PATCH', 'DELETE'],
   },
-
-  /**
-   * Control how your website should be embedded inside
-   * iframes.
-   */
   xFrame: {
-    /**
-     * Enable the X-Frame-Options header.
-     */
     enabled: true,
 
     /**
@@ -81,30 +55,11 @@ const shieldConfig = defineConfig({
      */
     action: 'SAMEORIGIN',
   },
-
-  /**
-   * Force browser to always use HTTPS.
-   */
   hsts: {
-    /**
-     * Enable the Strict-Transport-Security header.
-     */
     enabled: true,
-
-    /**
-     * HSTS policy duration remembered by browsers.
-     */
     maxAge: '180 days',
   },
-
-  /**
-   * Disable browsers from sniffing content types and rely only
-   * on the response content-type header.
-   */
   contentTypeSniffing: {
-    /**
-     * Enable X-Content-Type-Options: nosniff.
-     */
     enabled: true,
   },
 })

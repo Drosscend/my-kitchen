@@ -61,15 +61,15 @@ export function ingredientsByRef(ingredients: RecipeIngredient[]) {
   return new Map(ingredients.map((ingredient) => [ingredient.ref, ingredient]))
 }
 
-/**
- * Steps mention ingredients as "{ref}" and their own timer as "{timer}".
- * The text is split around the mentions so each can be rendered.
- */
 type StepPart =
   | { kind: 'text'; text: string }
   | { kind: 'timer'; seconds: number }
   | { kind: 'ingredient'; ingredient: RecipeIngredient }
 
+/**
+ * Steps mention ingredients as "{ref}" and their own timer as "{timer}".
+ * The text is split around the mentions so each can be rendered.
+ */
 export function splitStep(
   step: RecipeStep,
   ingredients: Map<string, RecipeIngredient>,

@@ -13,12 +13,10 @@ const username = env.get('SMTP_USERNAME')
 
 const mailConfig = defineConfig({
   default: 'smtp',
-
   from: {
     address: env.get('MAIL_FROM_ADDRESS'),
     name: env.get('MAIL_FROM_NAME'),
   },
-
   mailers: {
     smtp: transports.smtp({
       host: env.get('SMTP_HOST'),

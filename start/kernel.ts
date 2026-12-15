@@ -1,27 +1,8 @@
-/*
-|--------------------------------------------------------------------------
-| HTTP kernel file
-|--------------------------------------------------------------------------
-|
-| The HTTP kernel file is used to register the middleware with the server
-| or the router.
-|
-*/
-
 import router from '@adonisjs/core/services/router'
 import server from '@adonisjs/core/services/server'
 
-/**
- * The error handler is used to convert an exception
- * to a HTTP response.
- */
 server.errorHandler(() => import('#app/exceptions/handler'))
 
-/**
- * The server middleware stack runs middleware on all the HTTP
- * requests, even if there is no route registered for
- * the request URL.
- */
 server.use([
   () => import('#app/middleware/container_bindings_middleware'),
   () => import('#app/oauth/middleware/oauth_provider_middleware'),
@@ -31,10 +12,6 @@ server.use([
   () => import('#app/middleware/inertia_middleware'),
 ])
 
-/**
- * The router middleware stack runs middleware on all the HTTP
- * requests with a registered route.
- */
 router.use([
   () => import('@adonisjs/core/bodyparser_middleware'),
   () => import('@adonisjs/session/session_middleware'),
@@ -43,10 +20,6 @@ router.use([
   () => import('#app/middleware/silent_auth_middleware'),
 ])
 
-/**
- * Named middleware collection must be explicitly assigned to
- * the routes or the routes group.
- */
 export const middleware = router.named({
   guest: () => import('#app/middleware/guest_middleware'),
   auth: () => import('#app/middleware/auth_middleware'),

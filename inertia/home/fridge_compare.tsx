@@ -107,9 +107,6 @@ function Door({ children, className }: { children: ReactNode; className?: string
   )
 }
 
-/**
- * A handwritten note stuck on the door the old way.
- */
 function PostIt({
   tint,
   swatch,

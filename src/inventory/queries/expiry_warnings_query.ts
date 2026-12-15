@@ -16,9 +16,6 @@ export interface ExpiryWarningView {
   warningDays: WarningDays
 }
 
-/**
- * The warning days of every category for one user.
- */
 @inject()
 export class ExpiryWarningsQuery {
   constructor(private readonly transactions: TransactionManager) {}

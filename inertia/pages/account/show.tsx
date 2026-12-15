@@ -277,10 +277,12 @@ function NotificationSettings({
 
 function ExpiryWarningSettings({ warnings }: { warnings: Data.Inventory.ExpiryWarning[] }) {
   const router = useRouter()
-  const customized = warnings.some(
+  const isCustomized = warnings.some(
     (warning) => warning.custom.perishable !== null || warning.custom.shelfStable !== null
   )
 
+  // The inputs are uncontrolled: a new key reloads their default values
+  // once the saved days come back, after a reset for instance.
   return (
     <Form
       key={warnings
@@ -358,7 +360,7 @@ function ExpiryWarningSettings({ warnings }: { warnings: Data.Inventory.ExpiryWa
             <Button type="submit" disabled={processing}>
               Enregistrer
             </Button>
-            {customized && (
+            {isCustomized && (
               <Button
                 type="button"
                 variant="outline"
