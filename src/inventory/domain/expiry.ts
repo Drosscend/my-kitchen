@@ -7,7 +7,7 @@ import {
   type IngredientCategory,
   type IngredientState,
 } from '#inventory/domain/catalog'
-import { differenceInCalendarDays, isValid, parseISO } from '#utils/dates'
+import { daysUntil, isValid, parseISO } from '#utils/dates'
 
 /**
  * A calendar date, `YYYY-MM-DD`, with no time nor time zone.
@@ -36,19 +36,9 @@ const URGENCY = { expired: 4, soon: 3, check: 2, ok: 1, none: 0 } satisfies Reco
  * Dates are read in the kitchen's time zone: a batch expires at midnight
  * in Paris, whatever the server clock says.
  */
-const calendar = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' })
-
 export function validateExpiryDate(value: string): Result<string, InvalidExpiryDateError> {
   const valid = ISO_DATE.test(value) && isValid(parseISO(value))
   return valid ? ok(value) : err({ type: 'invalid_expiry_date' })
-}
-
-export function today(at = new Date()) {
-  return calendar.format(at)
-}
-
-export function daysUntil(on: string, from: string) {
-  return differenceInCalendarDays(parseISO(on), parseISO(from))
 }
 
 /**

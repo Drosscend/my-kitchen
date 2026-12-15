@@ -10,10 +10,9 @@ import { UserRepository } from '#identity/repositories/user_repository'
 import { AddIngredient } from '#inventory/actions/add_ingredient'
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch'
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items'
-import { today } from '#inventory/domain/expiry'
 import { AddRecipe } from '#recipes/actions/add_recipe'
 import { db } from '#shared/services/db'
-import { addDays, formatISO, parseISO, subDays } from '#utils/dates'
+import { addDays, formatISO, parseISO, subDays, today } from '#utils/dates'
 import type { CommandOptions } from '@adonisjs/core/types/ace'
 
 function expiresOn({ inDays }: SeedBatch, from: string) {

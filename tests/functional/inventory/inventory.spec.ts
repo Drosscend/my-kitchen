@@ -1,12 +1,11 @@
 import { test } from '@japa/runner'
 import { sql } from 'kysely'
 import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog'
-import { today } from '#inventory/domain/expiry'
 import { db } from '#shared/services/db'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
-import { addDays, formatISO, parseISO } from '#utils/dates'
+import { addDays, formatISO, parseISO, today } from '#utils/dates'
 import type { User } from '#identity/domain/user'
 
 const TOMATOES = {

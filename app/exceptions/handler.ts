@@ -30,10 +30,12 @@ export default class HttpExceptionHandler extends ExceptionHandler {
   async handle(error: unknown, ctx: HttpContext) {
     /**
      * The auth package flashes its English message before redirecting.
+     * The page asked for, such as the consent page of an assistant, is
+     * reached again after login.
      */
     if (error instanceof authErrors.E_UNAUTHORIZED_ACCESS && ctx.session) {
       ctx.session.flash('error', 'Connecte-toi pour continuer')
-      return ctx.response.redirect().toRoute('session.create')
+      return ctx.response.redirect().withIntendedUrl().toRoute('session.create')
     }
 
     /**

@@ -14,18 +14,17 @@ import {
   type IngredientUnit,
 } from '#inventory/domain/catalog'
 import {
-  daysUntil,
   expiryStatus,
   isMoreUrgent,
   isUrgent,
   parseExpiry,
-  today,
   urgencyOf,
   warningDaysFor,
   type ExpiryStatus,
 } from '#inventory/domain/expiry'
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query'
 import { TransactionManager } from '#shared/services/transaction_manager'
+import { daysUntil, today } from '#utils/dates'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
 export interface BatchView {

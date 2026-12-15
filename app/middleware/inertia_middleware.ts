@@ -1,6 +1,6 @@
 import BaseInertiaMiddleware from '@adonisjs/inertia/inertia_middleware'
 import UserTransformer from '#app/identity/transformers/user_transformer'
-import { today } from '#inventory/domain/expiry'
+import { today } from '#utils/dates'
 import type { HttpContext } from '@adonisjs/core/http'
 import type { NextFn } from '@adonisjs/core/types/http'
 

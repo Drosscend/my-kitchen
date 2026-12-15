@@ -13,6 +13,7 @@ import {
   Trash2Icon,
 } from 'lucide-react'
 import { type ReactNode } from 'react'
+import { format } from '#utils/dates'
 import { type Data } from '@generated/data'
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog'
 import { ConnectorGuide } from '~/components/connector_guide'
@@ -37,7 +38,7 @@ type PageProps = InertiaProps<{
 }>
 
 function formatDate(value: string) {
-  return new Date(value).toLocaleDateString('fr-FR', { dateStyle: 'medium' })
+  return format(value, 'd MMM yyyy')
 }
 
 function Group({

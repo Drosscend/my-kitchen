@@ -1,5 +1,6 @@
 import { test } from '@japa/runner'
-import { expiryStatus, today, validateExpiryDate, warningDaysFor } from '#inventory/domain/expiry'
+import { expiryStatus, validateExpiryDate, warningDaysFor } from '#inventory/domain/expiry'
+import { today } from '#utils/dates'
 
 const TODAY = '2026-03-10'
 

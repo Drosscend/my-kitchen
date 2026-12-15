@@ -153,13 +153,13 @@ test.group('OAuth authorization', (group) => {
     const guest = await jar.apply(client.get(consentPath).redirects(0))
     const login = await client
       .post('/login')
-      .withSession({ intended_url: consentPath })
+      .withSession({ redirect: { intendedUrl: consentPath } })
       .withCsrfToken()
       .form({ email: user.email, password: 'a-secure-password' })
       .redirects(0)
 
     assertRedirectedTo(guest, '/login')
-    guest.assertSession('intended_url', consentPath)
+    guest.assertSession('redirect.intendedUrl', consentPath)
     assertRedirectedTo(login, consentPath)
   })
 

@@ -8,8 +8,7 @@ import PasswordResetMail from '#identity/mails/password_reset_mail'
 import { PasswordResetTokenRepository } from '#identity/repositories/password_reset_token_repository'
 import { UserRepository } from '#identity/repositories/user_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-
-export const PASSWORD_RESET_TTL_MS = 60 * 60 * 1000
+import { addHours } from '#utils/dates'
 
 export interface RequestPasswordResetParams {
   email: string
@@ -42,7 +41,7 @@ export class RequestPasswordReset {
         id: TokenIdentifier.generate(),
         userId: user.getIdentifier(),
         tokenHash: token.hash,
-        expiresAt: new Date(Date.now() + PASSWORD_RESET_TTL_MS),
+        expiresAt: addHours(new Date(), 1),
       })
     )
 

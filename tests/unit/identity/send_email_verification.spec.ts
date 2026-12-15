@@ -1,10 +1,7 @@
 import app from '@adonisjs/core/services/app'
 import mail from '@adonisjs/mail/services/main'
 import { test } from '@japa/runner'
-import {
-  EMAIL_VERIFICATION_TTL_MS,
-  SendEmailVerification,
-} from '#identity/actions/send_email_verification'
+import { SendEmailVerification } from '#identity/actions/send_email_verification'
 import { EmailAddress } from '#identity/domain/email_address'
 import EmailChangeMail from '#identity/mails/email_change_mail'
 import EmailVerificationMail from '#identity/mails/email_verification_mail'
@@ -12,6 +9,7 @@ import { db } from '#shared/services/db'
 import { queuedMessage } from '#tests/helpers/mail'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
+import { addDays } from '#utils/dates'
 
 function storedTokens() {
   return db
@@ -31,13 +29,13 @@ test.group('SendEmailVerification', (group) => {
     const user = await createUser('ada@example.com', false)
     const sendEmailVerification = await app.container.make(SendEmailVerification)
 
-    const before = Date.now()
+    const before = new Date()
     await sendEmailVerification.execute({ user })
 
     const [token] = await storedTokens()
     assert.equal(token.user_id, user.id)
     assert.equal(token.email, 'ada@example.com')
-    assert.isAtLeast(token.expires_at.getTime(), before + EMAIL_VERIFICATION_TTL_MS)
+    assert.isAtLeast(token.expires_at.getTime(), addDays(before, 1).getTime())
     mailer.mails.assertQueuedCount(EmailVerificationMail, 1)
     const message = await queuedMessage(mailer)
     message.assertTo('ada@example.com')

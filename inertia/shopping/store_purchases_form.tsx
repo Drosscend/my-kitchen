@@ -1,12 +1,13 @@
 import { useRouter } from '@adonisjs/inertia/react'
+import { usePage } from '@inertiajs/react'
 import { useState } from 'react'
+import { daysUntil } from '#utils/dates'
 import { plural } from '#utils/text'
 import { Button } from '~/components/ui/button'
 import { FieldError } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
 import { defaultState, type Catalog } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
-import { daysUntil } from '~/inventory/expiry'
 import { ExpiryChoice } from '~/inventory/expiry_choice'
 import { ExpiryStamp } from '~/inventory/expiry_stamp'
 import { categoryIcon } from '~/inventory/option_icons'
@@ -48,6 +49,7 @@ function PurchaseRow({
   onToggle,
 }: PurchaseRowProps) {
   const { item, kept, quantity, unit, category, expiresOn } = purchase
+  const { today } = usePage().props
   const [editing, setEditing] = useState(false)
 
   return (
@@ -79,7 +81,7 @@ function PurchaseRow({
                 <ExpiryStamp
                   expiryStatus="ok"
                   expiresOn={expiresOn ?? null}
-                  daysLeft={expiresOn ? daysUntil(expiresOn) : null}
+                  daysLeft={expiresOn ? daysUntil(expiresOn, today) : null}
                 />
               )}
             </Button>

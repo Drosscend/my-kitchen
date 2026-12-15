@@ -9,6 +9,7 @@ import {
   type ExpiryAlert,
   type ExpiryAlertStatus,
 } from '#notifications/domain/expiry_alert'
+import { format, inParis } from '#utils/dates'
 import { capitalize } from '#utils/text'
 
 const swatches = {
@@ -18,12 +19,6 @@ const swatches = {
 } satisfies Record<ExpiryAlertStatus, { dot: string; stampBackground: string; stampColor: string }>
 
 const quantityFormat = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 })
-const headingDate = new Intl.DateTimeFormat('fr-FR', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  timeZone: 'Europe/Paris',
-})
 
 function relativeDay(daysLeft: number) {
   if (daysLeft < -1) {
@@ -68,7 +63,7 @@ export default class ExpiryDigestMail extends BaseMail {
     }))
     const subject = expiryDigestHeadline(this.alerts)
     const preheader = expiryDigestSummary(this.alerts)
-    const date = headingDate.format(new Date())
+    const date = format(new Date(), 'EEEE d MMMM', { in: inParis })
     const inventoryUrl = `${appUrl}/inventory`
     const settingsUrl = `${appUrl}/account#notifications`
 

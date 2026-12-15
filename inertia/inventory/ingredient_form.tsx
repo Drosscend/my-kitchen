@@ -1,8 +1,10 @@
 import { Form } from '@adonisjs/inertia/react'
 import { type Page } from '@inertiajs/core'
+import { usePage } from '@inertiajs/react'
 import { CheckIcon, MinusIcon, PlusIcon } from 'lucide-react'
 import { type KeyboardEvent, type MouseEvent, type RefObject, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { daysUntil } from '#utils/dates'
 import { Button } from '~/components/ui/button'
 import { Field, FieldError, FieldLabel, FieldTitle } from '~/components/ui/field'
 import {
@@ -20,7 +22,6 @@ import {
   type Ingredient,
 } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
-import { daysUntil } from '~/inventory/expiry'
 import { ExpiryChoice } from '~/inventory/expiry_choice'
 import { ExpiryStamp } from '~/inventory/expiry_stamp'
 import { categoryIcon, stateIcon } from '~/inventory/option_icons'
@@ -93,6 +94,7 @@ export function IngredientForm({
   commonProducts,
   nameInput,
 }: IngredientFormProps) {
+  const { today } = usePage().props
   const [draft, setDraft] = useState(EMPTY_DRAFT)
   const [additions, setAdditions] = useState<Addition[]>([])
   const [addedName, setAddedName] = useState<string | null>(null)
@@ -386,7 +388,7 @@ export function IngredientForm({
                   <ExpiryStamp
                     expiryStatus="ok"
                     expiresOn={expiresOn}
-                    daysLeft={daysUntil(expiresOn)}
+                    daysLeft={daysUntil(expiresOn, today)}
                   />
                 )}
               </div>
