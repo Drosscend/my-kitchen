@@ -1,5 +1,6 @@
 import { eslintCompatPlugin } from '@oxlint/plugins'
 import { blankLineBeforeIfRule } from './rules/blank_line_before_if.ts'
+import { capabilityDependencyOrderRule } from './rules/capability_dependency_order.ts'
 import { noAppImportInCoreRule } from './rules/no_app_import_in_core.ts'
 import { noBackendImportInFrontendRule } from './rules/no_backend_import_in_frontend.ts'
 import { noEmDashRule } from './rules/no_em_dash.ts'
@@ -18,6 +19,7 @@ const projectStylePlugin = eslintCompatPlugin({
   meta: { name: 'project-style' },
   rules: {
     'blank-line-before-if': blankLineBeforeIfRule,
+    'capability-dependency-order': capabilityDependencyOrderRule,
     'no-app-import-in-core': noAppImportInCoreRule,
     'no-backend-import-in-frontend': noBackendImportInFrontendRule,
     'no-em-dash': noEmDashRule,

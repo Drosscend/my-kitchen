@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core'
+import emitter from '@adonisjs/core/services/emitter'
 import mail from '@adonisjs/mail/services/main'
 import { err, ok, type Result } from '#core/result'
 import { EmailAddress } from '#identity/domain/email_address'
@@ -7,7 +8,6 @@ import { UserIdentifier } from '#identity/domain/user_identifier'
 import EmailChangedMail from '#identity/mails/email_changed_mail'
 import { EmailVerificationTokenRepository } from '#identity/repositories/email_verification_token_repository'
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository'
-import { NotifyDevices } from '#notifications/actions/notify_devices'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { User } from '#identity/domain/user'
 
@@ -23,8 +23,7 @@ export class VerifyEmail {
   constructor(
     private readonly users: UserRepository,
     private readonly tokens: EmailVerificationTokenRepository,
-    private readonly transactions: TransactionManager,
-    private readonly devices: NotifyDevices
+    private readonly transactions: TransactionManager
   ) {}
 
   async execute(params: VerifyEmailParams): Promise<VerifyEmailResult> {
@@ -59,15 +58,7 @@ export class VerifyEmail {
 
     if (previousEmail !== user.email) {
       await mail.sendLater(new EmailChangedMail(previousEmail, user.email, new Date()))
-      await this.devices.execute({
-        userId: user.getIdentifier(),
-        alert: 'security',
-        message: {
-          title: "L'adresse de ton compte a changé",
-          body: `Nouvelle adresse : ${user.email}`,
-          url: '/account',
-        },
-      })
+      await emitter.emit('account:alert', { type: 'email_changed', user })
     }
 
     return ok(user)

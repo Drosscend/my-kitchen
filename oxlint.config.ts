@@ -65,7 +65,10 @@ export default defineConfig({
     },
     {
       files: ['src/**/*.ts'],
-      rules: { 'project-style/no-app-import-in-core': 'error' },
+      rules: {
+        'project-style/capability-dependency-order': 'error',
+        'project-style/no-app-import-in-core': 'error',
+      },
     },
     {
       files: ['inertia/**/*.{ts,tsx}'],
