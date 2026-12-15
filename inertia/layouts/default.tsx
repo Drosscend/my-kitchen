@@ -88,7 +88,7 @@ export default function Layout({ children }: { children: ReactElement }) {
     if (flash.event) {
       trackEvent(flash.event.name, flash.event.data)
     }
-  }, [flash, shopping])
+  }, [flash, shopping, router])
 
   return (
     <div className="flex min-h-dvh flex-col">
