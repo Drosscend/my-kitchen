@@ -2,7 +2,6 @@ import { inject } from '@adonisjs/core'
 import vine from '@vinejs/vine'
 import { shoppingErrorMessages } from '#app/inventory/error_messages'
 import { expiryFields, ingredientFields } from '#app/inventory/validators'
-import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items'
 import { StorePurchases } from '#inventory/actions/store_purchases'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -21,22 +20,17 @@ export default class StorePurchasesController {
     discarded: vine.array(vine.string()),
   })
 
-  constructor(
-    private readonly storePurchases: StorePurchases,
-    private readonly removeShoppingItems: RemoveShoppingItems
-  ) {}
+  constructor(private readonly storePurchases: StorePurchases) {}
 
   async execute({ request, response, auth, session }: HttpContext) {
     const userId = auth.getUserOrFail().getIdentifier()
     const { purchases, discarded } = await request.validateUsing(StorePurchasesController.validator)
-    const result = await this.storePurchases.execute({ userId, purchases })
+    const result = await this.storePurchases.execute({ userId, purchases, discarded })
 
     if (!result.ok) {
       session.flash('error', shoppingErrorMessages[result.error.type])
       return response.redirect().toRoute('shopping.index')
     }
-
-    await this.removeShoppingItems.execute({ userId, ids: discarded })
 
     if (result.value.length > 0) {
       session.flash(

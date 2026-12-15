@@ -92,7 +92,7 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
                     key={step.ref}
                     step={step}
                     index={index}
-                    completed={completed.includes(step.ref)}
+                    isCompleted={completed.includes(step.ref)}
                     onToggle={toggleStep}
                     ingredients={ingredients}
                   />

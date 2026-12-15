@@ -11,6 +11,11 @@ export default class SendTestPushController {
     const result = await this.sendTestPush.execute({
       userId: auth.getUserOrFail().getIdentifier(),
       id: params.id,
+      message: {
+        title: 'Notifications activées',
+        body: 'Cet appareil recevra les alertes de Mon Garde-Manger.',
+        url: '/account#notifications',
+      },
     })
 
     if (!result.ok) {

@@ -191,7 +191,7 @@ export async function registerShoppingTools(server: McpServer, userId: UserIdent
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     async ({ purchases }) => {
-      const result = await storePurchases.execute({ userId, purchases })
+      const result = await storePurchases.execute({ userId, purchases, discarded: [] })
 
       if (result.ok) {
         return toolResult({ ingredients: result.value.map(toOutput) })

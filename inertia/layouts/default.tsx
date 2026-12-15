@@ -169,18 +169,18 @@ export default function Layout({ children }: { children: ReactElement }) {
           <Link route="legal.show" className="hover:text-foreground hover:underline">
             Mentions légales
           </Link>
-          <a
+          <Link
             href={`${client.urlFor('legal.show')}#conditions`}
             className="hover:text-foreground hover:underline"
           >
             Conditions d'utilisation
-          </a>
-          <a
+          </Link>
+          <Link
             href={`${client.urlFor('legal.show')}#confidentialite`}
             className="hover:text-foreground hover:underline"
           >
             Données personnelles
-          </a>
+          </Link>
           {!props.user && (
             <>
               <Link route="features.recipes" className="hover:text-foreground hover:underline">

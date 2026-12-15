@@ -1,7 +1,8 @@
 import { inject } from '@adonisjs/core'
 import { AISLE_VALUES, AISLES, aisleOf, type Aisle } from '#inventory/domain/aisle'
+import { parseCatalogValues } from '#inventory/domain/catalog'
 import { isHouseholdProduct } from '#inventory/domain/common_products'
-import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
+import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog'
 
@@ -24,27 +25,44 @@ export interface ShoppingItemView {
  */
 @inject()
 export class ShoppingListQuery {
-  constructor(private readonly shoppingItems: ShoppingItemRepository) {}
+  constructor(private readonly transactions: TransactionManager) {}
 
   async execute(userId: UserIdentifier): Promise<ShoppingItemView[]> {
-    const items = await this.shoppingItems.listForUser(userId)
+    const records = await this.transactions
+      .currentDatabase()
+      .selectFrom('shopping_items')
+      .leftJoin('ingredients', 'ingredients.id', 'shopping_items.ingredient_id')
+      .select(({ fn }) => [
+        'shopping_items.id',
+        'shopping_items.ingredient_id',
+        'shopping_items.quantity',
+        'shopping_items.in_basket',
+        fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
+        fn.coalesce('ingredients.unit', 'shopping_items.unit').as('unit'),
+        fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
+        fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
+      ])
+      .where('shopping_items.user_id', '=', userId.toString())
+      .orderBy('shopping_items.created_at')
+      .execute()
 
-    return items
-      .map((item) => {
-        const aisle = aisleOf(item.category, item.state)
+    return records
+      .map((record) => {
+        const { unit, category, state } = parseCatalogValues(record)
+        const aisle = aisleOf(category, state)
 
         return {
-          id: item.id,
-          ingredientId: item.ingredientId,
-          name: item.name,
-          quantity: item.quantity,
-          unit: item.unit,
-          category: item.category,
-          state: item.state,
+          id: record.id,
+          ingredientId: record.ingredient_id,
+          name: record.name,
+          quantity: record.quantity,
+          unit,
+          category,
+          state,
           aisle,
           aisleLabel: AISLES[aisle].label,
-          inBasket: item.inBasket,
-          household: item.ingredientId === null && isHouseholdProduct(item.name),
+          inBasket: record.in_basket,
+          household: record.ingredient_id === null && isHouseholdProduct(record.name),
         }
       })
       .sort((a, b) => AISLE_VALUES.indexOf(a.aisle) - AISLE_VALUES.indexOf(b.aisle))

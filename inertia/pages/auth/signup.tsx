@@ -91,19 +91,19 @@ export default function Signup({ googleSignIn }: PageProps) {
 
               <p className="text-center text-xs text-muted-foreground">
                 En créant un compte, tu acceptes les{' '}
-                <a
+                <Link
                   href={`${client.urlFor('legal.show')}#conditions`}
                   className="underline hover:text-primary"
                 >
                   conditions d'utilisation
-                </a>{' '}
+                </Link>{' '}
                 et la{' '}
-                <a
+                <Link
                   href={`${client.urlFor('legal.show')}#confidentialite`}
                   className="underline hover:text-primary"
                 >
                   politique de confidentialité
-                </a>
+                </Link>
                 .
               </p>
             </FieldGroup>

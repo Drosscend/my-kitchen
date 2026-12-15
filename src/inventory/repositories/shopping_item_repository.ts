@@ -49,8 +49,37 @@ export class ShoppingItemRepository {
   }
 
   async findForUser(userId: UserIdentifier, id: string) {
-    const items = await this.listForUser(userId)
-    return items.find((item) => item.id === id) ?? null
+    const record = await this.transactions
+      .currentDatabase()
+      .selectFrom('shopping_items')
+      .leftJoin('ingredients', 'ingredients.id', 'shopping_items.ingredient_id')
+      .select(({ fn }) => [
+        'shopping_items.id',
+        'shopping_items.ingredient_id',
+        'shopping_items.quantity',
+        'shopping_items.in_basket',
+        'shopping_items.created_at',
+        fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
+        fn.coalesce('ingredients.unit', 'shopping_items.unit').as('unit'),
+        fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
+        fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
+      ])
+      .where('shopping_items.user_id', '=', userId.toString())
+      .where('shopping_items.id', '=', id)
+      .executeTakeFirst()
+
+    return record
+      ? ShoppingItem.create({
+          id: ShoppingItemIdentifier.fromString(record.id),
+          userId,
+          ingredientId: record.ingredient_id,
+          name: record.name,
+          quantity: record.quantity,
+          ...parseCatalogValues(record),
+          inBasket: record.in_basket,
+          createdAt: record.created_at,
+        })
+      : null
   }
 
   /**

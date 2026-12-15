@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core'
 import { err, ok, type Result } from '#core/result'
-import { convertQuantity } from '#inventory/domain/catalog'
+import { convertQuantity, defaultState } from '#inventory/domain/catalog'
 import { validateExpiryDate } from '#inventory/domain/expiry'
 import {
   Ingredient,
@@ -27,8 +27,11 @@ export interface AddIngredientParams {
   quantity: number
   unit: IngredientUnit
   category: IngredientCategory
-  state: IngredientState
-  lowStockThreshold: number
+  /**
+   * The default state of the category when not given.
+   */
+  state?: IngredientState
+  lowStockThreshold?: number
   expiresOn?: string | null
   expiryKind?: ExpiryKind
 }
@@ -62,7 +65,7 @@ export class AddIngredient {
       return err(quantity.error)
     }
 
-    const lowStockThreshold = validateQuantity(params.lowStockThreshold)
+    const lowStockThreshold = validateQuantity(params.lowStockThreshold ?? 0)
 
     if (!lowStockThreshold.ok) {
       return err(lowStockThreshold.error)
@@ -74,8 +77,9 @@ export class AddIngredient {
       return err(expiresOn.error)
     }
 
+    const state = params.state ?? defaultState(params.category)
     const now = new Date()
-    const known = await this.#findKnown(params, name.value)
+    const known = await this.#findKnown(params.userId, params.unit, state, name.value)
     const ingredient =
       known ??
       Ingredient.create({
@@ -84,7 +88,7 @@ export class AddIngredient {
         name: name.value,
         unit: params.unit,
         category: params.category,
-        state: params.state,
+        state,
         lowStockThreshold: lowStockThreshold.value,
         lastBatchQuantity: null,
         batches: [],
@@ -105,7 +109,12 @@ export class AddIngredient {
     return ok(stocked)
   }
 
-  async #findKnown({ userId, unit, state }: AddIngredientParams, name: string) {
+  async #findKnown(
+    userId: UserIdentifier,
+    unit: IngredientUnit,
+    state: IngredientState,
+    name: string
+  ) {
     const products = await this.pantryProducts.execute(userId)
     const product = findProduct(
       products.filter((candidate) => convertQuantity(1, unit, candidate.unit) !== null),

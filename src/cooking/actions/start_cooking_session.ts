@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core'
-import { COOKING_SESSION_TTL_MS, INITIAL_STATE } from '#cooking/domain/cooking_session'
+import { sessionExpiry, INITIAL_STATE } from '#cooking/domain/cooking_session'
 import { CookingSessionRepository } from '#cooking/repositories/cooking_session_repository'
 import { err, ok, type Result } from '#core/result'
 import { RecipeQuery } from '#recipes/queries/recipe_query'
@@ -41,7 +41,7 @@ export class StartCookingSession {
       userId: params.userId,
       recipe,
       state: INITIAL_STATE,
-      expiresAt: new Date(now.getTime() + COOKING_SESSION_TTL_MS),
+      expiresAt: sessionExpiry(now),
     })
 
     return code ? ok(code) : err({ type: 'code_exhausted' })

@@ -2,17 +2,15 @@ import { inject } from '@adonisjs/core'
 import { err, ok, type Result } from '#core/result'
 import { AddIngredient } from '#inventory/actions/add_ingredient'
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch'
-import { convertQuantity, type ExpiryKind } from '#inventory/domain/catalog'
 import {
   validateBatch,
   type Ingredient,
   type InvalidIngredientError,
 } from '#inventory/domain/ingredient'
-import { findProduct } from '#inventory/domain/pantry_product'
-import { PantryProductsQuery } from '#inventory/queries/pantry_products_query'
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { ExpiryKind } from '#inventory/domain/catalog'
 import type {
   InvalidShoppingItemError,
   ShoppingItem,
@@ -32,6 +30,10 @@ export interface Purchase extends Pick<ShoppingItemChanges, 'quantity' | 'unit' 
 export interface StorePurchasesParams {
   userId: UserIdentifier
   purchases: Purchase[]
+  /**
+   * The items of the basket left behind, which leave the list too.
+   */
+  discarded: string[]
 }
 
 export interface MissingExpiryDateError {
@@ -49,13 +51,13 @@ export type StorePurchasesResult = Result<
 
 /**
  * Puts what was bought on the shelves, in one go: each purchase becomes a
- * batch of its ingredient, or a new ingredient, and leaves the list.
+ * batch of its ingredient, or a new ingredient, and leaves the list with
+ * the discarded ones.
  */
 @inject()
 export class StorePurchases {
   constructor(
     private readonly shoppingItems: ShoppingItemRepository,
-    private readonly pantryProducts: PantryProductsQuery,
     private readonly addIngredient: AddIngredient,
     private readonly addIngredientBatch: AddIngredientBatch,
     private readonly transactions: TransactionManager
@@ -98,41 +100,35 @@ export class StorePurchases {
         stored.push(await this.#store(item, purchase))
       }
 
-      await this.shoppingItems.delete(
-        params.userId,
-        purchases.map(({ item }) => item.id)
-      )
+      await this.shoppingItems.delete(params.userId, [
+        ...purchases.map(({ item }) => item.id),
+        ...params.discarded,
+      ])
       return ok(stored)
     })
   }
 
   /**
-   * The pantry may have gained the product since the item was listed.
+   * A linked item is counted in the unit of its ingredient; any other one
+   * may match a product the pantry gained since it was listed.
    */
   async #store(item: ShoppingItem, { expiresOn, expiryKind }: Purchase) {
-    const products = await this.pantryProducts.execute(item.userId)
-    const product =
-      products.find(({ id }) => id === item.ingredientId) ??
-      findProduct(products, item.name, item.state)
-    const quantity = product && convertQuantity(item.quantity, item.unit, product.unit)
-    const result =
-      product && quantity
-        ? await this.addIngredientBatch.execute({
-            userId: item.userId,
-            id: product.id,
-            batch: { quantity, expiresOn, expiryKind },
-          })
-        : await this.addIngredient.execute({
-            userId: item.userId,
-            name: item.name,
-            quantity: item.quantity,
-            unit: item.unit,
-            category: item.category,
-            state: item.state,
-            lowStockThreshold: 0,
-            expiresOn,
-            expiryKind,
-          })
+    const result = item.ingredientId
+      ? await this.addIngredientBatch.execute({
+          userId: item.userId,
+          id: item.ingredientId,
+          batch: { quantity: item.quantity, expiresOn, expiryKind },
+        })
+      : await this.addIngredient.execute({
+          userId: item.userId,
+          name: item.name,
+          quantity: item.quantity,
+          unit: item.unit,
+          category: item.category,
+          state: item.state,
+          expiresOn,
+          expiryKind,
+        })
 
     if (!result.ok) {
       throw new Error(`Cannot store the validated purchase ${item.id}: ${result.error.type}`)

@@ -1,8 +1,15 @@
 import { randomInt } from 'node:crypto'
+import { addHours } from '#utils/dates'
 import type { RecipeView } from '#recipes/queries/recipe_query'
 
-export const COOKING_SESSION_TTL_MS = 6 * 60 * 60 * 1000
 export const SESSION_CODE_PATTERN = /^\d{6}$/
+
+/**
+ * A session lives six hours after its last change.
+ */
+export function sessionExpiry(now: Date) {
+  return addHours(now, 6)
+}
 
 /**
  * A running timer only stores when it started, in server time: every
