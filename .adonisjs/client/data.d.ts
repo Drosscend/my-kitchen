@@ -12,12 +12,12 @@ import type IdentityOauthConnectionTransformer from '#app/identity/transformers/
 import type IdentityUserTransformer from '#app/identity/transformers/user_transformer'
 import type InventoryExpiryWarningTransformer from '#app/inventory/transformers/expiry_warning_transformer'
 import type InventoryIngredientTransformer from '#app/inventory/transformers/ingredient_transformer'
+import type InventoryPantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer'
+import type InventoryShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer'
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
 import type RecipesRecipeTransformer from '#app/recipes/transformers/recipe_transformer'
-import type ShoppingPantryProductTransformer from '#app/shopping/transformers/pantry_product_transformer'
-import type ShoppingShoppingItemTransformer from '#app/shopping/transformers/shopping_item_transformer'
 import type InertiaMiddleware from '#app/middleware/inertia_middleware'
 
 export namespace Data {
@@ -50,6 +50,14 @@ export namespace Data {
     export namespace Ingredient {
       export type Variants = InferVariants<InventoryIngredientTransformer>
     }
+    export type PantryProduct = InferData<InventoryPantryProductTransformer>
+    export namespace PantryProduct {
+      export type Variants = InferVariants<InventoryPantryProductTransformer>
+    }
+    export type ShoppingItem = InferData<InventoryShoppingItemTransformer>
+    export namespace ShoppingItem {
+      export type Variants = InferVariants<InventoryShoppingItemTransformer>
+    }
   }
   export namespace Notifications {
     export type NotificationSettings = InferData<NotificationsNotificationSettingsTransformer>
@@ -69,16 +77,6 @@ export namespace Data {
     export type Recipe = InferData<RecipesRecipeTransformer>
     export namespace Recipe {
       export type Variants = InferVariants<RecipesRecipeTransformer>
-    }
-  }
-  export namespace Shopping {
-    export type PantryProduct = InferData<ShoppingPantryProductTransformer>
-    export namespace PantryProduct {
-      export type Variants = InferVariants<ShoppingPantryProductTransformer>
-    }
-    export type ShoppingItem = InferData<ShoppingShoppingItemTransformer>
-    export namespace ShoppingItem {
-      export type Variants = InferVariants<ShoppingShoppingItemTransformer>
     }
   }
   export type SharedProps = InferSharedProps<InertiaMiddleware>

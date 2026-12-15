@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
+import { AISLE_VALUES, AISLES, aisleOf, type Aisle } from '#inventory/domain/aisle'
 import { isHouseholdProduct } from '#inventory/domain/common_products'
-import { AISLE_VALUES, AISLES, aisleOf, type Aisle } from '#shopping/domain/aisle'
-import { ShoppingItemRepository } from '#shopping/repositories/shopping_item_repository'
+import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog'
 

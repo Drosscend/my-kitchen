@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
 import { findProduct } from '#inventory/domain/pantry_product'
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query'
-import { ShoppingItemRepository } from '#shopping/repositories/shopping_item_repository'
+import { ShoppingListQuery } from '#inventory/queries/shopping_list_query'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { RecipeIngredientProperties } from '#recipes/domain/recipe'
 
@@ -16,7 +16,7 @@ export interface RecipeShoppingView extends RecipeIngredientProperties {
 @inject()
 export class RecipeShoppingQuery {
   constructor(
-    private readonly shoppingItems: ShoppingItemRepository,
+    private readonly shoppingList: ShoppingListQuery,
     private readonly pantryProducts: PantryProductsQuery
   ) {}
 
@@ -25,7 +25,7 @@ export class RecipeShoppingQuery {
     ingredients: RecipeIngredientProperties[]
   ): Promise<RecipeShoppingView[]> {
     const [items, products] = await Promise.all([
-      this.shoppingItems.listForUser(userId),
+      this.shoppingList.execute(userId),
       this.pantryProducts.execute(userId),
     ])
     const inStock = products.filter((product) => product.quantity > 0)

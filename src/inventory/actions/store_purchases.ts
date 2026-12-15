@@ -10,15 +10,15 @@ import {
 } from '#inventory/domain/ingredient'
 import { findProduct } from '#inventory/domain/pantry_product'
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query'
+import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import { ShoppingItemRepository } from '#shopping/repositories/shopping_item_repository'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type {
   InvalidShoppingItemError,
   ShoppingItem,
   ShoppingItemChanges,
   ShoppingItemNotFoundError,
-} from '#shopping/domain/shopping_item'
+} from '#inventory/domain/shopping_item'
 
 export interface Purchase extends Pick<ShoppingItemChanges, 'quantity' | 'unit' | 'category'> {
   id: string

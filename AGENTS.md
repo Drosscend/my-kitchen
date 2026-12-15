@@ -20,7 +20,7 @@ Use Kysely with Postgres for persistence. Keep database invariants in migrations
 
 ## Capabilities
 
-`identity` (accounts, connected applications), `inventory` (the pantry), `shopping` (the shopping list), `recipes` (the library), `cooking` (shared sessions) and `notifications` (the expiry digest, push devices and their settings) each have their `app/<capability>` delivery slice and `src/<capability>` core. `app/mcp` is delivery only: it adapts the MCP SDK to the same Actions and Queries, one stateless server per request bound to the token owner. `app/oauth` mounts the oidc-provider authorization server that issues those tokens; its storage lives in `src/identity`.
+`identity` (accounts, connected applications), `inventory` (the pantry and its shopping list), `recipes` (the library), `cooking` (shared sessions) and `notifications` (the expiry digest, push devices and their settings) each have their `app/<capability>` delivery slice and `src/<capability>` core. Capabilities depend on each other in one direction, `cooking` then `recipes` then `inventory` then `identity`, with `notifications` above `inventory` ([ADR 0015](docs/adr/0015-one-way-dependencies-between-capabilities.md)). `app/mcp` is delivery only: it adapts the MCP SDK to the same Actions and Queries, one stateless server per request bound to the token owner. `app/oauth` mounts the oidc-provider authorization server that issues those tokens; its storage lives in `src/identity`.
 
 ## Interface
 

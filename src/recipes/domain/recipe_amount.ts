@@ -1,4 +1,4 @@
-import type { Amount } from '#shopping/domain/shopping_item'
+import type { Amount } from '#inventory/domain/shopping_item'
 
 /**
  * A recipe writes its units freely. Null when its amount says nothing of

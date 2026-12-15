@@ -2,15 +2,15 @@ import { inject } from '@adonisjs/core'
 import { err, ok, type Result } from '#core/result'
 import { validateName, type InvalidIngredientError } from '#inventory/domain/ingredient'
 import { findProduct } from '#inventory/domain/pantry_product'
-import { PantryProductsQuery } from '#inventory/queries/pantry_products_query'
-import { TransactionManager } from '#shared/services/transaction_manager'
 import {
   ShoppingItem,
   validatePurchaseQuantity,
   type InvalidPurchaseQuantityError,
   type NewShoppingItem,
-} from '#shopping/domain/shopping_item'
-import { ShoppingItemRepository } from '#shopping/repositories/shopping_item_repository'
+} from '#inventory/domain/shopping_item'
+import { PantryProductsQuery } from '#inventory/queries/pantry_products_query'
+import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
+import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
 export interface AddShoppingItemsParams {

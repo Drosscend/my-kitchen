@@ -2,15 +2,15 @@ import app from '@adonisjs/core/services/app'
 import { test } from '@japa/runner'
 import { sql } from 'kysely'
 import { AddIngredient } from '#inventory/actions/add_ingredient'
+import { AddShoppingItems } from '#inventory/actions/add_shopping_items'
 import { today } from '#inventory/domain/expiry'
 import { db } from '#shared/services/db'
-import { AddShoppingItems } from '#shopping/actions/add_shopping_items'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { addRecipe, BREAD } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
 import type { User } from '#identity/domain/user'
-import type { NewShoppingItem } from '#shopping/domain/shopping_item'
+import type { NewShoppingItem } from '#inventory/domain/shopping_item'
 
 async function addMilk(user: User, quantity = 2) {
   const addIngredient = await app.container.make(AddIngredient)

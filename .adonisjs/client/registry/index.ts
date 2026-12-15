@@ -98,12 +98,6 @@ const routes = {
     tokens: [[0,"shopping"],[1,"id"]],
     types: placeholder as Registry['shopping.destroy']['types'],
   },
-  'recipes.shopping.store': {
-    methods: ["POST"],
-    pattern: '/recipes/:id/shopping',
-    tokens: [[0,"recipes"],[1,"id"],[0,"shopping"]],
-    types: placeholder as Registry['recipes.shopping.store']['types'],
-  },
   'recipes.index': {
     methods: ["GET","HEAD"],
     pattern: '/recipes',
@@ -145,6 +139,12 @@ const routes = {
     pattern: '/recipes/:id',
     tokens: [[0,"recipes"],[1,"id"]],
     types: placeholder as Registry['recipes.destroy']['types'],
+  },
+  'recipes.shopping.store': {
+    methods: ["POST"],
+    pattern: '/recipes/:id/shopping',
+    tokens: [[0,"recipes"],[1,"id"],[0,"shopping"]],
+    types: placeholder as Registry['recipes.shopping.store']['types'],
   },
   'account.notifications.update': {
     methods: ["PUT"],

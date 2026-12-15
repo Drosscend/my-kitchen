@@ -51,7 +51,9 @@ A product most kitchens buy, written in the code with its usual unit, category, 
 **Perishable**:
 A fresh ingredient of a perishable category. Freezing suspends perishability; a dry ingredient, a can or a packet of pasta, is never perishable.
 
-## Shopping
+## Shopping list
+
+Part of the inventory capability.
 
 **Shopping item**:
 Something to buy: a name, a quantity, a unit, a category and a state. An item linked to an ingredient takes all but its quantity from it, and an ingredient has one item at most. "Article" in the interface.

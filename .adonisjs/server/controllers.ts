@@ -32,14 +32,19 @@ export const controllers = {
   inventory: {
     AddIngredientBatch: () => import('#app/inventory/controllers/add_ingredient_batch_controller'),
     AddIngredient: () => import('#app/inventory/controllers/add_ingredient_controller'),
+    AddShoppingItem: () => import('#app/inventory/controllers/add_shopping_item_controller'),
     AdjustIngredientQuantity: () => import('#app/inventory/controllers/adjust_ingredient_quantity_controller'),
     Inventory: () => import('#app/inventory/controllers/inventory_controller'),
     InventoryMarkdown: () => import('#app/inventory/controllers/inventory_markdown_controller'),
     RemoveIngredientBatch: () => import('#app/inventory/controllers/remove_ingredient_batch_controller'),
     RemoveIngredient: () => import('#app/inventory/controllers/remove_ingredient_controller'),
+    RemoveShoppingItem: () => import('#app/inventory/controllers/remove_shopping_item_controller'),
+    ShoppingList: () => import('#app/inventory/controllers/shopping_list_controller'),
+    StorePurchases: () => import('#app/inventory/controllers/store_purchases_controller'),
     UpdateExpiryWarnings: () => import('#app/inventory/controllers/update_expiry_warnings_controller'),
     UpdateIngredientBatch: () => import('#app/inventory/controllers/update_ingredient_batch_controller'),
     UpdateIngredient: () => import('#app/inventory/controllers/update_ingredient_controller'),
+    UpdateShoppingItem: () => import('#app/inventory/controllers/update_shopping_item_controller'),
   },
   mcp: {
     Mcp: () => import('#app/mcp/controllers/mcp_controller'),
@@ -58,6 +63,7 @@ export const controllers = {
   },
   recipes: {
     AddRecipe: () => import('#app/recipes/controllers/add_recipe_controller'),
+    AddRecipeToShoppingList: () => import('#app/recipes/controllers/add_recipe_to_shopping_list_controller'),
     DeleteRecipe: () => import('#app/recipes/controllers/delete_recipe_controller'),
     EditRecipe: () => import('#app/recipes/controllers/edit_recipe_controller'),
     NewRecipe: () => import('#app/recipes/controllers/new_recipe_controller'),
@@ -76,13 +82,5 @@ export const controllers = {
     Robots: () => import('#app/shared/controllers/robots_controller'),
     ShoppingList: () => import('#app/shared/controllers/shopping_list_controller'),
     Sitemap: () => import('#app/shared/controllers/sitemap_controller'),
-  },
-  shopping: {
-    AddRecipeToShoppingList: () => import('#app/shopping/controllers/add_recipe_to_shopping_list_controller'),
-    AddShoppingItem: () => import('#app/shopping/controllers/add_shopping_item_controller'),
-    RemoveShoppingItem: () => import('#app/shopping/controllers/remove_shopping_item_controller'),
-    ShoppingList: () => import('#app/shopping/controllers/shopping_list_controller'),
-    StorePurchases: () => import('#app/shopping/controllers/store_purchases_controller'),
-    UpdateShoppingItem: () => import('#app/shopping/controllers/update_shopping_item_controller'),
   },
 }

@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core'
-import { ShoppingItemRepository } from '#shopping/repositories/shopping_item_repository'
+import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
 export interface RemoveShoppingItemsParams {

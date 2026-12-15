@@ -1,8 +1,8 @@
 import { inject } from '@adonisjs/core'
 import vine from '@vinejs/vine'
+import { shoppingErrorMessages } from '#app/inventory/error_messages'
 import { recipeErrorMessages } from '#app/recipes/error_messages'
-import { shoppingErrorMessages } from '#app/shopping/error_messages'
-import { AddRecipeToShoppingList } from '#shopping/actions/add_recipe_to_shopping_list'
+import { AddRecipeToShoppingList } from '#recipes/actions/add_recipe_to_shopping_list'
 import type { HttpContext } from '@adonisjs/core/http'
 
 @inject()

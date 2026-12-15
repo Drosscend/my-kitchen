@@ -1,8 +1,8 @@
 import { inject } from '@adonisjs/core'
+import { ShoppingItem } from '#inventory/domain/shopping_item'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
+import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import { ShoppingItem } from '#shopping/domain/shopping_item'
-import { ShoppingItemRepository } from '#shopping/repositories/shopping_item_repository'
 import type { Ingredient } from '#inventory/domain/ingredient'
 
 export interface StockChange {

@@ -1,9 +1,9 @@
 import { inject } from '@adonisjs/core'
 import vine from '@vinejs/vine'
+import { shoppingErrorMessages } from '#app/inventory/error_messages'
 import { expiryFields, ingredientFields } from '#app/inventory/validators'
-import { shoppingErrorMessages } from '#app/shopping/error_messages'
-import { RemoveShoppingItems } from '#shopping/actions/remove_shopping_items'
-import { StorePurchases } from '#shopping/actions/store_purchases'
+import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items'
+import { StorePurchases } from '#inventory/actions/store_purchases'
 import type { HttpContext } from '@adonisjs/core/http'
 
 @inject()

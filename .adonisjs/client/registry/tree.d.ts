@@ -52,9 +52,6 @@ export interface ApiDefinition {
     destroy: typeof routes['shopping.destroy']
   }
   recipes: {
-    shopping: {
-      store: typeof routes['recipes.shopping.store']
-    }
     index: typeof routes['recipes.index']
     create: typeof routes['recipes.create']
     store: typeof routes['recipes.store']
@@ -62,6 +59,9 @@ export interface ApiDefinition {
     edit: typeof routes['recipes.edit']
     update: typeof routes['recipes.update']
     destroy: typeof routes['recipes.destroy']
+    shopping: {
+      store: typeof routes['recipes.shopping.store']
+    }
   }
   notifications: {
     unsubscribe: typeof routes['notifications.unsubscribe']

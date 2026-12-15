@@ -19,7 +19,6 @@ export type ScannedRoutes = {
     'shopping.purchases.store': { paramsTuple?: []; params?: {} }
     'shopping.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'shopping.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'recipes.shopping.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'recipes.index': { paramsTuple?: []; params?: {} }
     'recipes.create': { paramsTuple?: []; params?: {} }
     'recipes.store': { paramsTuple?: []; params?: {} }
@@ -27,6 +26,7 @@ export type ScannedRoutes = {
     'recipes.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'recipes.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'recipes.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'recipes.shopping.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'account.notifications.update': { paramsTuple?: []; params?: {} }
     'account.push_devices.store': { paramsTuple?: []; params?: {} }
     'account.push_devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -154,8 +154,8 @@ export type ScannedRoutes = {
     'inventory.batches.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'shopping.store': { paramsTuple?: []; params?: {} }
     'shopping.purchases.store': { paramsTuple?: []; params?: {} }
-    'recipes.shopping.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'recipes.store': { paramsTuple?: []; params?: {} }
+    'recipes.shopping.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'account.push_devices.store': { paramsTuple?: []; params?: {} }
     'account.push_devices.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'notifications.unsubscribe': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }

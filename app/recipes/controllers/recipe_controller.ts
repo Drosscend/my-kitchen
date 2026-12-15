@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
 import RecipeTransformer from '#app/recipes/transformers/recipe_transformer'
 import { RecipeQuery } from '#recipes/queries/recipe_query'
-import { RecipeShoppingQuery } from '#shopping/queries/recipe_shopping_query'
+import { RecipeShoppingQuery } from '#recipes/queries/recipe_shopping_query'
 import type { HttpContext } from '@adonisjs/core/http'
 
 @inject()

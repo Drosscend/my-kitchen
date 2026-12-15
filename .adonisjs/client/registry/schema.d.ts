@@ -146,48 +146,48 @@ export interface Registry {
       paramsTuple: []
       params: {}
       query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shopping/controllers/shopping_list_controller').default['render']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shopping/controllers/shopping_list_controller').default['render']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shopping/controllers/shopping_list_controller').default['render']>>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/shopping_list_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/shopping_list_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/shopping_list_controller').default['render']>>>
     }
   }
   'shopping.store': {
     methods: ["POST"]
     pattern: '/shopping'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#app/shopping/controllers/add_shopping_item_controller').default)['validator']>>
+      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/add_shopping_item_controller').default)['validator']>>
       paramsTuple: []
       params: {}
-      query: ExtractQuery<InferInput<(typeof import('#app/shopping/controllers/add_shopping_item_controller').default)['validator']>>
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shopping/controllers/add_shopping_item_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shopping/controllers/add_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shopping/controllers/add_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/add_shopping_item_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'shopping.purchases.store': {
     methods: ["POST"]
     pattern: '/shopping/purchases'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#app/shopping/controllers/store_purchases_controller').default)['validator']>>
+      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/store_purchases_controller').default)['validator']>>
       paramsTuple: []
       params: {}
-      query: ExtractQuery<InferInput<(typeof import('#app/shopping/controllers/store_purchases_controller').default)['validator']>>
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shopping/controllers/store_purchases_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shopping/controllers/store_purchases_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shopping/controllers/store_purchases_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/store_purchases_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/store_purchases_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/store_purchases_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/store_purchases_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'shopping.update': {
     methods: ["PATCH"]
     pattern: '/shopping/:id'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#app/shopping/controllers/update_shopping_item_controller').default)['validator']>>
+      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/update_shopping_item_controller').default)['validator']>>
       paramsTuple: [ParamValue]
       params: { id: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#app/shopping/controllers/update_shopping_item_controller').default)['validator']>>
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shopping/controllers/update_shopping_item_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shopping/controllers/update_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shopping/controllers/update_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/update_shopping_item_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_shopping_item_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'shopping.destroy': {
@@ -198,22 +198,9 @@ export interface Registry {
       paramsTuple: [ParamValue]
       params: { id: ParamValue }
       query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shopping/controllers/remove_shopping_item_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shopping/controllers/remove_shopping_item_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shopping/controllers/remove_shopping_item_controller').default['execute']>>>
-    }
-  }
-  'recipes.shopping.store': {
-    methods: ["POST"]
-    pattern: '/recipes/:id/shopping'
-    types: {
-      body: ExtractBody<InferInput<(typeof import('#app/shopping/controllers/add_recipe_to_shopping_list_controller').default)['validator']>>
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#app/shopping/controllers/add_recipe_to_shopping_list_controller').default)['validator']>>
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shopping/controllers/add_recipe_to_shopping_list_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shopping/controllers/add_recipe_to_shopping_list_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shopping/controllers/add_recipe_to_shopping_list_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_shopping_item_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_shopping_item_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_shopping_item_controller').default['execute']>>>
     }
   }
   'recipes.index': {
@@ -305,6 +292,19 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/delete_recipe_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/delete_recipe_controller').default['execute']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/delete_recipe_controller').default['execute']>>>
+    }
+  }
+  'recipes.shopping.store': {
+    methods: ["POST"]
+    pattern: '/recipes/:id/shopping'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default)['validator']>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'account.notifications.update': {

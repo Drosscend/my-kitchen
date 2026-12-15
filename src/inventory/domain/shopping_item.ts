@@ -8,7 +8,7 @@ import {
   type IngredientUnit,
 } from '#inventory/domain/catalog'
 import { findCommonProduct } from '#inventory/domain/common_products'
-import { ShoppingItemIdentifier } from '#shopping/domain/shopping_item_identifier'
+import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier'
 import { capitalize } from '#utils/text'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { PantryProduct } from '#inventory/domain/pantry_product'

@@ -1,6 +1,6 @@
 import '#app/identity/routes'
 import '#app/inventory/routes'
-import '#app/shopping/routes'
+import '#app/inventory/routes'
 import '#app/recipes/routes'
 import '#app/cooking/routes'
 import '#app/notifications/routes'

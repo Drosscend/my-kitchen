@@ -1,8 +1,8 @@
 import { test } from '@japa/runner'
 import { UserIdentifier } from '#identity/domain/user_identifier'
-import { aisleOf } from '#shopping/domain/aisle'
-import { purchaseAmount } from '#shopping/domain/recipe_amount'
-import { ShoppingItem } from '#shopping/domain/shopping_item'
+import { aisleOf } from '#inventory/domain/aisle'
+import { ShoppingItem } from '#inventory/domain/shopping_item'
+import { purchaseAmount } from '#recipes/domain/recipe_amount'
 
 const FLOUR = {
   id: 'flour',

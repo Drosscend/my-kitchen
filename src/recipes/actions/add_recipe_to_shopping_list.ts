@@ -1,12 +1,12 @@
 import { inject } from '@adonisjs/core'
 import { err, type Result } from '#core/result'
-import { RecipeQuery } from '#recipes/queries/recipe_query'
 import {
   AddShoppingItems,
   type AddShoppingItemsError,
   type ListedItems,
-} from '#shopping/actions/add_shopping_items'
-import { purchaseAmount } from '#shopping/domain/recipe_amount'
+} from '#inventory/actions/add_shopping_items'
+import { purchaseAmount } from '#recipes/domain/recipe_amount'
+import { RecipeQuery } from '#recipes/queries/recipe_query'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { RecipeNotFoundError } from '#recipes/domain/recipe'
 

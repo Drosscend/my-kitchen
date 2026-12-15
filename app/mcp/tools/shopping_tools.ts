@@ -1,5 +1,6 @@
 import app from '@adonisjs/core/services/app'
 import { z } from 'zod'
+import { shoppingErrorMessages } from '#app/inventory/error_messages'
 import { toolError, toolResult } from '#app/mcp/tool_result'
 import {
   category,
@@ -11,15 +12,14 @@ import {
   toOutput,
   unit,
 } from '#app/mcp/tools/inventory_tools'
-import { shoppingErrorMessages } from '#app/shopping/error_messages'
-import { AddShoppingItems } from '#shopping/actions/add_shopping_items'
-import { RemoveShoppingItems } from '#shopping/actions/remove_shopping_items'
-import { StorePurchases } from '#shopping/actions/store_purchases'
-import { UpdateShoppingItem } from '#shopping/actions/update_shopping_item'
-import { ShoppingListQuery } from '#shopping/queries/shopping_list_query'
+import { AddShoppingItems } from '#inventory/actions/add_shopping_items'
+import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items'
+import { StorePurchases } from '#inventory/actions/store_purchases'
+import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item'
+import { ShoppingListQuery } from '#inventory/queries/shopping_list_query'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
-import type { ShoppingItem } from '#shopping/domain/shopping_item'
-import type { ShoppingItemView } from '#shopping/queries/shopping_list_query'
+import type { ShoppingItem } from '#inventory/domain/shopping_item'
+import type { ShoppingItemView } from '#inventory/queries/shopping_list_query'
 import type { McpServer } from '@modelcontextprotocol/server'
 
 const itemOutput = z.object({

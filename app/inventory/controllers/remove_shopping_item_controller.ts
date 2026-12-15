@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core'
-import { RemoveShoppingItems } from '#shopping/actions/remove_shopping_items'
+import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items'
 import type { HttpContext } from '@adonisjs/core/http'
 
 @inject()

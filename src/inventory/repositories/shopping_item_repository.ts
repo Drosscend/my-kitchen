@@ -1,9 +1,9 @@
 import { inject } from '@adonisjs/core'
 import { UserIdentifier } from '#identity/domain/user_identifier'
 import { parseCatalogValues } from '#inventory/domain/catalog'
+import { ShoppingItem } from '#inventory/domain/shopping_item'
+import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import { ShoppingItem } from '#shopping/domain/shopping_item'
-import { ShoppingItemIdentifier } from '#shopping/domain/shopping_item_identifier'
 
 @inject()
 export class ShoppingItemRepository {
