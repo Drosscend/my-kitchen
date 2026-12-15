@@ -10,14 +10,14 @@ import type { User } from '#identity/domain/user'
 export const BREAD = {
   title: 'Pain maison',
   description: 'Un pain simple',
-  base_servings: 2,
+  baseServings: 2,
   ingredients: [
     { id: 'flour', name: 'Farine', amount: 500, unit: 'g' },
     { id: 'water', name: 'Eau', amount: 300, unit: 'mL' },
   ],
   steps: [
     { id: 'mix', title: 'Pétrir', content: 'Mélanger {flour} et {water}.' },
-    { id: 'rest', content: 'Laisser lever {timer}.', timer_seconds: 3600 },
+    { id: 'rest', content: 'Laisser lever {timer}.', timerSeconds: 3600 },
   ],
   notes: 'Le four doit être **très** chaud.',
 }

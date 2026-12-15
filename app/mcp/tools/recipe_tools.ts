@@ -19,7 +19,7 @@ import type { McpServer } from '@modelcontextprotocol/server'
 const recipeDocument = z.object({
   title: z.string().min(1).max(200),
   description: z.string().optional(),
-  base_servings: z.number().int().positive().optional().describe('Portions de base, 4 par défaut'),
+  baseServings: z.number().int().positive().optional().describe('Portions de base, 4 par défaut'),
   ingredients: z.array(
     z.object({
       id: z.string().min(1).max(100).describe('Clé courte mentionnée dans les étapes comme {id}'),
@@ -36,7 +36,7 @@ const recipeDocument = z.object({
         .string()
         .min(1)
         .describe('Texte de l’étape, avec {id} pour un ingrédient et {timer} pour son chrono'),
-      timer_seconds: z.number().int().positive().optional(),
+      timerSeconds: z.number().int().positive().optional(),
     })
   ),
   notes: z.string().optional().describe('Notes libres, **gras** autorisé'),
@@ -46,7 +46,7 @@ const recipeOutput = z.object({
   id: z.string(),
   title: z.string(),
   description: z.string().nullable(),
-  base_servings: z.number(),
+  baseServings: z.number(),
   notes: z.string().nullable(),
   ingredients: z.array(
     z.object({
@@ -61,7 +61,7 @@ const recipeOutput = z.object({
       id: z.string(),
       title: z.string().nullable(),
       content: z.string(),
-      timer_seconds: z.number().nullable(),
+      timerSeconds: z.number().nullable(),
     })
   ),
 })
@@ -72,7 +72,7 @@ export function toRecipeContent(document: RecipeDocument): RecipeContentInput {
   return {
     title: document.title,
     description: document.description,
-    baseServings: document.base_servings,
+    baseServings: document.baseServings,
     notes: document.notes,
     ingredients: document.ingredients.map((ingredient) => ({
       ref: ingredient.id,
@@ -84,7 +84,7 @@ export function toRecipeContent(document: RecipeDocument): RecipeContentInput {
       ref: step.id,
       title: step.title,
       content: step.content,
-      timerSeconds: step.timer_seconds,
+      timerSeconds: step.timerSeconds,
     })),
   }
 }
@@ -94,7 +94,7 @@ function toOutput(recipe: Recipe | RecipeView) {
     id: recipe.id,
     title: recipe.title,
     description: recipe.description,
-    base_servings: recipe.baseServings,
+    baseServings: recipe.baseServings,
     notes: recipe.notes,
     ingredients: recipe.ingredients.map((ingredient) => ({
       id: ingredient.ref,
@@ -106,7 +106,7 @@ function toOutput(recipe: Recipe | RecipeView) {
       id: step.ref,
       title: step.title,
       content: step.content,
-      timer_seconds: step.timerSeconds,
+      timerSeconds: step.timerSeconds,
     })),
   }
 }

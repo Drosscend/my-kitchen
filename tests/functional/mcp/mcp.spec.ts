@@ -432,13 +432,13 @@ test.group('MCP', (group) => {
     })
 
     assert.containsSubset(structured(added), {
-      recipe: { title: 'Pain maison', base_servings: 2, ingredients: [{ id: 'flour' }] },
+      recipe: { title: 'Pain maison', baseServings: 2, ingredients: [{ id: 'flour' }] },
     })
     assert.containsSubset(structured(replaced), { recipe: { id, title: 'Pain complet' } })
     assert.containsSubset(structured(read), {
       recipe: {
         title: 'Pain complet',
-        steps: [{ id: 'mix' }, { id: 'rest', timer_seconds: 3600 }],
+        steps: [{ id: 'mix' }, { id: 'rest', timerSeconds: 3600 }],
       },
     })
     assert.deepEqual(structured(deleted), { deleted: true })
