@@ -27,7 +27,12 @@ export function CopyButton({
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(await text())
+      // Safari only writes to the clipboard within the click: the text,
+      // which may still be loading, goes in as a promise.
+      const blob = Promise.resolve(text()).then(
+        (value) => new Blob([value], { type: 'text/plain' })
+      )
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })])
       setCopied(true)
       onCopy?.()
       setTimeout(() => setCopied(false), 2000)

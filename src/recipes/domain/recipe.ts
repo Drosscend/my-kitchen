@@ -53,7 +53,7 @@ export interface RecipeContentInput {
 
 export interface InvalidRecipeError {
   type: 'invalid_recipe'
-  reason: 'empty_title' | 'no_content' | 'duplicate_ref' | 'invalid_servings'
+  reason: 'empty_title' | 'no_content' | 'empty_line' | 'duplicate_ref' | 'invalid_servings'
 }
 
 export interface RecipeNotFoundError {
@@ -106,6 +106,13 @@ export function validateRecipeContent(
     content: step.content.trim(),
     timerSeconds: step.timerSeconds ?? null,
   }))
+
+  if (
+    ingredients.some((ingredient) => !ingredient.ref || !ingredient.name) ||
+    steps.some((step) => !step.ref || !step.content)
+  ) {
+    return err({ type: 'invalid_recipe', reason: 'empty_line' })
+  }
 
   if (
     hasDuplicates(ingredients.map((ingredient) => ingredient.ref)) ||

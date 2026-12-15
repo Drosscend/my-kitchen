@@ -55,11 +55,6 @@ const SECTIONS: {
   },
 ]
 
-/**
- * Read once when the bundle loads, which is enough for a copyright line.
- */
-const CURRENT_YEAR = new Date().getFullYear()
-
 function isActive(url: string, path: string) {
   return url.startsWith(path)
 }
@@ -166,7 +161,7 @@ export default function Layout({ children }: { children: ReactElement }) {
       >
         <div className="page-width flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <span>
-            © {CURRENT_YEAR}{' '}
+            © {props.today.slice(0, 4)}{' '}
             <a href="https://kevin-dev.com" className="hover:text-foreground hover:underline">
               Kévin Véronési
             </a>

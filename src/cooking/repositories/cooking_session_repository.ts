@@ -1,6 +1,5 @@
 import { inject } from '@adonisjs/core'
 import { sql } from 'kysely'
-import { PostgresError } from 'postgres'
 import {
   type CookingSession,
   type CookingSessionState,
@@ -51,26 +50,21 @@ export class CookingSessionRepository {
    * not as the document.
    */
   async #insert(code: string, payload: CreateSessionPayload) {
-    try {
-      await this.transactions
-        .currentDatabase()
-        .insertInto('cooking_sessions')
-        .values({
-          code,
-          user_id: payload.userId?.toString() ?? null,
-          recipe: sql`${payload.recipe}::jsonb`,
-          state: sql`${payload.state}::jsonb`,
-          expires_at: payload.expiresAt,
-        })
-        .execute()
+    const inserted = await this.transactions
+      .currentDatabase()
+      .insertInto('cooking_sessions')
+      .values({
+        code,
+        user_id: payload.userId?.toString() ?? null,
+        recipe: sql`${payload.recipe}::jsonb`,
+        state: sql`${payload.state}::jsonb`,
+        expires_at: payload.expiresAt,
+      })
+      .onConflict((conflict) => conflict.column('code').doNothing())
+      .returning('code')
+      .executeTakeFirst()
 
-      return true
-    } catch (error) {
-      if (error instanceof PostgresError && error.code === '23505') {
-        return false
-      }
-      throw error
-    }
+    return inserted !== undefined
   }
 
   findLive(code: string, now: Date) {

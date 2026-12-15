@@ -177,7 +177,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
     }
 
     pending.current += 1
-    fetch(stateUrl, {
+    fetch(client.urlFor('cooking.state.update', { code: initial.code }), {
       method: 'PATCH',
       headers: { 'content-type': 'application/json', 'accept': 'application/json' },
       body: JSON.stringify(change),

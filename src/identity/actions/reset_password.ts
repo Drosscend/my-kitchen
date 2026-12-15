@@ -38,6 +38,7 @@ export class ResetPassword {
     }
 
     const tokenHash = hashSecureToken(params.token)
+    const passwordHash = await hash.make(password.value)
 
     const result: ResetPasswordResult = await this.transactions.run(async () => {
       const token = await this.tokens.findValid(tokenHash, new Date())
@@ -47,7 +48,7 @@ export class ResetPassword {
       }
 
       const userId = UserIdentifier.fromString(token.userId)
-      const user = await this.users.updatePassword(userId, await hash.make(password.value))
+      const user = await this.users.updatePassword(userId, passwordHash)
       await this.tokens.deleteForUser(userId)
       await this.verificationTokens.deleteAddressChangesForUser(userId, user.emailAddress)
       return ok(user)

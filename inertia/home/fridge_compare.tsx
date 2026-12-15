@@ -1,8 +1,10 @@
+import { usePage } from '@inertiajs/react'
 import { cn } from 'cn'
 import { ChevronsLeftRightIcon } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useState } from 'react'
-import { addDays } from '#utils/dates'
+import { parseISO } from '#utils/dates'
 import { type Ingredient } from '~/inventory/catalog'
+import { dateIn } from '~/inventory/expiry'
 import { StickyNote } from '~/inventory/sticky_note'
 import { type Swatch } from '~/swatch'
 
@@ -10,10 +12,6 @@ declare module 'react' {
   interface CSSProperties {
     '--cut'?: string
   }
-}
-
-function inDays(days: number) {
-  return addDays(new Date(), days).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })
 }
 
 const notes: (Pick<
@@ -152,6 +150,7 @@ function PostIt({
  * the other.
  */
 export function FridgeCompare() {
+  const { today } = usePage().props
   const [cut, setCut] = useState(50)
   const [moved, setMoved] = useState(false)
   const [glide, setGlide] = useState(false)
@@ -204,7 +203,10 @@ export function FridgeCompare() {
             {notes.map(({ left, top, rotate, ...note }) => (
               <StickyNote
                 key={note.name}
-                ingredient={{ ...note, expiresOn: inDays(note.daysLeft ?? 0) }}
+                ingredient={{
+                  ...note,
+                  expiresOn: dateIn({ days: note.daysLeft ?? 0 }, parseISO(today)),
+                }}
                 style={{ left, top, rotate }}
                 className="absolute min-h-0 w-[44%] gap-1.5 px-2 pt-3.5 pb-2 text-[15px] sm:px-2.5 sm:pt-3.5"
               />

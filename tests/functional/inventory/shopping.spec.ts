@@ -155,6 +155,24 @@ test.group('Shopping list', (group) => {
     assert.lengthOf(await storedItems(user), 0)
   })
 
+  test('does not list a product that runs out twice when it was written by hand', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser('ada@example.com')
+    await client.post('/shopping').loginAs(user).withCsrfToken().form({ name: 'lait' })
+    const milk = await addMilk(user, 1)
+
+    await client
+      .post(`/inventory/${milk.id}/adjust`)
+      .loginAs(user)
+      .withCsrfToken()
+      .form({ delta: -1 })
+      .redirects(0)
+
+    assert.lengthOf(await storedItems(user), 1)
+  })
+
   test('keeps the item when its ingredient is deleted', async ({ client, assert }) => {
     const user = await createUser('ada@example.com')
     const milk = await addMilk(user)
