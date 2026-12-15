@@ -13,7 +13,7 @@
     "dev": "node ace serve --hmr",
     "test": "node ace test",
     "typecheck": "tsc --noEmit && tsc --noEmit --project inertia/tsconfig.json",
-    "db:codegen": "kysely-codegen --dialect postgres --env-file .env --out-file types/db.ts",
+    "db:codegen": "kysely-codegen --dialect postgres --date-parser string --env-file .env --out-file types/db.ts",
     "db:migrate": "node ace migrate",
     "db:fresh": "node ace migrate:fresh",
     "db:rollback": "node ace migrate:rollback",

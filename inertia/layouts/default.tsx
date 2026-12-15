@@ -1,5 +1,5 @@
-import { Link } from '@adonisjs/inertia/react'
-import { router as inertiaRouter, usePage } from '@inertiajs/react'
+import { Link, useRouter } from '@adonisjs/inertia/react'
+import { usePage } from '@inertiajs/react'
 import { cn } from 'cn'
 import {
   BookOpenIcon,
@@ -16,52 +16,46 @@ import { Toaster } from '~/components/ui/sonner'
 import { type Swatch } from '~/swatch'
 import { trackEvent } from '~/track_event'
 
-type Route = 'inventory.index' | 'shopping.index' | 'recipes.index' | 'account.show'
-
 const SECTIONS: {
-  route: Route
-  path: string
+  route: 'inventory.index' | 'shopping.index' | 'recipes.index' | 'account.show'
   label: string
   icon: LucideIcon
   swatch: Swatch
 }[] = [
   {
     route: 'inventory.index',
-    path: '/inventory',
     label: 'Inventaire',
     icon: ShelvingUnitIcon,
     swatch: 'mustard',
   },
   {
     route: 'shopping.index',
-    path: '/shopping',
     label: 'Courses',
     icon: ShoppingBasketIcon,
     swatch: 'cornflower',
   },
   {
     route: 'recipes.index',
-    path: '/recipes',
     label: 'Recettes',
     icon: BookOpenIcon,
     swatch: 'tomato',
   },
   {
     route: 'account.show',
-    path: '/account',
     label: 'Compte',
     icon: CircleUserRoundIcon,
     swatch: 'sage',
   },
 ]
 
-function isActive(url: string, path: string) {
-  return url.startsWith(path)
+function isActive(url: string, route: (typeof SECTIONS)[number]['route']) {
+  return url.startsWith(client.urlFor(route))
 }
 
 export default function Layout({ children }: { children: ReactElement }) {
   const { url, flash, props } = usePage()
-  const shopping = isActive(url, '/shopping')
+  const router = useRouter()
+  const shopping = isActive(url, 'shopping.index')
 
   useEffect(() => {
     toast.dismiss()
@@ -83,10 +77,10 @@ export default function Layout({ children }: { children: ReactElement }) {
         action: added && {
           label: 'Annuler',
           onClick: () =>
-            inertiaRouter.delete(client.urlFor('shopping.destroy', { id }), {
-              preserveScroll: true,
-              preserveState: true,
-            }),
+            router.delete(
+              { route: 'shopping.destroy', routeParams: { id } },
+              { preserveScroll: true, preserveState: true }
+            ),
         },
       })
     }
@@ -110,8 +104,8 @@ export default function Layout({ children }: { children: ReactElement }) {
 
           {props.user ? (
             <nav aria-label="Navigation" className="hidden gap-1 self-end md:flex">
-              {SECTIONS.map(({ route, path, label, swatch }) => {
-                const active = isActive(url, path)
+              {SECTIONS.map(({ route, label, swatch }) => {
+                const active = isActive(url, route)
 
                 return (
                   <Link
@@ -205,8 +199,8 @@ export default function Layout({ children }: { children: ReactElement }) {
           aria-label="Navigation"
           className="fixed inset-x-0 bottom-0 isolate z-40 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
         >
-          {SECTIONS.map(({ route, path, label, icon: Icon, swatch }) => {
-            const active = isActive(url, path)
+          {SECTIONS.map(({ route, label, icon: Icon, swatch }) => {
+            const active = isActive(url, route)
 
             return (
               <Link

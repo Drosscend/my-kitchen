@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core'
-import { sql, type Selectable } from 'kysely'
+import { type Selectable } from 'kysely'
 import { UserIdentifier } from '#identity/domain/user_identifier'
 import { parseCatalogValues } from '#inventory/domain/catalog'
 import { parseExpiry } from '#inventory/domain/expiry'
@@ -30,17 +30,7 @@ interface BatchRecord {
   created_at: Date
 }
 
-/**
- * Read as text: postgres.js would turn a date into a JavaScript Date at
- * midnight UTC, a time the calendar date never had.
- */
-const batchColumns = [
-  'id',
-  'quantity',
-  sql<string | null>`expires_on::text`.as('expires_on'),
-  'expiry_kind',
-  'created_at',
-] as const
+const batchColumns = ['id', 'quantity', 'expires_on', 'expiry_kind', 'created_at'] as const
 
 /**
  * An ingredient spans two tables: the Action calling `insert` or `update`

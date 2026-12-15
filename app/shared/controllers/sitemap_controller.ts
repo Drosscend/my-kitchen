@@ -1,3 +1,4 @@
+import { urlFor } from '@adonisjs/core/services/url_builder'
 import { appUrl } from '#config/app'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -10,12 +11,12 @@ export default class SitemapController {
 
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>${new URL('/', appUrl).href}</loc></url>
-<url><loc>${new URL('/recipe-app', appUrl).href}</loc></url>
-<url><loc>${new URL('/expiry-dates', appUrl).href}</loc></url>
-<url><loc>${new URL('/shopping-list', appUrl).href}</loc></url>
-<url><loc>${new URL('/ai-assistant', appUrl).href}</loc></url>
-<url><loc>${new URL('/legal', appUrl).href}</loc></url>
+<url><loc>${new URL(urlFor('home'), appUrl).href}</loc></url>
+<url><loc>${new URL(urlFor('features.recipes'), appUrl).href}</loc></url>
+<url><loc>${new URL(urlFor('features.expiry'), appUrl).href}</loc></url>
+<url><loc>${new URL(urlFor('features.shopping'), appUrl).href}</loc></url>
+<url><loc>${new URL(urlFor('features.assistant'), appUrl).href}</loc></url>
+<url><loc>${new URL(urlFor('legal.show'), appUrl).href}</loc></url>
 </urlset>
 `
   }

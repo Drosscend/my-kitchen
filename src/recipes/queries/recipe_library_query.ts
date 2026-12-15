@@ -1,5 +1,4 @@
 import { inject } from '@adonisjs/core'
-import { sql } from 'kysely'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
@@ -36,12 +35,11 @@ export class RecipeLibraryQuery {
         'recipes.updated_at',
         eb
           .selectFrom('recipe_ingredients')
-          .select(
-            sql<
-              string[]
-            >`coalesce(array_agg(recipe_ingredients.name order by recipe_ingredients.position), '{}')`.as(
-              'names'
-            )
+          .select((inner) =>
+            inner.fn
+              .agg<string[] | null>('array_agg', ['recipe_ingredients.name'])
+              .orderBy('recipe_ingredients.position')
+              .as('names')
           )
           .whereRef('recipe_ingredients.recipe_id', '=', 'recipes.id')
           .as('ingredient_names'),
@@ -52,7 +50,9 @@ export class RecipeLibraryQuery {
           .as('step_count'),
         eb
           .selectFrom('recipe_steps')
-          .select(sql<string>`coalesce(sum(recipe_steps.timer_seconds), 0)`.as('seconds'))
+          .select((inner) =>
+            inner.fn.sum<string | null>('recipe_steps.timer_seconds').as('seconds')
+          )
           .whereRef('recipe_steps.recipe_id', '=', 'recipes.id')
           .as('timer_seconds'),
       ])

@@ -43,7 +43,7 @@ export interface EmailVerificationTokens {
 
 export interface ExpiryNotices {
   batch_id: string;
-  expires_on: Timestamp;
+  expires_on: string;
   notified_at: Generated<Timestamp>;
   status: string;
   user_id: string;
@@ -58,7 +58,7 @@ export interface ExpiryWarnings {
 
 export interface IngredientBatches {
   created_at: Generated<Timestamp>;
-  expires_on: Timestamp | null;
+  expires_on: string | null;
   expiry_kind: string | null;
   id: string;
   ingredient_id: string;

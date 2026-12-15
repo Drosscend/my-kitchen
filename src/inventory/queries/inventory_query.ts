@@ -158,7 +158,7 @@ export class InventoryQuery {
           'ingredient_batches.id',
           'ingredient_batches.ingredient_id',
           'ingredient_batches.quantity',
-          sql<string | null>`ingredient_batches.expires_on::text`.as('expires_on'),
+          'ingredient_batches.expires_on',
           'ingredient_batches.expiry_kind',
         ])
         .where('ingredients.user_id', '=', userId.toString())

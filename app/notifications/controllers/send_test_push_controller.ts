@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core'
+import { urlFor } from '@adonisjs/core/services/url_builder'
 import { notificationErrorMessages } from '#app/notifications/error_messages'
 import { SendTestPush } from '#notifications/actions/send_test_push'
 import type { HttpContext } from '@adonisjs/core/http'
@@ -14,7 +15,7 @@ export default class SendTestPushController {
       message: {
         title: 'Notifications activées',
         body: 'Cet appareil recevra les alertes de Mon Garde-Manger.',
-        url: '/account#notifications',
+        url: `${urlFor('account.show')}#notifications`,
       },
     })
 

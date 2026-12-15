@@ -1,6 +1,5 @@
 import { BaseCommand, flags } from '@adonisjs/core/ace'
 import ace from '@adonisjs/core/services/ace'
-import { sql } from 'kysely'
 import { db } from '#shared/services/db'
 import type { CommandOptions } from '@adonisjs/core/types/ace'
 
@@ -19,16 +18,11 @@ export default class MigrateFresh extends BaseCommand {
       return
     }
 
-    const { rows: tables } = await sql<{ table_name: string }>`
-			SELECT table_name
-			FROM information_schema.tables
-			WHERE table_schema = 'public'
-				AND table_type = 'BASE TABLE'
-		`.execute(db)
+    const tables = await db.introspection.getTables({ withInternalKyselyTables: true })
 
-    for (const table of tables) {
-      await db.schema.dropTable(table.table_name).ifExists().cascade().execute()
-      this.logger.info(`${table.table_name}: dropped`)
+    for (const table of tables.filter(({ schema, isView }) => schema === 'public' && !isView)) {
+      await db.schema.dropTable(table.name).ifExists().cascade().execute()
+      this.logger.info(`${table.name}: dropped`)
     }
 
     const migrate = await ace.exec('migrate', [])

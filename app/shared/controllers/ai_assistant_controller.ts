@@ -10,7 +10,7 @@ export default class AiAssistantController {
     return inertia.render('features/assistant', {
       mcpUrl: mcpResourceUrl,
       seo: seo(
-        '/ai-assistant',
+        'features.assistant',
         'Connecteur Claude et ChatGPT pour ton frigo et tes recettes',
         'Relie ton garde-manger à Claude ou à ChatGPT : ajoute tes courses d’une photo, demande une recette avec ce qui périme et laisse l’assistant mettre le stock à jour.'
       ),

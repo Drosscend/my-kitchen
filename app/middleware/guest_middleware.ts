@@ -10,11 +10,6 @@ import type { NextFn } from '@adonisjs/core/types/http'
  * is already logged-in
  */
 export default class GuestMiddleware {
-  /**
-   * The URL to redirect to when user is logged-in
-   */
-  redirectTo = '/inventory'
-
   async handle(
     ctx: HttpContext,
     next: NextFn,
@@ -23,7 +18,7 @@ export default class GuestMiddleware {
     for (let guard of options.guards || [ctx.auth.defaultGuard]) {
       if (await ctx.auth.use(guard).check()) {
         ctx.session.reflash()
-        return ctx.response.redirect(this.redirectTo, true)
+        return ctx.response.redirect().withQs().toRoute('inventory.index')
       }
     }
 
