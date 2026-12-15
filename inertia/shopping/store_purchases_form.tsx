@@ -1,4 +1,4 @@
-import { useRouter } from '@adonisjs/inertia/react'
+import { Form } from '@adonisjs/inertia/react'
 import { usePage } from '@inertiajs/react'
 import { useState } from 'react'
 import { daysUntil } from '#utils/dates'
@@ -153,7 +153,6 @@ interface StorePurchasesFormProps {
  * next one. What is unticked leaves the list without reaching the pantry.
  */
 export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFormProps) {
-  const router = useRouter()
   const [purchases, setPurchases] = useState<Purchase[]>(() =>
     items
       .toSorted((a, b) => Number(b.state === 'fresh') - Number(a.state === 'fresh'))
@@ -168,7 +167,6 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
   )
   const [openId, setOpenId] = useState(() => purchases.find(isUndated)?.item.id ?? null)
   const [submitted, setSubmitted] = useState(false)
-  const [storing, setStoring] = useState(false)
   const kept = purchases.filter((purchase) => purchase.kept)
 
   function stateOf({ item, category }: Purchase) {
@@ -191,59 +189,57 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
     }
   }
 
-  function store() {
+  function askForDate() {
     const undated = kept.find(isUndated)
 
     if (undated) {
       setOpenId(undated.item.id)
       setSubmitted(true)
-      return
     }
 
-    router.visit(
-      { route: 'shopping.purchases.store' },
-      {
-        preserveScroll: true,
-        preserveState: true,
-        data: {
-          purchases: kept.map(({ item, quantity, unit, category, expiresOn }) => ({
-            id: item.id,
-            quantity: Number(quantity) || item.quantity,
-            unit,
-            category,
-            expiresOn,
-          })),
-          discarded: purchases
-            .filter((purchase) => !purchase.kept)
-            .map((purchase) => purchase.item.id),
-        },
-        onStart: () => setStoring(true),
-        onFinish: () => setStoring(false),
-        onSuccess: onDone,
-      }
-    )
+    return !undated
   }
 
   return (
-    <>
-      <ul className="-my-3 divide-y divide-dashed">
-        {purchases.map((purchase) => (
-          <PurchaseRow
-            key={purchase.item.id}
-            purchase={purchase}
-            state={stateOf(purchase)}
-            undated={isUndated(purchase)}
-            open={purchase.kept && openId === purchase.item.id}
-            invalid={submitted && openId === purchase.item.id && isUndated(purchase)}
-            catalog={catalog}
-            onChange={(changes) => change(purchase.item.id, changes)}
-            onToggle={() => setOpenId(openId === purchase.item.id ? null : purchase.item.id)}
-          />
-        ))}
-      </ul>
-      <Button onClick={store} disabled={storing} className="h-11 text-[15px]">
-        {kept.length > 0 ? `Ranger ${plural(kept.length, 'produit')}` : 'Retirer de la liste'}
-      </Button>
-    </>
+    <Form
+      route="shopping.purchases.store"
+      options={{ preserveScroll: true, preserveState: true }}
+      transform={() => ({
+        purchases: kept.map(({ item, quantity, unit, category, expiresOn }) => ({
+          id: item.id,
+          quantity: Number(quantity) || item.quantity,
+          unit,
+          category,
+          expiresOn,
+        })),
+        discarded: purchases.filter((purchase) => !purchase.kept).map(({ item }) => item.id),
+      })}
+      onBefore={askForDate}
+      onSuccess={onDone}
+      className="contents"
+    >
+      {({ processing }) => (
+        <>
+          <ul className="-my-3 divide-y divide-dashed">
+            {purchases.map((purchase) => (
+              <PurchaseRow
+                key={purchase.item.id}
+                purchase={purchase}
+                state={stateOf(purchase)}
+                undated={isUndated(purchase)}
+                open={purchase.kept && openId === purchase.item.id}
+                invalid={submitted && openId === purchase.item.id && isUndated(purchase)}
+                catalog={catalog}
+                onChange={(changes) => change(purchase.item.id, changes)}
+                onToggle={() => setOpenId(openId === purchase.item.id ? null : purchase.item.id)}
+              />
+            ))}
+          </ul>
+          <Button type="submit" disabled={processing} className="h-11 text-[15px]">
+            {kept.length > 0 ? `Ranger ${plural(kept.length, 'produit')}` : 'Retirer de la liste'}
+          </Button>
+        </>
+      )}
+    </Form>
   )
 }

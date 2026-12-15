@@ -34,10 +34,7 @@ const expiryStatus = z
   .describe(
     'expired : DLC dépassée ; soon : bientôt périmé ; check : DDM dépassée ; ok ; none : sans date ou congelé'
   )
-export const expiresOn = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/)
-  .describe('Date de péremption au format AAAA-MM-JJ')
+export const expiresOn = z.iso.date().describe('Date de péremption au format AAAA-MM-JJ')
 
 const batchOutput = z.object({
   id: z.string(),
