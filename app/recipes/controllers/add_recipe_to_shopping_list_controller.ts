@@ -11,11 +11,11 @@ export default class AddRecipeToShoppingListController {
     refs: vine.array(vine.string()).minLength(1),
   })
 
-  constructor(private readonly addRecipe: AddRecipeToShoppingList) {}
+  constructor(private readonly addRecipeToShoppingList: AddRecipeToShoppingList) {}
 
   async execute({ request, response, auth, session, params }: HttpContext) {
     const { refs } = await request.validateUsing(AddRecipeToShoppingListController.validator)
-    const result = await this.addRecipe.execute({
+    const result = await this.addRecipeToShoppingList.execute({
       userId: auth.getUserOrFail().getIdentifier(),
       recipeId: params.id,
       refs,

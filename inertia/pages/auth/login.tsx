@@ -9,10 +9,10 @@ import { trackEvent } from '~/track_event'
 import { type InertiaProps } from '~/types'
 
 type PageProps = InertiaProps<{
-  googleSignIn: boolean
+  canSignInWithGoogle: boolean
 }>
 
-export default function Login({ googleSignIn }: PageProps) {
+export default function Login({ canSignInWithGoogle }: PageProps) {
   return (
     <>
       <Head title="Connexion" />
@@ -31,7 +31,7 @@ export default function Login({ googleSignIn }: PageProps) {
           </>
         }
       >
-        {googleSignIn && <GoogleSignIn />}
+        {canSignInWithGoogle && <GoogleSignIn />}
         <Form route="session.store">
           {({ errors, processing }) => (
             <FieldGroup>

@@ -105,17 +105,17 @@ export default function Layout({ children }: { children: ReactElement }) {
           {props.user ? (
             <nav aria-label="Navigation" className="hidden gap-1 self-end md:flex">
               {SECTIONS.map(({ route, label, swatch }) => {
-                const active = isActive(url, route)
+                const isCurrent = isActive(url, route)
 
                 return (
                   <Link
                     key={route}
                     route={route}
-                    aria-current={active ? 'page' : undefined}
+                    aria-current={isCurrent ? 'page' : undefined}
                     data-swatch={swatch}
                     className={cn(
                       'relative -mb-px flex h-10.5 items-center rounded-t-lg px-4.5 text-sm font-semibold text-muted-foreground transition-colors before:absolute before:inset-x-2 before:top-0 before:h-1 before:rounded-b-sm before:bg-(--swatch) hover:text-foreground',
-                      active &&
+                      isCurrent &&
                         'bg-(--swatch) text-foreground shadow-[inset_0_-1px_0_rgb(41_35_30/0.15)] before:hidden'
                     )}
                   >
@@ -200,21 +200,21 @@ export default function Layout({ children }: { children: ReactElement }) {
           className="fixed inset-x-0 bottom-0 isolate z-40 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
         >
           {SECTIONS.map(({ route, label, icon: Icon, swatch }) => {
-            const active = isActive(url, route)
+            const isCurrent = isActive(url, route)
 
             return (
               <Link
                 key={route}
                 route={route}
-                aria-current={active ? 'page' : undefined}
+                aria-current={isCurrent ? 'page' : undefined}
                 data-swatch={swatch}
                 className={cn(
                   'relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch)',
-                  active &&
+                  isCurrent &&
                     'text-foreground before:hidden after:absolute after:inset-x-3 after:-top-2 after:bottom-1.5 after:-z-10 after:rounded-t-xl after:rounded-b-md after:bg-(--swatch) after:shadow-[0_-2px_6px_-3px_rgb(41_35_30/0.3)]'
                 )}
               >
-                <Icon className="size-5" strokeWidth={active ? 2.25 : 1.75} />
+                <Icon className="size-5" strokeWidth={isCurrent ? 2.25 : 1.75} />
                 {label}
               </Link>
             )

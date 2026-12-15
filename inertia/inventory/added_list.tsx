@@ -21,7 +21,7 @@ function AddedRow({
   ingredient: Ingredient
   catalog: Catalog
 }) {
-  const [dialogOpen, setDialogOpen] = useState(false)
+  const [isDialogOpen, setDialogOpen] = useState(false)
   const batch = ingredient.batches.find(({ expiresOn }) => expiresOn === addition.expiresOn)
 
   return (
@@ -42,7 +42,7 @@ function AddedRow({
       <IngredientDialog
         ingredient={ingredient}
         catalog={catalog}
-        open={dialogOpen}
+        open={isDialogOpen}
         onOpenChange={setDialogOpen}
       />
     </li>

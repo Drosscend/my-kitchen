@@ -27,11 +27,11 @@ type EditableField = 'name' | 'quantity' | 'unit' | 'category' | 'state' | null
 
 export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
   const { update, updateField, adjust } = useIngredientActions(ingredient)
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const [editing, setEditing] = useState<EditableField>(null)
+  const [isDialogOpen, setDialogOpen] = useState(false)
+  const [editedField, setEditing] = useState<EditableField>(null)
   const [draftName, setDraftName] = useState(ingredient.name)
   const [draftQuantity, setDraftQuantity] = useState(String(ingredient.quantity))
-  const frozen = ingredient.state === 'frozen'
+  const isFrozen = ingredient.state === 'frozen'
 
   function startEditing(field: EditableField) {
     setDraftName(ingredient.name)
@@ -74,7 +74,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
     label: ReactNode,
     icon?: (value: string) => ReactNode
   ) {
-    if (editing !== field) {
+    if (editedField !== field) {
       return (
         <button
           type="button"
@@ -114,7 +114,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
     </>
   )
 
-  const lowStock = ingredient.lowStock && (
+  const lowStockBadge = ingredient.isLowStock && (
     <span className="highlight shrink-0 px-0.75 text-[13px] font-bold text-destructive [--highlight-color:var(--color-tomato)]">
       Stock bas
     </span>
@@ -133,8 +133,8 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
             <span className="max-w-full truncate text-base font-semibold">{ingredient.name}</span>
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
               {expiry}
-              {lowStock}
-              {frozen && (
+              {lowStockBadge}
+              {isFrozen && (
                 <>
                   <StateMark state="frozen" className="size-3.5" />
                   <span className="sr-only">Congelé</span>
@@ -146,7 +146,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 
         <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
           <CategoryMark category={ingredient.category} className="size-7" />
-          {editing === 'name' ? (
+          {editedField === 'name' ? (
             <Input
               ref={(input) => input?.focus()}
               value={draftName}
@@ -165,7 +165,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
               {ingredient.name}
             </button>
           )}
-          {lowStock}
+          {lowStockBadge}
         </div>
       </div>
 
@@ -187,7 +187,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
             min={0}
             step="any"
             aria-label={`Quantité, en ${ingredient.unitLabel}`}
-            value={editing === 'quantity' ? draftQuantity : String(ingredient.quantity)}
+            value={editedField === 'quantity' ? draftQuantity : String(ingredient.quantity)}
             onFocus={() => startEditing('quantity')}
             onChange={(event) => setDraftQuantity(event.target.value)}
             onBlur={commitQuantity}
@@ -262,7 +262,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
       <IngredientDialog
         ingredient={ingredient}
         catalog={catalog}
-        open={dialogOpen}
+        open={isDialogOpen}
         onOpenChange={setDialogOpen}
       />
     </li>

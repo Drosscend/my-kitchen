@@ -9,10 +9,10 @@ test.group('Cooking timers', () => {
     const timers = startTimer({}, 'rest', 60, START)
 
     assert.deepEqual(computeTimers(timers, START + 20_900), {
-      rest: { remaining: 40, total: 60, running: true },
+      rest: { remaining: 40, total: 60, isRunning: true },
     })
     assert.deepEqual(computeTimers(timers, START + 90_000), {
-      rest: { remaining: 0, total: 60, running: false },
+      rest: { remaining: 0, total: 60, isRunning: false },
     })
   })
 
@@ -21,10 +21,10 @@ test.group('Cooking timers', () => {
     const resumed = startTimer(paused, 'rest', 60, START + 100_000)
 
     assert.deepEqual(computeTimers(paused, START + 100_000), {
-      rest: { remaining: 40, total: 60, running: false },
+      rest: { remaining: 40, total: 60, isRunning: false },
     })
     assert.equal(computeTimers(resumed, START + 110_000).rest.remaining, 30)
-    assert.isTrue(computeTimers(resumed, START + 110_000).rest.running)
+    assert.isTrue(computeTimers(resumed, START + 110_000).rest.isRunning)
   })
 
   test('leaves the timers of the other steps alone', ({ assert }) => {

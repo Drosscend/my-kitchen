@@ -42,7 +42,7 @@ interface Draft {
    * Undefined until chosen, null for no date.
    */
   expiresOn: string | null | undefined
-  editing: boolean
+  isEditing: boolean
   missing: 'category' | 'date' | null
 }
 
@@ -51,7 +51,7 @@ const EMPTY_DRAFT: Draft = {
   product: null,
   quantity: '',
   expiresOn: undefined,
-  editing: false,
+  isEditing: false,
   missing: null,
 }
 
@@ -72,7 +72,7 @@ function draftOf(product: Product): Draft {
     product,
     quantity: product.quantity === null ? '' : String(product.quantity),
     expiresOn: product.state === 'fresh' ? undefined : null,
-    editing: product.category === '',
+    isEditing: product.category === '',
     missing: null,
   }
 }
@@ -99,10 +99,10 @@ export function IngredientForm({
   const [additions, setAdditions] = useState<Addition[]>([])
   const [addedName, setAddedName] = useState<string | null>(null)
   const quantityInput = useRef<HTMLInputElement>(null)
-  const { name, product, quantity, expiresOn, editing, missing } = draft
+  const { name, product, quantity, expiresOn, isEditing, missing } = draft
   const state = product?.state ?? 'fresh'
   const ingredient = product?.ingredient
-  const pack = product?.quantity ?? 1
+  const quantityStep = product?.quantity ?? 1
 
   function change(changes: Partial<Draft>) {
     setDraft({ ...draft, ...changes })
@@ -158,7 +158,7 @@ export function IngredientForm({
       if (next.ingredient) {
         setDraft(draftOf(next))
       } else {
-        changeProduct(next, { editing: !product.ingredient })
+        changeProduct(next, { isEditing: !product.ingredient })
       }
     }
   }
@@ -251,7 +251,7 @@ export function IngredientForm({
                 onBlur={leaveName}
               />
 
-              {product && product.category !== '' && (ingredient || !editing) && (
+              {product && product.category !== '' && (ingredient || !isEditing) && (
                 <div className="flex items-center gap-2.5">
                   {categoryIcon(product.category)}
                   <p className="min-w-0 flex-1">
@@ -268,15 +268,15 @@ export function IngredientForm({
                   </p>
                   <Button
                     variant="link"
-                    aria-expanded={editing}
-                    onClick={() => change({ editing: !editing })}
+                    aria-expanded={isEditing}
+                    onClick={() => change({ isEditing: !isEditing })}
                   >
                     Modifier
                   </Button>
                 </div>
               )}
 
-              {product && editing && !ingredient && (
+              {product && isEditing && !ingredient && (
                 <Field data-invalid={missing === 'category'}>
                   <FieldLabel htmlFor="new-category">Catégorie</FieldLabel>
                   <CatalogSelect
@@ -297,7 +297,7 @@ export function IngredientForm({
                 </Field>
               )}
 
-              {product && editing && (
+              {product && isEditing && (
                 <Field>
                   <FieldTitle id="new-state">État</FieldTitle>
                   <ToggleGroup
@@ -360,9 +360,9 @@ export function IngredientForm({
                   <InputGroupButton
                     size="icon-sm"
                     aria-label="Diminuer la quantité"
-                    disabled={Number(quantity) <= pack}
+                    disabled={Number(quantity) <= quantityStep}
                     onMouseDown={keepQuantityFocus}
-                    onClick={() => changeQuantity(-pack)}
+                    onClick={() => changeQuantity(-quantityStep)}
                     className="rounded-full bg-muted"
                   >
                     <MinusIcon />
@@ -371,7 +371,7 @@ export function IngredientForm({
                     size="icon-sm"
                     aria-label="Augmenter la quantité"
                     onMouseDown={keepQuantityFocus}
-                    onClick={() => changeQuantity(pack)}
+                    onClick={() => changeQuantity(quantityStep)}
                     className="rounded-full bg-muted"
                   >
                     <PlusIcon />

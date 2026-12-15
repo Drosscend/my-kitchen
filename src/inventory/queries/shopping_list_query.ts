@@ -16,8 +16,8 @@ export interface ShoppingItemView {
   state: IngredientState
   aisle: Aisle
   aisleLabel: string
-  inBasket: boolean
-  household: boolean
+  isInBasket: boolean
+  isHousehold: boolean
   /**
    * What the pantry still holds of a linked item, in its unit.
    */
@@ -70,8 +70,8 @@ export class ShoppingListQuery {
           state,
           aisle,
           aisleLabel: AISLES[aisle].label,
-          inBasket: record.in_basket,
-          household: record.ingredient_id === null && isHouseholdProduct(record.name),
+          isInBasket: record.in_basket,
+          isHousehold: record.ingredient_id === null && isHouseholdProduct(record.name),
           stock: record.stock,
         }
       })

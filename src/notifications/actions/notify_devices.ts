@@ -27,7 +27,7 @@ export class NotifyDevices {
   ) {}
 
   async execute(params: NotifyDevicesParams) {
-    if (!this.sender.enabled) {
+    if (!this.sender.isEnabled) {
       return 0
     }
 

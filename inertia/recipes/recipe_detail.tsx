@@ -17,7 +17,7 @@ interface RecipeDetailProps {
 }
 
 export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
-  const [completed, setCompleted] = useState<string[]>([])
+  const [completedSteps, setCompleted] = useState<string[]>([])
   const ingredients = ingredientsByRef(recipe.ingredients)
 
   function toggleStep(ref: string) {
@@ -92,7 +92,7 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
                     key={step.ref}
                     step={step}
                     index={index}
-                    isCompleted={completed.includes(step.ref)}
+                    isCompleted={completedSteps.includes(step.ref)}
                     onToggle={toggleStep}
                     ingredients={ingredients}
                   />

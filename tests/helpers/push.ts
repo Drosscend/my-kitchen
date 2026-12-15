@@ -10,7 +10,7 @@ export class FakePushSender extends PushSender {
   readonly sent: { endpoint: string; message: PushMessage }[] = []
   readonly gone = new Set<string>()
 
-  override get enabled() {
+  override get isEnabled() {
     return true
   }
 

@@ -36,7 +36,7 @@ export default function CookingSession({ session: initial, user }: PageProps) {
           recipe={session.recipe}
           currentStepIndex={session.currentStepIndex}
           activeTimers={session.activeTimers}
-          onPrevStep={session.prevStep}
+          onPreviousStep={session.previousStep}
           onNextStep={session.nextStep}
           onGoToStep={session.goToStep}
           onExit={exit}

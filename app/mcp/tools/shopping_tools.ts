@@ -33,7 +33,7 @@ const itemOutput = z.object({
   unit,
   category,
   state,
-  inBasket: z.boolean().describe('Déjà pris en magasin, pas encore rangé'),
+  isInBasket: z.boolean().describe('Déjà pris en magasin, pas encore rangé'),
 })
 
 function toItemOutput(item: ShoppingItem | ShoppingItemView) {
@@ -45,7 +45,7 @@ function toItemOutput(item: ShoppingItem | ShoppingItemView) {
     unit: item.unit,
     category: item.category,
     state: item.state,
-    inBasket: item.inBasket,
+    isInBasket: item.isInBasket,
   }
 }
 
@@ -127,7 +127,7 @@ export async function registerShoppingTools(server: McpServer, userId: UserIdent
         unit: unit.optional(),
         category: category.optional(),
         state: state.optional(),
-        inBasket: z.boolean().optional(),
+        isInBasket: z.boolean().optional(),
       }),
       outputSchema: z.object({ item: itemOutput }),
       annotations: {

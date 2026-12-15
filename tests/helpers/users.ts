@@ -31,13 +31,13 @@ export function makeUser() {
 /**
  * A persisted user for tests that go through the database.
  */
-export async function createUser(email: string, emailVerified = true) {
+export async function createUser(email: string, isEmailVerified = true) {
   const registerUser = await app.container.make(RegisterUser)
   const result = await registerUser.execute({
     name: 'Ada Lovelace',
     email,
     password: TEST_PASSWORD,
-    emailVerified,
+    isEmailVerified,
   })
 
   if (!result.ok) {
@@ -55,7 +55,7 @@ export async function createGoogleUser(email: string, googleId = 'google-ada') {
   const result = await signInWithGoogle.execute({
     googleId,
     email,
-    emailVerified: true,
+    isEmailVerified: true,
     name: 'Ada',
   })
 

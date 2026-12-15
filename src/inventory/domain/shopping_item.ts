@@ -26,7 +26,7 @@ interface ShoppingItemProperties {
   unit: IngredientUnit
   category: IngredientCategory
   state: IngredientState
-  inBasket: boolean
+  isInBasket: boolean
   createdAt: Date
 }
 
@@ -43,7 +43,7 @@ export interface NewShoppingItem {
 }
 
 export type ShoppingItemChanges = Partial<
-  Pick<ShoppingItemProperties, 'quantity' | 'unit' | 'category' | 'state' | 'inBasket'>
+  Pick<ShoppingItemProperties, 'quantity' | 'unit' | 'category' | 'state' | 'isInBasket'>
 >
 
 export interface ShoppingItemNotFoundError {
@@ -119,8 +119,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
     return this.props.state
   }
 
-  get inBasket() {
-    return this.props.inBasket
+  get isInBasket() {
+    return this.props.isInBasket
   }
 
   get createdAt() {
@@ -147,7 +147,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
       unit: product.unit,
       category: product.category,
       state: product.state,
-      inBasket: false,
+      isInBasket: false,
       createdAt: new Date(),
     })
   }
@@ -170,13 +170,13 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
       unit: input.amount?.unit ?? common?.unit ?? 'piece',
       category,
       state: input.state ?? common?.state ?? defaultState(category),
-      inBasket: false,
+      isInBasket: false,
       createdAt: new Date(),
     })
   }
 
   backToList() {
-    return new ShoppingItem({ ...this.props, inBasket: false })
+    return new ShoppingItem({ ...this.props, isInBasket: false })
   }
 
   /**
@@ -187,7 +187,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
   with({
     quantity,
     unit,
-    inBasket,
+    isInBasket,
     ...details
   }: ShoppingItemChanges): Result<ShoppingItem, InvalidShoppingItemError> {
     const linked = this.props.ingredientId !== null
@@ -218,7 +218,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
           (category && category !== this.props.category
             ? defaultState(category)
             : this.props.state),
-        inBasket: inBasket ?? this.props.inBasket,
+        isInBasket: isInBasket ?? this.props.isInBasket,
       })
     )
   }

@@ -191,8 +191,8 @@ test.group('Inventory', (group) => {
     page.assertInertiaComponent('inventory/index')
     page.assertInertiaPropsContains({
       ingredients: [
-        { name: 'Boulettes', unitLabel: 'pièces', lowStock: false, perishable: false },
-        { name: 'Tomates cerises', unitLabel: 'g', lowStock: false, perishable: true },
+        { name: 'Boulettes', unitLabel: 'pièces', isLowStock: false, isPerishable: false },
+        { name: 'Tomates cerises', unitLabel: 'g', isLowStock: false, isPerishable: true },
       ],
     })
   })
@@ -242,7 +242,7 @@ test.group('Inventory', (group) => {
           name: 'Thon au naturel',
           unitLabel: 'boîtes',
           stateLabel: 'Longue conservation',
-          perishable: false,
+          isPerishable: false,
           expiryStatus: 'ok',
         },
       ],
@@ -300,9 +300,9 @@ test.group('Inventory', (group) => {
     const unchanged = await client.get('/inventory').loginAs(user).withInertia()
 
     withoutThreshold.assertInertiaPropsContains({
-      ingredients: [{ lowStockThreshold: 0, lowStock: false }],
+      ingredients: [{ lowStockThreshold: 0, isLowStock: false }],
     })
-    under.assertInertiaPropsContains({ ingredients: [{ lowStockThreshold: 300, lowStock: true }] })
+    under.assertInertiaPropsContains({ ingredients: [{ lowStockThreshold: 300, isLowStock: true }] })
     negative.assertFlashMessage('inputErrorsBag', {
       lowStockThreshold: ['Ce champ doit valoir au moins 0'],
     })

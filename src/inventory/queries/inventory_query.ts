@@ -52,9 +52,9 @@ export interface IngredientView {
   state: IngredientState
   stateLabel: string
   lowStockThreshold: number
-  lowStock: boolean
+  isLowStock: boolean
   lastBatchQuantity: number | null
-  perishable: boolean
+  isPerishable: boolean
   batches: BatchView[]
   expiryStatus: ExpiryStatus
   /**
@@ -167,7 +167,7 @@ export class InventoryQuery {
         .execute(),
       this.expiryWarnings.execute(userId),
     ])
-    const now = today()
+    const currentDay = today()
     const warningDays = new Map(warnings.map((warning) => [warning.category, warning.warningDays]))
     const batchesByIngredient = Map.groupBy(batchRecords, (batch) => batch.ingredient_id)
 
@@ -186,10 +186,10 @@ export class InventoryQuery {
             expiryStatus: expiryStatus(expiry, {
               category,
               state,
-              today: now,
+              today: currentDay,
               warningDays: warningDays.get(category) ?? warningDaysFor(category),
             }),
-            daysLeft: expiry ? daysUntil(expiry.on, now) : null,
+            daysLeft: expiry ? daysUntil(expiry.on, currentDay) : null,
           }
         })
         const quantity = batches.reduce((total, batch) => total + batch.quantity, 0)
@@ -206,9 +206,9 @@ export class InventoryQuery {
           state,
           stateLabel: INGREDIENT_STATES[state].label,
           lowStockThreshold: record.low_stock_threshold,
-          lowStock: quantity < record.low_stock_threshold,
+          isLowStock: quantity < record.low_stock_threshold,
           lastBatchQuantity: record.last_batch_quantity,
-          perishable: isPerishable(state, category),
+          isPerishable: isPerishable(state, category),
           batches,
           expiryStatus: urgent?.expiryStatus ?? 'none',
           isUrgent: isUrgent(urgent?.expiryStatus ?? 'none'),
@@ -219,7 +219,7 @@ export class InventoryQuery {
           updatedAt: record.updated_at,
         }
       })
-      .filter((item) => !filters.lowStockOnly || item.lowStock)
+      .filter((item) => !filters.lowStockOnly || item.isLowStock)
       .filter((item) => expiringWithinDays === undefined || expiresWithin(item, expiringWithinDays))
   }
 }

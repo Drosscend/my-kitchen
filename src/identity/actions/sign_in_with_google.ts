@@ -11,7 +11,7 @@ import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositor
 export interface SignInWithGoogleParams {
   googleId: string
   email: string
-  emailVerified: boolean
+  isEmailVerified: boolean
   name: string | null
 }
 
@@ -32,7 +32,10 @@ export type SignInWithGoogleError =
   | AccountEmailUnverifiedError
   | InvalidEmailAddressError
   | EmailAlreadyTakenError
-export type SignInWithGoogleResult = Result<{ user: User; created: boolean }, SignInWithGoogleError>
+export type SignInWithGoogleResult = Result<
+  { user: User; isNewAccount: boolean },
+  SignInWithGoogleError
+>
 
 /**
  * Finds the account of a Google user by its Google subject, else links
@@ -48,10 +51,10 @@ export class SignInWithGoogle {
     const linked = await this.users.findUserByGoogleId(params.googleId)
 
     if (linked) {
-      return ok({ user: linked, created: false })
+      return ok({ user: linked, isNewAccount: false })
     }
 
-    if (!params.emailVerified) {
+    if (!params.isEmailVerified) {
       return err({ type: 'google_email_unverified' })
     }
 
@@ -73,7 +76,7 @@ export class SignInWithGoogle {
         emailVerifiedAt: new Date(),
       })
 
-      return created.ok ? ok({ user: created.value, created: true }) : created
+      return created.ok ? ok({ user: created.value, isNewAccount: true }) : created
     }
 
     if (!existing.isEmailVerified) {
@@ -90,7 +93,7 @@ export class SignInWithGoogle {
 
     return ok({
       user: await this.users.linkGoogleAccount(existing.getIdentifier(), params.googleId),
-      created: false,
+      isNewAccount: false,
     })
   }
 }

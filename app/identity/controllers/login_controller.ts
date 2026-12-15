@@ -15,7 +15,7 @@ export default class LoginController {
   constructor(private readonly verifyUserCredentials: VerifyUserCredentials) {}
 
   render({ inertia }: HttpContext) {
-    return inertia.render('auth/login', { googleSignIn: googleSignInEnabled })
+    return inertia.render('auth/login', { canSignInWithGoogle: googleSignInEnabled })
   }
 
   async execute({ request, response, auth, session }: HttpContext) {

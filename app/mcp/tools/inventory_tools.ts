@@ -65,8 +65,8 @@ function listedNames(changes: StockChange[]) {
 const ingredientListOutput = z.object({
   ingredients: z.array(
     ingredientOutput.extend({
-      lowStock: z.boolean(),
-      perishable: z.boolean(),
+      isLowStock: z.boolean(),
+      isPerishable: z.boolean(),
       expiryStatus,
       expiresOn: z.string().nullable(),
       daysLeft: z.number().nullable(),
@@ -157,8 +157,8 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
           category: item.category,
           state: item.state,
           lowStockThreshold: item.lowStockThreshold,
-          lowStock: item.lowStock,
-          perishable: item.perishable,
+          isLowStock: item.isLowStock,
+          isPerishable: item.isPerishable,
           expiryStatus: item.expiryStatus,
           expiresOn: item.expiresOn,
           daysLeft: item.daysLeft,

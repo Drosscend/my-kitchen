@@ -29,11 +29,11 @@ function suggestionsFor({
   commonProducts,
   catalog,
 }: AddItemFormProps): Suggestion[] {
-  const listed = items.map(({ name, category, state, inBasket }) => ({
+  const listed = items.map(({ name, category, state, isInBasket }) => ({
     name,
     category,
     state,
-    note: inBasket ? 'Dans le panier' : 'Dans la liste',
+    note: isInBasket ? 'Dans le panier' : 'Dans la liste',
   }))
   const stocked = pantry
     .filter(({ name, state }) => listed.every((item) => item.state !== state || item.name !== name))

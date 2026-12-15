@@ -17,7 +17,7 @@ interface CookingModeProps {
   recipe: Recipe
   currentStepIndex: number
   activeTimers: ActiveTimers
-  onPrevStep: () => void
+  onPreviousStep: () => void
   onNextStep: () => void
   onGoToStep: (index: number) => void
   onExit: () => void
@@ -32,7 +32,7 @@ export function CookingMode({
   recipe,
   currentStepIndex,
   activeTimers,
-  onPrevStep,
+  onPreviousStep,
   onNextStep,
   onGoToStep,
   onExit,
@@ -48,15 +48,15 @@ export function CookingMode({
   const ingredients = ingredientsByRef(recipe.ingredients)
   const lastStep = currentStepIndex >= totalSteps - 1
   const { handleTouchStart, handleTouchEnd } = useCookingNavigation({
-    onPrev: onPrevStep,
+    onPrevious: onPreviousStep,
     onNext: onNextStep,
     onExit,
-    canGoPrev: !onIngredients,
+    canGoPrevious: !onIngredients,
     canGoNext: !lastStep,
   })
   const otherRunningTimers = recipe.steps
     .map((step, index) => ({ step, index, timer: activeTimers[step.ref] }))
-    .filter(({ timer, index }) => timer?.running && index !== currentStepIndex)
+    .filter(({ timer, index }) => timer?.isRunning && index !== currentStepIndex)
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
@@ -146,7 +146,7 @@ export function CookingMode({
           variant="outline"
           size="lg"
           className="h-14 flex-1 text-base sm:min-w-44 sm:flex-none"
-          onClick={onPrevStep}
+          onClick={onPreviousStep}
           disabled={onIngredients}
         >
           <ArrowLeftIcon data-icon="inline-start" /> Précédent

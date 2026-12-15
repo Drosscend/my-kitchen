@@ -22,7 +22,7 @@ export function CopyButton({
   variant = 'outline',
   ...props
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false)
+  const [isCopied, setCopied] = useState(false)
   const iconSlot = iconOnly ? undefined : 'inline-start'
 
   async function copy() {
@@ -42,13 +42,18 @@ export function CopyButton({
   }
 
   return (
-    <Button variant={variant} onClick={copy} aria-label={copied ? COPIED_LABEL : label} {...props}>
-      {copied ? (
+    <Button
+      variant={variant}
+      onClick={copy}
+      aria-label={isCopied ? COPIED_LABEL : label}
+      {...props}
+    >
+      {isCopied ? (
         <CheckIcon data-icon={iconSlot} className="text-primary" />
       ) : (
         <CopyIcon data-icon={iconSlot} />
       )}
-      {!iconOnly && (children ?? (copied ? COPIED_LABEL : label))}
+      {!iconOnly && (children ?? (isCopied ? COPIED_LABEL : label))}
     </Button>
   )
 }

@@ -22,12 +22,12 @@ export default class RegisterUserController {
   ) {}
 
   render({ inertia }: HttpContext) {
-    return inertia.render('auth/signup', { googleSignIn: googleSignInEnabled })
+    return inertia.render('auth/signup', { canSignInWithGoogle: googleSignInEnabled })
   }
 
   async execute({ request, response, auth, session }: HttpContext) {
     const params = await request.validateUsing(RegisterUserController.validator)
-    const result = await this.registerUser.execute({ ...params, emailVerified: false })
+    const result = await this.registerUser.execute({ ...params, isEmailVerified: false })
 
     if (!result.ok) {
       session.flash('error', identityErrorMessages[result.error.type])

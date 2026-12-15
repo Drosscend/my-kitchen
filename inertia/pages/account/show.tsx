@@ -34,7 +34,7 @@ type PageProps = InertiaProps<{
   vapidPublicKey: string | null
   expiryWarnings: Data.Inventory.ExpiryWarning[]
   mcpUrl: string
-  googleSignIn: boolean
+  canSignInWithGoogle: boolean
 }>
 
 function formatDate(value: string) {
@@ -414,7 +414,7 @@ export default function ShowAccount({
   vapidPublicKey,
   expiryWarnings,
   mcpUrl,
-  googleSignIn,
+  canSignInWithGoogle,
 }: PageProps) {
   return (
     <>
@@ -497,10 +497,10 @@ export default function ShowAccount({
                 </Form>
               </Section>
 
-              {(googleSignIn || account.googleLinked) && (
+              {(canSignInWithGoogle || account.isGoogleLinked) && (
                 <Section title="Connexion Google">
                   <p className="text-sm">
-                    {account.googleLinked
+                    {account.isGoogleLinked
                       ? 'Ton compte est lié à Google : « Continuer avec Google » te connecte directement.'
                       : 'Pour lier ton compte, déconnecte-toi puis choisis « Continuer avec Google » avec un compte Google qui utilise la même adresse.'}
                   </p>

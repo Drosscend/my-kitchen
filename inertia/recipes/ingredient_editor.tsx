@@ -207,8 +207,8 @@ export function IngredientEditor({
   onMove,
   onRemove,
 }: IngredientEditorProps) {
-  const [editing, setEditing] = useState<string | null>(null)
-  const editedIndex = ingredients.findIndex((ingredient) => ingredient.ref === editing)
+  const [editedRef, setEditing] = useState<string | null>(null)
+  const editedIndex = ingredients.findIndex((ingredient) => ingredient.ref === editedRef)
   const edited = editedIndex === -1 ? null : ingredients[editedIndex]
 
   return (

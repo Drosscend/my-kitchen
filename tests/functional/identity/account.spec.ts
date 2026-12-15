@@ -24,7 +24,7 @@ test.group('Account', (group) => {
         email: 'ada@example.com',
         name: 'Ada Lovelace',
         hasPassword: true,
-        googleLinked: false,
+        isGoogleLinked: false,
       },
     })
   })
@@ -35,7 +35,7 @@ test.group('Account', (group) => {
     const response = await client.get('/account').loginAs(user).withInertia()
 
     response.assertInertiaPropsContains({
-      account: { hasPassword: false, googleLinked: true },
+      account: { hasPassword: false, isGoogleLinked: true },
     })
   })
 

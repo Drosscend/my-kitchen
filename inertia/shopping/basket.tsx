@@ -19,7 +19,7 @@ interface BasketProps {
  */
 export function Basket({ items, catalog }: BasketProps) {
   const [dialog, setDialog] = useState<'content' | 'store' | null>(null)
-  const picked = items.filter((item) => item.inBasket)
+  const picked = items.filter((item) => item.isInBasket)
 
   return (
     <>
@@ -55,7 +55,12 @@ export function Basket({ items, catalog }: BasketProps) {
           <div className="-mx-2 -my-2 overflow-hidden">
             <ul className="-mt-px">
               {items.map((item) => (
-                <ShoppingRow key={item.id} item={item} catalog={catalog} shown={item.inBasket} />
+                <ShoppingRow
+                  key={item.id}
+                  item={item}
+                  catalog={catalog}
+                  isShown={item.isInBasket}
+                />
               ))}
             </ul>
           </div>

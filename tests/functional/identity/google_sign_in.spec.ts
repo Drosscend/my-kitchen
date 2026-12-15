@@ -35,7 +35,7 @@ test.group('Google sign-in', (group) => {
   test('offers Google on the login page', async ({ client }) => {
     const response = await client.get('/login').withInertia()
 
-    response.assertInertiaPropsContains({ googleSignIn: true })
+    response.assertInertiaPropsContains({ canSignInWithGoogle: true })
   })
 
   test('sends the user to the Google consent page', async ({ client, assert }) => {

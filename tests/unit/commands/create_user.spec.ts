@@ -31,7 +31,7 @@ test.group('Create user command', (group) => {
       name: '  Ada Lovelace  ',
       email: '  ADA@example.com  ',
       password: 'a-secure-password',
-      emailVerified: true,
+      isEmailVerified: true,
     })
   })
 
@@ -57,7 +57,7 @@ test.group('Create user command', (group) => {
       name: 'Ada Lovelace',
       email: 'ada@example.com',
       password: 'a-secure-password',
-      emailVerified: true,
+      isEmailVerified: true,
     })
   })
 })

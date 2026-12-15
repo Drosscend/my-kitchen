@@ -10,7 +10,7 @@
 export const INGREDIENT_CATEGORIES = {
   vegetables: {
     label: 'Légumes',
-    perishable: true,
+    isPerishable: true,
     defaultState: 'fresh',
     perishableWarningDays: 2,
     shelfStableWarningDays: 14,
@@ -18,7 +18,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   fruits: {
     label: 'Fruits',
-    perishable: true,
+    isPerishable: true,
     defaultState: 'fresh',
     perishableWarningDays: 2,
     shelfStableWarningDays: 14,
@@ -26,7 +26,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   meat: {
     label: 'Viandes',
-    perishable: true,
+    isPerishable: true,
     defaultState: 'fresh',
     perishableWarningDays: 2,
     shelfStableWarningDays: 14,
@@ -34,7 +34,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   fish: {
     label: 'Poissons',
-    perishable: true,
+    isPerishable: true,
     defaultState: 'fresh',
     perishableWarningDays: 1,
     shelfStableWarningDays: 14,
@@ -42,7 +42,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   dairy: {
     label: 'Produits laitiers et œufs',
-    perishable: true,
+    isPerishable: true,
     defaultState: 'fresh',
     perishableWarningDays: 3,
     shelfStableWarningDays: 14,
@@ -50,7 +50,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   bakery: {
     label: 'Boulangerie',
-    perishable: true,
+    isPerishable: true,
     defaultState: 'fresh',
     perishableWarningDays: 2,
     shelfStableWarningDays: 14,
@@ -58,7 +58,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   meals: {
     label: 'Plats cuisinés',
-    perishable: true,
+    isPerishable: true,
     defaultState: 'fresh',
     perishableWarningDays: 2,
     shelfStableWarningDays: 14,
@@ -66,7 +66,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   starches: {
     label: 'Féculents',
-    perishable: false,
+    isPerishable: false,
     defaultState: 'dry',
     perishableWarningDays: 2,
     shelfStableWarningDays: 14,
@@ -74,7 +74,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   canned: {
     label: 'Conserves',
-    perishable: false,
+    isPerishable: false,
     defaultState: 'dry',
     perishableWarningDays: 3,
     shelfStableWarningDays: 30,
@@ -82,7 +82,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   condiments: {
     label: 'Sauces et condiments',
-    perishable: false,
+    isPerishable: false,
     defaultState: 'dry',
     perishableWarningDays: 3,
     shelfStableWarningDays: 30,
@@ -90,7 +90,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   spices: {
     label: 'Épices',
-    perishable: false,
+    isPerishable: false,
     defaultState: 'dry',
     perishableWarningDays: 2,
     shelfStableWarningDays: 30,
@@ -98,7 +98,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   sweets: {
     label: 'Produits sucrés',
-    perishable: false,
+    isPerishable: false,
     defaultState: 'dry',
     perishableWarningDays: 3,
     shelfStableWarningDays: 14,
@@ -106,7 +106,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   drinks: {
     label: 'Boissons',
-    perishable: false,
+    isPerishable: false,
     defaultState: 'dry',
     perishableWarningDays: 3,
     shelfStableWarningDays: 14,
@@ -114,7 +114,7 @@ export const INGREDIENT_CATEGORIES = {
   },
   other: {
     label: 'Autres',
-    perishable: false,
+    isPerishable: false,
     defaultState: 'dry',
     perishableWarningDays: 3,
     shelfStableWarningDays: 14,
@@ -205,7 +205,7 @@ export function parseCatalogValues(record: CatalogRecord) {
  * pasta) keeps at room temperature whatever its category.
  */
 export function isPerishable(state: IngredientState, category: IngredientCategory) {
-  return state === 'fresh' && INGREDIENT_CATEGORIES[category].perishable
+  return state === 'fresh' && INGREDIENT_CATEGORIES[category].isPerishable
 }
 
 /**

@@ -7,7 +7,7 @@ import { createGoogleUser, createUser, storedUser } from '#tests/helpers/users'
 const profile = {
   googleId: 'google-ada',
   email: 'ada@example.com',
-  emailVerified: true,
+  isEmailVerified: true,
   name: '  Ada  ',
 }
 
@@ -21,7 +21,7 @@ test.group('SignInWithGoogle', (group) => {
 
     const result = await signInWithGoogle.execute(profile)
 
-    assert.isTrue(result.ok && result.value.created)
+    assert.isTrue(result.ok && result.value.isNewAccount)
     const stored = await storedUser('ada@example.com')
     assert.equal(stored?.name, 'Ada')
     assert.equal(stored?.google_id, 'google-ada')
@@ -37,7 +37,7 @@ test.group('SignInWithGoogle', (group) => {
 
     const result = await signInWithGoogle.execute({ ...profile, email: 'ada@gmail.com' })
 
-    assert.isTrue(result.ok && !result.value.created)
+    assert.isTrue(result.ok && !result.value.isNewAccount)
     assert.equal(result.ok && result.value.user.id, user.id)
     assert.isUndefined(await storedUser('ada@gmail.com'))
   })
@@ -50,7 +50,7 @@ test.group('SignInWithGoogle', (group) => {
 
     const result = await signInWithGoogle.execute({ ...profile, email: 'ADA@example.com' })
 
-    assert.isTrue(result.ok && !result.value.created)
+    assert.isTrue(result.ok && !result.value.isNewAccount)
     assert.equal(result.ok && result.value.user.id, user.id)
     const stored = await storedUser('ada@example.com')
     assert.equal(stored?.google_id, 'google-ada')
@@ -70,7 +70,7 @@ test.group('SignInWithGoogle', (group) => {
   test('refuses a Google address that Google did not verify', async ({ assert }) => {
     const signInWithGoogle = await app.container.make(SignInWithGoogle)
 
-    const result = await signInWithGoogle.execute({ ...profile, emailVerified: false })
+    const result = await signInWithGoogle.execute({ ...profile, isEmailVerified: false })
 
     assert.deepEqual(result, { ok: false, error: { type: 'google_email_unverified' } })
     assert.isUndefined(await storedUser('ada@example.com'))

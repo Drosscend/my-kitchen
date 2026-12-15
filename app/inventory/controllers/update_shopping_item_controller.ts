@@ -12,7 +12,7 @@ export default class UpdateShoppingItemController {
     unit: ingredientFields.unit.optional(),
     category: ingredientFields.category.optional(),
     state: ingredientFields.state.optional(),
-    inBasket: vine.boolean().optional(),
+    isInBasket: vine.boolean().optional(),
   })
 
   constructor(private readonly updateShoppingItem: UpdateShoppingItem) {}

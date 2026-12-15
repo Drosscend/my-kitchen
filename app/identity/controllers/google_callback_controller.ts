@@ -41,7 +41,7 @@ export default class GoogleCallbackController {
     const result = await this.signInWithGoogle.execute({
       googleId: String(profile.id),
       email: String(profile.email ?? ''),
-      emailVerified: profile.emailVerificationState === 'verified',
+      isEmailVerified: profile.emailVerificationState === 'verified',
       name: profile.original?.given_name ?? profile.name ?? null,
     })
 
@@ -50,7 +50,7 @@ export default class GoogleCallbackController {
       return response.redirect().withQs(false).toRoute('session.create')
     }
 
-    if (result.value.created) {
+    if (result.value.isNewAccount) {
       session.flash('event', { name: 'signup-complete', data: { method: 'google' } })
     }
 

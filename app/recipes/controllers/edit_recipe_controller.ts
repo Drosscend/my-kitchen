@@ -5,10 +5,10 @@ import type { HttpContext } from '@adonisjs/core/http'
 
 @inject()
 export default class EditRecipeController {
-  constructor(private readonly recipe: RecipeQuery) {}
+  constructor(private readonly recipeQuery: RecipeQuery) {}
 
   async render({ auth, inertia, params, response }: HttpContext) {
-    const recipe = await this.recipe.execute(auth.getUserOrFail().getIdentifier(), params.id)
+    const recipe = await this.recipeQuery.execute(auth.getUserOrFail().getIdentifier(), params.id)
 
     if (!recipe) {
       response.status(404)

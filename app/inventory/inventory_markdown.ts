@@ -18,8 +18,10 @@ function section(items: IngredientView[], title: string) {
     lines.push('', `### ${categoryLabel}`)
 
     for (const item of categoryItems) {
-      const perishable = item.perishable ? ' (périssable)' : ''
-      lines.push(`- ${item.name}: ${item.quantity} ${item.unitLabel}${perishable}${expiries(item)}`)
+      const perishableTag = item.isPerishable ? ' (périssable)' : ''
+      lines.push(
+        `- ${item.name}: ${item.quantity} ${item.unitLabel}${perishableTag}${expiries(item)}`
+      )
     }
   }
 

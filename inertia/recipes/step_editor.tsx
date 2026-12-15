@@ -59,18 +59,18 @@ function MentionMenu({
 }: SuggestionProps<RecipeIngredient, { id: string }> & { ref?: Ref<MentionMenuHandle> }) {
   const items = search(use(RecipeIngredientsContext), query, (ingredient) => [ingredient.name])
   const [selected, setSelected] = useState(0)
-  const active = Math.min(selected, items.length - 1)
+  const activeIndex = Math.min(selected, items.length - 1)
 
   useImperativeHandle(ref, () => ({
     onKeyDown: ({ event }) => {
       if (items.length > 0 && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
         const offset = event.key === 'ArrowDown' ? 1 : -1
-        setSelected((active + offset + items.length) % items.length)
+        setSelected((activeIndex + offset + items.length) % items.length)
         return true
       }
 
-      if (event.key === 'Enter' && items[active]) {
-        command({ id: items[active].ref })
+      if (event.key === 'Enter' && items[activeIndex]) {
+        command({ id: items[activeIndex].ref })
         return true
       }
 
@@ -89,7 +89,7 @@ function MentionMenu({
       className="z-50 flex max-h-64 min-w-48 flex-col overflow-y-auto rounded-lg border bg-popover p-1 text-sm shadow-md"
     >
       {items.map((ingredient, index) => (
-        <li key={ingredient.ref} role="option" aria-selected={index === active}>
+        <li key={ingredient.ref} role="option" aria-selected={index === activeIndex}>
           <button
             type="button"
             onMouseDown={(event) => event.preventDefault()}

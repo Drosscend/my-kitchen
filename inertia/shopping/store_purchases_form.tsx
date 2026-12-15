@@ -50,7 +50,7 @@ function PurchaseRow({
 }: PurchaseRowProps) {
   const { item, kept, quantity, unit, category, expiresOn } = purchase
   const { today } = usePage().props
-  const [editing, setEditing] = useState(false)
+  const [isEditing, setEditing] = useState(false)
 
   return (
     <li
@@ -88,9 +88,9 @@ function PurchaseRow({
             <Button
               variant="secondary"
               size="sm"
-              aria-expanded={editing}
+              aria-expanded={isEditing}
               aria-label={`Modifier ${item.name}`}
-              onClick={() => setEditing(!editing)}
+              onClick={() => setEditing(!isEditing)}
               className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
             >
               {purchaseLabel(Number(quantity), unit, catalog)}
@@ -98,7 +98,7 @@ function PurchaseRow({
           </>
         )}
       </div>
-      {kept && editing && (
+      {kept && isEditing && (
         <div className="grid grid-cols-[4.5rem_6.5rem_minmax(0,1fr)] gap-2">
           <Input
             type="number"
@@ -158,7 +158,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
       .toSorted((a, b) => Number(b.state === 'fresh') - Number(a.state === 'fresh'))
       .map((item) => ({
         item,
-        kept: !item.household,
+        kept: !item.isHousehold,
         quantity: String(item.quantity),
         unit: item.unit,
         category: item.category,

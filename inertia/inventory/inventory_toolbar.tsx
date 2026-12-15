@@ -49,12 +49,12 @@ export function InventoryToolbar({
     {
       value: 'perishableOnly',
       label: 'Périssables',
-      count: ingredients.filter((ingredient) => ingredient.perishable).length,
+      count: ingredients.filter((ingredient) => ingredient.isPerishable).length,
     },
     {
       value: 'lowStockOnly',
       label: 'Stock bas',
-      count: ingredients.filter((ingredient) => ingredient.lowStock).length,
+      count: ingredients.filter((ingredient) => ingredient.isLowStock).length,
     },
   ]
 

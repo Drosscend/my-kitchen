@@ -42,7 +42,7 @@ export default class AccountController {
       vapidPublicKey: webPushConfig?.publicKey ?? null,
       expiryWarnings: ExpiryWarningTransformer.transform(warnings),
       mcpUrl: mcpResourceUrl,
-      googleSignIn: googleSignInEnabled,
+      canSignInWithGoogle: googleSignInEnabled,
     })
   }
 }

@@ -16,7 +16,7 @@ export interface RegisterUserParams {
   /**
    * Accounts created from the command line skip the e-mail confirmation.
    */
-  emailVerified: boolean
+  isEmailVerified: boolean
 }
 
 export type RegisterUserError =
@@ -48,7 +48,7 @@ export class RegisterUser {
       email: email.value,
       passwordHash: await hash.make(password.value),
       googleId: null,
-      emailVerifiedAt: params.emailVerified ? new Date() : null,
+      emailVerifiedAt: params.isEmailVerified ? new Date() : null,
     })
   }
 }

@@ -99,7 +99,7 @@ export function useCookingDemo(
   return {
     currentStepIndex: state.currentStepIndex,
     activeTimers: computeTimers(state.activeTimers, now),
-    prevStep: () => goToStep(state.currentStepIndex - 1),
+    previousStep: () => goToStep(state.currentStepIndex - 1),
     nextStep: () => goToStep(state.currentStepIndex + 1),
     goToStep,
     startTimer: (id: string, duration: number) =>

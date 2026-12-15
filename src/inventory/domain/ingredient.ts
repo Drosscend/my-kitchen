@@ -85,7 +85,7 @@ export interface BatchNotFoundError {
 /**
  * Below this, what floating point subtraction leaves of a batch is dust.
  */
-const EMPTY_BATCH = 1e-9
+const DUST_QUANTITY = 1e-9
 
 export function validateName(value: string): Result<string, InvalidNameError> {
   const name = value.trim()
@@ -293,7 +293,7 @@ export class Ingredient extends Entity<IngredientProperties> {
       const taken = Math.min(left, batch.quantity)
       left -= taken
 
-      if (batch.quantity - taken > EMPTY_BATCH) {
+      if (batch.quantity - taken > DUST_QUANTITY) {
         batches.push({ ...batch, quantity: batch.quantity - taken })
       }
     }

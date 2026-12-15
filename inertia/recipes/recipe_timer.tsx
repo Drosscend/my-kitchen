@@ -13,16 +13,16 @@ interface RecipeTimerProps {
 }
 
 export function RecipeTimer({ id, duration, timer, onStart, onStop, onReset }: RecipeTimerProps) {
-  const running = timer?.running ?? false
-  const paused = timer !== undefined && !timer.running && timer.remaining > 0
-  const done = timer !== undefined && timer.remaining === 0
+  const isRunning = timer?.isRunning ?? false
+  const isPaused = timer !== undefined && !timer.isRunning && timer.remaining > 0
+  const isDone = timer !== undefined && timer.remaining === 0
   const remaining = timer?.remaining ?? duration
 
-  const main = done
+  const main = isDone
     ? { label: 'Terminé !', icon: RotateCcwIcon, action: () => onReset(id) }
-    : running
+    : isRunning
       ? { label: 'Pause', icon: SquareIcon, action: () => onStop(id) }
-      : paused
+      : isPaused
         ? { label: 'Reprendre', icon: PlayIcon, action: () => onStart(id, duration) }
         : { label: 'Démarrer', icon: PlayIcon, action: () => onStart(id, duration) }
   const MainIcon = main.icon
@@ -31,8 +31,8 @@ export function RecipeTimer({ id, duration, timer, onStart, onStop, onReset }: R
     <div className="flex items-center justify-center gap-3 border-t px-4 py-3">
       <Button
         size="lg"
-        variant={done ? 'secondary' : 'outline'}
-        data-done={done}
+        variant={isDone ? 'secondary' : 'outline'}
+        data-done={isDone}
         className="h-16 w-full max-w-72 gap-4 rounded-xl border-2 data-[done=false]:border-primary/40 data-[done=false]:text-primary data-[done=false]:hover:bg-primary/10 data-[done=false]:hover:text-primary"
         onClick={main.action}
       >
@@ -43,7 +43,7 @@ export function RecipeTimer({ id, duration, timer, onStart, onStop, onReset }: R
           <MainIcon className="size-5" /> {main.label}
         </span>
       </Button>
-      {(running || paused) && (
+      {(isRunning || isPaused) && (
         <Button
           size="icon-lg"
           variant="ghost"

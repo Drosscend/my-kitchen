@@ -33,7 +33,7 @@ export default class CreateUser extends BaseCommand {
       name,
       email,
       password,
-      emailVerified: true,
+      isEmailVerified: true,
     })
 
     if (!result.ok) {

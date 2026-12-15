@@ -224,7 +224,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
     expired,
     currentStepIndex: session.state.currentStepIndex,
     activeTimers,
-    prevStep: () => goToStep(session.state.currentStepIndex - 1),
+    previousStep: () => goToStep(session.state.currentStepIndex - 1),
     nextStep: () => goToStep(session.state.currentStepIndex + 1),
     goToStep,
     startTimer,

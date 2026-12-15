@@ -6,7 +6,7 @@ import { IngredientDialog } from '~/inventory/ingredient_dialog'
 import { StickyNote } from '~/inventory/sticky_note'
 
 function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
-  const [dialogOpen, setDialogOpen] = useState(false)
+  const [isDialogOpen, setDialogOpen] = useState(false)
 
   return (
     <StickyNote
@@ -22,7 +22,7 @@ function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: 
       <IngredientDialog
         ingredient={ingredient}
         catalog={catalog}
-        open={dialogOpen}
+        open={isDialogOpen}
         onOpenChange={setDialogOpen}
       />
     </StickyNote>

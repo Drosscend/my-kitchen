@@ -7,7 +7,7 @@ export type CookingSessionUpdate = Partial<Omit<CookingSessionPayload['state'], 
 export interface TimerState {
   remaining: number
   total: number
-  running: boolean
+  isRunning: boolean
 }
 
 export type ActiveTimers = Record<string, TimerState>

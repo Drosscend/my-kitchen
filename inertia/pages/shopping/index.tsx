@@ -18,7 +18,7 @@ type PageProps = InertiaProps<{
 }>
 
 export default function Shopping({ items, pantry, commonProducts, catalog }: PageProps) {
-  const toBuy = items.filter((item) => !item.inBasket).length
+  const toBuy = items.filter((item) => !item.isInBasket).length
 
   return (
     <>

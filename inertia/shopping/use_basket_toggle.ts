@@ -14,14 +14,14 @@ export function useBasketToggle(item: ShoppingItem) {
       {
         preserveScroll: true,
         preserveState: true,
-        data: { inBasket: !item.inBasket },
+        data: { isInBasket: !item.isInBasket },
         optimistic: (props) => {
           // SAFETY: Only the shopping page renders rows, and the list is its `items` prop.
           const items = props.items as ShoppingItem[]
 
           return {
             items: items.map((other) =>
-              other.id === item.id ? { ...other, inBasket: !item.inBasket } : other
+              other.id === item.id ? { ...other, isInBasket: !item.isInBasket } : other
             ),
           }
         },

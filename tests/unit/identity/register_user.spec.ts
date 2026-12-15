@@ -31,7 +31,7 @@ test.group('RegisterUser', () => {
       name: '  Ada Lovelace  ',
       email: '  ADA@EXAMPLE.COM  ',
       password: 'a-secure-password',
-      emailVerified: false,
+      isEmailVerified: false,
     })
 
     assert.isTrue(result.ok)

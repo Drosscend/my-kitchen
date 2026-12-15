@@ -100,7 +100,7 @@ test.group('Shopping list', (group) => {
     assert.include(items[0], { ingredient_id: milk.id, quantity: 2, unit: 'L', category: 'dairy' })
     page.assertInertiaComponent('shopping/index')
     page.assertInertiaPropsContains({
-      items: [{ name: 'Lait', aisle: 'chilled', aisleLabel: 'Frais', inBasket: false }],
+      items: [{ name: 'Lait', aisle: 'chilled', aisleLabel: 'Frais', isInBasket: false }],
       pantry: [{ name: 'Lait', quantity: 2 }],
     })
   })
@@ -199,7 +199,7 @@ test.group('Shopping list', (group) => {
         .patch(`/shopping/${item.id}`)
         .loginAs(user)
         .withCsrfToken()
-        .form({ quantity, unit, inBasket: true })
+        .form({ quantity, unit, isInBasket: true })
         .redirects(0)
     }
 
@@ -330,7 +330,7 @@ test.group('Shopping list', (group) => {
       .patch(`/shopping/${leeks.id}`)
       .loginAs(bob)
       .withCsrfToken()
-      .form({ inBasket: true })
+      .form({ isInBasket: true })
       .redirects(0)
     await client.delete(`/shopping/${leeks.id}`).loginAs(bob).withCsrfToken().redirects(0)
     const stored = await client

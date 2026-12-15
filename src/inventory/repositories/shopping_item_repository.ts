@@ -42,7 +42,7 @@ export class ShoppingItemRepository {
         name: record.name,
         quantity: record.quantity,
         ...parseCatalogValues(record),
-        inBasket: record.in_basket,
+        isInBasket: record.in_basket,
         createdAt: record.created_at,
       })
     )
@@ -76,7 +76,7 @@ export class ShoppingItemRepository {
           name: record.name,
           quantity: record.quantity,
           ...parseCatalogValues(record),
-          inBasket: record.in_basket,
+          isInBasket: record.in_basket,
           createdAt: record.created_at,
         })
       : null
@@ -99,7 +99,7 @@ export class ShoppingItemRepository {
         unit: item.unit,
         category: item.category,
         state: item.state,
-        in_basket: item.inBasket,
+        in_basket: item.isInBasket,
         created_at: item.createdAt,
       })
       .onConflict((conflict) => conflict.column('ingredient_id').doNothing())
@@ -118,7 +118,7 @@ export class ShoppingItemRepository {
         unit: item.unit,
         category: item.category,
         state: item.state,
-        in_basket: item.inBasket,
+        in_basket: item.isInBasket,
       })
       .where('id', '=', item.id)
       .where('user_id', '=', item.userId.toString())

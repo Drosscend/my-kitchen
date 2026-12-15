@@ -348,7 +348,7 @@ test.group('MCP', (group) => {
     assert.containsSubset(structured(batch), {
       ingredient: { quantity: 300, batches: [{ quantity: 300, expiresOn: tomorrow }] },
     })
-    assert.containsSubset(structured(low), { ingredients: [{ id, lowStock: true }] })
+    assert.containsSubset(structured(low), { ingredients: [{ id, isLowStock: true }] })
   })
 
   test('fills the shopping list and stores what was bought', async ({ client, assert }) => {
@@ -369,7 +369,7 @@ test.group('MCP', (group) => {
     const [flour, leeks, sponges] = structured<{ added: { id: string }[] }>(added).added
     await rpc(client, token, 'tools/call', {
       name: 'update_shopping_item',
-      arguments: { id: leeks.id, quantity: 4, inBasket: true },
+      arguments: { id: leeks.id, quantity: 4, isInBasket: true },
     })
     const listed = await rpc(client, token, 'tools/call', {
       name: 'list_shopping_items',
@@ -397,7 +397,7 @@ test.group('MCP', (group) => {
       alreadyListed: [],
     })
     assert.containsSubset(structured(listed), {
-      items: [{ name: 'Poireaux', quantity: 4, aisle: 'Fruits et légumes', inBasket: true }],
+      items: [{ name: 'Poireaux', quantity: 4, aisle: 'Fruits et légumes', isInBasket: true }],
     })
     assert.equal(
       errorText(undated),

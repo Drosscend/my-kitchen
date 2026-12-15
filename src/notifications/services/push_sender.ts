@@ -14,7 +14,7 @@ export interface PushTarget {
  * for good.
  */
 export class PushSender {
-  get enabled() {
+  get isEnabled() {
     return webPushConfig !== null
   }
 
