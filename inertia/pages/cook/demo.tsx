@@ -29,7 +29,7 @@ export default function CookingDemo({ recipe }: PageProps) {
         recipe={recipe}
         currentStepIndex={demo.currentStepIndex}
         activeTimers={demo.activeTimers}
-        onPrevStep={demo.prevStep}
+        onPreviousStep={demo.previousStep}
         onNextStep={demo.nextStep}
         onGoToStep={demo.goToStep}
         onExit={demo.restart}

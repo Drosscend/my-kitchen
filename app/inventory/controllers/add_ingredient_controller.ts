@@ -16,14 +16,14 @@ export default class AddIngredientController {
   constructor(private readonly addIngredient: AddIngredient) {}
 
   async execute({ request, response, auth, session }: HttpContext) {
-    const params = await request.validateUsing(AddIngredientController.validator)
+    const fields = await request.validateUsing(AddIngredientController.validator)
     const result = await this.addIngredient.execute({
       userId: auth.getUserOrFail().getIdentifier(),
-      ...params,
-      lowStockThreshold: 0,
+      ...fields,
     })
 
     if (result.ok) {
+      session.flash('stored', { id: result.value.id })
       session.flash('event', { name: 'ingredient-add' })
     } else {
       session.flash('error', ingredientErrorMessages[result.error.type])

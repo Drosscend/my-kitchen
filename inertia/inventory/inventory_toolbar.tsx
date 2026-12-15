@@ -4,15 +4,14 @@ import { Button } from '~/components/ui/button'
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group'
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group'
-import { type Catalog, type CatalogOption, type Ingredient } from '~/inventory/catalog'
+import { type Catalog, type Ingredient } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
-import { isExpiringSoon } from '~/inventory/expiry'
 import { categoryIcon, stateIcon } from '~/inventory/option_icons'
 import { type InventoryFilters, type SortField } from '~/inventory/use_inventory_filter'
 
 type Flag = 'expiringOnly' | 'perishableOnly' | 'lowStockOnly'
 
-const SORT_OPTIONS: (CatalogOption & { value: SortField })[] = [
+const SORT_OPTIONS: { value: SortField; label: string }[] = [
   { value: 'name', label: 'Par nom' },
   { value: 'expiry', label: 'Par péremption' },
   { value: 'quantity', label: 'Par quantité' },
@@ -45,17 +44,17 @@ export function InventoryToolbar({
     {
       value: 'expiringOnly',
       label: 'À consommer vite',
-      count: ingredients.filter((ingredient) => isExpiringSoon(ingredient.expiryStatus)).length,
+      count: ingredients.filter((ingredient) => ingredient.isUrgent).length,
     },
     {
       value: 'perishableOnly',
       label: 'Périssables',
-      count: ingredients.filter((ingredient) => ingredient.perishable).length,
+      count: ingredients.filter((ingredient) => ingredient.isPerishable).length,
     },
     {
       value: 'lowStockOnly',
       label: 'Stock bas',
-      count: ingredients.filter((ingredient) => ingredient.lowStock).length,
+      count: ingredients.filter((ingredient) => ingredient.isLowStock).length,
     },
   ]
 

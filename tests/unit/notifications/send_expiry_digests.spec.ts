@@ -2,21 +2,16 @@ import app from '@adonisjs/core/services/app'
 import mail from '@adonisjs/mail/services/main'
 import { test } from '@japa/runner'
 import { AddIngredient, type AddIngredientParams } from '#inventory/actions/add_ingredient'
-import { today } from '#inventory/domain/expiry'
 import { AddPushDevice } from '#notifications/actions/add_push_device'
 import { SendExpiryDigests } from '#notifications/actions/send_expiry_digests'
 import { UpdateNotificationSettings } from '#notifications/actions/update_notification_settings'
 import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail'
-import { addDays, formatISO, parseISO } from '#shared/dates'
 import { db } from '#shared/services/db'
+import { inDays } from '#tests/helpers/dates'
 import { fakePushSender, restorePushSender } from '#tests/helpers/push'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
 import type { User } from '#identity/domain/user'
-
-function inDays(days: number) {
-  return formatISO(addDays(parseISO(today()), days), { representation: 'date' })
-}
 
 async function addIngredient(user: User, params: Partial<AddIngredientParams>) {
   const addIngredient = await app.container.make(AddIngredient)

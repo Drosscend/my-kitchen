@@ -6,10 +6,17 @@ import postgres from 'postgres'
 import env from '#start/env'
 import type { DB } from '#types/db'
 
-const sql = postgres(env.get('DATABASE_URL').release(), { max: 20 })
+/**
+ * A `date` column is a calendar day, read as `2026-12-15`: a Date would
+ * place it at midnight in some time zone.
+ */
+const postgresClient = postgres(env.get('DATABASE_URL').release(), {
+  max: 20,
+  types: { calendarDay: { from: [1082], parse: (value: string) => value } },
+})
 
 export const db = new Kysely<DB>({
-  dialect: new PostgresJSDialect({ postgres: sql }),
+  dialect: new PostgresJSDialect({ postgres: postgresClient }),
   log(event) {
     if (app.inProduction || event.level !== 'query') {
       return

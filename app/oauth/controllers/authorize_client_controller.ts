@@ -1,11 +1,8 @@
 import { inject } from '@adonisjs/core'
-import { findPendingAuthorization } from '#app/oauth/interaction'
+import { EXPIRED_AUTHORIZATION_MESSAGE, findPendingAuthorization } from '#app/oauth/interaction'
 import { MCP_SCOPE, mcpResourceUrl, oauthProvider } from '#app/oauth/provider'
 import { RecordOAuthConnection } from '#identity/actions/record_oauth_connection'
 import type { HttpContext } from '@adonisjs/core/http'
-
-export const EXPIRED_AUTHORIZATION_MESSAGE =
-  "La demande de connexion a expiré : relance-la depuis l'assistant"
 
 /**
  * The consent page of the authorization server: the logged in user
@@ -27,7 +24,7 @@ export default class AuthorizeClientController {
       uid: authorization.uid,
       clientName: authorization.clientName,
       redirectHost: authorization.redirectHost,
-      local: authorization.local,
+      isLocal: authorization.isLocal,
     })
   }
 

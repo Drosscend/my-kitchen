@@ -1,5 +1,5 @@
-import { Link } from '@adonisjs/inertia/react'
-import { router as inertiaRouter, usePage } from '@inertiajs/react'
+import { Link, useRouter } from '@adonisjs/inertia/react'
+import { usePage } from '@inertiajs/react'
 import { cn } from 'cn'
 import {
   BookOpenIcon,
@@ -16,57 +16,46 @@ import { Toaster } from '~/components/ui/sonner'
 import { type Swatch } from '~/swatch'
 import { trackEvent } from '~/track_event'
 
-type Route = 'inventory.index' | 'shopping.index' | 'recipes.index' | 'account.show'
-
 const SECTIONS: {
-  route: Route
-  path: string
+  route: 'inventory.index' | 'shopping.index' | 'recipes.index' | 'account.show'
   label: string
   icon: LucideIcon
   swatch: Swatch
 }[] = [
   {
     route: 'inventory.index',
-    path: '/inventory',
     label: 'Inventaire',
     icon: ShelvingUnitIcon,
     swatch: 'mustard',
   },
   {
     route: 'shopping.index',
-    path: '/shopping',
     label: 'Courses',
     icon: ShoppingBasketIcon,
     swatch: 'cornflower',
   },
   {
     route: 'recipes.index',
-    path: '/recipes',
     label: 'Recettes',
     icon: BookOpenIcon,
     swatch: 'tomato',
   },
   {
     route: 'account.show',
-    path: '/account',
     label: 'Compte',
     icon: CircleUserRoundIcon,
     swatch: 'sage',
   },
 ]
 
-/**
- * Read once when the bundle loads, which is enough for a copyright line.
- */
-const CURRENT_YEAR = new Date().getFullYear()
-
-function isActive(url: string, path: string) {
-  return url.startsWith(path)
+function isActive(url: string, route: (typeof SECTIONS)[number]['route']) {
+  return url.startsWith(client.urlFor(route))
 }
 
 export default function Layout({ children }: { children: ReactElement }) {
   const { url, flash, props } = usePage()
-  const shopping = isActive(url, '/shopping')
+  const router = useRouter()
+  const isOnShoppingList = isActive(url, 'shopping.index')
 
   useEffect(() => {
     toast.dismiss()
@@ -81,17 +70,17 @@ export default function Layout({ children }: { children: ReactElement }) {
       toast.success(flash.success)
     }
 
-    if (flash.listed && !shopping) {
-      const { id, name, added } = flash.listed
-      toast.success(`${name} : ${added ? 'ajouté aux courses' : 'déjà dans les courses'}`, {
+    if (flash.listed && !isOnShoppingList) {
+      const { id, name, isAdded } = flash.listed
+      toast.success(`${name} : ${isAdded ? 'ajouté aux courses' : 'déjà dans les courses'}`, {
         duration: 6000,
-        action: added && {
+        action: isAdded && {
           label: 'Annuler',
           onClick: () =>
-            inertiaRouter.delete(client.urlFor('shopping.destroy', { id }), {
-              preserveScroll: true,
-              preserveState: true,
-            }),
+            router.delete(
+              { route: 'shopping.destroy', routeParams: { id } },
+              { preserveScroll: true, preserveState: true }
+            ),
         },
       })
     }
@@ -99,7 +88,7 @@ export default function Layout({ children }: { children: ReactElement }) {
     if (flash.event) {
       trackEvent(flash.event.name, flash.event.data)
     }
-  }, [flash, shopping])
+  }, [flash, isOnShoppingList, router])
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -115,18 +104,18 @@ export default function Layout({ children }: { children: ReactElement }) {
 
           {props.user ? (
             <nav aria-label="Navigation" className="hidden gap-1 self-end md:flex">
-              {SECTIONS.map(({ route, path, label, swatch }) => {
-                const active = isActive(url, path)
+              {SECTIONS.map(({ route, label, swatch }) => {
+                const isCurrent = isActive(url, route)
 
                 return (
                   <Link
                     key={route}
                     route={route}
-                    aria-current={active ? 'page' : undefined}
+                    aria-current={isCurrent ? 'page' : undefined}
                     data-swatch={swatch}
                     className={cn(
                       'relative -mb-px flex h-10.5 items-center rounded-t-lg px-4.5 text-sm font-semibold text-muted-foreground transition-colors before:absolute before:inset-x-2 before:top-0 before:h-1 before:rounded-b-sm before:bg-(--swatch) hover:text-foreground',
-                      active &&
+                      isCurrent &&
                         'bg-(--swatch) text-foreground shadow-[inset_0_-1px_0_rgb(41_35_30/0.15)] before:hidden'
                     )}
                   >
@@ -166,7 +155,7 @@ export default function Layout({ children }: { children: ReactElement }) {
       >
         <div className="page-width flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <span>
-            © {CURRENT_YEAR}{' '}
+            © {props.today.slice(0, 4)}{' '}
             <a href="https://kevin-dev.com" className="hover:text-foreground hover:underline">
               Kévin Véronési
             </a>
@@ -174,18 +163,18 @@ export default function Layout({ children }: { children: ReactElement }) {
           <Link route="legal.show" className="hover:text-foreground hover:underline">
             Mentions légales
           </Link>
-          <a
+          <Link
             href={`${client.urlFor('legal.show')}#conditions`}
             className="hover:text-foreground hover:underline"
           >
             Conditions d'utilisation
-          </a>
-          <a
+          </Link>
+          <Link
             href={`${client.urlFor('legal.show')}#confidentialite`}
             className="hover:text-foreground hover:underline"
           >
             Données personnelles
-          </a>
+          </Link>
           {!props.user && (
             <>
               <Link route="features.recipes" className="hover:text-foreground hover:underline">
@@ -210,22 +199,22 @@ export default function Layout({ children }: { children: ReactElement }) {
           aria-label="Navigation"
           className="fixed inset-x-0 bottom-0 isolate z-40 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
         >
-          {SECTIONS.map(({ route, path, label, icon: Icon, swatch }) => {
-            const active = isActive(url, path)
+          {SECTIONS.map(({ route, label, icon: Icon, swatch }) => {
+            const isCurrent = isActive(url, route)
 
             return (
               <Link
                 key={route}
                 route={route}
-                aria-current={active ? 'page' : undefined}
+                aria-current={isCurrent ? 'page' : undefined}
                 data-swatch={swatch}
                 className={cn(
                   'relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch)',
-                  active &&
+                  isCurrent &&
                     'text-foreground before:hidden after:absolute after:inset-x-3 after:-top-2 after:bottom-1.5 after:-z-10 after:rounded-t-xl after:rounded-b-md after:bg-(--swatch) after:shadow-[0_-2px_6px_-3px_rgb(41_35_30/0.3)]'
                 )}
               >
-                <Icon className="size-5" strokeWidth={active ? 2.25 : 1.75} />
+                <Icon className="size-5" strokeWidth={isCurrent ? 2.25 : 1.75} />
                 {label}
               </Link>
             )

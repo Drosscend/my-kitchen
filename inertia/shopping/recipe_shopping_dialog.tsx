@@ -1,11 +1,10 @@
 import { useRouter } from '@adonisjs/inertia/react'
 import { ShoppingBasketIcon } from 'lucide-react'
 import { useState } from 'react'
+import { formatAmount, plural } from '#utils/text'
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Button } from '~/components/ui/button'
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
-import { plural } from '~/plural'
-import { formatAmount } from '~/recipes/format'
 import { CheckRow } from '~/shopping/check_row'
 import { type RecipeShoppingIngredient } from '~/shopping/types'
 

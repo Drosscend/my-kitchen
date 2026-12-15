@@ -1,15 +1,14 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
 import { assertRedirectedTo } from '#tests/helpers/http'
-import { addRecipe, BREAD, storedRecipes } from '#tests/helpers/recipes'
+import { addRecipe, BREAD } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
 import type { User } from '#identity/domain/user'
 import type { ApiClient } from '@japa/api-client'
 
 async function startSession(client: ApiClient, user: User) {
-  await addRecipe(user, BREAD)
-  const [recipe] = await storedRecipes(user)
+  const recipe = await addRecipe(user, BREAD)
   const response = await client
     .post(`/recipes/${recipe.id}/cook`)
     .loginAs(user)
@@ -51,8 +50,7 @@ test.group('Cooking sessions', (group) => {
   test('only starts sessions on recipes of the account', async ({ client }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await addRecipe(ada, BREAD)
-    const [recipe] = await storedRecipes(ada)
+    const recipe = await addRecipe(ada, BREAD)
 
     const foreign = await client
       .post(`/recipes/${recipe.id}/cook`)

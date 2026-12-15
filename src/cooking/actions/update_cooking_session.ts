@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
 import {
   applyUpdate,
-  COOKING_SESSION_TTL_MS,
+  sessionExpiry,
   type CookingSession,
   type CookingSessionUpdate,
 } from '#cooking/domain/cooking_session'
@@ -46,7 +46,7 @@ export class UpdateCookingSession {
         code: params.code,
         state,
         updatedAt: now,
-        expiresAt: new Date(now.getTime() + COOKING_SESSION_TTL_MS),
+        expiresAt: sessionExpiry(now),
       })
 
       return ok({ ...session, state, updatedAt: now })

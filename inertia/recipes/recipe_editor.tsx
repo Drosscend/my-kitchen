@@ -21,9 +21,9 @@ import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/t
  * Asks before leaving a recipe with unsaved changes, whether through a
  * link of the app or by closing the tab.
  */
-function useLeaveGuard(dirty: boolean) {
+function useLeaveGuard(isDirty: boolean) {
   useEffect(() => {
-    if (!dirty) {
+    if (!isDirty) {
       return
     }
 
@@ -42,7 +42,7 @@ function useLeaveGuard(dirty: boolean) {
       window.removeEventListener('beforeunload', warnOnUnload)
       removeVisitGuard()
     }
-  }, [dirty])
+  }, [isDirty])
 }
 
 export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
@@ -55,10 +55,10 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
   const [processing, setProcessing] = useState(false)
   const [refusals, setRefusals] = useState<Record<string, string>>({})
   const payload = toPayload(draft)
-  const dirty = JSON.stringify(payload) !== saved
-  const empty = payload.ingredients.length === 0 && payload.steps.length === 0
+  const isDirty = JSON.stringify(payload) !== saved
+  const isEmpty = payload.ingredients.length === 0 && payload.steps.length === 0
 
-  useLeaveGuard(dirty && !processing)
+  useLeaveGuard(isDirty && !processing)
 
   function change(changes: Partial<RecipeDraft>) {
     setDraft((current) => ({ ...current, ...changes }))
@@ -166,7 +166,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
       <Button variant="outline" size="lg" nativeButton={false} render={backLink}>
         Annuler
       </Button>
-      <Button size="lg" className="flex-1" disabled={empty || processing} onClick={save}>
+      <Button size="lg" className="flex-1" disabled={isEmpty || processing} onClick={save}>
         <CheckIcon data-icon="inline-start" />
         Enregistrer
       </Button>

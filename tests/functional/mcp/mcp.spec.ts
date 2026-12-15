@@ -1,11 +1,10 @@
 import mail from '@adonisjs/mail/services/main'
 import { test } from '@japa/runner'
-import { today } from '#inventory/domain/expiry'
-import { addDays, formatISO, parseISO } from '#shared/dates'
 import { authorize } from '#tests/helpers/oauth'
 import { addRecipe, BREAD, storedRecipes } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
+import { addDays, formatISO, parseISO, today } from '#utils/dates'
 import type { User } from '#identity/domain/user'
 import type { ApiClient, ApiResponse } from '@japa/api-client'
 
@@ -349,7 +348,7 @@ test.group('MCP', (group) => {
     assert.containsSubset(structured(batch), {
       ingredient: { quantity: 300, batches: [{ quantity: 300, expiresOn: tomorrow }] },
     })
-    assert.containsSubset(structured(low), { ingredients: [{ id, lowStock: true }] })
+    assert.containsSubset(structured(low), { ingredients: [{ id, isLowStock: true }] })
   })
 
   test('fills the shopping list and stores what was bought', async ({ client, assert }) => {
@@ -370,7 +369,7 @@ test.group('MCP', (group) => {
     const [flour, leeks, sponges] = structured<{ added: { id: string }[] }>(added).added
     await rpc(client, token, 'tools/call', {
       name: 'update_shopping_item',
-      arguments: { id: leeks.id, quantity: 4, inBasket: true },
+      arguments: { id: leeks.id, quantity: 4, isInBasket: true },
     })
     const listed = await rpc(client, token, 'tools/call', {
       name: 'list_shopping_items',
@@ -398,7 +397,7 @@ test.group('MCP', (group) => {
       alreadyListed: [],
     })
     assert.containsSubset(structured(listed), {
-      items: [{ name: 'Poireaux', quantity: 4, aisle: 'Fruits et légumes', inBasket: true }],
+      items: [{ name: 'Poireaux', quantity: 4, aisle: 'Fruits et légumes', isInBasket: true }],
     })
     assert.equal(
       errorText(undated),
@@ -433,13 +432,13 @@ test.group('MCP', (group) => {
     })
 
     assert.containsSubset(structured(added), {
-      recipe: { title: 'Pain maison', base_servings: 2, ingredients: [{ id: 'flour' }] },
+      recipe: { title: 'Pain maison', baseServings: 2, ingredients: [{ id: 'flour' }] },
     })
     assert.containsSubset(structured(replaced), { recipe: { id, title: 'Pain complet' } })
     assert.containsSubset(structured(read), {
       recipe: {
         title: 'Pain complet',
-        steps: [{ id: 'mix' }, { id: 'rest', timer_seconds: 3600 }],
+        steps: [{ id: 'mix' }, { id: 'rest', timerSeconds: 3600 }],
       },
     })
     assert.deepEqual(structured(deleted), { deleted: true })

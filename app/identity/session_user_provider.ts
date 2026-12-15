@@ -7,7 +7,7 @@ import type { SessionGuardUser, SessionUserProviderContract } from '@adonisjs/au
 import type { ApplicationService } from '@adonisjs/core/types'
 
 @inject()
-export class SessionKyselyUserProvider implements SessionUserProviderContract<User> {
+class SessionKyselyUserProvider implements SessionUserProviderContract<User> {
   declare [symbols.PROVIDER_REAL_USER]: User
 
   constructor(private readonly users: UserRepository) {}

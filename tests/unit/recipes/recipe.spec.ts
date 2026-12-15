@@ -16,6 +16,19 @@ test.group('Recipe content', () => {
     })
   })
 
+  test('refuses an ingredient without a name or a step without text', ({ assert }) => {
+    const empty = { ok: false, error: { type: 'invalid_recipe', reason: 'empty_line' } }
+
+    assert.deepEqual(
+      validateRecipeContent({ title: 'Pain', ingredients: [{ ...FLOUR, name: '  ' }], steps: [] }),
+      empty
+    )
+    assert.deepEqual(
+      validateRecipeContent({ title: 'Pain', ingredients: [], steps: [{ ...MIX, content: ' ' }] }),
+      empty
+    )
+  })
+
   test('refuses duplicate refs and non integer servings', ({ assert }) => {
     assert.deepEqual(
       validateRecipeContent({ title: 'Pain', ingredients: [FLOUR, FLOUR], steps: [] }),

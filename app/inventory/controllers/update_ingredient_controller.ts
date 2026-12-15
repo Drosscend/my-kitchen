@@ -30,7 +30,7 @@ export default class UpdateIngredientController {
       session.flash('error', ingredientErrorMessages[result.error.type])
     } else if (result.value.listed) {
       const { id, name } = result.value.listed
-      session.flash('listed', { id, name, added: true })
+      session.flash('listed', { id, name, isAdded: true })
     }
 
     return response.redirect().toRoute('inventory.index')

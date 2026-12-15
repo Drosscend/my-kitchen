@@ -1,20 +1,20 @@
 import { useEffect, useEffectEvent, useRef, type TouchEvent } from 'react'
 
 interface CookingNavigationOptions {
-  onPrev: () => void
+  onPrevious: () => void
   onNext: () => void
   onExit: () => void
-  canGoPrev: boolean
+  canGoPrevious: boolean
   canGoNext: boolean
 }
 
 const SWIPE_THRESHOLD = 50
 
 export function useCookingNavigation({
-  onPrev,
+  onPrevious,
   onNext,
   onExit,
-  canGoPrev,
+  canGoPrevious,
   canGoNext,
 }: CookingNavigationOptions) {
   const touchStart = useRef<{ x: number; y: number } | null>(null)
@@ -22,8 +22,8 @@ export function useCookingNavigation({
     if (event.key === 'ArrowLeft') {
       event.preventDefault()
 
-      if (canGoPrev) {
-        onPrev()
+      if (canGoPrevious) {
+        onPrevious()
       }
     } else if (event.key === 'ArrowRight') {
       event.preventDefault()
@@ -51,18 +51,18 @@ export function useCookingNavigation({
       return
     }
 
-    const dx = event.changedTouches[0].clientX - touchStart.current.x
-    const dy = event.changedTouches[0].clientY - touchStart.current.y
+    const deltaX = event.changedTouches[0].clientX - touchStart.current.x
+    const deltaY = event.changedTouches[0].clientY - touchStart.current.y
     touchStart.current = null
 
-    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dy) > Math.abs(dx)) {
+    if (Math.abs(deltaX) < SWIPE_THRESHOLD || Math.abs(deltaY) > Math.abs(deltaX)) {
       return
     }
 
-    if (dx < 0 && canGoNext) {
+    if (deltaX < 0 && canGoNext) {
       onNext()
-    } else if (dx > 0 && canGoPrev) {
-      onPrev()
+    } else if (deltaX > 0 && canGoPrevious) {
+      onPrevious()
     }
   }
 

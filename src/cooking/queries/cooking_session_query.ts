@@ -1,12 +1,27 @@
 import { inject } from '@adonisjs/core'
-import { CookingSessionRepository } from '#cooking/repositories/cooking_session_repository'
-import type { CookingSession } from '#cooking/domain/cooking_session'
+import { TransactionManager } from '#shared/services/transaction_manager'
+import type { CookingSession, CookingSessionState } from '#cooking/domain/cooking_session'
+import type { RecipeView } from '#recipes/queries/recipe_query'
 
 @inject()
 export class CookingSessionQuery {
-  constructor(private readonly sessions: CookingSessionRepository) {}
+  constructor(private readonly transactions: TransactionManager) {}
 
-  execute(code: string): Promise<CookingSession | null> {
-    return this.sessions.findLive(code, new Date())
+  async execute(code: string): Promise<CookingSession | null> {
+    const record = await this.transactions
+      .currentDatabase()
+      .selectFrom('cooking_sessions')
+      .select((eb) => [
+        'code',
+        'updated_at as updatedAt',
+        // Both columns are written by the repository from the typed values.
+        eb.ref('recipe').$castTo<RecipeView>().as('recipe'),
+        eb.ref('state').$castTo<CookingSessionState>().as('state'),
+      ])
+      .where('code', '=', code)
+      .where('expires_at', '>', new Date())
+      .executeTakeFirst()
+
+    return record ?? null
   }
 }

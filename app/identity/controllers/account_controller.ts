@@ -5,7 +5,7 @@ import ExpiryWarningTransformer from '#app/inventory/transformers/expiry_warning
 import NotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import PushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import { mcpResourceUrl } from '#app/oauth/provider'
-import { googleSignInEnabled } from '#config/ally'
+import { isGoogleSignInEnabled } from '#config/ally'
 import { webPushConfig } from '#config/web_push'
 import { AccountDetailsQuery } from '#identity/queries/account_details_query'
 import { OAuthConnectionsQuery } from '#identity/queries/oauth_connections_query'
@@ -42,7 +42,7 @@ export default class AccountController {
       vapidPublicKey: webPushConfig?.publicKey ?? null,
       expiryWarnings: ExpiryWarningTransformer.transform(warnings),
       mcpUrl: mcpResourceUrl,
-      googleSignIn: googleSignInEnabled,
+      canSignInWithGoogle: isGoogleSignInEnabled,
     })
   }
 }

@@ -9,10 +9,9 @@ import { useBasketToggle } from '~/shopping/use_basket_toggle'
 
 interface ShoppingRowProps {
   item: ShoppingItem
-  stock: string | null
   catalog: Catalog
-  shown: boolean
-  justAdded?: boolean
+  isShown: boolean
+  isJustAdded?: boolean
 }
 
 function scrollToRow(row: HTMLLIElement | null) {
@@ -22,22 +21,22 @@ function scrollToRow(row: HTMLLIElement | null) {
 /**
  * A ticked row stays a moment, long enough to take it back, then folds away.
  */
-export function ShoppingRow({ item, stock, catalog, shown, justAdded = false }: ShoppingRowProps) {
+export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: ShoppingRowProps) {
   const toggle = useBasketToggle(item)
-  const [editing, setEditing] = useState(false)
+  const [isEditing, setEditing] = useState(false)
 
   return (
     <li
-      ref={justAdded ? scrollToRow : undefined}
-      data-folded={shown ? undefined : ''}
-      data-just-added={justAdded ? '' : undefined}
+      ref={isJustAdded ? scrollToRow : undefined}
+      data-folded={isShown ? undefined : ''}
+      data-just-added={isJustAdded ? '' : undefined}
       className="foldable rounded-md px-2 data-just-added:animate-just-added"
     >
       <div className="min-h-0 overflow-hidden">
         <div className="flex items-center gap-2 border-t border-dashed">
           <label className="flex min-h-13 min-w-0 flex-1 cursor-pointer items-center gap-3.5">
             <Checkbox
-              checked={item.inBasket}
+              checked={item.isInBasket}
               onCheckedChange={toggle}
               className="size-6.5 rounded-full border-2 shadow-none transition-colors duration-200 hover:border-primary"
             />
@@ -56,13 +55,7 @@ export function ShoppingRow({ item, stock, catalog, shown, justAdded = false }: 
           </Button>
         </div>
       </div>
-      <ItemDialog
-        item={item}
-        stock={stock}
-        catalog={catalog}
-        open={editing}
-        onOpenChange={setEditing}
-      />
+      <ItemDialog item={item} catalog={catalog} open={isEditing} onOpenChange={setEditing} />
     </li>
   )
 }

@@ -1,0 +1,360 @@
+import app from '@adonisjs/core/services/app'
+import { test } from '@japa/runner'
+import { sql } from 'kysely'
+import { AddIngredient } from '#inventory/actions/add_ingredient'
+import { AddShoppingItems } from '#inventory/actions/add_shopping_items'
+import { db } from '#shared/services/db'
+import { assertRedirectedTo } from '#tests/helpers/http'
+import { addRecipe, BREAD } from '#tests/helpers/recipes'
+import { resetState } from '#tests/helpers/state'
+import { createUser } from '#tests/helpers/users'
+import { today } from '#utils/dates'
+import type { User } from '#identity/domain/user'
+import type { NewShoppingItem } from '#inventory/domain/shopping_item'
+
+async function addMilk(user: User, quantity = 2) {
+  const addIngredient = await app.container.make(AddIngredient)
+  const result = await addIngredient.execute({
+    userId: user.getIdentifier(),
+    name: 'Lait',
+    quantity,
+    unit: 'L',
+    category: 'dairy',
+    state: 'fresh',
+    lowStockThreshold: 1,
+  })
+
+  if (!result.ok) {
+    throw new Error('Cannot add the test ingredient')
+  }
+
+  return result.value
+}
+
+async function listItems(user: User, items: NewShoppingItem[]) {
+  const addShoppingItems = await app.container.make(AddShoppingItems)
+  const result = await addShoppingItems.execute({ userId: user.getIdentifier(), items })
+
+  if (!result.ok) {
+    throw new Error('Cannot list the test items')
+  }
+
+  return result.value.added
+}
+
+function storedItems(user: User) {
+  return db
+    .selectFrom('shopping_items')
+    .select(['id', 'ingredient_id', 'name', 'quantity', 'unit', 'category', 'state', 'in_basket'])
+    .where('user_id', '=', user.id)
+    .orderBy('created_at')
+    .execute()
+}
+
+function storedStock(user: User) {
+  return db
+    .selectFrom('ingredients')
+    .innerJoin('ingredient_batches', 'ingredient_batches.ingredient_id', 'ingredients.id')
+    .select([
+      'ingredients.name',
+      'ingredients.unit',
+      'ingredient_batches.quantity',
+      sql<string | null>`expires_on::text`.as('expiresOn'),
+    ])
+    .where('ingredients.user_id', '=', user.id)
+    .orderBy('ingredients.name')
+    .orderBy(sql`expires_on asc nulls last`)
+    .execute()
+}
+
+test.group('Shopping list', (group) => {
+  group.each.setup(() => resetState())
+
+  test('recognizes a product of the pantry and keeps one line for it', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser('ada@example.com')
+    const milk = await addMilk(user)
+
+    const added = await client
+      .post('/shopping')
+      .header('referer', '/shopping')
+      .loginAs(user)
+      .withCsrfToken()
+      .form({ name: 'laits' })
+      .redirects(0)
+    const again = await client
+      .post('/shopping')
+      .loginAs(user)
+      .withCsrfToken()
+      .form({ name: 'Lait' })
+      .redirects(0)
+    const items = await storedItems(user)
+    const page = await client.get('/shopping').loginAs(user).withInertia()
+
+    assertRedirectedTo(added, '/shopping')
+    added.assertFlashMessage('listed', { id: items[0].id, name: 'Lait', isAdded: true })
+    again.assertFlashMessage('listed', { id: items[0].id, name: 'Lait', isAdded: false })
+    assert.lengthOf(items, 1)
+    assert.include(items[0], { ingredient_id: milk.id, quantity: 2, unit: 'L', category: 'dairy' })
+    page.assertInertiaComponent('shopping/index')
+    page.assertInertiaPropsContains({
+      items: [{ name: 'Lait', aisle: 'chilled', aisleLabel: 'Frais', isInBasket: false }],
+      pantry: [{ name: 'Lait', quantity: 2 }],
+    })
+  })
+
+  test('fills in a common product and leaves an unknown one to the other aisle', async ({
+    assert,
+  }) => {
+    const user = await createUser('ada@example.com')
+
+    await listItems(user, [{ name: 'pommes de terre' }, { name: 'gomasio' }])
+
+    const [potatoes, gomasio] = await storedItems(user)
+    assert.include(potatoes, {
+      name: 'Pommes de terre',
+      quantity: 1,
+      unit: 'kg',
+      category: 'vegetables',
+      ingredient_id: null,
+    })
+    assert.include(gomasio, { name: 'Gomasio', quantity: 1, unit: 'piece', category: 'other' })
+  })
+
+  test('lists a product when it runs out or falls under its threshold, once', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser('ada@example.com')
+    const milk = await addMilk(user, 3)
+
+    async function adjust(delta: number) {
+      return client
+        .post(`/inventory/${milk.id}/adjust`)
+        .loginAs(user)
+        .withCsrfToken()
+        .form({ delta })
+        .redirects(0)
+    }
+
+    const stillEnough = await adjust(-2)
+    const low = await adjust(-0.5)
+    const items = await storedItems(user)
+    const empty = await adjust(-0.5)
+
+    stillEnough.assertFlashMissing('listed')
+    low.assertFlashMessage('listed', { id: items[0].id, name: 'Lait', isAdded: true })
+    empty.assertFlashMissing('listed')
+    assert.lengthOf(await storedItems(user), 1)
+    assert.equal(items[0].quantity, 3)
+
+    await client.delete(`/shopping/${items[0].id}`).loginAs(user).withCsrfToken().redirects(0)
+    await adjust(0)
+    assert.lengthOf(await storedItems(user), 0)
+  })
+
+  test('does not list a product that runs out twice when it was written by hand', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser('ada@example.com')
+    await client.post('/shopping').loginAs(user).withCsrfToken().form({ name: 'lait' })
+    const milk = await addMilk(user, 1)
+
+    await client
+      .post(`/inventory/${milk.id}/adjust`)
+      .loginAs(user)
+      .withCsrfToken()
+      .form({ delta: -1 })
+      .redirects(0)
+
+    assert.lengthOf(await storedItems(user), 1)
+  })
+
+  test('keeps the item when its ingredient is deleted', async ({ client, assert }) => {
+    const user = await createUser('ada@example.com')
+    const milk = await addMilk(user)
+    await listItems(user, [{ name: 'Lait' }])
+
+    await client.delete(`/inventory/${milk.id}`).loginAs(user).withCsrfToken().redirects(0)
+
+    assert.containsSubset(await storedItems(user), [{ name: 'Lait', ingredient_id: null }])
+  })
+
+  test('changes the quantity, and the unit only of an item the pantry does not know', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser('ada@example.com')
+    await addMilk(user)
+    const [milk, leeks] = await listItems(user, [{ name: 'Lait' }, { name: 'Poireaux' }])
+
+    for (const [item, quantity, unit] of [
+      [milk, 500, 'mL'],
+      [leeks, 6, 'packet'],
+    ] as const) {
+      await client
+        .patch(`/shopping/${item.id}`)
+        .loginAs(user)
+        .withCsrfToken()
+        .form({ quantity, unit, isInBasket: true })
+        .redirects(0)
+    }
+
+    const items = await storedItems(user)
+    assert.include(items[0], { name: 'Lait', quantity: 0.5, unit: 'L', in_basket: true })
+    assert.include(items[1], { name: 'Poireaux', quantity: 6, unit: 'packet', in_basket: true })
+  })
+
+  test('puts the purchases on the shelves and empties the basket', async ({ client, assert }) => {
+    const user = await createUser('ada@example.com')
+    await addMilk(user)
+    const [milk, rice, sponges] = await listItems(user, [
+      { name: 'Lait' },
+      { name: 'Riz' },
+      { name: 'Éponges' },
+    ])
+
+    const stored = await client
+      .post('/shopping/purchases')
+      .loginAs(user)
+      .withCsrfToken()
+      .json({
+        purchases: [
+          { id: milk.id, quantity: 4, unit: 'L', category: 'dairy', expiresOn: today() },
+          { id: rice.id, quantity: 1, unit: 'kg', category: 'starches' },
+        ],
+        discarded: [sponges.id],
+      })
+      .redirects(0)
+
+    assertRedirectedTo(stored, '/shopping')
+    stored.assertFlashMessage('success', "2 produits rangés dans l'inventaire")
+    stored.assertFlashMessage('event', { name: 'purchases-store', data: { count: 2 } })
+    assert.lengthOf(await storedItems(user), 0)
+    assert.deepEqual(await storedStock(user), [
+      { name: 'Lait', unit: 'L', quantity: 4, expiresOn: today() },
+      { name: 'Lait', unit: 'L', quantity: 2, expiresOn: null },
+      { name: 'Riz', unit: 'kg', quantity: 1, expiresOn: null },
+    ])
+
+    const [again] = await listItems(user, [{ name: 'Lait' }])
+    assert.equal(again.quantity, 4)
+  })
+
+  test('clears a basket with nothing to discard, or nothing to store', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser('ada@example.com')
+    const [rice, sponges] = await listItems(user, [{ name: 'Riz' }, { name: 'Éponges' }])
+
+    for (const body of [
+      {
+        purchases: [{ id: rice.id, quantity: 1, unit: 'kg', category: 'starches' }],
+        discarded: [],
+      },
+      { purchases: [], discarded: [sponges.id] },
+    ]) {
+      const response = await client
+        .post('/shopping/purchases')
+        .loginAs(user)
+        .withCsrfToken()
+        .json(body)
+        .redirects(0)
+      assertRedirectedTo(response, '/shopping')
+    }
+
+    assert.lengthOf(await storedItems(user), 0)
+    assert.lengthOf(await storedStock(user), 1)
+  })
+
+  test('stores nothing while a fresh product has no date', async ({ client, assert }) => {
+    const user = await createUser('ada@example.com')
+    const [rice, leeks] = await listItems(user, [{ name: 'Riz' }, { name: 'Poireaux' }])
+
+    const stored = await client
+      .post('/shopping/purchases')
+      .loginAs(user)
+      .withCsrfToken()
+      .json({
+        purchases: [
+          { id: rice.id, quantity: 1, unit: 'kg', category: 'starches' },
+          { id: leeks.id, quantity: 3, unit: 'piece', category: 'vegetables' },
+        ],
+        discarded: [],
+      })
+      .redirects(0)
+
+    stored.assertFlashMessage(
+      'error',
+      'Un produit frais demande une date de péremption, ou « Sans date »'
+    )
+    assert.lengthOf(await storedItems(user), 2)
+    assert.lengthOf(await storedStock(user), 0)
+  })
+
+  test('adds what a recipe misses', async ({ client, assert }) => {
+    const user = await createUser('ada@example.com')
+    const recipe = await addRecipe(user, BREAD)
+    await listItems(user, [{ name: 'Eau' }])
+
+    const page = await client.get(`/recipes/${recipe.id}`).loginAs(user).withInertia()
+    const added = await client
+      .post(`/recipes/${recipe.id}/shopping`)
+      .loginAs(user)
+      .withCsrfToken()
+      .json({ refs: ['flour'] })
+      .redirects(0)
+
+    page.assertInertiaPropsContains({
+      shopping: [
+        { name: 'Farine', status: 'missing' },
+        { name: 'Eau', status: 'listed' },
+      ],
+    })
+    assertRedirectedTo(added, `/recipes/${recipe.id}`)
+    added.assertFlashMessage('success', '1 article ajouté aux courses')
+    assert.containsSubset(await storedItems(user), [{ name: 'Farine', quantity: 500, unit: 'g' }])
+  })
+
+  test('never touches another account', async ({ client, assert }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    const [leeks] = await listItems(ada, [{ name: 'Poireaux' }])
+    const recipe = await addRecipe(ada, BREAD)
+
+    const updated = await client
+      .patch(`/shopping/${leeks.id}`)
+      .loginAs(bob)
+      .withCsrfToken()
+      .form({ isInBasket: true })
+      .redirects(0)
+    await client.delete(`/shopping/${leeks.id}`).loginAs(bob).withCsrfToken().redirects(0)
+    const stored = await client
+      .post('/shopping/purchases')
+      .loginAs(bob)
+      .withCsrfToken()
+      .json({
+        purchases: [
+          { id: leeks.id, quantity: 1, unit: 'g', category: 'vegetables', expiresOn: null },
+        ],
+        discarded: [leeks.id],
+      })
+      .redirects(0)
+    const copied = await client
+      .post(`/recipes/${recipe.id}/shopping`)
+      .loginAs(bob)
+      .withCsrfToken()
+      .json({ refs: ['flour'] })
+      .redirects(0)
+
+    updated.assertFlashMessage('error', 'Article introuvable dans la liste de courses')
+    stored.assertFlashMessage('error', 'Article introuvable dans la liste de courses')
+    copied.assertFlashMessage('error', 'Recette introuvable')
+    assert.containsSubset(await storedItems(ada), [{ name: 'Poireaux', in_basket: false }])
+    assert.lengthOf(await storedItems(bob), 0)
+  })
+})

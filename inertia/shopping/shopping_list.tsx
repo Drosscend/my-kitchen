@@ -14,7 +14,6 @@ const AISLE_SWATCHES = {
 
 interface ShoppingListProps {
   items: ShoppingItem[]
-  stockOf: (item: ShoppingItem) => string | null
   catalog: Catalog
 }
 
@@ -22,7 +21,7 @@ interface ShoppingListProps {
  * One card per aisle. An item in the basket stays in its card, folded, so
  * that ticking it can be seen and taken back.
  */
-export function ShoppingList({ items, stockOf, catalog }: ShoppingListProps) {
+export function ShoppingList({ items, catalog }: ShoppingListProps) {
   const { flash } = usePage()
   const aisles = Map.groupBy(items, (item) => item.aisle)
 
@@ -31,7 +30,7 @@ export function ShoppingList({ items, stockOf, catalog }: ShoppingListProps) {
       {[...aisles].map(([aisle, aisleItems]) => (
         <div
           key={aisle}
-          data-folded={aisleItems.every((item) => item.inBasket) ? '' : undefined}
+          data-folded={aisleItems.every((item) => item.isInBasket) ? '' : undefined}
           className="foldable"
         >
           <div className="min-h-0 overflow-clip [overflow-clip-margin:1.5rem]">
@@ -50,10 +49,9 @@ export function ShoppingList({ items, stockOf, catalog }: ShoppingListProps) {
                     <ShoppingRow
                       key={item.id}
                       item={item}
-                      stock={stockOf(item)}
                       catalog={catalog}
-                      shown={!item.inBasket}
-                      justAdded={flash.listed?.id === item.id}
+                      isShown={!item.isInBasket}
+                      isJustAdded={flash.listed?.id === item.id}
                     />
                   ))}
                 </ul>

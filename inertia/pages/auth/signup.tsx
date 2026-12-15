@@ -10,10 +10,10 @@ import { trackEvent } from '~/track_event'
 import { type InertiaProps } from '~/types'
 
 type PageProps = InertiaProps<{
-  googleSignIn: boolean
+  canSignInWithGoogle: boolean
 }>
 
-export default function Signup({ googleSignIn }: PageProps) {
+export default function Signup({ canSignInWithGoogle }: PageProps) {
   return (
     <>
       <Head title="Créer un compte" />
@@ -28,7 +28,7 @@ export default function Signup({ googleSignIn }: PageProps) {
           </>
         }
       >
-        {googleSignIn && <GoogleSignIn />}
+        {canSignInWithGoogle && <GoogleSignIn />}
         <Form route="new_account.store" onStart={() => trackEvent('signup-submit')}>
           {({ errors, processing }) => (
             <FieldGroup>
@@ -91,19 +91,19 @@ export default function Signup({ googleSignIn }: PageProps) {
 
               <p className="text-center text-xs text-muted-foreground">
                 En créant un compte, tu acceptes les{' '}
-                <a
+                <Link
                   href={`${client.urlFor('legal.show')}#conditions`}
                   className="underline hover:text-primary"
                 >
                   conditions d'utilisation
-                </a>{' '}
+                </Link>{' '}
                 et la{' '}
-                <a
+                <Link
                   href={`${client.urlFor('legal.show')}#confidentialite`}
                   className="underline hover:text-primary"
                 >
                   politique de confidentialité
-                </a>
+                </Link>
                 .
               </p>
             </FieldGroup>

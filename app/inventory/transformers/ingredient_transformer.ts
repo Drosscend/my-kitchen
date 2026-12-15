@@ -14,13 +14,16 @@ export default class IngredientTransformer extends BaseTransformer<IngredientVie
       'state',
       'stateLabel',
       'lowStockThreshold',
-      'lowStock',
+      'isLowStock',
       'lastBatchQuantity',
-      'perishable',
+      'isPerishable',
       'batches',
       'expiryStatus',
+      'isUrgent',
+      'urgency',
       'expiresOn',
       'daysLeft',
+      'defaultExpiryKind',
       'updatedAt',
     ])
   }

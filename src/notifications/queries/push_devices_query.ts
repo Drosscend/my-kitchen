@@ -1,10 +1,12 @@
 import { inject } from '@adonisjs/core'
+import { isMobileDevice } from '#notifications/domain/device_label'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
 export interface PushDevice {
   id: string
   label: string
+  isMobile: boolean
   /**
    * Lets the browser recognise itself in the list.
    */
@@ -28,6 +30,7 @@ export class PushDevicesQuery {
     return records.map((record) => ({
       id: record.id,
       label: record.label,
+      isMobile: isMobileDevice(record.label),
       endpoint: record.endpoint,
       createdAt: record.created_at,
     }))

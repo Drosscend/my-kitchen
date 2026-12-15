@@ -10,7 +10,6 @@ import { type ShoppingItem } from '~/shopping/types'
 
 interface BasketProps {
   items: ShoppingItem[]
-  stockOf: (item: ShoppingItem) => string | null
   catalog: Catalog
 }
 
@@ -18,9 +17,9 @@ interface BasketProps {
  * What was picked in the store: a bar within thumb reach, its content to
  * put something back, then the way to the pantry.
  */
-export function Basket({ items, stockOf, catalog }: BasketProps) {
+export function Basket({ items, catalog }: BasketProps) {
   const [dialog, setDialog] = useState<'content' | 'store' | null>(null)
-  const picked = items.filter((item) => item.inBasket)
+  const picked = items.filter((item) => item.isInBasket)
 
   return (
     <>
@@ -59,9 +58,8 @@ export function Basket({ items, stockOf, catalog }: BasketProps) {
                 <ShoppingRow
                   key={item.id}
                   item={item}
-                  stock={stockOf(item)}
                   catalog={catalog}
-                  shown={item.inBasket}
+                  isShown={item.isInBasket}
                 />
               ))}
             </ul>

@@ -26,7 +26,7 @@ router
       .post('account/push-devices/:id/test', [SendTestPushController, 'execute'])
       .as('account.push_devices.test')
   })
-  .use(middleware.auth())
+  .use([middleware.auth(), middleware.verified()])
 
 router
   .post('notifications/unsubscribe/:token', [UnsubscribeController, 'execute'])

@@ -2,7 +2,7 @@ import { inject } from '@adonisjs/core'
 import logger from '@adonisjs/core/services/logger'
 import { err, ok, type Result } from '#core/result'
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository'
-import { PushSender } from '#notifications/services/push_sender'
+import { PushSender, type PushMessage } from '#notifications/services/push_sender'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { PushDeviceNotFoundError } from '#notifications/actions/remove_push_device'
 
@@ -30,6 +30,7 @@ export class SendTestPush {
   async execute(params: {
     userId: UserIdentifier
     id: string
+    message: PushMessage
   }): Promise<Result<void, SendTestPushError>> {
     const subscription = await this.subscriptions.findOne(params.userId, params.id)
 
@@ -38,11 +39,7 @@ export class SendTestPush {
     }
 
     try {
-      const outcome = await this.sender.send(subscription, {
-        title: 'Notifications activées',
-        body: 'Cet appareil recevra les alertes de Mon Garde-Manger.',
-        url: '/account#notifications',
-      })
+      const outcome = await this.sender.send(subscription, params.message)
 
       if (outcome === 'gone') {
         await this.subscriptions.removeById(subscription.id)

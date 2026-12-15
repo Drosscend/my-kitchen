@@ -1,6 +1,15 @@
 import { sendNotification, WebPushError } from 'web-push'
 import { webPushConfig } from '#config/web_push'
-import type { PushMessage } from '#notifications/domain/push_message'
+
+/**
+ * What the service worker shows: the notification text and the page a
+ * tap opens.
+ */
+export interface PushMessage {
+  title: string
+  body: string
+  url: string
+}
 
 export interface PushTarget {
   endpoint: string
@@ -14,7 +23,7 @@ export interface PushTarget {
  * for good.
  */
 export class PushSender {
-  get enabled() {
+  get isEnabled() {
     return webPushConfig !== null
   }
 

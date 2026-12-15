@@ -20,8 +20,7 @@ test.group('Recipes', (group) => {
   test('renders the library and the recipe page of the account only', async ({ client }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await addRecipe(ada, BREAD)
-    const [recipe] = await storedRecipes(ada)
+    const recipe = await addRecipe(ada, BREAD)
 
     const library = await client.get('/recipes').loginAs(ada).withInertia()
     const page = await client.get(`/recipes/${recipe.id}`).loginAs(ada).withInertia()
@@ -53,8 +52,7 @@ test.group('Recipes', (group) => {
   test('deletes a recipe of the account', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await addRecipe(ada, BREAD)
-    const [recipe] = await storedRecipes(ada)
+    const recipe = await addRecipe(ada, BREAD)
 
     const foreign = await client
       .delete(`/recipes/${recipe.id}`)
@@ -113,8 +111,7 @@ test.group('Recipes', (group) => {
   test('edits a recipe of the account only', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await addRecipe(ada, BREAD)
-    const [recipe] = await storedRecipes(ada)
+    const recipe = await addRecipe(ada, BREAD)
 
     const form = await client.get(`/recipes/${recipe.id}/edit`).loginAs(ada).withInertia()
     const foreignForm = await client.get(`/recipes/${recipe.id}/edit`).loginAs(bob).withInertia()

@@ -5,10 +5,10 @@ import type { HttpContext } from '@adonisjs/core/http'
 
 @inject()
 export default class CookingSessionController {
-  constructor(private readonly sessions: CookingSessionQuery) {}
+  constructor(private readonly cookingSessions: CookingSessionQuery) {}
 
   async render({ inertia, params, response }: HttpContext) {
-    const session = await this.sessions.execute(params.code)
+    const session = await this.cookingSessions.execute(params.code)
 
     if (!session) {
       response.status(404)

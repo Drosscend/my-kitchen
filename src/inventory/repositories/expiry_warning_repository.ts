@@ -2,12 +2,7 @@ import { inject } from '@adonisjs/core'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { IngredientCategory } from '#inventory/domain/catalog'
-
-export interface CustomWarningDays {
-  category: IngredientCategory
-  perishable: number | null
-  shelfStable: number | null
-}
+import type { CustomWarningDays } from '#inventory/domain/expiry'
 
 @inject()
 export class ExpiryWarningRepository {
@@ -17,7 +12,10 @@ export class ExpiryWarningRepository {
    * Replaces every custom day of the user; a category without any is not
    * stored.
    */
-  async replace(userId: UserIdentifier, warnings: CustomWarningDays[]) {
+  async replace(
+    userId: UserIdentifier,
+    warnings: (CustomWarningDays & { category: IngredientCategory })[]
+  ) {
     const database = this.transactions.currentDatabase()
     const rows = warnings
       .filter((warning) => warning.perishable !== null || warning.shelfStable !== null)

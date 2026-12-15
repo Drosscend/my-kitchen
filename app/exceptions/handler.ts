@@ -5,23 +5,10 @@ import { errors as limiterErrors } from '@adonisjs/limiter'
 import type { StatusPageRange, StatusPageRenderer } from '@adonisjs/core/types/http'
 
 export default class HttpExceptionHandler extends ExceptionHandler {
-  /**
-   * In debug mode, the exception handler will display verbose errors
-   * with pretty printed stack traces.
-   */
   protected debug = !app.inProduction
 
-  /**
-   * Status pages are used to display a custom HTML pages for certain error
-   * codes. You might want to enable them in production only, but feel
-   * free to enable them in development as well.
-   */
   protected renderStatusPages = app.inProduction
 
-  /**
-   * Status pages is a collection of error code range and a callback
-   * to return the HTML contents to send as a response.
-   */
   protected statusPages = {
     '404': (_, { inertia }) => inertia.render('errors/not_found', {}),
     '500..599': (_, { inertia }) => inertia.render('errors/server_error', {}),
@@ -30,10 +17,17 @@ export default class HttpExceptionHandler extends ExceptionHandler {
   async handle(error: unknown, ctx: HttpContext) {
     /**
      * The auth package flashes its English message before redirecting.
+     * The page asked for, such as the consent page of an assistant, is
+     * reached again after login. `withIntendedUrl` skips ajax requests,
+     * which an Inertia visit is too.
      */
     if (error instanceof authErrors.E_UNAUTHORIZED_ACCESS && ctx.session) {
+      if (ctx.request.method() === 'GET' && ctx.request.header('x-inertia')) {
+        ctx.session.setIntendedUrl(ctx.request.url(true))
+      }
+
       ctx.session.flash('error', 'Connecte-toi pour continuer')
-      return ctx.response.redirect().toRoute('session.create')
+      return ctx.response.redirect().withIntendedUrl().toRoute('session.create')
     }
 
     /**

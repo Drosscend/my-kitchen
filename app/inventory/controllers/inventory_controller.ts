@@ -1,4 +1,6 @@
 import { inject } from '@adonisjs/core'
+import CatalogTransformer from '#app/inventory/transformers/catalog_transformer'
+import CommonProductTransformer from '#app/inventory/transformers/common_product_transformer'
 import IngredientTransformer from '#app/inventory/transformers/ingredient_transformer'
 import { catalogOptions } from '#inventory/domain/catalog'
 import { COMMON_PRODUCTS } from '#inventory/domain/common_products'
@@ -18,8 +20,8 @@ export default class InventoryController {
 
     return inertia.render('inventory/index', {
       ingredients: IngredientTransformer.transform(ingredients),
-      catalog: catalogOptions(),
-      commonProducts: inertia.once(() => COMMON_PRODUCTS),
+      catalog: CatalogTransformer.transform(catalogOptions()),
+      commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS)),
       showWelcome:
         ingredients.length === 0 && !request.plainCookie('pantry-welcome', { encoded: false }),
     })

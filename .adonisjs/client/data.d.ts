@@ -10,14 +10,17 @@ import type CookingCookingSessionTransformer from '#app/cooking/transformers/coo
 import type IdentityAccountDetailsTransformer from '#app/identity/transformers/account_details_transformer'
 import type IdentityOauthConnectionTransformer from '#app/identity/transformers/oauth_connection_transformer'
 import type IdentityUserTransformer from '#app/identity/transformers/user_transformer'
+import type InventoryCatalogTransformer from '#app/inventory/transformers/catalog_transformer'
+import type InventoryCommonProductTransformer from '#app/inventory/transformers/common_product_transformer'
 import type InventoryExpiryWarningTransformer from '#app/inventory/transformers/expiry_warning_transformer'
 import type InventoryIngredientTransformer from '#app/inventory/transformers/ingredient_transformer'
+import type InventoryPantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer'
+import type InventoryShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer'
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
 import type RecipesRecipeTransformer from '#app/recipes/transformers/recipe_transformer'
-import type ShoppingPantryProductTransformer from '#app/shopping/transformers/pantry_product_transformer'
-import type ShoppingShoppingItemTransformer from '#app/shopping/transformers/shopping_item_transformer'
+import type RecipesShoppingIngredientTransformer from '#app/recipes/transformers/shopping_ingredient_transformer'
 import type InertiaMiddleware from '#app/middleware/inertia_middleware'
 
 export namespace Data {
@@ -42,6 +45,14 @@ export namespace Data {
     }
   }
   export namespace Inventory {
+    export type Catalog = InferData<InventoryCatalogTransformer>
+    export namespace Catalog {
+      export type Variants = InferVariants<InventoryCatalogTransformer>
+    }
+    export type CommonProduct = InferData<InventoryCommonProductTransformer>
+    export namespace CommonProduct {
+      export type Variants = InferVariants<InventoryCommonProductTransformer>
+    }
     export type ExpiryWarning = InferData<InventoryExpiryWarningTransformer>
     export namespace ExpiryWarning {
       export type Variants = InferVariants<InventoryExpiryWarningTransformer>
@@ -49,6 +60,14 @@ export namespace Data {
     export type Ingredient = InferData<InventoryIngredientTransformer>
     export namespace Ingredient {
       export type Variants = InferVariants<InventoryIngredientTransformer>
+    }
+    export type PantryProduct = InferData<InventoryPantryProductTransformer>
+    export namespace PantryProduct {
+      export type Variants = InferVariants<InventoryPantryProductTransformer>
+    }
+    export type ShoppingItem = InferData<InventoryShoppingItemTransformer>
+    export namespace ShoppingItem {
+      export type Variants = InferVariants<InventoryShoppingItemTransformer>
     }
   }
   export namespace Notifications {
@@ -70,15 +89,9 @@ export namespace Data {
     export namespace Recipe {
       export type Variants = InferVariants<RecipesRecipeTransformer>
     }
-  }
-  export namespace Shopping {
-    export type PantryProduct = InferData<ShoppingPantryProductTransformer>
-    export namespace PantryProduct {
-      export type Variants = InferVariants<ShoppingPantryProductTransformer>
-    }
-    export type ShoppingItem = InferData<ShoppingShoppingItemTransformer>
-    export namespace ShoppingItem {
-      export type Variants = InferVariants<ShoppingShoppingItemTransformer>
+    export type ShoppingIngredient = InferData<RecipesShoppingIngredientTransformer>
+    export namespace ShoppingIngredient {
+      export type Variants = InferVariants<RecipesShoppingIngredientTransformer>
     }
   }
   export type SharedProps = InferSharedProps<InertiaMiddleware>

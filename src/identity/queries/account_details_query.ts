@@ -9,7 +9,7 @@ export interface AccountDetails {
    * False for an account created through Google that never set one.
    */
   hasPassword: boolean
-  googleLinked: boolean
+  isGoogleLinked: boolean
 }
 
 @inject()
@@ -24,7 +24,7 @@ export class AccountDetailsQuery {
         'name',
         'email',
         eb('password', 'is not', null).$castTo<boolean>().as('hasPassword'),
-        eb('google_id', 'is not', null).$castTo<boolean>().as('googleLinked'),
+        eb('google_id', 'is not', null).$castTo<boolean>().as('isGoogleLinked'),
       ])
       .where('id', '=', userId.toString())
       .executeTakeFirstOrThrow()

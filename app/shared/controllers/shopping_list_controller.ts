@@ -8,7 +8,7 @@ export default class ShoppingListController {
   render({ inertia }: HttpContext) {
     return inertia.render('features/shopping', {
       seo: seo(
-        '/shopping-list',
+        'features.shopping',
         'Application de liste de courses reliée à ton garde-manger',
         'Application gratuite : les produits terminés et les ingrédients d’une recette rejoignent ta liste de courses, triée par rayon, puis tes achats passent dans l’inventaire.'
       ),

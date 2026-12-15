@@ -21,9 +21,6 @@ function compare(a: RecipeSummary, b: RecipeSummary, sort: RecipeSort) {
   }
 }
 
-/**
- * The search matches the title and the ingredient names.
- */
 export function useRecipeFilter(recipes: RecipeSummary[]) {
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState<RecipeSort>('createdAt')

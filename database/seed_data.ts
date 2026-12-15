@@ -4,8 +4,8 @@ import {
   type IngredientState,
   type IngredientUnit,
 } from '#inventory/domain/catalog'
+import type { NewShoppingItem } from '#inventory/domain/shopping_item'
 import type { RecipeContentInput } from '#recipes/domain/recipe'
-import type { NewShoppingItem } from '#shopping/domain/shopping_item'
 
 /**
  * A batch expires `inDays` days from the seed date, or never when null.

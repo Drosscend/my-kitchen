@@ -1,8 +1,11 @@
 import { Form } from '@adonisjs/inertia/react'
 import { type Page } from '@inertiajs/core'
+import { usePage } from '@inertiajs/react'
 import { CheckIcon, MinusIcon, PlusIcon } from 'lucide-react'
 import { type KeyboardEvent, type MouseEvent, type RefObject, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { daysUntil } from '#utils/dates'
+import { formatAmount } from '#utils/text'
 import { Button } from '~/components/ui/button'
 import { Field, FieldError, FieldLabel, FieldTitle } from '~/components/ui/field'
 import {
@@ -20,20 +23,12 @@ import {
   type Ingredient,
 } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
-import { daysUntil } from '~/inventory/expiry'
 import { ExpiryChoice } from '~/inventory/expiry_choice'
 import { ExpiryStamp } from '~/inventory/expiry_stamp'
 import { categoryIcon, stateIcon } from '~/inventory/option_icons'
-import {
-  findIngredient,
-  inState,
-  recognizeProduct,
-  suggestProducts,
-  type Product,
-} from '~/inventory/product'
+import { inState, recognizeProduct, suggestProducts, type Product } from '~/inventory/product'
 import { ProductField } from '~/inventory/product_field'
 import { VISIT_OPTIONS } from '~/inventory/use_ingredient_actions'
-import { formatAmount } from '~/recipes/format'
 import { usesTouch } from '~/touch'
 
 interface Draft {
@@ -47,7 +42,7 @@ interface Draft {
    * Undefined until chosen, null for no date.
    */
   expiresOn: string | null | undefined
-  editing: boolean
+  isEditing: boolean
   missing: 'category' | 'date' | null
 }
 
@@ -56,7 +51,7 @@ const EMPTY_DRAFT: Draft = {
   product: null,
   quantity: '',
   expiresOn: undefined,
-  editing: false,
+  isEditing: false,
   missing: null,
 }
 
@@ -77,7 +72,7 @@ function draftOf(product: Product): Draft {
     product,
     quantity: product.quantity === null ? '' : String(product.quantity),
     expiresOn: product.state === 'fresh' ? undefined : null,
-    editing: product.category === '',
+    isEditing: product.category === '',
     missing: null,
   }
 }
@@ -99,14 +94,15 @@ export function IngredientForm({
   commonProducts,
   nameInput,
 }: IngredientFormProps) {
+  const { today } = usePage().props
   const [draft, setDraft] = useState(EMPTY_DRAFT)
   const [additions, setAdditions] = useState<Addition[]>([])
   const [addedName, setAddedName] = useState<string | null>(null)
   const quantityInput = useRef<HTMLInputElement>(null)
-  const { name, product, quantity, expiresOn, editing, missing } = draft
+  const { name, product, quantity, expiresOn, isEditing, missing } = draft
   const state = product?.state ?? 'fresh'
   const ingredient = product?.ingredient
-  const pack = product?.quantity ?? 1
+  const quantityStep = product?.quantity ?? 1
 
   function change(changes: Partial<Draft>) {
     setDraft({ ...draft, ...changes })
@@ -162,7 +158,7 @@ export function IngredientForm({
       if (next.ingredient) {
         setDraft(draftOf(next))
       } else {
-        changeProduct(next, { editing: !product.ingredient })
+        changeProduct(next, { isEditing: !product.ingredient })
       }
     }
   }
@@ -206,14 +202,10 @@ export function IngredientForm({
       return
     }
 
-    // SAFETY: The form only lives on the pantry page, where the server sends it back.
-    const stored = page.props.ingredients as Ingredient[]
-    const added = product.ingredient ?? findIngredient(stored, product.name, product.state)
-
-    if (added) {
+    if (page.flash.stored) {
       setAdditions([
         {
-          ingredientId: added.id,
+          ingredientId: page.flash.stored.id,
           quantity: Number(quantity),
           unit: product.unit,
           expiresOn: expiresOn ?? null,
@@ -259,7 +251,7 @@ export function IngredientForm({
                 onBlur={leaveName}
               />
 
-              {product && product.category !== '' && (ingredient || !editing) && (
+              {product && product.category !== '' && (ingredient || !isEditing) && (
                 <div className="flex items-center gap-2.5">
                   {categoryIcon(product.category)}
                   <p className="min-w-0 flex-1">
@@ -276,15 +268,15 @@ export function IngredientForm({
                   </p>
                   <Button
                     variant="link"
-                    aria-expanded={editing}
-                    onClick={() => change({ editing: !editing })}
+                    aria-expanded={isEditing}
+                    onClick={() => change({ isEditing: !isEditing })}
                   >
                     Modifier
                   </Button>
                 </div>
               )}
 
-              {product && editing && !ingredient && (
+              {product && isEditing && !ingredient && (
                 <Field data-invalid={missing === 'category'}>
                   <FieldLabel htmlFor="new-category">Catégorie</FieldLabel>
                   <CatalogSelect
@@ -305,7 +297,7 @@ export function IngredientForm({
                 </Field>
               )}
 
-              {product && editing && (
+              {product && isEditing && (
                 <Field>
                   <FieldTitle id="new-state">État</FieldTitle>
                   <ToggleGroup
@@ -368,9 +360,9 @@ export function IngredientForm({
                   <InputGroupButton
                     size="icon-sm"
                     aria-label="Diminuer la quantité"
-                    disabled={Number(quantity) <= pack}
+                    disabled={Number(quantity) <= quantityStep}
                     onMouseDown={keepQuantityFocus}
-                    onClick={() => changeQuantity(-pack)}
+                    onClick={() => changeQuantity(-quantityStep)}
                     className="rounded-full bg-muted"
                   >
                     <MinusIcon />
@@ -379,7 +371,7 @@ export function IngredientForm({
                     size="icon-sm"
                     aria-label="Augmenter la quantité"
                     onMouseDown={keepQuantityFocus}
-                    onClick={() => changeQuantity(pack)}
+                    onClick={() => changeQuantity(quantityStep)}
                     className="rounded-full bg-muted"
                   >
                     <PlusIcon />
@@ -396,7 +388,7 @@ export function IngredientForm({
                   <ExpiryStamp
                     expiryStatus="ok"
                     expiresOn={expiresOn}
-                    daysLeft={daysUntil(expiresOn)}
+                    daysLeft={daysUntil(expiresOn, today)}
                   />
                 )}
               </div>

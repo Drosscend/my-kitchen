@@ -2,6 +2,7 @@ import { inject } from '@adonisjs/core'
 import { sql } from 'kysely'
 import { hashSecureToken } from '#identity/domain/secure_token'
 import { TransactionManager } from '#shared/services/transaction_manager'
+import { addSeconds } from '#utils/dates'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { Json } from '#types/db'
 import type { AdapterPayload } from 'oidc-provider'
@@ -42,7 +43,7 @@ export class OAuthModelRepository {
   async upsert(kind: string, id: string, payload: AdapterPayload, expiresIn?: number) {
     const database = this.transactions.currentDatabase()
     const grantId = kind === 'Grant' ? id : (payload.grantId ?? null)
-    const expiresAt = expiresIn ? new Date(Date.now() + expiresIn * 1000) : null
+    const expiresAt = expiresIn ? addSeconds(new Date(), expiresIn) : null
     const row = {
       payload: sql<Json>`${storedPayload(kind, payload)}::jsonb`,
       grant_id: grantId,

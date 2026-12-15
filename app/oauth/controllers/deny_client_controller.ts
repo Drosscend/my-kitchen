@@ -1,5 +1,4 @@
-import { EXPIRED_AUTHORIZATION_MESSAGE } from '#app/oauth/controllers/authorize_client_controller'
-import { findPendingAuthorization } from '#app/oauth/interaction'
+import { EXPIRED_AUTHORIZATION_MESSAGE, findPendingAuthorization } from '#app/oauth/interaction'
 import { oauthProvider } from '#app/oauth/provider'
 import type { HttpContext } from '@adonisjs/core/http'
 

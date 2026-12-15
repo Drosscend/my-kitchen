@@ -8,7 +8,7 @@ export default class LegalController {
   render({ inertia }: HttpContext) {
     return inertia.render('legal/show', {
       seo: seo(
-        '/legal',
+        'legal.show',
         'Mentions légales',
         'Éditeur, hébergement, conditions d’utilisation et données personnelles de Mon Garde-Manger.'
       ),

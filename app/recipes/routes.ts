@@ -8,6 +8,8 @@ const AddRecipeController = () => import('#app/recipes/controllers/add_recipe_co
 const EditRecipeController = () => import('#app/recipes/controllers/edit_recipe_controller')
 const UpdateRecipeController = () => import('#app/recipes/controllers/update_recipe_controller')
 const DeleteRecipeController = () => import('#app/recipes/controllers/delete_recipe_controller')
+const AddRecipeToShoppingListController = () =>
+  import('#app/recipes/controllers/add_recipe_to_shopping_list_controller')
 
 router
   .group(() => {
@@ -18,5 +20,8 @@ router
     router.get('recipes/:id/edit', [EditRecipeController, 'render']).as('recipes.edit')
     router.put('recipes/:id', [UpdateRecipeController, 'execute']).as('recipes.update')
     router.delete('recipes/:id', [DeleteRecipeController, 'execute']).as('recipes.destroy')
+    router
+      .post('recipes/:id/shopping', [AddRecipeToShoppingListController, 'execute'])
+      .as('recipes.shopping.store')
   })
   .use([middleware.auth(), middleware.verified()])

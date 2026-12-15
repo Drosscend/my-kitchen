@@ -1,7 +1,6 @@
 import { inject } from '@adonisjs/core'
 import { identityErrorMessages } from '#app/identity/error_messages'
-import { redirectAfterLogin } from '#app/identity/redirect_after_login'
-import { googleSignInEnabled } from '#config/ally'
+import { isGoogleSignInEnabled } from '#config/ally'
 import { SignInWithGoogle, type SignInWithGoogleError } from '#identity/actions/sign_in_with_google'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -20,10 +19,8 @@ export default class GoogleCallbackController {
   /**
    * Redirects drop the query string: it carries the authorization code.
    */
-  async execute(ctx: HttpContext) {
-    const { ally, auth, response, session } = ctx
-
-    if (!googleSignInEnabled) {
+  async execute({ ally, auth, response, session }: HttpContext) {
+    if (!isGoogleSignInEnabled) {
       session.flash('error', "La connexion avec Google n'est pas disponible")
       return response.redirect().withQs(false).toRoute('session.create')
     }
@@ -44,7 +41,7 @@ export default class GoogleCallbackController {
     const result = await this.signInWithGoogle.execute({
       googleId: String(profile.id),
       email: String(profile.email ?? ''),
-      emailVerified: profile.emailVerificationState === 'verified',
+      isEmailVerified: profile.emailVerificationState === 'verified',
       name: profile.original?.given_name ?? profile.name ?? null,
     })
 
@@ -53,11 +50,11 @@ export default class GoogleCallbackController {
       return response.redirect().withQs(false).toRoute('session.create')
     }
 
-    if (result.value.created) {
+    if (result.value.isNewAccount) {
       session.flash('event', { name: 'signup-complete', data: { method: 'google' } })
     }
 
     await auth.use('web').login(result.value.user)
-    return redirectAfterLogin(ctx)
+    return response.redirect().withQs(false).toIntendedRoute('inventory.index')
   }
 }

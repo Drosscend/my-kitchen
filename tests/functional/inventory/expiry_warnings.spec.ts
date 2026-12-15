@@ -1,7 +1,6 @@
 import { test } from '@japa/runner'
-import { today } from '#inventory/domain/expiry'
-import { addDays, formatISO, parseISO } from '#shared/dates'
 import { db } from '#shared/services/db'
+import { inDays } from '#tests/helpers/dates'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
@@ -13,10 +12,6 @@ async function storedWarnings(user: User) {
     .select(['category', 'perishable_days', 'shelf_stable_days'])
     .where('user_id', '=', user.id)
     .execute()
-}
-
-function inDays(days: number) {
-  return formatISO(addDays(parseISO(today()), days), { representation: 'date' })
 }
 
 test.group('Expiry warnings', (group) => {

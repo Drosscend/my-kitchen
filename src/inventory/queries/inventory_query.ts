@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core'
 import { sql } from 'kysely'
 import {
+  defaultExpiryKind,
   EXPIRY_KINDS,
   INGREDIENT_CATEGORIES,
   INGREDIENT_STATES,
@@ -13,19 +14,20 @@ import {
   type IngredientUnit,
 } from '#inventory/domain/catalog'
 import {
-  daysUntil,
   expiryStatus,
   isMoreUrgent,
+  isUrgent,
   parseExpiry,
-  today,
+  urgencyOf,
   warningDaysFor,
   type ExpiryStatus,
 } from '#inventory/domain/expiry'
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query'
 import { TransactionManager } from '#shared/services/transaction_manager'
+import { daysUntil, today } from '#utils/dates'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
-export interface BatchView {
+interface BatchView {
   id: string
   quantity: number
   expiresOn: string | null
@@ -50,13 +52,25 @@ export interface IngredientView {
   state: IngredientState
   stateLabel: string
   lowStockThreshold: number
-  lowStock: boolean
+  isLowStock: boolean
   lastBatchQuantity: number | null
-  perishable: boolean
+  isPerishable: boolean
   batches: BatchView[]
   expiryStatus: ExpiryStatus
+  /**
+   * Expired, soon or to check.
+   */
+  isUrgent: boolean
+  /**
+   * The higher, the sooner to eat.
+   */
+  urgency: number
   expiresOn: string | null
   daysLeft: number | null
+  /**
+   * The kind a new batch starts with.
+   */
+  defaultExpiryKind: ExpiryKind
   updatedAt: Date
 }
 
@@ -144,7 +158,7 @@ export class InventoryQuery {
           'ingredient_batches.id',
           'ingredient_batches.ingredient_id',
           'ingredient_batches.quantity',
-          sql<string | null>`ingredient_batches.expires_on::text`.as('expires_on'),
+          'ingredient_batches.expires_on',
           'ingredient_batches.expiry_kind',
         ])
         .where('ingredients.user_id', '=', userId.toString())
@@ -153,7 +167,7 @@ export class InventoryQuery {
         .execute(),
       this.expiryWarnings.execute(userId),
     ])
-    const now = today()
+    const currentDay = today()
     const warningDays = new Map(warnings.map((warning) => [warning.category, warning.warningDays]))
     const batchesByIngredient = Map.groupBy(batchRecords, (batch) => batch.ingredient_id)
 
@@ -172,10 +186,10 @@ export class InventoryQuery {
             expiryStatus: expiryStatus(expiry, {
               category,
               state,
-              today: now,
+              today: currentDay,
               warningDays: warningDays.get(category) ?? warningDaysFor(category),
             }),
-            daysLeft: expiry ? daysUntil(expiry.on, now) : null,
+            daysLeft: expiry ? daysUntil(expiry.on, currentDay) : null,
           }
         })
         const quantity = batches.reduce((total, batch) => total + batch.quantity, 0)
@@ -192,17 +206,20 @@ export class InventoryQuery {
           state,
           stateLabel: INGREDIENT_STATES[state].label,
           lowStockThreshold: record.low_stock_threshold,
-          lowStock: quantity < record.low_stock_threshold,
+          isLowStock: quantity < record.low_stock_threshold,
           lastBatchQuantity: record.last_batch_quantity,
-          perishable: isPerishable(state, category),
+          isPerishable: isPerishable(state, category),
           batches,
           expiryStatus: urgent?.expiryStatus ?? 'none',
+          isUrgent: isUrgent(urgent?.expiryStatus ?? 'none'),
+          urgency: urgencyOf(urgent?.expiryStatus ?? 'none'),
           expiresOn: urgent?.expiresOn ?? null,
           daysLeft: urgent?.daysLeft ?? null,
+          defaultExpiryKind: defaultExpiryKind(category, state),
           updatedAt: record.updated_at,
         }
       })
-      .filter((item) => !filters.lowStockOnly || item.lowStock)
+      .filter((item) => !filters.lowStockOnly || item.isLowStock)
       .filter((item) => expiringWithinDays === undefined || expiresWithin(item, expiringWithinDays))
   }
 }

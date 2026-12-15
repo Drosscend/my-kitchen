@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { type Ingredient } from '~/inventory/catalog'
-import { isExpiringSoon } from '~/inventory/expiry'
 import { search } from '~/search'
 
 export interface InventoryFilters {
@@ -58,9 +57,9 @@ export function useInventoryFilter(ingredients: Ingredient[]) {
   const filtered = search(ingredients, filters.search, (ingredient) => [ingredient.name])
     .filter((ingredient) => filters.category === 'all' || ingredient.category === filters.category)
     .filter((ingredient) => filters.state === 'all' || ingredient.state === filters.state)
-    .filter((ingredient) => !filters.lowStockOnly || ingredient.lowStock)
-    .filter((ingredient) => !filters.perishableOnly || ingredient.perishable)
-    .filter((ingredient) => !filters.expiringOnly || isExpiringSoon(ingredient.expiryStatus))
+    .filter((ingredient) => !filters.lowStockOnly || ingredient.isLowStock)
+    .filter((ingredient) => !filters.perishableOnly || ingredient.isPerishable)
+    .filter((ingredient) => !filters.expiringOnly || ingredient.isUrgent)
     .sort((a, b) => (DESCENDING.includes(sort) ? -1 : 1) * compare(a, b, sort))
 
   function updateFilters(changes: Partial<InventoryFilters>) {

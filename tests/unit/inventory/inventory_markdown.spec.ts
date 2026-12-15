@@ -14,13 +14,16 @@ function view(overrides: Partial<IngredientView>): IngredientView {
     state: 'fresh',
     stateLabel: 'Frais',
     lowStockThreshold: 0,
-    lowStock: false,
+    isLowStock: false,
     lastBatchQuantity: null,
-    perishable: true,
+    isPerishable: true,
     batches: [],
     expiryStatus: 'none',
+    isUrgent: false,
+    urgency: 0,
     expiresOn: null,
     daysLeft: null,
+    defaultExpiryKind: 'use_by',
     updatedAt: new Date('2026-01-01T00:00:00Z'),
     ...overrides,
   }
@@ -64,7 +67,7 @@ test.group('Inventory markdown', () => {
         categoryLabel: 'Viandes',
         state: 'frozen',
         stateLabel: 'Congelé',
-        perishable: false,
+        isPerishable: false,
       }),
     ])
 

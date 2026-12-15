@@ -177,7 +177,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
     }
 
     pending.current += 1
-    fetch(stateUrl, {
+    fetch(client.urlFor('cooking.state.update', { code: initial.code }), {
       method: 'PATCH',
       headers: { 'content-type': 'application/json', 'accept': 'application/json' },
       body: JSON.stringify(change),
@@ -224,7 +224,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
     expired,
     currentStepIndex: session.state.currentStepIndex,
     activeTimers,
-    prevStep: () => goToStep(session.state.currentStepIndex - 1),
+    previousStep: () => goToStep(session.state.currentStepIndex - 1),
     nextStep: () => goToStep(session.state.currentStepIndex + 1),
     goToStep,
     startTimer,

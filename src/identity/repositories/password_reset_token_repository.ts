@@ -10,10 +10,6 @@ interface IssueTokenPayload {
   expiresAt: Date
 }
 
-export interface ValidPasswordResetToken {
-  userId: string
-}
-
 @inject()
 export class PasswordResetTokenRepository {
   constructor(private readonly transactions: TransactionManager) {}
@@ -40,16 +36,16 @@ export class PasswordResetTokenRepository {
       .execute()
   }
 
-  async findValid(tokenHash: string, now: Date): Promise<ValidPasswordResetToken | null> {
+  async findValid(tokenHash: string, now: Date) {
     const record = await this.transactions
       .currentDatabase()
       .selectFrom('password_reset_tokens')
-      .select(['user_id'])
+      .select(['user_id as userId'])
       .where('token_hash', '=', tokenHash)
       .where('expires_at', '>', now)
       .executeTakeFirst()
 
-    return record ? { userId: record.user_id } : null
+    return record ?? null
   }
 
   async deleteForUser(userId: UserIdentifier) {

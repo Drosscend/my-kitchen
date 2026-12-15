@@ -3,11 +3,11 @@ import { ShoppingBasketIcon } from 'lucide-react'
 import { Page } from '~/components/page'
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty'
 import { type Catalog } from '~/inventory/catalog'
+import { type CommonProduct } from '~/inventory/catalog'
 import { AddItemForm } from '~/shopping/add_item_form'
 import { Basket } from '~/shopping/basket'
-import { purchaseLabel } from '~/shopping/purchase_label'
 import { ShoppingList } from '~/shopping/shopping_list'
-import { type CommonProduct, type PantryProduct, type ShoppingItem } from '~/shopping/types'
+import { type PantryProduct, type ShoppingItem } from '~/shopping/types'
 import { type InertiaProps } from '~/types'
 
 type PageProps = InertiaProps<{
@@ -18,14 +18,7 @@ type PageProps = InertiaProps<{
 }>
 
 export default function Shopping({ items, pantry, commonProducts, catalog }: PageProps) {
-  const toBuy = items.filter((item) => !item.inBasket).length
-
-  function stockOf(item: ShoppingItem) {
-    const product = pantry.find(({ id }) => id === item.ingredientId)
-    return product && product.quantity > 0
-      ? purchaseLabel(product.quantity, product.unit, catalog)
-      : null
-  }
+  const toBuy = items.filter((item) => !item.isInBasket).length
 
   return (
     <>
@@ -61,9 +54,9 @@ export default function Shopping({ items, pantry, commonProducts, catalog }: Pag
 
         {/* Keeps the last aisle clear of the basket bar. */}
         <div data-basket={items.length > toBuy ? '' : undefined} className="pt-1 data-basket:pb-20">
-          <ShoppingList items={items} stockOf={stockOf} catalog={catalog} />
+          <ShoppingList items={items} catalog={catalog} />
         </div>
-        <Basket items={items} stockOf={stockOf} catalog={catalog} />
+        <Basket items={items} catalog={catalog} />
       </Page>
     </>
   )

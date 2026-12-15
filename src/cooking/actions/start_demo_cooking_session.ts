@@ -2,7 +2,7 @@ import { inject } from '@adonisjs/core'
 import {
   applyUpdate,
   type CookingSessionUpdate,
-  COOKING_SESSION_TTL_MS,
+  sessionExpiry,
   INITIAL_STATE,
 } from '#cooking/domain/cooking_session'
 import { DEMO_RECIPE } from '#cooking/domain/demo_recipe'
@@ -32,7 +32,7 @@ export class StartDemoCookingSession {
       userId: null,
       recipe: DEMO_RECIPE,
       state: applyUpdate(INITIAL_STATE, params.state, DEMO_RECIPE.steps),
-      expiresAt: new Date(now.getTime() + COOKING_SESSION_TTL_MS),
+      expiresAt: sessionExpiry(now),
     })
 
     return code ? ok(code) : err({ type: 'code_exhausted' })

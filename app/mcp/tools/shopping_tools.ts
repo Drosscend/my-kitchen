@@ -1,5 +1,6 @@
 import app from '@adonisjs/core/services/app'
 import { z } from 'zod'
+import { shoppingErrorMessages } from '#app/inventory/error_messages'
 import { toolError, toolResult } from '#app/mcp/tool_result'
 import {
   category,
@@ -11,15 +12,14 @@ import {
   toOutput,
   unit,
 } from '#app/mcp/tools/inventory_tools'
-import { shoppingErrorMessages } from '#app/shopping/error_messages'
-import { AddShoppingItems } from '#shopping/actions/add_shopping_items'
-import { RemoveShoppingItems } from '#shopping/actions/remove_shopping_items'
-import { StorePurchases } from '#shopping/actions/store_purchases'
-import { UpdateShoppingItem } from '#shopping/actions/update_shopping_item'
-import { ShoppingListQuery } from '#shopping/queries/shopping_list_query'
+import { AddShoppingItems } from '#inventory/actions/add_shopping_items'
+import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items'
+import { StorePurchases } from '#inventory/actions/store_purchases'
+import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item'
+import { ShoppingListQuery } from '#inventory/queries/shopping_list_query'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
-import type { ShoppingItem } from '#shopping/domain/shopping_item'
-import type { ShoppingItemView } from '#shopping/queries/shopping_list_query'
+import type { ShoppingItem } from '#inventory/domain/shopping_item'
+import type { ShoppingItemView } from '#inventory/queries/shopping_list_query'
 import type { McpServer } from '@modelcontextprotocol/server'
 
 const itemOutput = z.object({
@@ -33,7 +33,7 @@ const itemOutput = z.object({
   unit,
   category,
   state,
-  inBasket: z.boolean().describe('Déjà pris en magasin, pas encore rangé'),
+  isInBasket: z.boolean().describe('Déjà pris en magasin, pas encore rangé'),
 })
 
 function toItemOutput(item: ShoppingItem | ShoppingItemView) {
@@ -45,7 +45,7 @@ function toItemOutput(item: ShoppingItem | ShoppingItemView) {
     unit: item.unit,
     category: item.category,
     state: item.state,
-    inBasket: item.inBasket,
+    isInBasket: item.isInBasket,
   }
 }
 
@@ -127,7 +127,7 @@ export async function registerShoppingTools(server: McpServer, userId: UserIdent
         unit: unit.optional(),
         category: category.optional(),
         state: state.optional(),
-        inBasket: z.boolean().optional(),
+        isInBasket: z.boolean().optional(),
       }),
       outputSchema: z.object({ item: itemOutput }),
       annotations: {
@@ -191,7 +191,7 @@ export async function registerShoppingTools(server: McpServer, userId: UserIdent
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     async ({ purchases }) => {
-      const result = await storePurchases.execute({ userId, purchases })
+      const result = await storePurchases.execute({ userId, purchases, discarded: [] })
 
       if (result.ok) {
         return toolResult({ ingredients: result.value.map(toOutput) })

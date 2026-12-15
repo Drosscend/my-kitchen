@@ -104,7 +104,7 @@ test.group('OAuth authorization', (group) => {
     response.assertInertiaPropsContains({
       clientName: 'Claude',
       redirectHost: 'claude.ai',
-      local: false,
+      isLocal: false,
     })
   })
 
@@ -141,7 +141,7 @@ test.group('OAuth authorization', (group) => {
     const jar = new CookieJar()
     jar.store(anyPort)
     const consent = await jar.apply(client.get(locationPath(anyPort)).loginAs(user).withInertia())
-    consent.assertInertiaPropsContains({ clientName: 'Claude Code', local: true })
+    consent.assertInertiaPropsContains({ clientName: 'Claude Code', isLocal: true })
     assert.equal(consent.inertiaProps.redirectHost, 'localhost:51234')
   })
 
@@ -153,13 +153,13 @@ test.group('OAuth authorization', (group) => {
     const guest = await jar.apply(client.get(consentPath).redirects(0))
     const login = await client
       .post('/login')
-      .withSession({ intended_url: consentPath })
+      .withSession({ redirect: { intendedUrl: consentPath } })
       .withCsrfToken()
       .form({ email: user.email, password: 'a-secure-password' })
       .redirects(0)
 
     assertRedirectedTo(guest, '/login')
-    guest.assertSession('intended_url', consentPath)
+    guest.assertSession('redirect.intendedUrl', consentPath)
     assertRedirectedTo(login, consentPath)
   })
 

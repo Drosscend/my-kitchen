@@ -1,9 +1,5 @@
-const formatter = new Intl.DateTimeFormat('fr-FR', {
-  dateStyle: 'full',
-  timeStyle: 'short',
-  timeZone: 'Europe/Paris',
-})
+import { format, inParis } from '#utils/dates'
 
 export function formatSecurityMailDate(date: Date) {
-  return formatter.format(date)
+  return format(date, "EEEE d MMMM yyyy 'à' HH:mm", { in: inParis })
 }

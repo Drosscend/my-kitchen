@@ -1,0 +1,10 @@
+# One way dependencies between capabilities
+
+The pantry and the shopping list called each other and wrote the same product logic twice, so shopping is now part of `inventory`. Capabilities depend in one direction:
+
+```text
+cooking -> recipes -> inventory -> identity
+           notifications -> inventory
+```
+
+A capability may call the Actions and Queries of one below it and use its domain types, never its repositories, never one above it. `src/core`, `src/shared`, `utils/` and `types/` sit under all of them. `identity` announces account changes with the `account:alert` event, which `notifications` handles. Two reads of `notifications` cross into tables below it, where a Query would load whole accounts or pantries: the digest recipients from `users`, the stale notices against `ingredient_batches`. Writes never cross.

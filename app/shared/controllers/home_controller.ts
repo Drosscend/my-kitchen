@@ -14,7 +14,7 @@ export default class HomeController {
     return inertia.render('home', {
       mcpUrl: mcpResourceUrl,
       seo: seo(
-        '/',
+        'home',
         'Application d’inventaire garde-manger et recettes, avec Claude',
         'Application gratuite pour tenir l’inventaire de ton garde-manger avec les dates de péremption et ranger tes recettes. Se relie à Claude ou à ChatGPT.'
       ),

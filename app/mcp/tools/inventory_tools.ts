@@ -9,7 +9,6 @@ import { RemoveIngredient } from '#inventory/actions/remove_ingredient'
 import { UpdateIngredient } from '#inventory/actions/update_ingredient'
 import { UpdateIngredientBatch } from '#inventory/actions/update_ingredient_batch'
 import {
-  defaultState,
   EXPIRY_KIND_VALUES,
   INGREDIENT_CATEGORIES,
   INGREDIENT_CATEGORY_VALUES,
@@ -35,10 +34,7 @@ const expiryStatus = z
   .describe(
     'expired : DLC dépassée ; soon : bientôt périmé ; check : DDM dépassée ; ok ; none : sans date ou congelé'
   )
-export const expiresOn = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/)
-  .describe('Date de péremption au format AAAA-MM-JJ')
+export const expiresOn = z.iso.date().describe('Date de péremption au format AAAA-MM-JJ')
 
 const batchOutput = z.object({
   id: z.string(),
@@ -69,8 +65,8 @@ function listedNames(changes: StockChange[]) {
 const ingredientListOutput = z.object({
   ingredients: z.array(
     ingredientOutput.extend({
-      lowStock: z.boolean(),
-      perishable: z.boolean(),
+      isLowStock: z.boolean(),
+      isPerishable: z.boolean(),
       expiryStatus,
       expiresOn: z.string().nullable(),
       daysLeft: z.number().nullable(),
@@ -161,8 +157,8 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
           category: item.category,
           state: item.state,
           lowStockThreshold: item.lowStockThreshold,
-          lowStock: item.lowStock,
-          perishable: item.perishable,
+          isLowStock: item.isLowStock,
+          isPerishable: item.isPerishable,
           expiryStatus: item.expiryStatus,
           expiresOn: item.expiresOn,
           daysLeft: item.daysLeft,
@@ -194,7 +190,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
         lowStockThreshold: z
           .number()
           .min(0)
-          .default(0)
+          .optional()
           .describe("Stock bas sous cette quantité, dans l'unité de l'ingrédient ; 0 : jamais"),
         expiresOn: expiresOn.optional(),
         expiryKind: expiryKind.optional(),
@@ -203,11 +199,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     async (input) => {
-      const result = await addIngredient.execute({
-        userId,
-        ...input,
-        state: input.state ?? defaultState(input.category),
-      })
+      const result = await addIngredient.execute({ userId, ...input })
 
       return result.ok
         ? toolResult({ ingredient: toOutput(result.value) })

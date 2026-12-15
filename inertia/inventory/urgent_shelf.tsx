@@ -1,21 +1,12 @@
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Button } from '~/components/ui/button'
-import { type Batch, type Catalog, type Ingredient } from '~/inventory/catalog'
-import { isExpiringSoon } from '~/inventory/expiry'
+import { type Catalog, type Ingredient } from '~/inventory/catalog'
 import { IngredientDialog } from '~/inventory/ingredient_dialog'
 import { StickyNote } from '~/inventory/sticky_note'
 
-const URGENCY_RANKS = {
-  expired: 0,
-  soon: 1,
-  check: 2,
-  ok: 3,
-  none: 4,
-} satisfies Record<Batch['expiryStatus'], number>
-
 function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
-  const [dialogOpen, setDialogOpen] = useState(false)
+  const [isDialogOpen, setDialogOpen] = useState(false)
 
   return (
     <StickyNote
@@ -31,7 +22,7 @@ function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: 
       <IngredientDialog
         ingredient={ingredient}
         catalog={catalog}
-        open={dialogOpen}
+        open={isDialogOpen}
         onOpenChange={setDialogOpen}
       />
     </StickyNote>
@@ -49,25 +40,23 @@ export function UrgentShelf({
   catalog: Catalog
 }) {
   const shelf = useRef<HTMLUListElement>(null)
-  const [edges, setEdges] = useState({ start: true, end: true })
+  const [edges, setEdges] = useState({ isAtStart: true, isAtEnd: true })
   const urgent = ingredients
-    .filter((ingredient) => isExpiringSoon(ingredient.expiryStatus))
-    .sort(
-      (a, b) =>
-        URGENCY_RANKS[a.expiryStatus] - URGENCY_RANKS[b.expiryStatus] ||
-        (a.daysLeft ?? 0) - (b.daysLeft ?? 0)
-    )
+    .filter((ingredient) => ingredient.isUrgent)
+    .sort((a, b) => b.urgency - a.urgency || (a.daysLeft ?? 0) - (b.daysLeft ?? 0))
 
   if (urgent.length === 0) {
     return null
   }
 
   function measure(list: HTMLUListElement) {
-    const start = list.scrollLeft <= 1
-    const end = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1
+    const isAtStart = list.scrollLeft <= 1
+    const isAtEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1
 
     setEdges((current) =>
-      current.start === start && current.end === end ? current : { start, end }
+      current.isAtStart === isAtStart && current.isAtEnd === isAtEnd
+        ? current
+        : { isAtStart, isAtEnd }
     )
   }
 
@@ -95,7 +84,7 @@ export function UrgentShelf({
             variant="outline"
             size="icon-sm"
             aria-label="Post-its précédents"
-            disabled={edges.start}
+            disabled={edges.isAtStart}
             onClick={() => scroll(-1)}
             className="bg-card"
           >
@@ -105,7 +94,7 @@ export function UrgentShelf({
             variant="outline"
             size="icon-sm"
             aria-label="Post-its suivants"
-            disabled={edges.end}
+            disabled={edges.isAtEnd}
             onClick={() => scroll(1)}
             className="bg-card"
           >

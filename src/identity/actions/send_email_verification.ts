@@ -7,10 +7,9 @@ import EmailChangeMail from '#identity/mails/email_change_mail'
 import EmailVerificationMail from '#identity/mails/email_verification_mail'
 import { EmailVerificationTokenRepository } from '#identity/repositories/email_verification_token_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
+import { addDays } from '#utils/dates'
 import type { EmailAddress } from '#identity/domain/email_address'
 import type { User } from '#identity/domain/user'
-
-export const EMAIL_VERIFICATION_TTL_MS = 24 * 60 * 60 * 1000
 
 export interface SendEmailVerificationParams {
   user: User
@@ -37,7 +36,7 @@ export class SendEmailVerification {
         userId: params.user.getIdentifier(),
         email,
         tokenHash: token.hash,
-        expiresAt: new Date(Date.now() + EMAIL_VERIFICATION_TTL_MS),
+        expiresAt: addDays(new Date(), 1),
       })
     )
 

@@ -17,11 +17,14 @@ function ingredient(name: string, state: Ingredient['state'] = 'fresh'): Ingredi
     lowStockThreshold: 0,
     lastBatchQuantity: 250,
     updatedAt: '2026-12-12T08:00:00.000Z',
-    lowStock: false,
-    perishable: true,
+    isLowStock: false,
+    isPerishable: true,
     expiresOn: null,
     expiryStatus: 'none',
+    isUrgent: false,
+    urgency: 0,
     daysLeft: null,
+    defaultExpiryKind: 'use_by',
     batches: [],
   }
 }

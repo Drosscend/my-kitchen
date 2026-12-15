@@ -9,21 +9,21 @@ import { Input } from '~/components/ui/input'
 import { type Catalog } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import { categoryIcon } from '~/inventory/option_icons'
+import { purchaseLabel } from '~/shopping/purchase_label'
 import { type ShoppingItem } from '~/shopping/types'
 
 interface ItemDialogProps {
   item: ShoppingItem
-  stock: string | null
   catalog: Catalog
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-function ItemForm({ item, stock, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
+function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
   const router = useRouter()
   const [unit, setUnit] = useState<string>(item.unit)
   const [category, setCategory] = useState<string>(item.category)
-  const linked = item.ingredientId !== null
+  const isLinked = item.ingredientId !== null
 
   return (
     <Form
@@ -38,11 +38,11 @@ function ItemForm({ item, stock, catalog, onOpenChange }: Omit<ItemDialogProps, 
           <div className="grid grid-cols-2 gap-4">
             <Field
               data-invalid={Boolean(errors.quantity)}
-              data-linked={linked ? '' : undefined}
+              data-linked={isLinked ? '' : undefined}
               className="data-linked:col-span-2"
             >
               <FieldLabel htmlFor={`item-quantity-${item.id}`}>
-                {linked
+                {isLinked
                   ? `Quantité, en ${catalog.units.find(({ value }) => value === item.unit)?.plural}`
                   : 'Quantité'}
               </FieldLabel>
@@ -60,7 +60,7 @@ function ItemForm({ item, stock, catalog, onOpenChange }: Omit<ItemDialogProps, 
               />
               {errors.quantity && <FieldError>{errors.quantity}</FieldError>}
             </Field>
-            {!linked && (
+            {!isLinked && (
               <>
                 <Field>
                   <FieldLabel htmlFor={`item-unit-${item.id}`}>Unité</FieldLabel>
@@ -85,7 +85,11 @@ function ItemForm({ item, stock, catalog, onOpenChange }: Omit<ItemDialogProps, 
                 </Field>
               </>
             )}
-            {stock && <p className="col-span-2 text-muted-foreground">Il t'en reste {stock}.</p>}
+            {item.stock && (
+              <p className="col-span-2 text-muted-foreground">
+                Il t'en reste {purchaseLabel(item.stock, item.unit, catalog)}.
+              </p>
+            )}
           </div>
           <div className="flex justify-between gap-2">
             <Button

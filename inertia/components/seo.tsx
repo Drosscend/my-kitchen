@@ -8,10 +8,6 @@ export type SeoMeta = {
   image: string
 }
 
-/**
- * The head of an indexed page, server rendered: title, description,
- * canonical URL and the Open Graph and Twitter cards.
- */
 export function Seo({ meta }: { meta: SeoMeta }) {
   return (
     <Head>
@@ -37,9 +33,6 @@ export function Seo({ meta }: { meta: SeoMeta }) {
   )
 }
 
-/**
- * One block of schema.org structured data in the head.
- */
 export function JsonLd({ data }: { data: Record<string, JSONDataTypes> }) {
   return (
     <Head>

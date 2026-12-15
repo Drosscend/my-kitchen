@@ -1,11 +1,11 @@
 import { Autocomplete } from '@base-ui/react/autocomplete'
 import { type RefObject } from 'react'
+import { formatAmount } from '#utils/text'
 import { Field, FieldError, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
 import { categoryIcon } from '~/inventory/option_icons'
 import { type Product } from '~/inventory/product'
 import { StateMark } from '~/inventory/state_mark'
-import { formatAmount } from '~/recipes/format'
 
 interface ProductFieldProps {
   name: string

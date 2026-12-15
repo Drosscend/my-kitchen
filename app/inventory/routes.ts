@@ -20,6 +20,16 @@ const InventoryMarkdownController = () =>
 const UpdateExpiryWarningsController = () =>
   import('#app/inventory/controllers/update_expiry_warnings_controller')
 
+const ShoppingListController = () => import('#app/inventory/controllers/shopping_list_controller')
+const AddShoppingItemController = () =>
+  import('#app/inventory/controllers/add_shopping_item_controller')
+const UpdateShoppingItemController = () =>
+  import('#app/inventory/controllers/update_shopping_item_controller')
+const RemoveShoppingItemController = () =>
+  import('#app/inventory/controllers/remove_shopping_item_controller')
+const StorePurchasesController = () =>
+  import('#app/inventory/controllers/store_purchases_controller')
+
 router
   .group(() => {
     router.get('inventory', [InventoryController, 'render']).as('inventory.index')
@@ -44,5 +54,12 @@ router
     router
       .put('account/expiry-warnings', [UpdateExpiryWarningsController, 'execute'])
       .as('account.expiry_warnings.update')
+    router.get('shopping', [ShoppingListController, 'render']).as('shopping.index')
+    router.post('shopping', [AddShoppingItemController, 'execute']).as('shopping.store')
+    router
+      .post('shopping/purchases', [StorePurchasesController, 'execute'])
+      .as('shopping.purchases.store')
+    router.patch('shopping/:id', [UpdateShoppingItemController, 'execute']).as('shopping.update')
+    router.delete('shopping/:id', [RemoveShoppingItemController, 'execute']).as('shopping.destroy')
   })
   .use([middleware.auth(), middleware.verified()])

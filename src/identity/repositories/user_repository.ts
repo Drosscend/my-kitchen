@@ -8,9 +8,6 @@ import { TransactionManager } from '#shared/services/transaction_manager'
 import type { Users } from '#types/db'
 import type { Selectable } from 'kysely'
 
-const userColumns = ['id', 'name', 'email', 'password', 'google_id', 'email_verified_at'] as const
-type UserRecord = Pick<Selectable<Users>, (typeof userColumns)[number]>
-
 interface CreateUserPayload {
   id: UserIdentifier
   name: string | null
@@ -41,7 +38,7 @@ export class UserRepository {
           google_id: payload.googleId,
           email_verified_at: payload.emailVerifiedAt,
         })
-        .returning(userColumns)
+        .returningAll()
         .executeTakeFirstOrThrow()
 
       return ok(this.#toDomain(record))
@@ -57,7 +54,7 @@ export class UserRepository {
     const record = await this.transactions
       .currentDatabase()
       .selectFrom('users')
-      .select(userColumns)
+      .selectAll()
       .where('email', '=', email.toString())
       .executeTakeFirst()
 
@@ -68,7 +65,7 @@ export class UserRepository {
     const record = await this.transactions
       .currentDatabase()
       .selectFrom('users')
-      .select(userColumns)
+      .selectAll()
       .where('google_id', '=', googleId)
       .executeTakeFirst()
 
@@ -79,7 +76,7 @@ export class UserRepository {
     const record = await this.transactions
       .currentDatabase()
       .selectFrom('users')
-      .select(userColumns)
+      .selectAll()
       .where('id', '=', id.toString())
       .executeTakeFirst()
 
@@ -96,7 +93,7 @@ export class UserRepository {
       .updateTable('users')
       .set({ email: email.toString(), email_verified_at: verifiedAt, updated_at: verifiedAt })
       .where('id', '=', id.toString())
-      .returning(userColumns)
+      .returningAll()
       .executeTakeFirstOrThrow()
 
     return this.#toDomain(record)
@@ -117,7 +114,7 @@ export class UserRepository {
       .updateTable('users')
       .set({ password: passwordHash, updated_at: new Date() })
       .where('id', '=', id.toString())
-      .returning(userColumns)
+      .returningAll()
       .executeTakeFirstOrThrow()
 
     return this.#toDomain(record)
@@ -129,7 +126,7 @@ export class UserRepository {
       .updateTable('users')
       .set({ google_id: googleId, updated_at: new Date() })
       .where('id', '=', id.toString())
-      .returning(userColumns)
+      .returningAll()
       .executeTakeFirstOrThrow()
 
     return this.#toDomain(record)
@@ -151,7 +148,7 @@ export class UserRepository {
     )
   }
 
-  #toDomain(record: UserRecord) {
+  #toDomain(record: Selectable<Users>) {
     const email = EmailAddress.create(record.email)
 
     if (!email.ok) {

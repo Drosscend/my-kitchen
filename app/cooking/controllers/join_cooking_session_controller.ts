@@ -11,7 +11,7 @@ export default class JoinCookingSessionController {
     code: vine.string().trim().regex(SESSION_CODE_PATTERN),
   })
 
-  constructor(private readonly sessions: CookingSessionQuery) {}
+  constructor(private readonly cookingSessions: CookingSessionQuery) {}
 
   render({ inertia }: HttpContext) {
     return inertia.render('cook/join', {})
@@ -20,7 +20,7 @@ export default class JoinCookingSessionController {
   async execute({ request, response, session }: HttpContext) {
     const { code } = await request.validateUsing(JoinCookingSessionController.validator)
 
-    if (!(await this.sessions.execute(code))) {
+    if (!(await this.cookingSessions.execute(code))) {
       session.flash('error', cookingErrorMessages.session_not_found)
       return response.redirect().toRoute('cooking.join')
     }

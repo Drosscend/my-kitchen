@@ -1,10 +1,10 @@
 import { Form } from '@adonisjs/inertia/react'
 import { CookingPotIcon } from 'lucide-react'
 import { useState } from 'react'
+import { formatAmount, plural } from '#utils/text'
 import { CopyButton } from '~/components/copy_button'
 import { Button } from '~/components/ui/button'
-import { plural } from '~/plural'
-import { formatAmount, formatRecipeText, ingredientsByRef } from '~/recipes/format'
+import { formatRecipeText, ingredientsByRef } from '~/recipes/format'
 import { NotesRenderer } from '~/recipes/notes_renderer'
 import { RecipeStepDisplay } from '~/recipes/recipe_step'
 import { type Recipe } from '~/recipes/types'
@@ -17,7 +17,7 @@ interface RecipeDetailProps {
 }
 
 export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
-  const [completed, setCompleted] = useState<string[]>([])
+  const [completedSteps, setCompleted] = useState<string[]>([])
   const ingredients = ingredientsByRef(recipe.ingredients)
 
   function toggleStep(ref: string) {
@@ -92,7 +92,7 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
                     key={step.ref}
                     step={step}
                     index={index}
-                    completed={completed.includes(step.ref)}
+                    isCompleted={completedSteps.includes(step.ref)}
                     onToggle={toggleStep}
                     ingredients={ingredients}
                   />

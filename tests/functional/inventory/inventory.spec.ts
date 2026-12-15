@@ -1,9 +1,8 @@
 import { test } from '@japa/runner'
 import { sql } from 'kysely'
 import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog'
-import { today } from '#inventory/domain/expiry'
-import { addDays, formatISO, parseISO } from '#shared/dates'
 import { db } from '#shared/services/db'
+import { inDays } from '#tests/helpers/dates'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
@@ -50,10 +49,6 @@ async function storedBatches(ingredientId: string) {
     .where('ingredient_id', '=', ingredientId)
     .orderBy(sql`expires_on asc nulls last`)
     .execute()
-}
-
-function inDays(days: number) {
-  return formatISO(addDays(parseISO(today()), days), { representation: 'date' })
 }
 
 test.group('Inventory', (group) => {
@@ -192,8 +187,8 @@ test.group('Inventory', (group) => {
     page.assertInertiaComponent('inventory/index')
     page.assertInertiaPropsContains({
       ingredients: [
-        { name: 'Boulettes', unitLabel: 'pièces', lowStock: false, perishable: false },
-        { name: 'Tomates cerises', unitLabel: 'g', lowStock: false, perishable: true },
+        { name: 'Boulettes', unitLabel: 'pièces', isLowStock: false, isPerishable: false },
+        { name: 'Tomates cerises', unitLabel: 'g', isLowStock: false, isPerishable: true },
       ],
     })
   })
@@ -243,7 +238,7 @@ test.group('Inventory', (group) => {
           name: 'Thon au naturel',
           unitLabel: 'boîtes',
           stateLabel: 'Longue conservation',
-          perishable: false,
+          isPerishable: false,
           expiryStatus: 'ok',
         },
       ],
@@ -301,9 +296,11 @@ test.group('Inventory', (group) => {
     const unchanged = await client.get('/inventory').loginAs(user).withInertia()
 
     withoutThreshold.assertInertiaPropsContains({
-      ingredients: [{ lowStockThreshold: 0, lowStock: false }],
+      ingredients: [{ lowStockThreshold: 0, isLowStock: false }],
     })
-    under.assertInertiaPropsContains({ ingredients: [{ lowStockThreshold: 300, lowStock: true }] })
+    under.assertInertiaPropsContains({
+      ingredients: [{ lowStockThreshold: 300, isLowStock: true }],
+    })
     negative.assertFlashMessage('inputErrorsBag', {
       lowStockThreshold: ['Ce champ doit valoir au moins 0'],
     })

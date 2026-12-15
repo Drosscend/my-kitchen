@@ -20,9 +20,6 @@ export interface AddIngredientBatchParams {
 export type AddIngredientBatchError = IngredientNotFoundError | InvalidIngredientError
 export type AddIngredientBatchResult = Result<Ingredient, AddIngredientBatchError>
 
-/**
- * Restocking with its own expiry date.
- */
 @inject()
 export class AddIngredientBatch {
   constructor(

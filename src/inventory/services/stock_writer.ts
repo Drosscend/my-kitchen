@@ -1,8 +1,9 @@
 import { inject } from '@adonisjs/core'
+import { findProduct } from '#inventory/domain/pantry_product'
+import { ShoppingItem } from '#inventory/domain/shopping_item'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
+import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import { ShoppingItem } from '#shopping/domain/shopping_item'
-import { ShoppingItemRepository } from '#shopping/repositories/shopping_item_repository'
 import type { Ingredient } from '#inventory/domain/ingredient'
 
 export interface StockChange {
@@ -30,6 +31,12 @@ export class StockWriter {
       await this.ingredients.update(after)
 
       if (!after.ranOutSince(before)) {
+        return { ingredient: after, listed: null }
+      }
+
+      const listed = await this.shoppingItems.listForUser(after.userId)
+
+      if (findProduct(listed, after.name, after.state)) {
         return { ingredient: after, listed: null }
       }
 

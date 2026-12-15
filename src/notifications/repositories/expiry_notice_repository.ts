@@ -1,5 +1,4 @@
 import { inject } from '@adonisjs/core'
-import { sql } from 'kysely'
 import { noticeKey, type ExpiryAlert } from '#notifications/domain/expiry_alert'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
@@ -15,7 +14,7 @@ export class ExpiryNoticeRepository {
     const records = await this.transactions
       .currentDatabase()
       .selectFrom('expiry_notices')
-      .select(['batch_id', 'status', sql<string>`expires_on::text`.as('expires_on')])
+      .select(['batch_id', 'status', 'expires_on'])
       .where('user_id', '=', userId.toString())
       .execute()
 
@@ -51,7 +50,9 @@ export class ExpiryNoticeRepository {
   }
 
   /**
-   * Forgets the batches that were used up or removed since.
+   * Forgets the batches that were used up or removed since. A cascading
+   * foreign key would also forget them on every edit of an ingredient,
+   * whose batches are rewritten whole under the same identifiers.
    */
   async deleteOrphans() {
     await this.transactions

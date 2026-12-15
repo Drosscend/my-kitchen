@@ -7,10 +7,10 @@ export function computeTimers(synced: SyncedTimers, now: number): ActiveTimers {
 
   for (const [id, timer] of Object.entries(synced)) {
     if (timer.pausedRemaining !== undefined) {
-      timers[id] = { remaining: timer.pausedRemaining, total: timer.total, running: false }
+      timers[id] = { remaining: timer.pausedRemaining, total: timer.total, isRunning: false }
     } else {
       const remaining = Math.max(0, timer.total - Math.floor((now - timer.startedAt) / 1000))
-      timers[id] = { remaining, total: timer.total, running: remaining > 0 }
+      timers[id] = { remaining, total: timer.total, isRunning: remaining > 0 }
     }
   }
 

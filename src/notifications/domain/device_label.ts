@@ -25,3 +25,7 @@ export function deviceLabel(userAgent: string) {
 
   return system ? `${browser} sur ${system}` : browser
 }
+
+export function isMobileDevice(label: string) {
+  return /sur (iPhone|iPad|Android)$/.test(label)
+}

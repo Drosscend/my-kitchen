@@ -9,10 +9,10 @@ import type { HttpContext } from '@adonisjs/core/http'
  */
 @inject()
 export default class CookingSessionStateController {
-  constructor(private readonly sessions: CookingSessionQuery) {}
+  constructor(private readonly cookingSessions: CookingSessionQuery) {}
 
   async execute({ params, response }: HttpContext) {
-    const session = await this.sessions.execute(params.code)
+    const session = await this.cookingSessions.execute(params.code)
 
     if (!session) {
       return response.notFound({ error: cookingErrorMessages.session_not_found })

@@ -1,27 +1,10 @@
 import { inject } from '@adonisjs/core'
 import { createId } from '@paralleldrive/cuid2'
+import { jsonArrayFrom } from 'kysely/helpers/postgres'
 import { UserIdentifier } from '#identity/domain/user_identifier'
-import {
-  Recipe,
-  type RecipeIngredientProperties,
-  type RecipeStepProperties,
-} from '#recipes/domain/recipe'
+import { Recipe } from '#recipes/domain/recipe'
 import { RecipeIdentifier } from '#recipes/domain/recipe_identifier'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { Recipes, RecipeSteps } from '#types/db'
-import type { Selectable } from 'kysely'
-
-const recipeColumns = [
-  'id',
-  'user_id',
-  'title',
-  'description',
-  'base_servings',
-  'notes',
-  'created_at',
-  'updated_at',
-] as const
-type RecipeRecord = Pick<Selectable<Recipes>, (typeof recipeColumns)[number]>
 
 /**
  * A recipe spans three tables: the Action calling `insert` or `replace`
@@ -74,34 +57,51 @@ export class RecipeRepository {
   }
 
   async findForUser(userId: UserIdentifier, id: string) {
-    const database = this.transactions.currentDatabase()
-    const record = await database
+    const record = await this.transactions
+      .currentDatabase()
       .selectFrom('recipes')
-      .select(recipeColumns)
+      .select((eb) => [
+        'id',
+        'user_id',
+        'title',
+        'description',
+        'base_servings',
+        'notes',
+        'created_at',
+        'updated_at',
+        jsonArrayFrom(
+          eb
+            .selectFrom('recipe_ingredients')
+            .select(['ref', 'name', 'amount', 'unit'])
+            .whereRef('recipe_ingredients.recipe_id', '=', 'recipes.id')
+            .orderBy('position')
+        ).as('ingredients'),
+        jsonArrayFrom(
+          eb
+            .selectFrom('recipe_steps')
+            .select(['ref', 'title', 'content', 'timer_seconds as timerSeconds'])
+            .whereRef('recipe_steps.recipe_id', '=', 'recipes.id')
+            .orderBy('position')
+        ).as('steps'),
+      ])
       .where('user_id', '=', userId.toString())
       .where('id', '=', id)
       .executeTakeFirst()
 
-    if (!record) {
-      return null
-    }
-
-    const [ingredients, steps] = await Promise.all([
-      database
-        .selectFrom('recipe_ingredients')
-        .select(['ref', 'name', 'amount', 'unit'])
-        .where('recipe_id', '=', id)
-        .orderBy('position')
-        .execute(),
-      database
-        .selectFrom('recipe_steps')
-        .select(['ref', 'title', 'content', 'timer_seconds'])
-        .where('recipe_id', '=', id)
-        .orderBy('position')
-        .execute(),
-    ])
-
-    return this.#toDomain(record, ingredients, steps)
+    return record
+      ? Recipe.create({
+          id: RecipeIdentifier.fromString(record.id),
+          userId: UserIdentifier.fromString(record.user_id),
+          title: record.title,
+          description: record.description,
+          baseServings: record.base_servings,
+          notes: record.notes,
+          ingredients: record.ingredients,
+          steps: record.steps,
+          createdAt: record.created_at,
+          updatedAt: record.updated_at,
+        })
+      : null
   }
 
   async delete(recipe: Recipe) {
@@ -111,35 +111,6 @@ export class RecipeRepository {
       .where('id', '=', recipe.id)
       .where('user_id', '=', recipe.userId.toString())
       .execute()
-  }
-
-  #toDomain(
-    record: RecipeRecord,
-    ingredients: RecipeIngredientProperties[],
-    steps: Pick<Selectable<RecipeSteps>, 'ref' | 'title' | 'content' | 'timer_seconds'>[]
-  ) {
-    return Recipe.create({
-      id: RecipeIdentifier.fromString(record.id),
-      userId: UserIdentifier.fromString(record.user_id),
-      title: record.title,
-      description: record.description,
-      baseServings: record.base_servings,
-      notes: record.notes,
-      ingredients: ingredients.map((ingredient): RecipeIngredientProperties => ({
-        ref: ingredient.ref,
-        name: ingredient.name,
-        amount: ingredient.amount,
-        unit: ingredient.unit,
-      })),
-      steps: steps.map((step): RecipeStepProperties => ({
-        ref: step.ref,
-        title: step.title,
-        content: step.content,
-        timerSeconds: step.timer_seconds,
-      })),
-      createdAt: record.created_at,
-      updatedAt: record.updated_at,
-    })
   }
 
   async #insertContent(recipe: Recipe) {

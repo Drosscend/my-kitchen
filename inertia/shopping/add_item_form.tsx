@@ -1,13 +1,14 @@
-import { useRouter } from '@adonisjs/inertia/react'
+import { Form, useRouter } from '@adonisjs/inertia/react'
 import { Autocomplete } from '@base-ui/react/autocomplete'
 import { PlusIcon } from 'lucide-react'
 import { useState } from 'react'
+import { normalizeText } from '#utils/text'
 import { Button } from '~/components/ui/button'
-import { type Catalog } from '~/inventory/catalog'
+import { type Catalog, type CommonProduct } from '~/inventory/catalog'
 import { CategoryMark } from '~/inventory/category_mark'
-import { normalizeText, search } from '~/search'
+import { search } from '~/search'
 import { purchaseLabel } from '~/shopping/purchase_label'
-import { type CommonProduct, type PantryProduct, type ShoppingItem } from '~/shopping/types'
+import { type PantryProduct, type ShoppingItem } from '~/shopping/types'
 
 interface AddItemFormProps {
   items: ShoppingItem[]
@@ -16,9 +17,7 @@ interface AddItemFormProps {
   catalog: Catalog
 }
 
-interface Suggestion extends CommonProduct {
-  note: string
-}
+type Suggestion = Pick<CommonProduct, 'name' | 'category' | 'state'> & { note: string }
 
 /**
  * The list first, then the pantry, then what everyone buys, each product
@@ -30,11 +29,11 @@ function suggestionsFor({
   commonProducts,
   catalog,
 }: AddItemFormProps): Suggestion[] {
-  const listed = items.map(({ name, category, state, inBasket }) => ({
+  const listed = items.map(({ name, category, state, isInBasket }) => ({
     name,
     category,
     state,
-    note: inBasket ? 'Dans le panier' : 'Dans la liste',
+    note: isInBasket ? 'Dans le panier' : 'Dans la liste',
   }))
   const stocked = pantry
     .filter(({ name, state }) => listed.every((item) => item.state !== state || item.name !== name))
@@ -52,6 +51,8 @@ function suggestionsFor({
   return [...listed, ...stocked, ...common]
 }
 
+const VISIT_OPTIONS = { preserveScroll: true, preserveState: true, async: true }
+
 export function AddItemForm(props: AddItemFormProps) {
   const router = useRouter()
   const [name, setName] = useState('')
@@ -59,22 +60,21 @@ export function AddItemForm(props: AddItemFormProps) {
     ? search(suggestionsFor(props), name, (suggestion) => [suggestion.name]).slice(0, 5)
     : []
 
-  function add(item: { name: string; state?: PantryProduct['state'] }) {
-    if (item.name.trim()) {
-      router.visit(
-        { route: 'shopping.store' },
-        { preserveScroll: true, preserveState: true, async: true, data: item }
-      )
-      setName('')
-    }
+  function pick(suggestion: Suggestion) {
+    router.visit(
+      { route: 'shopping.store' },
+      { ...VISIT_OPTIONS, data: { name: suggestion.name, state: suggestion.state } }
+    )
+    setName('')
   }
 
   return (
-    <form
-      onSubmit={(event) => {
-        event.preventDefault()
-        add({ name })
-      }}
+    <Form
+      route="shopping.store"
+      options={VISIT_OPTIONS}
+      transform={() => ({ name })}
+      onBefore={() => name.trim() !== ''}
+      onStart={() => setName('')}
       className="relative flex h-12 items-center rounded-xl border border-input bg-card shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 lg:w-md"
     >
       <Autocomplete.Root
@@ -107,7 +107,7 @@ export function AddItemForm(props: AddItemFormProps) {
                   <Autocomplete.Item
                     key={`${suggestion.name}:${suggestion.state}`}
                     value={suggestion}
-                    onClick={() => add({ name: suggestion.name, state: suggestion.state })}
+                    onClick={() => pick(suggestion)}
                     className="flex h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-base outline-none data-highlighted:bg-accent lg:h-10 lg:text-sm"
                   >
                     <CategoryMark category={suggestion.category} className="size-7" />
@@ -120,6 +120,6 @@ export function AddItemForm(props: AddItemFormProps) {
           </Autocomplete.Positioner>
         </Autocomplete.Portal>
       </Autocomplete.Root>
-    </form>
+    </Form>
   )
 }

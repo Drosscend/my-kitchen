@@ -6,7 +6,7 @@ import {
   type IngredientState,
   type IngredientUnit,
 } from '#inventory/domain/catalog'
-import { findProduct, isSameProduct } from '#inventory/domain/pantry_product'
+import { recognizeName } from '#utils/text'
 
 /**
  * A product everyone buys, with the quantity and unit of a usual purchase.
@@ -431,10 +431,7 @@ export const COMMON_PRODUCTS = INGREDIENT_CATEGORY_VALUES.flatMap((category) =>
 )
 
 export function findCommonProduct(name: string) {
-  return (
-    findProduct(COMMON_PRODUCTS, name) ??
-    COMMON_PRODUCTS.find(({ aliases }) => aliases.some((alias) => isSameProduct(alias, name)))
-  )
+  return recognizeName(COMMON_PRODUCTS, name)
 }
 
 /**

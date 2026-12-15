@@ -1,13 +1,13 @@
 import { defineRule } from '@oxlint/plugins'
 import { isImportPath } from '../import_source.ts'
 
-const SHARED_PREFIX = '#types/'
+const SHARED_PREFIXES = ['#types/', '#utils/']
 
 /**
  * Guards the server/client boundary. The subpath imports of package.json
  * resolve to server code that must never reach the browser bundle. The
- * exception is app/types, whose values carry no runtime dependency and
- * which Vite maps through the matching alias.
+ * exceptions are types/, whose values carry no runtime dependency, and
+ * utils/, plain functions written for both sides.
  */
 export const noBackendImportInFrontendRule = defineRule({
   meta: {
@@ -15,7 +15,7 @@ export const noBackendImportInFrontendRule = defineRule({
     docs: { description: 'Disallow importing server modules from the Inertia client.' },
     messages: {
       backendImport:
-        'The client cannot import "{{source}}"; only #types/* crosses the server boundary.',
+        'The client cannot import "{{source}}"; only #types/* and #utils/* cross the server boundary.',
     },
   },
   createOnce(context) {
@@ -27,7 +27,7 @@ export const noBackendImportInFrontendRule = defineRule({
           return
         }
 
-        if (source.startsWith(SHARED_PREFIX)) {
+        if (SHARED_PREFIXES.some((prefix) => source.startsWith(prefix))) {
           return
         }
 

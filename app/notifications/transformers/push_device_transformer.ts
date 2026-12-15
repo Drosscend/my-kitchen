@@ -3,6 +3,6 @@ import type { PushDevice } from '#notifications/queries/push_devices_query'
 
 export default class PushDeviceTransformer extends BaseTransformer<PushDevice> {
   toObject() {
-    return this.pick(this.resource, ['id', 'label', 'endpoint', 'createdAt'])
+    return this.pick(this.resource, ['id', 'label', 'isMobile', 'endpoint', 'createdAt'])
   }
 }

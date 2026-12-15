@@ -13,6 +13,7 @@ import {
   Trash2Icon,
 } from 'lucide-react'
 import { type ReactNode } from 'react'
+import { format } from '#utils/dates'
 import { type Data } from '@generated/data'
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog'
 import { ConnectorGuide } from '~/components/connector_guide'
@@ -33,11 +34,11 @@ type PageProps = InertiaProps<{
   vapidPublicKey: string | null
   expiryWarnings: Data.Inventory.ExpiryWarning[]
   mcpUrl: string
-  googleSignIn: boolean
+  canSignInWithGoogle: boolean
 }>
 
 function formatDate(value: string) {
-  return new Date(value).toLocaleDateString('fr-FR', { dateStyle: 'medium' })
+  return format(value, 'd MMM yyyy')
 }
 
 function Group({
@@ -100,7 +101,7 @@ function NotificationSettings({
   const router = useRouter()
   const push = usePushSubscription()
   const hasDevice = pushDevices.length > 0
-  const thisDeviceAdded = pushDevices.some((device) => device.endpoint === push.endpoint)
+  const isThisDeviceAdded = pushDevices.some((device) => device.endpoint === push.endpoint)
 
   function update(changes: Partial<Data.Notifications.NotificationSettings>) {
     router.visit(
@@ -193,7 +194,7 @@ function NotificationSettings({
                 >
                   <div className="min-w-0">
                     <p className="flex items-start gap-2 text-sm font-medium">
-                      {/iPhone|iPad|Android/.test(device.label) ? (
+                      {device.isMobile ? (
                         <SmartphoneIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                       ) : (
                         <MonitorIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
@@ -262,7 +263,7 @@ function NotificationSettings({
               </span>
             </p>
           )}
-          {push.support === 'available' && !thisDeviceAdded && (
+          {push.support === 'available' && !isThisDeviceAdded && (
             <Button variant="outline" onClick={() => addThisDevice(vapidPublicKey)}>
               <BellPlusIcon />
               Ajouter cet appareil
@@ -276,10 +277,12 @@ function NotificationSettings({
 
 function ExpiryWarningSettings({ warnings }: { warnings: Data.Inventory.ExpiryWarning[] }) {
   const router = useRouter()
-  const customized = warnings.some(
+  const isCustomized = warnings.some(
     (warning) => warning.custom.perishable !== null || warning.custom.shelfStable !== null
   )
 
+  // The inputs are uncontrolled: a new key reloads their default values
+  // once the saved days come back, after a reset for instance.
   return (
     <Form
       key={warnings
@@ -357,7 +360,7 @@ function ExpiryWarningSettings({ warnings }: { warnings: Data.Inventory.ExpiryWa
             <Button type="submit" disabled={processing}>
               Enregistrer
             </Button>
-            {customized && (
+            {isCustomized && (
               <Button
                 type="button"
                 variant="outline"
@@ -411,7 +414,7 @@ export default function ShowAccount({
   vapidPublicKey,
   expiryWarnings,
   mcpUrl,
-  googleSignIn,
+  canSignInWithGoogle,
 }: PageProps) {
   return (
     <>
@@ -494,10 +497,10 @@ export default function ShowAccount({
                 </Form>
               </Section>
 
-              {(googleSignIn || account.googleLinked) && (
+              {(canSignInWithGoogle || account.isGoogleLinked) && (
                 <Section title="Connexion Google">
                   <p className="text-sm">
-                    {account.googleLinked
+                    {account.isGoogleLinked
                       ? 'Ton compte est lié à Google : « Continuer avec Google » te connecte directement.'
                       : 'Pour lier ton compte, déconnecte-toi puis choisis « Continuer avec Google » avec un compte Google qui utilise la même adresse.'}
                   </p>

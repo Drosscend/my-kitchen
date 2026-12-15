@@ -136,11 +136,16 @@ test.group('Push devices', (group) => {
     await addDevice(ada, 'https://push.example/one')
     const [device] = await db.selectFrom('push_subscriptions').select('id').execute()
     const sendTestPush = await app.container.make(SendTestPush)
+    const test = {
+      userId: ada.getIdentifier(),
+      id: device.id,
+      message: { title: 'Test', body: '', url: '/' },
+    }
 
-    assert.isTrue((await sendTestPush.execute({ userId: ada.getIdentifier(), id: device.id })).ok)
+    assert.isTrue((await sendTestPush.execute(test)).ok)
 
     sender.gone.add('https://push.example/one')
-    const result = await sendTestPush.execute({ userId: ada.getIdentifier(), id: device.id })
+    const result = await sendTestPush.execute(test)
 
     assert.deepEqual(result, { ok: false, error: { type: 'push_device_gone' } })
     assert.lengthOf(await storedDevices(), 0)

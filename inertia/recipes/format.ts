@@ -1,35 +1,6 @@
+import { differenceInCalendarDays, intlFormatDistance } from '#utils/dates'
+import { formatAmount } from '#utils/text'
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/types'
-import { differenceInCalendarDays, intlFormatDistance } from '../dates.js'
-
-const FRACTIONS: [number, string][] = [
-  [1 / 8, '⅛'],
-  [1 / 4, '¼'],
-  [1 / 3, '⅓'],
-  [3 / 8, '⅜'],
-  [1 / 2, '½'],
-  [5 / 8, '⅝'],
-  [2 / 3, '⅔'],
-  [3 / 4, '¾'],
-  [7 / 8, '⅞'],
-]
-
-export function formatAmount(value: number) {
-  if (Number.isInteger(value)) {
-    return String(value)
-  }
-
-  const whole = Math.floor(value)
-  const fraction = FRACTIONS.find(([ratio]) => Math.abs(value - whole - ratio) < 0.01)
-
-  if (fraction) {
-    return `${whole || ''}${fraction[1]}`
-  }
-
-  return value.toLocaleString('fr-FR', {
-    maximumFractionDigits: value < 10 ? 1 : 0,
-    useGrouping: false,
-  })
-}
 
 export function formatDuration(seconds: number) {
   if (seconds < 60) {
@@ -61,15 +32,15 @@ export function ingredientsByRef(ingredients: RecipeIngredient[]) {
   return new Map(ingredients.map((ingredient) => [ingredient.ref, ingredient]))
 }
 
-/**
- * Steps mention ingredients as "{ref}" and their own timer as "{timer}".
- * The text is split around the mentions so each can be rendered.
- */
 type StepPart =
   | { kind: 'text'; text: string }
   | { kind: 'timer'; seconds: number }
   | { kind: 'ingredient'; ingredient: RecipeIngredient }
 
+/**
+ * Steps mention ingredients as "{ref}" and their own timer as "{timer}".
+ * The text is split around the mentions so each can be rendered.
+ */
 export function splitStep(
   step: RecipeStep,
   ingredients: Map<string, RecipeIngredient>,
