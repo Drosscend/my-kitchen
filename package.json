@@ -33,6 +33,7 @@
     "#shopping/*": "./src/shopping/*.js",
     "#notifications/*": "./src/notifications/*.js",
     "#shared/*": "./src/shared/*.js",
+    "#utils/*": "./utils/*.js",
     "#types/*": "./types/*.js",
     "#tests/*": "./tests/*.js",
     "#start/*": "./start/*.js",

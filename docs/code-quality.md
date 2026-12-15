@@ -16,7 +16,7 @@ Do not rewrite what a dependency already does: date-fns for every calendar compu
 
 ## Duplication
 
-A few lines repeated in two places stay where they are: do not extract a four line helper that only links them. Generic utilities (dates, text, plurals, formatting) are the exception and live in `src/shared` or at the root of `inertia`. Business logic lives in one place, in the capability that owns it.
+A few lines repeated in two places stay where they are: do not extract a four line helper that only links them. Generic utilities (dates, text, plurals, formatting) are the exception and live in `utils/`, which both the server and the browser import. Business logic lives in one place, in the capability that owns it.
 
 ## Where business logic goes
 

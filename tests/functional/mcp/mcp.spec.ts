@@ -1,11 +1,11 @@
 import mail from '@adonisjs/mail/services/main'
 import { test } from '@japa/runner'
 import { today } from '#inventory/domain/expiry'
-import { addDays, formatISO, parseISO } from '#shared/dates'
 import { authorize } from '#tests/helpers/oauth'
 import { addRecipe, BREAD, storedRecipes } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
+import { addDays, formatISO, parseISO } from '#utils/dates'
 import type { User } from '#identity/domain/user'
 import type { ApiClient, ApiResponse } from '@japa/api-client'
 

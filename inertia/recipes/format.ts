@@ -1,5 +1,5 @@
+import { differenceInCalendarDays, intlFormatDistance } from '#utils/dates'
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/types'
-import { differenceInCalendarDays, intlFormatDistance } from '../dates.js'
 
 const FRACTIONS: [number, string][] = [
   [1 / 8, '⅛'],

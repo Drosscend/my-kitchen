@@ -1,17 +1,8 @@
 import uFuzzy from '@leeoniya/ufuzzy'
+import { normalizeText } from '#utils/text'
 
 const exact = new uFuzzy({ interLft: 1 })
 const tolerant = new uFuzzy({ interLft: 1, intraMode: 1, intraSlice: [0, Infinity] })
-
-export function normalizeText(text: string) {
-  return text
-    .toLowerCase()
-    .replaceAll('œ', 'oe')
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-}
 
 /**
  * The items whose texts hold every word of the query, best match first.

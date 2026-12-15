@@ -9,6 +9,7 @@ import {
 } from '#inventory/domain/catalog'
 import { findCommonProduct } from '#inventory/domain/common_products'
 import { ShoppingItemIdentifier } from '#shopping/domain/shopping_item_identifier'
+import { capitalize } from '#utils/text'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { PantryProduct } from '#inventory/domain/pantry_product'
 
@@ -164,7 +165,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
       id: ShoppingItemIdentifier.generate(),
       userId,
       ingredientId: null,
-      name: name.charAt(0).toUpperCase() + name.slice(1),
+      name: capitalize(name),
       quantity: input.amount?.quantity ?? common?.quantity ?? 1,
       unit: input.amount?.unit ?? common?.unit ?? 'piece',
       category,

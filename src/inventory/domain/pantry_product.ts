@@ -1,3 +1,4 @@
+import { productKey } from '#utils/text'
 import type { IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog'
 
 export interface PantryProduct {
@@ -9,23 +10,6 @@ export interface PantryProduct {
   quantity: number
   lowStockThreshold: number
   lastBatchQuantity: number | null
-}
-
-/**
- * What two spellings of a product share: case, accents, ligatures, hyphens
- * and plurals do not count, so "Œuf" is "oeufs".
- */
-function productKey(name: string) {
-  return name
-    .toLowerCase()
-    .replaceAll('œ', 'oe')
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-    .split(' ')
-    .map((word) => (word.length > 3 ? word.replace(/[sx]$/, '') : word))
-    .join(' ')
 }
 
 export function isSameProduct(name: string, other: string) {

@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react'
 import { useState } from 'react'
+import { plural } from '#utils/text'
 import { Page, PageHeader } from '~/components/page'
 import { AddIngredientDialog } from '~/inventory/add_ingredient_dialog'
 import { type Catalog, type CommonProduct, type Ingredient } from '~/inventory/catalog'
@@ -9,7 +10,6 @@ import { InventoryToolbar } from '~/inventory/inventory_toolbar'
 import { UrgentShelf } from '~/inventory/urgent_shelf'
 import { useInventoryFilter } from '~/inventory/use_inventory_filter'
 import { WelcomeDialog } from '~/inventory/welcome_dialog'
-import { plural } from '~/plural'
 import { type InertiaProps } from '~/types'
 
 type PageProps = InertiaProps<{

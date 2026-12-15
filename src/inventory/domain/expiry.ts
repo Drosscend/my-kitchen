@@ -7,7 +7,7 @@ import {
   type IngredientCategory,
   type IngredientState,
 } from '#inventory/domain/catalog'
-import { differenceInCalendarDays, isValid, parseISO } from '#shared/dates'
+import { differenceInCalendarDays, isValid, parseISO } from '#utils/dates'
 
 /**
  * A calendar date, `YYYY-MM-DD`, with no time nor time zone.

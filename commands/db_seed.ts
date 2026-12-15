@@ -11,9 +11,9 @@ import { AddIngredient } from '#inventory/actions/add_ingredient'
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch'
 import { today } from '#inventory/domain/expiry'
 import { AddRecipe } from '#recipes/actions/add_recipe'
-import { addDays, formatISO, parseISO, subDays } from '#shared/dates'
 import { db } from '#shared/services/db'
 import { AddShoppingItems } from '#shopping/actions/add_shopping_items'
+import { addDays, formatISO, parseISO, subDays } from '#utils/dates'
 import type { CommandOptions } from '@adonisjs/core/types/ace'
 
 function expiresOn({ inDays }: SeedBatch, from: string) {

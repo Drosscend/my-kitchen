@@ -1,7 +1,7 @@
 import { cn } from 'cn'
 import { ChevronsLeftRightIcon } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useState } from 'react'
-import { addDays } from '~/dates'
+import { addDays } from '#utils/dates'
 import { type Ingredient } from '~/inventory/catalog'
 import { StickyNote } from '~/inventory/sticky_note'
 import { type Swatch } from '~/swatch'

@@ -9,6 +9,7 @@ import {
   type ExpiryAlert,
   type ExpiryAlertStatus,
 } from '#notifications/domain/expiry_alert'
+import { capitalize } from '#utils/text'
 
 const swatches = {
   expired: { dot: '#e2684a', stampBackground: '#fde6dd', stampColor: '#8a2a15' },
@@ -81,7 +82,7 @@ export default class ExpiryDigestMail extends BaseMail {
         subject,
         preheader,
         logoUrl: `${appUrl}/email-logo.png`,
-        date: date.charAt(0).toUpperCase() + date.slice(1),
+        date: capitalize(date),
         sections,
         inventoryUrl,
         settingsUrl,

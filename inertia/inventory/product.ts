@@ -1,5 +1,6 @@
+import { normalizeText, productKey } from '#utils/text'
 import { type CommonProduct, type Ingredient } from '~/inventory/catalog'
-import { normalizeText, search } from '../search.js'
+import { search } from '../search.js'
 
 /**
  * What fills in the add form: an ingredient of the pantry to restock, a
@@ -13,16 +14,6 @@ export interface Product {
   quantity: number | null
   expiryKind: string | null
   ingredient: Ingredient | null
-}
-
-/**
- * Mirrors the server: plurals do not count either.
- */
-function productKey(name: string) {
-  return normalizeText(name)
-    .split(' ')
-    .map((word) => (word.length > 3 ? word.replace(/[sx]$/, '') : word))
-    .join(' ')
 }
 
 /**

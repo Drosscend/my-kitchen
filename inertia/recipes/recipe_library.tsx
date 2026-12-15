@@ -8,12 +8,12 @@ import {
   TimerIcon,
   UsersIcon,
 } from 'lucide-react'
+import { plural } from '#utils/text'
 import { Button } from '~/components/ui/button'
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group'
 import { type CatalogOption } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
-import { plural } from '~/plural'
 import { formatDuration, formatSince } from '~/recipes/format'
 import { type RecipeSummary } from '~/recipes/types'
 import { type RecipeSort, useRecipeFilter } from '~/recipes/use_recipe_filter'

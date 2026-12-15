@@ -1,4 +1,3 @@
-import { type Batch } from '~/inventory/catalog'
 import {
   add,
   differenceInCalendarDays,
@@ -6,7 +5,8 @@ import {
   parseISO,
   subDays,
   type Duration,
-} from '../dates.js'
+} from '#utils/dates'
+import { type Batch } from '~/inventory/catalog'
 
 const dateFormat = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',

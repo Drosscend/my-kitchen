@@ -1,5 +1,5 @@
+import { capitalize, normalizeText } from '#utils/text'
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/types'
-import { normalizeText } from '../search.js'
 
 export interface RecipeDraft {
   title: string
@@ -134,7 +134,7 @@ export function parseIngredient(text: string, taken: string[]): RecipeIngredient
 
   return {
     ref: uniqueRef(name, taken),
-    name: name.charAt(0).toUpperCase() + name.slice(1),
+    name: capitalize(name),
     amount,
     unit,
   }

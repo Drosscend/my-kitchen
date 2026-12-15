@@ -42,7 +42,7 @@ export default defineConfig({
       'error',
       {
         name: 'date-fns',
-        message: 'Import it from ~/dates or #shared/dates, which set its defaults.',
+        message: 'Import it from #utils/dates, which sets its defaults.',
       },
     ],
     'project-style/blank-line-before-if': 'error',
@@ -60,7 +60,7 @@ export default defineConfig({
   },
   overrides: [
     {
-      files: ['inertia/dates.ts', 'src/shared/dates.ts'],
+      files: ['utils/dates.ts'],
       rules: { 'no-restricted-imports': 'off' },
     },
     {

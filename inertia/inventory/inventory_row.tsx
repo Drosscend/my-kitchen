@@ -1,5 +1,6 @@
 import { MinusIcon, PlusIcon, SlidersHorizontalIcon } from 'lucide-react'
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
+import { plural } from '#utils/text'
 import { Button } from '~/components/ui/button'
 import { Input } from '~/components/ui/input'
 import {
@@ -16,7 +17,6 @@ import { IngredientDialog } from '~/inventory/ingredient_dialog'
 import { categoryIcon, stateIcon } from '~/inventory/option_icons'
 import { StateMark } from '~/inventory/state_mark'
 import { useIngredientActions } from '~/inventory/use_ingredient_actions'
-import { plural } from '~/plural'
 
 interface InventoryRowProps {
   ingredient: Ingredient
