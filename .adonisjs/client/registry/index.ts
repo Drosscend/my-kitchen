@@ -86,6 +86,12 @@ const routes = {
     tokens: [[0,"shopping"],[0,"purchases"]],
     types: placeholder as Registry['shopping.purchases.store']['types'],
   },
+  'shopping.restore': {
+    methods: ["POST"],
+    pattern: '/shopping/restore',
+    tokens: [[0,"shopping"],[0,"restore"]],
+    types: placeholder as Registry['shopping.restore']['types'],
+  },
   'shopping.update': {
     methods: ["PATCH"],
     pattern: '/shopping/:id',
