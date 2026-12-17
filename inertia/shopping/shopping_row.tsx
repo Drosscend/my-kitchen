@@ -1,3 +1,5 @@
+import { useRouter } from '@adonisjs/inertia/react'
+import { XIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '~/components/ui/button'
 import { Checkbox } from '~/components/ui/checkbox'
@@ -22,6 +24,7 @@ function scrollToRow(row: HTMLLIElement | null) {
  * A ticked row stays a moment, long enough to take it back, then folds away.
  */
 export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: ShoppingRowProps) {
+  const router = useRouter()
   const toggle = useBasketToggle(item)
   const [isEditing, setEditing] = useState(false)
 
@@ -52,6 +55,20 @@ export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: Sho
             className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
           >
             {purchaseLabel(item.quantity, item.unit, catalog)}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={`Retirer ${item.name} de la liste`}
+            onClick={() =>
+              router.visit(
+                { route: 'shopping.destroy', routeParams: { id: item.id } },
+                { preserveScroll: true, preserveState: true }
+              )
+            }
+            className="rounded-full text-muted-foreground hover:text-destructive"
+          >
+            <XIcon />
           </Button>
         </div>
       </div>
