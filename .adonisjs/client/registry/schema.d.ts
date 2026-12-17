@@ -177,6 +177,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/store_purchases_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'shopping.restore': {
+    methods: ["POST"]
+    pattern: '/shopping/restore'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/restore_shopping_item_controller').default)['validator']>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/restore_shopping_item_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/restore_shopping_item_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/restore_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/restore_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'shopping.update': {
     methods: ["PATCH"]
     pattern: '/shopping/:id'

@@ -85,6 +85,21 @@ export default function Layout({ children }: { children: ReactElement }) {
       })
     }
 
+    if (flash.unlisted && isOnShoppingList) {
+      const removed = flash.unlisted
+      toast(`${removed.name} : retiré des courses`, {
+        duration: 6000,
+        action: {
+          label: 'Annuler',
+          onClick: () =>
+            router.visit(
+              { route: 'shopping.restore' },
+              { data: removed, preserveScroll: true, preserveState: true }
+            ),
+        },
+      })
+    }
+
     if (flash.event) {
       trackEvent(flash.event.name, flash.event.data)
     }

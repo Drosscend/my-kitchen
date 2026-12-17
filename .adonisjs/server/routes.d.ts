@@ -17,6 +17,7 @@ export type ScannedRoutes = {
     'shopping.index': { paramsTuple?: []; params?: {} }
     'shopping.store': { paramsTuple?: []; params?: {} }
     'shopping.purchases.store': { paramsTuple?: []; params?: {} }
+    'shopping.restore': { paramsTuple?: []; params?: {} }
     'shopping.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'shopping.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'recipes.index': { paramsTuple?: []; params?: {} }
@@ -154,6 +155,7 @@ export type ScannedRoutes = {
     'inventory.batches.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'shopping.store': { paramsTuple?: []; params?: {} }
     'shopping.purchases.store': { paramsTuple?: []; params?: {} }
+    'shopping.restore': { paramsTuple?: []; params?: {} }
     'recipes.store': { paramsTuple?: []; params?: {} }
     'recipes.shopping.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'account.push_devices.store': { paramsTuple?: []; params?: {} }

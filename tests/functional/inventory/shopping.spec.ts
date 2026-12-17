@@ -183,6 +183,82 @@ test.group('Shopping list', (group) => {
     assert.containsSubset(await storedItems(user), [{ name: 'Lait', ingredient_id: null }])
   })
 
+  test('puts a removed item back as it was, once', async ({ client, assert }) => {
+    const user = await createUser('ada@example.com')
+    const [leeks, rice] = await listItems(user, [{ name: 'Poireaux' }, { name: 'Riz' }])
+    await client
+      .patch(`/shopping/${leeks.id}`)
+      .loginAs(user)
+      .withCsrfToken()
+      .form({ quantity: 6, unit: 'packet', isInBasket: true })
+      .redirects(0)
+
+    const removed = await client
+      .delete(`/shopping/${leeks.id}`)
+      .loginAs(user)
+      .withCsrfToken()
+      .redirects(0)
+    const unlisted = removed.flashMessages().unlisted
+
+    assert.deepEqual(
+      (await storedItems(user)).map(({ name }) => name),
+      ['Riz']
+    )
+    assert.containsSubset(unlisted, { name: 'Poireaux', quantity: 6, unit: 'packet' })
+
+    const restored = await client
+      .post('/shopping/restore')
+      .loginAs(user)
+      .withCsrfToken()
+      .json(unlisted)
+      .redirects(0)
+    const restoredTwice = await client
+      .post('/shopping/restore')
+      .loginAs(user)
+      .withCsrfToken()
+      .json(unlisted)
+      .redirects(0)
+
+    const items = await storedItems(user)
+    assert.lengthOf(items, 2)
+    assert.include(items[0], {
+      name: 'Poireaux',
+      quantity: 6,
+      unit: 'packet',
+      category: 'vegetables',
+      in_basket: true,
+    })
+    assert.equal(items[1].id, rice.id)
+    assert.include(restored.flashMessages().listed, { id: items[0].id, isAdded: true })
+    assert.include(restoredTwice.flashMessages().listed, { id: items[0].id, isAdded: false })
+  })
+
+  test('puts an item back linked to its ingredient while it exists', async ({ client, assert }) => {
+    const user = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    const milk = await addMilk(user)
+    const [item] = await listItems(user, [{ name: 'Lait' }])
+    const removed = await client
+      .delete(`/shopping/${item.id}`)
+      .loginAs(user)
+      .withCsrfToken()
+      .redirects(0)
+    const unlisted = removed.flashMessages().unlisted
+
+    await client.post('/shopping/restore').loginAs(bob).withCsrfToken().json(unlisted).redirects(0)
+    await client.post('/shopping/restore').loginAs(user).withCsrfToken().json(unlisted).redirects(0)
+
+    assert.containsSubset(await storedItems(user), [{ name: 'Lait', ingredient_id: milk.id }])
+    assert.containsSubset(await storedItems(bob), [{ name: 'Lait', ingredient_id: null }])
+
+    const [listed] = await storedItems(user)
+    await client.delete(`/shopping/${listed.id}`).loginAs(user).withCsrfToken().redirects(0)
+    await client.delete(`/inventory/${milk.id}`).loginAs(user).withCsrfToken().redirects(0)
+    await client.post('/shopping/restore').loginAs(user).withCsrfToken().json(unlisted).redirects(0)
+
+    assert.containsSubset(await storedItems(user), [{ name: 'Lait', ingredient_id: null }])
+  })
+
   test('changes the quantity, and the unit only of an item the pantry does not know', async ({
     client,
     assert,

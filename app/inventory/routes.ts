@@ -27,6 +27,8 @@ const UpdateShoppingItemController = () =>
   import('#app/inventory/controllers/update_shopping_item_controller')
 const RemoveShoppingItemController = () =>
   import('#app/inventory/controllers/remove_shopping_item_controller')
+const RestoreShoppingItemController = () =>
+  import('#app/inventory/controllers/restore_shopping_item_controller')
 const StorePurchasesController = () =>
   import('#app/inventory/controllers/store_purchases_controller')
 
@@ -59,6 +61,9 @@ router
     router
       .post('shopping/purchases', [StorePurchasesController, 'execute'])
       .as('shopping.purchases.store')
+    router
+      .post('shopping/restore', [RestoreShoppingItemController, 'execute'])
+      .as('shopping.restore')
     router.patch('shopping/:id', [UpdateShoppingItemController, 'execute']).as('shopping.update')
     router.delete('shopping/:id', [RemoveShoppingItemController, 'execute']).as('shopping.destroy')
   })

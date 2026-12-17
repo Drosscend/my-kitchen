@@ -39,6 +39,7 @@ export const controllers = {
     RemoveIngredientBatch: () => import('#app/inventory/controllers/remove_ingredient_batch_controller'),
     RemoveIngredient: () => import('#app/inventory/controllers/remove_ingredient_controller'),
     RemoveShoppingItem: () => import('#app/inventory/controllers/remove_shopping_item_controller'),
+    RestoreShoppingItem: () => import('#app/inventory/controllers/restore_shopping_item_controller'),
     ShoppingList: () => import('#app/inventory/controllers/shopping_list_controller'),
     StorePurchases: () => import('#app/inventory/controllers/store_purchases_controller'),
     UpdateExpiryWarnings: () => import('#app/inventory/controllers/update_expiry_warnings_controller'),
