@@ -162,6 +162,26 @@ test.group('Account', (group) => {
     ;(await queuedMessageOf(mailer, PasswordChangedMail)).assertTo('ada@example.com')
   })
 
+  test('a password change signs out the other devices only', async ({ client }) => {
+    const user = await createUser('ada@example.com')
+
+    const change = await client
+      .post('/account/password')
+      .loginAs(user)
+      .withCsrfToken()
+      .form({
+        currentPassword: TEST_PASSWORD,
+        password: 'a-new-password',
+        passwordConfirmation: 'a-new-password',
+      })
+      .redirects(0)
+    const sameDevice = await client.get('/account').withSession(change.session()).redirects(0)
+    const otherDevice = await client.get('/account').loginAs(user).redirects(0)
+
+    sameDevice.assertStatus(200)
+    assertRedirectedTo(otherDevice, '/login')
+  })
+
   test('a password change cancels a pending address change', async ({ client, assert }) => {
     const mailer = mail.fake()
     const user = await createUser('ada@example.com')

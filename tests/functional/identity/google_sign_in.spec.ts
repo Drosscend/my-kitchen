@@ -65,7 +65,10 @@ test.group('Google sign-in', (group) => {
 
     assertRedirectedTo(response, '/inventory')
     response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'google' } })
-    response.assertSession('auth_web', (await storedUser('ada@example.com'))?.id)
+    assert.equal(
+      response.session().auth_web.split('.')[0],
+      (await storedUser('ada@example.com'))?.id
+    )
     assert.equal((await storedUser('ada@example.com'))?.name, 'Ada')
   })
 
@@ -84,7 +87,7 @@ test.group('Google sign-in', (group) => {
 
     assertRedirectedTo(response, '/inventory')
     response.assertFlashMissing('event')
-    response.assertSession('auth_web', user.id)
+    assert.equal(response.session().auth_web.split('.')[0], user.id)
     assert.equal((await storedUser('ada@example.com'))?.google_id, 'google-ada')
   })
 
