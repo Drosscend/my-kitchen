@@ -55,3 +55,5 @@ An expected refusal is a `Result` error, a discriminated union of facts such as 
 ## Tests
 
 Japa tests the Actions, Queries and domain in `tests/unit`, and the routes through the API client in `tests/functional`; there is no browser suite. Test the use case first, then only the essential delivery behavior. The API client follows no redirect and sends a CSRF token with every request (`tests/bootstrap.ts`); the shared helpers live in `tests/helpers`.
+
+`tests/functional/shared/signed_out.spec.ts` reads every route from the router and expects each one, except those it lists as public, to send a signed-out visitor to the login page (the MCP endpoint answers 401). A route added later is checked without being listed.
