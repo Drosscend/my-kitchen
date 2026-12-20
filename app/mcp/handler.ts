@@ -38,8 +38,8 @@ const mcpHandler = createMcpHandler(
         },
       ],
     })
-    await registerInventoryTools(server, userId)
-    await registerShoppingTools(server, userId)
+    await registerInventoryTools(server, householdId)
+    await registerShoppingTools(server, householdId)
     await registerRecipeTools(server, householdId)
 
     return server

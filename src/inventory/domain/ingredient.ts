@@ -13,7 +13,7 @@ import {
   type Expiry,
   type InvalidExpiryDateError,
 } from '#inventory/domain/expiry'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { IngredientIdentifier } from '#inventory/domain/ingredient_identifier'
 
 /**
@@ -29,7 +29,7 @@ export interface IngredientBatchProperties {
 
 interface IngredientProperties {
   id: IngredientIdentifier
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   name: string
   unit: IngredientUnit
   category: IngredientCategory
@@ -142,8 +142,8 @@ export class Ingredient extends Entity<IngredientProperties> {
     return this.getIdentifier().toString()
   }
 
-  get userId() {
-    return this.props.userId
+  get householdId() {
+    return this.props.householdId
   }
 
   get name() {

@@ -24,14 +24,14 @@ export default class AccountController {
     private readonly expiryWarnings: ExpiryWarningsQuery
   ) {}
 
-  async render({ auth, inertia }: HttpContext) {
+  async render({ auth, inertia, householdId }: HttpContext) {
     const user = auth.getUserOrFail()
     const [account, connections, notifications, devices, warnings] = await Promise.all([
       this.accountDetails.execute(user.getIdentifier()),
       this.oauthConnections.execute(user.getIdentifier()),
       this.notificationSettings.execute(user.getIdentifier()),
       this.pushDevices.execute(user.getIdentifier()),
-      this.expiryWarnings.execute(user.getIdentifier()),
+      this.expiryWarnings.execute(householdId),
     ])
 
     return inertia.render('account/show', {

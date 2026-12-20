@@ -1,10 +1,10 @@
 import { inject } from '@adonisjs/core'
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 export interface RemoveShoppingItemsParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   ids: string[]
 }
 
@@ -21,10 +21,10 @@ export class RemoveShoppingItems {
 
   async execute(params: RemoveShoppingItemsParams) {
     return this.transactions.run(async () => {
-      const listed = await this.shoppingItems.listForUser(params.userId)
+      const listed = await this.shoppingItems.listForHousehold(params.householdId)
       const removed = listed.filter((item) => params.ids.includes(item.id))
       await this.shoppingItems.delete(
-        params.userId,
+        params.householdId,
         removed.map((item) => item.id)
       )
 

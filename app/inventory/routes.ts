@@ -67,4 +67,4 @@ router
     router.patch('shopping/:id', [UpdateShoppingItemController, 'execute']).as('shopping.update')
     router.delete('shopping/:id', [RemoveShoppingItemController, 'execute']).as('shopping.destroy')
   })
-  .use([middleware.auth(), middleware.verified()])
+  .use([middleware.auth(), middleware.verified(), middleware.household()])

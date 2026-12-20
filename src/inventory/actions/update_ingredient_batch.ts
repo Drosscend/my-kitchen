@@ -9,10 +9,10 @@ import {
 } from '#inventory/domain/ingredient'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 export interface UpdateIngredientBatchParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   id: string
   batchId: string
   changes: BatchChanges
@@ -38,7 +38,7 @@ export class UpdateIngredientBatch {
       return err(changes.error)
     }
 
-    const ingredient = await this.ingredients.findForUser(params.userId, params.id)
+    const ingredient = await this.ingredients.findInHousehold(params.householdId, params.id)
 
     if (!ingredient) {
       return err({ type: 'ingredient_not_found' })

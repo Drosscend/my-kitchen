@@ -51,12 +51,12 @@ export interface WarningDays {
 }
 
 /**
- * The days a user set, null where the catalog value applies.
+ * The days a household set, null where the catalog value applies.
  */
 export type CustomWarningDays = Record<keyof WarningDays, number | null>
 
 /**
- * The warning days of a category, the user's own where set.
+ * The warning days of a category, the household's own where set.
  */
 export function warningDaysFor(
   category: IngredientCategory,

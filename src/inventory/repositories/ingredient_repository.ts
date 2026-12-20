@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core'
-import { UserIdentifier } from '#identity/domain/user_identifier'
+import { HouseholdIdentifier } from '#households/domain/household_identifier'
 import { parseCatalogValues } from '#inventory/domain/catalog'
 import { parseExpiry } from '#inventory/domain/expiry'
 import { Ingredient } from '#inventory/domain/ingredient'
@@ -20,7 +20,7 @@ export class IngredientRepository {
       .insertInto('ingredients')
       .values({
         id: ingredient.id,
-        user_id: ingredient.userId.toString(),
+        household_id: ingredient.householdId.toString(),
         name: ingredient.name,
         unit: ingredient.unit,
         category: ingredient.category,
@@ -34,12 +34,12 @@ export class IngredientRepository {
     await this.#insertBatches(ingredient)
   }
 
-  async findForUser(userId: UserIdentifier, id: string) {
+  async findInHousehold(householdId: HouseholdIdentifier, id: string) {
     const database = this.transactions.currentDatabase()
     const record = await database
       .selectFrom('ingredients')
       .selectAll()
-      .where('user_id', '=', userId.toString())
+      .where('household_id', '=', householdId.toString())
       .where('id', '=', id)
       .executeTakeFirst()
 
@@ -55,7 +55,7 @@ export class IngredientRepository {
 
     return Ingredient.create({
       id: IngredientIdentifier.fromString(record.id),
-      userId: UserIdentifier.fromString(record.user_id),
+      householdId: HouseholdIdentifier.fromString(record.household_id),
       name: record.name,
       ...parseCatalogValues(record),
       lowStockThreshold: record.low_stock_threshold,
@@ -89,7 +89,7 @@ export class IngredientRepository {
         updated_at: ingredient.updatedAt,
       })
       .where('id', '=', ingredient.id)
-      .where('user_id', '=', ingredient.userId.toString())
+      .where('household_id', '=', ingredient.householdId.toString())
       .execute()
     await database
       .deleteFrom('ingredient_batches')
@@ -103,7 +103,7 @@ export class IngredientRepository {
       .currentDatabase()
       .deleteFrom('ingredients')
       .where('id', '=', ingredient.id)
-      .where('user_id', '=', ingredient.userId.toString())
+      .where('household_id', '=', ingredient.householdId.toString())
       .execute()
   }
 

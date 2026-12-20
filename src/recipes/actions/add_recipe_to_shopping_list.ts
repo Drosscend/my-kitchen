@@ -8,16 +8,10 @@ import {
 import { purchaseAmount } from '#recipes/domain/recipe_amount'
 import { RecipeQuery } from '#recipes/queries/recipe_query'
 import type { HouseholdIdentifier } from '#households/domain/household_identifier'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { RecipeNotFoundError } from '#recipes/domain/recipe'
 
 export interface AddRecipeToShoppingListParams {
   householdId: HouseholdIdentifier
-  /**
-   * Whose shopping list gets the ingredients, until it moves to the
-   * household.
-   */
-  userId: UserIdentifier
   recipeId: string
   /**
    * The refs of the ingredients to buy.
@@ -45,7 +39,7 @@ export class AddRecipeToShoppingList {
     }
 
     return this.addShoppingItems.execute({
-      userId: params.userId,
+      householdId: params.householdId,
       items: recipe.ingredients
         .filter((ingredient) => params.refs.includes(ingredient.ref))
         .map((ingredient) => ({

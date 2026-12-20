@@ -3,11 +3,11 @@ import { err, ok, type Result } from '#core/result'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { Ingredient, IngredientNotFoundError } from '#inventory/domain/ingredient'
 
 export interface ConsumeIngredientsParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   items: { id: string; quantity: number }[]
 }
 
@@ -32,7 +32,8 @@ export class ConsumeIngredients {
 
     for (const item of params.items) {
       const change = changes.get(item.id)
-      const before = change?.before ?? (await this.ingredients.findForUser(params.userId, item.id))
+      const before =
+        change?.before ?? (await this.ingredients.findInHousehold(params.householdId, item.id))
 
       if (!before) {
         return err({ type: 'ingredient_not_found', id: item.id })

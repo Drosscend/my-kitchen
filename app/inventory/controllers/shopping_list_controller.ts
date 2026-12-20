@@ -16,12 +16,10 @@ export default class ShoppingListController {
     private readonly pantryProducts: PantryProductsQuery
   ) {}
 
-  async render({ auth, inertia }: HttpContext) {
-    const userId = auth.getUserOrFail().getIdentifier()
-
+  async render({ householdId, inertia }: HttpContext) {
     return inertia.render('shopping/index', {
-      items: ShoppingItemTransformer.transform(await this.shoppingList.execute(userId)),
-      pantry: PantryProductTransformer.transform(await this.pantryProducts.execute(userId)),
+      items: ShoppingItemTransformer.transform(await this.shoppingList.execute(householdId)),
+      pantry: PantryProductTransformer.transform(await this.pantryProducts.execute(householdId)),
       commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS)),
       catalog: CatalogTransformer.transform(catalogOptions()),
     })

@@ -16,7 +16,7 @@ import {
   INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog'
 import { InventoryQuery } from '#inventory/queries/inventory_query'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { Ingredient } from '#inventory/domain/ingredient'
 import type { StockChange } from '#inventory/services/stock_writer'
 import type { McpServer } from '@modelcontextprotocol/server'
@@ -101,7 +101,7 @@ export const categoryHelp = INGREDIENT_CATEGORY_VALUES.map(
 /**
  * The pantry as tools, every one scoped to the token's owner.
  */
-export async function registerInventoryTools(server: McpServer, userId: UserIdentifier) {
+export async function registerInventoryTools(server: McpServer, householdId: HouseholdIdentifier) {
   const [
     inventory,
     addIngredient,
@@ -146,7 +146,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async (input) => {
-      const ingredients = await inventory.execute(userId, input)
+      const ingredients = await inventory.execute(householdId, input)
 
       return toolResult({
         ingredients: ingredients.map((item) => ({
@@ -199,7 +199,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     async (input) => {
-      const result = await addIngredient.execute({ userId, ...input })
+      const result = await addIngredient.execute({ householdId, ...input })
 
       return result.ok
         ? toolResult({ ingredient: toOutput(result.value) })
@@ -235,7 +235,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       },
     },
     async ({ id, ...changes }) => {
-      const result = await updateIngredient.execute({ userId, id, changes })
+      const result = await updateIngredient.execute({ householdId, id, changes })
 
       return result.ok
         ? toolResult({
@@ -262,7 +262,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     async ({ id, ...batch }) => {
-      const result = await addIngredientBatch.execute({ userId, id, batch })
+      const result = await addIngredientBatch.execute({ householdId, id, batch })
 
       return result.ok
         ? toolResult({ ingredient: toOutput(result.value) })
@@ -292,7 +292,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       },
     },
     async ({ id, batchId, ...changes }) => {
-      const result = await updateIngredientBatch.execute({ userId, id, batchId, changes })
+      const result = await updateIngredientBatch.execute({ householdId, id, batchId, changes })
 
       return result.ok
         ? toolResult({
@@ -326,7 +326,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
     },
     async (input) => {
-      const result = await consumeIngredients.execute({ userId, items: input.items })
+      const result = await consumeIngredients.execute({ householdId, items: input.items })
 
       return result.ok
         ? toolResult({
@@ -352,7 +352,7 @@ export async function registerInventoryTools(server: McpServer, userId: UserIden
       },
     },
     async ({ id }) => {
-      const result = await removeIngredient.execute({ userId, id })
+      const result = await removeIngredient.execute({ householdId, id })
 
       return result.ok
         ? toolResult({ removed: true })

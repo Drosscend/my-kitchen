@@ -1,5 +1,5 @@
 import { test } from '@japa/runner'
-import { UserIdentifier } from '#identity/domain/user_identifier'
+import { HouseholdIdentifier } from '#households/domain/household_identifier'
 import { aisleOf } from '#inventory/domain/aisle'
 import { ShoppingItem } from '#inventory/domain/shopping_item'
 import { purchaseAmount } from '#recipes/domain/recipe_amount'
@@ -16,30 +16,30 @@ const FLOUR = {
 
 test.group('Shopping item', () => {
   test('suggests the last purchase, then the threshold, then a usual amount', ({ assert }) => {
-    const userId = UserIdentifier.generate()
+    const householdId = HouseholdIdentifier.generate()
     const neverBought = { ...FLOUR, lastBatchQuantity: null }
 
-    assert.equal(ShoppingItem.forProduct(userId, FLOUR).quantity, 2)
+    assert.equal(ShoppingItem.forProduct(householdId, FLOUR).quantity, 2)
     assert.equal(
-      ShoppingItem.forProduct(userId, { ...neverBought, lowStockThreshold: 3 }).quantity,
+      ShoppingItem.forProduct(householdId, { ...neverBought, lowStockThreshold: 3 }).quantity,
       3
     )
-    assert.equal(ShoppingItem.forProduct(userId, neverBought).quantity, 1)
-    assert.equal(ShoppingItem.forProduct(userId, { ...neverBought, unit: 'g' }).quantity, 500)
+    assert.equal(ShoppingItem.forProduct(householdId, neverBought).quantity, 1)
+    assert.equal(ShoppingItem.forProduct(householdId, { ...neverBought, unit: 'g' }).quantity, 500)
   })
 
   test('counts an amount in the unit of the pantry when it can', ({ assert }) => {
-    const userId = UserIdentifier.generate()
+    const householdId = HouseholdIdentifier.generate()
 
-    const weighed = ShoppingItem.forProduct(userId, FLOUR, { quantity: 320, unit: 'g' })
-    const counted = ShoppingItem.forProduct(userId, FLOUR, { quantity: 3, unit: 'piece' })
+    const weighed = ShoppingItem.forProduct(householdId, FLOUR, { quantity: 320, unit: 'g' })
+    const counted = ShoppingItem.forProduct(householdId, FLOUR, { quantity: 3, unit: 'piece' })
 
     assert.deepEqual([weighed.quantity, weighed.unit], [0.32, 'kg'])
     assert.deepEqual([counted.quantity, counted.unit], [2, 'kg'])
   })
 
   test('brings the default state along with a new category only', ({ assert }) => {
-    const basil = ShoppingItem.unlinked(UserIdentifier.generate(), { name: 'basilic' })
+    const basil = ShoppingItem.unlinked(HouseholdIdentifier.generate(), { name: 'basilic' })
 
     assert.equal(basil.state, 'fresh')
     assert.containsSubset(basil.with({ category: 'spices' }), { value: { state: 'fresh' } })
@@ -47,7 +47,7 @@ test.group('Shopping item', () => {
   })
 
   test('converts a purchase to the unit of the pantry, or refuses it', ({ assert }) => {
-    const flour = ShoppingItem.forProduct(UserIdentifier.generate(), FLOUR)
+    const flour = ShoppingItem.forProduct(HouseholdIdentifier.generate(), FLOUR)
 
     assert.containsSubset(flour.with({ quantity: 500, unit: 'g' }), {
       value: { quantity: 0.5, unit: 'kg' },

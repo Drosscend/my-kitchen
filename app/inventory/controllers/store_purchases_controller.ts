@@ -22,10 +22,9 @@ export default class StorePurchasesController {
 
   constructor(private readonly storePurchases: StorePurchases) {}
 
-  async execute({ request, response, auth, session }: HttpContext) {
-    const userId = auth.getUserOrFail().getIdentifier()
+  async execute({ request, response, householdId, session }: HttpContext) {
     const { purchases, discarded } = await request.validateUsing(StorePurchasesController.validator)
-    const result = await this.storePurchases.execute({ userId, purchases, discarded })
+    const result = await this.storePurchases.execute({ householdId, purchases, discarded })
 
     if (!result.ok) {
       session.flash('error', shoppingErrorMessages[result.error.type])

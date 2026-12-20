@@ -18,10 +18,10 @@ export default class UpdateExpiryWarningsController {
 
   constructor(private readonly updateExpiryWarnings: UpdateExpiryWarnings) {}
 
-  async execute({ request, response, auth, session }: HttpContext) {
+  async execute({ request, response, householdId, session }: HttpContext) {
     const { warnings } = await request.validateUsing(UpdateExpiryWarningsController.validator)
     await this.updateExpiryWarnings.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       warnings,
     })
 
