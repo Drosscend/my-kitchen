@@ -1,4 +1,5 @@
 import router from '@adonisjs/core/services/router'
+import { HOUSEHOLD_ID_PATTERN } from '#households/domain/household_identifier'
 import { middleware } from '#start/kernel'
 
 const InventoryController = () => import('#app/inventory/controllers/inventory_controller')
@@ -54,8 +55,8 @@ router
       .delete('inventory/:id/batches/:batchId', [RemoveIngredientBatchController, 'execute'])
       .as('inventory.batches.destroy')
     router
-      .put('account/expiry-warnings', [UpdateExpiryWarningsController, 'execute'])
-      .as('account.expiry_warnings.update')
+      .put('expiry-warnings', [UpdateExpiryWarningsController, 'execute'])
+      .as('expiry_warnings.update')
     router.get('shopping', [ShoppingListController, 'render']).as('shopping.index')
     router.post('shopping', [AddShoppingItemController, 'execute']).as('shopping.store')
     router
@@ -67,4 +68,6 @@ router
     router.patch('shopping/:id', [UpdateShoppingItemController, 'execute']).as('shopping.update')
     router.delete('shopping/:id', [RemoveShoppingItemController, 'execute']).as('shopping.destroy')
   })
+  .prefix('households/:household')
+  .where('household', HOUSEHOLD_ID_PATTERN)
   .use([middleware.auth(), middleware.verified(), middleware.household()])

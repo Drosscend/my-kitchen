@@ -1,6 +1,6 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
-import { ownHousehold } from '#tests/helpers/households'
+import { householdPath, ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { fakePushSender, restorePushSender } from '#tests/helpers/push'
 import { addRecipe, BREAD } from '#tests/helpers/recipes'
@@ -12,7 +12,7 @@ import type { ApiClient } from '@japa/api-client'
 async function startSession(client: ApiClient, user: User) {
   const recipe = await addRecipe(user, BREAD)
   const response = await client
-    .post(`/recipes/${recipe.id}/cook`)
+    .post(`${await householdPath(user)}/recipes/${recipe.id}/cook`)
     .loginAs(user)
     .withCsrfToken()
     .redirects(0)
@@ -80,12 +80,12 @@ test.group('Cooking sessions', (group) => {
     const recipe = await addRecipe(ada, BREAD)
 
     const foreign = await client
-      .post(`/recipes/${recipe.id}/cook`)
+      .post(`${await householdPath(bob)}/recipes/${recipe.id}/cook`)
       .loginAs(bob)
       .withCsrfToken()
       .redirects(0)
 
-    assertRedirectedTo(foreign, '/recipes')
+    assertRedirectedTo(foreign, `${await householdPath(bob)}/recipes`)
     foreign.assertFlashMessage('error', 'Recette introuvable')
   })
 
@@ -173,7 +173,10 @@ test.group('Cooking sessions', (group) => {
       .where('code', '=', expired.code)
       .execute()
 
-    const page = await client.get('/recipes').loginAs(ada).withInertia()
+    const page = await client
+      .get(`${await householdPath(ada)}/recipes`)
+      .loginAs(ada)
+      .withInertia()
 
     const { ongoingSessions } = page.inertiaProps
 
@@ -200,7 +203,7 @@ test.group('Cooking sessions', (group) => {
     const recipe = await addRecipe(ada, BREAD)
 
     const started = await client
-      .post(`/recipes/${recipe.id}/cook`)
+      .post(`${await householdPath(ada)}/recipes/${recipe.id}/cook`)
       .loginAs(ada)
       .withCsrfToken()
       .form({ device: 'https://push.example/laptop' })

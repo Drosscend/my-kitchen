@@ -1,4 +1,5 @@
 import { useRouter } from '@adonisjs/inertia/react'
+import { useHousehold } from '~/households/use_household'
 import { type ShoppingItem } from '~/shopping/types'
 
 /**
@@ -6,11 +7,12 @@ import { type ShoppingItem } from '~/shopping/types'
  * row sends several requests side by side.
  */
 export function useBasketToggle(item: ShoppingItem) {
+  const household = useHousehold()
   const router = useRouter()
 
   return () =>
     router.visit(
-      { route: 'shopping.update', routeParams: { id: item.id } },
+      { route: 'shopping.update', routeParams: { household: household.id, id: item.id } },
       {
         preserveScroll: true,
         preserveState: true,

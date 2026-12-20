@@ -12,6 +12,9 @@ export const controllers = {
     StartCookingSession: () => import('#app/cooking/controllers/start_cooking_session_controller'),
     UpdateCookingSessionState: () => import('#app/cooking/controllers/update_cooking_session_state_controller'),
   },
+  households: {
+    OpenSection: () => import('#app/households/controllers/open_section_controller'),
+  },
   identity: {
     Account: () => import('#app/identity/controllers/account_controller'),
     ChangePassword: () => import('#app/identity/controllers/change_password_controller'),

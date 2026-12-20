@@ -20,7 +20,7 @@ export default class RestoreShoppingItemController {
 
   constructor(private readonly restoreShoppingItem: RestoreShoppingItem) {}
 
-  async execute({ request, response, householdId, session }: HttpContext) {
+  async execute({ request, response, householdId, session, params }: HttpContext) {
     const item = await request.validateUsing(RestoreShoppingItemController.validator)
     const result = await this.restoreShoppingItem.execute({
       householdId,
@@ -34,6 +34,6 @@ export default class RestoreShoppingItemController {
       session.flash('error', shoppingErrorMessages[result.error.type])
     }
 
-    return response.redirect().toRoute('shopping.index')
+    return response.redirect().toRoute('shopping.index', { household: params.household })
   }
 }

@@ -23,7 +23,7 @@ export default class StartCookingSessionController {
 
     if (!result.ok) {
       session.flash('error', cookingErrorMessages[result.error.type])
-      return response.redirect().toRoute('recipes.index')
+      return response.redirect().toRoute('recipes.index', { household: params.household })
     }
 
     session.flash('event', { name: 'cooking-start' })

@@ -1,5 +1,6 @@
 import mail from '@adonisjs/mail/services/main'
 import { test } from '@japa/runner'
+import { householdPath } from '#tests/helpers/households'
 import { authorize } from '#tests/helpers/oauth'
 import { addRecipe, BREAD, storedRecipes } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
@@ -133,7 +134,7 @@ test.group('MCP', (group) => {
     const bob = await createUser('bob@example.com')
     const token = await issueToken(client, ada)
     await client
-      .post('/inventory')
+      .post(`${await householdPath(bob)}/inventory`)
       .loginAs(bob)
       .withCsrfToken()
       .form({

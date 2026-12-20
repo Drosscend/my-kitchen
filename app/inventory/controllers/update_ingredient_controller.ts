@@ -33,6 +33,6 @@ export default class UpdateIngredientController {
       session.flash('listed', { id, name, isAdded: true })
     }
 
-    return response.redirect().toRoute('inventory.index')
+    return response.redirect().toRoute('inventory.index', { household: params.household })
   }
 }

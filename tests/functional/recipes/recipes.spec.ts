@@ -1,5 +1,6 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
+import { householdPath } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { addRecipe, BREAD, storedRecipes } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
@@ -22,9 +23,18 @@ test.group('Recipes', (group) => {
     const bob = await createUser('bob@example.com')
     const recipe = await addRecipe(ada, BREAD)
 
-    const library = await client.get('/recipes').loginAs(ada).withInertia()
-    const page = await client.get(`/recipes/${recipe.id}`).loginAs(ada).withInertia()
-    const foreign = await client.get(`/recipes/${recipe.id}`).loginAs(bob).withInertia()
+    const library = await client
+      .get(`${await householdPath(ada)}/recipes`)
+      .loginAs(ada)
+      .withInertia()
+    const page = await client
+      .get(`${await householdPath(ada)}/recipes/${recipe.id}`)
+      .loginAs(ada)
+      .withInertia()
+    const foreign = await client
+      .get(`${await householdPath(bob)}/recipes/${recipe.id}`)
+      .loginAs(bob)
+      .withInertia()
 
     library.assertInertiaComponent('recipes/index')
     library.assertInertiaPropsContains({
@@ -55,12 +65,12 @@ test.group('Recipes', (group) => {
     const recipe = await addRecipe(ada, BREAD)
 
     const foreign = await client
-      .delete(`/recipes/${recipe.id}`)
+      .delete(`${await householdPath(bob)}/recipes/${recipe.id}`)
       .loginAs(bob)
       .withCsrfToken()
       .redirects(0)
     const own = await client
-      .delete(`/recipes/${recipe.id}`)
+      .delete(`${await householdPath(ada)}/recipes/${recipe.id}`)
       .loginAs(ada)
       .withCsrfToken()
       .redirects(0)
@@ -72,9 +82,12 @@ test.group('Recipes', (group) => {
   test('creates a recipe from the editor', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
 
-    const form = await client.get('/recipes/new').loginAs(ada).withInertia()
+    const form = await client
+      .get(`${await householdPath(ada)}/recipes/new`)
+      .loginAs(ada)
+      .withInertia()
     const response = await client
-      .post('/recipes')
+      .post(`${await householdPath(ada)}/recipes`)
       .loginAs(ada)
       .withCsrfToken()
       .json(SOUP)
@@ -82,7 +95,7 @@ test.group('Recipes', (group) => {
 
     form.assertInertiaComponent('recipes/create')
     const [recipe] = await storedRecipes(ada)
-    assertRedirectedTo(response, `/recipes/${recipe.id}`)
+    assertRedirectedTo(response, `${await householdPath(ada)}/recipes/${recipe.id}`)
     response.assertFlashMessage('success', 'Recette enregistrée')
     response.assertFlashMessage('event', { name: 'recipe-create' })
     const steps = await db
@@ -97,14 +110,14 @@ test.group('Recipes', (group) => {
     const ada = await createUser('ada@example.com')
 
     const response = await client
-      .post('/recipes')
+      .post(`${await householdPath(ada)}/recipes`)
       .loginAs(ada)
       .withCsrfToken()
-      .header('referer', '/recipes/new')
+      .header('referer', `${await householdPath(ada)}/recipes/new`)
       .json({ ...SOUP, title: ' ' })
       .redirects(0)
 
-    assertRedirectedTo(response, '/recipes/new')
+    assertRedirectedTo(response, `${await householdPath(ada)}/recipes/new`)
     assert.lengthOf(await storedRecipes(ada), 0)
   })
 
@@ -113,16 +126,22 @@ test.group('Recipes', (group) => {
     const bob = await createUser('bob@example.com')
     const recipe = await addRecipe(ada, BREAD)
 
-    const form = await client.get(`/recipes/${recipe.id}/edit`).loginAs(ada).withInertia()
-    const foreignForm = await client.get(`/recipes/${recipe.id}/edit`).loginAs(bob).withInertia()
+    const form = await client
+      .get(`${await householdPath(ada)}/recipes/${recipe.id}/edit`)
+      .loginAs(ada)
+      .withInertia()
+    const foreignForm = await client
+      .get(`${await householdPath(bob)}/recipes/${recipe.id}/edit`)
+      .loginAs(bob)
+      .withInertia()
     const foreign = await client
-      .put(`/recipes/${recipe.id}`)
+      .put(`${await householdPath(bob)}/recipes/${recipe.id}`)
       .loginAs(bob)
       .withCsrfToken()
       .json(SOUP)
       .redirects(0)
     const own = await client
-      .put(`/recipes/${recipe.id}`)
+      .put(`${await householdPath(ada)}/recipes/${recipe.id}`)
       .loginAs(ada)
       .withCsrfToken()
       .json(SOUP)
@@ -132,7 +151,7 @@ test.group('Recipes', (group) => {
     form.assertInertiaPropsContains({ recipe: { title: 'Pain maison' } })
     foreignForm.assertStatus(404)
     foreign.assertFlashMessage('error', 'Recette introuvable')
-    assertRedirectedTo(own, `/recipes/${recipe.id}`)
+    assertRedirectedTo(own, `${await householdPath(ada)}/recipes/${recipe.id}`)
     const stored = await db
       .selectFrom('recipes')
       .select(['title', 'notes'])

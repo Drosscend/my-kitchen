@@ -6,3 +6,11 @@ export async function ownHousehold(user: User) {
   const query = await app.container.make(OwnHouseholdQuery)
   return query.execute(user.getIdentifier())
 }
+
+/**
+ * Where the pages of a user's own household live, such as
+ * `${await householdPath(user)}/inventory`.
+ */
+export async function householdPath(user: User) {
+  return `/households/${(await ownHousehold(user)).toString()}`
+}

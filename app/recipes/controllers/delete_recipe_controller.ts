@@ -19,6 +19,6 @@ export default class DeleteRecipeController {
       session.flash('success', 'Recette supprimée')
     }
 
-    return response.redirect().toRoute('recipes.index')
+    return response.redirect().toRoute('recipes.index', { household: params.household })
   }
 }

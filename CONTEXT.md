@@ -18,7 +18,9 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Household** ("Foyer"): the people who share a kitchen, with its pantry, shopping list and recipes. Every account has one of its own from its sign-up, named after its first name.
 
-**Own household**: the one an account opened at sign-up, which the pages and the assistant work on until the address carries the household.
+**Own household**: the one an account opened at sign-up, which the assistant works on until it covers every household.
+
+**Remembered household**: the household a device opened last, where the short address of a section (`/inventory`, `/shopping`, `/recipes`) and the account page lead; the own household when the device remembers none.
 
 **Member**: a user who belongs to a household. A person may belong to several.
 

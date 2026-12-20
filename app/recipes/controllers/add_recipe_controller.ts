@@ -8,7 +8,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 export default class AddRecipeController {
   constructor(private readonly addRecipe: AddRecipe) {}
 
-  async execute({ request, response, session, householdId }: HttpContext) {
+  async execute({ request, response, session, householdId, params }: HttpContext) {
     const content = await request.validateUsing(recipeValidator)
     const result = await this.addRecipe.execute({
       householdId,
@@ -22,6 +22,8 @@ export default class AddRecipeController {
 
     session.flash('success', 'Recette enregistrée')
     session.flash('event', { name: 'recipe-create' })
-    return response.redirect().toRoute('recipes.show', { id: result.value.id })
+    return response
+      .redirect()
+      .toRoute('recipes.show', { household: params.household, id: result.value.id })
   }
 }

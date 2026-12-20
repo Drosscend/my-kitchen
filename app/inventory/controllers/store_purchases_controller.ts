@@ -22,13 +22,13 @@ export default class StorePurchasesController {
 
   constructor(private readonly storePurchases: StorePurchases) {}
 
-  async execute({ request, response, householdId, session }: HttpContext) {
+  async execute({ request, response, householdId, session, params }: HttpContext) {
     const { purchases, discarded } = await request.validateUsing(StorePurchasesController.validator)
     const result = await this.storePurchases.execute({ householdId, purchases, discarded })
 
     if (!result.ok) {
       session.flash('error', shoppingErrorMessages[result.error.type])
-      return response.redirect().toRoute('shopping.index')
+      return response.redirect().toRoute('shopping.index', { household: params.household })
     }
 
     if (result.value.length > 0) {
@@ -41,6 +41,6 @@ export default class StorePurchasesController {
       session.flash('event', { name: 'purchases-store', data: { count: result.value.length } })
     }
 
-    return response.redirect().toRoute('shopping.index')
+    return response.redirect().toRoute('shopping.index', { household: params.household })
   }
 }

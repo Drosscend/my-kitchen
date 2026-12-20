@@ -12,6 +12,7 @@ import { client } from '~/client'
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Button } from '~/components/ui/button'
 import { DialogClose, DialogHeader, DialogTitle } from '~/components/ui/dialog'
+import { useHousehold } from '~/households/use_household'
 import { type Swatch } from '~/swatch'
 import { trackEvent } from '~/track_event'
 
@@ -57,6 +58,7 @@ interface WelcomeDialogProps {
 }
 
 export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogProps) {
+  const household = useHousehold()
   const [open, setOpen] = useState(defaultOpen)
 
   function close() {
@@ -96,7 +98,7 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
             swatch="cornflower"
             title="Faire ta liste de courses"
             text="Tes achats remplissent l'inventaire."
-            link={<Link route="shopping.index" />}
+            link={<Link route="shopping.index" routeParams={{ household: household.id }} />}
             onClick={() => start('shopping')}
           />
           <Starter
@@ -104,7 +106,7 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
             swatch="tomato"
             title="Ajouter une recette"
             text="Chaque étape affiche ses quantités."
-            link={<Link route="recipes.create" />}
+            link={<Link route="recipes.create" routeParams={{ household: household.id }} />}
             onClick={() => start('recipe')}
           />
           <Starter

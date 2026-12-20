@@ -12,6 +12,7 @@ import { plural } from '#utils/text'
 import { Button } from '~/components/ui/button'
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group'
+import { useHousehold } from '~/households/use_household'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import { formatDuration, formatSince } from '~/recipes/format'
 import { type RecipeSummary } from '~/recipes/types'
@@ -32,6 +33,7 @@ function magnetFor(id: string) {
 }
 
 function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch }) {
+  const household = useHousehold()
   return (
     <li
       data-swatch={magnet}
@@ -41,7 +43,7 @@ function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch 
       <div className="flex flex-col gap-1.5 px-4 pt-5 pb-3">
         <Link
           route="recipes.show"
-          routeParams={{ id: recipe.id }}
+          routeParams={{ household: household.id, id: recipe.id }}
           className="text-xl leading-tight font-extrabold tracking-tight text-balance font-stretch-80% after:absolute after:inset-0 after:rounded-[inherit]"
         >
           {recipe.title}
@@ -76,6 +78,7 @@ function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch 
 }
 
 export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
+  const household = useHousehold()
   const { search, setSearch, sort, setSort, filtered } = useRecipeFilter(recipes)
 
   if (recipes.length === 0) {
@@ -88,7 +91,10 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
           <EmptyTitle>Aucune recette</EmptyTitle>
         </EmptyHeader>
         <EmptyContent>
-          <Button nativeButton={false} render={<Link route="recipes.create" />}>
+          <Button
+            nativeButton={false}
+            render={<Link route="recipes.create" routeParams={{ household: household.id }} />}
+          >
             <PlusIcon data-icon="inline-start" />
             Créer une recette
           </Button>

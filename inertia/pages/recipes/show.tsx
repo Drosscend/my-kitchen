@@ -4,6 +4,7 @@ import { ArrowLeftIcon, PencilIcon, Trash2Icon } from 'lucide-react'
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog'
 import { Page } from '~/components/page'
 import { Button } from '~/components/ui/button'
+import { useHousehold } from '~/households/use_household'
 import { RecipeDetail } from '~/recipes/recipe_detail'
 import { type Recipe } from '~/recipes/types'
 import { type RecipeShoppingIngredient } from '~/shopping/types'
@@ -12,13 +13,16 @@ import { type InertiaProps } from '~/types'
 type PageProps = InertiaProps<{ recipe: Recipe; shopping: RecipeShoppingIngredient[] }>
 
 function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
+  const household = useHousehold()
   const router = useRouter()
 
   return (
     <ConfirmDeleteDialog
       title="Supprimer la recette ?"
       description={`« ${title} » disparaît définitivement de la bibliothèque.`}
-      onConfirm={() => router.visit({ route: 'recipes.destroy', routeParams: { id } })}
+      onConfirm={() =>
+        router.visit({ route: 'recipes.destroy', routeParams: { household: household.id, id } })
+      }
       trigger={
         <Button variant="ghost" size="icon" aria-label={`Supprimer ${title}`}>
           <Trash2Icon className="text-muted-foreground" />
@@ -29,6 +33,7 @@ function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
 }
 
 export default function ShowRecipe({ recipe, shopping }: PageProps) {
+  const household = useHousehold()
   return (
     <>
       <Head title={recipe.title} />
@@ -38,7 +43,7 @@ export default function ShowRecipe({ recipe, shopping }: PageProps) {
             variant="ghost"
             nativeButton={false}
             className="-ml-2.5 text-muted-foreground"
-            render={<Link route="recipes.index" />}
+            render={<Link route="recipes.index" routeParams={{ household: household.id }} />}
           >
             <ArrowLeftIcon data-icon="inline-start" />
             Recettes
@@ -47,7 +52,12 @@ export default function ShowRecipe({ recipe, shopping }: PageProps) {
             <Button
               variant="outline"
               nativeButton={false}
-              render={<Link route="recipes.edit" routeParams={{ id: recipe.id }} />}
+              render={
+                <Link
+                  route="recipes.edit"
+                  routeParams={{ household: household.id, id: recipe.id }}
+                />
+              }
             >
               <PencilIcon data-icon="inline-start" />
               Modifier

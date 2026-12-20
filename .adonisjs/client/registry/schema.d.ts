@@ -8,13 +8,26 @@ import type { routes } from './index.ts'
 export type ParamValue = string | number | bigint | boolean
 
 export interface Registry {
-  'inventory.index': {
+  'households.section': {
     methods: ["GET","HEAD"]
-    pattern: '/inventory'
+    pattern: '/:section'
     types: {
       body: {}
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { section: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/open_section_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/open_section_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/open_section_controller').default['execute']>>>
+    }
+  }
+  'inventory.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/households/:household/inventory'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/inventory_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/inventory_controller').default['render']>>>
@@ -23,11 +36,11 @@ export interface Registry {
   }
   'inventory.store': {
     methods: ["POST"]
-    pattern: '/inventory'
+    pattern: '/households/:household/inventory'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/add_ingredient_controller').default)['validator']>>
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/add_ingredient_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_ingredient_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_ingredient_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -36,11 +49,11 @@ export interface Registry {
   }
   'inventory.markdown': {
     methods: ["GET","HEAD"]
-    pattern: '/inventory/markdown'
+    pattern: '/households/:household/inventory/markdown'
     types: {
       body: {}
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/inventory_markdown_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/inventory_markdown_controller').default['execute']>>>
@@ -49,11 +62,11 @@ export interface Registry {
   }
   'inventory.update': {
     methods: ["PATCH"]
-    pattern: '/inventory/:id'
+    pattern: '/households/:household/inventory/:id'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/update_ingredient_controller').default)['validator']>>
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/update_ingredient_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_ingredient_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_ingredient_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -62,11 +75,11 @@ export interface Registry {
   }
   'inventory.adjust': {
     methods: ["POST"]
-    pattern: '/inventory/:id/adjust'
+    pattern: '/households/:household/inventory/:id/adjust'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/adjust_ingredient_quantity_controller').default)['validator']>>
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/adjust_ingredient_quantity_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/adjust_ingredient_quantity_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/adjust_ingredient_quantity_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -75,11 +88,11 @@ export interface Registry {
   }
   'inventory.destroy': {
     methods: ["DELETE"]
-    pattern: '/inventory/:id'
+    pattern: '/households/:household/inventory/:id'
     types: {
       body: {}
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_ingredient_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_ingredient_controller').default['execute']>>>
@@ -88,11 +101,11 @@ export interface Registry {
   }
   'inventory.batches.store': {
     methods: ["POST"]
-    pattern: '/inventory/:id/batches'
+    pattern: '/households/:household/inventory/:id/batches'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/add_ingredient_batch_controller').default)['validator']>>
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/add_ingredient_batch_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_ingredient_batch_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_ingredient_batch_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -101,11 +114,11 @@ export interface Registry {
   }
   'inventory.batches.update': {
     methods: ["PATCH"]
-    pattern: '/inventory/:id/batches/:batchId'
+    pattern: '/households/:household/inventory/:id/batches/:batchId'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/update_ingredient_batch_controller').default)['validator']>>
-      paramsTuple: [ParamValue, ParamValue]
-      params: { id: ParamValue; batchId: ParamValue }
+      paramsTuple: [ParamValue, ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue; batchId: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/update_ingredient_batch_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_ingredient_batch_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_ingredient_batch_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -114,24 +127,24 @@ export interface Registry {
   }
   'inventory.batches.destroy': {
     methods: ["DELETE"]
-    pattern: '/inventory/:id/batches/:batchId'
+    pattern: '/households/:household/inventory/:id/batches/:batchId'
     types: {
       body: {}
-      paramsTuple: [ParamValue, ParamValue]
-      params: { id: ParamValue; batchId: ParamValue }
+      paramsTuple: [ParamValue, ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue; batchId: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_ingredient_batch_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_ingredient_batch_controller').default['execute']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_ingredient_batch_controller').default['execute']>>>
     }
   }
-  'account.expiry_warnings.update': {
+  'expiry_warnings.update': {
     methods: ["PUT"]
-    pattern: '/account/expiry-warnings'
+    pattern: '/households/:household/expiry-warnings'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/update_expiry_warnings_controller').default)['validator']>>
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/update_expiry_warnings_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_expiry_warnings_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_expiry_warnings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -140,11 +153,11 @@ export interface Registry {
   }
   'shopping.index': {
     methods: ["GET","HEAD"]
-    pattern: '/shopping'
+    pattern: '/households/:household/shopping'
     types: {
       body: {}
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/shopping_list_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/shopping_list_controller').default['render']>>>
@@ -153,11 +166,11 @@ export interface Registry {
   }
   'shopping.store': {
     methods: ["POST"]
-    pattern: '/shopping'
+    pattern: '/households/:household/shopping'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/add_shopping_item_controller').default)['validator']>>
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/add_shopping_item_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -166,11 +179,11 @@ export interface Registry {
   }
   'shopping.purchases.store': {
     methods: ["POST"]
-    pattern: '/shopping/purchases'
+    pattern: '/households/:household/shopping/purchases'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/store_purchases_controller').default)['validator']>>
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/store_purchases_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/store_purchases_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/store_purchases_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -179,11 +192,11 @@ export interface Registry {
   }
   'shopping.restore': {
     methods: ["POST"]
-    pattern: '/shopping/restore'
+    pattern: '/households/:household/shopping/restore'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/restore_shopping_item_controller').default)['validator']>>
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/restore_shopping_item_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/restore_shopping_item_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/restore_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -192,11 +205,11 @@ export interface Registry {
   }
   'shopping.update': {
     methods: ["PATCH"]
-    pattern: '/shopping/:id'
+    pattern: '/households/:household/shopping/:id'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/update_shopping_item_controller').default)['validator']>>
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/update_shopping_item_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_shopping_item_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -205,11 +218,11 @@ export interface Registry {
   }
   'shopping.destroy': {
     methods: ["DELETE"]
-    pattern: '/shopping/:id'
+    pattern: '/households/:household/shopping/:id'
     types: {
       body: {}
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_shopping_item_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_shopping_item_controller').default['execute']>>>
@@ -218,11 +231,11 @@ export interface Registry {
   }
   'recipes.index': {
     methods: ["GET","HEAD"]
-    pattern: '/recipes'
+    pattern: '/households/:household/recipes'
     types: {
       body: {}
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/recipe_library_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/recipe_library_controller').default['render']>>>
@@ -231,11 +244,11 @@ export interface Registry {
   }
   'recipes.create': {
     methods: ["GET","HEAD"]
-    pattern: '/recipes/new'
+    pattern: '/households/:household/recipes/new'
     types: {
       body: {}
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/new_recipe_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/new_recipe_controller').default['render']>>>
@@ -244,11 +257,11 @@ export interface Registry {
   }
   'recipes.store': {
     methods: ["POST"]
-    pattern: '/recipes'
+    pattern: '/households/:household/recipes'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/recipes/validators').recipeValidator)>>
-      paramsTuple: []
-      params: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/recipes/validators').recipeValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -257,11 +270,11 @@ export interface Registry {
   }
   'recipes.show': {
     methods: ["GET","HEAD"]
-    pattern: '/recipes/:id'
+    pattern: '/households/:household/recipes/:id'
     types: {
       body: {}
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/recipe_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/recipe_controller').default['render']>>>
@@ -270,11 +283,11 @@ export interface Registry {
   }
   'recipes.edit': {
     methods: ["GET","HEAD"]
-    pattern: '/recipes/:id/edit'
+    pattern: '/households/:household/recipes/:id/edit'
     types: {
       body: {}
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/edit_recipe_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/edit_recipe_controller').default['render']>>>
@@ -283,11 +296,11 @@ export interface Registry {
   }
   'recipes.update': {
     methods: ["PUT"]
-    pattern: '/recipes/:id'
+    pattern: '/households/:household/recipes/:id'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/recipes/validators').recipeValidator)>>
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/recipes/validators').recipeValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/update_recipe_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/update_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -296,11 +309,11 @@ export interface Registry {
   }
   'recipes.destroy': {
     methods: ["DELETE"]
-    pattern: '/recipes/:id'
+    pattern: '/households/:household/recipes/:id'
     types: {
       body: {}
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/delete_recipe_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/delete_recipe_controller').default['execute']>>>
@@ -309,11 +322,11 @@ export interface Registry {
   }
   'recipes.shopping.store': {
     methods: ["POST"]
-    pattern: '/recipes/:id/shopping'
+    pattern: '/households/:household/recipes/:id/shopping'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default)['validator']>>
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -855,11 +868,11 @@ export interface Registry {
   }
   'cooking.start': {
     methods: ["POST"]
-    pattern: '/recipes/:id/cook'
+    pattern: '/households/:household/recipes/:id/cook'
     types: {
       body: ExtractBody<InferInput<(typeof import('#app/cooking/controllers/start_cooking_session_controller').default)['validator']>>
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
       query: ExtractQuery<InferInput<(typeof import('#app/cooking/controllers/start_cooking_session_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/cooking/controllers/start_cooking_session_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/cooking/controllers/start_cooking_session_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }

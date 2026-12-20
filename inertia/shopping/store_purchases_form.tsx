@@ -6,6 +6,7 @@ import { plural } from '#utils/text'
 import { Button } from '~/components/ui/button'
 import { FieldError } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
+import { useHousehold } from '~/households/use_household'
 import { defaultState, type Catalog } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import { ExpiryChoice } from '~/inventory/expiry_choice'
@@ -153,6 +154,7 @@ interface StorePurchasesFormProps {
  * next one. What is unticked leaves the list without reaching the pantry.
  */
 export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFormProps) {
+  const household = useHousehold()
   const [purchases, setPurchases] = useState<Purchase[]>(() =>
     items
       .toSorted((a, b) => Number(b.state === 'fresh') - Number(a.state === 'fresh'))
@@ -203,6 +205,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
   return (
     <Form
       route="shopping.purchases.store"
+      routeParams={{ household: household.id }}
       options={{ preserveScroll: true, preserveState: true }}
       transform={() => ({
         purchases: kept.map(({ item, quantity, unit, category, expiresOn }) => ({

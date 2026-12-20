@@ -13,7 +13,7 @@ export function ErrorPage({ status, title }: ErrorPageProps) {
         {status}
       </p>
       <h1 className="mt-4 text-lg font-medium">{title}</h1>
-      <Button className="mt-8" nativeButton={false} render={<Link route="inventory.index" />}>
+      <Button className="mt-8" nativeButton={false} render={<Link route="home" />}>
         Retour à l'accueil
       </Button>
     </main>

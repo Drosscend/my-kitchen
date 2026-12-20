@@ -13,49 +13,62 @@ import { toast } from 'sonner'
 import { client } from '~/client'
 import { Button } from '~/components/ui/button'
 import { Toaster } from '~/components/ui/sonner'
+import { HouseholdSwitcher } from '~/households/household_switcher'
 import { type Swatch } from '~/swatch'
 import { trackEvent } from '~/track_event'
 
 const SECTIONS: {
-  route: 'inventory.index' | 'shopping.index' | 'recipes.index' | 'account.show'
+  section: 'inventory' | 'shopping' | 'recipes' | 'account'
   label: string
   icon: LucideIcon
   swatch: Swatch
 }[] = [
   {
-    route: 'inventory.index',
+    section: 'inventory',
     label: 'Inventaire',
     icon: ShelvingUnitIcon,
     swatch: 'mustard',
   },
   {
-    route: 'shopping.index',
+    section: 'shopping',
     label: 'Courses',
     icon: ShoppingBasketIcon,
     swatch: 'cornflower',
   },
   {
-    route: 'recipes.index',
+    section: 'recipes',
     label: 'Recettes',
     icon: BookOpenIcon,
     swatch: 'tomato',
   },
   {
-    route: 'account.show',
+    section: 'account',
     label: 'Compte',
     icon: CircleUserRoundIcon,
     swatch: 'sage',
   },
 ]
 
-function isActive(url: string, route: (typeof SECTIONS)[number]['route']) {
-  return url.startsWith(client.urlFor(route))
+/**
+ * A section of the kitchen opens in the household on screen, else in the
+ * one the device remembers.
+ */
+function sectionUrl(section: (typeof SECTIONS)[number]['section'], household?: { id: string }) {
+  if (section === 'account') {
+    return client.urlFor('account.show')
+  }
+
+  return household
+    ? client.urlFor(`${section}.index`, { household: household.id })
+    : client.urlFor('households.section', { section })
 }
 
 export default function Layout({ children }: { children: ReactElement }) {
   const { url, flash, props } = usePage()
   const router = useRouter()
-  const isOnShoppingList = isActive(url, 'shopping.index')
+  const { household } = props
+  const hasSwitcher = (props.households?.length ?? 0) > 1
+  const isOnShoppingList = url.startsWith(sectionUrl('shopping', household))
 
   useEffect(() => {
     toast.dismiss()
@@ -70,7 +83,7 @@ export default function Layout({ children }: { children: ReactElement }) {
       toast.success(flash.success)
     }
 
-    if (flash.listed && !isOnShoppingList) {
+    if (flash.listed && household && !isOnShoppingList) {
       const { id, name, isAdded } = flash.listed
       toast.success(`${name} : ${isAdded ? 'ajouté aux courses' : 'déjà dans les courses'}`, {
         duration: 6000,
@@ -78,14 +91,14 @@ export default function Layout({ children }: { children: ReactElement }) {
           label: 'Annuler',
           onClick: () =>
             router.delete(
-              { route: 'shopping.destroy', routeParams: { id } },
+              { route: 'shopping.destroy', routeParams: { household: household.id, id } },
               { preserveScroll: true, preserveState: true }
             ),
         },
       })
     }
 
-    if (flash.unlisted && isOnShoppingList) {
+    if (flash.unlisted && household && isOnShoppingList) {
       const removed = flash.unlisted
       toast(`${removed.name} : retiré des courses`, {
         duration: 6000,
@@ -93,7 +106,7 @@ export default function Layout({ children }: { children: ReactElement }) {
           label: 'Annuler',
           onClick: () =>
             router.visit(
-              { route: 'shopping.restore' },
+              { route: 'shopping.restore', routeParams: { household: household.id } },
               { data: removed, preserveScroll: true, preserveState: true }
             ),
         },
@@ -103,29 +116,38 @@ export default function Layout({ children }: { children: ReactElement }) {
     if (flash.event) {
       trackEvent(flash.event.name, flash.event.data)
     }
-  }, [flash, isOnShoppingList, router])
+  }, [flash, household, isOnShoppingList, router])
 
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b bg-card pt-[env(safe-area-inset-top)]">
         <div className="page-width flex h-14 items-center justify-between gap-3 sm:gap-6 md:h-15">
-          <Link
-            route="home"
-            className="flex shrink-0 items-center gap-2.5 text-lg font-extrabold tracking-tight font-stretch-[88%]"
-          >
-            <img src="/logo.svg" alt="" className="size-8" />
-            Mon Garde-Manger
-          </Link>
+          <div className="flex min-w-0 items-center gap-3">
+            <Link
+              route="home"
+              className="flex shrink-0 items-center gap-2.5 text-lg font-extrabold tracking-tight font-stretch-[88%]"
+            >
+              <img src="/logo.svg" alt="" className="size-8" />
+              <span
+                className="max-sm:data-switcher:sr-only"
+                data-switcher={hasSwitcher ? '' : undefined}
+              >
+                Mon Garde-Manger
+              </span>
+            </Link>
+            <HouseholdSwitcher />
+          </div>
 
           {props.user ? (
             <nav aria-label="Navigation" className="hidden gap-1 self-end md:flex">
-              {SECTIONS.map(({ route, label, swatch }) => {
-                const isCurrent = isActive(url, route)
+              {SECTIONS.map(({ section, label, swatch }) => {
+                const href = sectionUrl(section, household)
+                const isCurrent = url.startsWith(href)
 
                 return (
                   <Link
-                    key={route}
-                    route={route}
+                    key={section}
+                    href={href}
                     aria-current={isCurrent ? 'page' : undefined}
                     data-swatch={swatch}
                     className={cn(
@@ -214,13 +236,14 @@ export default function Layout({ children }: { children: ReactElement }) {
           aria-label="Navigation"
           className="fixed inset-x-0 bottom-0 isolate z-40 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
         >
-          {SECTIONS.map(({ route, label, icon: Icon, swatch }) => {
-            const isCurrent = isActive(url, route)
+          {SECTIONS.map(({ section, label, icon: Icon, swatch }) => {
+            const href = sectionUrl(section, household)
+            const isCurrent = url.startsWith(href)
 
             return (
               <Link
-                key={route}
-                route={route}
+                key={section}
+                href={href}
                 aria-current={isCurrent ? 'page' : undefined}
                 data-swatch={swatch}
                 className={cn(

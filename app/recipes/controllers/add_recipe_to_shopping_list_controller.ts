@@ -32,15 +32,19 @@ export default class AddRecipeToShoppingListController {
             : 'Tout est déjà dans la liste de courses'
       )
       session.flash('event', { name: 'recipe-shopping-add', data: { count } })
-      return response.redirect().toRoute('recipes.show', { id: params.id })
+      return response
+        .redirect()
+        .toRoute('recipes.show', { household: params.household, id: params.id })
     }
 
     if (result.error.type === 'recipe_not_found') {
       session.flash('error', recipeErrorMessages.recipe_not_found)
-      return response.redirect().toRoute('recipes.index')
+      return response.redirect().toRoute('recipes.index', { household: params.household })
     }
 
     session.flash('error', shoppingErrorMessages[result.error.type])
-    return response.redirect().toRoute('recipes.show', { id: params.id })
+    return response
+      .redirect()
+      .toRoute('recipes.show', { household: params.household, id: params.id })
   }
 }

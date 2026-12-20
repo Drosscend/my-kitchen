@@ -17,6 +17,6 @@ export default class RemoveIngredientController {
       session.flash('error', ingredientErrorMessages[result.error.type])
     }
 
-    return response.redirect().toRoute('inventory.index')
+    return response.redirect().toRoute('inventory.index', { household: params.household })
   }
 }

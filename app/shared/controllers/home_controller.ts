@@ -8,7 +8,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 export default class HomeController {
   render({ auth, inertia, response }: HttpContext) {
     if (auth.user) {
-      return response.redirect().toRoute('inventory.index')
+      return response.redirect().toRoute('households.section', { section: 'inventory' })
     }
 
     return inertia.render('home', {
