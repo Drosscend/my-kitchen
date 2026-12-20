@@ -16,7 +16,7 @@ const RANKS = new Map([
 ]);
 
 function capabilityOf(path: string) {
-	return path.match(/(?:^|\/)src\/([a-z_]+)\//)?.[1];
+	return path.replaceAll('\\', '/').match(/(?:^|\/)src\/([a-z_]+)\//)?.[1];
 }
 
 export const capabilityDependencyOrderRule = defineRule({
