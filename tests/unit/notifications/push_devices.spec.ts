@@ -1,11 +1,16 @@
+import { createECDH, randomBytes } from 'node:crypto'
+import { once } from 'node:events'
+import { createServer, type AddressInfo, type Socket } from 'node:net'
 import app from '@adonisjs/core/services/app'
 import { test } from '@japa/runner'
+import { generateVAPIDKeys } from 'web-push'
 import { AddPushDevice } from '#notifications/actions/add_push_device'
 import { NotifyDevices } from '#notifications/actions/notify_devices'
 import { RemovePushDevice } from '#notifications/actions/remove_push_device'
 import { SendTestPush } from '#notifications/actions/send_test_push'
 import { UpdateNotificationSettings } from '#notifications/actions/update_notification_settings'
 import { deviceLabel } from '#notifications/domain/device_label'
+import { PushSender } from '#notifications/services/push_sender'
 import { db } from '#shared/services/db'
 import { fakePushSender, restorePushSender } from '#tests/helpers/push'
 import { resetState } from '#tests/helpers/state'
@@ -105,6 +110,49 @@ test.group('Push devices', (group) => {
     assert.deepEqual(
       (await storedDevices()).map((device) => device.endpoint),
       ['https://push.example/one']
+    )
+  })
+
+  test('reaches the other devices when a push service fails', async ({ assert }) => {
+    const sender = fakePushSender()
+    const ada = await createUser('ada@example.com')
+    await addDevice(ada, 'https://push.example/one')
+    await addDevice(ada, 'https://push.example/two')
+    sender.failing.add('https://push.example/one')
+
+    assert.equal(await notify(ada, 'security'), 1)
+    assert.lengthOf(sender.sent, 2)
+    assert.lengthOf(await storedDevices(), 2)
+  })
+
+  test('gives up on a push service that never answers', async ({ assert, cleanup }) => {
+    const connections = new Set<Socket>()
+    const silentService = createServer((socket) => connections.add(socket))
+    await once(silentService.listen(0, '127.0.0.1'), 'listening')
+    cleanup(() => {
+      connections.forEach((socket) => socket.destroy())
+      silentService.close()
+    })
+    const device = createECDH('prime256v1')
+    device.generateKeys()
+    // SAFETY: A server listening on a TCP port has an address with a port.
+    const { port } = silentService.address() as AddressInfo
+    const sender = new PushSender(
+      { ...generateVAPIDKeys(), subject: 'mailto:ada@example.com' },
+      100
+    )
+
+    await assert.rejects(
+      () =>
+        sender.send(
+          {
+            endpoint: `https://127.0.0.1:${port}/push`,
+            p256dh: device.getPublicKey('base64url'),
+            auth: randomBytes(16).toString('base64url'),
+          },
+          { title: 'Titre', body: 'Texte', url: '/account' }
+        ),
+      /did not answer/
     )
   })
 

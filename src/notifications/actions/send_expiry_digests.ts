@@ -50,7 +50,8 @@ function inventoryPath(pantries: HouseholdExpiryAlerts[]) {
 /**
  * Mails and pushes each recipient the batches of the households they follow that
  * entered their warning window or passed their date since the previous digest, then
- * remembers them.
+ * remembers them. A recipient that fails is logged and counted, the next ones still
+ * get theirs.
  */
 @inject()
 export class SendExpiryDigests {
@@ -70,46 +71,46 @@ export class SendExpiryDigests {
     const pantries = new Map<string, ExpiryAlert[]>()
 
     for (const recipient of await this.recipients.execute()) {
-      const notified = await this.notices.findForUser(recipient.userId)
-      const followed = (await this.households.execute(recipient.userId)).filter(
-        (household) => household.isFollowed
-      )
-      const digest: HouseholdExpiryAlerts[] = []
-
-      for (const household of followed) {
-        const key = household.id.toString()
-
-        if (!pantries.has(key)) {
-          pantries.set(key, (await this.inventory.execute(household.id)).flatMap(expiryAlerts))
-        }
-
-        const alerts = (pantries.get(key) ?? []).filter(
-          (alert) => notified.get(alert.batchId) !== noticeKey(alert)
+      try {
+        const notified = await this.notices.findForUser(recipient.userId)
+        const followed = (await this.households.execute(recipient.userId)).filter(
+          (household) => household.isFollowed
         )
+        const digest: HouseholdExpiryAlerts[] = []
 
-        if (alerts.length > 0) {
-          digest.push({ householdId: key, householdName: household.name, alerts })
+        for (const household of followed) {
+          const key = household.id.toString()
+
+          if (!pantries.has(key)) {
+            pantries.set(key, (await this.inventory.execute(household.id)).flatMap(expiryAlerts))
+          }
+
+          const alerts = (pantries.get(key) ?? []).filter(
+            (alert) => notified.get(alert.batchId) !== noticeKey(alert)
+          )
+
+          if (alerts.length > 0) {
+            digest.push({ householdId: key, householdName: household.name, alerts })
+          }
         }
-      }
 
-      const alerts = digest.flatMap((household) => household.alerts)
+        const alerts = digest.flatMap((household) => household.alerts)
 
-      if (alerts.length === 0) {
-        continue
-      }
+        if (alerts.length === 0) {
+          continue
+        }
 
-      const pushed = await this.devices.execute({
-        userId: recipient.userId,
-        alert: 'expiry',
-        message: {
-          title: expiryDigestHeadline(alerts),
-          body: expiryDigestSummary(alerts),
-          url: inventoryPath(digest),
-        },
-      })
+        const pushed = await this.devices.execute({
+          userId: recipient.userId,
+          alert: 'expiry',
+          message: {
+            title: expiryDigestHeadline(alerts),
+            body: expiryDigestSummary(alerts),
+            url: inventoryPath(digest),
+          },
+        })
 
-      if (recipient.expiryMail) {
-        try {
+        if (recipient.expiryMail) {
           await mail.send(
             new ExpiryDigestMail(
               recipient.email,
@@ -118,17 +119,16 @@ export class SendExpiryDigests {
               inventoryPath(digest)
             )
           )
-        } catch (error) {
-          logger.error({ err: error, userId: recipient.userId.toString() }, 'expiry digest failed')
-          failed += 1
+        } else if (pushed === 0) {
           continue
         }
-      } else if (pushed === 0) {
-        continue
-      }
 
-      await this.notices.record(recipient.userId, alerts, new Date())
-      sent += 1
+        await this.notices.record(recipient.userId, alerts, new Date())
+        sent += 1
+      } catch (error) {
+        logger.error({ err: error, userId: recipient.userId.toString() }, 'expiry digest failed')
+        failed += 1
+      }
     }
 
     return { sent, failed }

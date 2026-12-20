@@ -4,6 +4,7 @@ import { test } from '@japa/runner'
 import { AddIngredient, type AddIngredientParams } from '#inventory/actions/add_ingredient'
 import { AddPushDevice } from '#notifications/actions/add_push_device'
 import { FollowHouseholdAlerts } from '#notifications/actions/follow_household_alerts'
+import { NotifyDevices, type NotifyDevicesParams } from '#notifications/actions/notify_devices'
 import { SendExpiryDigests } from '#notifications/actions/send_expiry_digests'
 import { UpdateNotificationSettings } from '#notifications/actions/update_notification_settings'
 import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail'
@@ -233,6 +234,29 @@ test.group('SendExpiryDigests', (group) => {
     const toAda = await sentDigest(mailer)
     toAda.assertHtmlIncludes('Yaourts')
     assert.notInclude(String(toAda.nodeMailerMessage.html), 'Crème fraîche')
+  })
+
+  test('carries on with the next recipients after one fails', async ({ assert, cleanup }) => {
+    const mailer = mail.fake()
+    const ada = await createUser('ada@example.com')
+    const grace = await createUser('grace@example.com')
+    await addIngredient(ada, { expiresOn: inDays(-1) })
+    await addIngredient(grace, { expiresOn: inDays(-1) })
+    let calls = 0
+    // SAFETY: The digest only calls `execute`; this focused double implements that contract.
+    const notifyDevices = {
+      execute(_params: NotifyDevicesParams) {
+        calls += 1
+        return calls === 1
+          ? Promise.reject(new Error('The devices are unavailable'))
+          : Promise.resolve(0)
+      },
+    } as NotifyDevices
+    app.container.swap(NotifyDevices, () => notifyDevices)
+    cleanup(() => app.container.restore(NotifyDevices))
+
+    assert.deepEqual(await sendDigests(), { sent: 1, failed: 1 })
+    mailer.mails.assertSentCount(ExpiryDigestMail, 1)
   })
 
   test('tells every member of a household about the same batch', async ({ assert }) => {

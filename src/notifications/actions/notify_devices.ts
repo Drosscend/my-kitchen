@@ -22,10 +22,10 @@ export interface NotifyDevicesParams {
 const COOKING_TTL_SECONDS = 15 * 60
 
 /**
- * Pushes an alert to every device of the user who kept it on. A device
- * that is gone is forgotten; any other failure is logged and skipped, so
- * a push never fails the change that triggered it. Returns the number of
- * devices reached.
+ * Pushes an alert to every device of the user who kept it on, all at
+ * once. A device that is gone is forgotten; any other failure is logged
+ * and skipped, so a push never fails the change that triggered it.
+ * Returns the number of devices reached.
  */
 @inject()
 export class NotifyDevices {
@@ -57,25 +57,26 @@ export class NotifyDevices {
       params.alert === 'cooking' || params.alert === 'householdCooking'
         ? COOKING_TTL_SECONDS
         : undefined
-    const subscriptions = await this.subscriptions.findForUser(params.userId)
-    let reached = 0
+    const subscriptions = (await this.subscriptions.findForUser(params.userId)).filter(
+      (subscription) => subscription.endpoint !== params.exceptEndpoint
+    )
 
-    for (const subscription of subscriptions) {
-      if (subscription.endpoint === params.exceptEndpoint) {
-        continue
-      }
+    const reached = await Promise.all(
+      subscriptions.map(async (subscription) => {
+        try {
+          if ((await this.sender.send(subscription, params.message, ttlSeconds)) === 'gone') {
+            await this.subscriptions.removeById(subscription.id)
+            return false
+          }
 
-      try {
-        if ((await this.sender.send(subscription, params.message, ttlSeconds)) === 'gone') {
-          await this.subscriptions.removeById(subscription.id)
-        } else {
-          reached += 1
+          return true
+        } catch (error) {
+          logger.error({ err: error, subscriptionId: subscription.id }, 'push failed')
+          return false
         }
-      } catch (error) {
-        logger.error({ err: error, subscriptionId: subscription.id }, 'push failed')
-      }
-    }
+      })
+    )
 
-    return reached
+    return reached.filter(Boolean).length
   }
 }
