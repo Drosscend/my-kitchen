@@ -7,6 +7,7 @@ export default class HouseholdAlertsTransformer extends BaseTransformer<Househol
       id: this.resource.id.toString(),
       name: this.resource.name,
       isFollowed: this.resource.isFollowed,
+      isShared: this.resource.isShared,
     }
   }
 }

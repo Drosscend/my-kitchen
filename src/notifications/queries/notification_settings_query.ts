@@ -10,6 +10,10 @@ export interface NotificationSettings {
   expiryPush: boolean
   securityPush: boolean
   cookingPush: boolean
+  /**
+   * The recipes the other members of a household start, off by default.
+   */
+  householdCookingPush: boolean
 }
 
 @inject()
@@ -20,7 +24,13 @@ export class NotificationSettingsQuery {
     const record = await this.transactions
       .currentDatabase()
       .selectFrom('notification_settings')
-      .select(['expiry_mail', 'expiry_push', 'security_push', 'cooking_push'])
+      .select([
+        'expiry_mail',
+        'expiry_push',
+        'security_push',
+        'cooking_push',
+        'household_cooking_push',
+      ])
       .where('user_id', '=', userId.toString())
       .executeTakeFirst()
 
@@ -29,6 +39,7 @@ export class NotificationSettingsQuery {
       expiryPush: record?.expiry_push ?? true,
       securityPush: record?.security_push ?? true,
       cookingPush: record?.cooking_push ?? true,
+      householdCookingPush: record?.household_cooking_push ?? false,
     }
   }
 }

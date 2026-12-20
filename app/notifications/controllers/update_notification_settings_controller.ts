@@ -10,6 +10,7 @@ export default class UpdateNotificationSettingsController {
     expiryPush: vine.boolean().optional(),
     securityPush: vine.boolean().optional(),
     cookingPush: vine.boolean().optional(),
+    householdCookingPush: vine.boolean().optional(),
   })
 
   constructor(private readonly updateNotificationSettings: UpdateNotificationSettings) {}

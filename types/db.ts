@@ -111,6 +111,7 @@ export interface NotificationSettings {
   cooking_push: Generated<boolean>;
   expiry_mail: Generated<boolean>;
   expiry_push: Generated<boolean>;
+  household_cooking_push: Generated<boolean>;
   security_push: Generated<boolean>;
   updated_at: Generated<Timestamp>;
   user_id: string;

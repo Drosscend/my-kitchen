@@ -7,7 +7,7 @@ import type { UserIdentifier } from '#identity/domain/user_identifier'
 
 export interface NotifyDevicesParams {
   userId: UserIdentifier
-  alert: 'expiry' | 'security' | 'cooking'
+  alert: 'expiry' | 'security' | 'cooking' | 'householdCooking'
   message: PushMessage
   /**
    * The device the change comes from, which needs no telling.
@@ -46,13 +46,17 @@ export class NotifyDevices {
       expiry: settings.expiryPush,
       security: settings.securityPush,
       cooking: settings.cookingPush,
+      householdCooking: settings.householdCookingPush,
     }[params.alert]
 
     if (!isOn) {
       return 0
     }
 
-    const ttlSeconds = params.alert === 'cooking' ? COOKING_TTL_SECONDS : undefined
+    const ttlSeconds =
+      params.alert === 'cooking' || params.alert === 'householdCooking'
+        ? COOKING_TTL_SECONDS
+        : undefined
     const subscriptions = await this.subscriptions.findForUser(params.userId)
     let reached = 0
 

@@ -25,7 +25,8 @@ export type StartCookingSessionResult = Result<string, RecipeNotFoundError | Cod
 
 /**
  * Freezes a recipe of the household under a fresh six digit code and
- * announces it to the other devices of whoever started it. Expired
+ * announces it to the other devices of whoever started it and to the
+ * other members. Expired
  * sessions are swept on the way, the table never needs a separate cleanup.
  */
 @inject()
@@ -58,6 +59,7 @@ export class StartCookingSession {
     }
 
     await emitter.emit('cooking:started', {
+      householdId: params.householdId,
       userId: params.userId,
       code,
       recipeTitle: recipe.title,

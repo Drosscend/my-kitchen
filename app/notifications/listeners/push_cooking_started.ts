@@ -1,10 +1,14 @@
 import { inject } from '@adonisjs/core'
 import { NotifyDevices } from '#notifications/actions/notify_devices'
+import { NotifyHouseholdCooking } from '#notifications/actions/notify_household_cooking'
 import type { CookingStarted } from '#cooking/cooking_started'
 
 @inject()
 export default class PushCookingStarted {
-  constructor(private readonly devices: NotifyDevices) {}
+  constructor(
+    private readonly devices: NotifyDevices,
+    private readonly household: NotifyHouseholdCooking
+  ) {}
 
   async handle(started: CookingStarted) {
     await this.devices.execute({
@@ -17,5 +21,6 @@ export default class PushCookingStarted {
         url: `/cook/${started.code}`,
       },
     })
+    await this.household.execute(started)
   }
 }

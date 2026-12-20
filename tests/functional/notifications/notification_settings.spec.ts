@@ -30,7 +30,10 @@ test.group('Notification settings', (group) => {
     const user = await createUser('ada@example.com')
 
     const page = await client.get('/account').loginAs(user).withInertia()
-    page.assertInertiaPropsContains({ notifications: { expiryMail: true } })
+    page.assertInertiaPropsContains({
+      notifications: { expiryMail: true, householdCookingPush: false },
+      householdAlerts: [{ isShared: false }],
+    })
 
     const response = await client
       .put('/account/notifications')
@@ -163,8 +166,8 @@ test.group('Notification settings', (group) => {
     assertRedirectedTo(muted, '/account')
     page.assertInertiaPropsContains({
       householdAlerts: [
-        { id: (await ownHousehold(ada)).toString(), isFollowed: true },
-        { id: bobHousehold, isFollowed: false },
+        { id: (await ownHousehold(ada)).toString(), isFollowed: true, isShared: false },
+        { id: bobHousehold, isFollowed: false, isShared: true },
       ],
     })
 

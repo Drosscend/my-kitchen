@@ -9,6 +9,7 @@ export default class OngoingCookingSessionTransformer extends BaseTransformer<On
       'currentStepIndex',
       'stepCount',
       'updatedAt',
+      'startedBy',
     ])
   }
 }
