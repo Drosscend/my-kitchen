@@ -116,7 +116,7 @@ test.group('Account', (group) => {
       .form({ email: 'new@example.com', password: 'wrong-password' })
       .redirects(0)
 
-    response.assertFlashMessage('error', 'Mot de passe incorrect')
+    response.assertFlashMessage('inputErrorsBag', { password: ['Mot de passe incorrect'] })
     mailer.mails.assertNoneQueued()
   })
 
@@ -208,7 +208,9 @@ test.group('Account', (group) => {
       .form({ email: 'ada@example.com', password: TEST_PASSWORD })
       .redirects(0)
 
-    response.assertFlashMessage('error', 'Mot de passe actuel incorrect')
+    response.assertFlashMessage('inputErrorsBag', {
+      currentPassword: ['Mot de passe actuel incorrect'],
+    })
     assertRedirectedTo(login, '/inventory')
   })
 
@@ -228,7 +230,7 @@ test.group('Account', (group) => {
       .form({ password: TEST_PASSWORD })
       .redirects(0)
 
-    refused.assertFlashMessage('error', 'Mot de passe incorrect')
+    refused.assertFlashMessage('inputErrorsBag', { password: ['Mot de passe incorrect'] })
     assertRedirectedTo(deleted, '/login')
     deleted.assertFlashMessage('success', 'Compte supprimé')
     assert.isUndefined(await storedUser('ada@example.com'))
@@ -284,7 +286,9 @@ test.group('Account', (group) => {
       .form({ email: 'ADA@example.com' })
       .redirects(0)
 
-    refused.assertFlashMessage('error', "L'adresse saisie n'est pas celle du compte")
+    refused.assertFlashMessage('inputErrorsBag', {
+      email: ["L'adresse saisie n'est pas celle du compte"],
+    })
     assertRedirectedTo(deleted, '/login')
     assert.isUndefined(await storedUser('ada@example.com'))
   })

@@ -1,4 +1,5 @@
 import BaseInertiaMiddleware from '@adonisjs/inertia/inertia_middleware'
+import ReceivedInvitationTransformer from '#app/households/transformers/received_invitation_transformer'
 import UserTransformer from '#app/identity/transformers/user_transformer'
 import { today } from '#utils/dates'
 import type { RemovedShoppingItem } from '#inventory/domain/shopping_item'
@@ -9,7 +10,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
   share(ctx: HttpContext) {
     // SAFETY: Adonis may invoke this hook before auth middleware hydrates the context,
     // and the household middleware only runs on the pages of a household.
-    const { auth, householdId, memberHouseholds } = ctx as Partial<HttpContext>
+    const { auth, householdId, memberHouseholds, receivedInvitations } = ctx as Partial<HttpContext>
     const households = memberHouseholds?.map(({ id, name, isOwn }) => ({ id, name, isOwn }))
 
     return {
@@ -17,6 +18,9 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
       user: ctx.inertia.always(auth?.user ? UserTransformer.transform(auth.user) : undefined),
       household: ctx.inertia.always(households?.find(({ id }) => id === householdId?.toString())),
       households: ctx.inertia.always(households),
+      invitations: ctx.inertia.always(
+        receivedInvitations && ReceivedInvitationTransformer.transform(receivedInvitations)
+      ),
       today: today(),
     }
   }

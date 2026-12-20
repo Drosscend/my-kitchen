@@ -21,8 +21,8 @@ export default class UpdateProfileController {
     })
 
     if (!result.ok) {
-      session.flash('error', identityErrorMessages[result.error.type])
-      return response.redirect().toRoute('account.show')
+      session.flashInputErrors({ name: identityErrorMessages[result.error.type] })
+      return response.redirect().back()
     }
 
     session.flash('success', 'Profil enregistré')

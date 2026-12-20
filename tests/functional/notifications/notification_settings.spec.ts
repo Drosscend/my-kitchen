@@ -162,8 +162,10 @@ test.group('Notification settings', (group) => {
       .json({ isFollowed: false })
       .redirects(0)
     const page = await client.get('/account').loginAs(ada).withInertia()
+    const household = await client.get(`/households/${bobHousehold}`).loginAs(ada).withInertia()
 
-    assertRedirectedTo(muted, '/account')
+    assertRedirectedTo(muted, `/households/${bobHousehold}`)
+    household.assertInertiaPropsContains({ isFollowed: false })
     page.assertInertiaPropsContains({
       householdAlerts: [
         { id: (await ownHousehold(ada)).toString(), isFollowed: true, isShared: false },

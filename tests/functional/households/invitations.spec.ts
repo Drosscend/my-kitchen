@@ -62,6 +62,10 @@ test.group('Household invitations', (group) => {
     account.assertInertiaPropsContains({
       invitations: [{ householdName: 'Foyer de Ada Lovelace', inviterName: 'Ada Lovelace' }],
     })
+    const kitchen = await client.get('/inventory').loginAs(bob).withInertia().redirects(1)
+    kitchen.assertInertiaPropsContains({
+      invitations: [{ householdName: 'Foyer de Ada Lovelace' }],
+    })
     const invitation = await db
       .selectFrom('household_invitations')
       .select('id')

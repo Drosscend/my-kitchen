@@ -1,13 +1,18 @@
 import { Form, useRouter } from '@adonisjs/inertia/react'
+import { useState } from 'react'
+import { plural } from '#utils/text'
 import { type Data } from '@generated/data'
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
+import { SettingsRow } from '~/components/settings'
 import { Button } from '~/components/ui/button'
+import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
 import { FieldError } from '~/components/ui/field'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group'
 import { useHousehold } from '~/households/use_household'
 
 /**
- * The warning days of the household on screen, which only its creator
- * changes: the other members read them.
+ * The warning days of the household on screen, opened from their line of
+ * its page: only its creator changes them, the other members read them.
  */
 export function ExpiryWarningSettings({
   warnings,
@@ -18,113 +23,160 @@ export function ExpiryWarningSettings({
 }) {
   const household = useHousehold()
   const router = useRouter()
-  const isCustomized = warnings.some(
+  const [isOpen, setOpen] = useState(false)
+  const customizedCount = warnings.filter(
     (warning) => warning.custom.perishable !== null || warning.custom.shelfStable !== null
-  )
+  ).length
 
-  // The inputs are uncontrolled: a new key reloads their default values
-  // once the saved days come back, after a reset for instance.
   return (
-    <Form
-      key={warnings
-        .map((warning) => `${warning.custom.perishable}:${warning.custom.shelfStable}`)
-        .join('|')}
-      route="expiry_warnings.update"
-      routeParams={{ household: household.id }}
-      errorBag="expiryWarnings"
-      options={{ preserveScroll: true }}
-      className="space-y-6"
+    <SettingsRow
+      label="Délais avant la date"
+      value={
+        customizedCount > 0
+          ? `Personnalisés pour ${plural(customizedCount, 'catégorie')}`
+          : `Par défaut pour les ${warnings.length} catégories`
+      }
     >
-      {({ errors, processing }) => (
-        <>
-          <fieldset
-            disabled={isReadOnly}
-            className="min-w-0 [--warning-columns:minmax(0,1fr)_5.5rem_5.5rem]"
+      <DialogSheet open={isOpen} onOpenChange={setOpen}>
+        <DialogTrigger render={<Button variant="outline" />}>
+          {isReadOnly ? 'Voir' : 'Modifier'}
+        </DialogTrigger>
+        <DialogSheetContent className="sm:max-w-3xl">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-extrabold">Délais avant la date</DialogTitle>
+          </DialogHeader>
+          <Form
+            route="expiry_warnings.update"
+            routeParams={{ household: household.id }}
+            errorBag="expiryWarnings"
+            options={{ preserveScroll: true }}
+            onSuccess={() => setOpen(false)}
+            className="flex flex-col gap-4"
           >
-            <div className="grid gap-x-14 lg:grid-cols-2">
-              {['left', 'right'].map((side) => (
-                <div
-                  key={side}
-                  data-side={side}
-                  className="grid grid-cols-(--warning-columns) items-end gap-3 pb-1 text-center text-xs font-medium text-muted-foreground data-[side=right]:max-lg:hidden"
+            {({ errors, processing }) => (
+              <>
+                <fieldset
+                  disabled={isReadOnly}
+                  className="min-w-0 [--warning-columns:minmax(0,1fr)_5rem_5rem]"
                 >
-                  <span className="sr-only">Catégorie</span>
-                  <span className="col-start-2">Se gâte</span>
-                  <span>Longue conservation</span>
-                </div>
-              ))}
-            </div>
-            <div className="gap-x-14 lg:columns-2">
-              {warnings.map((warning, index) => (
-                <div
-                  key={warning.category}
-                  className="grid min-h-12 break-inside-avoid grid-cols-(--warning-columns) items-center gap-3 border-t"
-                >
-                  <input
-                    type="hidden"
-                    name={`warnings[${index}][category]`}
-                    value={warning.category}
-                  />
-                  <span className="text-sm font-medium">{warning.categoryLabel}</span>
-                  <InputGroup>
-                    <InputGroupInput
-                      type="number"
-                      min={0}
-                      max={365}
-                      name={`warnings[${index}][perishable]`}
-                      defaultValue={warning.custom.perishable ?? ''}
-                      placeholder={String(warning.defaults.perishable)}
-                      aria-label={`${warning.categoryLabel}, produit qui se gâte, jours avant la date`}
-                      aria-invalid={Boolean(errors[`warnings.${index}.perishable`])}
-                      className="text-right tabular-nums"
-                    />
-                    <InputGroupAddon align="inline-end">j</InputGroupAddon>
-                  </InputGroup>
-                  <InputGroup>
-                    <InputGroupInput
-                      type="number"
-                      min={0}
-                      max={365}
-                      name={`warnings[${index}][shelfStable]`}
-                      defaultValue={warning.custom.shelfStable ?? ''}
-                      placeholder={String(warning.defaults.shelfStable)}
-                      aria-label={`${warning.categoryLabel}, longue conservation, jours avant la date`}
-                      aria-invalid={Boolean(errors[`warnings.${index}.shelfStable`])}
-                      className="text-right tabular-nums"
-                    />
-                    <InputGroupAddon align="inline-end">j</InputGroupAddon>
-                  </InputGroup>
-                </div>
-              ))}
-            </div>
-          </fieldset>
-          {Object.keys(errors).length > 0 && (
-            <FieldError>Un délai est un nombre entier de jours, entre 0 et 365.</FieldError>
-          )}
-          {!isReadOnly && (
-            <div className="flex flex-wrap gap-2">
-              <Button type="submit" disabled={processing}>
-                Enregistrer
-              </Button>
-              {isCustomized && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={processing}
-                  onClick={() =>
-                    router.visit(
-                      { route: 'expiry_warnings.update', routeParams: { household: household.id } },
-                      { preserveScroll: true, data: { warnings: [] } }
-                    )
-                  }
-                >
-                  Remettre par défaut
-                </Button>
-              )}
-            </div>
-          )}
-        </>
-      )}
-    </Form>
+                  <legend className="sr-only">Jours avant la date, par catégorie</legend>
+                  <div className="sticky -top-6 z-10 grid gap-x-12 bg-popover max-sm:-top-3 lg:grid-cols-2">
+                    {['left', 'right'].map((side) => (
+                      <div
+                        key={side}
+                        data-side={side}
+                        className="grid grid-cols-(--warning-columns) items-end gap-3 pt-1 pb-2 text-center text-xs font-semibold text-muted-foreground data-[side=right]:max-lg:hidden"
+                      >
+                        <span className="sr-only">Catégorie</span>
+                        <span className="col-start-2">Se gâte vite</span>
+                        <span>Se garde</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="gap-x-12 lg:columns-2">
+                    {warnings.map((warning, index) => {
+                      const perishableError = errors[`warnings.${index}.perishable`]
+                      const shelfStableError = errors[`warnings.${index}.shelfStable`]
+
+                      return (
+                        <div
+                          key={warning.category}
+                          className="grid min-h-12 break-inside-avoid grid-cols-(--warning-columns) items-center gap-3 border-t border-dashed"
+                        >
+                          <input
+                            type="hidden"
+                            name={`warnings[${index}][category]`}
+                            value={warning.category}
+                          />
+                          <span className="text-sm font-medium">{warning.categoryLabel}</span>
+                          <InputGroup
+                            data-custom={warning.custom.perishable !== null ? '' : undefined}
+                            className="data-custom:bg-note-soon"
+                          >
+                            <InputGroupInput
+                              type="number"
+                              inputMode="numeric"
+                              min={0}
+                              max={365}
+                              name={`warnings[${index}][perishable]`}
+                              defaultValue={warning.custom.perishable ?? ''}
+                              placeholder={String(warning.defaults.perishable)}
+                              aria-label={`${warning.categoryLabel}, se gâte vite, jours avant la date`}
+                              aria-invalid={Boolean(perishableError)}
+                              aria-describedby={
+                                perishableError ? 'expiry-warnings-error' : undefined
+                              }
+                              className="text-right tabular-nums"
+                            />
+                            <InputGroupAddon align="inline-end">j</InputGroupAddon>
+                          </InputGroup>
+                          <InputGroup
+                            data-custom={warning.custom.shelfStable !== null ? '' : undefined}
+                            className="data-custom:bg-note-soon"
+                          >
+                            <InputGroupInput
+                              type="number"
+                              inputMode="numeric"
+                              min={0}
+                              max={365}
+                              name={`warnings[${index}][shelfStable]`}
+                              defaultValue={warning.custom.shelfStable ?? ''}
+                              placeholder={String(warning.defaults.shelfStable)}
+                              aria-label={`${warning.categoryLabel}, se garde, jours avant la date`}
+                              aria-invalid={Boolean(shelfStableError)}
+                              aria-describedby={
+                                shelfStableError ? 'expiry-warnings-error' : undefined
+                              }
+                              className="text-right tabular-nums"
+                            />
+                            <InputGroupAddon align="inline-end">j</InputGroupAddon>
+                          </InputGroup>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </fieldset>
+                {Object.keys(errors).length > 0 && (
+                  <FieldError id="expiry-warnings-error">
+                    Un délai est un nombre entier de jours, entre 0 et 365.
+                  </FieldError>
+                )}
+                {!isReadOnly && (
+                  <div className="sticky -bottom-6 flex flex-wrap justify-end gap-2 border-t bg-popover py-3 max-sm:bottom-[calc(-1.5rem-env(safe-area-inset-bottom))] max-sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+                    {customizedCount > 0 && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        disabled={processing}
+                        className="mr-auto"
+                        onClick={() =>
+                          router.visit(
+                            {
+                              route: 'expiry_warnings.update',
+                              routeParams: { household: household.id },
+                            },
+                            {
+                              preserveScroll: true,
+                              data: { warnings: [] },
+                              onSuccess: () => setOpen(false),
+                            }
+                          )
+                        }
+                      >
+                        Remettre par défaut
+                      </Button>
+                    )}
+                    <DialogClose render={<Button variant="outline" />}>Annuler</DialogClose>
+                    <Button type="submit" disabled={processing}>
+                      Enregistrer
+                    </Button>
+                  </div>
+                )}
+              </>
+            )}
+          </Form>
+        </DialogSheetContent>
+      </DialogSheet>
+    </SettingsRow>
   )
 }

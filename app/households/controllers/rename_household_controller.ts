@@ -22,7 +22,11 @@ export default class RenameHouseholdController {
     })
 
     if (!result.ok) {
-      session.flash('error', householdErrorMessages[result.error.type])
+      if (result.error.type === 'invalid_household_name') {
+        session.flashInputErrors({ name: householdErrorMessages[result.error.type] })
+      } else {
+        session.flash('error', householdErrorMessages[result.error.type])
+      }
       return response.redirect().back()
     }
 

@@ -1,28 +1,34 @@
-import { Form, Link, useRouter } from '@adonisjs/inertia/react'
+import { Form, useRouter } from '@adonisjs/inertia/react'
 import { Head, usePage } from '@inertiajs/react'
 import {
-  BellOffIcon,
   BellPlusIcon,
-  ChevronRightIcon,
-  HouseIcon,
   LockIcon,
   LogOutIcon,
+  MailIcon,
   MonitorIcon,
   PlugIcon,
+  PlusIcon,
   SendIcon,
-  ShareIcon,
   SmartphoneIcon,
   Trash2Icon,
 } from 'lucide-react'
+import { type ReactNode, useState } from 'react'
 import { format } from '#utils/dates'
 import { type Data } from '@generated/data'
+import { client } from '~/client'
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog'
 import { ConnectorGuide } from '~/components/connector_guide'
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Page, PageHeader } from '~/components/page'
-import { SettingsContents, SettingsGroup, SettingsSection } from '~/components/settings'
+import {
+  SettingsCard,
+  SettingsInput,
+  SettingsLinkRow,
+  SettingsRow,
+  SettingsSection,
+} from '~/components/settings'
 import { Button } from '~/components/ui/button'
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field'
-import { Input } from '~/components/ui/input'
+import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
 import { Switch } from '~/components/ui/switch'
 import { usePushSubscription } from '~/notifications/use_push_subscription'
 import { type InertiaProps } from '~/types'
@@ -34,7 +40,6 @@ type PageProps = InertiaProps<{
   pushDevices: Data.Notifications.PushDevice[]
   householdAlerts: Data.Notifications.HouseholdAlerts[]
   vapidPublicKey: string | null
-  invitations: Data.Households.ReceivedInvitation[]
   mcpUrl: string
   canSignInWithGoogle: boolean
 }>
@@ -43,7 +48,344 @@ function formatDate(value: string) {
   return format(value, 'd MMM yyyy')
 }
 
-function NotificationSettings({
+function ReceivedInvitations({
+  invitations,
+}: {
+  invitations: Data.Households.ReceivedInvitation[]
+}) {
+  const router = useRouter()
+
+  return (
+    <ul
+      id="invitations"
+      aria-label="Invitations reçues"
+      className="flex scroll-mt-6 flex-col gap-6"
+    >
+      {invitations.map((invitation) => (
+        <li
+          key={invitation.id}
+          data-swatch="tomato"
+          className="relative flex max-w-140 flex-wrap items-center justify-between gap-4 rounded-[3px_3px_10px_3px] bg-note-soon px-5.5 pt-6 pb-5 shadow-[0_10px_18px_-12px_rgb(41_35_30/0.75)]"
+        >
+          <span
+            aria-hidden
+            className="magnet absolute -top-2.25 left-1/2 size-5 -translate-x-1/2"
+          />
+          <div className="min-w-0 flex-[1_1_15rem]">
+            <p className="text-[15px] leading-snug font-semibold">
+              {invitation.inviterName} t'invite dans {invitation.householdName}
+            </p>
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              Jusqu'au {formatDate(invitation.expiresAt)}
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              onClick={() =>
+                router.delete(
+                  { route: 'account.invitations.destroy', routeParams: { id: invitation.id } },
+                  { preserveScroll: true }
+                )
+              }
+            >
+              Refuser
+            </Button>
+            <Form route="account.invitations.accept" routeParams={{ id: invitation.id }}>
+              {({ processing }) => (
+                <Button type="submit" disabled={processing}>
+                  Rejoindre
+                </Button>
+              )}
+            </Form>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function ProfileCard({ account }: { account: Data.Identity.AccountDetails }) {
+  return (
+    <SettingsCard>
+      <Form
+        route="account.profile.update"
+        errorBag="profile"
+        options={{ preserveScroll: true }}
+        className="flex flex-wrap items-start gap-3 px-4.5 py-4 sm:px-6"
+      >
+        {({ errors, processing }) => (
+          <>
+            <div className="min-w-0 flex-[1_1_13.75rem]">
+              <SettingsInput
+                id="name"
+                name="name"
+                label="Prénom"
+                autoComplete="given-name"
+                defaultValue={account.name}
+                required
+                error={errors.name}
+              />
+            </div>
+            <Button type="submit" disabled={processing} className="sm:mt-7">
+              Enregistrer
+            </Button>
+          </>
+        )}
+      </Form>
+    </SettingsCard>
+  )
+}
+
+/**
+ * A dialog holding one form of the account, closed once the server
+ * accepts it and left open, with what was typed, when it refuses.
+ */
+function FormDialog({
+  title,
+  trigger,
+  children,
+}: {
+  title: string
+  trigger: ReactNode
+  children: (close: () => void) => ReactNode
+}) {
+  const [isOpen, setOpen] = useState(false)
+
+  return (
+    <DialogSheet open={isOpen} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button variant="outline" />}>{trigger}</DialogTrigger>
+      <DialogSheetContent>
+        <DialogHeader>
+          <DialogTitle className="text-xl font-extrabold">{title}</DialogTitle>
+        </DialogHeader>
+        {children(() => setOpen(false))}
+      </DialogSheetContent>
+    </DialogSheet>
+  )
+}
+
+function DialogActions({ submitLabel, processing }: { submitLabel: string; processing: boolean }) {
+  return (
+    <div className="flex flex-wrap justify-end gap-2">
+      <DialogClose render={<Button variant="outline" />}>Annuler</DialogClose>
+      <Button type="submit" disabled={processing}>
+        {submitLabel}
+      </Button>
+    </div>
+  )
+}
+
+function ConnectionCard({
+  account,
+  canSignInWithGoogle,
+}: {
+  account: Data.Identity.AccountDetails
+  canSignInWithGoogle: boolean
+}) {
+  const passwordTitle = account.hasPassword ? 'Modifier le mot de passe' : 'Définir un mot de passe'
+
+  return (
+    <SettingsCard>
+      <SettingsRow label="Adresse e-mail" value={account.email}>
+        <FormDialog title="Changer d'adresse e-mail" trigger="Changer">
+          {(close) => (
+            <Form
+              route="account.email.update"
+              errorBag="email"
+              options={{ preserveScroll: true }}
+              onSuccess={close}
+              className="flex flex-col gap-5"
+            >
+              {({ errors, processing }) => (
+                <>
+                  <p className="rounded-lg bg-muted px-3.5 py-3 font-semibold break-all">
+                    {account.email}
+                  </p>
+                  <SettingsInput
+                    id="new-email"
+                    type="email"
+                    name="email"
+                    label="Nouvelle adresse e-mail"
+                    autoComplete="email"
+                    required
+                    error={errors.email}
+                  />
+                  {account.hasPassword && (
+                    <SettingsInput
+                      id="email-password"
+                      type="password"
+                      name="password"
+                      label="Mot de passe actuel"
+                      autoComplete="current-password"
+                      required
+                      error={errors.password}
+                    />
+                  )}
+                  <DialogActions
+                    submitLabel="Envoyer le lien de confirmation"
+                    processing={processing}
+                  />
+                </>
+              )}
+            </Form>
+          )}
+        </FormDialog>
+      </SettingsRow>
+      <SettingsRow label="Mot de passe" value={account.hasPassword ? '••••••••' : 'Aucun'}>
+        <FormDialog title={passwordTitle} trigger={account.hasPassword ? 'Modifier' : 'Définir'}>
+          {(close) => (
+            <Form
+              route="account.password.update"
+              errorBag="password"
+              options={{ preserveScroll: true }}
+              onSuccess={close}
+              className="flex flex-col gap-5"
+            >
+              {({ errors, processing }) => (
+                <>
+                  {account.hasPassword && (
+                    <SettingsInput
+                      id="current-password"
+                      type="password"
+                      name="currentPassword"
+                      label="Mot de passe actuel"
+                      autoComplete="current-password"
+                      required
+                      error={errors.currentPassword}
+                    />
+                  )}
+                  <SettingsInput
+                    id="new-password"
+                    type="password"
+                    name="password"
+                    label="Nouveau mot de passe, 8 caractères ou plus"
+                    autoComplete="new-password"
+                    required
+                    error={errors.password}
+                  />
+                  <SettingsInput
+                    id="new-password-confirmation"
+                    type="password"
+                    name="passwordConfirmation"
+                    label="Confirmer le nouveau mot de passe"
+                    autoComplete="new-password"
+                    required
+                    error={errors.passwordConfirmation}
+                  />
+                  <DialogActions submitLabel={passwordTitle} processing={processing} />
+                </>
+              )}
+            </Form>
+          )}
+        </FormDialog>
+      </SettingsRow>
+      {(canSignInWithGoogle || account.isGoogleLinked) && (
+        <SettingsRow label="Google" value={account.isGoogleLinked ? 'Lié' : 'Non lié'} />
+      )}
+    </SettingsCard>
+  )
+}
+
+function AssistantsCard({
+  oauthConnections,
+  mcpUrl,
+}: {
+  oauthConnections: Data.Identity.OauthConnection[]
+  mcpUrl: string
+}) {
+  const router = useRouter()
+
+  return (
+    <SettingsCard>
+      <div className="flex flex-col gap-4 p-4.5 sm:px-6 sm:py-5.5">
+        {oauthConnections.length > 0 && (
+          <ul className="flex flex-col gap-2">
+            {oauthConnections.map((connection) => {
+              const name = connection.clientName ?? 'Application inconnue'
+
+              return (
+                <li
+                  key={connection.id}
+                  className="flex min-h-14 items-center gap-3 rounded-lg bg-muted py-2 pr-2 pl-3.5"
+                >
+                  <PlugIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[15px] leading-snug font-semibold">{name}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {connection.lastUsedAt
+                        ? `Utilisé le ${formatDate(connection.lastUsedAt)}`
+                        : 'Jamais utilisé'}
+                    </p>
+                  </div>
+                  <ConfirmDeleteDialog
+                    title={`Révoquer l'accès de ${name} ?`}
+                    description={`${name} ne pourra plus lire ni modifier ton garde-manger sans une nouvelle autorisation.`}
+                    confirmLabel="Révoquer"
+                    onConfirm={() =>
+                      router.delete(
+                        {
+                          route: 'account.oauth_connections.destroy',
+                          routeParams: { id: connection.id },
+                        },
+                        { preserveScroll: true }
+                      )
+                    }
+                    trigger={
+                      <Button variant="ghost" className="text-muted-foreground">
+                        Révoquer
+                      </Button>
+                    }
+                  />
+                </li>
+              )
+            })}
+          </ul>
+        )}
+        <DialogSheet>
+          <DialogTrigger render={<Button variant="outline" className="w-full" />}>
+            <PlusIcon data-icon="inline-start" />
+            Relier un assistant
+          </DialogTrigger>
+          <DialogSheetContent className="sm:max-w-lg">
+            <DialogHeader>
+              <DialogTitle className="text-xl font-extrabold">Relier un assistant</DialogTitle>
+            </DialogHeader>
+            <ConnectorGuide mcpUrl={mcpUrl} embedded />
+          </DialogSheetContent>
+        </DialogSheet>
+      </div>
+    </SettingsCard>
+  )
+}
+
+function NotificationSwitch({
+  label,
+  channel,
+  checked,
+  disabled,
+  onCheckedChange,
+}: {
+  label: string
+  channel: string
+  checked: boolean
+  disabled?: boolean
+  onCheckedChange: (checked: boolean) => void
+}) {
+  return (
+    <div className="flex min-h-12 items-center gap-3 border-t border-dashed text-[15px] font-medium">
+      <span className="flex-1">{label}</span>
+      <Switch
+        aria-label={`${label} ${channel}`}
+        checked={checked}
+        disabled={disabled}
+        onCheckedChange={onCheckedChange}
+      />
+    </div>
+  )
+}
+
+function NotificationsCard({
   notifications,
   pushDevices,
   vapidPublicKey,
@@ -89,46 +431,60 @@ function NotificationSettings({
   }
 
   return (
-    <div className="space-y-6">
-      <div
-        data-push={vapidPublicKey !== null}
-        className="[--notification-columns:minmax(0,1fr)_4.5rem] data-[push=true]:[--notification-columns:minmax(0,1fr)_4.5rem_4.5rem]"
-      >
-        <div className="grid grid-cols-(--notification-columns) pb-1 text-center text-xs font-medium text-muted-foreground">
-          <span className="sr-only">Alerte</span>
-          <span className="col-start-2">E-mail</span>
-          {vapidPublicKey && <span>Push</span>}
-        </div>
-        <div className="grid min-h-12 grid-cols-(--notification-columns) items-center">
-          <span className="text-sm font-medium">Péremption</span>
-          <div className="flex justify-center">
-            <Switch
-              aria-label="Péremption par e-mail"
+    <SettingsCard>
+      <div className="flex flex-col gap-6 p-4.5 sm:px-6 sm:py-5.5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(14.5rem,1fr))] gap-x-10 gap-y-5">
+          <div>
+            <h3 className="mb-1.5 flex items-center gap-2 text-base">
+              <MailIcon aria-hidden className="size-4 text-muted-foreground" />
+              Par e-mail
+            </h3>
+            <NotificationSwitch
+              label="Péremptions du matin"
+              channel="par e-mail"
               checked={notifications.expiryMail}
               onCheckedChange={(expiryMail) => update({ expiryMail })}
             />
+            <div className="flex min-h-12 items-center gap-3 border-t border-dashed text-[15px] font-medium">
+              <span className="flex-1">Sécurité du compte</span>
+              <span className="flex items-center gap-1 text-[13px] font-semibold text-muted-foreground">
+                <LockIcon aria-hidden className="size-3.5" />
+                Toujours
+              </span>
+            </div>
           </div>
           {vapidPublicKey && (
-            <div className="flex justify-center">
-              <Switch
-                aria-label="Péremption en push"
+            <div>
+              <h3 className="mb-1.5 flex items-center gap-2 text-base">
+                <SmartphoneIcon aria-hidden className="size-4 text-muted-foreground" />
+                Sur mes appareils
+              </h3>
+              <NotificationSwitch
+                label="Péremptions du matin"
+                channel="sur mes appareils"
                 checked={hasDevice && notifications.expiryPush}
                 disabled={!hasDevice}
                 onCheckedChange={(expiryPush) => update({ expiryPush })}
               />
-            </div>
-          )}
-        </div>
-        <div className="grid min-h-12 grid-cols-(--notification-columns) items-center border-t">
-          <span className="text-sm font-medium">Sécurité du compte</span>
-          <div className="flex items-center justify-center gap-1.5 pl-5">
-            <Switch aria-label="Sécurité du compte par e-mail, toujours envoyé" checked disabled />
-            <LockIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-          </div>
-          {vapidPublicKey && (
-            <div className="flex justify-center">
-              <Switch
-                aria-label="Sécurité du compte en push"
+              <NotificationSwitch
+                label="Mes recettes lancées"
+                channel="sur mes appareils"
+                checked={hasDevice && notifications.cookingPush}
+                disabled={!hasDevice}
+                onCheckedChange={(cookingPush) => update({ cookingPush })}
+              />
+              {isSharingKitchen && (
+                <NotificationSwitch
+                  label="Recettes lancées par le foyer"
+                  channel="sur mes appareils"
+                  checked={hasDevice && notifications.householdCookingPush}
+                  disabled={!hasDevice}
+                  onCheckedChange={(householdCookingPush) => update({ householdCookingPush })}
+                />
+              )}
+              <NotificationSwitch
+                label="Sécurité du compte"
+                channel="sur mes appareils"
                 checked={hasDevice && notifications.securityPush}
                 disabled={!hasDevice}
                 onCheckedChange={(securityPush) => update({ securityPush })}
@@ -136,68 +492,36 @@ function NotificationSettings({
             </div>
           )}
         </div>
-        {vapidPublicKey && (
-          <div className="grid min-h-12 grid-cols-(--notification-columns) items-center border-t">
-            <span className="text-sm font-medium">Recettes lancées</span>
-            <div className="col-start-3 flex justify-center">
-              <Switch
-                aria-label="Recettes lancées en push"
-                checked={hasDevice && notifications.cookingPush}
-                disabled={!hasDevice}
-                onCheckedChange={(cookingPush) => update({ cookingPush })}
-              />
-            </div>
-          </div>
-        )}
-        {vapidPublicKey && isSharingKitchen && (
-          <div className="grid min-h-12 grid-cols-(--notification-columns) items-center border-t">
-            <span className="text-sm font-medium">Recettes du foyer</span>
-            <div className="col-start-3 flex justify-center">
-              <Switch
-                aria-label="Recettes du foyer en push"
-                checked={hasDevice && notifications.householdCookingPush}
-                disabled={!hasDevice}
-                onCheckedChange={(householdCookingPush) => update({ householdCookingPush })}
-              />
-            </div>
-          </div>
-        )}
-      </div>
 
-      {vapidPublicKey && (
-        <div className="space-y-2">
-          <p className="text-sm font-medium">Appareils</p>
-          {hasDevice ? (
-            <ul className="space-y-2">
-              {pushDevices.map((device) => (
-                <li
-                  key={device.id}
-                  className="flex items-center justify-between gap-4 rounded-md bg-muted py-2 pr-2 pl-4"
-                >
-                  <div className="min-w-0">
-                    <p className="flex items-start gap-2 text-sm font-medium">
-                      {device.isMobile ? (
-                        <SmartphoneIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-                      ) : (
-                        <MonitorIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-                      )}
-                      <span>
-                        {device.label}
-                        {device.endpoint === push.endpoint && (
-                          <span className="ml-2 inline-block rounded-sm bg-card px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
-                            Cet appareil
-                          </span>
-                        )}
-                      </span>
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Ajouté le {formatDate(device.createdAt)}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center">
+        {vapidPublicKey && (
+          <div className="flex flex-col gap-2.5">
+            <h3 className="text-base">Appareils</h3>
+            {hasDevice && (
+              <ul className="flex flex-col gap-2">
+                {pushDevices.map((device) => (
+                  <li
+                    key={device.id}
+                    className="flex min-h-14 items-center gap-3 rounded-lg bg-muted py-2 pr-2 pl-3.5"
+                  >
+                    {device.isMobile ? (
+                      <SmartphoneIcon
+                        aria-hidden
+                        className="size-4 shrink-0 text-muted-foreground"
+                      />
+                    ) : (
+                      <MonitorIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15px] leading-snug font-semibold">{device.label}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {device.endpoint === push.endpoint ? 'Cet appareil, ajouté' : 'Ajouté'} le{' '}
+                        {formatDate(device.createdAt)}
+                      </p>
+                    </div>
                     <Button
                       variant="ghost"
-                      size="sm"
+                      className="text-muted-foreground max-sm:size-9 max-sm:px-0"
+                      aria-label={`Tester ${device.label}`}
                       onClick={() =>
                         router.visit(
                           { route: 'account.push_devices.test', routeParams: { id: device.id } },
@@ -206,7 +530,7 @@ function NotificationSettings({
                       }
                     >
                       <SendIcon />
-                      Tester
+                      <span className="max-sm:hidden">Tester</span>
                     </Button>
                     <Button
                       variant="ghost"
@@ -216,179 +540,108 @@ function NotificationSettings({
                     >
                       <Trash2Icon className="text-muted-foreground" />
                     </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {push.support === 'blocked' && (
+              <div className="rounded-lg bg-note-soon px-3.5 py-3">
+                <p className="text-[15px] leading-snug font-semibold">
+                  Notifications bloquées dans ce navigateur
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Autorise-les dans les réglages du site, puis recharge la page.
+                </p>
+              </div>
+            )}
+            {push.support === 'install_app' && (
+              <div className="rounded-lg bg-note-soon px-3.5 py-3">
+                <p className="text-[15px] leading-snug font-semibold">
+                  Sur iPhone, installe d'abord l'app
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Partager, puis « Sur l'écran d'accueil ». Ouvre-la depuis son icône pour ajouter
+                  cet appareil.
+                </p>
+              </div>
+            )}
+            {push.support === 'available' && !isThisDeviceAdded && (
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => addThisDevice(vapidPublicKey)}
+              >
+                <BellPlusIcon data-icon="inline-start" />
+                Ajouter cet appareil
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+    </SettingsCard>
+  )
+}
+
+function DeleteAccount({ account }: { account: Data.Identity.AccountDetails }) {
+  const consequence =
+    'Ton compte est effacé tout de suite. Les foyers que tu partages restent à leurs autres membres.'
+
+  return (
+    <SettingsCard destructive>
+      <SettingsRow label="Supprimer le compte" value={consequence}>
+        <DialogSheet>
+          <DialogTrigger render={<Button variant="destructive" />}>
+            <Trash2Icon data-icon="inline-start" />
+            Supprimer mon compte
+          </DialogTrigger>
+          <DialogSheetContent>
+            <DialogHeader>
+              <DialogTitle className="text-xl font-extrabold">Supprimer ton compte ?</DialogTitle>
+            </DialogHeader>
+            <Form
+              route="account.destroy"
+              errorBag="delete"
+              options={{ preserveScroll: true }}
+              className="flex flex-col gap-5"
+            >
+              {({ errors, processing }) => (
+                <>
+                  <p className="text-muted-foreground">{consequence}</p>
+                  {account.hasPassword ? (
+                    <SettingsInput
+                      id="delete-password"
+                      type="password"
+                      name="password"
+                      label="Mot de passe"
+                      autoComplete="current-password"
+                      required
+                      error={errors.password}
+                    />
+                  ) : (
+                    <SettingsInput
+                      id="delete-email"
+                      type="email"
+                      name="email"
+                      label="Adresse e-mail du compte"
+                      autoComplete="off"
+                      required
+                      error={errors.email}
+                    />
+                  )}
+                  <div className="flex flex-wrap justify-end gap-2">
+                    <DialogClose render={<Button variant="outline" />}>Annuler</DialogClose>
+                    <Button type="submit" variant="destructive" disabled={processing}>
+                      Supprimer mon compte
+                    </Button>
                   </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-sm text-muted-foreground">Aucun appareil</p>
-          )}
-
-          {push.support === 'blocked' && (
-            <p className="flex gap-2.5 rounded-md bg-muted px-4 py-3 text-sm">
-              <BellOffIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-              <span>
-                <strong className="font-semibold">
-                  Notifications bloquées dans ce navigateur.
-                </strong>{' '}
-                Autorise-les dans les réglages du site, puis recharge la page.
-              </span>
-            </p>
-          )}
-          {push.support === 'install_app' && (
-            <p className="flex gap-2.5 rounded-md bg-muted px-4 py-3 text-sm">
-              <ShareIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-              <span>
-                <strong className="font-semibold">Sur iPhone, installe d'abord l'app :</strong>{' '}
-                Partager, puis « Sur l'écran d'accueil ». Ouvre-la depuis l'icône pour ajouter cet
-                appareil.
-              </span>
-            </p>
-          )}
-          {push.support === 'available' && !isThisDeviceAdded && (
-            <Button variant="outline" onClick={() => addThisDevice(vapidPublicKey)}>
-              <BellPlusIcon />
-              Ajouter cet appareil
-            </Button>
-          )}
-        </div>
-      )}
-    </div>
-  )
-}
-
-/**
- * One switch per household for its expiry alerts, shown to a member of
- * several.
- */
-function FollowedHouseholds({ households }: { households: Data.Notifications.HouseholdAlerts[] }) {
-  const router = useRouter()
-
-  return (
-    <ul>
-      {households.map((household) => (
-        <li key={household.id} className="flex min-h-12 items-center justify-between gap-4">
-          <label htmlFor={`household-alerts-${household.id}`} className="text-sm font-medium">
-            {household.name}
-          </label>
-          <Switch
-            id={`household-alerts-${household.id}`}
-            checked={household.isFollowed}
-            onCheckedChange={(isFollowed) =>
-              router.visit(
-                {
-                  route: 'account.notifications.households.update',
-                  routeParams: { household: household.id },
-                },
-                { preserveScroll: true, preserveState: true, data: { isFollowed } }
-              )
-            }
-          />
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/**
- * The households of the account, each opening its page, and the
- * invitations mailed to its address.
- */
-function HouseholdList({ invitations }: { invitations: Data.Households.ReceivedInvitation[] }) {
-  const { households = [] } = usePage().props
-  const router = useRouter()
-
-  return (
-    <>
-      <SettingsSection description="Chaque foyer a son garde-manger, sa liste de courses et ses recettes. Ouvre un foyer pour voir ses membres ou inviter quelqu'un.">
-        <ul className="space-y-2">
-          {households.map((household) => (
-            <li key={household.id}>
-              <Link
-                route="households.show"
-                routeParams={{ household: household.id }}
-                className="flex items-center gap-3 rounded-md bg-muted px-4 py-3 text-sm font-medium hover:bg-muted/70"
-              >
-                <HouseIcon className="size-4 shrink-0 text-muted-foreground" />
-                <span className="min-w-0 flex-1 truncate">{household.name}</span>
-                {household.isOwn && (
-                  <span className="text-xs font-normal text-muted-foreground">Ton foyer</span>
-                )}
-                <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </SettingsSection>
-      {invitations.length > 0 && (
-        <SettingsSection title="Invitations reçues">
-          <ul className="space-y-2">
-            {invitations.map((invitation) => (
-              <li
-                key={invitation.id}
-                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-md bg-muted px-4 py-3"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-medium">
-                    {invitation.inviterName} t'invite dans {invitation.householdName}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Valable jusqu'au {formatDate(invitation.expiresAt)}
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    onClick={() =>
-                      router.delete(
-                        {
-                          route: 'account.invitations.destroy',
-                          routeParams: { id: invitation.id },
-                        },
-                        { preserveScroll: true }
-                      )
-                    }
-                  >
-                    Refuser
-                  </Button>
-                  <Form route="account.invitations.accept" routeParams={{ id: invitation.id }}>
-                    {({ processing }) => (
-                      <Button type="submit" disabled={processing}>
-                        Rejoindre
-                      </Button>
-                    )}
-                  </Form>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </SettingsSection>
-      )}
-    </>
-  )
-}
-
-function RevokeConnectionDialog({ connection }: { connection: Data.Identity.OauthConnection }) {
-  const router = useRouter()
-  const name = connection.clientName ?? 'cette application'
-
-  return (
-    <ConfirmDeleteDialog
-      title="Révoquer cet accès ?"
-      description={`${name} ne pourra plus appeler le serveur MCP sans une nouvelle autorisation.`}
-      confirmLabel="Révoquer"
-      onConfirm={() =>
-        router.visit({
-          route: 'account.oauth_connections.destroy',
-          routeParams: { id: connection.id },
-        })
-      }
-      trigger={
-        <Button variant="ghost" size="icon" aria-label={`Révoquer ${name}`}>
-          <Trash2Icon className="text-muted-foreground" />
-        </Button>
-      }
-    />
+                </>
+              )}
+            </Form>
+          </DialogSheetContent>
+        </DialogSheet>
+      </SettingsRow>
+    </SettingsCard>
   )
 }
 
@@ -399,18 +652,18 @@ export default function ShowAccount({
   pushDevices,
   householdAlerts,
   vapidPublicKey,
-  invitations,
   mcpUrl,
   canSignInWithGoogle,
 }: PageProps) {
-  const isSharingKitchen = householdAlerts.some((household) => household.isShared)
+  const { household, invitations = [] } = usePage().props
+  const isSharingKitchen = householdAlerts.some(({ isShared }) => isShared)
 
   return (
     <>
       <Head title="Mon compte" />
       <Page>
         <PageHeader
-          title="Mon compte"
+          title="Compte"
           actions={
             <Form route="session.destroy">
               <Button type="submit" variant="outline" size="lg">
@@ -420,274 +673,39 @@ export default function ShowAccount({
             </Form>
           }
         />
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-14">
-          <div className="min-w-0 space-y-12">
-            <SettingsGroup id="households" title="Foyers">
-              <HouseholdList invitations={invitations} />
-            </SettingsGroup>
-
-            <SettingsGroup id="profile" title="Profil">
-              <SettingsSection>
-                <Form route="account.profile.update" errorBag="profile">
-                  {({ errors, processing }) => (
-                    <FieldGroup className="max-w-md">
-                      <Field data-invalid={Boolean(errors.name)}>
-                        <FieldLabel htmlFor="name">Prénom</FieldLabel>
-                        <Input
-                          id="name"
-                          name="name"
-                          autoComplete="given-name"
-                          defaultValue={account.name}
-                          required
-                          aria-invalid={Boolean(errors.name)}
-                        />
-                        {errors.name && <FieldError>{errors.name}</FieldError>}
-                      </Field>
-                      <Button type="submit" disabled={processing} className="w-fit">
-                        Enregistrer
-                      </Button>
-                    </FieldGroup>
-                  )}
-                </Form>
+        <div className="flex flex-col gap-10">
+          {invitations.length > 0 && <ReceivedInvitations invitations={invitations} />}
+          <div className="grid items-start gap-x-8 gap-y-10 lg:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-10">
+              <SettingsSection id="profile" title="Profil">
+                <ProfileCard account={account} />
               </SettingsSection>
-
-              <SettingsSection title="Adresse e-mail">
-                <p className="mb-6 text-sm">
-                  Adresse actuelle : <strong className="break-all">{account.email}</strong>
-                </p>
-                <Form route="account.email.update" errorBag="email">
-                  {({ errors, processing }) => (
-                    <FieldGroup className="max-w-md">
-                      <Field data-invalid={Boolean(errors.email)}>
-                        <FieldLabel htmlFor="new-email">Nouvelle adresse e-mail</FieldLabel>
-                        <Input
-                          id="new-email"
-                          type="email"
-                          name="email"
-                          autoComplete="email"
-                          required
-                          aria-invalid={Boolean(errors.email)}
-                        />
-                        {errors.email && <FieldError>{errors.email}</FieldError>}
-                      </Field>
-                      {account.hasPassword && (
-                        <Field data-invalid={Boolean(errors.password)}>
-                          <FieldLabel htmlFor="email-password">Mot de passe actuel</FieldLabel>
-                          <Input
-                            id="email-password"
-                            type="password"
-                            name="password"
-                            autoComplete="current-password"
-                            required
-                            aria-invalid={Boolean(errors.password)}
-                          />
-                          {errors.password && <FieldError>{errors.password}</FieldError>}
-                        </Field>
-                      )}
-                      <Button type="submit" disabled={processing} className="w-fit">
-                        Envoyer le lien de confirmation
-                      </Button>
-                    </FieldGroup>
-                  )}
-                </Form>
+              <SettingsSection id="connection" title="Connexion">
+                <ConnectionCard account={account} canSignInWithGoogle={canSignInWithGoogle} />
               </SettingsSection>
-
-              {(canSignInWithGoogle || account.isGoogleLinked) && (
-                <SettingsSection title="Connexion Google">
-                  <p className="text-sm">
-                    {account.isGoogleLinked
-                      ? 'Ton compte est lié à Google : « Continuer avec Google » te connecte directement.'
-                      : 'Pour lier ton compte, déconnecte-toi puis choisis « Continuer avec Google » avec un compte Google qui utilise la même adresse.'}
-                  </p>
-                </SettingsSection>
+              <SettingsSection id="assistants" title="Assistants">
+                <AssistantsCard oauthConnections={oauthConnections} mcpUrl={mcpUrl} />
+              </SettingsSection>
+            </div>
+            <SettingsSection id="notifications" title="Notifications">
+              <NotificationsCard
+                notifications={notifications}
+                pushDevices={pushDevices}
+                vapidPublicKey={vapidPublicKey}
+                isSharingKitchen={isSharingKitchen}
+              />
+              {household && (
+                <SettingsCard>
+                  <SettingsLinkRow
+                    href={client.urlFor('households.show', { household: household.id })}
+                    label="Délais avant la date"
+                    value="Sur la page du foyer"
+                  />
+                </SettingsCard>
               )}
-            </SettingsGroup>
-
-            <SettingsGroup id="security" title="Sécurité">
-              <SettingsSection title="Mot de passe">
-                {!account.hasPassword && (
-                  <p className="mb-6 text-sm text-muted-foreground">
-                    Ton compte n'a pas encore de mot de passe. Définis-en un pour pouvoir aussi te
-                    connecter avec ton adresse e-mail.
-                  </p>
-                )}
-                <Form route="account.password.update" errorBag="password">
-                  {({ errors, processing }) => (
-                    <FieldGroup className="max-w-md">
-                      {account.hasPassword && (
-                        <Field data-invalid={Boolean(errors.currentPassword)}>
-                          <FieldLabel htmlFor="current-password">Mot de passe actuel</FieldLabel>
-                          <Input
-                            id="current-password"
-                            type="password"
-                            name="currentPassword"
-                            autoComplete="current-password"
-                            required
-                            aria-invalid={Boolean(errors.currentPassword)}
-                          />
-                          {errors.currentPassword && (
-                            <FieldError>{errors.currentPassword}</FieldError>
-                          )}
-                        </Field>
-                      )}
-                      <Field data-invalid={Boolean(errors.password)}>
-                        <FieldLabel htmlFor="new-password">
-                          Nouveau mot de passe (8 caractères minimum)
-                        </FieldLabel>
-                        <Input
-                          id="new-password"
-                          type="password"
-                          name="password"
-                          autoComplete="new-password"
-                          required
-                          aria-invalid={Boolean(errors.password)}
-                        />
-                        {errors.password && <FieldError>{errors.password}</FieldError>}
-                      </Field>
-                      <Field data-invalid={Boolean(errors.passwordConfirmation)}>
-                        <FieldLabel htmlFor="new-password-confirmation">
-                          Confirmer le nouveau mot de passe
-                        </FieldLabel>
-                        <Input
-                          id="new-password-confirmation"
-                          type="password"
-                          name="passwordConfirmation"
-                          autoComplete="new-password"
-                          required
-                          aria-invalid={Boolean(errors.passwordConfirmation)}
-                        />
-                        {errors.passwordConfirmation && (
-                          <FieldError>{errors.passwordConfirmation}</FieldError>
-                        )}
-                      </Field>
-                      <Button type="submit" disabled={processing} className="w-fit">
-                        {account.hasPassword
-                          ? 'Modifier le mot de passe'
-                          : 'Définir le mot de passe'}
-                      </Button>
-                    </FieldGroup>
-                  )}
-                </Form>
-              </SettingsSection>
-            </SettingsGroup>
-
-            <SettingsGroup id="notifications" title="Notifications">
-              <SettingsSection
-                title="Canaux"
-                description={`Le point du matin, envoyé à 8 h, liste les produits proches de leur date. Les alertes de sécurité signalent toute modification sensible du compte. Quand tu lances une recette, tes autres appareils te proposent de la suivre.${isSharingKitchen ? ' Les recettes du foyer te préviennent quand un autre membre en lance une.' : ''}`}
-              >
-                <NotificationSettings
-                  notifications={notifications}
-                  pushDevices={pushDevices}
-                  vapidPublicKey={vapidPublicKey}
-                  isSharingKitchen={isSharingKitchen}
-                />
-              </SettingsSection>
-              {householdAlerts.length > 1 && (
-                <SettingsSection
-                  title="Foyers"
-                  description="Le point du matin et les recettes du foyer ne concernent que les foyers que tu suis."
-                >
-                  <FollowedHouseholds households={householdAlerts} />
-                </SettingsSection>
-              )}
-            </SettingsGroup>
-
-            <SettingsGroup id="assistants" title="Assistants">
-              <SettingsSection title="Accès MCP">
-                <div className="space-y-8">
-                  <ConnectorGuide mcpUrl={mcpUrl} embedded />
-
-                  {oauthConnections.length > 0 && (
-                    <div className="space-y-2">
-                      <p className="text-sm font-medium">Applications connectées</p>
-                      <ul className="space-y-2">
-                        {oauthConnections.map((connection) => (
-                          <li
-                            key={connection.id}
-                            className="flex items-center justify-between gap-4 rounded-md bg-muted px-4 py-3"
-                          >
-                            <div className="min-w-0">
-                              <p className="flex items-center gap-2 text-sm font-medium">
-                                <PlugIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                                {connection.clientName ?? 'Application inconnue'}
-                              </p>
-                              <p className="mt-1 text-xs text-muted-foreground">
-                                Autorisée le {formatDate(connection.createdAt)}
-                                {connection.lastUsedAt
-                                  ? `, utilisée le ${formatDate(connection.lastUsedAt)}`
-                                  : ', jamais utilisée'}
-                              </p>
-                            </div>
-                            <RevokeConnectionDialog connection={connection} />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              </SettingsSection>
-            </SettingsGroup>
-
-            <SettingsGroup id="delete-account" title="Supprimer le compte" destructive>
-              <SettingsSection description="Le compte, son inventaire, sa liste de courses et ses recettes sont effacés immédiatement.">
-                <Form route="account.destroy" errorBag="delete">
-                  {({ errors, processing }) => (
-                    <FieldGroup className="max-w-md">
-                      {account.hasPassword ? (
-                        <Field data-invalid={Boolean(errors.password)}>
-                          <FieldLabel htmlFor="delete-password">Mot de passe</FieldLabel>
-                          <Input
-                            id="delete-password"
-                            type="password"
-                            name="password"
-                            autoComplete="current-password"
-                            required
-                            aria-invalid={Boolean(errors.password)}
-                          />
-                          {errors.password && <FieldError>{errors.password}</FieldError>}
-                        </Field>
-                      ) : (
-                        <Field data-invalid={Boolean(errors.email)}>
-                          <FieldLabel htmlFor="delete-email">
-                            Tape l'adresse e-mail du compte pour confirmer
-                          </FieldLabel>
-                          <Input
-                            id="delete-email"
-                            type="email"
-                            name="email"
-                            autoComplete="off"
-                            required
-                            aria-invalid={Boolean(errors.email)}
-                          />
-                          {errors.email && <FieldError>{errors.email}</FieldError>}
-                        </Field>
-                      )}
-                      <Button
-                        type="submit"
-                        variant="destructive"
-                        disabled={processing}
-                        className="w-fit"
-                      >
-                        Supprimer mon compte
-                      </Button>
-                    </FieldGroup>
-                  )}
-                </Form>
-              </SettingsSection>
-            </SettingsGroup>
+            </SettingsSection>
           </div>
-
-          <SettingsContents
-            entries={[
-              ['households', 'Foyers'],
-              ['profile', 'Profil'],
-              ['security', 'Sécurité'],
-              ['notifications', 'Notifications'],
-              ['assistants', 'Assistants'],
-              ['delete-account', 'Supprimer le compte'],
-            ]}
-          />
+          <DeleteAccount account={account} />
         </div>
       </Page>
     </>
