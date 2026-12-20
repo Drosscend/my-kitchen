@@ -1,6 +1,6 @@
 # Glossary
 
-The words of the domain, as the code and the interface use them. Everything belongs to one user.
+The words of the domain, as the code and the interface use them. Everything belongs to one user, who has a household of their own; the data moves to the households step by step ([ADR 0016](docs/adr/0016-households-own-the-data.md)).
 
 ## Identity
 
@@ -11,6 +11,14 @@ The words of the domain, as the code and the interface use them. Everything belo
 **Password reset token**: a single use, hashed link mailed to a user who forgot their password.
 
 **Connected application**: an assistant the user authorized on the consent page to call the MCP endpoint, an OAuth connection in the code. Revoked from the account page.
+
+## Households
+
+**Household** ("Foyer"): the people who share a kitchen, with its pantry, shopping list and recipes. Every account has one of its own from its sign-up, named after its first name.
+
+**Member**: a user who belongs to a household. A person may belong to several.
+
+**Creator**: the member who created a household, who manages it and is never removed from it. A household whose creator deleted their account has none.
 
 ## Inventory
 

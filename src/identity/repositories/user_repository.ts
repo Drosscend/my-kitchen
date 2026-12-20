@@ -1,12 +1,11 @@
 import { inject } from '@adonisjs/core'
-import { PostgresError } from 'postgres'
+import { sql, type Selectable } from 'kysely'
 import { err, ok, type Result } from '#core/result'
 import { EmailAddress } from '#identity/domain/email_address'
 import { User } from '#identity/domain/user'
 import { UserIdentifier } from '#identity/domain/user_identifier'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import type { Users } from '#types/db'
-import type { Selectable } from 'kysely'
 
 interface CreateUserPayload {
   id: UserIdentifier
@@ -25,29 +24,27 @@ export interface EmailAlreadyTakenError {
 export class UserRepository {
   constructor(private readonly transactions: TransactionManager) {}
 
+  /**
+   * A taken address skips the insert instead of failing it, which would
+   * abort the transaction of the caller.
+   */
   async createUser(payload: CreateUserPayload): Promise<Result<User, EmailAlreadyTakenError>> {
-    try {
-      const record = await this.transactions
-        .currentDatabase()
-        .insertInto('users')
-        .values({
-          id: payload.id.toString(),
-          name: payload.name,
-          email: payload.email.toString(),
-          password: payload.passwordHash,
-          google_id: payload.googleId,
-          email_verified_at: payload.emailVerifiedAt,
-        })
-        .returningAll()
-        .executeTakeFirstOrThrow()
+    const record = await this.transactions
+      .currentDatabase()
+      .insertInto('users')
+      .values({
+        id: payload.id.toString(),
+        name: payload.name,
+        email: payload.email.toString(),
+        password: payload.passwordHash,
+        google_id: payload.googleId,
+        email_verified_at: payload.emailVerifiedAt,
+      })
+      .onConflict((conflict) => conflict.expression(sql`lower(email)`).doNothing())
+      .returningAll()
+      .executeTakeFirst()
 
-      return ok(this.#toDomain(record))
-    } catch (error) {
-      if (this.#isEmailTaken(error)) {
-        return err({ type: 'email_already_taken' })
-      }
-      throw error
-    }
+    return record ? ok(this.#toDomain(record)) : err({ type: 'email_already_taken' })
   }
 
   async findUserByEmail(email: EmailAddress) {
@@ -138,14 +135,6 @@ export class UserRepository {
       .deleteFrom('users')
       .where('id', '=', id.toString())
       .execute()
-  }
-
-  #isEmailTaken(cause: unknown) {
-    return (
-      cause instanceof PostgresError &&
-      cause.code === '23505' &&
-      cause.constraint_name === 'users_email_unique'
-    )
   }
 
   #toDomain(record: Selectable<Users>) {

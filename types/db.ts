@@ -56,6 +56,19 @@ export interface ExpiryWarnings {
   user_id: string;
 }
 
+export interface HouseholdMembers {
+  household_id: string;
+  joined_at: Generated<Timestamp>;
+  user_id: string;
+}
+
+export interface Households {
+  created_at: Generated<Timestamp>;
+  creator_id: string | null;
+  id: string;
+  name: string;
+}
+
 export interface IngredientBatches {
   created_at: Generated<Timestamp>;
   expires_on: string | null;
@@ -179,6 +192,8 @@ export interface DB {
   email_verification_tokens: EmailVerificationTokens;
   expiry_notices: ExpiryNotices;
   expiry_warnings: ExpiryWarnings;
+  household_members: HouseholdMembers;
+  households: Households;
   ingredient_batches: IngredientBatches;
   ingredients: Ingredients;
   notification_settings: NotificationSettings;

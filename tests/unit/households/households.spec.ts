@@ -1,0 +1,119 @@
+import app from '@adonisjs/core/services/app'
+import { test } from '@japa/runner'
+import { CreateHousehold } from '#households/actions/create_household'
+import { HouseholdRepository } from '#households/repositories/household_repository'
+import { DeleteAccount } from '#identity/actions/delete_account'
+import { RegisterUser } from '#identity/actions/register_user'
+import { db } from '#shared/services/db'
+import { TransactionManager } from '#shared/services/transaction_manager'
+import { resetState } from '#tests/helpers/state'
+import { createGoogleUser, createUser, TEST_PASSWORD } from '#tests/helpers/users'
+import type { User } from '#identity/domain/user'
+
+class UnavailableCreateHousehold extends CreateHousehold {
+  override execute(): ReturnType<CreateHousehold['execute']> {
+    return Promise.reject(new Error('The households are unavailable'))
+  }
+}
+
+function storedHouseholds() {
+  return db
+    .selectFrom('households')
+    .leftJoin('household_members', 'household_members.household_id', 'households.id')
+    .select(['households.name', 'households.creator_id', 'household_members.user_id'])
+    .orderBy('households.name')
+    .execute()
+}
+
+async function deleteAccount(user: User) {
+  const deleteAccountAction = await app.container.make(DeleteAccount)
+  await deleteAccountAction.execute({ user, password: TEST_PASSWORD })
+}
+
+test.group('Households', (group) => {
+  group.each.setup(() => resetState())
+
+  test('gives every new account a household of its own', async ({ assert }) => {
+    const ada = await createUser('ada@example.com')
+    const grace = await createGoogleUser('grace@example.com')
+
+    assert.deepEqual(await storedHouseholds(), [
+      { name: 'Foyer de Ada', creator_id: grace.id, user_id: grace.id },
+      { name: 'Foyer de Ada Lovelace', creator_id: ada.id, user_id: ada.id },
+    ])
+  })
+
+  test('names the household of an account without a first name', async ({ assert }) => {
+    const registerUser = await app.container.make(RegisterUser)
+
+    await registerUser.execute({
+      name: null,
+      email: 'ada@example.com',
+      password: TEST_PASSWORD,
+      isEmailVerified: true,
+    })
+
+    assert.deepEqual(
+      (await storedHouseholds()).map((household) => household.name),
+      ['Mon foyer']
+    )
+  })
+
+  test('opens no household for an address already taken', async ({ assert }) => {
+    await createUser('ada@example.com')
+    const registerUser = await app.container.make(RegisterUser)
+
+    const taken = await registerUser.execute({
+      name: 'Ada',
+      email: 'ADA@example.com',
+      password: TEST_PASSWORD,
+      isEmailVerified: true,
+    })
+
+    assert.deepEqual(taken, { ok: false, error: { type: 'email_already_taken' } })
+    assert.lengthOf(await storedHouseholds(), 1)
+  })
+
+  test('keeps no account whose household could not be opened', async ({ assert, cleanup }) => {
+    app.container.swap(
+      CreateHousehold,
+      async (resolver) =>
+        new UnavailableCreateHousehold(
+          await resolver.make(HouseholdRepository),
+          await resolver.make(TransactionManager)
+        )
+    )
+    cleanup(() => app.container.restore(CreateHousehold))
+
+    await assert.rejects(() => createUser('ada@example.com'), 'The households are unavailable')
+
+    assert.lengthOf(await db.selectFrom('users').select('id').execute(), 0)
+  })
+
+  test('deletes the households a deleted account leaves empty, never one with members', async ({
+    assert,
+  }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    const adaHousehold = await db
+      .selectFrom('households')
+      .select('id')
+      .where('creator_id', '=', ada.id)
+      .executeTakeFirstOrThrow()
+    await db
+      .insertInto('household_members')
+      .values({ household_id: adaHousehold.id, user_id: bob.id })
+      .execute()
+
+    await deleteAccount(ada)
+
+    assert.sameDeepMembers(await storedHouseholds(), [
+      { name: 'Foyer de Ada Lovelace', creator_id: null, user_id: bob.id },
+      { name: 'Foyer de Ada Lovelace', creator_id: bob.id, user_id: bob.id },
+    ])
+
+    await deleteAccount(bob)
+
+    assert.lengthOf(await storedHouseholds(), 0)
+  })
+})
