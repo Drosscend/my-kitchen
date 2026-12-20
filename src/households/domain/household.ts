@@ -15,6 +15,17 @@ export interface NotCreatorError {
 }
 
 /**
+ * The creator never leaves their household, nor is removed from it.
+ */
+export interface CreatorStaysError {
+  type: 'creator_stays'
+}
+
+export interface MemberNotFoundError {
+  type: 'member_not_found'
+}
+
+/**
  * A household takes the first name of its creator.
  */
 export function defaultHouseholdName(firstName: string) {

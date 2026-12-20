@@ -1,8 +1,9 @@
 import { Form, useRouter } from '@adonisjs/inertia/react'
 import { Head, usePage } from '@inertiajs/react'
-import { LinkIcon, MailIcon, ShareIcon, XIcon } from 'lucide-react'
+import { LinkIcon, LogOutIcon, MailIcon, ShareIcon, UserMinusIcon, XIcon } from 'lucide-react'
 import { format } from '#utils/dates'
 import { type Data } from '@generated/data'
+import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog'
 import { CopyButton } from '~/components/copy_button'
 import { Page, PageHeader } from '~/components/page'
 import { SettingsContents, SettingsGroup, SettingsSection } from '~/components/settings'
@@ -23,7 +24,75 @@ function formatDate(value: string) {
   return format(value, 'd MMM yyyy')
 }
 
-function Members({ details }: { details: Data.Households.HouseholdDetails }) {
+function RemoveMemberDialog({
+  householdId,
+  member,
+}: {
+  householdId: string
+  member: Data.Households.HouseholdDetails['members'][number]
+}) {
+  const router = useRouter()
+
+  return (
+    <ConfirmDeleteDialog
+      title={`Retirer ${member.name} du foyer ?`}
+      description={`${member.name} n'aura plus accès au garde-manger, à la liste de courses ni aux recettes de ce foyer. Ce que ${member.name} y a ajouté reste au foyer. Pour revenir, il faudra une nouvelle invitation.`}
+      confirmLabel="Retirer"
+      onConfirm={() =>
+        router.delete(
+          {
+            route: 'households.members.destroy',
+            routeParams: { household: householdId, id: member.id },
+          },
+          { preserveScroll: true }
+        )
+      }
+      trigger={
+        <Button variant="ghost" size="icon" aria-label={`Retirer ${member.name}`}>
+          <UserMinusIcon className="text-muted-foreground" />
+        </Button>
+      }
+    />
+  )
+}
+
+function LeaveHousehold({ details }: { details: Data.Households.HouseholdDetails }) {
+  const router = useRouter()
+  const isLastMember = details.members.length === 1
+  const consequence = isLastMember
+    ? 'Tu es le dernier membre : le foyer est supprimé avec son garde-manger, sa liste de courses et ses recettes.'
+    : "Tu n'auras plus accès à son garde-manger, sa liste de courses ni ses recettes. Ce que tu y as ajouté reste au foyer. Pour revenir, il faudra une nouvelle invitation."
+
+  return (
+    <SettingsSection description={consequence}>
+      <ConfirmDeleteDialog
+        title={`Quitter ${details.name} ?`}
+        description={consequence}
+        confirmLabel="Quitter"
+        onConfirm={() =>
+          router.delete({
+            route: 'households.membership.destroy',
+            routeParams: { household: details.id },
+          })
+        }
+        trigger={
+          <Button variant="destructive" className="w-fit">
+            <LogOutIcon data-icon="inline-start" />
+            Quitter le foyer
+          </Button>
+        }
+      />
+    </SettingsSection>
+  )
+}
+
+function Members({
+  details,
+  canManage,
+}: {
+  details: Data.Households.HouseholdDetails
+  canManage: boolean
+}) {
   const { user } = usePage().props
 
   return (
@@ -38,7 +107,8 @@ function Members({ details }: { details: Data.Households.HouseholdDetails }) {
         {details.members.map((member) => (
           <li
             key={member.id}
-            className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-md bg-muted px-4 py-3"
+            className="flex items-center justify-between gap-4 rounded-md bg-muted px-4 py-3 data-removable:py-2 data-removable:pr-2"
+            data-removable={canManage && !member.isCreator ? '' : undefined}
           >
             <div className="min-w-0">
               <p className="text-sm font-medium">
@@ -50,6 +120,9 @@ function Members({ details }: { details: Data.Households.HouseholdDetails }) {
               <p className="mt-1 truncate text-xs text-muted-foreground">{member.email}</p>
             </div>
             {member.isCreator && <span className="text-xs text-muted-foreground">Créateur</span>}
+            {canManage && !member.isCreator && (
+              <RemoveMemberDialog householdId={details.id} member={member} />
+            )}
           </li>
         ))}
       </ul>
@@ -211,6 +284,10 @@ export default function ShowHousehold({
 
   contents.push(['settings', 'Réglages'])
 
+  if (!canManage) {
+    contents.push(['leave', 'Quitter le foyer'])
+  }
+
   return (
     <>
       <Head title={details.name} />
@@ -222,7 +299,7 @@ export default function ShowHousehold({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-14">
           <div className="min-w-0 space-y-12">
             <SettingsGroup id="members" title="Membres">
-              <Members details={details} />
+              <Members details={details} canManage={canManage} />
             </SettingsGroup>
 
             {canManage && (
@@ -275,6 +352,12 @@ export default function ShowHousehold({
                 <ExpiryWarningSettings warnings={expiryWarnings} isReadOnly={!canManage} />
               </SettingsSection>
             </SettingsGroup>
+
+            {!canManage && (
+              <SettingsGroup id="leave" title="Quitter le foyer" destructive>
+                <LeaveHousehold details={details} />
+              </SettingsGroup>
+            )}
           </div>
 
           <SettingsContents entries={contents} />

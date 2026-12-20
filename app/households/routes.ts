@@ -14,6 +14,9 @@ const CreateInvitationLinkController = () =>
   import('#app/households/controllers/create_invitation_link_controller')
 const CancelInvitationController = () =>
   import('#app/households/controllers/cancel_invitation_controller')
+const RemoveMemberController = () => import('#app/households/controllers/remove_member_controller')
+const LeaveHouseholdController = () =>
+  import('#app/households/controllers/leave_household_controller')
 const InvitationController = () => import('#app/households/controllers/invitation_controller')
 const JoinHouseholdController = () =>
   import('#app/households/controllers/join_household_controller')
@@ -45,6 +48,12 @@ router
     router
       .delete('invitations/:id', [CancelInvitationController, 'execute'])
       .as('households.invitations.destroy')
+    router
+      .delete('members/:id', [RemoveMemberController, 'execute'])
+      .as('households.members.destroy')
+    router
+      .delete('membership', [LeaveHouseholdController, 'execute'])
+      .as('households.membership.destroy')
   })
   .prefix('households/:household')
   .where('household', HOUSEHOLD_ID_PATTERN)

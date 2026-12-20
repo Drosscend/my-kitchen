@@ -20,7 +20,9 @@ export const controllers = {
     Invitation: () => import('#app/households/controllers/invitation_controller'),
     InviteByEmail: () => import('#app/households/controllers/invite_by_email_controller'),
     JoinHousehold: () => import('#app/households/controllers/join_household_controller'),
+    LeaveHousehold: () => import('#app/households/controllers/leave_household_controller'),
     OpenSection: () => import('#app/households/controllers/open_section_controller'),
+    RemoveMember: () => import('#app/households/controllers/remove_member_controller'),
     RenameHousehold: () => import('#app/households/controllers/rename_household_controller'),
   },
   identity: {
