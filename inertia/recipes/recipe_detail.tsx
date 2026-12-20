@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { formatAmount, plural } from '#utils/text'
 import { CopyButton } from '~/components/copy_button'
 import { Button } from '~/components/ui/button'
+import { usePushSubscription } from '~/notifications/use_push_subscription'
 import { formatRecipeText, ingredientsByRef } from '~/recipes/format'
 import { NotesRenderer } from '~/recipes/notes_renderer'
 import { RecipeStepDisplay } from '~/recipes/recipe_step'
@@ -18,6 +19,7 @@ interface RecipeDetailProps {
 
 export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
   const [completedSteps, setCompleted] = useState<string[]>([])
+  const push = usePushSubscription()
   const ingredients = ingredientsByRef(recipe.ingredients)
 
   function toggleStep(ref: string) {
@@ -39,10 +41,13 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
           {recipe.steps.length > 0 && (
             <Form route="cooking.start" routeParams={{ id: recipe.id }}>
               {({ processing }) => (
-                <Button type="submit" size="lg" disabled={processing}>
-                  <CookingPotIcon data-icon="inline-start" />
-                  Cuisiner
-                </Button>
+                <>
+                  {push.endpoint && <input type="hidden" name="device" value={push.endpoint} />}
+                  <Button type="submit" size="lg" disabled={processing}>
+                    <CookingPotIcon data-icon="inline-start" />
+                    Cuisiner
+                  </Button>
+                </>
               )}
             </Form>
           )}

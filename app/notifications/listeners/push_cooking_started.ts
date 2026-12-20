@@ -1,0 +1,21 @@
+import { inject } from '@adonisjs/core'
+import { NotifyDevices } from '#notifications/actions/notify_devices'
+import type { CookingStarted } from '#cooking/cooking_started'
+
+@inject()
+export default class PushCookingStarted {
+  constructor(private readonly devices: NotifyDevices) {}
+
+  async handle(started: CookingStarted) {
+    await this.devices.execute({
+      userId: started.userId,
+      alert: 'cooking',
+      exceptEndpoint: started.device,
+      message: {
+        title: started.recipeTitle,
+        body: 'Recette lancée sur un autre appareil. Touche pour la suivre ici.',
+        url: `/cook/${started.code}`,
+      },
+    })
+  }
+}

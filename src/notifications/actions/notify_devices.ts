@@ -7,9 +7,19 @@ import type { UserIdentifier } from '#identity/domain/user_identifier'
 
 export interface NotifyDevicesParams {
   userId: UserIdentifier
-  alert: 'expiry' | 'security'
+  alert: 'expiry' | 'security' | 'cooking'
   message: PushMessage
+  /**
+   * The device the change comes from, which needs no telling.
+   */
+  exceptEndpoint?: string | null
 }
+
+/**
+ * A started recipe is old news after a quarter of an hour: a device
+ * offline longer never shows it.
+ */
+const COOKING_TTL_SECONDS = 15 * 60
 
 /**
  * Pushes an alert to every device of the user who kept it on. A device
@@ -32,15 +42,27 @@ export class NotifyDevices {
 
     const settings = await this.settings.execute(params.userId)
 
-    if (!(params.alert === 'expiry' ? settings.expiryPush : settings.securityPush)) {
+    const isOn = {
+      expiry: settings.expiryPush,
+      security: settings.securityPush,
+      cooking: settings.cookingPush,
+    }[params.alert]
+
+    if (!isOn) {
       return 0
     }
 
+    const ttlSeconds = params.alert === 'cooking' ? COOKING_TTL_SECONDS : undefined
+    const subscriptions = await this.subscriptions.findForUser(params.userId)
     let reached = 0
 
-    for (const subscription of await this.subscriptions.findForUser(params.userId)) {
+    for (const subscription of subscriptions) {
+      if (subscription.endpoint === params.exceptEndpoint) {
+        continue
+      }
+
       try {
-        if ((await this.sender.send(subscription, params.message)) === 'gone') {
+        if ((await this.sender.send(subscription, params.message, ttlSeconds)) === 'gone') {
           await this.subscriptions.removeById(subscription.id)
         } else {
           reached += 1

@@ -12,6 +12,7 @@ export class NotificationSettingsRepository {
       expiry_mail: changes.expiryMail,
       expiry_push: changes.expiryPush,
       security_push: changes.securityPush,
+      cooking_push: changes.cookingPush,
     }
 
     await this.transactions

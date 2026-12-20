@@ -17,17 +17,24 @@ export interface PushTarget {
   auth: string
 }
 
+const ONE_DAY_IN_SECONDS = 86_400
+
 /**
- * Delivers a message to one device through its push service. A device
- * that unsubscribed or uninstalled the app answers 404 or 410: it is gone
- * for good.
+ * Delivers a message to one device through its push service, which drops
+ * it once `ttlSeconds` pass without reaching the device. A device that
+ * unsubscribed or uninstalled the app answers 404 or 410: it is gone for
+ * good.
  */
 export class PushSender {
   get isEnabled() {
     return webPushConfig !== null
   }
 
-  async send(target: PushTarget, message: PushMessage): Promise<'sent' | 'gone'> {
+  async send(
+    target: PushTarget,
+    message: PushMessage,
+    ttlSeconds = ONE_DAY_IN_SECONDS
+  ): Promise<'sent' | 'gone'> {
     if (!webPushConfig) {
       throw new Error('Web push is not configured')
     }
@@ -36,7 +43,7 @@ export class PushSender {
       await sendNotification(
         { endpoint: target.endpoint, keys: { p256dh: target.p256dh, auth: target.auth } },
         JSON.stringify(message),
-        { vapidDetails: webPushConfig, TTL: 86_400 }
+        { vapidDetails: webPushConfig, TTL: ttlSeconds }
       )
       return 'sent'
     } catch (error) {

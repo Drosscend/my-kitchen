@@ -180,6 +180,19 @@ function NotificationSettings({
             </div>
           )}
         </div>
+        {vapidPublicKey && (
+          <div className="grid min-h-12 grid-cols-(--notification-columns) items-center border-t">
+            <span className="text-sm font-medium">Recettes lancées</span>
+            <div className="col-start-3 flex justify-center">
+              <Switch
+                aria-label="Recettes lancées en push"
+                checked={hasDevice && notifications.cookingPush}
+                disabled={!hasDevice}
+                onCheckedChange={(cookingPush) => update({ cookingPush })}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {vapidPublicKey && (
@@ -579,7 +592,7 @@ export default function ShowAccount({
             <Group id="notifications" title="Notifications">
               <Section
                 title="Canaux"
-                description="Le point du matin, envoyé à 8 h, liste les produits proches de leur date. Les alertes de sécurité signalent toute modification sensible du compte."
+                description="Le point du matin, envoyé à 8 h, liste les produits proches de leur date. Les alertes de sécurité signalent toute modification sensible du compte. Quand tu lances une recette, tes autres appareils te proposent de la suivre."
               >
                 <NotificationSettings
                   notifications={notifications}

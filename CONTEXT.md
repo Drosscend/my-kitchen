@@ -76,4 +76,6 @@ Part of the inventory capability.
 
 **Notification settings**: the channels, mail and push, a user chose for each alert. Security mails cannot be turned off.
 
+**Cooking alert** ("Recettes lancées"): the push a recipe started on one device sends to the other devices of the account, dropped when it cannot arrive within fifteen minutes.
+
 **Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system.
