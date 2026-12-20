@@ -1,6 +1,6 @@
 # Glossary
 
-The words of the domain, as the code and the interface use them. The pantry, the shopping list, the warning days and the recipes belong to a household; the cooking sessions still belong to one user, who has a household of their own, and move to the households in a later step ([ADR 0016](docs/adr/0016-households-own-the-data.md)).
+The words of the domain, as the code and the interface use them. The kitchen belongs to a household: its pantry, shopping list, warning days, recipes and cooking sessions. Every user has a household of their own ([ADR 0016](docs/adr/0016-households-own-the-data.md)).
 
 ## Identity
 
@@ -72,9 +72,9 @@ Part of the inventory capability.
 
 ## Cooking
 
-**Cooking session**: a frozen copy of a recipe under a six digit code, open to whoever holds the code, valid six hours after its last change.
+**Cooking session**: a frozen copy of a recipe of a household under a six digit code, open to whoever holds the code, valid six hours after its last change. It remembers the member who started it; the demo session has no household.
 
-**Ongoing session** ("En cours"): a cooking session an account started and nobody closed, listed on its recipe library so its other devices open it without the code.
+**Ongoing session** ("En cours"): a cooking session of a household that nobody closed, listed on its recipe library so the devices of its members open it without the code.
 
 **Synced timer**: a timer every device derives from the server clock: a running one stores when it started, a paused one what is left.
 

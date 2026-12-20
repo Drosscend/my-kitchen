@@ -6,11 +6,16 @@ import {
   generateSessionCode,
 } from '#cooking/domain/cooking_session'
 import { TransactionManager } from '#shared/services/transaction_manager'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { RecipeView } from '#recipes/queries/recipe_query'
 
+/**
+ * The demo session belongs to no household and nobody started it.
+ */
 interface CreateSessionPayload {
-  userId: UserIdentifier | null
+  householdId: HouseholdIdentifier | null
+  startedById: UserIdentifier | null
   recipe: RecipeView
   state: CookingSessionState
   expiresAt: Date
@@ -55,7 +60,8 @@ export class CookingSessionRepository {
       .insertInto('cooking_sessions')
       .values({
         code,
-        user_id: payload.userId?.toString() ?? null,
+        household_id: payload.householdId?.toString() ?? null,
+        started_by_id: payload.startedById?.toString() ?? null,
         recipe: sql`${payload.recipe}::jsonb`,
         state: sql`${payload.state}::jsonb`,
         expires_at: payload.expiresAt,
