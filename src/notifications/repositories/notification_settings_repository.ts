@@ -13,6 +13,7 @@ export class NotificationSettingsRepository {
       expiry_push: changes.expiryPush,
       security_push: changes.securityPush,
       cooking_push: changes.cookingPush,
+      household_cooking_push: changes.householdCookingPush,
     }
 
     await this.transactions

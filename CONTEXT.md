@@ -80,7 +80,7 @@ Part of the inventory capability.
 
 **Cooking session**: a frozen copy of a recipe of a household under a six digit code, open to whoever holds the code, valid six hours after its last change. It remembers the member who started it; the demo session has no household.
 
-**Ongoing session** ("En cours"): a cooking session of a household that nobody closed, listed on its recipe library so the devices of its members open it without the code.
+**Ongoing session** ("En cours"): a cooking session of a household that nobody closed, listed on its recipe library so the devices of its members open it without the code, with the first name of the member who started it when it is someone else.
 
 **Synced timer**: a timer every device derives from the server clock: a running one stores when it started, a paused one what is left.
 
@@ -88,12 +88,14 @@ Part of the inventory capability.
 
 **Expiry digest** ("Point du matin"): the morning mail and push listing the batches of the households a user follows that became expiring soon, expired or to check since the previous one, named by household once there are several.
 
-**Followed household**: a household whose expiry alerts reach a member, every one until they mute it from their notifications. Leaving it forgets the choice.
+**Followed household**: a household whose expiry alerts and household cooking alerts reach a member, every one until they mute it from their notifications. Leaving it forgets the choice.
 
 **Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once.
 
 **Notification settings**: the channels, mail and push, a user chose for each alert. Security mails cannot be turned off.
 
 **Cooking alert** ("Recettes lancées"): the push a recipe started on one device sends to the other devices of the account, dropped when it cannot arrive within fifteen minutes.
+
+**Household cooking alert** ("Recettes du foyer"): the push a recipe started by a member sends to the other members of the household who turned it on, off by default and offered once a household is shared. It lasts fifteen minutes too.
 
 **Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system.

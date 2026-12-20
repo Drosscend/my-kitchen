@@ -1,6 +1,6 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
-import { householdPath, ownHousehold } from '#tests/helpers/households'
+import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { fakePushSender, restorePushSender } from '#tests/helpers/push'
 import { addRecipe, BREAD } from '#tests/helpers/recipes'
@@ -9,10 +9,14 @@ import { createUser } from '#tests/helpers/users'
 import type { User } from '#identity/domain/user'
 import type { ApiClient } from '@japa/api-client'
 
-async function startSession(client: ApiClient, user: User) {
-  const recipe = await addRecipe(user, BREAD)
+/**
+ * Starts a recipe of the household `owner` opened at sign-up, the user's
+ * own one unless told otherwise.
+ */
+async function startSession(client: ApiClient, user: User, owner = user) {
+  const recipe = await addRecipe(owner, BREAD)
   const response = await client
-    .post(`${await householdPath(user)}/recipes/${recipe.id}/cook`)
+    .post(`${await householdPath(owner)}/recipes/${recipe.id}/cook`)
     .loginAs(user)
     .withCsrfToken()
     .redirects(0)
@@ -237,6 +241,71 @@ test.group('Cooking sessions', (group) => {
     await startSession(client, ada)
 
     assert.lengthOf(sender.sent, 0)
+  })
+
+  test('names the member who started a session for the others', async ({ client, assert }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    await db.updateTable('users').set({ name: 'Bob' }).where('id', '=', bob.id).execute()
+    await joinHousehold(bob, ada)
+    const own = await startSession(client, ada)
+    const bobs = await startSession(client, bob, ada)
+
+    const startedBy = async (viewer: User) => {
+      const page = await client
+        .get(`${await householdPath(ada)}/recipes`)
+        .loginAs(viewer)
+        .withInertia()
+      const sessions: { code: string; startedBy: string | null }[] =
+        page.inertiaProps.ongoingSessions
+      return Object.fromEntries(sessions.map((session) => [session.code, session.startedBy]))
+    }
+
+    assert.deepEqual(await startedBy(ada), { [own.code]: null, [bobs.code]: 'Bob' })
+    assert.deepEqual(await startedBy(bob), { [own.code]: 'Ada Lovelace', [bobs.code]: null })
+  })
+
+  test('pushes a started recipe to the members who asked for it', async ({ client, assert }) => {
+    const sender = fakePushSender()
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    const grace = await createUser('grace@example.com')
+    const linus = await createUser('linus@example.com')
+    await db.updateTable('users').set({ name: 'Bob' }).where('id', '=', bob.id).execute()
+    for (const member of [bob, grace, linus]) {
+      await joinHousehold(member, ada)
+    }
+    await addDevice(ada, 'https://push.example/ada')
+    await addDevice(grace, 'https://push.example/grace')
+    await addDevice(linus, 'https://push.example/linus')
+    for (const member of [ada, linus]) {
+      await client
+        .put('/account/notifications')
+        .loginAs(member)
+        .withCsrfToken()
+        .json({ householdCookingPush: true })
+        .redirects(0)
+    }
+    await client
+      .put(`/account/notifications/households/${(await ownHousehold(ada)).toString()}`)
+      .loginAs(linus)
+      .withCsrfToken()
+      .json({ isFollowed: false })
+      .redirects(0)
+
+    const { code } = await startSession(client, bob, ada)
+
+    assert.deepEqual(sender.sent, [
+      {
+        endpoint: 'https://push.example/ada',
+        message: {
+          title: 'Pain maison',
+          body: 'Bob vient de lancer cette recette. Touche pour la suivre.',
+          url: `/cook/${code}`,
+        },
+        ttlSeconds: 900,
+      },
+    ])
   })
 
   test('closes a session for every device and never reopens it', async ({ client }) => {

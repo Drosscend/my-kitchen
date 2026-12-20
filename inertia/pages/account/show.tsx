@@ -47,10 +47,12 @@ function NotificationSettings({
   notifications,
   pushDevices,
   vapidPublicKey,
+  isSharingKitchen,
 }: {
   notifications: Data.Notifications.NotificationSettings
   pushDevices: Data.Notifications.PushDevice[]
   vapidPublicKey: string | null
+  isSharingKitchen: boolean
 }) {
   const router = useRouter()
   const push = usePushSubscription()
@@ -143,6 +145,19 @@ function NotificationSettings({
                 checked={hasDevice && notifications.cookingPush}
                 disabled={!hasDevice}
                 onCheckedChange={(cookingPush) => update({ cookingPush })}
+              />
+            </div>
+          </div>
+        )}
+        {vapidPublicKey && isSharingKitchen && (
+          <div className="grid min-h-12 grid-cols-(--notification-columns) items-center border-t">
+            <span className="text-sm font-medium">Recettes du foyer</span>
+            <div className="col-start-3 flex justify-center">
+              <Switch
+                aria-label="Recettes du foyer en push"
+                checked={hasDevice && notifications.householdCookingPush}
+                disabled={!hasDevice}
+                onCheckedChange={(householdCookingPush) => update({ householdCookingPush })}
               />
             </div>
           </div>
@@ -388,6 +403,8 @@ export default function ShowAccount({
   mcpUrl,
   canSignInWithGoogle,
 }: PageProps) {
+  const isSharingKitchen = householdAlerts.some((household) => household.isShared)
+
   return (
     <>
       <Head title="Mon compte" />
@@ -557,18 +574,19 @@ export default function ShowAccount({
             <SettingsGroup id="notifications" title="Notifications">
               <SettingsSection
                 title="Canaux"
-                description="Le point du matin, envoyé à 8 h, liste les produits proches de leur date. Les alertes de sécurité signalent toute modification sensible du compte. Quand tu lances une recette, tes autres appareils te proposent de la suivre."
+                description={`Le point du matin, envoyé à 8 h, liste les produits proches de leur date. Les alertes de sécurité signalent toute modification sensible du compte. Quand tu lances une recette, tes autres appareils te proposent de la suivre.${isSharingKitchen ? ' Les recettes du foyer te préviennent quand un autre membre en lance une.' : ''}`}
               >
                 <NotificationSettings
                   notifications={notifications}
                   pushDevices={pushDevices}
                   vapidPublicKey={vapidPublicKey}
+                  isSharingKitchen={isSharingKitchen}
                 />
               </SettingsSection>
               {householdAlerts.length > 1 && (
                 <SettingsSection
                   title="Foyers"
-                  description="Le point du matin regroupe les produits des foyers que tu suis."
+                  description="Le point du matin et les recettes du foyer ne concernent que les foyers que tu suis."
                 >
                   <FollowedHouseholds households={householdAlerts} />
                 </SettingsSection>

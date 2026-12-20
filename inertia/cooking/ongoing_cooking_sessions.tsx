@@ -28,7 +28,10 @@ export function OngoingCookingSessions({ sessions }: { sessions: OngoingCookingS
             <CookingPotIcon aria-hidden className="size-5 shrink-0 text-primary" />
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold">{session.recipeTitle}</p>
-              <p className="text-sm text-muted-foreground tabular-nums">{progressOf(session)}</p>
+              <p className="truncate text-sm text-muted-foreground tabular-nums">
+                {progressOf(session)}
+                {session.startedBy && ` · lancée par ${session.startedBy}`}
+              </p>
             </div>
             <Button
               variant="outline"

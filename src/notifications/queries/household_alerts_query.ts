@@ -11,6 +11,10 @@ export interface HouseholdAlerts {
    * Whether its expiry alerts reach the user: on until they mute it.
    */
   isFollowed: boolean
+  /**
+   * Whether other people belong to it, whose cooking can reach the user.
+   */
+  isShared: boolean
 }
 
 /**
@@ -36,10 +40,11 @@ export class HouseholdAlertsQuery {
     ])
     const mutedIds = new Set(muted.map(({ household_id: householdId }) => householdId))
 
-    return households.map(({ id, name }) => ({
+    return households.map(({ id, name, memberCount }) => ({
       id: HouseholdIdentifier.fromString(id),
       name,
       isFollowed: !mutedIds.has(id),
+      isShared: memberCount > 1,
     }))
   }
 }
