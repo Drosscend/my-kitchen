@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:26.15.0-alpine3.25 AS base
+FROM node:26.15.1-alpine3.25 AS base
 WORKDIR /app
 
 # All dependencies (build stage)
@@ -20,6 +20,7 @@ COPY . .
 RUN node ace build
 
 FROM base AS production
+RUN apk upgrade --no-cache
 ENV NODE_ENV=production
 ENV PORT=3333
 ENV HOST=0.0.0.0
