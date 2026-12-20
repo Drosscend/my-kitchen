@@ -1,8 +1,10 @@
+import emitter from '@adonisjs/core/services/emitter'
 import { test } from '@japa/runner'
 import { ok } from '#core/result'
 import { RegisterUser } from '#identity/actions/register_user'
 import { EmailAddress } from '#identity/domain/email_address'
 import { User } from '#identity/domain/user'
+import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { UserRepository } from '#identity/repositories/user_repository'
 
@@ -16,7 +18,12 @@ interface CreateUserPayload {
 }
 
 test.group('RegisterUser', () => {
-  test('normalizes user data before persistence', async ({ assert }) => {
+  test('normalizes user data before persistence and announces the account', async ({
+    assert,
+    cleanup,
+  }) => {
+    const events = emitter.fake(['account:created'])
+    cleanup(() => emitter.restore())
     let receivedPayload: CreateUserPayload | undefined
     // SAFETY: RegisterUser only calls `createUser` on its repository dependency.
     const users = {
@@ -25,7 +32,7 @@ test.group('RegisterUser', () => {
         return Promise.resolve(ok(User.create(payload)))
       },
     } as UserRepository
-    const registerUser = new RegisterUser(users)
+    const registerUser = new RegisterUser(users, new TransactionManager())
 
     const result = await registerUser.execute({
       name: '  Ada Lovelace  ',
@@ -38,5 +45,6 @@ test.group('RegisterUser', () => {
     assert.equal(receivedPayload?.name, 'Ada Lovelace')
     assert.equal(receivedPayload?.email.toString(), 'ada@example.com')
     assert.notEqual(receivedPayload?.passwordHash, 'a-secure-password')
+    events.assertEmitted('account:created')
   })
 })

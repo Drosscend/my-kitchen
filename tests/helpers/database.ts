@@ -23,10 +23,12 @@ export async function migrateTestDatabase() {
 }
 
 /**
- * Every other table hangs off users through cascading foreign keys,
- * except the OAuth clients and sessions that belong to no account.
+ * Every other table hangs off users or households through cascading
+ * foreign keys, except the OAuth clients and sessions that belong to no
+ * account.
  */
 export async function resetDatabase() {
   await db.deleteFrom('oauth_models').execute()
   await db.deleteFrom('users').execute()
+  await db.deleteFrom('households').execute()
 }

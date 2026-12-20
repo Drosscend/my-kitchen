@@ -1,8 +1,10 @@
 import { inject } from '@adonisjs/core'
+import emitter from '@adonisjs/core/services/emitter'
 import { err, ok, type Result } from '#core/result'
 import { EmailAddress } from '#identity/domain/email_address'
 import { verifyPassword, type InvalidCredentialsError } from '#identity/domain/password'
 import { UserRepository } from '#identity/repositories/user_repository'
+import { TransactionManager } from '#shared/services/transaction_manager'
 import type { User } from '#identity/domain/user'
 
 /**
@@ -23,12 +25,15 @@ export type DeleteAccountError = InvalidCredentialsError | EmailMismatchError
 export type DeleteAccountResult = Result<void, DeleteAccountError>
 
 /**
- * Everything the account owns hangs off the users row through cascading
- * foreign keys, so deleting the row is the whole job.
+ * What the account owns alone hangs off the users row through cascading
+ * foreign keys; the households it leaves empty go with it.
  */
 @inject()
 export class DeleteAccount {
-  constructor(private readonly users: UserRepository) {}
+  constructor(
+    private readonly users: UserRepository,
+    private readonly transactions: TransactionManager
+  ) {}
 
   async execute(params: DeleteAccountParams): Promise<DeleteAccountResult> {
     const confirmation = await this.#confirm(params)
@@ -37,7 +42,11 @@ export class DeleteAccount {
       return err(confirmation.error)
     }
 
-    await this.users.deleteUser(params.user.getIdentifier())
+    await this.transactions.run(async () => {
+      await this.users.deleteUser(params.user.getIdentifier())
+      await emitter.emit('account:deleted', { userId: params.user.getIdentifier() })
+    })
+
     return ok(undefined)
   }
 

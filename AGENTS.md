@@ -20,7 +20,7 @@ Mon Garde-Manger: kitchen inventory, shopping list, recipes and a shared cooking
 ## Structure
 
 - `app/<capability>` delivers HTTP and Inertia; `src/<capability>` holds the Actions, Queries, domain and repositories. `src` never imports `app` or `inertia`.
-- The capabilities are `identity`, `inventory` (pantry and shopping list), `recipes`, `cooking` and `notifications`. They depend on each other in one direction ([ADR 0015](docs/adr/0015-one-way-dependencies-between-capabilities.md)), which the `capability-dependency-order` lint rule checks.
+- The capabilities are `identity`, `households` (the people sharing a kitchen), `inventory` (pantry and shopping list), `recipes`, `cooking` and `notifications`. They depend on each other in one direction ([ADR 0015](docs/adr/0015-one-way-dependencies-between-capabilities.md)), which the `capability-dependency-order` lint rule checks.
 - `utils/` holds plain functions shared by the server and the browser (dates, text): with `types/`, the only code that crosses that boundary.
 - `app/mcp` adapts the MCP SDK to the same Actions and Queries, one stateless server per request bound to the token owner. `app/oauth` mounts the authorization server that issues those tokens.
 

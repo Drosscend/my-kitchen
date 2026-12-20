@@ -27,6 +27,7 @@
     "#app/*": "./app/*.js",
     "#core/*": "./src/core/*.js",
     "#identity/*": "./src/identity/*.js",
+    "#households/*": "./src/households/*.js",
     "#inventory/*": "./src/inventory/*.js",
     "#recipes/*": "./src/recipes/*.js",
     "#cooking/*": "./src/cooking/*.js",

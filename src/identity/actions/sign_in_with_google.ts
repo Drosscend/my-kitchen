@@ -1,9 +1,11 @@
 import { inject } from '@adonisjs/core'
+import emitter from '@adonisjs/core/services/emitter'
 import { err, ok, type Result } from '#core/result'
 import { EmailAddress, type InvalidEmailAddressError } from '#identity/domain/email_address'
 import { normalizeName, type User } from '#identity/domain/user'
 import { UserIdentifier } from '#identity/domain/user_identifier'
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository'
+import { TransactionManager } from '#shared/services/transaction_manager'
 
 /**
  * The profile Google returns once the user consented.
@@ -45,7 +47,10 @@ export type SignInWithGoogleResult = Result<
  */
 @inject()
 export class SignInWithGoogle {
-  constructor(private readonly users: UserRepository) {}
+  constructor(
+    private readonly users: UserRepository,
+    private readonly transactions: TransactionManager
+  ) {}
 
   async execute(params: SignInWithGoogleParams): Promise<SignInWithGoogleResult> {
     const linked = await this.users.findUserByGoogleId(params.googleId)
@@ -67,16 +72,23 @@ export class SignInWithGoogle {
     const existing = await this.users.findUserByEmail(email.value)
 
     if (!existing) {
-      const created = await this.users.createUser({
-        id: UserIdentifier.generate(),
-        name: normalizeName(params.name),
-        email: email.value,
-        passwordHash: null,
-        googleId: params.googleId,
-        emailVerifiedAt: new Date(),
-      })
+      return this.transactions.run(async () => {
+        const created = await this.users.createUser({
+          id: UserIdentifier.generate(),
+          name: normalizeName(params.name),
+          email: email.value,
+          passwordHash: null,
+          googleId: params.googleId,
+          emailVerifiedAt: new Date(),
+        })
 
-      return created.ok ? ok({ user: created.value, isNewAccount: true }) : created
+        if (!created.ok) {
+          return created
+        }
+
+        await emitter.emit('account:created', { user: created.value })
+        return ok({ user: created.value, isNewAccount: true })
+      })
     }
 
     if (!existing.isEmailVerified) {

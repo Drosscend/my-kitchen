@@ -8,10 +8,11 @@ import { isImportPath } from '../import_source.ts'
  */
 const RANKS = new Map([
   ['identity', 0],
-  ['inventory', 1],
-  ['recipes', 2],
-  ['notifications', 2],
-  ['cooking', 3],
+  ['households', 1],
+  ['inventory', 2],
+  ['recipes', 3],
+  ['notifications', 3],
+  ['cooking', 4],
 ])
 
 function capabilityOf(path: string) {
@@ -24,7 +25,7 @@ export const capabilityDependencyOrderRule = defineRule({
     docs: { description: 'Keep the dependencies between capabilities one way.' },
     messages: {
       upwardImport:
-        '{{from}} cannot import "{{source}}": capabilities depend one way, cooking, recipes or notifications, inventory, identity.',
+        '{{from}} cannot import "{{source}}": capabilities depend one way, cooking, recipes or notifications, inventory, households, identity.',
       repositoryImport:
         '{{from}} cannot import "{{source}}": use an Action or a Query of another capability, never its repository.',
     },
