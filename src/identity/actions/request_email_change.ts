@@ -18,11 +18,13 @@ export interface RequestEmailChangeParams {
 export interface SameEmailError {
 	type: 'same_email';
 }
+
 export type RequestEmailChangeError =
 	| InvalidCredentialsError
 	| InvalidEmailAddressError
 	| SameEmailError
 	| EmailAlreadyTakenError;
+
 export type RequestEmailChangeResult = Result<EmailAddress, RequestEmailChangeError>;
 
 /**
@@ -52,11 +54,14 @@ export class RequestEmailChange {
 			return err({ type: 'same_email' });
 		}
 
-		if (await this.users.findUserByEmail(email.value)) {
+		const owner = await this.users.findUserByEmail(email.value);
+
+		if (owner) {
 			return err({ type: 'email_already_taken' });
 		}
 
 		await this.sendEmailVerification.execute({ user: params.user, email: email.value });
+
 		return ok(email.value);
 	}
 }

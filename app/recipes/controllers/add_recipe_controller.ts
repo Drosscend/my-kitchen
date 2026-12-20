@@ -10,6 +10,7 @@ export default class AddRecipeController {
 
 	async execute({ request, response, session, householdId, params }: HttpContext) {
 		const content = await request.validateUsing(recipeValidator);
+
 		const result = await this.addRecipe.execute({
 			householdId,
 			content,
@@ -17,11 +18,13 @@ export default class AddRecipeController {
 
 		if (!result.ok) {
 			session.flash('error', invalidRecipeMessage(result.error));
+
 			return response.redirect().back();
 		}
 
 		session.flash('success', 'Recette enregistrée');
 		session.flash('event', { name: 'recipe-create' });
+
 		return response.redirect().toRoute('recipes.show', { household: params.household, id: result.value.id });
 	}
 }

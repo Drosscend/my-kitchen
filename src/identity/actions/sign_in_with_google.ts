@@ -34,6 +34,7 @@ export type SignInWithGoogleError =
 	| AccountEmailUnverifiedError
 	| InvalidEmailAddressError
 	| EmailAlreadyTakenError;
+
 export type SignInWithGoogleResult = Result<{ user: User; isNewAccount: boolean }, SignInWithGoogleError>;
 
 /**
@@ -86,6 +87,7 @@ export class SignInWithGoogle {
 				}
 
 				await emitter.emit('account:created', { user: created.value });
+
 				return ok({ user: created.value, isNewAccount: true });
 			});
 		}

@@ -128,7 +128,7 @@ export function InventoryToolbar({
 					multiple
 					variant="outline"
 					aria-label="Filtres rapides"
-					value={flags.filter((flag) => filters[flag.value]).map((flag) => flag.value)}
+					value={flags.flatMap((flag) => (filters[flag.value] ? [flag.value] : []))}
 					onValueChange={(pressed) =>
 						onUpdateFilters(Object.fromEntries(flags.map((flag) => [flag.value, pressed.includes(flag.value)])))
 					}

@@ -9,12 +9,14 @@ export function formatDuration(seconds: number) {
 
 	const minutes = Math.floor(seconds / 60);
 	const rest = seconds % 60;
+
 	return rest > 0 ? `${minutes}min ${rest}s` : `${minutes}min`;
 }
 
 export function formatTimer(seconds: number) {
 	const minutes = Math.floor(seconds / 60);
 	const rest = seconds % 60;
+
 	return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
 }
 
@@ -43,6 +45,7 @@ export function splitStep(
 	options: { appendTimer: boolean },
 ): StepPart[] {
 	const timerSeconds = step.timerSeconds || null;
+
 	const text =
 		options.appendTimer && timerSeconds && !step.content.includes('{timer}') ? `${step.content} {timer}` : step.content;
 
@@ -58,6 +61,7 @@ export function splitStep(
 			}
 
 			const ingredient = ingredients.get(part);
+
 			return ingredient ? { kind: 'ingredient', ingredient } : { kind: 'text', text: `{${part}}` };
 		})
 		.filter((part) => part.kind !== 'text' || part.text);
@@ -117,13 +121,24 @@ export function formatRecipeText(recipe: Recipe) {
 	return lines.join('\n').trim();
 }
 
+function distanceUnit(days: number) {
+	if (days < 7) {
+		return 'day';
+	}
+
+	if (days < 31) {
+		return 'week';
+	}
+
+	return days < 366 ? 'month' : 'year';
+}
+
 /**
  * "aujourd’hui", "hier", "il y a 3 jours", then weeks, months and years.
  * Left to choose the unit, date-fns would also count hours and quarters.
  */
 export function formatSince(date: string, now = new Date()) {
 	const days = differenceInCalendarDays(now, date);
-	const unit = days < 7 ? 'day' : days < 31 ? 'week' : days < 366 ? 'month' : 'year';
 
-	return intlFormatDistance(date, now, { locale: 'fr', unit });
+	return intlFormatDistance(date, now, { locale: 'fr', unit: distanceUnit(days) });
 }

@@ -26,6 +26,7 @@ export function useCookingDemo(
 		activeTimers: {},
 		changedAt: 0,
 	});
+
 	const [now, setNow] = useState(Date.now);
 	const latest = useRef(state);
 	const channel = useRef<BroadcastChannel | null>(null);
@@ -73,6 +74,7 @@ export function useCookingDemo(
 
 	async function share() {
 		const { currentStepIndex, activeTimers } = latest.current;
+
 		const response = await fetch(client.urlFor('cooking.demo.store'), {
 			method: 'POST',
 			headers: { 'content-type': 'application/json', 'accept': 'application/json' },
@@ -81,6 +83,7 @@ export function useCookingDemo(
 
 		if (!response.ok) {
 			toast.error('Impossible de partager la démo, réessaie plus tard');
+
 			return;
 		}
 

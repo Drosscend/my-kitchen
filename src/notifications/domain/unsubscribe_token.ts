@@ -9,5 +9,6 @@ export function signUnsubscribeToken(userId: UserIdentifier) {
 
 export function readUnsubscribeToken(token: string) {
 	const userId = encryption.getMessageVerifier().unsign<string>(token, PURPOSE);
+
 	return userId === null ? null : UserIdentifier.fromString(userId);
 }

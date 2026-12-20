@@ -54,6 +54,7 @@ test.group('Expiry', () => {
 			today: TODAY,
 			warningDays: warningDaysFor('starches'),
 		} as const;
+
 		const cumin = {
 			category: 'spices',
 			state: 'dry',
@@ -74,6 +75,7 @@ test.group('Expiry', () => {
 			today: TODAY,
 			warningDays: warningDaysFor('starches'),
 		} as const;
+
 		const hummus = {
 			category: 'other',
 			state: 'fresh',

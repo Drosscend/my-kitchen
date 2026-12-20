@@ -139,6 +139,7 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 		async ({ household }) =>
 			households.run(household, async (householdId) => {
 				const recipes = await library.execute(householdId);
+
 				return toolResult({
 					recipes: recipes.map((recipe) => ({
 						id: recipe.id,
@@ -166,6 +167,7 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 		async ({ household, id }) =>
 			households.run(household, async (householdId) => {
 				const recipe = await recipeQuery.execute(householdId, id);
+
 				return recipe ? toolResult({ recipe: toOutput(recipe) }) : toolError(recipeErrorMessages.recipe_not_found);
 			}),
 	);
@@ -185,6 +187,7 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 		async ({ household, recipe }) =>
 			households.run(household, async (householdId) => {
 				const result = await addRecipe.execute({ householdId, content: toRecipeContent(recipe) });
+
 				return result.ok
 					? toolResult({ recipe: toOutput(result.value) })
 					: toolError(invalidRecipeMessage(result.error));
@@ -249,6 +252,7 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 		async ({ household, id }) =>
 			households.run(household, async (householdId) => {
 				const result = await deleteRecipe.execute({ householdId, id });
+
 				return result.ok ? toolResult({ deleted: true }) : toolError(recipeErrorMessages[result.error.type]);
 			}),
 	);

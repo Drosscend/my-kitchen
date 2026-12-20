@@ -25,10 +25,12 @@ export default class ResetPasswordController {
 
 		if (!result.ok) {
 			session.flash('error', identityErrorMessages[result.error.type]);
+
 			return response.redirect().toRoute('password.forgot');
 		}
 
 		session.flash('success', 'Mot de passe modifié, tu peux te connecter');
+
 		return response.redirect().toRoute('session.create');
 	}
 }

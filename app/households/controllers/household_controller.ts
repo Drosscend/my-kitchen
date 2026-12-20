@@ -21,6 +21,7 @@ export default class HouseholdController {
 
 	async render({ auth, inertia, householdId, session }: HttpContext) {
 		const user = auth.getUserOrFail();
+
 		const [household, warnings, alerts] = await Promise.all([
 			this.householdDetails.execute(householdId),
 			this.expiryWarnings.execute(householdId),

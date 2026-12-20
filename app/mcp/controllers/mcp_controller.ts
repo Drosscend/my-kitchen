@@ -20,12 +20,16 @@ const bearerAuth = {
 export default class McpController {
 	async execute({ request, response }: HttpContext) {
 		let auth;
+
 		try {
 			auth = await verifyBearerToken(request.header('authorization'), bearerAuth);
 		} catch (error) {
 			const challenge = bearerAuthChallengeResponse(error, bearerAuth);
 			challenge.headers.forEach((value, name) => response.header(name, value));
-			return response.status(challenge.status).send(await challenge.text());
+
+			const body = await challenge.text();
+
+			return response.status(challenge.status).send(body);
 		}
 
 		await mcpNodeHandler(Object.assign(request.request, { auth }), request.response, request.body());

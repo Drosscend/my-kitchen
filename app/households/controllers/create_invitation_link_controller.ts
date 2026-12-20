@@ -15,11 +15,13 @@ export default class CreateInvitationLinkController {
 
 		if (!result.ok) {
 			session.flash('error', householdErrorMessages[result.error.type]);
+
 			return response.redirect().back();
 		}
 
 		// The page shows the link once: only its hash is kept.
 		session.flash('invitationLink', result.value);
+
 		return response.redirect().toRoute('households.show', { household: householdId.toString() });
 	}
 }

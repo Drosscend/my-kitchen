@@ -15,6 +15,7 @@ export default class RenameHouseholdController {
 
 	async execute({ request, response, auth, householdId, session }: HttpContext) {
 		const { name } = await request.validateUsing(RenameHouseholdController.validator);
+
 		const result = await this.renameHousehold.execute({
 			householdId,
 			actorId: auth.getUserOrFail().getIdentifier(),
@@ -27,10 +28,12 @@ export default class RenameHouseholdController {
 			} else {
 				session.flash('error', householdErrorMessages[result.error.type]);
 			}
+
 			return response.redirect().back();
 		}
 
 		session.flash('success', 'Nom du foyer enregistré');
+
 		return response.redirect().toRoute('households.show', { household: householdId.toString() });
 	}
 }

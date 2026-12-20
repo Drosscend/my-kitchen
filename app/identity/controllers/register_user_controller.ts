@@ -31,6 +31,7 @@ export default class RegisterUserController {
 
 		if (!result.ok) {
 			session.flash('error', identityErrorMessages[result.error.type]);
+
 			return response.redirect().back();
 		}
 
@@ -38,6 +39,7 @@ export default class RegisterUserController {
 		await auth.use('web').login(result.value);
 		session.flash('success', "Un e-mail de confirmation vient de t'être envoyé");
 		session.flash('event', { name: 'signup-complete', data: { method: 'email' } });
+
 		return response.redirect().toRoute('verification.notice');
 	}
 }

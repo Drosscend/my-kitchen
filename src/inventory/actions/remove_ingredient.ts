@@ -23,6 +23,7 @@ export class RemoveIngredient {
 		}
 
 		await this.ingredients.delete(ingredient);
+
 		return ok(undefined);
 	}
 }

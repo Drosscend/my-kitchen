@@ -31,6 +31,7 @@ function suggestionsFor({ items, pantry, commonProducts, catalog }: AddItemFormP
 		state,
 		note: isInBasket ? 'Dans le panier' : 'Dans la liste',
 	}));
+
 	const stocked = pantry
 		.filter(({ name, state }) => listed.every((item) => item.state !== state || item.name !== name))
 		.map(({ name, category, state, quantity, unit }) => ({
@@ -39,7 +40,9 @@ function suggestionsFor({ items, pantry, commonProducts, catalog }: AddItemFormP
 			state,
 			note: quantity > 0 ? `Reste ${purchaseLabel(quantity, unit, catalog)}` : '',
 		}));
+
 	const known = new Set([...listed, ...stocked].map(({ name }) => normalizeText(name)));
+
 	const common = commonProducts
 		.filter(({ name }) => !known.has(normalizeText(name)))
 		.map((product) => ({ ...product, note: '' }));
@@ -53,6 +56,7 @@ export function AddItemForm(props: AddItemFormProps) {
 	const household = useHousehold();
 	const router = useRouter();
 	const [name, setName] = useState('');
+
 	const suggestions = name.trim()
 		? search(suggestionsFor(props), name, (suggestion) => [suggestion.name]).slice(0, 5)
 		: [];

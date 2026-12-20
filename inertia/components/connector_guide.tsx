@@ -27,6 +27,7 @@ function Steps({ children }: { children: ReactNode }) {
  */
 export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?: boolean }) {
 	const [assistant, setAssistant] = useState<'claude' | 'chatgpt'>('claude');
+
 	const claudeLink = `https://claude.ai/customize/connectors?${new URLSearchParams({
 		modal: 'add-custom-connector',
 		connectorName: 'Mon Garde-Manger',

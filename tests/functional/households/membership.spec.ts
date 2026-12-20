@@ -7,11 +7,13 @@ import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
 
 async function members(owner: User) {
+	const ownerHouseholdId = await ownHousehold(owner);
+
 	const rows = await db
 		.selectFrom('household_members')
 		.innerJoin('users', 'users.id', 'household_members.user_id')
 		.select('users.email')
-		.where('household_members.household_id', '=', (await ownHousehold(owner)).toString())
+		.where('household_members.household_id', '=', ownerHouseholdId.toString())
 		.orderBy('users.email')
 		.execute();
 
@@ -36,8 +38,10 @@ test.group('Household membership', (group) => {
 		assertRedirectedTo(left, '/account');
 		left.assertFlashMessage('success', 'Tu as quitté le foyer');
 		after.assertStatus(404);
-		assert.deepEqual(await members(ada), ['ada@example.com']);
-		assert.lengthOf(await db.selectFrom('shopping_items').selectAll().execute(), 1);
+		const adaMembers = await members(ada);
+		assert.deepEqual(adaMembers, ['ada@example.com']);
+		const shoppingItems = await db.selectFrom('shopping_items').selectAll().execute();
+		assert.lengthOf(shoppingItems, 1);
 	});
 
 	test('keeps the creator in their household', async ({ client, assert }) => {
@@ -52,13 +56,16 @@ test.group('Household membership', (group) => {
 		for (const response of [left, removed]) {
 			response.assertFlashMessage('error', 'Le créateur reste toujours dans son foyer');
 		}
-		assert.deepEqual(await members(ada), ['ada@example.com', 'bob@example.com']);
+
+		const adaMembers = await members(ada);
+		assert.deepEqual(adaMembers, ['ada@example.com', 'bob@example.com']);
 	});
 
 	test('deletes a household its last member leaves', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
-		const household = (await ownHousehold(ada)).toString();
+		const adaHouseholdId = await ownHousehold(ada);
+		const household = adaHouseholdId.toString();
 		await joinHousehold(bob, ada);
 		await db.updateTable('households').set({ creator_id: null }).where('id', '=', household).execute();
 		await db
@@ -89,7 +96,8 @@ test.group('Household membership', (group) => {
 		assertRedirectedTo(byCreator, path);
 		byCreator.assertFlashMessage('success', 'Membre retiré du foyer');
 		again.assertFlashMessage('error', 'Ce membre ne fait pas partie du foyer');
-		assert.deepEqual(await members(ada), ['ada@example.com', 'bob@example.com']);
+		const adaMembers = await members(ada);
+		assert.deepEqual(adaMembers, ['ada@example.com', 'bob@example.com']);
 		const removed = await client.get(`${path}/inventory`).loginAs(eve);
 		removed.assertStatus(404);
 	});

@@ -23,6 +23,7 @@ export class UpdateProfile {
 		}
 
 		await this.users.updateName(params.user.getIdentifier(), name.value);
+
 		return ok(undefined);
 	}
 }

@@ -12,6 +12,7 @@ export default class EditRecipeController {
 
 		if (!recipe) {
 			response.status(404);
+
 			return inertia.render('errors/not_found', {});
 		}
 

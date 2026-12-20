@@ -43,7 +43,8 @@ test.group('Households', (group) => {
 		const ada = await createUser('ada@example.com');
 		const grace = await createGoogleUser('grace@example.com');
 
-		assert.deepEqual(await storedHouseholds(), [
+		const households = await storedHouseholds();
+		assert.deepEqual(households, [
 			{ name: 'Foyer de Ada', creator_id: grace.id, user_id: grace.id },
 			{ name: 'Foyer de Ada Lovelace', creator_id: ada.id, user_id: ada.id },
 		]);
@@ -59,8 +60,9 @@ test.group('Households', (group) => {
 			name: null,
 		});
 
+		const households = await storedHouseholds();
 		assert.deepEqual(
-			(await storedHouseholds()).map((household) => household.name),
+			households.map((household) => household.name),
 			['Foyer de Kevin'],
 		);
 	});
@@ -77,45 +79,49 @@ test.group('Households', (group) => {
 		});
 
 		assert.deepEqual(taken, { ok: false, error: { type: 'email_already_taken' } });
-		assert.lengthOf(await storedHouseholds(), 1);
+		const households = await storedHouseholds();
+		assert.lengthOf(households, 1);
 	});
 
 	test('keeps no account whose household could not be opened', async ({ assert, cleanup }) => {
-		app.container.swap(
-			CreateHousehold,
-			async (resolver) =>
-				new UnavailableCreateHousehold(
-					await resolver.make(HouseholdRepository),
-					await resolver.make(TransactionManager),
-				),
-		);
+		app.container.swap(CreateHousehold, async (resolver) => {
+			const households = await resolver.make(HouseholdRepository);
+			const transactions = await resolver.make(TransactionManager);
+
+			return new UnavailableCreateHousehold(households, transactions);
+		});
 		cleanup(() => app.container.restore(CreateHousehold));
 
 		await assert.rejects(() => createUser('ada@example.com'), 'The households are unavailable');
 
-		assert.lengthOf(await db.selectFrom('users').select('id').execute(), 0);
+		const users = await db.selectFrom('users').select('id').execute();
+		assert.lengthOf(users, 0);
 	});
 
 	test('deletes the households a deleted account leaves empty, never one with members', async ({ assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
+
 		const adaHousehold = await db
 			.selectFrom('households')
 			.select('id')
 			.where('creator_id', '=', ada.id)
 			.executeTakeFirstOrThrow();
+
 		await db.insertInto('household_members').values({ household_id: adaHousehold.id, user_id: bob.id }).execute();
 
 		await deleteAccount(ada);
 
-		assert.sameDeepMembers(await storedHouseholds(), [
+		const households = await storedHouseholds();
+		assert.sameDeepMembers(households, [
 			{ name: 'Foyer de Ada Lovelace', creator_id: null, user_id: bob.id },
 			{ name: 'Foyer de Ada Lovelace', creator_id: bob.id, user_id: bob.id },
 		]);
 
 		await deleteAccount(bob);
 
-		assert.lengthOf(await storedHouseholds(), 0);
+		const remaining = await storedHouseholds();
+		assert.lengthOf(remaining, 0);
 	});
 
 	test('keeps the kitchen of a household while it has members', async ({ assert }) => {
@@ -141,24 +147,31 @@ test.group('Households', (group) => {
 			actorId: ada.getIdentifier(),
 			warnings: [{ category: 'dairy', perishable: 5, shelfStable: null }],
 		});
+
 		const adaHousehold = await db
 			.selectFrom('households')
 			.select('id')
 			.where('creator_id', '=', ada.id)
 			.executeTakeFirstOrThrow();
+
 		await db.insertInto('household_members').values({ household_id: adaHousehold.id, user_id: bob.id }).execute();
 		const titles = () => db.selectFrom('recipes').select('title').orderBy('title').execute();
 
-		const kitchen = async () => ({
-			recipes: (await titles()).map(({ title }) => title),
-			shoppingItems: await db.selectFrom('shopping_items').select('name').execute(),
-			expiryWarnings: await db.selectFrom('expiry_warnings').select('perishable_days').execute(),
-			cookingSessions: await db.selectFrom('cooking_sessions').select('started_by_id').execute(),
-		});
+		const kitchen = async () => {
+			const recipes = await titles();
+
+			return {
+				recipes: recipes.map(({ title }) => title),
+				shoppingItems: await db.selectFrom('shopping_items').select('name').execute(),
+				expiryWarnings: await db.selectFrom('expiry_warnings').select('perishable_days').execute(),
+				cookingSessions: await db.selectFrom('cooking_sessions').select('started_by_id').execute(),
+			};
+		};
 
 		await deleteAccount(ada);
 
-		assert.deepEqual(await kitchen(), {
+		const afterAda = await kitchen();
+		assert.deepEqual(afterAda, {
 			recipes: ['Brioche', 'Pain maison'],
 			shoppingItems: [{ name: 'Lait' }],
 			expiryWarnings: [{ perishable_days: 5 }],
@@ -167,7 +180,8 @@ test.group('Households', (group) => {
 
 		await deleteAccount(bob);
 
-		assert.deepEqual(await kitchen(), {
+		const afterBob = await kitchen();
+		assert.deepEqual(afterBob, {
 			recipes: [],
 			shoppingItems: [],
 			expiryWarnings: [],

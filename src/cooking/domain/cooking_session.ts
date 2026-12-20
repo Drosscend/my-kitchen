@@ -60,6 +60,7 @@ export function applyUpdate(
 		activeTimers: Object.fromEntries(
 			steps.flatMap((step) => {
 				const timer = next.activeTimers[step.ref];
+
 				return timer ? [[step.ref, timer]] : [];
 			}),
 		),

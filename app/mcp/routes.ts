@@ -16,6 +16,7 @@ router.route('mcp', ['POST', 'GET', 'DELETE'], [McpController, 'execute']).as('m
 router
 	.get('.well-known/oauth-protected-resource/mcp', [ProtectedResourceController, 'execute'])
 	.as('mcp.protected_resource');
+
 router
 	.get('.well-known/oauth-protected-resource', [ProtectedResourceController, 'execute'])
 	.as('mcp.protected_resource.root');

@@ -142,6 +142,7 @@ interface StorePurchasesFormProps {
  */
 export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFormProps) {
 	const household = useHousehold();
+
 	const [purchases, setPurchases] = useState<Purchase[]>(() =>
 		items
 			.toSorted((a, b) => Number(b.state === 'fresh') - Number(a.state === 'fresh'))
@@ -154,6 +155,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 				expiresOn: undefined,
 			})),
 	);
+
 	const [openId, setOpenId] = useState(() => purchases.find(isUndated)?.item.id ?? null);
 	const [submitted, setSubmitted] = useState(false);
 	const kept = purchases.filter((purchase) => purchase.kept);

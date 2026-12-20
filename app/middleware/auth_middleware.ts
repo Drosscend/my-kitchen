@@ -12,6 +12,7 @@ export default class AuthMiddleware {
 		} = {},
 	) {
 		await ctx.auth.authenticateUsing(options.guards, { loginRoute: urlFor('session.create') });
+
 		return next();
 	}
 }

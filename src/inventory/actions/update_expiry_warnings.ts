@@ -34,11 +34,14 @@ export class UpdateExpiryWarnings {
 	) {}
 
 	async execute(params: UpdateExpiryWarningsParams): Promise<UpdateExpiryWarningsResult> {
-		if ((await this.roles.execute(params.householdId, params.actorId)) !== 'creator') {
+		const role = await this.roles.execute(params.householdId, params.actorId);
+
+		if (role !== 'creator') {
 			return err({ type: 'not_creator' });
 		}
 
 		await this.transactions.run(() => this.warnings.replace(params.householdId, params.warnings));
+
 		return ok(undefined);
 	}
 }

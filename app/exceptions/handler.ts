@@ -27,6 +27,7 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 			}
 
 			ctx.session.flash('error', 'Connecte-toi pour continuer');
+
 			return ctx.response.redirect().withIntendedUrl().toRoute('session.create');
 		}
 
@@ -34,13 +35,14 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 		 * A throttled form submission comes back to the form with a
 		 * message, instead of the bare 429 page the limiter would send.
 		 */
-		if (
+		const isThrottledFormSubmission =
 			error instanceof limiterErrors.E_TOO_MANY_REQUESTS &&
-			ctx.session &&
 			ctx.request.method() !== 'GET' &&
-			ctx.request.accepts(['html', 'json']) === 'html'
-		) {
+			ctx.request.accepts(['html', 'json']) === 'html';
+
+		if (isThrottledFormSubmission && ctx.session) {
 			ctx.session.flash('error', 'Trop de tentatives, réessaie dans quelques minutes');
+
 			return ctx.response.redirect().back();
 		}
 

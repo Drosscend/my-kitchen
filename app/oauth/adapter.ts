@@ -14,15 +14,20 @@ export class OAuthAdapter implements Adapter {
 	constructor(private readonly kind: string) {}
 
 	async upsert(id: string, payload: AdapterPayload, expiresIn: number) {
-		await (await repository()).upsert(this.kind, id, payload, expiresIn);
+		const models = await repository();
+		await models.upsert(this.kind, id, payload, expiresIn);
 	}
 
 	async find(id: string) {
-		return (await repository()).find(this.kind, id);
+		const models = await repository();
+
+		return models.find(this.kind, id);
 	}
 
 	async findByUid(uid: string) {
-		return (await repository()).findByUid(this.kind, uid);
+		const models = await repository();
+
+		return models.findByUid(this.kind, uid);
 	}
 
 	/**
@@ -33,14 +38,17 @@ export class OAuthAdapter implements Adapter {
 	}
 
 	async consume(id: string) {
-		await (await repository()).consume(this.kind, id);
+		const models = await repository();
+		await models.consume(this.kind, id);
 	}
 
 	async destroy(id: string) {
-		await (await repository()).destroy(this.kind, id);
+		const models = await repository();
+		await models.destroy(this.kind, id);
 	}
 
 	async revokeByGrantId(grantId: string) {
-		await (await repository()).revokeByGrantId(grantId);
+		const models = await repository();
+		await models.revokeByGrantId(grantId);
 	}
 }

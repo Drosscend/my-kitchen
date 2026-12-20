@@ -5,6 +5,14 @@ import type { ApiClient, ApiRequest, ApiResponse } from '@japa/api-client';
 export const MCP_RESOURCE = 'http://localhost:3333/mcp';
 export const CLAUDE_CALLBACK = 'https://claude.ai/api/mcp/auth_callback';
 
+function cookieLines(header: string | string[] | undefined) {
+	if (Array.isArray(header)) {
+		return header;
+	}
+
+	return header ? [header] : [];
+}
+
 export interface OAuthTokens {
 	access_token: string;
 	refresh_token?: string;
@@ -27,14 +35,14 @@ export class CookieJar {
 		for (const [name, value] of this.#cookies) {
 			request.cookiesJar[name] = { name, value };
 		}
+
 		return request;
 	}
 
 	store(response: ApiResponse) {
 		const header: string | string[] | undefined = response.headers()['set-cookie'];
-		const lines = Array.isArray(header) ? header : header ? [header] : [];
 
-		for (const line of lines) {
+		for (const line of cookieLines(header)) {
 			const [pair] = line.split(';');
 			const separator = pair.indexOf('=');
 			const name = pair.slice(0, separator).trim();
@@ -56,6 +64,7 @@ export class CookieJar {
 export function pkcePair() {
 	const verifier = randomBytes(32).toString('base64url');
 	const challenge = createHash('sha256').update(verifier).digest('base64url');
+
 	return { verifier, challenge };
 }
 
@@ -71,9 +80,11 @@ export async function registerClient(client: ApiClient, name = 'Claude') {
 		response_types: ['code'],
 		token_endpoint_auth_method: 'none',
 	});
+
 	response.assertStatus(201);
 
 	const body: { client_id: string } = response.body();
+
 	return body.client_id;
 }
 
@@ -88,6 +99,7 @@ function authorizationUrl(clientId: string, challenge: string, state = 'state-va
 		scope: 'mcp',
 		resource: MCP_RESOURCE,
 	});
+
 	return `/oauth/authorize?${query}`;
 }
 
@@ -99,6 +111,7 @@ export function locationPath(response: ApiResponse) {
 	}
 
 	const url = new URL(location, 'http://localhost:3333');
+
 	return url.origin === 'http://localhost:3333' ? `${url.pathname}${url.search}` : url.href;
 }
 
@@ -143,8 +156,10 @@ export async function authorize(client: ApiClient, user: User, clientId?: string
 		code_verifier: verifier,
 		resource: MCP_RESOURCE,
 	});
+
 	exchanged.assertStatus(200);
 
 	const tokens: OAuthTokens = exchanged.body();
+
 	return { clientId: registeredClientId, tokens, callback };
 }

@@ -14,14 +14,19 @@ export class ExpiryWarningRepository {
 	 */
 	async replace(householdId: HouseholdIdentifier, warnings: (CustomWarningDays & { category: IngredientCategory })[]) {
 		const database = this.transactions.currentDatabase();
-		const rows = warnings
-			.filter((warning) => warning.perishable !== null || warning.shelfStable !== null)
-			.map((warning) => ({
-				household_id: householdId.toString(),
-				category: warning.category,
-				perishable_days: warning.perishable,
-				shelf_stable_days: warning.shelfStable,
-			}));
+
+		const rows = warnings.flatMap((warning) =>
+			warning.perishable === null && warning.shelfStable === null
+				? []
+				: [
+						{
+							household_id: householdId.toString(),
+							category: warning.category,
+							perishable_days: warning.perishable,
+							shelf_stable_days: warning.shelfStable,
+						},
+					],
+		);
 
 		await database.deleteFrom('expiry_warnings').where('household_id', '=', householdId.toString()).execute();
 

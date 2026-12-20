@@ -15,6 +15,7 @@ export default class UpdateProfileController {
 
 	async execute({ request, response, auth, session }: HttpContext) {
 		const params = await request.validateUsing(UpdateProfileController.validator);
+
 		const result = await this.updateProfile.execute({
 			user: auth.getUserOrFail(),
 			name: params.name,
@@ -22,10 +23,12 @@ export default class UpdateProfileController {
 
 		if (!result.ok) {
 			session.flashInputErrors({ name: identityErrorMessages[result.error.type] });
+
 			return response.redirect().back();
 		}
 
 		session.flash('success', 'Profil enregistré');
+
 		return response.redirect().toRoute('account.show');
 	}
 }

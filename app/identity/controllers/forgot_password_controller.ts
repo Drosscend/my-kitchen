@@ -21,6 +21,7 @@ export default class ForgotPasswordController {
 		await this.requestPasswordReset.execute(params);
 
 		session.flash('success', "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé");
+
 		return response.redirect().toRoute('session.create');
 	}
 }

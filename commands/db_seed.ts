@@ -27,16 +27,17 @@ export default class DbSeed extends BaseCommand {
 		if (this.app.inProduction) {
 			this.logger.error('The db:seed command is disabled in production');
 			this.exitCode = 1;
+
 			return;
 		}
 
-		const email = EmailAddress.create(
-			this.email ?? (await this.prompt.ask<string>('Which user email should be filled?')),
-		);
+		const enteredEmail = this.email ?? (await this.prompt.ask<string>('Which user email should be filled?'));
+		const email = EmailAddress.create(enteredEmail);
 
 		if (!email.ok) {
 			this.logger.error('The email address is invalid');
 			this.exitCode = 1;
+
 			return;
 		}
 
@@ -46,6 +47,7 @@ export default class DbSeed extends BaseCommand {
 		if (!user) {
 			this.logger.error('No user for this email, create it first with node ace create:user');
 			this.exitCode = 1;
+
 			return;
 		}
 
@@ -63,6 +65,7 @@ export default class DbSeed extends BaseCommand {
 
 		for (const { batches, ...ingredient } of SEED_INGREDIENTS) {
 			const [first, ...others] = batches;
+
 			const added = await addIngredient.execute({
 				householdId,
 				...ingredient,

@@ -22,13 +22,16 @@ test.group('RegisterUser', () => {
 		const events = emitter.fake(['account:created']);
 		cleanup(() => emitter.restore());
 		let receivedPayload: CreateUserPayload | undefined;
+
 		// SAFETY: RegisterUser only calls `createUser` on its repository dependency.
 		const users = {
 			createUser(payload: CreateUserPayload) {
 				receivedPayload = payload;
+
 				return Promise.resolve(ok(User.create(payload)));
 			},
 		} as UserRepository;
+
 		const registerUser = new RegisterUser(users, new TransactionManager());
 
 		const result = await registerUser.execute({

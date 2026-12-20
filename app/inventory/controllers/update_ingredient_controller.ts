@@ -20,6 +20,7 @@ export default class UpdateIngredientController {
 
 	async execute({ request, response, householdId, session, params }: HttpContext) {
 		const changes = await request.validateUsing(UpdateIngredientController.validator);
+
 		const result = await this.updateIngredient.execute({
 			householdId,
 			id: params.id,

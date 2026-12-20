@@ -30,11 +30,13 @@ export default class ChangePasswordController {
 				[result.error.type === 'invalid_credentials' ? 'currentPassword' : 'password']:
 					errorMessages[result.error.type],
 			});
+
 			return response.redirect().back();
 		}
 
 		await auth.use('web').login(result.value);
 		session.flash('success', user.hasPassword ? 'Mot de passe modifié' : 'Mot de passe défini');
+
 		return response.redirect().toRoute('account.show');
 	}
 }

@@ -24,6 +24,7 @@ export interface ListedItems {
 }
 
 export type AddShoppingItemsError = InvalidIngredientError | InvalidPurchaseQuantityError;
+
 export type AddShoppingItemsResult = Result<ListedItems, AddShoppingItemsError>;
 
 /**
@@ -61,6 +62,7 @@ export class AddShoppingItems {
 
 			for (const input of params.items) {
 				const product = findProduct(products, input.name, input.state);
+
 				const twin =
 					listed.find((item) => item.ingredientId !== null && item.ingredientId === product?.id) ??
 					findProduct(listed, input.name, input.state);
@@ -75,6 +77,7 @@ export class AddShoppingItems {
 				const item = product
 					? ShoppingItem.forProduct(params.householdId, product, input.amount)
 					: ShoppingItem.unlinked(params.householdId, input);
+
 				await this.shoppingItems.insertUnlessListed(item);
 				listed.push(item);
 				added.push(item);

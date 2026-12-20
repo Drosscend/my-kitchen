@@ -20,12 +20,16 @@ export default class JoinCookingSessionController {
 	async execute({ request, response, session }: HttpContext) {
 		const { code } = await request.validateUsing(JoinCookingSessionController.validator);
 
-		if (!(await this.cookingSessions.execute(code))) {
+		const cookingSession = await this.cookingSessions.execute(code);
+
+		if (!cookingSession) {
 			session.flash('error', cookingErrorMessages.session_not_found);
+
 			return response.redirect().toRoute('cooking.join');
 		}
 
 		session.flash('event', { name: 'cooking-join' });
+
 		return response.redirect().toRoute('cooking.show', { code });
 	}
 }

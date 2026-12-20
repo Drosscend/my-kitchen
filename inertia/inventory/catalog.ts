@@ -2,9 +2,11 @@ import { type Data } from '@generated/data';
 import { type Swatch } from '~/swatch';
 
 export type Ingredient = Data.Inventory.Ingredient;
+
 export type Batch = Ingredient['batches'][number];
 
 export type Catalog = Data.Inventory.Catalog;
+
 export type CommonProduct = Data.Inventory.CommonProduct;
 
 export const CATEGORY_SWATCHES = {

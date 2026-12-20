@@ -68,6 +68,7 @@ function hasDuplicates(values: string[]) {
 
 function blankToNull(value: string | null | undefined) {
 	const trimmed = value?.trim();
+
 	return trimmed ? trimmed : null;
 }
 
@@ -98,6 +99,7 @@ export function validateRecipeContent(input: RecipeContentInput): Result<RecipeC
 		amount: ingredient.amount ?? null,
 		unit: blankToNull(ingredient.unit),
 	}));
+
 	const steps = input.steps.map((step) => ({
 		ref: step.ref.trim(),
 		title: blankToNull(step.title),

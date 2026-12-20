@@ -15,10 +15,12 @@ export default class RemovePushDeviceController {
 
 		if (!result.ok) {
 			session.flash('error', notificationErrorMessages[result.error.type]);
+
 			return response.redirect().toRoute('account.show');
 		}
 
 		session.flash('success', 'Appareil retiré');
+
 		return response.redirect().toRoute('account.show');
 	}
 }

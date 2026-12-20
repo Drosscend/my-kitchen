@@ -22,6 +22,7 @@ type PageProps = InertiaProps<{
 export default function Inventory({ ingredients, catalog, commonProducts, showWelcome }: PageProps) {
 	const { filters, sort, filtered, hasActiveFilters, updateFilters, setSort, resetFilters } =
 		useInventoryFilter(ingredients);
+
 	const [adding, setAdding] = useState(false);
 
 	return (

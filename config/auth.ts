@@ -10,6 +10,7 @@ const authConfig = defineConfig({
 			useRememberMeTokens: false,
 			provider: configProvider.create(async (app) => {
 				const { makeSessionKyselyUserProvider } = await import('#app/identity/session_user_provider');
+
 				return makeSessionKyselyUserProvider(app);
 			}),
 		}),
@@ -21,6 +22,7 @@ export default authConfig;
 declare module '@adonisjs/auth/types' {
 	export interface Authenticators extends InferAuthenticators<typeof authConfig> {}
 }
+
 declare module '@adonisjs/core/types' {
 	interface EventsList extends InferAuthEvents<Authenticators> {}
 }

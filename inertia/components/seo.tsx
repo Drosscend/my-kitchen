@@ -1,12 +1,7 @@
 import { type JSONDataTypes } from '@adonisjs/core/types/transformers';
 import { Head } from '@inertiajs/react';
 
-export type SeoMeta = {
-	title: string;
-	description: string;
-	canonical: string;
-	image: string;
-};
+export type SeoMeta = Record<'title' | 'description' | 'canonical' | 'image', string>;
 
 export function Seo({ meta }: { meta: SeoMeta }) {
 	return (

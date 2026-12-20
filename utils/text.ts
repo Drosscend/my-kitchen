@@ -39,6 +39,7 @@ export function findByName<TItem extends { name: string }>(items: TItem[], name:
 	const key = productKey(name);
 	const matches = items.filter((item) => productKey(item.name) === key);
 	const spelling = name.trim().toLowerCase();
+
 	return matches.find((item) => item.name.toLowerCase() === spelling) ?? matches[0];
 }
 

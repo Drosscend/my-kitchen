@@ -55,7 +55,8 @@ export class InvitationQuery {
 		}
 
 		const inviterId = UserIdentifier.fromString(invitation.invitedById);
-		const inviter = (await this.profiles.execute([inviterId])).get(inviterId.toString());
+		const profiles = await this.profiles.execute([inviterId]);
+		const inviter = profiles.get(inviterId.toString());
 
 		return {
 			householdId: invitation.householdId,

@@ -7,7 +7,6 @@ export default boringnodePreset({
 		'types/db.ts',
 		'inertia/cn_tables.ts',
 		'inertia/components/ui/**',
-		'tools/oxlint/anti-slop/**',
 	],
 	sortImports: {
 		groups: ['side_effect', 'builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'type', 'unknown'],

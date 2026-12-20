@@ -18,6 +18,7 @@ import type { User } from '#identity/domain/user';
 
 async function addIngredient(user: User, params: Partial<AddIngredientParams>) {
 	const addIngredient = await app.container.make(AddIngredient);
+
 	const result = await addIngredient.execute({
 		householdId: await ownHousehold(user),
 		name: 'Yaourts',
@@ -42,17 +43,16 @@ async function addIngredient(user: User, params: Partial<AddIngredientParams>) {
  */
 async function shareBobsHousehold(ada: User) {
 	const bob = await createUser('bob@example.com');
-	await db
-		.updateTable('households')
-		.set({ name: 'Chez Bob' })
-		.where('id', '=', (await ownHousehold(bob)).toString())
-		.execute();
+	const bobHouseholdId = await ownHousehold(bob);
+	await db.updateTable('households').set({ name: 'Chez Bob' }).where('id', '=', bobHouseholdId.toString()).execute();
 	await joinHousehold(ada, bob);
+
 	return bob;
 }
 
 async function sendDigests() {
 	const sendExpiryDigests = await app.container.make(SendExpiryDigests);
+
 	return sendExpiryDigests.execute();
 }
 
@@ -71,6 +71,7 @@ async function sentDigest(mailer: ReturnType<typeof mail.fake>, recipient = 'ada
 test.group('SendExpiryDigests', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+
 		return () => {
 			mail.restore();
 			restorePushSender();
@@ -92,7 +93,8 @@ test.group('SendExpiryDigests', (group) => {
 		await addIngredient(ada, { name: 'Beurre', expiresOn: inDays(30) });
 		await addIngredient(ada, { name: 'Épinards', state: 'frozen', expiresOn: inDays(-5) });
 
-		assert.deepEqual(await sendDigests(), { sent: 1, failed: 0 });
+		const counts = await sendDigests();
+		assert.deepEqual(counts, { sent: 1, failed: 0 });
 
 		const message = await sentDigest(mailer);
 		message.assertTo('ada@example.com');
@@ -110,7 +112,8 @@ test.group('SendExpiryDigests', (group) => {
 		const yogurts = await addIngredient(ada, { expiresOn: inDays(1) });
 		await sendDigests();
 
-		assert.deepEqual(await sendDigests(), { sent: 0, failed: 0 });
+		const repeated = await sendDigests();
+		assert.deepEqual(repeated, { sent: 0, failed: 0 });
 
 		await db
 			.updateTable('ingredient_batches')
@@ -118,7 +121,8 @@ test.group('SendExpiryDigests', (group) => {
 			.where('ingredient_id', '=', yogurts.id)
 			.execute();
 
-		assert.deepEqual(await sendDigests(), { sent: 1, failed: 0 });
+		const counts = await sendDigests();
+		assert.deepEqual(counts, { sent: 1, failed: 0 });
 		mailer.mails.assertSentCount(ExpiryDigestMail, 2);
 	});
 
@@ -134,7 +138,8 @@ test.group('SendExpiryDigests', (group) => {
 			changes: { expiryMail: false },
 		});
 
-		assert.deepEqual(await sendDigests(), { sent: 0, failed: 0 });
+		const counts = await sendDigests();
+		assert.deepEqual(counts, { sent: 0, failed: 0 });
 		mailer.mails.assertSentCount(ExpiryDigestMail, 0);
 	});
 
@@ -147,7 +152,8 @@ test.group('SendExpiryDigests', (group) => {
 		await db.deleteFrom('ingredients').where('id', '=', yogurts.id).execute();
 		await sendDigests();
 
-		assert.lengthOf(await db.selectFrom('expiry_notices').selectAll().execute(), 0);
+		const expiryNotices = await db.selectFrom('expiry_notices').selectAll().execute();
+		assert.lengthOf(expiryNotices, 0);
 	});
 
 	test('pushes the digest to the devices, even with the mail off', async ({ assert }) => {
@@ -169,19 +175,22 @@ test.group('SendExpiryDigests', (group) => {
 			changes: { expiryMail: false },
 		});
 
-		assert.deepEqual(await sendDigests(), { sent: 1, failed: 0 });
+		const counts = await sendDigests();
+		assert.deepEqual(counts, { sent: 1, failed: 0 });
 		mailer.mails.assertSentCount(ExpiryDigestMail, 0);
+		const adaHouseholdId = await ownHousehold(ada);
 		assert.deepEqual(
 			sender.sent.map((push) => push.message),
 			[
 				{
 					title: 'Yaourts à surveiller',
 					body: '1 périmé',
-					url: `/households/${(await ownHousehold(ada)).toString()}/inventory`,
+					url: `/households/${adaHouseholdId.toString()}/inventory`,
 				},
 			],
 		);
-		assert.deepEqual(await sendDigests(), { sent: 0, failed: 0 });
+		const repeated = await sendDigests();
+		assert.deepEqual(repeated, { sent: 0, failed: 0 });
 	});
 
 	test('groups the households a member follows in one digest', async ({ assert }) => {
@@ -200,7 +209,8 @@ test.group('SendExpiryDigests', (group) => {
 			userAgent: '',
 		});
 
-		assert.deepEqual(await sendDigests(), { sent: 2, failed: 0 });
+		const counts = await sendDigests();
+		assert.deepEqual(counts, { sent: 2, failed: 0 });
 
 		const toAda = await sentDigest(mailer);
 		const toBob = await sentDigest(mailer, 'bob@example.com');
@@ -243,17 +253,21 @@ test.group('SendExpiryDigests', (group) => {
 		await addIngredient(ada, { expiresOn: inDays(-1) });
 		await addIngredient(grace, { expiresOn: inDays(-1) });
 		let calls = 0;
+
 		// SAFETY: The digest only calls `execute`; this focused double implements that contract.
 		const notifyDevices = {
 			execute(_params: NotifyDevicesParams) {
 				calls += 1;
+
 				return calls === 1 ? Promise.reject(new Error('The devices are unavailable')) : Promise.resolve(0);
 			},
 		} as NotifyDevices;
+
 		app.container.swap(NotifyDevices, () => notifyDevices);
 		cleanup(() => app.container.restore(NotifyDevices));
 
-		assert.deepEqual(await sendDigests(), { sent: 1, failed: 1 });
+		const counts = await sendDigests();
+		assert.deepEqual(counts, { sent: 1, failed: 1 });
 		mailer.mails.assertSentCount(ExpiryDigestMail, 1);
 	});
 
@@ -263,8 +277,10 @@ test.group('SendExpiryDigests', (group) => {
 		const bob = await shareBobsHousehold(ada);
 		await addIngredient(bob, { name: 'Crème fraîche', expiresOn: inDays(1) });
 
-		assert.deepEqual(await sendDigests(), { sent: 2, failed: 0 });
+		const counts = await sendDigests();
+		assert.deepEqual(counts, { sent: 2, failed: 0 });
 		mailer.mails.assertSentCount(ExpiryDigestMail, 2);
-		assert.deepEqual(await sendDigests(), { sent: 0, failed: 0 });
+		const repeated = await sendDigests();
+		assert.deepEqual(repeated, { sent: 0, failed: 0 });
 	});
 });

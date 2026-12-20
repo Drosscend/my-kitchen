@@ -27,10 +27,12 @@ export class VerifyUserCredentials {
 		 */
 		if (!user?.passwordHash) {
 			await hash.make('invalid-password');
+
 			return err({ type: 'invalid_credentials' });
 		}
 
 		const credentials = await verifyPassword(user.passwordHash, params.password);
+
 		return credentials.ok ? ok(user) : err(credentials.error);
 	}
 }

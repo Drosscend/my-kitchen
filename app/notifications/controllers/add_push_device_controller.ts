@@ -37,6 +37,7 @@ export default class AddPushDeviceController {
 
 		session.flash('success', 'Cet appareil recevra les notifications');
 		session.flash('event', { name: 'push-enable' });
+
 		return response.redirect().toRoute('account.show');
 	}
 }

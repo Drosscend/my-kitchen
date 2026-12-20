@@ -28,7 +28,9 @@ export class FollowHouseholdAlerts {
 	) {}
 
 	async execute(params: FollowHouseholdAlertsParams): Promise<FollowHouseholdAlertsResult> {
-		if (!(await this.roles.execute(params.householdId, params.userId))) {
+		const role = await this.roles.execute(params.householdId, params.userId);
+
+		if (!role) {
 			return err({ type: 'household_not_found' });
 		}
 

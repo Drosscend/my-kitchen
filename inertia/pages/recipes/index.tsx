@@ -19,6 +19,7 @@ type PageProps = InertiaProps<{
 
 export default function Recipes({ recipes, ongoingSessions }: PageProps) {
 	const household = useHousehold();
+
 	return (
 		<>
 			<Head title="Recettes" />

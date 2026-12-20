@@ -10,6 +10,7 @@ export default class UpdateRecipeController {
 
 	async execute({ request, response, session, params, householdId }: HttpContext) {
 		const content = await request.validateUsing(recipeValidator);
+
 		const result = await this.updateRecipe.execute({
 			householdId,
 			id: params.id,
@@ -18,15 +19,18 @@ export default class UpdateRecipeController {
 
 		if (result.ok) {
 			session.flash('success', 'Recette enregistrée');
+
 			return response.redirect().toRoute('recipes.show', { household: params.household, id: params.id });
 		}
 
 		if (result.error.type === 'recipe_not_found') {
 			session.flash('error', recipeErrorMessages.recipe_not_found);
+
 			return response.redirect().toRoute('recipes.index', { household: params.household });
 		}
 
 		session.flash('error', invalidRecipeMessage(result.error));
+
 		return response.redirect().back();
 	}
 }

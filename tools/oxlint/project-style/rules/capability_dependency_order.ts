@@ -45,6 +45,7 @@ export const capabilityDependencyOrderRule = defineRule({
 
 				if (toRank >= fromRank) {
 					context.report({ node: node.source, messageId: 'upwardImport', data: { from, source } });
+
 					return;
 				}
 

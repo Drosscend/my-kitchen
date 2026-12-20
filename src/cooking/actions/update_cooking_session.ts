@@ -17,6 +17,7 @@ export interface UpdateCookingSessionParams {
 export interface SessionNotFoundError {
 	type: 'session_not_found';
 }
+
 export type UpdateCookingSessionResult = Result<CookingSession, SessionNotFoundError>;
 
 /**

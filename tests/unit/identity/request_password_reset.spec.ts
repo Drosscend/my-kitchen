@@ -16,6 +16,7 @@ function storedTokens() {
 test.group('RequestPasswordReset', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+
 		return () => mail.restore();
 	});
 

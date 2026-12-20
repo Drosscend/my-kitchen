@@ -34,6 +34,7 @@ export class JoinHousehold {
 		}
 
 		const now = new Date();
+
 		const invitation =
 			'token' in params
 				? await this.invitations.findValidByTokenHash(hashSecureToken(params.token), now)

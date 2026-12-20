@@ -11,6 +11,7 @@ import type { ApiClient, ApiResponse } from '@japa/api-client';
 
 async function issueToken(client: ApiClient, user: User) {
 	const { tokens } = await authorize(client, user);
+
 	return tokens.access_token;
 }
 
@@ -94,6 +95,7 @@ test.group('MCP', (group) => {
 	group.each.setup(async () => {
 		await resetState();
 		mail.fake();
+
 		return () => mail.restore();
 	});
 
@@ -132,8 +134,9 @@ test.group('MCP', (group) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
 		const token = await issueToken(client, ada);
+		const bobPath = await householdPath(bob);
 		await client
-			.post(`${await householdPath(bob)}/inventory`)
+			.post(`${bobPath}/inventory`)
 			.loginAs(bob)
 			.withCsrfToken()
 			.form({
@@ -147,10 +150,12 @@ test.group('MCP', (group) => {
 			.redirects(0);
 
 		const tools = await rpc(client, token, 'tools/list', {});
+
 		const added = await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient',
 			arguments: FLOUR,
 		});
+
 		const listed = await rpc(client, token, 'tools/call', {
 			name: 'list_ingredients',
 			arguments: {},
@@ -207,16 +212,19 @@ test.group('MCP', (group) => {
 	test('consumes ingredients and reports business errors as tool errors', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);
+
 		const added = await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient',
 			arguments: FLOUR,
 		});
+
 		const id = structured<{ ingredient: { id: string } }>(added).ingredient.id;
 
 		const consumed = await rpc(client, token, 'tools/call', {
 			name: 'consume_ingredients',
 			arguments: { items: [{ id, quantity: 800 }] },
 		});
+
 		const unknown = await rpc(client, token, 'tools/call', {
 			name: 'remove_ingredient',
 			arguments: { id: 'nope' },
@@ -232,10 +240,12 @@ test.group('MCP', (group) => {
 	test('consumes nothing when one of the ingredients is unknown', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);
+
 		const added = await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient',
 			arguments: FLOUR,
 		});
+
 		const id = structured<{ ingredient: { id: string } }>(added).ingredient.id;
 
 		const consumed = await rpc(client, token, 'tools/call', {
@@ -247,6 +257,7 @@ test.group('MCP', (group) => {
 				],
 			},
 		});
+
 		const listed = await rpc(client, token, 'tools/call', {
 			name: 'list_ingredients',
 			arguments: {},
@@ -259,10 +270,12 @@ test.group('MCP', (group) => {
 	test('adds up the consumptions of an ingredient listed twice', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);
+
 		const added = await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient',
 			arguments: FLOUR,
 		});
+
 		const id = structured<{ ingredient: { id: string } }>(added).ingredient.id;
 
 		const consumed = await rpc(client, token, 'tools/call', {
@@ -285,10 +298,12 @@ test.group('MCP', (group) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);
 		const tomorrow = formatISO(addDays(parseISO(today()), 1), { representation: 'date' });
+
 		const milk = await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient',
 			arguments: { name: 'Lait', quantity: 1, unit: 'L', category: 'dairy' },
 		});
+
 		await rpc(client, token, 'tools/call', { name: 'add_ingredient', arguments: FLOUR });
 		const id = structured<{ ingredient: { id: string } }>(milk).ingredient.id;
 
@@ -296,6 +311,7 @@ test.group('MCP', (group) => {
 			name: 'add_ingredient_batch',
 			arguments: { id, quantity: 2, expiresOn: tomorrow },
 		});
+
 		const expiring = await rpc(client, token, 'tools/call', {
 			name: 'list_ingredients',
 			arguments: { expiringWithinDays: 3 },
@@ -317,10 +333,12 @@ test.group('MCP', (group) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);
 		const tomorrow = formatISO(addDays(parseISO(today()), 1), { representation: 'date' });
+
 		const added = await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient',
 			arguments: FLOUR,
 		});
+
 		const { id, batches } = structured<{
 			ingredient: { id: string; batches: { id: string }[] };
 		}>(added).ingredient;
@@ -329,10 +347,12 @@ test.group('MCP', (group) => {
 			name: 'update_ingredient',
 			arguments: { id, name: 'Farine T65', lowStockThreshold: 800 },
 		});
+
 		const batch = await rpc(client, token, 'tools/call', {
 			name: 'update_ingredient_batch',
 			arguments: { id, batchId: batches[0].id, quantity: 300, expiresOn: tomorrow },
 		});
+
 		const low = await rpc(client, token, 'tools/call', {
 			name: 'list_ingredients',
 			arguments: { lowStockOnly: true },
@@ -358,27 +378,33 @@ test.group('MCP', (group) => {
 				items: [{ name: 'farine', amount: { quantity: 1, unit: 'kg' } }, { name: 'Poireaux' }, { name: 'Éponges' }],
 			},
 		});
+
 		const [flour, leeks, sponges] = structured<{ added: { id: string }[] }>(added).added;
 		await rpc(client, token, 'tools/call', {
 			name: 'update_shopping_item',
 			arguments: { id: leeks.id, quantity: 4, isInBasket: true },
 		});
+
 		const listed = await rpc(client, token, 'tools/call', {
 			name: 'list_shopping_items',
 			arguments: {},
 		});
+
 		const undated = await rpc(client, token, 'tools/call', {
 			name: 'store_purchases',
 			arguments: { purchases: [{ id: leeks.id }] },
 		});
+
 		const stored = await rpc(client, token, 'tools/call', {
 			name: 'store_purchases',
 			arguments: { purchases: [{ id: flour.id }, { id: leeks.id, expiresOn: today() }] },
 		});
+
 		await rpc(client, token, 'tools/call', {
 			name: 'remove_shopping_items',
 			arguments: { ids: [sponges.id] },
 		});
+
 		const emptied = await rpc(client, token, 'tools/call', {
 			name: 'list_shopping_items',
 			arguments: {},
@@ -409,12 +435,16 @@ test.group('MCP', (group) => {
 			name: 'add_recipe',
 			arguments: { recipe: BREAD },
 		});
+
 		const id = structured<{ recipe: { id: string } }>(added).recipe.id;
+
 		const replaced = await rpc(client, token, 'tools/call', {
 			name: 'update_recipe',
 			arguments: { id, recipe: { ...BREAD, title: 'Pain complet' } },
 		});
+
 		const read = await rpc(client, token, 'tools/call', { name: 'get_recipe', arguments: { id } });
+
 		const deleted = await rpc(client, token, 'tools/call', {
 			name: 'delete_recipe',
 			arguments: { id },
@@ -431,7 +461,8 @@ test.group('MCP', (group) => {
 			},
 		});
 		assert.deepEqual(structured(deleted), { deleted: true });
-		assert.lengthOf(await storedRecipes(ada), 0);
+		const adaRecipes = await storedRecipes(ada);
+		assert.lengthOf(adaRecipes, 0);
 	});
 
 	test('reports invalid documents and unknown recipes as tool errors', async ({ client, assert }) => {
@@ -444,6 +475,7 @@ test.group('MCP', (group) => {
 				recipe: { ...BREAD, ingredients: [BREAD.ingredients[0], BREAD.ingredients[0]] },
 			},
 		});
+
 		const unknown = await rpc(client, token, 'tools/call', {
 			name: 'update_recipe',
 			arguments: { id: 'nope', recipe: BREAD },
@@ -451,7 +483,8 @@ test.group('MCP', (group) => {
 
 		assert.equal(errorText(duplicate), 'Recette invalide : deux ingrédients ou deux étapes portent le même id');
 		assert.equal(errorText(unknown), 'Recette introuvable');
-		assert.lengthOf(await storedRecipes(ada), 0);
+		const adaRecipes = await storedRecipes(ada);
+		assert.lengthOf(adaRecipes, 0);
 	});
 
 	test('only sees recipes of the token owner', async ({ client, assert }) => {
@@ -470,25 +503,31 @@ test.group('MCP', (group) => {
 		const bob = await createUser('bob@example.com');
 		await joinHousehold(ada, bob);
 		const token = await issueToken(client, ada);
-		const adaHousehold = (await ownHousehold(ada)).toString();
-		const bobHousehold = (await ownHousehold(bob)).toString();
+		const adaHouseholdId = await ownHousehold(ada);
+		const adaHousehold = adaHouseholdId.toString();
+		const bobHouseholdId = await ownHousehold(bob);
+		const bobHousehold = bobHouseholdId.toString();
 
 		const households = await rpc(client, token, 'tools/call', {
 			name: 'list_households',
 			arguments: {},
 		});
+
 		const ambiguous = await rpc(client, token, 'tools/call', {
 			name: 'list_ingredients',
 			arguments: {},
 		});
+
 		await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient',
 			arguments: { ...FLOUR, household: bobHousehold },
 		});
+
 		const bobPantry = await rpc(client, token, 'tools/call', {
 			name: 'list_ingredients',
 			arguments: { household: bobHousehold },
 		});
+
 		const adaPantry = await rpc(client, token, 'tools/call', {
 			name: 'list_ingredients',
 			arguments: { household: adaHousehold },
@@ -518,9 +557,11 @@ test.group('MCP', (group) => {
 		const bob = await createUser('bob@example.com');
 		const token = await issueToken(client, ada);
 
+		const bobHouseholdId = await ownHousehold(bob);
+
 		const response = await rpc(client, token, 'tools/call', {
 			name: 'list_shopping_items',
-			arguments: { household: (await ownHousehold(bob)).toString() },
+			arguments: { household: bobHouseholdId.toString() },
 		});
 
 		assert.include(errorText(response), 'Foyer inconnu');

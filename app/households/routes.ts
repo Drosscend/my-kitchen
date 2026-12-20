@@ -50,6 +50,7 @@ router
  * An invitation link opens to anyone; joining needs a confirmed address.
  */
 router.get('invitations/:token', [InvitationController, 'render']).as('invitations.show');
+
 router
 	.post('invitations/:token', [JoinHouseholdController, 'execute'])
 	.as('invitations.accept')

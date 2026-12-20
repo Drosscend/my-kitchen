@@ -15,10 +15,12 @@ export default class LeaveHouseholdController {
 
 		if (!result.ok) {
 			session.flash('error', householdErrorMessages[result.error.type]);
+
 			return response.redirect().back();
 		}
 
 		session.flash('success', 'Tu as quitté le foyer');
+
 		return response.redirect().toRoute('account.show');
 	}
 }

@@ -14,6 +14,7 @@ import { createUser } from '#tests/helpers/users';
 test.group('ResetPassword', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+
 		return () => {
 			mail.restore();
 			restorePushSender();

@@ -9,6 +9,7 @@ const AddRecipeController = () => import('#app/recipes/controllers/add_recipe_co
 const EditRecipeController = () => import('#app/recipes/controllers/edit_recipe_controller');
 const UpdateRecipeController = () => import('#app/recipes/controllers/update_recipe_controller');
 const DeleteRecipeController = () => import('#app/recipes/controllers/delete_recipe_controller');
+
 const AddRecipeToShoppingListController = () =>
 	import('#app/recipes/controllers/add_recipe_to_shopping_list_controller');
 

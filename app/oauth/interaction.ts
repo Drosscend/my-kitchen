@@ -11,12 +11,14 @@ export const EXPIRED_AUTHORIZATION_MESSAGE = "La demande de connexion a expiré 
  */
 export async function findPendingAuthorization({ request, response, params }: HttpContext) {
 	let interaction;
+
 	try {
 		interaction = await oauthProvider.interactionDetails(request.request, response.response);
 	} catch (error) {
 		if (error instanceof errors.SessionNotFound) {
 			return null;
 		}
+
 		throw error;
 	}
 

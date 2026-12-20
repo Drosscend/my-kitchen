@@ -64,11 +64,13 @@ function MentionMenu({
 			if (items.length > 0 && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
 				const offset = event.key === 'ArrowDown' ? 1 : -1;
 				setSelected((activeIndex + offset + items.length) % items.length);
+
 				return true;
 			}
 
 			if (event.key === 'Enter' && items[activeIndex]) {
 				command({ id: items[activeIndex].ref });
+
 				return true;
 			}
 
@@ -200,6 +202,7 @@ interface StepEditorProps {
 export function StepEditor({ step, index, count, autoFocus, onChange, onMove, onRemove }: StepEditorProps) {
 	const ingredients = use(RecipeIngredientsContext);
 	const [focused, setFocused] = useState(autoFocus);
+
 	const editor = useEditor({
 		extensions: STEP_EXTENSIONS,
 		content: toDocument(step.content, ingredients),

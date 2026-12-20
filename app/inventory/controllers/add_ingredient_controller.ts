@@ -17,6 +17,7 @@ export default class AddIngredientController {
 
 	async execute({ request, response, householdId, session, params }: HttpContext) {
 		const fields = await request.validateUsing(AddIngredientController.validator);
+
 		const result = await this.addIngredient.execute({
 			householdId,
 			...fields,

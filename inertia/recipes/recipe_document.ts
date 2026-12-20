@@ -92,6 +92,14 @@ export function newStep(): RecipeStep {
 	};
 }
 
+function parseAmount(fraction: RegExpExecArray | null, decimal: RegExpExecArray | null) {
+	if (fraction) {
+		return Number(fraction[1] ?? 0) + Number(fraction[2]) / Number(fraction[3]);
+	}
+
+	return decimal?.[1] ? Number(decimal[1].replace(',', '.')) : null;
+}
+
 /**
  * Reads "200 g farine", "1/2 citron", "1 1/2 kg de farine", "2 gousses
  * d'ail" or "sel" into an ingredient.
@@ -99,11 +107,9 @@ export function newStep(): RecipeStep {
 export function parseIngredient(text: string, taken: string[]): RecipeIngredient | null {
 	const fraction = /^(?:(\d+)\s+)?(\d+)\s*\/\s*([1-9]\d*)\s*(.*)$/.exec(text.trim());
 	const decimal = /^(\d+(?:[.,]\d+)?)?\s*(.*)$/.exec(text.trim());
-	const amount = fraction
-		? Number(fraction[1] ?? 0) + Number(fraction[2]) / Number(fraction[3])
-		: decimal?.[1]
-			? Number(decimal[1].replace(',', '.'))
-			: null;
+
+	const amount = parseAmount(fraction, decimal);
+
 	let rest = fraction?.[4] ?? decimal?.[2] ?? '';
 	let unit: string | null = null;
 
@@ -158,5 +164,6 @@ export function move<T>(items: T[], index: number, offset: number) {
 	const next = [...items];
 	const [item] = next.splice(index, 1);
 	next.splice(target, 0, item);
+
 	return next;
 }

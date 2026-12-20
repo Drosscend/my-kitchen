@@ -32,7 +32,8 @@ test.group('SignInWithGoogle', (group) => {
 
 		await signInWithGoogle.execute({ ...profile, email: 'grace.hopper@example.com', name: null });
 
-		assert.equal((await storedUser('grace.hopper@example.com'))?.name, 'Grace');
+		const graceHopperAccount = await storedUser('grace.hopper@example.com');
+		assert.equal(graceHopperAccount?.name, 'Grace');
 	});
 
 	test('finds the account by its Google subject, whatever address Google sends', async ({ assert }) => {
@@ -43,7 +44,8 @@ test.group('SignInWithGoogle', (group) => {
 
 		assert.isTrue(result.ok && !result.value.isNewAccount);
 		assert.equal(result.ok && result.value.user.id, user.id);
-		assert.isUndefined(await storedUser('ada@gmail.com'));
+		const adaAccount = await storedUser('ada@gmail.com');
+		assert.isUndefined(adaAccount);
 	});
 
 	test('links the confirmed account holding the same address and keeps its password', async ({ assert }) => {
@@ -66,7 +68,8 @@ test.group('SignInWithGoogle', (group) => {
 		const result = await signInWithGoogle.execute(profile);
 
 		assert.deepEqual(result, { ok: false, error: { type: 'account_email_unverified' } });
-		assert.isNull((await storedUser('ada@example.com'))?.google_id);
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isNull(adaAccount?.google_id);
 	});
 
 	test('refuses a Google address that Google did not verify', async ({ assert }) => {
@@ -75,7 +78,8 @@ test.group('SignInWithGoogle', (group) => {
 		const result = await signInWithGoogle.execute({ ...profile, isEmailVerified: false });
 
 		assert.deepEqual(result, { ok: false, error: { type: 'google_email_unverified' } });
-		assert.isUndefined(await storedUser('ada@example.com'));
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isUndefined(adaAccount);
 	});
 
 	test('refuses an account already linked to another Google account', async ({ assert }) => {
@@ -85,6 +89,7 @@ test.group('SignInWithGoogle', (group) => {
 		const result = await signInWithGoogle.execute(profile);
 
 		assert.deepEqual(result, { ok: false, error: { type: 'email_already_taken' } });
-		assert.equal((await storedUser('ada@example.com'))?.google_id, 'google-former');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.equal(adaAccount?.google_id, 'google-former');
 	});
 });

@@ -149,8 +149,11 @@ export const EXPIRY_KINDS = {
 } as const;
 
 export type IngredientCategory = keyof typeof INGREDIENT_CATEGORIES;
+
 export type IngredientUnit = keyof typeof INGREDIENT_UNITS;
+
 export type IngredientState = keyof typeof INGREDIENT_STATES;
+
 export type ExpiryKind = keyof typeof EXPIRY_KINDS;
 
 export function keysOf<TCatalog extends object>(catalog: TCatalog) {

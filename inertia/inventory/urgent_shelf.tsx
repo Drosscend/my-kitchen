@@ -30,6 +30,7 @@ function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: 
 export function UrgentShelf({ ingredients, catalog }: { ingredients: Ingredient[]; catalog: Catalog }) {
 	const shelf = useRef<HTMLUListElement>(null);
 	const [edges, setEdges] = useState({ isAtStart: true, isAtEnd: true });
+
 	const urgent = ingredients
 		.filter((ingredient) => ingredient.isUrgent)
 		.sort((a, b) => b.urgency - a.urgency || (a.daysLeft ?? 0) - (b.daysLeft ?? 0));

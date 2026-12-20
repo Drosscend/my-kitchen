@@ -28,6 +28,7 @@ export function HouseholdMenu() {
 	}
 
 	const isOnHouseholdPage = url.split('?')[0] === client.urlFor('households.show', { household: household.id });
+
 	const section = (['shopping', 'recipes'] as const).find((candidate) =>
 		url.startsWith(client.urlFor(`${candidate}.index`, { household: household.id })),
 	);
@@ -59,7 +60,7 @@ export function HouseholdMenu() {
 									className="min-h-11 px-2.5 aria-current:font-bold"
 									onClick={() =>
 										router.visit({
-											route: isOnHouseholdPage ? 'households.show' : section ? `${section}.index` : 'inventory.index',
+											route: isOnHouseholdPage ? 'households.show' : `${section ?? 'inventory'}.index`,
 											routeParams: { household: id },
 										})
 									}

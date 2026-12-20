@@ -62,13 +62,19 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 		}
 	}
 
-	function selectCell(
-		field: 'unit' | 'category' | 'state',
-		options: { value: string; label: string }[],
-		editLabel: string,
-		label: ReactNode,
-		icon?: (value: string) => ReactNode,
-	) {
+	function selectCell({
+		field,
+		options,
+		editLabel,
+		label,
+		icon,
+	}: {
+		field: 'unit' | 'category' | 'state';
+		options: { value: string; label: string }[];
+		editLabel: string;
+		label: ReactNode;
+		icon?: (value: string) => ReactNode;
+	}) {
 		if (editedField !== field) {
 			return (
 				<button
@@ -202,28 +208,35 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 			</div>
 
 			<div className="hidden lg:block">
-				{selectCell('unit', catalog.units, `Modifier l'unité : ${ingredient.unitLabel}`, ingredient.unitLabel)}
+				{selectCell({
+					field: 'unit',
+					options: catalog.units,
+					editLabel: `Modifier l'unité : ${ingredient.unitLabel}`,
+					label: ingredient.unitLabel,
+				})}
 			</div>
 			<div className="hidden min-w-0 lg:block">
-				{selectCell(
-					'category',
-					catalog.categories,
-					`Modifier la catégorie : ${ingredient.categoryLabel}`,
-					ingredient.categoryLabel,
-					categoryIcon,
-				)}
+				{selectCell({
+					field: 'category',
+					options: catalog.categories,
+					editLabel: `Modifier la catégorie : ${ingredient.categoryLabel}`,
+					label: ingredient.categoryLabel,
+					icon: categoryIcon,
+				})}
 			</div>
 			<div className="hidden min-w-0 lg:block">
-				{selectCell(
-					'state',
-					catalog.states,
-					`Modifier l'état : ${ingredient.stateLabel}`,
-					<>
-						<StateMark state={ingredient.state} className="size-4" />
-						{ingredient.stateLabel}
-					</>,
-					stateIcon,
-				)}
+				{selectCell({
+					field: 'state',
+					options: catalog.states,
+					editLabel: `Modifier l'état : ${ingredient.stateLabel}`,
+					label: (
+						<>
+							<StateMark state={ingredient.state} className="size-4" />
+							{ingredient.stateLabel}
+						</>
+					),
+					icon: stateIcon,
+				})}
 			</div>
 			<button
 				type="button"

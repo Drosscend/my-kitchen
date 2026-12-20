@@ -10,16 +10,19 @@ test.group('Create user command', (group) => {
 	test('delegates user creation to RegisterUser', async ({ assert }) => {
 		let receivedParams: RegisterUserParams | undefined;
 		const user = makeUser();
+
 		// SAFETY: The command only calls `execute`; this focused double implements that contract.
 		const registerUser = {
 			execute(params: RegisterUserParams) {
 				receivedParams = params;
+
 				return Promise.resolve(ok(user));
 			},
 		} as RegisterUser;
 
 		app.container.swap(RegisterUser, () => registerUser);
 		const ace = await app.container.make('ace');
+
 		const command = await ace.exec('create:user', [
 			'--name=  Ada Lovelace  ',
 			'--email=  ADA@example.com  ',
@@ -38,10 +41,12 @@ test.group('Create user command', (group) => {
 	test('asks only for values not provided as flags', async ({ assert }) => {
 		let receivedParams: RegisterUserParams | undefined;
 		const user = makeUser();
+
 		// SAFETY: The command only calls `execute`; this focused double implements that contract.
 		const registerUser = {
 			execute(params: RegisterUserParams) {
 				receivedParams = params;
+
 				return Promise.resolve(ok(user));
 			},
 		} as RegisterUser;

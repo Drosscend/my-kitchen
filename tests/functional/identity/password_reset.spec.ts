@@ -10,6 +10,7 @@ test.group('Password reset', (group) => {
 	group.each.setup(async () => {
 		await resetState();
 		mail.fake();
+
 		return () => mail.restore();
 	});
 
@@ -22,12 +23,14 @@ test.group('Password reset', (group) => {
 			.withCsrfToken()
 			.form({ email: 'nobody@example.com' })
 			.redirects(0);
+
 		const known = await client.post('/forgot-password').withCsrfToken().form({ email: 'ada@example.com' }).redirects(0);
 
 		for (const response of [unknown, known]) {
 			assertRedirectedTo(response, '/login');
 			response.assertFlashMessage('success', "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé");
 		}
+
 		mailer.mails.assertQueuedCount(PasswordResetMail, 1);
 	});
 
@@ -40,11 +43,13 @@ test.group('Password reset', (group) => {
 
 		const reset = await client.post('/reset-password').withCsrfToken().form(form).redirects(0);
 		const replay = await client.post('/reset-password').withCsrfToken().form(form).redirects(0);
+
 		const oldPassword = await client
 			.post('/login')
 			.withCsrfToken()
 			.form({ email: 'ada@example.com', password: TEST_PASSWORD })
 			.redirects(0);
+
 		const newPassword = await client
 			.post('/login')
 			.withCsrfToken()

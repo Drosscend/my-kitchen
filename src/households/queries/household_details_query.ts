@@ -44,6 +44,7 @@ export class HouseholdDetailsQuery {
 
 	async execute(householdId: HouseholdIdentifier): Promise<HouseholdDetails> {
 		const database = this.transactions.currentDatabase();
+
 		const [household, members, invitations] = await Promise.all([
 			database
 				.selectFrom('households')
@@ -66,12 +67,14 @@ export class HouseholdDetailsQuery {
 				.orderBy('id')
 				.execute(),
 		]);
+
 		const profiles = await this.profiles.execute(members.map(({ userId }) => UserIdentifier.fromString(userId)));
 
 		return {
 			...household,
 			members: members.flatMap(({ userId }) => {
 				const profile = profiles.get(userId);
+
 				return profile ? [{ id: userId, ...profile, isCreator: userId === household.creatorId }] : [];
 			}),
 			invitations: invitations.map((invitation) => ({

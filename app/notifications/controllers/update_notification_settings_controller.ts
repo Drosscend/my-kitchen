@@ -23,6 +23,7 @@ export default class UpdateNotificationSettingsController {
 		});
 
 		session.flash('success', 'Notifications mises à jour');
+
 		return response.redirect().toRoute('account.show');
 	}
 }

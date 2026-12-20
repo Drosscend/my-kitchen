@@ -55,21 +55,25 @@ export class NotifyDevices {
 
 		const ttlSeconds =
 			params.alert === 'cooking' || params.alert === 'householdCooking' ? COOKING_TTL_SECONDS : undefined;
-		const subscriptions = (await this.subscriptions.findForUser(params.userId)).filter(
-			(subscription) => subscription.endpoint !== params.exceptEndpoint,
-		);
+
+		const userSubscriptions = await this.subscriptions.findForUser(params.userId);
+		const subscriptions = userSubscriptions.filter((subscription) => subscription.endpoint !== params.exceptEndpoint);
 
 		const reached = await Promise.all(
 			subscriptions.map(async (subscription) => {
 				try {
-					if ((await this.sender.send(subscription, params.message, ttlSeconds)) === 'gone') {
+					const delivery = await this.sender.send(subscription, params.message, ttlSeconds);
+
+					if (delivery === 'gone') {
 						await this.subscriptions.removeById(subscription.id);
+
 						return false;
 					}
 
 					return true;
 				} catch (error) {
 					logger.error({ err: error, subscriptionId: subscription.id }, 'push failed');
+
 					return false;
 				}
 			}),

@@ -36,6 +36,7 @@ export class IngredientRepository {
 
 	async findInHousehold(householdId: HouseholdIdentifier, id: string) {
 		const database = this.transactions.currentDatabase();
+
 		const record = await database
 			.selectFrom('ingredients')
 			.selectAll()

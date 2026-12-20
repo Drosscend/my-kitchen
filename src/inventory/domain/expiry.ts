@@ -35,6 +35,7 @@ const URGENCY = { expired: 4, soon: 3, check: 2, ok: 1, none: 0 } satisfies Reco
  */
 export function validateExpiryDate(value: string): Result<string, InvalidExpiryDateError> {
 	const valid = ISO_DATE.test(value) && isValid(parseISO(value));
+
 	return valid ? ok(value) : err({ type: 'invalid_expiry_date' });
 }
 
@@ -57,6 +58,7 @@ export type CustomWarningDays = Record<keyof WarningDays, number | null>;
  */
 export function warningDaysFor(category: IngredientCategory, custom?: CustomWarningDays): WarningDays {
 	const defaults = INGREDIENT_CATEGORIES[category];
+
 	return {
 		perishable: custom?.perishable ?? defaults.perishableWarningDays,
 		shelfStable: custom?.shelfStable ?? defaults.shelfStableWarningDays,
@@ -89,6 +91,7 @@ export function expiryStatus(expiry: Expiry | null, context: ExpiryContext): Exp
 
 	const canSpoil = expiry.kind === 'use_by' || isPerishable(context.state, context.category);
 	const warning = canSpoil ? context.warningDays.perishable : context.warningDays.shelfStable;
+
 	return daysLeft <= warning ? 'soon' : 'ok';
 }
 

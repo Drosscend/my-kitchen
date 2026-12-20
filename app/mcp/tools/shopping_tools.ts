@@ -71,6 +71,7 @@ export async function registerShoppingTools(server: McpServer, households: House
 		async ({ household }) =>
 			households.run(household, async (householdId) => {
 				const items = await shoppingList.execute(householdId);
+
 				return toolResult({
 					items: items.map((item) => ({ ...toItemOutput(item), aisle: item.aisleLabel })),
 				});
@@ -168,6 +169,7 @@ export async function registerShoppingTools(server: McpServer, households: House
 		async ({ household, ids }) =>
 			households.run(household, async (householdId) => {
 				await removeShoppingItems.execute({ householdId, ids });
+
 				return toolResult({ removed: true });
 			}),
 	);

@@ -12,8 +12,8 @@ export class RemovePushDevice {
 	constructor(private readonly subscriptions: PushSubscriptionRepository) {}
 
 	async execute(params: { userId: UserIdentifier; id: string }): Promise<Result<void, PushDeviceNotFoundError>> {
-		return (await this.subscriptions.remove(params.userId, params.id))
-			? ok(undefined)
-			: err({ type: 'push_device_not_found' });
+		const removed = await this.subscriptions.remove(params.userId, params.id);
+
+		return removed ? ok(undefined) : err({ type: 'push_device_not_found' });
 	}
 }

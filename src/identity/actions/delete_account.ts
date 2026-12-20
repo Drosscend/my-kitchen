@@ -22,6 +22,7 @@ export interface EmailMismatchError {
 }
 
 export type DeleteAccountError = InvalidCredentialsError | EmailMismatchError;
+
 export type DeleteAccountResult = Result<void, DeleteAccountError>;
 
 /**
@@ -56,6 +57,7 @@ export class DeleteAccount {
 		}
 
 		const email = EmailAddress.create(params.email ?? '');
+
 		return email.ok && email.value.equals(params.user.emailAddress) ? ok(undefined) : err({ type: 'email_mismatch' });
 	}
 }

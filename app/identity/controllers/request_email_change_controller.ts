@@ -22,6 +22,7 @@ export default class RequestEmailChangeController {
 			session.flashInputErrors({
 				[result.error.type === 'invalid_credentials' ? 'password' : 'email']: identityErrorMessages[result.error.type],
 			});
+
 			return response.redirect().back();
 		}
 
@@ -29,6 +30,7 @@ export default class RequestEmailChangeController {
 			'success',
 			`Un lien de confirmation a été envoyé à ${result.value}, l'adresse changera une fois confirmée`,
 		);
+
 		return response.redirect().toRoute('account.show');
 	}
 }

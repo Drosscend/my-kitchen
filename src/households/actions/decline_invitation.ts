@@ -26,6 +26,7 @@ export class DeclineInvitation {
 		}
 
 		await this.invitations.delete(invitation.id);
+
 		return ok(undefined);
 	}
 }

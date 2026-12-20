@@ -15,6 +15,7 @@ export default class FollowHouseholdAlertsController {
 
 	async execute({ params, request, response, auth, session }: HttpContext) {
 		const { isFollowed } = await request.validateUsing(FollowHouseholdAlertsController.validator);
+
 		const result = await this.followHouseholdAlerts.execute({
 			userId: auth.getUserOrFail().getIdentifier(),
 			householdId: HouseholdIdentifier.fromString(params.household),
@@ -23,10 +24,12 @@ export default class FollowHouseholdAlertsController {
 
 		if (!result.ok) {
 			session.flash('error', notificationErrorMessages[result.error.type]);
+
 			return response.redirect().back();
 		}
 
 		session.flash('success', 'Notifications mises à jour');
+
 		return response.redirect().toRoute('households.show', { household: params.household });
 	}
 }

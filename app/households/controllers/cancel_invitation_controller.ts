@@ -16,10 +16,12 @@ export default class CancelInvitationController {
 
 		if (!result.ok) {
 			session.flash('error', householdErrorMessages[result.error.type]);
+
 			return response.redirect().back();
 		}
 
 		session.flash('success', 'Invitation annulée');
+
 		return response.redirect().toRoute('households.show', { household: householdId.toString() });
 	}
 }

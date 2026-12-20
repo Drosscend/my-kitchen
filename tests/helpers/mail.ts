@@ -12,6 +12,7 @@ export async function queuedMessage(mailer: FakeMailer) {
 	}
 
 	await queued.build();
+
 	return queued.message;
 }
 
@@ -23,6 +24,7 @@ export async function queuedMessageOf(mailer: FakeMailer, mailClass: abstract ne
 	}
 
 	await queued.build();
+
 	return queued.message;
 }
 

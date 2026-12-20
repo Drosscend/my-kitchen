@@ -32,6 +32,7 @@ export class NotifyHouseholdCooking {
 			this.households.execute(params.householdId),
 			this.mutedMembers.execute(params.householdId),
 		]);
+
 		const starter = members.find((member) => member.id === params.userId.toString());
 
 		if (!starter) {

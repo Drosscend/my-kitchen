@@ -18,6 +18,7 @@ export interface AddIngredientBatchParams {
 }
 
 export type AddIngredientBatchError = IngredientNotFoundError | InvalidIngredientError;
+
 export type AddIngredientBatchResult = Result<Ingredient, AddIngredientBatchError>;
 
 @inject()
@@ -42,6 +43,7 @@ export class AddIngredientBatch {
 
 		const restocked = ingredient.withBatch(batch.value, new Date());
 		await this.transactions.run(() => this.ingredients.update(restocked));
+
 		return ok(restocked);
 	}
 }

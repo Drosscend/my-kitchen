@@ -33,6 +33,7 @@ export class AddRecipe {
 		}
 
 		const now = new Date();
+
 		const recipe = Recipe.create({
 			id: RecipeIdentifier.generate(),
 			householdId: params.householdId,
@@ -42,6 +43,7 @@ export class AddRecipe {
 		});
 
 		await this.transactions.run(() => this.recipes.insert(recipe));
+
 		return ok(recipe);
 	}
 }

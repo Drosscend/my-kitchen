@@ -120,6 +120,7 @@ export class InventoryQuery {
 		const database = this.transactions.currentDatabase();
 		const search = filters.search?.trim();
 		const { expiringWithinDays } = filters;
+
 		let query = database
 			.selectFrom('ingredients')
 			.select(['id', 'name', 'unit', 'category', 'state', 'low_stock_threshold', 'last_batch_quantity', 'updated_at'])
@@ -155,6 +156,7 @@ export class InventoryQuery {
 				.execute(),
 			this.expiryWarnings.execute(householdId),
 		]);
+
 		const currentDay = today();
 		const warningDays = new Map(warnings.map((warning) => [warning.category, warning.warningDays]));
 		const batchesByIngredient = Map.groupBy(batchRecords, (batch) => batch.ingredient_id);
@@ -162,6 +164,7 @@ export class InventoryQuery {
 		return records
 			.map((record): IngredientView => {
 				const { unit, category, state } = parseCatalogValues(record);
+
 				const batches = (batchesByIngredient.get(record.id) ?? []).map((batch): BatchView => {
 					const expiry = parseExpiry(batch);
 
@@ -180,6 +183,7 @@ export class InventoryQuery {
 						daysLeft: expiry ? daysUntil(expiry.on, currentDay) : null,
 					};
 				});
+
 				const quantity = batches.reduce((total, batch) => total + batch.quantity, 0);
 				const urgent = mostUrgent(batches);
 

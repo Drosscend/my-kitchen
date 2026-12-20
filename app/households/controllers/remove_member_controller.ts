@@ -16,10 +16,12 @@ export default class RemoveMemberController {
 
 		if (!result.ok) {
 			session.flash('error', householdErrorMessages[result.error.type]);
+
 			return response.redirect().back();
 		}
 
 		session.flash('success', 'Membre retiré du foyer');
+
 		return response.redirect().toRoute('households.show', { household: householdId.toString() });
 	}
 }

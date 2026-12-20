@@ -21,6 +21,7 @@ export interface StartCookingSessionParams {
 export interface CodeExhaustedError {
 	type: 'code_exhausted';
 }
+
 export type StartCookingSessionResult = Result<string, RecipeNotFoundError | CodeExhaustedError>;
 
 /**

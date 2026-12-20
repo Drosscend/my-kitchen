@@ -71,11 +71,13 @@ export default class ExpiryDigestMail extends BaseMail {
 
 	prepare() {
 		const alerts = this.digest.flatMap((household) => household.alerts);
+
 		const households = this.digest.map((household) => ({
 			name: household.householdName,
 			url: `${appUrl}/households/${household.householdId}/inventory`,
 			sections: sectionsOf(household.alerts),
 		}));
+
 		const isNamed = households.length > 1;
 		const subject = expiryDigestHeadline(alerts);
 		const preheader = expiryDigestSummary(alerts);

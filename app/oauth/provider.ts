@@ -37,6 +37,7 @@ function buildPolicy() {
 				ctx.oidc.result?.login ? interactionPolicy.Check.NO_NEED_TO_PROMPT : interactionPolicy.Check.REQUEST_PROMPT,
 			),
 		);
+
 	return policy;
 }
 
@@ -48,6 +49,7 @@ function buildPolicy() {
  */
 function signingKeys() {
 	const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+
 	return { keys: [{ ...privateKey.export({ format: 'jwk' }), use: 'sig', alg: 'RS256' }] };
 }
 
@@ -91,6 +93,7 @@ const configuration: Configuration = {
 				if (resourceIndicator !== mcpResourceUrl) {
 					throw new errors.InvalidTarget();
 				}
+
 				return { scope: MCP_SCOPE, accessTokenFormat: 'opaque', accessTokenTTL: 60 * 60 };
 			},
 		},
@@ -178,6 +181,7 @@ function sameLoopbackRedirect(allowed: string, requested: string) {
  * redirects without their port for every client.
  */
 const { redirectUriAllowed } = oauthProvider.Client.prototype;
+
 oauthProvider.Client.prototype.redirectUriAllowed = function (redirectUri) {
 	return (
 		redirectUriAllowed.call(this, redirectUri) ||

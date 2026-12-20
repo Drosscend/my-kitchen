@@ -29,6 +29,7 @@ class FakePushSender extends PushSender {
 export function fakePushSender() {
 	const sender = new FakePushSender();
 	app.container.swap(PushSender, () => sender);
+
 	return sender;
 }
 

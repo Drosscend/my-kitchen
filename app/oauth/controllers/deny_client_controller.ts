@@ -12,6 +12,7 @@ export default class DenyClientController {
 
 		if (!authorization) {
 			ctx.session.flash('error', EXPIRED_AUTHORIZATION_MESSAGE);
+
 			return ctx.response.redirect().toRoute('account.show');
 		}
 

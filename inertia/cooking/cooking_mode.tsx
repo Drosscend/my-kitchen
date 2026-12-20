@@ -40,6 +40,7 @@ export function CookingMode({
 	const currentStep = isOnIngredients ? null : recipe.steps[currentStepIndex];
 	const ingredients = ingredientsByRef(recipe.ingredients);
 	const isLastStep = currentStepIndex >= totalSteps - 1;
+
 	const { handleTouchStart, handleTouchEnd } = useCookingNavigation({
 		onPrevious: onPreviousStep,
 		onNext: onNextStep,
@@ -47,6 +48,7 @@ export function CookingMode({
 		canGoPrevious: !isOnIngredients,
 		canGoNext: !isLastStep,
 	});
+
 	const otherRunningTimers = recipe.steps
 		.map((step, index) => ({ step, index, timer: activeTimers[step.ref] }))
 		.filter(({ timer, index }) => timer?.isRunning && index !== currentStepIndex);
@@ -77,7 +79,7 @@ export function CookingMode({
 			<div className="flex-1 overflow-auto" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
 				<div className="flex min-h-full items-center justify-center px-6 py-8 sm:px-8">
 					<div className="w-full max-w-3xl">
-						{isOnIngredients ? (
+						{isOnIngredients && (
 							<>
 								<h2 className="mb-8 text-3xl sm:text-4xl lg:text-5xl">Ingrédients</h2>
 								<ul className="divide-y divide-ruling text-xl sm:text-2xl lg:text-3xl">
@@ -88,14 +90,15 @@ export function CookingMode({
 									))}
 								</ul>
 							</>
-						) : currentStep ? (
+						)}
+						{!isOnIngredients && currentStep && (
 							<>
 								{currentStep.title && <h2 className="mb-6 text-3xl sm:text-4xl lg:text-5xl">{currentStep.title}</h2>}
 								<p className="text-2xl leading-snug text-pretty sm:text-3xl sm:leading-snug lg:text-4xl lg:leading-snug">
 									{resolveStep(currentStep, ingredients)}
 								</p>
 							</>
-						) : null}
+						)}
 					</div>
 				</div>
 			</div>

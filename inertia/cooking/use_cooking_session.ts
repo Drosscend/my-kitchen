@@ -12,6 +12,7 @@ import {
 import { type CookingSessionPayload, type CookingSessionUpdate } from '~/cooking/types';
 
 const POLL_INTERVAL_MS = 500;
+
 // A hidden tab still has to hear about a timer started on another device.
 const HIDDEN_POLL_INTERVAL_MS = 5000;
 const MAX_RETRY_DELAY_MS = 30_000;
@@ -70,6 +71,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
 
 					if (response.status === 404) {
 						setExpired(true);
+
 						return;
 					}
 
@@ -133,6 +135,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
 
 	useEffect(() => {
 		const now = serverNow();
+
 		const timeouts = Object.values(syncedTimers)
 			.filter((timer) => timer.pausedRemaining === undefined)
 			.map((timer) => timer.startedAt + timer.total * 1000 - now)

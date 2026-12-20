@@ -212,6 +212,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}: ShoppingItemChanges): Result<ShoppingItem, InvalidShoppingItemError> {
 		const isLinked = this.props.ingredientId !== null;
 		const { category, state } = isLinked ? {} : details;
+
 		const converted =
 			isLinked && unit && quantity !== undefined ? convertQuantity(quantity, unit, this.props.unit) : quantity;
 

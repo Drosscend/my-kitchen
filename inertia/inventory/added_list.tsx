@@ -45,6 +45,7 @@ interface AddedListProps {
 export function AddedList({ additions, ingredients, catalog }: AddedListProps) {
 	const rows = additions.flatMap((addition, index) => {
 		const ingredient = ingredients.find(({ id }) => id === addition.ingredientId);
+
 		return ingredient ? [{ addition, ingredient, key: additions.length - index }] : [];
 	});
 

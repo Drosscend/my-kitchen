@@ -62,5 +62,6 @@ export function convert(value: number, from: ConversionUnit, to: ConversionUnit,
 
 	const base = value * source.toBase;
 	const converted = source.dimension === 'volume' ? base * density : base / density;
+
 	return converted / target.toBase;
 }

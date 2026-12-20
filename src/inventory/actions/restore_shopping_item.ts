@@ -24,6 +24,7 @@ export interface RestoredShoppingItem {
 }
 
 export type RestoreShoppingItemError = InvalidIngredientError | InvalidPurchaseQuantityError;
+
 export type RestoreShoppingItemResult = Result<RestoredShoppingItem, RestoreShoppingItemError>;
 
 /**
@@ -55,12 +56,15 @@ export class RestoreShoppingItem {
 		return this.transactions.run(async () => {
 			const products = await this.pantryProducts.execute(params.householdId);
 			const product = products.find(({ id }) => id === params.item.ingredientId);
+
 			const item = ShoppingItem.restored(
 				params.householdId,
 				{ ...params.item, name: name.value, quantity: quantity.value },
 				product,
 			);
+
 			const listed = await this.shoppingItems.listForHousehold(params.householdId);
+
 			const twin =
 				listed.find((other) => product !== undefined && other.ingredientId === product.id) ??
 				findProduct(listed, item.name, item.state);
@@ -70,6 +74,7 @@ export class RestoreShoppingItem {
 			}
 
 			await this.shoppingItems.insertUnlessListed(item);
+
 			return ok({ item, isRestored: true });
 		});
 	}

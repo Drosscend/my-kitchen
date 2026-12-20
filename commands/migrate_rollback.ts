@@ -21,6 +21,7 @@ export default class MigrateRollback extends BaseCommand {
 				import: (file) => import(pathToFileURL(file).href),
 			}),
 		});
+
 		const { error, results } = await migrator.migrateDown();
 		results?.forEach((result) => this.logger.info(`${result.migrationName}: ${result.status}`));
 

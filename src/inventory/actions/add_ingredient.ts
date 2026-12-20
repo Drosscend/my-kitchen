@@ -70,6 +70,7 @@ export class AddIngredient {
 		const state = params.state ?? defaultState(params.category);
 		const now = new Date();
 		const known = await this.#findKnown(params.householdId, params.unit, state, name.value);
+
 		const ingredient =
 			known ??
 			Ingredient.create({
@@ -85,22 +86,27 @@ export class AddIngredient {
 				createdAt: now,
 				updatedAt: now,
 			});
+
 		const converted = convertQuantity(quantity.value, params.unit, ingredient.unit);
+
 		const stocked = converted
 			? ingredient.withBatch({ quantity: converted, expiresOn: expiresOn.value, expiryKind: params.expiryKind }, now)
 			: ingredient;
 
 		await this.transactions.run(() => (known ? this.ingredients.update(stocked) : this.ingredients.insert(stocked)));
+
 		return ok(stocked);
 	}
 
 	async #findKnown(householdId: HouseholdIdentifier, unit: IngredientUnit, state: IngredientState, name: string) {
 		const products = await this.pantryProducts.execute(householdId);
+
 		const product = findProduct(
 			products.filter((candidate) => convertQuantity(1, unit, candidate.unit) !== null),
 			name,
 			state,
 		);
+
 		return product ? this.ingredients.findInHousehold(householdId, product.id) : null;
 	}
 }

@@ -32,6 +32,7 @@ function expiryRank(ingredient: Ingredient) {
 	if (ingredient.expiresOn === null) {
 		return 2;
 	}
+
 	return ingredient.expiryStatus === 'none' ? 1 : 0;
 }
 

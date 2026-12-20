@@ -32,6 +32,7 @@ function section(items: IngredientView[], title: string) {
  */
 export function formatInventoryMarkdown(items: IngredientView[]) {
 	const inStock = items.filter((item) => item.quantity > 0);
+
 	const sections = INGREDIENT_STATE_VALUES.map((state) => ({
 		state,
 		items: inStock.filter((item) => item.state === state),

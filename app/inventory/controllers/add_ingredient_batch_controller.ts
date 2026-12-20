@@ -16,6 +16,7 @@ export default class AddIngredientBatchController {
 
 	async execute({ request, response, householdId, session, params }: HttpContext) {
 		const batch = await request.validateUsing(AddIngredientBatchController.validator);
+
 		const result = await this.addIngredientBatch.execute({
 			householdId,
 			id: params.id,

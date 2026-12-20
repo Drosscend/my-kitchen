@@ -12,6 +12,7 @@ export const AISLES = {
 } as const;
 
 export type Aisle = keyof typeof AISLES;
+
 export const AISLE_VALUES = keysOf(AISLES);
 
 const CATEGORY_AISLES = {
@@ -40,5 +41,6 @@ export function aisleOf(category: IngredientCategory, state: IngredientState): A
 	}
 
 	const aisle = CATEGORY_AISLES[category];
+
 	return state === 'dry' && aisle === 'produce' ? 'grocery' : aisle;
 }

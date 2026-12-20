@@ -16,27 +16,30 @@ import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail';
 import { ExpiryDigestRecipientsQuery } from '#notifications/queries/expiry_digest_recipients_query';
 import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query';
 import { ExpiryNoticeRepository } from '#notifications/repositories/expiry_notice_repository';
+import type { UserIdentifier } from '#identity/domain/user_identifier';
 
 function expiryAlerts(item: IngredientView): ExpiryAlert[] {
-	return item.batches.flatMap((batch) =>
-		batch.expiresOn !== null &&
-		batch.expiryKind !== null &&
-		batch.daysLeft !== null &&
-		isExpiryAlertStatus(batch.expiryStatus)
+	return item.batches.flatMap((batch) => {
+		const { expiresOn, expiryKind, daysLeft, expiryStatus } = batch;
+
+		const isDatedAlert =
+			expiresOn !== null && expiryKind !== null && daysLeft !== null && isExpiryAlertStatus(expiryStatus);
+
+		return isDatedAlert
 			? [
 					{
 						batchId: batch.id,
 						ingredientName: item.name,
 						quantity: batch.quantity,
 						unit: item.unit,
-						status: batch.expiryStatus,
-						expiresOn: batch.expiresOn,
-						expiryKind: batch.expiryKind,
-						daysLeft: batch.daysLeft,
+						status: expiryStatus,
+						expiresOn,
+						expiryKind,
+						daysLeft,
 					},
 				]
-			: [],
-	);
+			: [];
+	});
 }
 
 /**
@@ -72,24 +75,7 @@ export class SendExpiryDigests {
 
 		for (const recipient of await this.recipients.execute()) {
 			try {
-				const notified = await this.notices.findForUser(recipient.userId);
-				const followed = (await this.households.execute(recipient.userId)).filter((household) => household.isFollowed);
-				const digest: HouseholdExpiryAlerts[] = [];
-
-				for (const household of followed) {
-					const key = household.id.toString();
-
-					if (!pantries.has(key)) {
-						pantries.set(key, (await this.inventory.execute(household.id)).flatMap(expiryAlerts));
-					}
-
-					const alerts = (pantries.get(key) ?? []).filter((alert) => notified.get(alert.batchId) !== noticeKey(alert));
-
-					if (alerts.length > 0) {
-						digest.push({ householdId: key, householdName: household.name, alerts });
-					}
-				}
-
+				const digest = await this.#digestFor(recipient.userId, pantries);
 				const alerts = digest.flatMap((household) => household.alerts);
 
 				if (alerts.length === 0) {
@@ -128,5 +114,28 @@ export class SendExpiryDigests {
 		}
 
 		return { sent, failed };
+	}
+
+	async #digestFor(userId: UserIdentifier, pantries: Map<string, ExpiryAlert[]>) {
+		const notified = await this.notices.findForUser(userId);
+		const households = await this.households.execute(userId);
+		const digest: HouseholdExpiryAlerts[] = [];
+
+		for (const household of households.filter((household) => household.isFollowed)) {
+			const key = household.id.toString();
+
+			if (!pantries.has(key)) {
+				const pantry = await this.inventory.execute(household.id);
+				pantries.set(key, pantry.flatMap(expiryAlerts));
+			}
+
+			const alerts = (pantries.get(key) ?? []).filter((alert) => notified.get(alert.batchId) !== noticeKey(alert));
+
+			if (alerts.length > 0) {
+				digest.push({ householdId: key, householdName: household.name, alerts });
+			}
+		}
+
+		return digest;
 	}
 }

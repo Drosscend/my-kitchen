@@ -21,6 +21,7 @@ export default class Migrate extends BaseCommand {
 				import: (file) => import(pathToFileURL(file).href),
 			}),
 		});
+
 		const { error, results } = await migrator.migrateToLatest();
 		results?.forEach((result) => this.logger.info(`${result.migrationName}: ${result.status}`));
 

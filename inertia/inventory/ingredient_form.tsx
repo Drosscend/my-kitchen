@@ -68,6 +68,39 @@ function draftOf(product: Product): Draft {
 	};
 }
 
+interface ProductSummaryProps {
+	product: Product;
+	state: string;
+	catalog: Catalog;
+	isEditing: boolean;
+	onToggleEditing: () => void;
+}
+
+function ProductSummary({ product, state, catalog, isEditing, onToggleEditing }: ProductSummaryProps) {
+	const { ingredient } = product;
+
+	return (
+		<div className="flex items-center gap-2.5">
+			{categoryIcon(product.category)}
+			<p className="min-w-0 flex-1">
+				<span className="font-semibold">
+					{catalog.categories.find(({ value }) => value === product.category)?.label}
+				</span>
+				<span className="block text-muted-foreground">
+					{catalog.states.find(({ value }) => value === state)?.label}
+					{ingredient &&
+						(ingredient.quantity > 0
+							? `, ${formatAmount(ingredient.quantity)} ${ingredient.unitLabel} en stock`
+							: ', épuisé')}
+				</span>
+			</p>
+			<Button variant="link" aria-expanded={isEditing} onClick={onToggleEditing}>
+				Modifier
+			</Button>
+		</div>
+	);
+}
+
 interface IngredientFormProps {
 	ingredients: Ingredient[];
 	catalog: Catalog;
@@ -90,6 +123,9 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 	const state = product?.state ?? 'fresh';
 	const ingredient = product?.ingredient;
 	const quantityStep = product?.quantity ?? 1;
+	const isSummaryShown = product !== null && product.category !== '' && (Boolean(ingredient) || !isEditing);
+	const isEditingProduct = product !== null && isEditing;
+	const isJustAdded = Boolean(addedName) && !name;
 
 	function change(changes: Partial<Draft>) {
 		setDraft({ ...draft, ...changes });
@@ -102,6 +138,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 			}
 
 			const recognized = draftOf(recognizeProduct(current.name, ingredients, commonProducts));
+
 			return current.expiresOn === undefined ? recognized : { ...recognized, expiresOn: current.expiresOn };
 		});
 	}
@@ -171,11 +208,13 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 
 		if (product.category === '') {
 			change({ missing: 'category' });
+
 			return false;
 		}
 
 		if (expiresOn === undefined) {
 			change({ missing: 'date' });
+
 			return false;
 		}
 
@@ -237,28 +276,17 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 								onBlur={leaveName}
 							/>
 
-							{product && product.category !== '' && (ingredient || !isEditing) && (
-								<div className="flex items-center gap-2.5">
-									{categoryIcon(product.category)}
-									<p className="min-w-0 flex-1">
-										<span className="font-semibold">
-											{catalog.categories.find(({ value }) => value === product.category)?.label}
-										</span>
-										<span className="block text-muted-foreground">
-											{catalog.states.find(({ value }) => value === state)?.label}
-											{ingredient &&
-												(ingredient.quantity > 0
-													? `, ${formatAmount(ingredient.quantity)} ${ingredient.unitLabel} en stock`
-													: ', épuisé')}
-										</span>
-									</p>
-									<Button variant="link" aria-expanded={isEditing} onClick={() => change({ isEditing: !isEditing })}>
-										Modifier
-									</Button>
-								</div>
+							{isSummaryShown && (
+								<ProductSummary
+									product={product}
+									state={state}
+									catalog={catalog}
+									isEditing={isEditing}
+									onToggleEditing={() => change({ isEditing: !isEditing })}
+								/>
 							)}
 
-							{product && isEditing && !ingredient && (
+							{isEditingProduct && !ingredient && (
 								<Field data-invalid={missing === 'category'}>
 									<FieldLabel htmlFor="new-category">Catégorie</FieldLabel>
 									<CatalogSelect
@@ -279,7 +307,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 								</Field>
 							)}
 
-							{product && isEditing && (
+							{isEditingProduct && (
 								<Field>
 									<FieldTitle id="new-state">État</FieldTitle>
 									<ToggleGroup
@@ -381,10 +409,10 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							type="submit"
 							size="lg"
 							disabled={processing}
-							data-added={addedName && !name ? '' : undefined}
+							data-added={isJustAdded ? '' : undefined}
 							className="w-full data-added:bg-sage data-added:text-foreground"
 						>
-							{addedName && !name ? (
+							{isJustAdded ? (
 								<>
 									<CheckIcon data-icon="inline-start" />
 									<span className="truncate">{addedName} : ajouté</span>

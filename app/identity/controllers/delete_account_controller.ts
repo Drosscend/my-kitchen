@@ -21,11 +21,13 @@ export default class DeleteAccountController {
 			session.flashInputErrors({
 				[result.error.type === 'invalid_credentials' ? 'password' : 'email']: identityErrorMessages[result.error.type],
 			});
+
 			return response.redirect().back();
 		}
 
 		await auth.use('web').logout();
 		session.flash('success', 'Compte supprimé');
+
 		return response.redirect().toRoute('session.create');
 	}
 }

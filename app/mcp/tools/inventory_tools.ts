@@ -23,15 +23,19 @@ import type { McpServer } from '@modelcontextprotocol/server';
 
 export const category = z.enum(INGREDIENT_CATEGORY_VALUES);
 export const unit = z.enum(INGREDIENT_UNIT_VALUES);
+
 export const state = z
 	.enum(INGREDIENT_STATE_VALUES)
 	.describe('fresh : frais ; frozen : congelé ; dry : longue conservation, hors du réfrigérateur');
+
 export const expiryKind = z
 	.enum(EXPIRY_KIND_VALUES)
 	.describe("use_by : DLC, à consommer jusqu'au ; best_before : DDM, de préférence avant");
+
 const expiryStatus = z
 	.enum(['expired', 'soon', 'check', 'ok', 'none'])
 	.describe('expired : DLC dépassée ; soon : bientôt périmé ; check : DDM dépassée ; ok ; none : sans date ou congelé');
+
 export const expiresOn = z.iso.date().describe('Date de péremption au format AAAA-MM-JJ');
 
 const batchOutput = z.object({

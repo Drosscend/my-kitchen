@@ -24,10 +24,12 @@ export default class LoginController {
 
 		if (!result.ok) {
 			session.flash('error', 'Identifiants incorrects');
+
 			return response.redirect().back();
 		}
 
 		await auth.use('web').login(result.value);
+
 		return response.redirect().toIntendedRoute('households.section', { section: 'inventory' });
 	}
 }

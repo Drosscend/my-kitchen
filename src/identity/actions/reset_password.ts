@@ -15,6 +15,7 @@ export interface ResetPasswordParams {
 }
 
 export type ResetPasswordError = InvalidTokenError | InvalidPasswordError;
+
 export type ResetPasswordResult = Result<User, ResetPasswordError>;
 
 @inject()
@@ -42,7 +43,9 @@ export class ResetPassword {
 				return err({ type: 'invalid_token' });
 			}
 
-			return ok(await this.passwords.replace(UserIdentifier.fromString(token.userId), passwordHash));
+			const user = await this.passwords.replace(UserIdentifier.fromString(token.userId), passwordHash);
+
+			return ok(user);
 		});
 
 		if (result.ok) {

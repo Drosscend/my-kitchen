@@ -28,6 +28,9 @@ export class AdjustIngredientQuantity {
 		}
 
 		const adjusted = ingredient.adjustedBy(params.delta, new Date());
-		return ok(await this.stock.save(ingredient, adjusted));
+
+		const change = await this.stock.save(ingredient, adjusted);
+
+		return ok(change);
 	}
 }

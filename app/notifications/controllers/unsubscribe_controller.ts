@@ -18,6 +18,7 @@ export default class UnsubscribeController {
 		}
 
 		await this.updateNotificationSettings.execute({ userId, changes: { expiryMail: false } });
+
 		return response.noContent();
 	}
 }

@@ -38,6 +38,7 @@ export class HouseholdAlertsQuery {
 				.where('user_id', '=', userId.toString())
 				.execute(),
 		]);
+
 		const mutedIds = new Set(muted.map(({ household_id: householdId }) => householdId));
 
 		return households.map(({ id, name, memberCount }) => ({

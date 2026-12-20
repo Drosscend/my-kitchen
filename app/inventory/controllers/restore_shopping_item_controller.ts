@@ -22,6 +22,7 @@ export default class RestoreShoppingItemController {
 
 	async execute({ request, response, householdId, session, params }: HttpContext) {
 		const item = await request.validateUsing(RestoreShoppingItemController.validator);
+
 		const result = await this.restoreShoppingItem.execute({
 			householdId,
 			item,

@@ -22,6 +22,7 @@ export default class GoogleCallbackController {
 	async execute({ ally, auth, response, session }: HttpContext) {
 		if (!isGoogleSignInEnabled) {
 			session.flash('error', "La connexion avec Google n'est pas disponible");
+
 			return response.redirect().withQs(false).toRoute('session.create');
 		}
 
@@ -29,15 +30,18 @@ export default class GoogleCallbackController {
 
 		if (google.accessDenied()) {
 			session.flash('error', 'Connexion avec Google annulée');
+
 			return response.redirect().withQs(false).toRoute('session.create');
 		}
 
 		if (google.stateMisMatch() || google.hasError()) {
 			session.flash('error', 'La connexion avec Google a échoué, réessaie');
+
 			return response.redirect().withQs(false).toRoute('session.create');
 		}
 
 		const profile = await google.user();
+
 		const result = await this.signInWithGoogle.execute({
 			googleId: String(profile.id),
 			email: String(profile.email ?? ''),
@@ -47,6 +51,7 @@ export default class GoogleCallbackController {
 
 		if (!result.ok) {
 			session.flash('error', errorMessages[result.error.type]);
+
 			return response.redirect().withQs(false).toRoute('session.create');
 		}
 
@@ -55,6 +60,7 @@ export default class GoogleCallbackController {
 		}
 
 		await auth.use('web').login(result.value.user);
+
 		return response.redirect().withQs(false).toIntendedRoute('households.section', { section: 'inventory' });
 	}
 }

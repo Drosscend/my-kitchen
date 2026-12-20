@@ -33,6 +33,7 @@ export function makeUser() {
  */
 export async function createUser(email: string, isEmailVerified = true) {
 	const registerUser = await app.container.make(RegisterUser);
+
 	const result = await registerUser.execute({
 		name: 'Ada Lovelace',
 		email,
@@ -52,6 +53,7 @@ export async function createUser(email: string, isEmailVerified = true) {
  */
 export async function createGoogleUser(email: string, googleId = 'google-ada') {
 	const signInWithGoogle = await app.container.make(SignInWithGoogle);
+
 	const result = await signInWithGoogle.execute({
 		googleId,
 		email,

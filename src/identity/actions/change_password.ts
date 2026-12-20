@@ -21,6 +21,7 @@ export interface ChangePasswordParams {
 }
 
 export type ChangePasswordError = InvalidCredentialsError | InvalidPasswordError;
+
 export type ChangePasswordResult = Result<User, ChangePasswordError>;
 
 @inject()
@@ -45,6 +46,7 @@ export class ChangePassword {
 
 		const user = await this.passwords.replace(userId, passwordHash);
 		await this.passwords.announce(user);
+
 		return ok(user);
 	}
 }

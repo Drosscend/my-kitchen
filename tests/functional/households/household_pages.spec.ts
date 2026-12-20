@@ -13,24 +13,29 @@ test.group('Household pages', (group) => {
 
 		const response = await client.get('/shopping').loginAs(ada).redirects(0);
 
-		assertRedirectedTo(response, `${await householdPath(ada)}/shopping`);
+		const adaPath = await householdPath(ada);
+		assertRedirectedTo(response, `${adaPath}/shopping`);
 	});
 
 	test('remembers the household a device opened last', async ({ client }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
 		await joinHousehold(bob, ada);
-		const adaHousehold = (await ownHousehold(ada)).toString();
+		const adaHouseholdId = await ownHousehold(ada);
+		const adaHousehold = adaHouseholdId.toString();
 
-		const page = await client
-			.get(`${await householdPath(ada)}/inventory`)
-			.loginAs(bob)
-			.withInertia();
+		const adaPath = await householdPath(ada);
+
+		const page = await client.get(`${adaPath}/inventory`).loginAs(bob).withInertia();
+
 		const remembered = await client.get('/recipes').loginAs(bob).withCookie('household', adaHousehold).redirects(0);
+
+		const bobHouseholdId = await ownHousehold(bob);
+
 		const forgotten = await client
 			.get('/recipes')
 			.loginAs(ada)
-			.withCookie('household', (await ownHousehold(bob)).toString())
+			.withCookie('household', bobHouseholdId.toString())
 			.redirects(0);
 
 		page.assertCookie('household', adaHousehold);
@@ -43,13 +48,14 @@ test.group('Household pages', (group) => {
 		const bob = await createUser('bob@example.com');
 		await joinHousehold(bob, ada);
 
-		const page = await client
-			.get(`${await householdPath(ada)}/recipes`)
-			.loginAs(bob)
-			.withInertia();
+		const adaPath = await householdPath(ada);
 
-		const adaHousehold = (await ownHousehold(ada)).toString();
-		const bobHousehold = (await ownHousehold(bob)).toString();
+		const page = await client.get(`${adaPath}/recipes`).loginAs(bob).withInertia();
+
+		const adaHouseholdId = await ownHousehold(ada);
+		const adaHousehold = adaHouseholdId.toString();
+		const bobHouseholdId = await ownHousehold(bob);
+		const bobHousehold = bobHouseholdId.toString();
 		assert.deepEqual(page.inertiaProps.household, {
 			id: adaHousehold,
 			name: 'Foyer de Ada Lovelace',
@@ -71,8 +77,11 @@ test.group('Household pages', (group) => {
 
 		const member = await client.get(recipePath).loginAs(bob).withInertia();
 		const stranger = await client.get(recipePath).loginAs(eve).withInertia();
+
+		const adaPath = await householdPath(ada);
+
 		const strangerWrite = await client
-			.post(`${await householdPath(ada)}/inventory`)
+			.post(`${adaPath}/inventory`)
 			.loginAs(eve)
 			.withCsrfToken()
 			.form({ name: 'Lait', quantity: 1, unit: 'L', category: 'dairy', state: 'fresh' })

@@ -11,6 +11,7 @@ export interface RevokeOAuthConnectionParams {
 export interface OAuthConnectionNotFoundError {
 	type: 'oauth_connection_not_found';
 }
+
 export type RevokeOAuthConnectionResult = Result<void, OAuthConnectionNotFoundError>;
 
 /**
@@ -23,6 +24,7 @@ export class RevokeOAuthConnection {
 
 	async execute(params: RevokeOAuthConnectionParams): Promise<RevokeOAuthConnectionResult> {
 		const deleted = await this.models.deleteGrant(params.userId, params.id);
+
 		return deleted ? ok(undefined) : err({ type: 'oauth_connection_not_found' });
 	}
 }

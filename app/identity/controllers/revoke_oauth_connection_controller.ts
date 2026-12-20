@@ -15,10 +15,12 @@ export default class RevokeOAuthConnectionController {
 
 		if (!result.ok) {
 			session.flash('error', identityErrorMessages[result.error.type]);
+
 			return response.redirect().toRoute('account.show');
 		}
 
 		session.flash('success', 'Accès révoqué');
+
 		return response.redirect().toRoute('account.show');
 	}
 }

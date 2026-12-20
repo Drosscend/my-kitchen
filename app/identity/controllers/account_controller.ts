@@ -26,6 +26,7 @@ export default class AccountController {
 
 	async render({ auth, inertia }: HttpContext) {
 		const user = auth.getUserOrFail();
+
 		const [account, connections, notifications, devices, alerts] = await Promise.all([
 			this.accountDetails.execute(user.getIdentifier()),
 			this.oauthConnections.execute(user.getIdentifier()),

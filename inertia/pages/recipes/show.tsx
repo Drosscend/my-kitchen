@@ -32,6 +32,7 @@ function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
 
 export default function ShowRecipe({ recipe, shopping }: PageProps) {
 	const household = useHousehold();
+
 	return (
 		<>
 			<Head title={recipe.title} />

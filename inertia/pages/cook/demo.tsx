@@ -14,6 +14,7 @@ type PageProps = InertiaProps<{ recipe: Recipe }>;
  */
 export default function CookingDemo({ recipe }: PageProps) {
 	const router = useRouter();
+
 	const demo = useCookingDemo(recipe.steps.length, 1, (code, sharer) =>
 		router.visit({
 			route: 'cooking.show',

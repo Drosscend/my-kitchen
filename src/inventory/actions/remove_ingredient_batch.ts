@@ -12,6 +12,7 @@ export interface RemoveIngredientBatchParams {
 }
 
 export type RemoveIngredientBatchError = IngredientNotFoundError | BatchNotFoundError;
+
 export type RemoveIngredientBatchResult = Result<StockChange, RemoveIngredientBatchError>;
 
 @inject()
@@ -34,6 +35,8 @@ export class RemoveIngredientBatch {
 			return updated;
 		}
 
-		return ok(await this.stock.save(ingredient, updated.value));
+		const change = await this.stock.save(ingredient, updated.value);
+
+		return ok(change);
 	}
 }

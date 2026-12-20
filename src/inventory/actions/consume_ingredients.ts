@@ -12,6 +12,7 @@ export interface ConsumeIngredientsParams {
 }
 
 export type ConsumedIngredientNotFoundError = IngredientNotFoundError & { id: string };
+
 export type ConsumeIngredientsResult = Result<StockChange[], ConsumedIngredientNotFoundError>;
 
 /**
@@ -46,7 +47,8 @@ export class ConsumeIngredients {
 			const consumed: StockChange[] = [];
 
 			for (const { before, after } of changes.values()) {
-				consumed.push(await this.stock.save(before, after));
+				const change = await this.stock.save(before, after);
+				consumed.push(change);
 			}
 
 			return ok(consumed);

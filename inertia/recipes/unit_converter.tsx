@@ -14,13 +14,25 @@ import {
 	type ConversionUnit,
 } from '~/recipes/conversion';
 
+function fractionDigits(value: number) {
+	if (Math.abs(value) >= 100) {
+		return 1;
+	}
+
+	if (Math.abs(value) >= 1) {
+		return 2;
+	}
+
+	return 3;
+}
+
 function formatResult(value: number) {
 	if (Number.isInteger(value)) {
 		return String(value);
 	}
 
 	return value.toLocaleString('fr-FR', {
-		maximumFractionDigits: Math.abs(value) >= 100 ? 1 : Math.abs(value) >= 1 ? 2 : 3,
+		maximumFractionDigits: fractionDigits(value),
 		useGrouping: false,
 	});
 }
@@ -62,6 +74,7 @@ export function UnitConverter() {
 	const [ingredientIndex, setIngredientIndex] = useState(0);
 	const crossing = needsDensity(from, to);
 	const amount = Number.parseFloat(value);
+
 	const result =
 		Number.isNaN(amount) || amount === 0
 			? null

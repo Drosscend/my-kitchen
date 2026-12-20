@@ -62,9 +62,11 @@ export type BatchChanges = Partial<BatchInput>;
 interface InvalidNameError {
 	type: 'invalid_name';
 }
+
 interface InvalidQuantityError {
 	type: 'invalid_quantity';
 }
+
 export type InvalidIngredientError = InvalidNameError | InvalidQuantityError | InvalidExpiryDateError;
 
 export interface IngredientNotFoundError {
@@ -82,6 +84,7 @@ const DUST_QUANTITY = 1e-9;
 
 export function validateName(value: string): Result<string, InvalidNameError> {
 	const name = value.trim();
+
 	return name.length > 0 && name.length <= 100 ? ok(name) : err({ type: 'invalid_name' });
 }
 
@@ -225,6 +228,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 	withBatch(input: BatchInput, at: Date) {
 		const expiry = this.#expiryOf(input, null);
 		const twin = this.props.batches.find((batch) => sameExpiry(batch.expiry, expiry));
+
 		const batches = twin
 			? this.props.batches.map((batch) =>
 					batch === twin ? { ...batch, quantity: batch.quantity + input.quantity } : batch,

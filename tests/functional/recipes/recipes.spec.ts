@@ -23,18 +23,15 @@ test.group('Recipes', (group) => {
 		const bob = await createUser('bob@example.com');
 		const recipe = await addRecipe(ada, BREAD);
 
-		const library = await client
-			.get(`${await householdPath(ada)}/recipes`)
-			.loginAs(ada)
-			.withInertia();
-		const page = await client
-			.get(`${await householdPath(ada)}/recipes/${recipe.id}`)
-			.loginAs(ada)
-			.withInertia();
-		const foreign = await client
-			.get(`${await householdPath(bob)}/recipes/${recipe.id}`)
-			.loginAs(bob)
-			.withInertia();
+		const adaPath = await householdPath(ada);
+
+		const library = await client.get(`${adaPath}/recipes`).loginAs(ada).withInertia();
+
+		const page = await client.get(`${adaPath}/recipes/${recipe.id}`).loginAs(ada).withInertia();
+
+		const bobPath = await householdPath(bob);
+
+		const foreign = await client.get(`${bobPath}/recipes/${recipe.id}`).loginAs(bob).withInertia();
 
 		library.assertInertiaComponent('recipes/index');
 		library.assertInertiaPropsContains({
@@ -64,61 +61,59 @@ test.group('Recipes', (group) => {
 		const bob = await createUser('bob@example.com');
 		const recipe = await addRecipe(ada, BREAD);
 
-		const foreign = await client
-			.delete(`${await householdPath(bob)}/recipes/${recipe.id}`)
-			.loginAs(bob)
-			.withCsrfToken()
-			.redirects(0);
-		const own = await client
-			.delete(`${await householdPath(ada)}/recipes/${recipe.id}`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.redirects(0);
+		const bobPath = await householdPath(bob);
+
+		const foreign = await client.delete(`${bobPath}/recipes/${recipe.id}`).loginAs(bob).withCsrfToken().redirects(0);
+
+		const adaPath = await householdPath(ada);
+
+		const own = await client.delete(`${adaPath}/recipes/${recipe.id}`).loginAs(ada).withCsrfToken().redirects(0);
 
 		foreign.assertFlashMessage('error', 'Recette introuvable');
 		own.assertFlashMessage('success', 'Recette supprimée');
-		assert.lengthOf(await storedRecipes(ada), 0);
+		const adaRecipes = await storedRecipes(ada);
+		assert.lengthOf(adaRecipes, 0);
 	});
 	test('creates a recipe from the editor', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 
-		const form = await client
-			.get(`${await householdPath(ada)}/recipes/new`)
-			.loginAs(ada)
-			.withInertia();
-		const response = await client
-			.post(`${await householdPath(ada)}/recipes`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.json(SOUP)
-			.redirects(0);
+		const adaPath = await householdPath(ada);
+
+		const form = await client.get(`${adaPath}/recipes/new`).loginAs(ada).withInertia();
+
+		const response = await client.post(`${adaPath}/recipes`).loginAs(ada).withCsrfToken().json(SOUP).redirects(0);
 
 		form.assertInertiaComponent('recipes/create');
 		const [recipe] = await storedRecipes(ada);
-		assertRedirectedTo(response, `${await householdPath(ada)}/recipes/${recipe.id}`);
+		assertRedirectedTo(response, `${adaPath}/recipes/${recipe.id}`);
 		response.assertFlashMessage('success', 'Recette enregistrée');
 		response.assertFlashMessage('event', { name: 'recipe-create' });
+
 		const steps = await db
 			.selectFrom('recipe_steps')
 			.select(['content', 'timer_seconds'])
 			.where('recipe_id', '=', recipe.id)
 			.execute();
+
 		assert.deepEqual(steps, [{ content: 'Cuire {leek} dans l’eau.', timer_seconds: 1200 }]);
 	});
 
 	test('rejects a recipe without a title', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 
+		const adaPath = await householdPath(ada);
+
 		const response = await client
-			.post(`${await householdPath(ada)}/recipes`)
+			.post(`${adaPath}/recipes`)
 			.loginAs(ada)
 			.withCsrfToken()
-			.header('referer', `${await householdPath(ada)}/recipes/new`)
+			.header('referer', `${adaPath}/recipes/new`)
 			.json({ ...SOUP, title: ' ' })
 			.redirects(0);
 
-		assertRedirectedTo(response, `${await householdPath(ada)}/recipes/new`);
-		assert.lengthOf(await storedRecipes(ada), 0);
+		assertRedirectedTo(response, `${adaPath}/recipes/new`);
+		const adaRecipes = await storedRecipes(ada);
+		assert.lengthOf(adaRecipes, 0);
 	});
 
 	test('edits a recipe of the account only', async ({ client, assert }) => {
@@ -126,22 +121,23 @@ test.group('Recipes', (group) => {
 		const bob = await createUser('bob@example.com');
 		const recipe = await addRecipe(ada, BREAD);
 
-		const form = await client
-			.get(`${await householdPath(ada)}/recipes/${recipe.id}/edit`)
-			.loginAs(ada)
-			.withInertia();
-		const foreignForm = await client
-			.get(`${await householdPath(bob)}/recipes/${recipe.id}/edit`)
-			.loginAs(bob)
-			.withInertia();
+		const adaPath = await householdPath(ada);
+
+		const form = await client.get(`${adaPath}/recipes/${recipe.id}/edit`).loginAs(ada).withInertia();
+
+		const bobPath = await householdPath(bob);
+
+		const foreignForm = await client.get(`${bobPath}/recipes/${recipe.id}/edit`).loginAs(bob).withInertia();
+
 		const foreign = await client
-			.put(`${await householdPath(bob)}/recipes/${recipe.id}`)
+			.put(`${bobPath}/recipes/${recipe.id}`)
 			.loginAs(bob)
 			.withCsrfToken()
 			.json(SOUP)
 			.redirects(0);
+
 		const own = await client
-			.put(`${await householdPath(ada)}/recipes/${recipe.id}`)
+			.put(`${adaPath}/recipes/${recipe.id}`)
 			.loginAs(ada)
 			.withCsrfToken()
 			.json(SOUP)
@@ -151,12 +147,14 @@ test.group('Recipes', (group) => {
 		form.assertInertiaPropsContains({ recipe: { title: 'Pain maison' } });
 		foreignForm.assertStatus(404);
 		foreign.assertFlashMessage('error', 'Recette introuvable');
-		assertRedirectedTo(own, `${await householdPath(ada)}/recipes/${recipe.id}`);
+		assertRedirectedTo(own, `${adaPath}/recipes/${recipe.id}`);
+
 		const stored = await db
 			.selectFrom('recipes')
 			.select(['title', 'notes'])
 			.where('id', '=', recipe.id)
 			.executeTakeFirstOrThrow();
+
 		assert.deepEqual(stored, { title: 'Soupe de poireaux', notes: null });
 	});
 });

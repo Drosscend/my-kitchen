@@ -35,6 +35,7 @@ export class RenameHousehold {
 		}
 
 		await this.households.rename(params.householdId, name.value);
+
 		return ok(undefined);
 	}
 }

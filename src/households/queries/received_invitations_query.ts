@@ -48,6 +48,7 @@ export class ReceivedInvitationsQuery {
 			.orderBy('household_invitations.created_at')
 			.orderBy('household_invitations.id')
 			.execute();
+
 		const profiles = await this.profiles.execute(
 			invitations.map(({ invitedById }) => UserIdentifier.fromString(invitedById)),
 		);

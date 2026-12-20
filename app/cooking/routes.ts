@@ -9,6 +9,7 @@ const JoinCookingSessionController = () => import('#app/cooking/controllers/join
 const CookingDemoController = () => import('#app/cooking/controllers/cooking_demo_controller');
 const CookingSessionController = () => import('#app/cooking/controllers/cooking_session_controller');
 const CookingSessionStateController = () => import('#app/cooking/controllers/cooking_session_state_controller');
+
 const UpdateCookingSessionStateController = () =>
 	import('#app/cooking/controllers/update_cooking_session_state_controller');
 
@@ -25,8 +26,11 @@ router
  * code has no account.
  */
 router.get('cook/join', [JoinCookingSessionController, 'render']).as('cooking.join');
+
 router.get('cook/demo', [CookingDemoController, 'render']).as('cooking.demo');
+
 router.post('cook/demo', [CookingDemoController, 'execute']).as('cooking.demo.store').use(demoThrottle);
+
 router.post('cook/join', [JoinCookingSessionController, 'execute']).as('cooking.join.store').use(joinThrottle);
 
 router

@@ -12,6 +12,7 @@ import { createUser, storedUser } from '#tests/helpers/users';
 test.group('VerifyEmail', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+
 		return () => mail.restore();
 	});
 
@@ -33,7 +34,8 @@ test.group('VerifyEmail', (group) => {
 		const result = await verifyEmail.execute({ token });
 
 		assert.deepEqual(result, { ok: false, error: { type: 'email_already_taken' } });
-		assert.equal((await storedUser('ada@example.com'))?.id, ada.id);
+		const adaAccount = await storedUser('ada@example.com');
+		assert.equal(adaAccount?.id, ada.id);
 		mailer.mails.assertQueuedCount(EmailChangedMail, 0);
 	});
 

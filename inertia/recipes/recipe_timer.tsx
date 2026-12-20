@@ -18,13 +18,20 @@ export function RecipeTimer({ id, duration, timer, onStart, onStop, onReset }: R
 	const isDone = timer !== undefined && timer.remaining === 0;
 	const remaining = timer?.remaining ?? duration;
 
-	const main = isDone
-		? { label: 'Terminé !', icon: RotateCcwIcon, action: () => onReset(id) }
-		: isRunning
-			? { label: 'Pause', icon: SquareIcon, action: () => onStop(id) }
-			: isPaused
-				? { label: 'Reprendre', icon: PlayIcon, action: () => onStart(id, duration) }
-				: { label: 'Démarrer', icon: PlayIcon, action: () => onStart(id, duration) };
+	function mainControl() {
+		if (isDone) {
+			return { label: 'Terminé !', icon: RotateCcwIcon, action: () => onReset(id) };
+		}
+
+		if (isRunning) {
+			return { label: 'Pause', icon: SquareIcon, action: () => onStop(id) };
+		}
+
+		return { label: isPaused ? 'Reprendre' : 'Démarrer', icon: PlayIcon, action: () => onStart(id, duration) };
+	}
+
+	const main = mainControl();
+
 	const MainIcon = main.icon;
 
 	return (

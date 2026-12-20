@@ -18,6 +18,7 @@ export interface UpdateRecipeParams {
 }
 
 export type UpdateRecipeError = RecipeNotFoundError | InvalidRecipeError;
+
 export type UpdateRecipeResult = Result<Recipe, UpdateRecipeError>;
 
 @inject()
@@ -43,6 +44,7 @@ export class UpdateRecipe {
 
 			const updated = recipe.withContent(content.value, new Date());
 			await this.recipes.replace(updated);
+
 			return ok(updated);
 		});
 	}

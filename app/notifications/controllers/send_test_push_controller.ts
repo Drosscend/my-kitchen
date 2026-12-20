@@ -21,10 +21,12 @@ export default class SendTestPushController {
 
 		if (!result.ok) {
 			session.flash('error', notificationErrorMessages[result.error.type]);
+
 			return response.redirect().toRoute('account.show');
 		}
 
 		session.flash('success', 'Notification de test envoyée');
+
 		return response.redirect().toRoute('account.show');
 	}
 }

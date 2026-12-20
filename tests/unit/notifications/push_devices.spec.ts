@@ -37,6 +37,7 @@ function storedDevices() {
 
 async function notify(user: User, alert: 'expiry' | 'security') {
 	const notifyDevices = await app.container.make(NotifyDevices);
+
 	return notifyDevices.execute({
 		userId: user.getIdentifier(),
 		alert,
@@ -47,6 +48,7 @@ async function notify(user: User, alert: 'expiry' | 'security') {
 test.group('Push devices', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+
 		return () => restorePushSender();
 	});
 
@@ -74,7 +76,8 @@ test.group('Push devices', (group) => {
 		await addDevice(ada, 'https://push.example/one');
 		await addDevice(grace, 'https://push.example/one');
 
-		assert.deepEqual(await storedDevices(), [
+		const devices = await storedDevices();
+		assert.deepEqual(devices, [
 			{ user_id: grace.id, endpoint: 'https://push.example/one', label: 'Chrome sur Windows' },
 		]);
 	});
@@ -91,7 +94,8 @@ test.group('Push devices', (group) => {
 
 		assert.deepEqual(refused, { ok: false, error: { type: 'push_device_not_found' } });
 		assert.isTrue(removed.ok);
-		assert.lengthOf(await storedDevices(), 0);
+		const devices = await storedDevices();
+		assert.lengthOf(devices, 0);
 	});
 
 	test('pushes to every device and forgets the gone ones', async ({ assert }) => {
@@ -101,10 +105,12 @@ test.group('Push devices', (group) => {
 		await addDevice(ada, 'https://push.example/two');
 		sender.gone.add('https://push.example/two');
 
-		assert.equal(await notify(ada, 'security'), 1);
+		const reached = await notify(ada, 'security');
+		assert.equal(reached, 1);
 		assert.lengthOf(sender.sent, 2);
+		const devices = await storedDevices();
 		assert.deepEqual(
-			(await storedDevices()).map((device) => device.endpoint),
+			devices.map((device) => device.endpoint),
 			['https://push.example/one'],
 		);
 	});
@@ -116,9 +122,11 @@ test.group('Push devices', (group) => {
 		await addDevice(ada, 'https://push.example/two');
 		sender.failing.add('https://push.example/one');
 
-		assert.equal(await notify(ada, 'security'), 1);
+		const reached = await notify(ada, 'security');
+		assert.equal(reached, 1);
 		assert.lengthOf(sender.sent, 2);
-		assert.lengthOf(await storedDevices(), 2);
+		const devices = await storedDevices();
+		assert.lengthOf(devices, 2);
 	});
 
 	test('gives up on a push service that never answers', async ({ assert, cleanup }) => {
@@ -159,8 +167,10 @@ test.group('Push devices', (group) => {
 			changes: { securityPush: false },
 		});
 
-		assert.equal(await notify(ada, 'security'), 0);
-		assert.equal(await notify(ada, 'expiry'), 1);
+		const reached = await notify(ada, 'security');
+		assert.equal(reached, 0);
+		const expiryReached = await notify(ada, 'expiry');
+		assert.equal(expiryReached, 1);
 		assert.lengthOf(sender.sent, 1);
 	});
 
@@ -168,7 +178,8 @@ test.group('Push devices', (group) => {
 		const ada = await createUser('ada@example.com');
 		await addDevice(ada, 'https://push.example/one');
 
-		assert.equal(await notify(ada, 'security'), 0);
+		const reached = await notify(ada, 'security');
+		assert.equal(reached, 0);
 	});
 
 	test('reports a test sent to a device that is gone', async ({ assert }) => {
@@ -177,18 +188,21 @@ test.group('Push devices', (group) => {
 		await addDevice(ada, 'https://push.example/one');
 		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
 		const sendTestPush = await app.container.make(SendTestPush);
+
 		const test = {
 			userId: ada.getIdentifier(),
 			id: device.id,
 			message: { title: 'Test', body: '', url: '/' },
 		};
 
-		assert.isTrue((await sendTestPush.execute(test)).ok);
+		const delivered = await sendTestPush.execute(test);
+		assert.isTrue(delivered.ok);
 
 		sender.gone.add('https://push.example/one');
 		const result = await sendTestPush.execute(test);
 
 		assert.deepEqual(result, { ok: false, error: { type: 'push_device_gone' } });
-		assert.lengthOf(await storedDevices(), 0);
+		const devices = await storedDevices();
+		assert.lengthOf(devices, 0);
 	});
 });

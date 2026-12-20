@@ -14,6 +14,7 @@ export function deviceLabel(userAgent: string) {
 			['Chrome/', 'Chrome'],
 			['Safari/', 'Safari'],
 		].find(([token]) => userAgent.includes(token))?.[1] ?? 'Navigateur';
+
 	const system = [
 		['iPhone', 'iPhone'],
 		['iPad', 'iPad'],

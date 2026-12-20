@@ -28,6 +28,7 @@ function storedPayload(kind: string, payload: AdapterPayload) {
 	}
 
 	const { jti: _clearId, ...stored } = payload;
+
 	return stored;
 }
 
@@ -44,6 +45,7 @@ export class OAuthModelRepository {
 		const database = this.transactions.currentDatabase();
 		const grantId = kind === 'Grant' ? id : (payload.grantId ?? null);
 		const expiresAt = expiresIn ? addSeconds(new Date(), expiresIn) : null;
+
 		const row = {
 			payload: sql<Json>`${storedPayload(kind, payload)}::jsonb`,
 			grant_id: grantId,

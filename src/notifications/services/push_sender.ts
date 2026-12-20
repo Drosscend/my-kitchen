@@ -54,6 +54,7 @@ export class PushSender {
 					throw new Error(`The push service did not answer within ${this.timeoutMs} ms`);
 				}),
 			]);
+
 			return 'sent';
 		} catch (error) {
 			if (error instanceof WebPushError && (error.statusCode === 404 || error.statusCode === 410)) {

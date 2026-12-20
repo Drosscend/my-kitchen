@@ -10,11 +10,13 @@ import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
 
 async function members(owner: User) {
+	const ownerHouseholdId = await ownHousehold(owner);
+
 	const rows = await db
 		.selectFrom('household_members')
 		.innerJoin('users', 'users.id', 'household_members.user_id')
 		.select('users.email')
-		.where('household_members.household_id', '=', (await ownHousehold(owner)).toString())
+		.where('household_members.household_id', '=', ownerHouseholdId.toString())
 		.orderBy('users.email')
 		.execute();
 
@@ -25,6 +27,7 @@ test.group('Household invitations', (group) => {
 	group.each.setup(async () => {
 		await resetState();
 		mail.fake();
+
 		return () => mail.restore();
 	});
 
@@ -33,21 +36,22 @@ test.group('Household invitations', (group) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
 
+		const adaPath = await householdPath(ada);
+
 		const invited = await client
-			.post(`${await householdPath(ada)}/invitations`)
+			.post(`${adaPath}/invitations`)
 			.loginAs(ada)
 			.withCsrfToken()
 			.form({ email: ' Bob@Example.com ' })
 			.redirects(0);
 
-		assertRedirectedTo(invited, await householdPath(ada));
+		assertRedirectedTo(invited, adaPath);
 		mailer.mails.assertQueued(HouseholdInvitationMail, (sent) => sent.message.hasTo('bob@example.com'));
-		assert.match(await queuedLink(mailer, /(\/invitations\/\S+)/), /^\/invitations\/[\w-]{43}$/);
+		const link = await queuedLink(mailer, /(\/invitations\/\S+)/);
+		assert.match(link, /^\/invitations\/[\w-]{43}$/);
 
-		const household = await client
-			.get(await householdPath(ada))
-			.loginAs(ada)
-			.withInertia();
+		const household = await client.get(adaPath).loginAs(ada).withInertia();
+
 		household.assertInertiaPropsContains({
 			canManage: true,
 			details: { invitations: [{ email: 'bob@example.com' }] },
@@ -65,12 +69,12 @@ test.group('Household invitations', (group) => {
 
 		const joined = await client.post(`/account/invitations/${invitation.id}`).loginAs(bob).withCsrfToken().redirects(0);
 
-		assertRedirectedTo(joined, `${await householdPath(ada)}/inventory`);
-		assert.deepEqual(await members(ada), ['ada@example.com', 'bob@example.com']);
-		const after = await client
-			.get(await householdPath(ada))
-			.loginAs(ada)
-			.withInertia();
+		assertRedirectedTo(joined, `${adaPath}/inventory`);
+		const adaMembers = await members(ada);
+		assert.deepEqual(adaMembers, ['ada@example.com', 'bob@example.com']);
+
+		const after = await client.get(adaPath).loginAs(ada).withInertia();
+
 		after.assertInertiaPropsContains({ details: { invitations: [] } });
 	});
 
@@ -79,11 +83,10 @@ test.group('Household invitations', (group) => {
 		const bob = await createUser('bob@example.com');
 		const eve = await createUser('eve@example.com');
 
-		const created = await client
-			.post(`${await householdPath(ada)}/invitation-links`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.redirects(0);
+		const adaPath = await householdPath(ada);
+
+		const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada).withCsrfToken().redirects(0);
+
 		const link = new URL(String(created.flashMessages().invitationLink)).pathname;
 
 		const page = await client.get(link).loginAs(bob).withInertia();
@@ -95,7 +98,9 @@ test.group('Household invitations', (group) => {
 		for (const user of [bob, eve]) {
 			await client.post(link).loginAs(user).withCsrfToken().redirects(0);
 		}
-		assert.deepEqual(await members(ada), ['ada@example.com', 'bob@example.com', 'eve@example.com']);
+
+		const adaMembers = await members(ada);
+		assert.deepEqual(adaMembers, ['ada@example.com', 'bob@example.com', 'eve@example.com']);
 
 		const member = await client.get(link).loginAs(bob).withInertia();
 		member.assertInertiaPropsContains({ status: 'member' });
@@ -112,11 +117,11 @@ test.group('Household invitations', (group) => {
 	test('brings a visitor back to the invitation after signing in', async ({ client }) => {
 		const ada = await createUser('ada@example.com');
 		await createUser('bob@example.com');
-		const created = await client
-			.post(`${await householdPath(ada)}/invitation-links`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.redirects(0);
+
+		const adaPath = await householdPath(ada);
+
+		const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada).withCsrfToken().redirects(0);
+
 		const link = new URL(String(created.flashMessages().invitationLink)).pathname;
 
 		const page = await client.get(link).withInertia();
@@ -129,17 +134,18 @@ test.group('Household invitations', (group) => {
 			.withCsrfToken()
 			.form({ email: 'bob@example.com', password: TEST_PASSWORD })
 			.redirects(0);
+
 		assertRedirectedTo(login, link);
 	});
 
 	test('asks for a confirmed address before joining', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com', false);
-		const created = await client
-			.post(`${await householdPath(ada)}/invitation-links`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.redirects(0);
+
+		const adaPath = await householdPath(ada);
+
+		const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada).withCsrfToken().redirects(0);
+
 		const link = new URL(String(created.flashMessages().invitationLink)).pathname;
 
 		const page = await client.get(link).loginAs(bob).withInertia();
@@ -147,15 +153,17 @@ test.group('Household invitations', (group) => {
 
 		page.assertInertiaPropsContains({ status: 'unverified' });
 		assertRedirectedTo(joined, '/verify-email');
-		assert.deepEqual(await members(ada), ['ada@example.com']);
+		const adaMembers = await members(ada);
+		assert.deepEqual(adaMembers, ['ada@example.com']);
 	});
 
 	test('lets the address of an invitation decline it', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
 		const eve = await createUser('eve@example.com');
+		const adaPath = await householdPath(ada);
 		await client
-			.post(`${await householdPath(ada)}/invitations`)
+			.post(`${adaPath}/invitations`)
 			.loginAs(ada)
 			.withCsrfToken()
 			.form({ email: 'bob@example.com' })
@@ -167,6 +175,7 @@ test.group('Household invitations', (group) => {
 			.loginAs(eve)
 			.withCsrfToken()
 			.redirects(0);
+
 		const declined = await client
 			.delete(`/account/invitations/${invitation.id}`)
 			.loginAs(bob)
@@ -175,30 +184,29 @@ test.group('Household invitations', (group) => {
 
 		stranger.assertFlashMessage('error', "Cette invitation n'est plus valable");
 		declined.assertFlashMessage('success', 'Invitation refusée');
-		assert.lengthOf(await db.selectFrom('household_invitations').selectAll().execute(), 0);
-		assert.deepEqual(await members(ada), ['ada@example.com']);
+		const householdInvitations = await db.selectFrom('household_invitations').selectAll().execute();
+		assert.lengthOf(householdInvitations, 0);
+		const adaMembers = await members(ada);
+		assert.deepEqual(adaMembers, ['ada@example.com']);
 	});
 
 	test('lets the creator cancel an invitation', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
-		const created = await client
-			.post(`${await householdPath(ada)}/invitation-links`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.redirects(0);
+
+		const adaPath = await householdPath(ada);
+
+		const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada).withCsrfToken().redirects(0);
+
 		const link = new URL(String(created.flashMessages().invitationLink)).pathname;
 		const invitation = await db.selectFrom('household_invitations').select('id').executeTakeFirstOrThrow();
 
-		await client
-			.delete(`${await householdPath(ada)}/invitations/${invitation.id}`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.redirects(0);
+		await client.delete(`${adaPath}/invitations/${invitation.id}`).loginAs(ada).withCsrfToken().redirects(0);
 		const joined = await client.post(link).loginAs(bob).withCsrfToken().redirects(0);
 
 		joined.assertFlashMessage('error', "Cette invitation n'est plus valable");
-		assert.deepEqual(await members(ada), ['ada@example.com']);
+		const adaMembers = await members(ada);
+		assert.deepEqual(adaMembers, ['ada@example.com']);
 	});
 
 	test('lets only the creator manage the household', async ({ client, assert }) => {
@@ -209,12 +217,14 @@ test.group('Household invitations', (group) => {
 		const path = await householdPath(ada);
 
 		const page = await client.get(path).loginAs(bob).withInertia();
+
 		const invited = await client
 			.post(`${path}/invitations`)
 			.loginAs(bob)
 			.withCsrfToken()
 			.form({ email: 'eve@example.com' })
 			.redirects(0);
+
 		const linked = await client.post(`${path}/invitation-links`).loginAs(bob).withCsrfToken().redirects(0);
 		const renamed = await client.put(path).loginAs(bob).withCsrfToken().form({ name: 'Chez Bob' }).redirects(0);
 
@@ -228,18 +238,23 @@ test.group('Household invitations', (group) => {
 				],
 			},
 		});
+
 		for (const response of [invited, linked, renamed]) {
 			response.assertFlashMessage('error', 'Seul le créateur du foyer peut le gérer');
 		}
+
 		mailer.mails.assertNoneQueued();
-		assert.lengthOf(await db.selectFrom('household_invitations').selectAll().execute(), 0);
+		const householdInvitations = await db.selectFrom('household_invitations').selectAll().execute();
+		assert.lengthOf(householdInvitations, 0);
 
 		await client.put(path).loginAs(ada).withCsrfToken().form({ name: '  Chez nous ' }).redirects(0);
+
 		const household = await db
 			.selectFrom('households')
 			.select('name')
 			.where('creator_id', '=', ada.id)
 			.executeTakeFirstOrThrow();
+
 		assert.equal(household.name, 'Chez nous');
 	});
 
@@ -247,7 +262,8 @@ test.group('Household invitations', (group) => {
 		const ada = await createUser('ada@example.com');
 		const eve = await createUser('eve@example.com');
 
-		const response = await client.get(await householdPath(ada)).loginAs(eve);
+		const adaPath = await householdPath(ada);
+		const response = await client.get(adaPath).loginAs(eve);
 
 		response.assertStatus(404);
 	});

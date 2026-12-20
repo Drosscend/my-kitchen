@@ -14,6 +14,7 @@ export default class StartCookingSessionController {
 
 	async execute({ request, response, auth, session, params, householdId }: HttpContext) {
 		const { device } = await request.validateUsing(StartCookingSessionController.validator);
+
 		const result = await this.startCookingSession.execute({
 			householdId,
 			userId: auth.getUserOrFail().getIdentifier(),
@@ -23,10 +24,12 @@ export default class StartCookingSessionController {
 
 		if (!result.ok) {
 			session.flash('error', cookingErrorMessages[result.error.type]);
+
 			return response.redirect().toRoute('recipes.index', { household: params.household });
 		}
 
 		session.flash('event', { name: 'cooking-start' });
+
 		return response.redirect().toRoute('cooking.show', { code: result.value });
 	}
 }

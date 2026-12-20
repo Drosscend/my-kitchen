@@ -22,6 +22,7 @@ test.group('Request body', () => {
 
 		await client.post('/login').file('photo', Buffer.alloc(1024), { filename: 'photo.jpg' });
 
-		assert.deepEqual(await readdir(uploads), []);
+		const uploadedFiles = await readdir(uploads);
+		assert.deepEqual(uploadedFiles, []);
 	});
 });

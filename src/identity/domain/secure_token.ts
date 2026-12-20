@@ -15,6 +15,7 @@ export interface InvalidTokenError {
  */
 export function generateSecureToken(): SecureToken {
 	const value = randomBytes(32).toString('base64url');
+
 	return { value, hash: hashSecureToken(value) };
 }
 

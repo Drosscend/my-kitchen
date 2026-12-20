@@ -8,6 +8,7 @@ import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
 test.group('RequestEmailChange', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+
 		return () => mail.restore();
 	});
 
@@ -22,11 +23,13 @@ test.group('RequestEmailChange', (group) => {
 			email: 'not-an-email',
 			password: TEST_PASSWORD,
 		});
+
 		const same = await requestEmailChange.execute({
 			user,
 			email: 'ADA@example.com',
 			password: TEST_PASSWORD,
 		});
+
 		const taken = await requestEmailChange.execute({
 			user,
 			email: 'taken@example.com',

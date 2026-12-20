@@ -23,6 +23,7 @@ function useLeaveGuard(isDirty: boolean) {
 
 		const warnOnUnload = (event: BeforeUnloadEvent) => event.preventDefault();
 		window.addEventListener('beforeunload', warnOnUnload);
+
 		const removeVisitGuard = inertiaRouter.on('before', (event) => {
 			if (event.detail.visit.method === 'get' && !window.confirm('Quitter sans enregistrer les modifications ?')) {
 				event.preventDefault();
@@ -102,6 +103,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 		if (!payload.title) {
 			setTitleMissing(true);
 			document.getElementById('recipe-title')?.focus();
+
 			return;
 		}
 
@@ -135,6 +137,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 
 		if (section === 'steps') {
 			const ref = payload.steps[Number(index)]?.ref;
+
 			return `Étape ${draft.steps.findIndex((step) => step.ref === ref) + 1}`;
 		}
 

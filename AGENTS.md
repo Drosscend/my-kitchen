@@ -4,7 +4,7 @@ Mon Garde-Manger: kitchen inventory, shopping list, recipes and a shared cooking
 
 <critical>
 - Use npm and keep `package-lock.json` in sync.
-- Oxlint and Oxfmt are the only lint and format tools; their root configs own the style.
+- Oxlint and Oxfmt are the only lint and format tools. `oxlint.config.ts` and `oxfmt.config.ts` extend the `@boringnode/tooling` presets; `tools/oxlint/project-style` holds only the rules they lack. A rule is turned off in a config override with its reason, never by a directive in the code.
 - `.adonisjs/`, `types/db.ts` and `inertia/cn_tables.ts` are generated: run `node ace codegen` and `npm run db:codegen`; the `cn` Vite plugin rewrites the last one.
 - `inertia/components/ui/` is shadcn registry code: never reformat, lint or clean it, only adapt an import path.
 - Identifiers, file names, URL segments and comments are in English; every text a user sees is in French.

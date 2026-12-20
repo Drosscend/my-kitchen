@@ -16,6 +16,7 @@ export interface VerifyEmailParams {
 }
 
 export type VerifyEmailError = InvalidTokenError | EmailAlreadyTakenError;
+
 export type VerifyEmailResult = Result<User, VerifyEmailError>;
 
 @inject()
@@ -47,6 +48,7 @@ export class VerifyEmail {
 			const previous = await this.users.findUserById(userId);
 			const user = await this.users.markEmailVerified(userId, email.value, new Date());
 			await this.tokens.deleteForUser(userId);
+
 			return ok({ user, previousEmail: previous?.email ?? user.email });
 		});
 

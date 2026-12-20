@@ -23,6 +23,7 @@ export class DeleteRecipe {
 		}
 
 		await this.recipes.delete(recipe);
+
 		return ok(undefined);
 	}
 }

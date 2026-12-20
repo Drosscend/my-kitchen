@@ -5,6 +5,18 @@ import { recipeErrorMessages } from '#app/recipes/error_messages';
 import { AddRecipeToShoppingList } from '#recipes/actions/add_recipe_to_shopping_list';
 import type { HttpContext } from '@adonisjs/core/http';
 
+function addedMessage(count: number) {
+	if (count > 1) {
+		return `${count} articles ajoutés aux courses`;
+	}
+
+	if (count === 1) {
+		return '1 article ajouté aux courses';
+	}
+
+	return 'Tout est déjà dans la liste de courses';
+}
+
 @inject()
 export default class AddRecipeToShoppingListController {
 	static readonly validator = vine.create({
@@ -15,6 +27,7 @@ export default class AddRecipeToShoppingListController {
 
 	async execute({ request, response, session, params, householdId }: HttpContext) {
 		const { refs } = await request.validateUsing(AddRecipeToShoppingListController.validator);
+
 		const result = await this.addRecipeToShoppingList.execute({
 			householdId,
 			recipeId: params.id,
@@ -23,24 +36,20 @@ export default class AddRecipeToShoppingListController {
 
 		if (result.ok) {
 			const count = result.value.added.length;
-			session.flash(
-				'success',
-				count > 1
-					? `${count} articles ajoutés aux courses`
-					: count === 1
-						? '1 article ajouté aux courses'
-						: 'Tout est déjà dans la liste de courses',
-			);
+			session.flash('success', addedMessage(count));
 			session.flash('event', { name: 'recipe-shopping-add', data: { count } });
+
 			return response.redirect().toRoute('recipes.show', { household: params.household, id: params.id });
 		}
 
 		if (result.error.type === 'recipe_not_found') {
 			session.flash('error', recipeErrorMessages.recipe_not_found);
+
 			return response.redirect().toRoute('recipes.index', { household: params.household });
 		}
 
 		session.flash('error', shoppingErrorMessages[result.error.type]);
+
 		return response.redirect().toRoute('recipes.show', { household: params.household, id: params.id });
 	}
 }

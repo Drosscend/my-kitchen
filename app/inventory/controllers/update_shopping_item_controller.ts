@@ -19,6 +19,7 @@ export default class UpdateShoppingItemController {
 
 	async execute({ request, response, householdId, session, params }: HttpContext) {
 		const changes = await request.validateUsing(UpdateShoppingItemController.validator);
+
 		const result = await this.updateShoppingItem.execute({
 			householdId,
 			id: params.id,

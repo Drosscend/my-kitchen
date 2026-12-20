@@ -12,12 +12,21 @@ const ShoppingListController = () => import('#app/shared/controllers/shopping_li
 const AiAssistantController = () => import('#app/shared/controllers/ai_assistant_controller');
 
 router.get('/', [HomeController, 'render']).as('home');
+
 router.get('recipe-app', [RecipeAppController, 'render']).as('features.recipes');
+
 router.get('expiry-dates', [ExpiryDatesController, 'render']).as('features.expiry');
+
 router.get('shopping-list', [ShoppingListController, 'render']).as('features.shopping');
+
 router.get('ai-assistant', [AiAssistantController, 'render']).as('features.assistant');
+
 router.get('up', [LivenessController, 'execute']).as('up');
+
 router.get('health', [HealthChecksController, 'execute']).as('health');
+
 router.get('legal', [LegalController, 'render']).as('legal.show');
+
 router.get('robots.txt', [RobotsController, 'execute']).as('robots');
+
 router.get('sitemap.xml', [SitemapController, 'execute']).as('sitemap');

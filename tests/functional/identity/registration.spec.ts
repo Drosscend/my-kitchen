@@ -15,6 +15,7 @@ const SIGNUP_FORM = {
 test.group('Registration', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+
 		return () => mail.restore();
 	});
 
@@ -25,7 +26,8 @@ test.group('Registration', (group) => {
 
 		assertRedirectedTo(response, '/verify-email');
 		response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'email' } });
-		assert.isNull((await storedUser('ada@example.com'))?.email_verified_at);
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isNull(adaAccount?.email_verified_at);
 		const message = await queuedMessage(mailer);
 		message.assertTo('ada@example.com');
 		message.assertTextIncludes('/verify-email/');
@@ -40,7 +42,8 @@ test.group('Registration', (group) => {
 			.redirects(0);
 
 		assertRedirectedTo(response, '/signup');
-		assert.isUndefined(await storedUser('ada@example.com'));
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isUndefined(adaAccount);
 	});
 
 	test('refuses an address already taken', async ({ client }) => {
@@ -70,7 +73,8 @@ test.group('Registration', (group) => {
 		response.assertFlashMessage('inputErrorsBag', {
 			passwordConfirmation: ['Les deux mots de passe ne correspondent pas'],
 		});
-		assert.isUndefined(await storedUser('ada@example.com'));
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isUndefined(adaAccount);
 	});
 
 	test('the confirmation link verifies the address once', async ({ client, assert }) => {
@@ -86,7 +90,8 @@ test.group('Registration', (group) => {
 		first.assertFlashMessage('event', { name: 'email-verify' });
 		second.assertFlashMessage('error', 'Ce lien est invalide ou a expiré');
 		second.assertFlashMissing('event');
-		assert.isNotNull((await storedUser('ada@example.com'))?.email_verified_at);
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isNotNull(adaAccount?.email_verified_at);
 	});
 
 	test('an unverified account only reaches the confirmation notice', async ({ client }) => {

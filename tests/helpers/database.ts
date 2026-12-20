@@ -15,6 +15,7 @@ export async function migrateTestDatabase() {
 			import: (file) => import(pathToFileURL(file).href),
 		}),
 	});
+
 	const { error } = await migrator.migrateToLatest();
 
 	if (error) {

@@ -18,6 +18,7 @@ export function useCookingNavigation({
 	canGoNext,
 }: CookingNavigationOptions) {
 	const touchStart = useRef<{ x: number; y: number } | null>(null);
+
 	const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
 		if (event.key === 'ArrowLeft') {
 			event.preventDefault();
@@ -39,6 +40,7 @@ export function useCookingNavigation({
 
 	useEffect(() => {
 		window.addEventListener('keydown', onKeyDown);
+
 		return () => window.removeEventListener('keydown', onKeyDown);
 	}, []);
 

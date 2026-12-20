@@ -10,6 +10,7 @@ test.group('Account', (group) => {
 	group.each.setup(async () => {
 		await resetState();
 		mail.fake();
+
 		return () => mail.restore();
 	});
 
@@ -17,6 +18,7 @@ test.group('Account', (group) => {
 		const user = await createUser('ada@example.com');
 
 		const guest = await client.get('/recipes').withInertia().redirects(0);
+
 		const login = await client
 			.post('/login')
 			.withSession({ redirect: { intendedUrl: '/recipes' } })
@@ -66,7 +68,8 @@ test.group('Account', (group) => {
 			.redirects(0);
 
 		assertRedirectedTo(response, '/account');
-		assert.equal((await storedUser('ada@example.com'))?.name, 'Ada');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.equal(adaAccount?.name, 'Ada');
 	});
 
 	test('keeps the first name when the new one is blank', async ({ client, assert }) => {
@@ -80,7 +83,8 @@ test.group('Account', (group) => {
 			.form({ name: '   ' })
 			.redirects(0);
 
-		assert.equal((await storedUser('ada@example.com'))?.name, 'Ada Lovelace');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.equal(adaAccount?.name, 'Ada Lovelace');
 	});
 
 	test('changes the address only once the mailed link is confirmed', async ({ client, assert }) => {
@@ -93,16 +97,21 @@ test.group('Account', (group) => {
 			.withCsrfToken()
 			.form({ email: 'new@example.com', password: TEST_PASSWORD })
 			.redirects(0);
+
 		assertRedirectedTo(request, '/account');
-		(await queuedMessage(mailer)).assertTo('new@example.com');
-		assert.isUndefined(await storedUser('new@example.com'));
+		const message = await queuedMessage(mailer);
+		message.assertTo('new@example.com');
+		const newAccount = await storedUser('new@example.com');
+		assert.isUndefined(newAccount);
 
 		const token = await queuedLink(mailer, /\/verify-email\/(\S+)/);
 		const verified = await client.get(`/verify-email/${token}`).loginAs(user).redirects(0);
 
 		assertRedirectedTo(verified, '/inventory');
-		assert.isUndefined(await storedUser('ada@example.com'));
-		assert.equal((await storedUser('new@example.com'))?.id, user.id);
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isUndefined(adaAccount);
+		const verifiedAccount = await storedUser('new@example.com');
+		assert.equal(verifiedAccount?.id, user.id);
 	});
 
 	test('refuses an address change without the right password', async ({ client }) => {
@@ -136,6 +145,7 @@ test.group('Account', (group) => {
 				passwordConfirmation: 'a-new-password',
 			})
 			.redirects(0);
+
 		const staleReset = await client
 			.post('/reset-password')
 			.withCsrfToken()
@@ -145,6 +155,7 @@ test.group('Account', (group) => {
 				passwordConfirmation: 'another-password',
 			})
 			.redirects(0);
+
 		const login = await client
 			.post('/login')
 			.withCsrfToken()
@@ -155,7 +166,8 @@ test.group('Account', (group) => {
 		assertRedirectedTo(staleReset, '/forgot-password');
 		assertRedirectedTo(login, '/inventory');
 		mailer.mails.assertQueuedCount(PasswordChangedMail, 1);
-		(await queuedMessageOf(mailer, PasswordChangedMail)).assertTo('ada@example.com');
+		const message = await queuedMessageOf(mailer, PasswordChangedMail);
+		message.assertTo('ada@example.com');
 	});
 
 	test('a password change signs out the other devices only', async ({ client }) => {
@@ -171,6 +183,7 @@ test.group('Account', (group) => {
 				passwordConfirmation: 'a-new-password',
 			})
 			.redirects(0);
+
 		const sameDevice = await client.get('/account').withSession(change.session()).redirects(0);
 		const otherDevice = await client.get('/account').loginAs(user).redirects(0);
 
@@ -202,7 +215,8 @@ test.group('Account', (group) => {
 		const stale = await client.get(`/verify-email/${token}`).loginAs(user).redirects(0);
 
 		stale.assertFlashMessage('error', 'Ce lien est invalide ou a expiré');
-		assert.isUndefined(await storedUser('new@example.com'));
+		const newAccount = await storedUser('new@example.com');
+		assert.isUndefined(newAccount);
 	});
 
 	test('refuses a password change without the current password', async ({ client }) => {
@@ -218,6 +232,7 @@ test.group('Account', (group) => {
 				passwordConfirmation: 'a-new-password',
 			})
 			.redirects(0);
+
 		const login = await client
 			.post('/login')
 			.withCsrfToken()
@@ -239,6 +254,7 @@ test.group('Account', (group) => {
 			.withCsrfToken()
 			.form({ password: 'wrong-password' })
 			.redirects(0);
+
 		const deleted = await client
 			.delete('/account')
 			.loginAs(user)
@@ -249,7 +265,8 @@ test.group('Account', (group) => {
 		refused.assertFlashMessage('inputErrorsBag', { password: ['Mot de passe incorrect'] });
 		assertRedirectedTo(deleted, '/login');
 		deleted.assertFlashMessage('success', 'Compte supprimé');
-		assert.isUndefined(await storedUser('ada@example.com'));
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isUndefined(adaAccount);
 	});
 
 	test('lets a Google account set its first password without a current one', async ({ client }) => {
@@ -261,6 +278,7 @@ test.group('Account', (group) => {
 			.withCsrfToken()
 			.form({ password: 'a-new-password', passwordConfirmation: 'a-new-password' })
 			.redirects(0);
+
 		const login = await client
 			.post('/login')
 			.withCsrfToken()
@@ -283,7 +301,8 @@ test.group('Account', (group) => {
 			.redirects(0);
 
 		assertRedirectedTo(response, '/account');
-		(await queuedMessage(mailer)).assertTo('new@example.com');
+		const message = await queuedMessage(mailer);
+		message.assertTo('new@example.com');
 	});
 
 	test('deletes a Google account once its address is typed', async ({ client, assert }) => {
@@ -295,6 +314,7 @@ test.group('Account', (group) => {
 			.withCsrfToken()
 			.form({ email: 'other@example.com' })
 			.redirects(0);
+
 		const deleted = await client
 			.delete('/account')
 			.loginAs(user)
@@ -306,6 +326,7 @@ test.group('Account', (group) => {
 			email: ["L'adresse saisie n'est pas celle du compte"],
 		});
 		assertRedirectedTo(deleted, '/login');
-		assert.isUndefined(await storedUser('ada@example.com'));
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isUndefined(adaAccount);
 	});
 });

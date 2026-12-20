@@ -25,7 +25,9 @@ export async function verifyPassword(
 	passwordHash: string,
 	password: string,
 ): Promise<Result<void, InvalidCredentialsError>> {
-	return (await hash.verify(passwordHash, password)) ? ok(undefined) : err({ type: 'invalid_credentials' });
+	const matches = await hash.verify(passwordHash, password);
+
+	return matches ? ok(undefined) : err({ type: 'invalid_credentials' });
 }
 
 /**

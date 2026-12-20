@@ -10,5 +10,6 @@ export function purchaseLabel(quantity: number, unit: string, catalog: Catalog) 
 	}
 
 	const option = catalog.units.find(({ value }) => value === unit);
+
 	return `${formatAmount(quantity)} ${quantity > 1 ? option?.plural : option?.label}`;
 }

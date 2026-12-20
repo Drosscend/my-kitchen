@@ -15,10 +15,12 @@ export default class DeclineInvitationController {
 
 		if (!result.ok) {
 			session.flash('error', householdErrorMessages[result.error.type]);
+
 			return response.redirect().back();
 		}
 
 		session.flash('success', 'Invitation refusée');
+
 		return response.redirect().toRoute('account.show');
 	}
 }

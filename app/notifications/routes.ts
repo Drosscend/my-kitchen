@@ -4,8 +4,10 @@ import { middleware } from '#start/kernel';
 
 const UpdateNotificationSettingsController = () =>
 	import('#app/notifications/controllers/update_notification_settings_controller');
+
 const FollowHouseholdAlertsController = () =>
 	import('#app/notifications/controllers/follow_household_alerts_controller');
+
 const AddPushDeviceController = () => import('#app/notifications/controllers/add_push_device_controller');
 const RemovePushDeviceController = () => import('#app/notifications/controllers/remove_push_device_controller');
 const SendTestPushController = () => import('#app/notifications/controllers/send_test_push_controller');

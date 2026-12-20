@@ -15,6 +15,7 @@ function initialSupport(): PushSupport {
 	const appleMobile =
 		/iPhone|iPad|iPod/.test(navigator.userAgent) ||
 		(navigator.userAgent.includes('Mac') && navigator.maxTouchPoints > 1);
+
 	return appleMobile ? 'install_app' : 'unsupported';
 }
 
@@ -48,12 +49,15 @@ export function usePushSubscription() {
 		}
 
 		const registration = await navigator.serviceWorker.ready;
+
 		const subscription = await registration.pushManager.subscribe({
 			userVisibleOnly: true,
 			applicationServerKey: vapidPublicKey,
 		});
+
 		const { keys } = subscription.toJSON();
 		setEndpoint(subscription.endpoint);
+
 		return {
 			endpoint: subscription.endpoint,
 			keys: { p256dh: keys?.p256dh ?? '', auth: keys?.auth ?? '' },
@@ -62,7 +66,8 @@ export function usePushSubscription() {
 
 	async function unsubscribe() {
 		const registration = await navigator.serviceWorker.ready;
-		await (await registration.pushManager.getSubscription())?.unsubscribe();
+		const subscription = await registration.pushManager.getSubscription();
+		await subscription?.unsubscribe();
 		setEndpoint(null);
 	}
 

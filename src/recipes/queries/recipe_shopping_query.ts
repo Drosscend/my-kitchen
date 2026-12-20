@@ -28,15 +28,17 @@ export class RecipeShoppingQuery {
 			this.shoppingList.execute(householdId),
 			this.pantryProducts.execute(householdId),
 		]);
+
 		const inStock = products.filter((product) => product.quantity > 0);
 
-		return ingredients.map((ingredient) => ({
-			...ingredient,
-			status: findProduct(items, ingredient.name)
-				? 'listed'
-				: findProduct(inStock, ingredient.name)
-					? 'in_stock'
-					: 'missing',
-		}));
+		function status(name: string): RecipeShoppingView['status'] {
+			if (findProduct(items, name)) {
+				return 'listed';
+			}
+
+			return findProduct(inStock, name) ? 'in_stock' : 'missing';
+		}
+
+		return ingredients.map((ingredient) => ({ ...ingredient, status: status(ingredient.name) }));
 	}
 }

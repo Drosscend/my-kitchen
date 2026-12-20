@@ -24,6 +24,7 @@ export function ExpiryWarningSettings({
 	const household = useHousehold();
 	const router = useRouter();
 	const [isOpen, setOpen] = useState(false);
+
 	const customizedCount = warnings.filter(
 		(warning) => warning.custom.perishable !== null || warning.custom.shelfStable !== null,
 	).length;

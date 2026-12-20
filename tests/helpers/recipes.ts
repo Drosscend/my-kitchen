@@ -27,6 +27,7 @@ type RecipeDocument = typeof BREAD;
 
 export async function addRecipe(user: User, document: RecipeDocument) {
 	const action = await app.container.make(AddRecipe);
+
 	const result = await action.execute({
 		householdId: await ownHousehold(user),
 		content: toRecipeContent(document),
@@ -41,5 +42,6 @@ export async function addRecipe(user: User, document: RecipeDocument) {
 
 export async function storedRecipes(user: User) {
 	const householdId = await ownHousehold(user);
+
 	return db.selectFrom('recipes').select('id').where('household_id', '=', householdId.toString()).execute();
 }

@@ -12,6 +12,7 @@ export default class CookingSessionController {
 
 		if (!session) {
 			response.status(404);
+
 			return inertia.render('errors/not_found', {});
 		}
 

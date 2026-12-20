@@ -26,6 +26,7 @@ function magnetFor(id: string) {
 
 function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch }) {
 	const household = useHousehold();
+
 	return (
 		<li
 			data-swatch={magnet}

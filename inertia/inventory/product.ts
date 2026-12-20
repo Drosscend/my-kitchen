@@ -81,5 +81,6 @@ export function inState(
 	commonProducts: CommonProduct[],
 ): Product {
 	const ingredient = findIngredient(ingredients, product.name, state);
+
 	return ingredient ? toProduct(ingredient, commonProducts) : { ...product, state, ingredient: null };
 }

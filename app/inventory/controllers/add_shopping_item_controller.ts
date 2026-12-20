@@ -19,6 +19,7 @@ export default class AddShoppingItemController {
 	 */
 	async execute({ request, response, householdId, session }: HttpContext) {
 		const item = await request.validateUsing(AddShoppingItemController.validator);
+
 		const result = await this.addShoppingItems.execute({
 			householdId,
 			items: [item],

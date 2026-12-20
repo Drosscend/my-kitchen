@@ -17,9 +17,12 @@ export default class ShoppingListController {
 	) {}
 
 	async render({ householdId, inertia }: HttpContext) {
+		const items = await this.shoppingList.execute(householdId);
+		const pantry = await this.pantryProducts.execute(householdId);
+
 		return inertia.render('shopping/index', {
-			items: ShoppingItemTransformer.transform(await this.shoppingList.execute(householdId)),
-			pantry: PantryProductTransformer.transform(await this.pantryProducts.execute(householdId)),
+			items: ShoppingItemTransformer.transform(items),
+			pantry: PantryProductTransformer.transform(pantry),
 			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS)),
 			catalog: CatalogTransformer.transform(catalogOptions()),
 		});

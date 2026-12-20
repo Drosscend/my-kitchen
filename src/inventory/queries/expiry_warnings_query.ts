@@ -23,10 +23,12 @@ export class ExpiryWarningsQuery {
 			.select(['category', 'perishable_days', 'shelf_stable_days'])
 			.where('household_id', '=', householdId.toString())
 			.execute();
+
 		const byCategory = new Map(records.map((record) => [record.category, record]));
 
 		return INGREDIENT_CATEGORY_VALUES.map((category) => {
 			const record = byCategory.get(category);
+
 			const custom = {
 				perishable: record?.perishable_days ?? null,
 				shelfStable: record?.shelf_stable_days ?? null,

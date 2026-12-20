@@ -2,16 +2,27 @@ import { lookup } from 'node:dns/promises';
 import { BlockList } from 'node:net';
 
 const PRIVATE_RANGES = new BlockList();
+
 PRIVATE_RANGES.addSubnet('0.0.0.0', 8);
+
 PRIVATE_RANGES.addSubnet('10.0.0.0', 8);
+
 PRIVATE_RANGES.addSubnet('100.64.0.0', 10);
+
 PRIVATE_RANGES.addSubnet('127.0.0.0', 8);
+
 PRIVATE_RANGES.addSubnet('169.254.0.0', 16);
+
 PRIVATE_RANGES.addSubnet('172.16.0.0', 12);
+
 PRIVATE_RANGES.addSubnet('192.168.0.0', 16);
+
 PRIVATE_RANGES.addSubnet('::', 128, 'ipv6');
+
 PRIVATE_RANGES.addSubnet('::1', 128, 'ipv6');
+
 PRIVATE_RANGES.addSubnet('fc00::', 7, 'ipv6');
+
 PRIVATE_RANGES.addSubnet('fe80::', 10, 'ipv6');
 
 /**

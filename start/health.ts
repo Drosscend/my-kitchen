@@ -8,6 +8,7 @@ class DatabaseCheck extends BaseCheck {
 	async run() {
 		try {
 			await sql`select 1`.execute(db);
+
 			return Result.ok('Database connection is healthy');
 		} catch (error) {
 			return Result.failed('Database connection failed', error instanceof Error ? error : undefined);

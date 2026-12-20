@@ -46,9 +46,11 @@ export class OngoingCookingSessionsQuery {
 			.where(sql<boolean>`(state->>'closed')::boolean`, '=', false)
 			.orderBy('updated_at', 'desc')
 			.execute();
+
 		const others = new Set(
 			sessions.flatMap(({ startedById }) => (startedById && startedById !== viewerId.toString() ? [startedById] : [])),
 		);
+
 		const profiles = await this.profiles.execute([...others].map((id) => UserIdentifier.fromString(id)));
 
 		return sessions.map(({ startedById, ...session }) => ({

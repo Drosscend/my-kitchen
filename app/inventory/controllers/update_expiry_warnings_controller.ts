@@ -21,6 +21,7 @@ export default class UpdateExpiryWarningsController {
 
 	async execute({ request, response, auth, householdId, session }: HttpContext) {
 		const { warnings } = await request.validateUsing(UpdateExpiryWarningsController.validator);
+
 		const result = await this.updateExpiryWarnings.execute({
 			householdId,
 			actorId: auth.getUserOrFail().getIdentifier(),
@@ -29,10 +30,12 @@ export default class UpdateExpiryWarningsController {
 
 		if (!result.ok) {
 			session.flash('error', householdErrorMessages[result.error.type]);
+
 			return response.redirect().back();
 		}
 
 		session.flash('success', "Délais d'alerte enregistrés");
+
 		return response.redirect().toRoute('households.show', { household: householdId.toString() });
 	}
 }

@@ -26,7 +26,9 @@ const mcpHandler = createMcpHandler(
 
 		const userId = UserIdentifier.fromString(String(owner));
 		const memberHouseholds = await app.container.make(MemberHouseholdsQuery);
-		const households = new HouseholdScope(await memberHouseholds.execute(userId));
+		const memberships = await memberHouseholds.execute(userId);
+		const households = new HouseholdScope(memberships);
+
 		const server = new McpServer(
 			{
 				name: 'mon-garde-manger',
@@ -46,6 +48,7 @@ const mcpHandler = createMcpHandler(
 					"Mon Garde-Manger tient le garde-manger, la liste de courses et les recettes de chaque foyer de l'utilisateur. Quand list_households en donne plusieurs et que la demande ne dit pas lequel, lui demander dans quel foyer agir, puis passer son id dans household.",
 			},
 		);
+
 		registerHouseholdTools(server, households);
 		await registerInventoryTools(server, households);
 		await registerShoppingTools(server, households);

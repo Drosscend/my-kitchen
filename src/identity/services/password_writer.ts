@@ -27,6 +27,7 @@ export class PasswordWriter {
 			const user = await this.users.updatePassword(userId, passwordHash);
 			await this.resetTokens.deleteForUser(userId);
 			await this.verificationTokens.deleteAddressChangesForUser(userId, user.emailAddress);
+
 			return user;
 		});
 	}

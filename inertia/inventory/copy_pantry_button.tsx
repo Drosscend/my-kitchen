@@ -16,6 +16,7 @@ async function fetchMarkdown(household: string) {
 
 export function CopyPantryButton({ disabled }: { disabled: boolean }) {
 	const household = useHousehold();
+
 	return (
 		<CopyButton
 			text={() => fetchMarkdown(household.id)}

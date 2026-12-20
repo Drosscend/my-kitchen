@@ -19,6 +19,7 @@ export interface UpdateIngredientBatchParams {
 }
 
 export type UpdateIngredientBatchError = IngredientNotFoundError | BatchNotFoundError | InvalidIngredientError;
+
 export type UpdateIngredientBatchResult = Result<StockChange, UpdateIngredientBatchError>;
 
 @inject()
@@ -47,6 +48,8 @@ export class UpdateIngredientBatch {
 			return updated;
 		}
 
-		return ok(await this.stock.save(ingredient, updated.value));
+		const change = await this.stock.save(ingredient, updated.value);
+
+		return ok(change);
 	}
 }

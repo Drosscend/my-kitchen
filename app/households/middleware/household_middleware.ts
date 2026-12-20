@@ -47,11 +47,14 @@ export default class HouseholdMiddleware {
 	async handle(ctx: HttpContext, next: NextFn) {
 		const { auth, params, request, response, inertia } = ctx;
 		const user = auth.getUserOrFail();
+
 		const [households, invitations] = await Promise.all([
 			this.memberHouseholds.execute(user.getIdentifier()),
 			this.receivedInvitations.execute(user),
 		]);
+
 		const requested: string | undefined = params.household;
+
 		const household = requested
 			? households.find(({ id }) => id === requested)
 			: (households.find(({ id }) => id === request.cookie(REMEMBERED_HOUSEHOLD_COOKIE)) ??
@@ -59,6 +62,7 @@ export default class HouseholdMiddleware {
 
 		if (!household) {
 			response.status(404);
+
 			return inertia.render('errors/not_found', {});
 		}
 

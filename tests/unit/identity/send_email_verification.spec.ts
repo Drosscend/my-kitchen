@@ -18,6 +18,7 @@ function storedTokens() {
 test.group('SendEmailVerification', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+
 		return () => mail.restore();
 	});
 

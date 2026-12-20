@@ -42,6 +42,7 @@ export class StockWriter {
 
 			const item = ShoppingItem.forProduct(after.householdId, after);
 			const added = await this.shoppingItems.insertUnlessListed(item);
+
 			return { ingredient: after, listed: added ? item : null };
 		});
 	}

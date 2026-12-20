@@ -37,7 +37,9 @@ export class CookingSessionRepository {
 		for (let attempt = 0; attempt < CODE_ATTEMPTS; attempt++) {
 			const code = generateSessionCode();
 
-			if (await this.#insert(code, payload)) {
+			const inserted = await this.#insert(code, payload);
+
+			if (inserted) {
 				return code;
 			}
 		}

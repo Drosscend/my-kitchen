@@ -44,6 +44,7 @@ export function NotesEditor({ notes, onChange }: { notes: string; onChange: (not
 		editorProps: { attributes: { 'aria-label': 'Notes' } },
 		onUpdate: ({ editor: current }) => onChange(toNotes(current.getJSON())),
 	});
+
 	const bold = useEditorState({
 		editor,
 		selector: ({ editor: current }) => current?.isActive('bold') ?? false,

@@ -14,6 +14,7 @@ export default class AdjustIngredientQuantityController {
 
 	async execute({ request, response, householdId, session, params }: HttpContext) {
 		const { delta } = await request.validateUsing(AdjustIngredientQuantityController.validator);
+
 		const result = await this.adjustIngredientQuantity.execute({
 			householdId,
 			id: params.id,

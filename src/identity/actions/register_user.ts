@@ -26,6 +26,7 @@ export type RegisterUserError =
 	| InvalidEmailAddressError
 	| InvalidPasswordError
 	| InvalidFirstNameError;
+
 export type RegisterUserResult = Result<User, RegisterUserError>;
 
 @inject()

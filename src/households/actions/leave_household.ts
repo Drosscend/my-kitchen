@@ -36,11 +36,14 @@ export class LeaveHousehold {
 		}
 
 		return this.transactions.run(async () => {
-			if (!(await this.households.removeMember(params.householdId, params.userId))) {
+			const removed = await this.households.removeMember(params.householdId, params.userId);
+
+			if (!removed) {
 				return err({ type: 'member_not_found' });
 			}
 
 			await this.households.deleteIfEmpty(params.householdId);
+
 			return ok(undefined);
 		});
 	}

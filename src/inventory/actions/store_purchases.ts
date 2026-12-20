@@ -90,13 +90,15 @@ export class StorePurchases {
 			const stored: Ingredient[] = [];
 
 			for (const { item, purchase } of purchases) {
-				stored.push(await this.#store(item, purchase));
+				const ingredient = await this.#store(item, purchase);
+				stored.push(ingredient);
 			}
 
 			await this.shoppingItems.delete(params.householdId, [
 				...purchases.map(({ item }) => item.id),
 				...params.discarded,
 			]);
+
 			return ok(stored);
 		});
 	}

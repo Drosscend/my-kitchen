@@ -43,10 +43,12 @@ export class SendTestPush {
 
 			if (outcome === 'gone') {
 				await this.subscriptions.removeById(subscription.id);
+
 				return err({ type: 'push_device_gone' });
 			}
 		} catch (error) {
 			logger.error({ err: error, subscriptionId: subscription.id }, 'test push failed');
+
 			return err({ type: 'push_failed' });
 		}
 

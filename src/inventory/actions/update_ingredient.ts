@@ -18,6 +18,7 @@ export interface UpdateIngredientParams {
 }
 
 export type UpdateIngredientError = IngredientNotFoundError | InvalidIngredientError;
+
 export type UpdateIngredientResult = Result<StockChange, UpdateIngredientError>;
 
 @inject()
@@ -63,6 +64,9 @@ export class UpdateIngredient {
 		const now = new Date();
 		const changed = ingredient.with(changes, now);
 		const updated = quantity ? changed.withQuantity(quantity.value, now) : changed;
-		return ok(await this.stock.save(ingredient, updated));
+
+		const change = await this.stock.save(ingredient, updated);
+
+		return ok(change);
 	}
 }

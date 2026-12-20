@@ -18,6 +18,7 @@ export function search<TItem>(items: TItem[], query: string, textsOf: (item: TIt
 
 	const haystack = items.map((item) => {
 		const texts = textsOf(item).map(normalizeText);
+
 		return [...new Set(texts.flatMap((text) => [text, text.replaceAll(' ', '')]))].join(' ');
 	});
 

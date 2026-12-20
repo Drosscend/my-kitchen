@@ -12,6 +12,7 @@ export default class VerifyEmailController {
 
 		if (!result.ok) {
 			session.flash('error', identityErrorMessages[result.error.type]);
+
 			return response.redirect().toRoute(auth.user ? 'verification.notice' : 'session.create');
 		}
 

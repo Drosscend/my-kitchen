@@ -28,6 +28,7 @@ export default class StorePurchasesController {
 
 		if (!result.ok) {
 			session.flash('error', shoppingErrorMessages[result.error.type]);
+
 			return response.redirect().toRoute('shopping.index', { household: params.household });
 		}
 

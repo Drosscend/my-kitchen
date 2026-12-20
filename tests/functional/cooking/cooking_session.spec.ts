@@ -15,11 +15,15 @@ import type { ApiClient } from '@japa/api-client';
  */
 async function startSession(client: ApiClient, user: User, owner = user) {
 	const recipe = await addRecipe(owner, BREAD);
+
+	const ownerPath = await householdPath(owner);
+
 	const response = await client
-		.post(`${await householdPath(owner)}/recipes/${recipe.id}/cook`)
+		.post(`${ownerPath}/recipes/${recipe.id}/cook`)
 		.loginAs(user)
 		.withCsrfToken()
 		.redirects(0);
+
 	const code = String(response.header('location')).replace('/cook/', '');
 
 	return { recipe, response, code };
@@ -42,6 +46,7 @@ async function addDevice(user: User, endpoint: string) {
 test.group('Cooking sessions', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+
 		return () => restorePushSender();
 	});
 
@@ -65,14 +70,15 @@ test.group('Cooking sessions', (group) => {
 		});
 		state.assertStatus(200);
 		state.assertBodyContains({ code, state: { closed: false } });
-		assert.deepEqual(
-			await db
-				.selectFrom('cooking_sessions')
-				.select(['household_id', 'started_by_id'])
-				.where('code', '=', code)
-				.executeTakeFirstOrThrow(),
-			{ household_id: (await ownHousehold(user)).toString(), started_by_id: user.id },
-		);
+		const householdId = await ownHousehold(user);
+
+		const storedSession = await db
+			.selectFrom('cooking_sessions')
+			.select(['household_id', 'started_by_id'])
+			.where('code', '=', code)
+			.executeTakeFirstOrThrow();
+
+		assert.deepEqual(storedSession, { household_id: householdId.toString(), started_by_id: user.id });
 	});
 
 	test('only starts sessions on recipes of the account', async ({ client }) => {
@@ -80,13 +86,11 @@ test.group('Cooking sessions', (group) => {
 		const bob = await createUser('bob@example.com');
 		const recipe = await addRecipe(ada, BREAD);
 
-		const foreign = await client
-			.post(`${await householdPath(bob)}/recipes/${recipe.id}/cook`)
-			.loginAs(bob)
-			.withCsrfToken()
-			.redirects(0);
+		const bobPath = await householdPath(bob);
 
-		assertRedirectedTo(foreign, `${await householdPath(bob)}/recipes`);
+		const foreign = await client.post(`${bobPath}/recipes/${recipe.id}/cook`).loginAs(bob).withCsrfToken().redirects(0);
+
+		assertRedirectedTo(foreign, `${bobPath}/recipes`);
 		foreign.assertFlashMessage('error', 'Recette introuvable');
 	});
 
@@ -98,6 +102,7 @@ test.group('Cooking sessions', (group) => {
 		const forward = await client
 			.patch(`/cook/${code}/state`)
 			.json({ currentStepIndex: 1, activeTimers: { rest: { total: 3600, startedAt: 1 } } });
+
 		const timerKept = await client.patch(`/cook/${code}/state`).json({ currentStepIndex: 0 });
 		const unknown = await client.patch('/cook/000000/state').json({ currentStepIndex: 0 });
 
@@ -167,10 +172,9 @@ test.group('Cooking sessions', (group) => {
 			.where('code', '=', expired.code)
 			.execute();
 
-		const page = await client
-			.get(`${await householdPath(ada)}/recipes`)
-			.loginAs(ada)
-			.withInertia();
+		const adaPath = await householdPath(ada);
+
+		const page = await client.get(`${adaPath}/recipes`).loginAs(ada).withInertia();
 
 		const { ongoingSessions } = page.inertiaProps;
 
@@ -193,12 +197,15 @@ test.group('Cooking sessions', (group) => {
 		await addDevice(bob, 'https://push.example/bob');
 		const recipe = await addRecipe(ada, BREAD);
 
+		const adaPath = await householdPath(ada);
+
 		const started = await client
-			.post(`${await householdPath(ada)}/recipes/${recipe.id}/cook`)
+			.post(`${adaPath}/recipes/${recipe.id}/cook`)
 			.loginAs(ada)
 			.withCsrfToken()
 			.form({ device: 'https://push.example/laptop' })
 			.redirects(0);
+
 		const code = String(started.header('location')).replace('/cook/', '');
 
 		assert.deepEqual(sender.sent, [
@@ -234,16 +241,19 @@ test.group('Cooking sessions', (group) => {
 		const bobs = await startSession(client, bob, ada);
 
 		const startedBy = async (viewer: User) => {
-			const page = await client
-				.get(`${await householdPath(ada)}/recipes`)
-				.loginAs(viewer)
-				.withInertia();
+			const adaPath = await householdPath(ada);
+
+			const page = await client.get(`${adaPath}/recipes`).loginAs(viewer).withInertia();
+
 			const sessions: { code: string; startedBy: string | null }[] = page.inertiaProps.ongoingSessions;
+
 			return Object.fromEntries(sessions.map((session) => [session.code, session.startedBy]));
 		};
 
-		assert.deepEqual(await startedBy(ada), { [own.code]: null, [bobs.code]: 'Bob' });
-		assert.deepEqual(await startedBy(bob), { [own.code]: 'Ada Lovelace', [bobs.code]: null });
+		const adaStarters = await startedBy(ada);
+		assert.deepEqual(adaStarters, { [own.code]: null, [bobs.code]: 'Bob' });
+		const bobStarters = await startedBy(bob);
+		assert.deepEqual(bobStarters, { [own.code]: 'Ada Lovelace', [bobs.code]: null });
 	});
 
 	test('pushes a started recipe to the members who asked for it', async ({ client, assert }) => {
@@ -253,12 +263,15 @@ test.group('Cooking sessions', (group) => {
 		const grace = await createUser('grace@example.com');
 		const linus = await createUser('linus@example.com');
 		await db.updateTable('users').set({ name: 'Bob' }).where('id', '=', bob.id).execute();
+
 		for (const member of [bob, grace, linus]) {
 			await joinHousehold(member, ada);
 		}
+
 		await addDevice(ada, 'https://push.example/ada');
 		await addDevice(grace, 'https://push.example/grace');
 		await addDevice(linus, 'https://push.example/linus');
+
 		for (const member of [ada, linus]) {
 			await client
 				.put('/account/notifications')
@@ -267,8 +280,10 @@ test.group('Cooking sessions', (group) => {
 				.json({ householdCookingPush: true })
 				.redirects(0);
 		}
+
+		const adaHouseholdId = await ownHousehold(ada);
 		await client
-			.put(`/account/notifications/households/${(await ownHousehold(ada)).toString()}`)
+			.put(`/account/notifications/households/${adaHouseholdId.toString()}`)
 			.loginAs(linus)
 			.withCsrfToken()
 			.json({ isFollowed: false })
@@ -297,10 +312,12 @@ test.group('Cooking sessions', (group) => {
 			.patch(`/cook/${code}/state`)
 			.header('accept', 'application/json')
 			.json({ closed: true });
+
 		const reopened = await client
 			.patch(`/cook/${code}/state`)
 			.header('accept', 'application/json')
 			.json({ closed: false, currentStepIndex: 0 });
+
 		const state = await client.get(`/cook/${code}/state`).header('accept', 'application/json');
 
 		closed.assertStatus(200);
@@ -318,8 +335,10 @@ test.group('Cooking demo sessions', (group) => {
 		const response = await client
 			.post('/cook/demo')
 			.json({ currentStepIndex: 7, activeTimers: { cuisson: timer, unknown: timer } });
+
 		const { code } = response.body();
 		const state = await client.get(`/cook/${code}/state`);
+
 		const stored = await db
 			.selectFrom('cooking_sessions')
 			.select(['household_id', 'started_by_id'])

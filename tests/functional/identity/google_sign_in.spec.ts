@@ -58,8 +58,9 @@ test.group('Google sign-in', (group) => {
 
 		assertRedirectedTo(response, '/inventory');
 		response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'google' } });
-		assert.equal(response.session().auth_web.split('.')[0], (await storedUser('ada@example.com'))?.id);
-		assert.equal((await storedUser('ada@example.com'))?.name, 'Ada');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.equal(response.session().auth_web.split('.')[0], adaAccount?.id);
+		assert.equal(adaAccount?.name, 'Ada');
 	});
 
 	test('links the confirmed account holding the Google address', async ({ client, assert, cleanup }) => {
@@ -74,7 +75,8 @@ test.group('Google sign-in', (group) => {
 		assertRedirectedTo(response, '/inventory');
 		response.assertFlashMissing('event');
 		assert.equal(response.session().auth_web.split('.')[0], user.id);
-		assert.equal((await storedUser('ada@example.com'))?.google_id, 'google-ada');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.equal(adaAccount?.google_id, 'google-ada');
 	});
 
 	test('refuses to link an unconfirmed account', async ({ client, cleanup }) => {
