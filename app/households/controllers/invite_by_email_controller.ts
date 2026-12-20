@@ -22,7 +22,11 @@ export default class InviteByEmailController {
     })
 
     if (!result.ok) {
-      session.flash('error', householdErrorMessages[result.error.type])
+      if (result.error.type === 'invalid_email_address') {
+        session.flashInputErrors({ email: householdErrorMessages[result.error.type] })
+      } else {
+        session.flash('error', householdErrorMessages[result.error.type])
+      }
       return response.redirect().back()
     }
 

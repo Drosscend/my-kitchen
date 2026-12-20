@@ -26,8 +26,11 @@ export default class ChangePasswordController {
     const result = await this.changePassword.execute({ user, ...params })
 
     if (!result.ok) {
-      session.flash('error', errorMessages[result.error.type])
-      return response.redirect().toRoute('account.show')
+      session.flashInputErrors({
+        [result.error.type === 'invalid_credentials' ? 'currentPassword' : 'password']:
+          errorMessages[result.error.type],
+      })
+      return response.redirect().back()
     }
 
     session.flash('success', user.hasPassword ? 'Mot de passe modifié' : 'Mot de passe défini')

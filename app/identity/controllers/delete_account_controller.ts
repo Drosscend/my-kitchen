@@ -18,8 +18,11 @@ export default class DeleteAccountController {
     const result = await this.deleteAccount.execute({ user: auth.getUserOrFail(), ...params })
 
     if (!result.ok) {
-      session.flash('error', identityErrorMessages[result.error.type])
-      return response.redirect().toRoute('account.show')
+      session.flashInputErrors({
+        [result.error.type === 'invalid_credentials' ? 'password' : 'email']:
+          identityErrorMessages[result.error.type],
+      })
+      return response.redirect().back()
     }
 
     await auth.use('web').logout()

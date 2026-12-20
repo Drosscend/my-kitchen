@@ -19,8 +19,11 @@ export default class RequestEmailChangeController {
     const result = await this.requestEmailChange.execute({ user: auth.getUserOrFail(), ...params })
 
     if (!result.ok) {
-      session.flash('error', identityErrorMessages[result.error.type])
-      return response.redirect().toRoute('account.show')
+      session.flashInputErrors({
+        [result.error.type === 'invalid_credentials' ? 'password' : 'email']:
+          identityErrorMessages[result.error.type],
+      })
+      return response.redirect().back()
     }
 
     session.flash(
