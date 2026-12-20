@@ -3,7 +3,7 @@ import { signUnsubscribeToken } from '#notifications/domain/unsubscribe_token';
 import { db } from '#shared/services/db';
 import { joinHousehold, ownHousehold } from '#tests/helpers/households';
 import { assertRedirectedTo } from '#tests/helpers/http';
-import { fakePushSender, restorePushSender } from '#tests/helpers/push';
+import { addPushDevice, fakePushSender, restorePushSender } from '#tests/helpers/push';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
@@ -121,6 +121,19 @@ test.group('Notification settings', (group) => {
 		assertRedirectedTo(removed, '/account');
 		const pushSubscriptions = await db.selectFrom('push_subscriptions').selectAll().execute();
 		assert.lengthOf(pushSubscriptions, 0);
+	});
+
+	test('never sends a test to the device of another account', async ({ client, assert }) => {
+		const sender = fakePushSender();
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		await addPushDevice(ada, 'https://push.example/ada');
+		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
+
+		const tested = await client.post(`/account/push-devices/${device.id}/test`).loginAs(bob);
+
+		tested.assertFlashMessage('error', 'Appareil introuvable');
+		assert.lengthOf(sender.sent, 0);
 	});
 
 	test('follows or mutes each household of a member from the account page', async ({ client, assert }) => {

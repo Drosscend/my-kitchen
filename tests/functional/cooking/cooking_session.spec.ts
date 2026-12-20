@@ -63,7 +63,7 @@ test.group('Cooking sessions', (group) => {
 		assert.deepEqual(storedSession, { household_id: householdId.toString(), started_by_id: user.id });
 	});
 
-	test('only starts sessions on recipes of the account', async ({ client }) => {
+	test('only starts sessions on recipes of the account', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
 		const recipe = await addRecipe(ada, BREAD);
@@ -74,6 +74,8 @@ test.group('Cooking sessions', (group) => {
 
 		assertRedirectedTo(foreign, `${bobPath}/recipes`);
 		foreign.assertFlashMessage('error', 'Recette introuvable');
+		const cookingSessions = await db.selectFrom('cooking_sessions').selectAll().execute();
+		assert.lengthOf(cookingSessions, 0);
 	});
 
 	test('stamps updates on the server and merges timers as a whole', async ({ client, assert }) => {
