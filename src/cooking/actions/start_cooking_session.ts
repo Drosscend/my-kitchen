@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core'
+import emitter from '@adonisjs/core/services/emitter'
 import { sessionExpiry, INITIAL_STATE } from '#cooking/domain/cooking_session'
 import { CookingSessionRepository } from '#cooking/repositories/cooking_session_repository'
 import { err, ok, type Result } from '#core/result'
@@ -9,6 +10,10 @@ import type { RecipeNotFoundError } from '#recipes/domain/recipe'
 export interface StartCookingSessionParams {
   userId: UserIdentifier
   recipeId: string
+  /**
+   * The push endpoint of the browser starting the session, if it has one.
+   */
+  device: string | null
 }
 
 export interface CodeExhaustedError {
@@ -17,8 +22,9 @@ export interface CodeExhaustedError {
 export type StartCookingSessionResult = Result<string, RecipeNotFoundError | CodeExhaustedError>
 
 /**
- * Freezes the recipe under a fresh six digit code. Expired sessions are
- * swept on the way, the table never needs a separate cleanup.
+ * Freezes the recipe under a fresh six digit code and announces it to the
+ * other devices of the account. Expired sessions are swept on the way,
+ * the table never needs a separate cleanup.
  */
 @inject()
 export class StartCookingSession {
@@ -44,6 +50,17 @@ export class StartCookingSession {
       expiresAt: sessionExpiry(now),
     })
 
-    return code ? ok(code) : err({ type: 'code_exhausted' })
+    if (!code) {
+      return err({ type: 'code_exhausted' })
+    }
+
+    await emitter.emit('cooking:started', {
+      userId: params.userId,
+      code,
+      recipeTitle: recipe.title,
+      device: params.device,
+    })
+
+    return ok(code)
   }
 }

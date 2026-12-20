@@ -1,6 +1,7 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
 import { assertRedirectedTo } from '#tests/helpers/http'
+import { fakePushSender, restorePushSender } from '#tests/helpers/push'
 import { addRecipe, BREAD } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
@@ -19,8 +20,25 @@ async function startSession(client: ApiClient, user: User) {
   return { recipe, response, code }
 }
 
+async function addDevice(user: User, endpoint: string) {
+  await db
+    .insertInto('push_subscriptions')
+    .values({
+      id: endpoint,
+      user_id: user.id,
+      endpoint,
+      p256dh: 'p256dh-key',
+      auth: 'auth-secret',
+      label: 'Chrome sur Android',
+    })
+    .execute()
+}
+
 test.group('Cooking sessions', (group) => {
-  group.each.setup(() => resetState())
+  group.each.setup(async () => {
+    await resetState()
+    return () => restorePushSender()
+  })
 
   test('starts a session under a six digit code that anyone can open', async ({
     client,
@@ -126,6 +144,87 @@ test.group('Cooking sessions', (group) => {
 
     polling.assertStatus(200)
     blocked.assertStatus(429)
+  })
+
+  test('lists the open sessions of the account on its recipe library', async ({
+    client,
+    assert,
+  }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    const open = await startSession(client, ada)
+    const closed = await startSession(client, ada)
+    const expired = await startSession(client, ada)
+    await startSession(client, bob)
+    await client.patch(`/cook/${open.code}/state`).json({ currentStepIndex: 1 })
+    await client.patch(`/cook/${closed.code}/state`).json({ closed: true })
+    await db
+      .updateTable('cooking_sessions')
+      .set({ expires_at: new Date(Date.now() - 1000) })
+      .where('code', '=', expired.code)
+      .execute()
+
+    const page = await client.get('/recipes').loginAs(ada).withInertia()
+
+    const { ongoingSessions } = page.inertiaProps
+
+    page.assertInertiaComponent('recipes/index')
+    assert.lengthOf(ongoingSessions, 1)
+    assert.containsSubset(ongoingSessions[0], {
+      code: open.code,
+      recipeTitle: 'Pain maison',
+      currentStepIndex: 1,
+      stepCount: 2,
+    })
+  })
+
+  test('pushes a started recipe to the other devices of the account', async ({
+    client,
+    assert,
+  }) => {
+    const sender = fakePushSender()
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    await addDevice(ada, 'https://push.example/laptop')
+    await addDevice(ada, 'https://push.example/phone')
+    await addDevice(bob, 'https://push.example/bob')
+    const recipe = await addRecipe(ada, BREAD)
+
+    const started = await client
+      .post(`/recipes/${recipe.id}/cook`)
+      .loginAs(ada)
+      .withCsrfToken()
+      .form({ device: 'https://push.example/laptop' })
+      .redirects(0)
+    const code = String(started.header('location')).replace('/cook/', '')
+
+    assert.deepEqual(sender.sent, [
+      {
+        endpoint: 'https://push.example/phone',
+        message: {
+          title: 'Pain maison',
+          body: 'Recette lancée sur un autre appareil. Touche pour la suivre ici.',
+          url: `/cook/${code}`,
+        },
+        ttlSeconds: 900,
+      },
+    ])
+  })
+
+  test('starts a recipe quietly once its push is turned off', async ({ client, assert }) => {
+    const sender = fakePushSender()
+    const ada = await createUser('ada@example.com')
+    await addDevice(ada, 'https://push.example/phone')
+
+    await client
+      .put('/account/notifications')
+      .loginAs(ada)
+      .withCsrfToken()
+      .json({ cookingPush: false })
+      .redirects(0)
+    await startSession(client, ada)
+
+    assert.lengthOf(sender.sent, 0)
   })
 
   test('closes a session for every device and never reopens it', async ({ client }) => {

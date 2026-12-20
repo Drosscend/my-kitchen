@@ -79,6 +79,7 @@ export interface Ingredients {
 }
 
 export interface NotificationSettings {
+  cooking_push: Generated<boolean>;
   expiry_mail: Generated<boolean>;
   expiry_push: Generated<boolean>;
   security_push: Generated<boolean>;

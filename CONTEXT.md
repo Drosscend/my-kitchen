@@ -64,6 +64,8 @@ Part of the inventory capability.
 
 **Cooking session**: a frozen copy of a recipe under a six digit code, open to whoever holds the code, valid six hours after its last change.
 
+**Ongoing session** ("En cours"): a cooking session an account started and nobody closed, listed on its recipe library so its other devices open it without the code.
+
 **Synced timer**: a timer every device derives from the server clock: a running one stores when it started, a paused one what is left.
 
 ## Notifications
@@ -73,5 +75,7 @@ Part of the inventory capability.
 **Expiry notice**: the memory that a batch was notified with a given status and date.
 
 **Notification settings**: the channels, mail and push, a user chose for each alert. Security mails cannot be turned off.
+
+**Cooking alert** ("Recettes lancées"): the push a recipe started on one device sends to the other devices of the account, dropped when it cannot arrive within fifteen minutes.
 
 **Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system.

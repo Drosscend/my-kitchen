@@ -9,6 +9,7 @@ export interface NotificationSettings {
   expiryMail: boolean
   expiryPush: boolean
   securityPush: boolean
+  cookingPush: boolean
 }
 
 @inject()
@@ -19,7 +20,7 @@ export class NotificationSettingsQuery {
     const record = await this.transactions
       .currentDatabase()
       .selectFrom('notification_settings')
-      .select(['expiry_mail', 'expiry_push', 'security_push'])
+      .select(['expiry_mail', 'expiry_push', 'security_push', 'cooking_push'])
       .where('user_id', '=', userId.toString())
       .executeTakeFirst()
 
@@ -27,6 +28,7 @@ export class NotificationSettingsQuery {
       expiryMail: record?.expiry_mail ?? true,
       expiryPush: record?.expiry_push ?? true,
       securityPush: record?.security_push ?? true,
+      cookingPush: record?.cooking_push ?? true,
     }
   }
 }
