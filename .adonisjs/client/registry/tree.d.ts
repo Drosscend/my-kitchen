@@ -132,6 +132,12 @@ export interface ApiDefinition {
     invitationLinks: {
       store: typeof routes['households.invitation_links.store']
     }
+    members: {
+      destroy: typeof routes['households.members.destroy']
+    }
+    membership: {
+      destroy: typeof routes['households.membership.destroy']
+    }
   }
   invitations: {
     show: typeof routes['invitations.show']

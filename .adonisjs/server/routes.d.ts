@@ -75,6 +75,8 @@ export type ScannedRoutes = {
     'households.invitations.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.invitation_links.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.invitations.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'households.members.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'households.membership.destroy': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'invitations.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'invitations.accept': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'account.invitations.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -213,6 +215,8 @@ export type ScannedRoutes = {
     'account.destroy': { paramsTuple?: []; params?: {} }
     'account.oauth_connections.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'households.invitations.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'households.members.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'households.membership.destroy': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'account.invitations.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PUT: {

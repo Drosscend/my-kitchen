@@ -74,6 +74,37 @@ export class HouseholdRepository {
       .execute()
   }
 
+  /**
+   * Returns whether the user was a member.
+   */
+  async removeMember(id: HouseholdIdentifier, userId: UserIdentifier) {
+    const result = await this.transactions
+      .currentDatabase()
+      .deleteFrom('household_members')
+      .where('household_id', '=', id.toString())
+      .where('user_id', '=', userId.toString())
+      .executeTakeFirst()
+
+    return result.numDeletedRows > 0n
+  }
+
+  async deleteIfEmpty(id: HouseholdIdentifier) {
+    await this.transactions
+      .currentDatabase()
+      .deleteFrom('households')
+      .where('id', '=', id.toString())
+      .where(({ not, exists, selectFrom }) =>
+        not(
+          exists(
+            selectFrom('household_members')
+              .select('household_members.user_id')
+              .where('household_members.household_id', '=', id.toString())
+          )
+        )
+      )
+      .execute()
+  }
+
   async deleteWithoutMembers() {
     await this.transactions
       .currentDatabase()

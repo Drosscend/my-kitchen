@@ -434,6 +434,18 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"invitations"],[1,"id"]],
     types: placeholder as Registry['households.invitations.destroy']['types'],
   },
+  'households.members.destroy': {
+    methods: ["DELETE"],
+    pattern: '/households/:household/members/:id',
+    tokens: [[0,"households"],[1,"household"],[0,"members"],[1,"id"]],
+    types: placeholder as Registry['households.members.destroy']['types'],
+  },
+  'households.membership.destroy': {
+    methods: ["DELETE"],
+    pattern: '/households/:household/membership',
+    tokens: [[0,"households"],[1,"household"],[0,"membership"]],
+    types: placeholder as Registry['households.membership.destroy']['types'],
+  },
   'invitations.show': {
     methods: ["GET","HEAD"],
     pattern: '/invitations/:token',

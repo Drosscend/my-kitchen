@@ -22,7 +22,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Remembered household**: the household a device opened last, where the short address of a section (`/inventory`, `/shopping`, `/recipes`) and the account page lead; the own household when the device remembers none.
 
-**Member**: a user who belongs to a household. A person may belong to several.
+**Member**: a user who belongs to a household. A person may belong to several. A member leaves, or is removed by the creator, taking nothing: what they added stays with the household, and the last one out deletes it.
 
 **Creator**: the member who created a household, who manages it and is never removed from it: its name, its invitations and its warning days. A household whose creator deleted their account has none, and nobody manages it.
 

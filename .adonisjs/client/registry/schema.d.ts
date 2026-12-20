@@ -931,6 +931,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/cancel_invitation_controller').default['execute']>>>
     }
   }
+  'households.members.destroy': {
+    methods: ["DELETE"]
+    pattern: '/households/:household/members/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/remove_member_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/remove_member_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/remove_member_controller').default['execute']>>>
+    }
+  }
+  'households.membership.destroy': {
+    methods: ["DELETE"]
+    pattern: '/households/:household/membership'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/leave_household_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/leave_household_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/leave_household_controller').default['execute']>>>
+    }
+  }
   'invitations.show': {
     methods: ["GET","HEAD"]
     pattern: '/invitations/:token'
