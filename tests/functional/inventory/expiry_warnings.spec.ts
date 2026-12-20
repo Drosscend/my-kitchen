@@ -53,7 +53,7 @@ test.group('Expiry warnings', (group) => {
       })
       .redirects(0)
 
-    assertRedirectedTo(response, '/account')
+    assertRedirectedTo(response, await householdPath(user))
     assert.deepEqual(await storedWarnings(user), [
       { category: 'dairy', perishable_days: 7, shelf_stable_days: null },
     ])
@@ -64,8 +64,11 @@ test.group('Expiry warnings', (group) => {
       .withInertia()
     after.assertInertiaPropsContains({ ingredients: [{ expiryStatus: 'soon' }] })
 
-    const account = await client.get('/account').loginAs(user).withInertia()
-    account.assertInertiaPropsContains({
+    const household = await client
+      .get(await householdPath(user))
+      .loginAs(user)
+      .withInertia()
+    household.assertInertiaPropsContains({
       expiryWarnings: [{ category: 'dairy', custom: { perishable: 7, shelfStable: null } }],
     })
   })
@@ -87,6 +90,28 @@ test.group('Expiry warnings', (group) => {
       .redirects(0)
 
     assert.lengthOf(await storedWarnings(user), 0)
+  })
+
+  test('lets only the creator of a household change its warning days', async ({
+    client,
+    assert,
+  }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    await db
+      .insertInto('household_members')
+      .values({ household_id: (await ownHousehold(ada)).toString(), user_id: bob.id })
+      .execute()
+
+    const response = await client
+      .put(`${await householdPath(ada)}/expiry-warnings`)
+      .loginAs(bob)
+      .withCsrfToken()
+      .json({ warnings: [{ category: 'dairy', perishable: 7, shelfStable: null }] })
+      .redirects(0)
+
+    response.assertFlashMessage('error', 'Seul le créateur du foyer peut le gérer')
+    assert.lengthOf(await storedWarnings(ada), 0)
   })
 
   test('refuses a delay outside whole days between 0 and 365', async ({ client, assert }) => {

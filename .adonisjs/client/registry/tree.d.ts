@@ -2,9 +2,6 @@
 import type { routes } from './index.ts'
 
 export interface ApiDefinition {
-  households: {
-    section: typeof routes['households.section']
-  }
   inventory: {
     index: typeof routes['inventory.index']
     store: typeof routes['inventory.store']
@@ -66,6 +63,10 @@ export interface ApiDefinition {
     oauthConnections: {
       destroy: typeof routes['account.oauth_connections.destroy']
     }
+    invitations: {
+      accept: typeof routes['account.invitations.accept']
+      destroy: typeof routes['account.invitations.destroy']
+    }
   }
   notifications: {
     unsubscribe: typeof routes['notifications.unsubscribe']
@@ -119,6 +120,22 @@ export interface ApiDefinition {
     verify: typeof routes['verification.verify']
     notice: typeof routes['verification.notice']
     resend: typeof routes['verification.resend']
+  }
+  households: {
+    section: typeof routes['households.section']
+    show: typeof routes['households.show']
+    update: typeof routes['households.update']
+    invitations: {
+      store: typeof routes['households.invitations.store']
+      destroy: typeof routes['households.invitations.destroy']
+    }
+    invitationLinks: {
+      store: typeof routes['households.invitation_links.store']
+    }
+  }
+  invitations: {
+    show: typeof routes['invitations.show']
+    accept: typeof routes['invitations.accept']
   }
   cooking: {
     start: typeof routes['cooking.start']

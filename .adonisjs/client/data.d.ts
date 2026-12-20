@@ -8,6 +8,9 @@ import type { InferData, InferVariants } from '@adonisjs/core/types/transformers
 import type { InferSharedProps, InferFlashData } from '@adonisjs/inertia/types'
 import type CookingCookingSessionTransformer from '#app/cooking/transformers/cooking_session_transformer'
 import type CookingOngoingCookingSessionTransformer from '#app/cooking/transformers/ongoing_cooking_session_transformer'
+import type HouseholdsHouseholdDetailsTransformer from '#app/households/transformers/household_details_transformer'
+import type HouseholdsInvitationTransformer from '#app/households/transformers/invitation_transformer'
+import type HouseholdsReceivedInvitationTransformer from '#app/households/transformers/received_invitation_transformer'
 import type IdentityAccountDetailsTransformer from '#app/identity/transformers/account_details_transformer'
 import type IdentityOauthConnectionTransformer from '#app/identity/transformers/oauth_connection_transformer'
 import type IdentityUserTransformer from '#app/identity/transformers/user_transformer'
@@ -33,6 +36,20 @@ export namespace Data {
     export type OngoingCookingSession = InferData<CookingOngoingCookingSessionTransformer>
     export namespace OngoingCookingSession {
       export type Variants = InferVariants<CookingOngoingCookingSessionTransformer>
+    }
+  }
+  export namespace Households {
+    export type HouseholdDetails = InferData<HouseholdsHouseholdDetailsTransformer>
+    export namespace HouseholdDetails {
+      export type Variants = InferVariants<HouseholdsHouseholdDetailsTransformer>
+    }
+    export type Invitation = InferData<HouseholdsInvitationTransformer>
+    export namespace Invitation {
+      export type Variants = InferVariants<HouseholdsInvitationTransformer>
+    }
+    export type ReceivedInvitation = InferData<HouseholdsReceivedInvitationTransformer>
+    export namespace ReceivedInvitation {
+      export type Variants = InferVariants<HouseholdsReceivedInvitationTransformer>
     }
   }
   export namespace Identity {

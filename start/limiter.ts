@@ -20,6 +20,17 @@ export const mailThrottle = limiter.define('mail', ({ request }) => {
 })
 
 /**
+ * Invitations are mailed to addresses the creator types: a budget of its
+ * own, per account.
+ */
+export const invitationThrottle = limiter.define('invitation', ({ auth, request }) => {
+  return limiter
+    .allowRequests(10)
+    .every('1 hour')
+    .usingKey(`invitation_${auth.user?.id ?? request.ip()}`)
+})
+
+/**
  * A six digit code is guessable: joining gets its own budget per address.
  */
 export const joinThrottle = limiter.define('join', ({ request }) => {

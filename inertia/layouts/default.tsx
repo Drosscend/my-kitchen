@@ -63,6 +63,22 @@ function sectionUrl(section: (typeof SECTIONS)[number]['section'], household?: {
     : client.urlFor('households.section', { section })
 }
 
+/**
+ * The page of a household belongs with the account, which lists them.
+ */
+function isCurrentSection(
+  section: (typeof SECTIONS)[number]['section'],
+  url: string,
+  household?: { id: string }
+) {
+  return (
+    url.startsWith(sectionUrl(section, household)) ||
+    (section === 'account' &&
+      household !== undefined &&
+      url.split('?')[0] === client.urlFor('households.show', { household: household.id }))
+  )
+}
+
 export default function Layout({ children }: { children: ReactElement }) {
   const { url, flash, props } = usePage()
   const router = useRouter()
@@ -142,7 +158,7 @@ export default function Layout({ children }: { children: ReactElement }) {
             <nav aria-label="Navigation" className="hidden gap-1 self-end md:flex">
               {SECTIONS.map(({ section, label, swatch }) => {
                 const href = sectionUrl(section, household)
-                const isCurrent = url.startsWith(href)
+                const isCurrent = isCurrentSection(section, url, household)
 
                 return (
                   <Link
@@ -238,7 +254,7 @@ export default function Layout({ children }: { children: ReactElement }) {
         >
           {SECTIONS.map(({ section, label, icon: Icon, swatch }) => {
             const href = sectionUrl(section, household)
-            const isCurrent = url.startsWith(href)
+            const isCurrent = isCurrentSection(section, url, household)
 
             return (
               <Link

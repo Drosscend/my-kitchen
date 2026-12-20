@@ -22,6 +22,6 @@ export default class VerifyEmailController {
       return response.redirect().toRoute('session.create')
     }
 
-    return response.redirect().toRoute('households.section', { section: 'inventory' })
+    return response.redirect().toIntendedRoute('households.section', { section: 'inventory' })
   }
 }

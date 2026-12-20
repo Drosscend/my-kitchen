@@ -1,8 +1,10 @@
-import { Form, useRouter } from '@adonisjs/inertia/react'
-import { Head } from '@inertiajs/react'
+import { Form, Link, useRouter } from '@adonisjs/inertia/react'
+import { Head, usePage } from '@inertiajs/react'
 import {
   BellOffIcon,
   BellPlusIcon,
+  ChevronRightIcon,
+  HouseIcon,
   LockIcon,
   LogOutIcon,
   MonitorIcon,
@@ -12,18 +14,16 @@ import {
   SmartphoneIcon,
   Trash2Icon,
 } from 'lucide-react'
-import { type ReactNode } from 'react'
 import { format } from '#utils/dates'
 import { type Data } from '@generated/data'
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog'
 import { ConnectorGuide } from '~/components/connector_guide'
 import { Page, PageHeader } from '~/components/page'
+import { SettingsContents, SettingsGroup, SettingsSection } from '~/components/settings'
 import { Button } from '~/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group'
 import { Switch } from '~/components/ui/switch'
-import { useHousehold } from '~/households/use_household'
 import { usePushSubscription } from '~/notifications/use_push_subscription'
 import { type InertiaProps } from '~/types'
 
@@ -33,61 +33,13 @@ type PageProps = InertiaProps<{
   notifications: Data.Notifications.NotificationSettings
   pushDevices: Data.Notifications.PushDevice[]
   vapidPublicKey: string | null
-  expiryWarnings: Data.Inventory.ExpiryWarning[]
+  invitations: Data.Households.ReceivedInvitation[]
   mcpUrl: string
   canSignInWithGoogle: boolean
 }>
 
 function formatDate(value: string) {
   return format(value, 'd MMM yyyy')
-}
-
-function Group({
-  id,
-  title,
-  destructive,
-  children,
-}: {
-  id: string
-  title: string
-  destructive?: boolean
-  children: ReactNode
-}) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 space-y-4">
-      <h2 id={`${id}-title`} className="text-lg">
-        {title}
-      </h2>
-      <div
-        data-destructive={destructive}
-        className="rounded-xl border bg-card px-5 sm:px-6 data-destructive:border-destructive/40"
-      >
-        {children}
-      </div>
-    </section>
-  )
-}
-
-function Section({
-  title,
-  description,
-  children,
-}: {
-  title?: string
-  description?: ReactNode
-  children: ReactNode
-}) {
-  return (
-    <div className="space-y-5 border-t py-5 first:border-t-0 sm:py-6">
-      {(title || description) && (
-        <div className="space-y-1.5">
-          {title && <h3 className="font-semibold">{title}</h3>}
-          {description && <div className="text-sm text-muted-foreground">{description}</div>}
-        </div>
-      )}
-      {children}
-    </div>
-  )
 }
 
 function NotificationSettings({
@@ -289,112 +241,81 @@ function NotificationSettings({
   )
 }
 
-function ExpiryWarningSettings({ warnings }: { warnings: Data.Inventory.ExpiryWarning[] }) {
-  const household = useHousehold()
+/**
+ * The households of the account, each opening its page, and the
+ * invitations mailed to its address.
+ */
+function HouseholdList({ invitations }: { invitations: Data.Households.ReceivedInvitation[] }) {
+  const { households = [] } = usePage().props
   const router = useRouter()
-  const isCustomized = warnings.some(
-    (warning) => warning.custom.perishable !== null || warning.custom.shelfStable !== null
-  )
 
-  // The inputs are uncontrolled: a new key reloads their default values
-  // once the saved days come back, after a reset for instance.
   return (
-    <Form
-      key={warnings
-        .map((warning) => `${warning.custom.perishable}:${warning.custom.shelfStable}`)
-        .join('|')}
-      route="expiry_warnings.update"
-      routeParams={{ household: household.id }}
-      errorBag="expiryWarnings"
-      options={{ preserveScroll: true }}
-      className="space-y-6"
-    >
-      {({ errors, processing }) => (
-        <>
-          <div className="[--warning-columns:minmax(0,1fr)_5.5rem_5.5rem]">
-            <div className="grid gap-x-14 lg:grid-cols-2">
-              {['left', 'right'].map((side) => (
-                <div
-                  key={side}
-                  data-side={side}
-                  className="grid grid-cols-(--warning-columns) items-end gap-3 pb-1 text-center text-xs font-medium text-muted-foreground data-[side=right]:max-lg:hidden"
-                >
-                  <span className="sr-only">Catégorie</span>
-                  <span className="col-start-2">Se gâte</span>
-                  <span>Longue conservation</span>
-                </div>
-              ))}
-            </div>
-            <div className="gap-x-14 lg:columns-2">
-              {warnings.map((warning, index) => (
-                <div
-                  key={warning.category}
-                  className="grid min-h-12 break-inside-avoid grid-cols-(--warning-columns) items-center gap-3 border-t"
-                >
-                  <input
-                    type="hidden"
-                    name={`warnings[${index}][category]`}
-                    value={warning.category}
-                  />
-                  <span className="text-sm font-medium">{warning.categoryLabel}</span>
-                  <InputGroup>
-                    <InputGroupInput
-                      type="number"
-                      min={0}
-                      max={365}
-                      name={`warnings[${index}][perishable]`}
-                      defaultValue={warning.custom.perishable ?? ''}
-                      placeholder={String(warning.defaults.perishable)}
-                      aria-label={`${warning.categoryLabel}, produit qui se gâte, jours avant la date`}
-                      aria-invalid={Boolean(errors[`warnings.${index}.perishable`])}
-                      className="text-right tabular-nums"
-                    />
-                    <InputGroupAddon align="inline-end">j</InputGroupAddon>
-                  </InputGroup>
-                  <InputGroup>
-                    <InputGroupInput
-                      type="number"
-                      min={0}
-                      max={365}
-                      name={`warnings[${index}][shelfStable]`}
-                      defaultValue={warning.custom.shelfStable ?? ''}
-                      placeholder={String(warning.defaults.shelfStable)}
-                      aria-label={`${warning.categoryLabel}, longue conservation, jours avant la date`}
-                      aria-invalid={Boolean(errors[`warnings.${index}.shelfStable`])}
-                      className="text-right tabular-nums"
-                    />
-                    <InputGroupAddon align="inline-end">j</InputGroupAddon>
-                  </InputGroup>
-                </div>
-              ))}
-            </div>
-          </div>
-          {Object.keys(errors).length > 0 && (
-            <FieldError>Un délai est un nombre entier de jours, entre 0 et 365.</FieldError>
-          )}
-          <div className="flex flex-wrap gap-2">
-            <Button type="submit" disabled={processing}>
-              Enregistrer
-            </Button>
-            {isCustomized && (
-              <Button
-                type="button"
-                variant="outline"
-                disabled={processing}
-                onClick={() =>
-                  router.visit(
-                    { route: 'expiry_warnings.update', routeParams: { household: household.id } },
-                    { preserveScroll: true, data: { warnings: [] } }
-                  )
-                }
+    <>
+      <SettingsSection description="Chaque foyer a son garde-manger, sa liste de courses et ses recettes. Ouvre un foyer pour voir ses membres ou inviter quelqu'un.">
+        <ul className="space-y-2">
+          {households.map((household) => (
+            <li key={household.id}>
+              <Link
+                route="households.show"
+                routeParams={{ household: household.id }}
+                className="flex items-center gap-3 rounded-md bg-muted px-4 py-3 text-sm font-medium hover:bg-muted/70"
               >
-                Remettre par défaut
-              </Button>
-            )}
-          </div>
-        </>
+                <HouseIcon className="size-4 shrink-0 text-muted-foreground" />
+                <span className="min-w-0 flex-1 truncate">{household.name}</span>
+                {household.isOwn && (
+                  <span className="text-xs font-normal text-muted-foreground">Ton foyer</span>
+                )}
+                <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </SettingsSection>
+      {invitations.length > 0 && (
+        <SettingsSection title="Invitations reçues">
+          <ul className="space-y-2">
+            {invitations.map((invitation) => (
+              <li
+                key={invitation.id}
+                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-md bg-muted px-4 py-3"
+              >
+                <div className="min-w-0">
+                  <p className="text-sm font-medium">
+                    {invitation.inviterName} t'invite dans {invitation.householdName}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Valable jusqu'au {formatDate(invitation.expiresAt)}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      router.delete(
+                        {
+                          route: 'account.invitations.destroy',
+                          routeParams: { id: invitation.id },
+                        },
+                        { preserveScroll: true }
+                      )
+                    }
+                  >
+                    Refuser
+                  </Button>
+                  <Form route="account.invitations.accept" routeParams={{ id: invitation.id }}>
+                    {({ processing }) => (
+                      <Button type="submit" disabled={processing}>
+                        Rejoindre
+                      </Button>
+                    )}
+                  </Form>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </SettingsSection>
       )}
-    </Form>
+    </>
   )
 }
 
@@ -428,7 +349,7 @@ export default function ShowAccount({
   notifications,
   pushDevices,
   vapidPublicKey,
-  expiryWarnings,
+  invitations,
   mcpUrl,
   canSignInWithGoogle,
 }: PageProps) {
@@ -449,8 +370,12 @@ export default function ShowAccount({
         />
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-14">
           <div className="min-w-0 space-y-12">
-            <Group id="profile" title="Profil">
-              <Section>
+            <SettingsGroup id="households" title="Foyers">
+              <HouseholdList invitations={invitations} />
+            </SettingsGroup>
+
+            <SettingsGroup id="profile" title="Profil">
+              <SettingsSection>
                 <Form route="account.profile.update" errorBag="profile">
                   {({ errors, processing }) => (
                     <FieldGroup className="max-w-md">
@@ -472,9 +397,9 @@ export default function ShowAccount({
                     </FieldGroup>
                   )}
                 </Form>
-              </Section>
+              </SettingsSection>
 
-              <Section title="Adresse e-mail">
+              <SettingsSection title="Adresse e-mail">
                 <p className="mb-6 text-sm">
                   Adresse actuelle : <strong className="break-all">{account.email}</strong>
                 </p>
@@ -513,21 +438,21 @@ export default function ShowAccount({
                     </FieldGroup>
                   )}
                 </Form>
-              </Section>
+              </SettingsSection>
 
               {(canSignInWithGoogle || account.isGoogleLinked) && (
-                <Section title="Connexion Google">
+                <SettingsSection title="Connexion Google">
                   <p className="text-sm">
                     {account.isGoogleLinked
                       ? 'Ton compte est lié à Google : « Continuer avec Google » te connecte directement.'
                       : 'Pour lier ton compte, déconnecte-toi puis choisis « Continuer avec Google » avec un compte Google qui utilise la même adresse.'}
                   </p>
-                </Section>
+                </SettingsSection>
               )}
-            </Group>
+            </SettingsGroup>
 
-            <Group id="security" title="Sécurité">
-              <Section title="Mot de passe">
+            <SettingsGroup id="security" title="Sécurité">
+              <SettingsSection title="Mot de passe">
                 {!account.hasPassword && (
                   <p className="mb-6 text-sm text-muted-foreground">
                     Ton compte n'a pas encore de mot de passe. Définis-en un pour pouvoir aussi te
@@ -591,11 +516,11 @@ export default function ShowAccount({
                     </FieldGroup>
                   )}
                 </Form>
-              </Section>
-            </Group>
+              </SettingsSection>
+            </SettingsGroup>
 
-            <Group id="notifications" title="Notifications">
-              <Section
+            <SettingsGroup id="notifications" title="Notifications">
+              <SettingsSection
                 title="Canaux"
                 description="Le point du matin, envoyé à 8 h, liste les produits proches de leur date. Les alertes de sécurité signalent toute modification sensible du compte. Quand tu lances une recette, tes autres appareils te proposent de la suivre."
               >
@@ -604,18 +529,11 @@ export default function ShowAccount({
                   pushDevices={pushDevices}
                   vapidPublicKey={vapidPublicKey}
                 />
-              </Section>
+              </SettingsSection>
+            </SettingsGroup>
 
-              <Section
-                title="Alertes de péremption"
-                description="Nombre de jours avant la date à partir duquel un produit est signalé. « Se gâte » s'applique aux produits frais et aux DLC, « Longue conservation » aux DDM des produits qui se gardent."
-              >
-                <ExpiryWarningSettings warnings={expiryWarnings} />
-              </Section>
-            </Group>
-
-            <Group id="assistants" title="Assistants">
-              <Section title="Accès MCP">
+            <SettingsGroup id="assistants" title="Assistants">
+              <SettingsSection title="Accès MCP">
                 <div className="space-y-8">
                   <ConnectorGuide mcpUrl={mcpUrl} embedded />
 
@@ -647,11 +565,11 @@ export default function ShowAccount({
                     </div>
                   )}
                 </div>
-              </Section>
-            </Group>
+              </SettingsSection>
+            </SettingsGroup>
 
-            <Group id="delete-account" title="Supprimer le compte" destructive>
-              <Section description="Le compte, son inventaire, sa liste de courses et ses recettes sont effacés immédiatement.">
+            <SettingsGroup id="delete-account" title="Supprimer le compte" destructive>
+              <SettingsSection description="Le compte, son inventaire, sa liste de courses et ses recettes sont effacés immédiatement.">
                 <Form route="account.destroy" errorBag="delete">
                   {({ errors, processing }) => (
                     <FieldGroup className="max-w-md">
@@ -695,30 +613,20 @@ export default function ShowAccount({
                     </FieldGroup>
                   )}
                 </Form>
-              </Section>
-            </Group>
+              </SettingsSection>
+            </SettingsGroup>
           </div>
 
-          <nav aria-label="Sommaire" className="hidden lg:block">
-            <ul className="sticky top-6 space-y-1 border-l text-sm">
-              {[
-                ['profile', 'Profil'],
-                ['security', 'Sécurité'],
-                ['notifications', 'Notifications'],
-                ['assistants', 'Assistants'],
-                ['delete-account', 'Supprimer le compte'],
-              ].map(([id, title]) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    className="-ml-px block border-l border-transparent py-1 pl-4 text-muted-foreground hover:border-foreground hover:text-foreground"
-                  >
-                    {title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <SettingsContents
+            entries={[
+              ['households', 'Foyers'],
+              ['profile', 'Profil'],
+              ['security', 'Sécurité'],
+              ['notifications', 'Notifications'],
+              ['assistants', 'Assistants'],
+              ['delete-account', 'Supprimer le compte'],
+            ]}
+          />
         </div>
       </Page>
     </>

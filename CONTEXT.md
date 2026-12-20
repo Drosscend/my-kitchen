@@ -24,7 +24,9 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Member**: a user who belongs to a household. A person may belong to several.
 
-**Creator**: the member who created a household, who manages it and is never removed from it. A household whose creator deleted their account has none.
+**Creator**: the member who created a household, who manages it and is never removed from it: its name, its invitations and its warning days. A household whose creator deleted their account has none, and nobody manages it.
+
+**Invitation**: a link its creator makes to join a household, open seven days to whoever holds it, mailed to an address or handed out. One mailed also waits on the account page of its address, until that address joins or declines it. Joining needs a confirmed address.
 
 ## Inventory
 

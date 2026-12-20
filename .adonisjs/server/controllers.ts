@@ -13,7 +13,15 @@ export const controllers = {
     UpdateCookingSessionState: () => import('#app/cooking/controllers/update_cooking_session_state_controller'),
   },
   households: {
+    CancelInvitation: () => import('#app/households/controllers/cancel_invitation_controller'),
+    CreateInvitationLink: () => import('#app/households/controllers/create_invitation_link_controller'),
+    DeclineInvitation: () => import('#app/households/controllers/decline_invitation_controller'),
+    Household: () => import('#app/households/controllers/household_controller'),
+    Invitation: () => import('#app/households/controllers/invitation_controller'),
+    InviteByEmail: () => import('#app/households/controllers/invite_by_email_controller'),
+    JoinHousehold: () => import('#app/households/controllers/join_household_controller'),
     OpenSection: () => import('#app/households/controllers/open_section_controller'),
+    RenameHousehold: () => import('#app/households/controllers/rename_household_controller'),
   },
   identity: {
     Account: () => import('#app/identity/controllers/account_controller'),

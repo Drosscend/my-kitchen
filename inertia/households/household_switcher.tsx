@@ -5,8 +5,8 @@ import { client } from '~/client'
 import { CatalogSelect } from '~/inventory/catalog_select'
 
 /**
- * Opens the section on screen in another household. Shown only to a
- * member of several households.
+ * Opens the section on screen, or the page of the household, in another
+ * household. Shown only to a member of several households.
  */
 export function HouseholdSwitcher() {
   const { url, props } = usePage()
@@ -17,6 +17,8 @@ export function HouseholdSwitcher() {
     return null
   }
 
+  const isOnHouseholdPage =
+    url.split('?')[0] === client.urlFor('households.show', { household: household.id })
   const section = (['shopping', 'recipes'] as const).find((candidate) =>
     url.startsWith(client.urlFor(`${candidate}.index`, { household: household.id }))
   )
@@ -30,7 +32,11 @@ export function HouseholdSwitcher() {
       triggerClassName="max-w-48 min-w-0"
       onValueChange={(id) =>
         router.visit({
-          route: section ? `${section}.index` : 'inventory.index',
+          route: isOnHouseholdPage
+            ? 'households.show'
+            : section
+              ? `${section}.index`
+              : 'inventory.index',
           routeParams: { household: id },
         })
       }

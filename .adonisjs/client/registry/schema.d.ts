@@ -8,19 +8,6 @@ import type { routes } from './index.ts'
 export type ParamValue = string | number | bigint | boolean
 
 export interface Registry {
-  'households.section': {
-    methods: ["GET","HEAD"]
-    pattern: '/:section'
-    types: {
-      body: {}
-      paramsTuple: [ParamValue]
-      params: { section: ParamValue }
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/open_section_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/open_section_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/open_section_controller').default['execute']>>>
-    }
-  }
   'inventory.index': {
     methods: ["GET","HEAD"]
     pattern: '/households/:household/inventory'
@@ -864,6 +851,136 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/revoke_oauth_connection_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/revoke_oauth_connection_controller').default['execute']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/revoke_oauth_connection_controller').default['execute']>>>
+    }
+  }
+  'households.section': {
+    methods: ["GET","HEAD"]
+    pattern: '/:section'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { section: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/open_section_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/open_section_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/open_section_controller').default['execute']>>>
+    }
+  }
+  'households.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/households/:household'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/household_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/household_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/household_controller').default['render']>>>
+    }
+  }
+  'households.update': {
+    methods: ["PUT"]
+    pattern: '/households/:household'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/households/controllers/rename_household_controller').default)['validator']>>
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/households/controllers/rename_household_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/rename_household_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/rename_household_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/rename_household_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'households.invitations.store': {
+    methods: ["POST"]
+    pattern: '/households/:household/invitations'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/households/controllers/invite_by_email_controller').default)['validator']>>
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/households/controllers/invite_by_email_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/invite_by_email_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/invite_by_email_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/invite_by_email_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'households.invitation_links.store': {
+    methods: ["POST"]
+    pattern: '/households/:household/invitation-links'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/create_invitation_link_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/create_invitation_link_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/create_invitation_link_controller').default['execute']>>>
+    }
+  }
+  'households.invitations.destroy': {
+    methods: ["DELETE"]
+    pattern: '/households/:household/invitations/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/cancel_invitation_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/cancel_invitation_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/cancel_invitation_controller').default['execute']>>>
+    }
+  }
+  'invitations.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/invitations/:token'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { token: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/invitation_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/invitation_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/invitation_controller').default['render']>>>
+    }
+  }
+  'invitations.accept': {
+    methods: ["POST"]
+    pattern: '/invitations/:token'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { token: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/join_household_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/join_household_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/join_household_controller').default['execute']>>>
+    }
+  }
+  'account.invitations.accept': {
+    methods: ["POST"]
+    pattern: '/account/invitations/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/join_household_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/join_household_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/join_household_controller').default['execute']>>>
+    }
+  }
+  'account.invitations.destroy': {
+    methods: ["DELETE"]
+    pattern: '/account/invitations/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/decline_invitation_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/decline_invitation_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/decline_invitation_controller').default['execute']>>>
     }
   }
   'cooking.start': {
