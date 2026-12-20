@@ -183,7 +183,7 @@ export interface Users {
   email_verified_at: Timestamp | null;
   google_id: string | null;
   id: string;
-  name: string | null;
+  name: string;
   password: string | null;
   updated_at: Timestamp | null;
 }

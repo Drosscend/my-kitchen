@@ -3,7 +3,7 @@ import { TransactionManager } from '#shared/services/transaction_manager'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
 export interface AccountDetails {
-  name: string | null
+  name: string
   email: string
   /**
    * False for an account created through Google that never set one.

@@ -4,7 +4,7 @@ import hash from '@adonisjs/core/services/hash'
 import { err } from '#core/result'
 import { EmailAddress, type InvalidEmailAddressError } from '#identity/domain/email_address'
 import { validatePassword, type InvalidPasswordError } from '#identity/domain/password'
-import { normalizeName } from '#identity/domain/user'
+import { validateFirstName, type InvalidFirstNameError } from '#identity/domain/user'
 import { UserIdentifier } from '#identity/domain/user_identifier'
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
@@ -12,7 +12,7 @@ import type { Result } from '#core/result'
 import type { User } from '#identity/domain/user'
 
 export interface RegisterUserParams {
-  name: string | null
+  name: string
   email: string
   password: string
   /**
@@ -25,6 +25,7 @@ export type RegisterUserError =
   | EmailAlreadyTakenError
   | InvalidEmailAddressError
   | InvalidPasswordError
+  | InvalidFirstNameError
 export type RegisterUserResult = Result<User, RegisterUserError>
 
 @inject()
@@ -35,6 +36,12 @@ export class RegisterUser {
   ) {}
 
   async execute(params: RegisterUserParams): Promise<RegisterUserResult> {
+    const name = validateFirstName(params.name)
+
+    if (!name.ok) {
+      return err(name.error)
+    }
+
     const email = EmailAddress.create(params.email)
 
     if (!email.ok) {
@@ -52,7 +59,7 @@ export class RegisterUser {
     return this.transactions.run(async () => {
       const created = await this.users.createUser({
         id: UserIdentifier.generate(),
-        name: normalizeName(params.name),
+        name: name.value,
         email: email.value,
         passwordHash,
         googleId: null,

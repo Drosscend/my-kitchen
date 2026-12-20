@@ -34,6 +34,18 @@ test.group('Registration', (group) => {
     message.assertTextIncludes('/verify-email/')
   })
 
+  test('refuses a signup without a first name', async ({ client, assert }) => {
+    const response = await client
+      .post('/signup')
+      .withCsrfToken()
+      .header('referer', '/signup')
+      .form({ ...SIGNUP_FORM, name: '  ' })
+      .redirects(0)
+
+    assertRedirectedTo(response, '/signup')
+    assert.isUndefined(await storedUser('ada@example.com'))
+  })
+
   test('refuses an address already taken', async ({ client }) => {
     await createUser('ada@example.com')
 

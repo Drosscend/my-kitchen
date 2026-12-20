@@ -10,7 +10,7 @@ import type { UserRepository } from '#identity/repositories/user_repository'
 
 interface CreateUserPayload {
   id: UserIdentifier
-  name: string | null
+  name: string
   email: EmailAddress
   passwordHash: string | null
   googleId: string | null

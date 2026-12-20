@@ -4,7 +4,7 @@ import { appUrl } from '#config/app'
 export default class EmailVerificationMail extends BaseMail {
   constructor(
     private readonly recipient: string,
-    private readonly name: string | null,
+    private readonly name: string,
     private readonly url: string
   ) {
     super()
@@ -25,7 +25,7 @@ export default class EmailVerificationMail extends BaseMail {
       })
       .text(
         [
-          `Bonjour ${this.name ?? ''}`.trim() + ',',
+          `Bonjour ${this.name},`,
           '',
           'Pour confirmer ton adresse e-mail sur Mon Garde-Manger, ouvre ce lien :',
           this.url,
