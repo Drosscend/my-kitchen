@@ -57,7 +57,7 @@ export class SendExpiryDigests {
 
     for (const recipient of await this.recipients.execute()) {
       const notified = await this.notices.findForUser(recipient.userId)
-      const pantry = await this.inventory.execute(recipient.userId)
+      const pantry = await this.inventory.execute(recipient.householdId)
       const alerts = pantry
         .flatMap(expiryAlerts)
         .filter((alert) => notified.get(alert.batchId) !== noticeKey(alert))

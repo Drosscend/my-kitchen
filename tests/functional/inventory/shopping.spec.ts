@@ -4,6 +4,7 @@ import { sql } from 'kysely'
 import { AddIngredient } from '#inventory/actions/add_ingredient'
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items'
 import { db } from '#shared/services/db'
+import { ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { addRecipe, BREAD } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
@@ -15,7 +16,7 @@ import type { NewShoppingItem } from '#inventory/domain/shopping_item'
 async function addMilk(user: User, quantity = 2) {
   const addIngredient = await app.container.make(AddIngredient)
   const result = await addIngredient.execute({
-    userId: user.getIdentifier(),
+    householdId: await ownHousehold(user),
     name: 'Lait',
     quantity,
     unit: 'L',
@@ -33,7 +34,7 @@ async function addMilk(user: User, quantity = 2) {
 
 async function listItems(user: User, items: NewShoppingItem[]) {
   const addShoppingItems = await app.container.make(AddShoppingItems)
-  const result = await addShoppingItems.execute({ userId: user.getIdentifier(), items })
+  const result = await addShoppingItems.execute({ householdId: await ownHousehold(user), items })
 
   if (!result.ok) {
     throw new Error('Cannot list the test items')
@@ -42,16 +43,16 @@ async function listItems(user: User, items: NewShoppingItem[]) {
   return result.value.added
 }
 
-function storedItems(user: User) {
+async function storedItems(user: User) {
   return db
     .selectFrom('shopping_items')
     .select(['id', 'ingredient_id', 'name', 'quantity', 'unit', 'category', 'state', 'in_basket'])
-    .where('user_id', '=', user.id)
+    .where('household_id', '=', (await ownHousehold(user)).toString())
     .orderBy('created_at')
     .execute()
 }
 
-function storedStock(user: User) {
+async function storedStock(user: User) {
   return db
     .selectFrom('ingredients')
     .innerJoin('ingredient_batches', 'ingredient_batches.ingredient_id', 'ingredients.id')
@@ -61,7 +62,7 @@ function storedStock(user: User) {
       'ingredient_batches.quantity',
       sql<string | null>`expires_on::text`.as('expiresOn'),
     ])
-    .where('ingredients.user_id', '=', user.id)
+    .where('ingredients.household_id', '=', (await ownHousehold(user)).toString())
     .orderBy('ingredients.name')
     .orderBy(sql`expires_on asc nulls last`)
     .execute()

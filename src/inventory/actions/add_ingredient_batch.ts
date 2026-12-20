@@ -9,10 +9,10 @@ import {
 } from '#inventory/domain/ingredient'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 export interface AddIngredientBatchParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   id: string
   batch: BatchInput
 }
@@ -34,7 +34,7 @@ export class AddIngredientBatch {
       return err(batch.error)
     }
 
-    const ingredient = await this.ingredients.findForUser(params.userId, params.id)
+    const ingredient = await this.ingredients.findInHousehold(params.householdId, params.id)
 
     if (!ingredient) {
       return err({ type: 'ingredient_not_found' })

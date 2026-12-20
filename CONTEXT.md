@@ -1,6 +1,6 @@
 # Glossary
 
-The words of the domain, as the code and the interface use them. Recipes belong to a household; everything else still belongs to one user, who has a household of their own, and moves to the households step by step ([ADR 0016](docs/adr/0016-households-own-the-data.md)).
+The words of the domain, as the code and the interface use them. The pantry, the shopping list, the warning days and the recipes belong to a household; the cooking sessions still belong to one user, who has a household of their own, and move to the households in a later step ([ADR 0016](docs/adr/0016-households-own-the-data.md)).
 
 ## Identity
 
@@ -16,7 +16,7 @@ The words of the domain, as the code and the interface use them. Recipes belong 
 
 **Household** ("Foyer"): the people who share a kitchen, with its pantry, shopping list and recipes. Every account has one of its own from its sign-up, named after its first name.
 
-**Own household**: the one an account opened at sign-up, which the recipe pages and the assistant work on until the address carries the household.
+**Own household**: the one an account opened at sign-up, which the pages and the assistant work on until the address carries the household.
 
 **Member**: a user who belongs to a household. A person may belong to several.
 
@@ -36,7 +36,7 @@ The words of the domain, as the code and the interface use them. Recipes belong 
 
 **Expiring soon**: a batch whose date is past or falls within the warning days of its category. A past best before date reads "to check". An ingredient takes the status of its most urgent batch; freezing suspends expiry.
 
-**Warning days**: how many days before its date a batch is expiring soon, set per category, for perishable batches and for the others. The user may override them ("Alertes de péremption").
+**Warning days**: how many days before its date a batch is expiring soon, set per category, for perishable batches and for the others. The creator of a household may override them for it ("Alertes de péremption").
 
 **Perishable**: a fresh ingredient of a category that spoils. A frozen or dry ingredient never is.
 
@@ -80,9 +80,9 @@ Part of the inventory capability.
 
 ## Notifications
 
-**Expiry digest** ("Point du matin"): the morning mail and push listing the batches that became expiring soon, expired or to check since the previous one.
+**Expiry digest** ("Point du matin"): the morning mail and push listing the batches of a user's own household that became expiring soon, expired or to check since the previous one.
 
-**Expiry notice**: the memory that a batch was notified with a given status and date.
+**Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once.
 
 **Notification settings**: the channels, mail and push, a user chose for each alert. Security mails cannot be turned off.
 

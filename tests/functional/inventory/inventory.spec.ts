@@ -3,6 +3,7 @@ import { sql } from 'kysely'
 import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog'
 import { db } from '#shared/services/db'
 import { inDays } from '#tests/helpers/dates'
+import { ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
@@ -37,7 +38,7 @@ async function storedIngredients(user: User) {
       'category',
       'state',
     ])
-    .where('user_id', '=', user.id)
+    .where('household_id', '=', (await ownHousehold(user)).toString())
     .orderBy('name')
     .execute()
 }

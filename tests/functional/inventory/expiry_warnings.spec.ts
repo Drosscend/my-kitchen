@@ -1,6 +1,7 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
 import { inDays } from '#tests/helpers/dates'
+import { ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
@@ -10,7 +11,7 @@ async function storedWarnings(user: User) {
   return db
     .selectFrom('expiry_warnings')
     .select(['category', 'perishable_days', 'shelf_stable_days'])
-    .where('user_id', '=', user.id)
+    .where('household_id', '=', (await ownHousehold(user)).toString())
     .execute()
 }
 

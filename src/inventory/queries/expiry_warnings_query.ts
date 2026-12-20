@@ -6,7 +6,7 @@ import {
 } from '#inventory/domain/catalog'
 import { warningDaysFor, type CustomWarningDays, type WarningDays } from '#inventory/domain/expiry'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 export interface ExpiryWarningView {
   category: IngredientCategory
@@ -20,12 +20,12 @@ export interface ExpiryWarningView {
 export class ExpiryWarningsQuery {
   constructor(private readonly transactions: TransactionManager) {}
 
-  async execute(userId: UserIdentifier): Promise<ExpiryWarningView[]> {
+  async execute(householdId: HouseholdIdentifier): Promise<ExpiryWarningView[]> {
     const records = await this.transactions
       .currentDatabase()
       .selectFrom('expiry_warnings')
       .select(['category', 'perishable_days', 'shelf_stable_days'])
-      .where('user_id', '=', userId.toString())
+      .where('household_id', '=', householdId.toString())
       .execute()
     const byCategory = new Map(records.map((record) => [record.category, record]))
 

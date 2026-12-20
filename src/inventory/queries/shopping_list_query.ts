@@ -3,7 +3,7 @@ import { AISLE_VALUES, AISLES, aisleOf, type Aisle } from '#inventory/domain/ais
 import { parseCatalogValues } from '#inventory/domain/catalog'
 import { isHouseholdProduct } from '#inventory/domain/common_products'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog'
 
 export interface ShoppingItemView {
@@ -25,13 +25,13 @@ export interface ShoppingItemView {
 }
 
 /**
- * The shopping list of one user, basket included, aisle after aisle.
+ * The shopping list of one household, basket included, aisle after aisle.
  */
 @inject()
 export class ShoppingListQuery {
   constructor(private readonly transactions: TransactionManager) {}
 
-  async execute(userId: UserIdentifier): Promise<ShoppingItemView[]> {
+  async execute(householdId: HouseholdIdentifier): Promise<ShoppingItemView[]> {
     const records = await this.transactions
       .currentDatabase()
       .selectFrom('shopping_items')
@@ -51,7 +51,7 @@ export class ShoppingListQuery {
           .whereRef('ingredient_batches.ingredient_id', '=', 'shopping_items.ingredient_id')
           .as('stock'),
       ])
-      .where('shopping_items.user_id', '=', userId.toString())
+      .where('shopping_items.household_id', '=', householdId.toString())
       .orderBy('shopping_items.created_at')
       .execute()
 

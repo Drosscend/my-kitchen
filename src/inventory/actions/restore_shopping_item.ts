@@ -11,10 +11,10 @@ import {
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query'
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 export interface RestoreShoppingItemParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   item: RemovedShoppingItem
 }
 
@@ -28,7 +28,7 @@ export type RestoreShoppingItemResult = Result<RestoredShoppingItem, RestoreShop
 
 /**
  * Puts back an item taken off the list. The link to an ingredient holds only
- * for one of the user's own. An item listed again in the meantime stays as
+ * for one of the household's own. An item listed again in the meantime stays as
  * it is, so that undoing twice adds nothing.
  */
 @inject()
@@ -53,14 +53,14 @@ export class RestoreShoppingItem {
     }
 
     return this.transactions.run(async () => {
-      const products = await this.pantryProducts.execute(params.userId)
+      const products = await this.pantryProducts.execute(params.householdId)
       const product = products.find(({ id }) => id === params.item.ingredientId)
       const item = ShoppingItem.restored(
-        params.userId,
+        params.householdId,
         { ...params.item, name: name.value, quantity: quantity.value },
         product
       )
-      const listed = await this.shoppingItems.listForUser(params.userId)
+      const listed = await this.shoppingItems.listForHousehold(params.householdId)
       const twin =
         listed.find((other) => product !== undefined && other.ingredientId === product.id) ??
         findProduct(listed, item.name, item.state)

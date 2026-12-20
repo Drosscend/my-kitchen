@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
 import { parseCatalogValues } from '#inventory/domain/catalog'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { PantryProduct } from '#inventory/domain/pantry_product'
 
 /**
@@ -12,7 +12,7 @@ import type { PantryProduct } from '#inventory/domain/pantry_product'
 export class PantryProductsQuery {
   constructor(private readonly transactions: TransactionManager) {}
 
-  async execute(userId: UserIdentifier): Promise<PantryProduct[]> {
+  async execute(householdId: HouseholdIdentifier): Promise<PantryProduct[]> {
     const records = await this.transactions
       .currentDatabase()
       .selectFrom('ingredients')
@@ -27,7 +27,7 @@ export class PantryProductsQuery {
         'ingredients.last_batch_quantity',
         fn.coalesce(fn.sum<number>('ingredient_batches.quantity'), val(0)).as('quantity'),
       ])
-      .where('ingredients.user_id', '=', userId.toString())
+      .where('ingredients.household_id', '=', householdId.toString())
       .groupBy('ingredients.id')
       .orderBy('ingredients.name')
       .execute()

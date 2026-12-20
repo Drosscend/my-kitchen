@@ -12,10 +12,10 @@ export default class AdjustIngredientQuantityController {
 
   constructor(private readonly adjustIngredientQuantity: AdjustIngredientQuantity) {}
 
-  async execute({ request, response, auth, session, params }: HttpContext) {
+  async execute({ request, response, householdId, session, params }: HttpContext) {
     const { delta } = await request.validateUsing(AdjustIngredientQuantityController.validator)
     const result = await this.adjustIngredientQuantity.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       id: params.id,
       delta,
     })

@@ -9,7 +9,7 @@ import {
 } from '#inventory/domain/ingredient'
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { ExpiryKind } from '#inventory/domain/catalog'
 import type {
   InvalidShoppingItemError,
@@ -28,7 +28,7 @@ export interface Purchase extends Pick<ShoppingItemChanges, 'quantity' | 'unit' 
 }
 
 export interface StorePurchasesParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   purchases: Purchase[]
   /**
    * The items of the basket left behind, which leave the list too.
@@ -64,7 +64,7 @@ export class StorePurchases {
   ) {}
 
   async execute(params: StorePurchasesParams): Promise<StorePurchasesResult> {
-    const listed = await this.shoppingItems.listForUser(params.userId)
+    const listed = await this.shoppingItems.listForHousehold(params.householdId)
     const purchases: { item: ShoppingItem; purchase: Purchase }[] = []
 
     for (const purchase of params.purchases) {
@@ -100,7 +100,7 @@ export class StorePurchases {
         stored.push(await this.#store(item, purchase))
       }
 
-      await this.shoppingItems.delete(params.userId, [
+      await this.shoppingItems.delete(params.householdId, [
         ...purchases.map(({ item }) => item.id),
         ...params.discarded,
       ])
@@ -115,12 +115,12 @@ export class StorePurchases {
   async #store(item: ShoppingItem, { expiresOn, expiryKind }: Purchase) {
     const result = item.ingredientId
       ? await this.addIngredientBatch.execute({
-          userId: item.userId,
+          householdId: item.householdId,
           id: item.ingredientId,
           batch: { quantity: item.quantity, expiresOn, expiryKind },
         })
       : await this.addIngredient.execute({
-          userId: item.userId,
+          householdId: item.householdId,
           name: item.name,
           quantity: item.quantity,
           unit: item.unit,

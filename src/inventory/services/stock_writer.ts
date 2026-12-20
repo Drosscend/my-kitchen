@@ -34,13 +34,13 @@ export class StockWriter {
         return { ingredient: after, listed: null }
       }
 
-      const listed = await this.shoppingItems.listForUser(after.userId)
+      const listed = await this.shoppingItems.listForHousehold(after.householdId)
 
       if (findProduct(listed, after.name, after.state)) {
         return { ingredient: after, listed: null }
       }
 
-      const item = ShoppingItem.forProduct(after.userId, after)
+      const item = ShoppingItem.forProduct(after.householdId, after)
       const added = await this.shoppingItems.insertUnlessListed(item)
       return { ingredient: after, listed: added ? item : null }
     })

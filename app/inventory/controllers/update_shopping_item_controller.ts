@@ -17,10 +17,10 @@ export default class UpdateShoppingItemController {
 
   constructor(private readonly updateShoppingItem: UpdateShoppingItem) {}
 
-  async execute({ request, response, auth, session, params }: HttpContext) {
+  async execute({ request, response, householdId, session, params }: HttpContext) {
     const changes = await request.validateUsing(UpdateShoppingItemController.validator)
     const result = await this.updateShoppingItem.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       id: params.id,
       changes,
     })

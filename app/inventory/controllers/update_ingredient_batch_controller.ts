@@ -14,10 +14,10 @@ export default class UpdateIngredientBatchController {
 
   constructor(private readonly updateIngredientBatch: UpdateIngredientBatch) {}
 
-  async execute({ request, response, auth, session, params }: HttpContext) {
+  async execute({ request, response, householdId, session, params }: HttpContext) {
     const changes = await request.validateUsing(UpdateIngredientBatchController.validator)
     const result = await this.updateIngredientBatch.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       id: params.id,
       batchId: params.batchId,
       changes,

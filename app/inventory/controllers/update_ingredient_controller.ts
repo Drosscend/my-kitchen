@@ -18,10 +18,10 @@ export default class UpdateIngredientController {
 
   constructor(private readonly updateIngredient: UpdateIngredient) {}
 
-  async execute({ request, response, auth, session, params }: HttpContext) {
+  async execute({ request, response, householdId, session, params }: HttpContext) {
     const changes = await request.validateUsing(UpdateIngredientController.validator)
     const result = await this.updateIngredient.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       id: params.id,
       changes,
     })

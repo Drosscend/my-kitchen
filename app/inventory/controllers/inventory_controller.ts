@@ -15,8 +15,8 @@ export default class InventoryController {
    * The browser writes the `pantry-welcome` cookie, in plain text, once the
    * welcome dialog is closed.
    */
-  async render({ auth, inertia, request }: HttpContext) {
-    const ingredients = await this.inventory.execute(auth.getUserOrFail().getIdentifier())
+  async render({ householdId, inertia, request }: HttpContext) {
+    const ingredients = await this.inventory.execute(householdId)
 
     return inertia.render('inventory/index', {
       ingredients: IngredientTransformer.transform(ingredients),

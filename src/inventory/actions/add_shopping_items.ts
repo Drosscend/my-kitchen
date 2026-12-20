@@ -11,10 +11,10 @@ import {
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query'
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 export interface AddShoppingItemsParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   items: NewShoppingItem[]
 }
 
@@ -54,8 +54,8 @@ export class AddShoppingItems {
     }
 
     return this.transactions.run(async () => {
-      const products = await this.pantryProducts.execute(params.userId)
-      const listed = await this.shoppingItems.listForUser(params.userId)
+      const products = await this.pantryProducts.execute(params.householdId)
+      const listed = await this.shoppingItems.listForHousehold(params.householdId)
       const added: ShoppingItem[] = []
       const alreadyListed: ShoppingItem[] = []
 
@@ -73,8 +73,8 @@ export class AddShoppingItems {
         }
 
         const item = product
-          ? ShoppingItem.forProduct(params.userId, product, input.amount)
-          : ShoppingItem.unlinked(params.userId, input)
+          ? ShoppingItem.forProduct(params.householdId, product, input.amount)
+          : ShoppingItem.unlinked(params.householdId, input)
         await this.shoppingItems.insertUnlessListed(item)
         listed.push(item)
         added.push(item)

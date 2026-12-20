@@ -20,10 +20,10 @@ export default class RestoreShoppingItemController {
 
   constructor(private readonly restoreShoppingItem: RestoreShoppingItem) {}
 
-  async execute({ request, response, auth, session }: HttpContext) {
+  async execute({ request, response, householdId, session }: HttpContext) {
     const item = await request.validateUsing(RestoreShoppingItemController.validator)
     const result = await this.restoreShoppingItem.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       item,
     })
 

@@ -25,7 +25,7 @@ function expiresOn({ inDays }: SeedBatch, from: string) {
 export default class DbSeed extends BaseCommand {
   static commandName = 'db:seed'
   static description =
-    'Replace the pantry and shopping list of a user, and the recipes of their household, with sample data'
+    'Replace the pantry, shopping list and recipes of the own household of a user with sample data'
   static options: CommandOptions = { startApp: true }
 
   @flags.string({ description: 'Email of the user to fill' })
@@ -57,11 +57,13 @@ export default class DbSeed extends BaseCommand {
       return
     }
 
-    const userId = user.getIdentifier()
     const ownHousehold = await this.app.container.make(OwnHouseholdQuery)
-    const householdId = await ownHousehold.execute(userId)
-    await db.deleteFrom('shopping_items').where('user_id', '=', userId.toString()).execute()
-    await db.deleteFrom('ingredients').where('user_id', '=', userId.toString()).execute()
+    const householdId = await ownHousehold.execute(user.getIdentifier())
+    await db
+      .deleteFrom('shopping_items')
+      .where('household_id', '=', householdId.toString())
+      .execute()
+    await db.deleteFrom('ingredients').where('household_id', '=', householdId.toString()).execute()
     await db.deleteFrom('recipes').where('household_id', '=', householdId.toString()).execute()
 
     const addIngredient = await this.app.container.make(AddIngredient)
@@ -73,7 +75,7 @@ export default class DbSeed extends BaseCommand {
     for (const { batches, ...ingredient } of SEED_INGREDIENTS) {
       const [first, ...others] = batches
       const added = await addIngredient.execute({
-        userId,
+        householdId,
         ...ingredient,
         quantity: first?.quantity ?? 0,
         expiresOn: first ? expiresOn(first, from) : null,
@@ -85,7 +87,7 @@ export default class DbSeed extends BaseCommand {
 
       for (const batch of others) {
         const batched = await addBatch.execute({
-          userId,
+          householdId,
           id: added.value.id,
           batch: { quantity: batch.quantity, expiresOn: expiresOn(batch, from) },
         })
@@ -96,7 +98,7 @@ export default class DbSeed extends BaseCommand {
       }
     }
 
-    const listed = await addShoppingItems.execute({ userId, items: SEED_SHOPPING_ITEMS })
+    const listed = await addShoppingItems.execute({ householdId, items: SEED_SHOPPING_ITEMS })
 
     if (!listed.ok) {
       throw new Error('Invalid seed shopping list')

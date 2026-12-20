@@ -13,7 +13,7 @@ import { findProduct } from '#inventory/domain/pantry_product'
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type {
   ExpiryKind,
   IngredientCategory,
@@ -22,7 +22,7 @@ import type {
 } from '#inventory/domain/catalog'
 
 export interface AddIngredientParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   name: string
   quantity: number
   unit: IngredientUnit
@@ -79,12 +79,12 @@ export class AddIngredient {
 
     const state = params.state ?? defaultState(params.category)
     const now = new Date()
-    const known = await this.#findKnown(params.userId, params.unit, state, name.value)
+    const known = await this.#findKnown(params.householdId, params.unit, state, name.value)
     const ingredient =
       known ??
       Ingredient.create({
         id: IngredientIdentifier.generate(),
-        userId: params.userId,
+        householdId: params.householdId,
         name: name.value,
         unit: params.unit,
         category: params.category,
@@ -110,17 +110,17 @@ export class AddIngredient {
   }
 
   async #findKnown(
-    userId: UserIdentifier,
+    householdId: HouseholdIdentifier,
     unit: IngredientUnit,
     state: IngredientState,
     name: string
   ) {
-    const products = await this.pantryProducts.execute(userId)
+    const products = await this.pantryProducts.execute(householdId)
     const product = findProduct(
       products.filter((candidate) => convertQuantity(1, unit, candidate.unit) !== null),
       name,
       state
     )
-    return product ? this.ingredients.findForUser(userId, product.id) : null
+    return product ? this.ingredients.findInHousehold(householdId, product.id) : null
   }
 }

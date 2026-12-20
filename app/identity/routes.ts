@@ -67,7 +67,10 @@ router
 
 router
   .group(() => {
-    router.get('account', [AccountController, 'render']).as('account.show')
+    router
+      .get('account', [AccountController, 'render'])
+      .as('account.show')
+      .use(middleware.household())
     router
       .post('account/profile', [UpdateProfileController, 'execute'])
       .as('account.profile.update')

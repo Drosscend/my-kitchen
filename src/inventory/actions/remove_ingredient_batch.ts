@@ -2,11 +2,11 @@ import { inject } from '@adonisjs/core'
 import { err, ok, type Result } from '#core/result'
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository'
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { BatchNotFoundError, IngredientNotFoundError } from '#inventory/domain/ingredient'
 
 export interface RemoveIngredientBatchParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   id: string
   batchId: string
 }
@@ -22,7 +22,7 @@ export class RemoveIngredientBatch {
   ) {}
 
   async execute(params: RemoveIngredientBatchParams): Promise<RemoveIngredientBatchResult> {
-    const ingredient = await this.ingredients.findForUser(params.userId, params.id)
+    const ingredient = await this.ingredients.findInHousehold(params.householdId, params.id)
 
     if (!ingredient) {
       return err({ type: 'ingredient_not_found' })

@@ -4,8 +4,11 @@ import { CreateHousehold } from '#households/actions/create_household'
 import { HouseholdRepository } from '#households/repositories/household_repository'
 import { DeleteAccount } from '#identity/actions/delete_account'
 import { RegisterUser } from '#identity/actions/register_user'
+import { AddShoppingItems } from '#inventory/actions/add_shopping_items'
+import { UpdateExpiryWarnings } from '#inventory/actions/update_expiry_warnings'
 import { db } from '#shared/services/db'
 import { TransactionManager } from '#shared/services/transaction_manager'
+import { ownHousehold } from '#tests/helpers/households'
 import { addRecipe, BREAD } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
 import { createGoogleUser, createUser, TEST_PASSWORD } from '#tests/helpers/users'
@@ -118,11 +121,21 @@ test.group('Households', (group) => {
     assert.lengthOf(await storedHouseholds(), 0)
   })
 
-  test('keeps the recipes of a household while it has members', async ({ assert }) => {
+  test('keeps the kitchen of a household while it has members', async ({ assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
     await addRecipe(ada, BREAD)
     await addRecipe(bob, { ...BREAD, title: 'Brioche' })
+    const addShoppingItems = await app.container.make(AddShoppingItems)
+    await addShoppingItems.execute({
+      householdId: await ownHousehold(ada),
+      items: [{ name: 'Lait' }],
+    })
+    const updateExpiryWarnings = await app.container.make(UpdateExpiryWarnings)
+    await updateExpiryWarnings.execute({
+      householdId: await ownHousehold(ada),
+      warnings: [{ category: 'dairy', perishable: 5, shelfStable: null }],
+    })
     const adaHousehold = await db
       .selectFrom('households')
       .select('id')
@@ -134,12 +147,22 @@ test.group('Households', (group) => {
       .execute()
     const titles = () => db.selectFrom('recipes').select('title').orderBy('title').execute()
 
+    const kitchen = async () => ({
+      recipes: (await titles()).map(({ title }) => title),
+      shoppingItems: await db.selectFrom('shopping_items').select('name').execute(),
+      expiryWarnings: await db.selectFrom('expiry_warnings').select('perishable_days').execute(),
+    })
+
     await deleteAccount(ada)
 
-    assert.deepEqual(await titles(), [{ title: 'Brioche' }, { title: 'Pain maison' }])
+    assert.deepEqual(await kitchen(), {
+      recipes: ['Brioche', 'Pain maison'],
+      shoppingItems: [{ name: 'Lait' }],
+      expiryWarnings: [{ perishable_days: 5 }],
+    })
 
     await deleteAccount(bob)
 
-    assert.lengthOf(await titles(), 0)
+    assert.deepEqual(await kitchen(), { recipes: [], shoppingItems: [], expiryWarnings: [] })
   })
 })

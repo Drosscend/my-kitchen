@@ -51,9 +51,9 @@ export interface ExpiryNotices {
 
 export interface ExpiryWarnings {
   category: string;
+  household_id: string;
   perishable_days: number | null;
   shelf_stable_days: number | null;
-  user_id: string;
 }
 
 export interface HouseholdMembers {
@@ -81,6 +81,7 @@ export interface IngredientBatches {
 export interface Ingredients {
   category: string;
   created_at: Generated<Timestamp>;
+  household_id: string;
   id: string;
   last_batch_quantity: number | null;
   low_stock_threshold: Generated<number>;
@@ -88,7 +89,6 @@ export interface Ingredients {
   state: string;
   unit: string;
   updated_at: Generated<Timestamp>;
-  user_id: string;
 }
 
 export interface NotificationSettings {
@@ -166,6 +166,7 @@ export interface RecipeSteps {
 export interface ShoppingItems {
   category: string;
   created_at: Generated<Timestamp>;
+  household_id: string;
   id: string;
   in_basket: Generated<boolean>;
   ingredient_id: string | null;
@@ -173,7 +174,6 @@ export interface ShoppingItems {
   quantity: number;
   state: string;
   unit: string;
-  user_id: string;
 }
 
 export interface Users {

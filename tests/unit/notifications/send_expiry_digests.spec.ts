@@ -8,6 +8,7 @@ import { UpdateNotificationSettings } from '#notifications/actions/update_notifi
 import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail'
 import { db } from '#shared/services/db'
 import { inDays } from '#tests/helpers/dates'
+import { ownHousehold } from '#tests/helpers/households'
 import { fakePushSender, restorePushSender } from '#tests/helpers/push'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
@@ -16,7 +17,7 @@ import type { User } from '#identity/domain/user'
 async function addIngredient(user: User, params: Partial<AddIngredientParams>) {
   const addIngredient = await app.container.make(AddIngredient)
   const result = await addIngredient.execute({
-    userId: user.getIdentifier(),
+    householdId: await ownHousehold(user),
     name: 'Yaourts',
     quantity: 4,
     unit: 'piece',

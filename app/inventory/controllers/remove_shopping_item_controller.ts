@@ -10,9 +10,9 @@ export default class RemoveShoppingItemController {
    * Back to the page it came from: the pantry offers to undo an automatic
    * addition, the list to put the item back.
    */
-  async execute({ response, auth, session, params }: HttpContext) {
+  async execute({ response, householdId, session, params }: HttpContext) {
     const [removed] = await this.removeShoppingItems.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       ids: [params.id],
     })
 

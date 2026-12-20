@@ -17,7 +17,7 @@ import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items'
 import { StorePurchases } from '#inventory/actions/store_purchases'
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item'
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { ShoppingItem } from '#inventory/domain/shopping_item'
 import type { ShoppingItemView } from '#inventory/queries/shopping_list_query'
 import type { McpServer } from '@modelcontextprotocol/server'
@@ -52,7 +52,7 @@ function toItemOutput(item: ShoppingItem | ShoppingItemView) {
 /**
  * The shopping list as tools, every one scoped to the token's owner.
  */
-export async function registerShoppingTools(server: McpServer, userId: UserIdentifier) {
+export async function registerShoppingTools(server: McpServer, householdId: HouseholdIdentifier) {
   const [shoppingList, addShoppingItems, updateShoppingItem, removeShoppingItems, storePurchases] =
     await Promise.all([
       app.container.make(ShoppingListQuery),
@@ -73,7 +73,7 @@ export async function registerShoppingTools(server: McpServer, userId: UserIdent
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async () => {
-      const items = await shoppingList.execute(userId)
+      const items = await shoppingList.execute(householdId)
       return toolResult({
         items: items.map((item) => ({ ...toItemOutput(item), aisle: item.aisleLabel })),
       })
@@ -104,7 +104,7 @@ export async function registerShoppingTools(server: McpServer, userId: UserIdent
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     async ({ items }) => {
-      const result = await addShoppingItems.execute({ userId, items })
+      const result = await addShoppingItems.execute({ householdId, items })
 
       return result.ok
         ? toolResult({
@@ -138,7 +138,7 @@ export async function registerShoppingTools(server: McpServer, userId: UserIdent
       },
     },
     async ({ id, ...changes }) => {
-      const result = await updateShoppingItem.execute({ userId, id, changes })
+      const result = await updateShoppingItem.execute({ householdId, id, changes })
 
       return result.ok
         ? toolResult({ item: toItemOutput(result.value) })
@@ -162,7 +162,7 @@ export async function registerShoppingTools(server: McpServer, userId: UserIdent
       },
     },
     async ({ ids }) => {
-      await removeShoppingItems.execute({ userId, ids })
+      await removeShoppingItems.execute({ householdId, ids })
       return toolResult({ removed: true })
     }
   )
@@ -191,7 +191,7 @@ export async function registerShoppingTools(server: McpServer, userId: UserIdent
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     async ({ purchases }) => {
-      const result = await storePurchases.execute({ userId, purchases, discarded: [] })
+      const result = await storePurchases.execute({ householdId, purchases, discarded: [] })
 
       if (result.ok) {
         return toolResult({ ingredients: result.value.map(toOutput) })

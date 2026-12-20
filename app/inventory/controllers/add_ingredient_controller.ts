@@ -15,10 +15,10 @@ export default class AddIngredientController {
 
   constructor(private readonly addIngredient: AddIngredient) {}
 
-  async execute({ request, response, auth, session }: HttpContext) {
+  async execute({ request, response, householdId, session }: HttpContext) {
     const fields = await request.validateUsing(AddIngredientController.validator)
     const result = await this.addIngredient.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       ...fields,
     })
 

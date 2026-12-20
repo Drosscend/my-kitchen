@@ -17,10 +17,10 @@ export default class AddShoppingItemController {
   /**
    * Back to the page it came from: the list, or an ingredient of the pantry.
    */
-  async execute({ request, response, auth, session }: HttpContext) {
+  async execute({ request, response, householdId, session }: HttpContext) {
     const item = await request.validateUsing(AddShoppingItemController.validator)
     const result = await this.addShoppingItems.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       items: [item],
     })
 

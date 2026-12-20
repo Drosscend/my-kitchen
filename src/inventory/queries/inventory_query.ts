@@ -25,7 +25,7 @@ import {
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query'
 import { TransactionManager } from '#shared/services/transaction_manager'
 import { daysUntil, today } from '#utils/dates'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 interface BatchView {
   id: string
@@ -106,7 +106,7 @@ function expiresWithin(item: IngredientView, days: number) {
 }
 
 /**
- * The pantry of one user, with the stock and expiry rules already applied
+ * The pantry of one household, with the stock and expiry rules already applied
  * so the client only filters and sorts. The search matches the name
  * literally, whatever its case and accents. Batches come in consumption order.
  */
@@ -117,7 +117,10 @@ export class InventoryQuery {
     private readonly expiryWarnings: ExpiryWarningsQuery
   ) {}
 
-  async execute(userId: UserIdentifier, filters: InventoryFilters = {}): Promise<IngredientView[]> {
+  async execute(
+    householdId: HouseholdIdentifier,
+    filters: InventoryFilters = {}
+  ): Promise<IngredientView[]> {
     const database = this.transactions.currentDatabase()
     const search = filters.search?.trim()
     const { expiringWithinDays } = filters
@@ -133,7 +136,7 @@ export class InventoryQuery {
         'last_batch_quantity',
         'updated_at',
       ])
-      .where('user_id', '=', userId.toString())
+      .where('household_id', '=', householdId.toString())
 
     if (search) {
       query = query.where(
@@ -161,11 +164,11 @@ export class InventoryQuery {
           'ingredient_batches.expires_on',
           'ingredient_batches.expiry_kind',
         ])
-        .where('ingredients.user_id', '=', userId.toString())
+        .where('ingredients.household_id', '=', householdId.toString())
         .orderBy(sql`ingredient_batches.expires_on asc nulls last`)
         .orderBy('ingredient_batches.created_at')
         .execute(),
-      this.expiryWarnings.execute(userId),
+      this.expiryWarnings.execute(householdId),
     ])
     const currentDay = today()
     const warningDays = new Map(warnings.map((warning) => [warning.category, warning.warningDays]))

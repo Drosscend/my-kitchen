@@ -10,12 +10,12 @@ import {
 import { findCommonProduct } from '#inventory/domain/common_products'
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier'
 import { capitalize } from '#utils/text'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { PantryProduct } from '#inventory/domain/pantry_product'
 
 interface ShoppingItemProperties {
   id: ShoppingItemIdentifier
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   /**
    * The ingredient to restock, or null for something the pantry does not
    * know. A linked item takes its name, unit, category and state from it.
@@ -45,7 +45,7 @@ export interface NewShoppingItem {
 /**
  * What an item was when it left the list, to put it back.
  */
-export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'userId'>
+export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'householdId'>
 
 export type ShoppingItemChanges = Partial<
   Pick<ShoppingItemProperties, 'quantity' | 'unit' | 'category' | 'state' | 'isInBasket'>
@@ -96,8 +96,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
     return this.getIdentifier().toString()
   }
 
-  get userId() {
-    return this.props.userId
+  get householdId() {
+    return this.props.householdId
   }
 
   get ingredientId() {
@@ -140,10 +140,10 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
    * An amount the unit of the pantry cannot express, three onions counted
    * in grams, gives way to the usual quantity.
    */
-  static forProduct(userId: UserIdentifier, product: Product, amount?: Amount) {
+  static forProduct(householdId: HouseholdIdentifier, product: Product, amount?: Amount) {
     return new ShoppingItem({
       id: ShoppingItemIdentifier.generate(),
-      userId,
+      householdId,
       ingredientId: product.id,
       name: product.name,
       quantity:
@@ -161,14 +161,14 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
    * Something the pantry does not know: the common products fill in what
    * is not said.
    */
-  static unlinked(userId: UserIdentifier, input: NewShoppingItem) {
+  static unlinked(householdId: HouseholdIdentifier, input: NewShoppingItem) {
     const name = input.name.trim()
     const common = findCommonProduct(name)
     const category = input.category ?? common?.category ?? 'other'
 
     return new ShoppingItem({
       id: ShoppingItemIdentifier.generate(),
-      userId,
+      householdId,
       ingredientId: null,
       name: capitalize(name),
       quantity: input.amount?.quantity ?? common?.quantity ?? 1,
@@ -184,11 +184,15 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
    * An item put back as it was, at its place in the list. A linked item
    * whose ingredient is gone keeps its own copy and loses the link.
    */
-  static restored(userId: UserIdentifier, removed: RemovedShoppingItem, product?: Product) {
+  static restored(
+    householdId: HouseholdIdentifier,
+    removed: RemovedShoppingItem,
+    product?: Product
+  ) {
     return new ShoppingItem({
       ...removed,
       id: ShoppingItemIdentifier.generate(),
-      userId,
+      householdId,
       ...(product
         ? {
             ingredientId: product.id,

@@ -1,5 +1,5 @@
 import { test } from '@japa/runner'
-import { UserIdentifier } from '#identity/domain/user_identifier'
+import { HouseholdIdentifier } from '#households/domain/household_identifier'
 import {
   Ingredient,
   validateBatch,
@@ -23,7 +23,7 @@ function batch(
 function makeIngredient(batches: IngredientBatchProperties[]) {
   return Ingredient.create({
     id: IngredientIdentifier.generate(),
-    userId: UserIdentifier.generate(),
+    householdId: HouseholdIdentifier.generate(),
     name: 'Yaourts',
     unit: 'piece',
     category: 'dairy',

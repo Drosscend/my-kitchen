@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
 import { err, type Result } from '#core/result'
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type {
   InvalidShoppingItemError,
   ShoppingItem,
@@ -10,7 +10,7 @@ import type {
 } from '#inventory/domain/shopping_item'
 
 export interface UpdateShoppingItemParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   id: string
   changes: ShoppingItemChanges
 }
@@ -25,7 +25,7 @@ export class UpdateShoppingItem {
   constructor(private readonly shoppingItems: ShoppingItemRepository) {}
 
   async execute(params: UpdateShoppingItemParams): Promise<UpdateShoppingItemResult> {
-    const item = await this.shoppingItems.findForUser(params.userId, params.id)
+    const item = await this.shoppingItems.findInHousehold(params.householdId, params.id)
 
     if (!item) {
       return err({ type: 'shopping_item_not_found' })
