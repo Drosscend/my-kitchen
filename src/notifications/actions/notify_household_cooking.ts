@@ -17,7 +17,7 @@ export interface NotifyHouseholdCookingParams {
 
 /**
  * Pushes a recipe a member started to the other members of the household
- * who turned the alert on and still follow it.
+ * who turned the alert on and still follow it, all at once.
  */
 @inject()
 export class NotifyHouseholdCooking {
@@ -38,20 +38,20 @@ export class NotifyHouseholdCooking {
       return
     }
 
-    for (const member of members) {
-      if (member.id === starter.id || muted.has(member.id)) {
-        continue
-      }
-
-      await this.devices.execute({
-        userId: UserIdentifier.fromString(member.id),
-        alert: 'householdCooking',
-        message: {
-          title: params.recipeTitle,
-          body: `${starter.name} vient de lancer cette recette. Touche pour la suivre.`,
-          url: `/cook/${params.code}`,
-        },
-      })
-    }
+    await Promise.all(
+      members
+        .filter((member) => member.id !== starter.id && !muted.has(member.id))
+        .map((member) =>
+          this.devices.execute({
+            userId: UserIdentifier.fromString(member.id),
+            alert: 'householdCooking',
+            message: {
+              title: params.recipeTitle,
+              body: `${starter.name} vient de lancer cette recette. Touche pour la suivre.`,
+              url: `/cook/${params.code}`,
+            },
+          })
+        )
+    )
   }
 }

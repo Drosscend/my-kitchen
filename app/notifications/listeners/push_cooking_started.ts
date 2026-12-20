@@ -11,16 +11,18 @@ export default class PushCookingStarted {
   ) {}
 
   async handle(started: CookingStarted) {
-    await this.devices.execute({
-      userId: started.userId,
-      alert: 'cooking',
-      exceptEndpoint: started.device,
-      message: {
-        title: started.recipeTitle,
-        body: 'Recette lancée sur un autre appareil. Touche pour la suivre ici.',
-        url: `/cook/${started.code}`,
-      },
-    })
-    await this.household.execute(started)
+    await Promise.all([
+      this.devices.execute({
+        userId: started.userId,
+        alert: 'cooking',
+        exceptEndpoint: started.device,
+        message: {
+          title: started.recipeTitle,
+          body: 'Recette lancée sur un autre appareil. Touche pour la suivre ici.',
+          url: `/cook/${started.code}`,
+        },
+      }),
+      this.household.execute(started),
+    ])
   }
 }
