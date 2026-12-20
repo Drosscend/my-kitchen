@@ -50,7 +50,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
     <>
       <Seo meta={seo} />
       <Page>
-        <PageHeader title="Mentions légales" meta="Mise à jour le 13 décembre 2026" />
+        <PageHeader title="Mentions légales" meta="Mise à jour le 19 décembre 2026" />
 
         <div className="max-w-3xl space-y-8 text-sm leading-relaxed">
           <Section title="Éditeur du site">
@@ -159,7 +159,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
               Le responsable du traitement est Kévin Véronési. Les données ne servent qu'à faire
               fonctionner l'application : elles ne sont ni vendues, ni utilisées à des fins
               publicitaires, ni transférées hors de l'Union européenne, sauf vers les services que
-              tu choisis toi-même d'utiliser (Google, assistants connectés).
+              tu choisis toi-même d'utiliser (Google, assistants connectés, notifications).
             </p>
 
             <Subsection title="Compte">
@@ -215,9 +215,26 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 
             <Subsection title="E-mails">
               <p>
-                Ton adresse ne sert qu'aux e-mails liés à ton compte : confirmation d'adresse et
-                réinitialisation du mot de passe. Aucune lettre d'information ni aucun message
-                commercial ne t'est envoyé.
+                Ton adresse ne sert qu'aux e-mails liés à ton compte : confirmation d'adresse,
+                réinitialisation du mot de passe, alertes de sécurité et rappels de péremption. Ces
+                rappels sont activés par défaut et se désactivent depuis ton compte ou par la
+                désinscription en un clic de ta messagerie. Aucune lettre d'information ni aucun
+                message commercial ne t'est envoyé.
+              </p>
+              <p>
+                Pour ne pas t'envoyer deux fois le même rappel, l'application retient les lots déjà
+                signalés et la date d'envoi.
+              </p>
+            </Subsection>
+
+            <Subsection title="Notifications">
+              <p>
+                Si tu actives les notifications sur un appareil, l'application conserve son nom,
+                comme Chrome sur Windows, l'adresse de notification fournie par ton navigateur et
+                ses clés de chiffrement. Elles servent aux rappels de péremption et aux alertes de
+                sécurité. Les messages sont chiffrés et passent par le service de notification de
+                ton navigateur (Google, Apple, Mozilla ou Microsoft), parfois hors de l'Union
+                européenne. Tu peux retirer un appareil à tout moment depuis ton compte.
               </p>
             </Subsection>
 
@@ -278,6 +295,11 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
                   passe : 1 heure.
                 </li>
                 <li>Sessions de cuisine partagées : 6 heures après leur dernière modification.</li>
+                <li>
+                  Appareils notifiés : jusqu'à leur retrait, ou jusqu'à ce que le navigateur annule
+                  l'abonnement.
+                </li>
+                <li>Rappels envoyés : jusqu'au lendemain du retrait du lot.</li>
                 <li>
                   Accès des assistants : jusqu'à leur révocation, un an au plus. Un accès inutilisé
                   pendant 30 jours expire de lui-même.

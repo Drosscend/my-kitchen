@@ -42,6 +42,11 @@ export interface NewShoppingItem {
   state?: IngredientState
 }
 
+/**
+ * What an item was when it left the list, to put it back.
+ */
+export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'userId'>
+
 export type ShoppingItemChanges = Partial<
   Pick<ShoppingItemProperties, 'quantity' | 'unit' | 'category' | 'state' | 'isInBasket'>
 >
@@ -172,6 +177,27 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
       state: input.state ?? common?.state ?? defaultState(category),
       isInBasket: false,
       createdAt: new Date(),
+    })
+  }
+
+  /**
+   * An item put back as it was, at its place in the list. A linked item
+   * whose ingredient is gone keeps its own copy and loses the link.
+   */
+  static restored(userId: UserIdentifier, removed: RemovedShoppingItem, product?: Product) {
+    return new ShoppingItem({
+      ...removed,
+      id: ShoppingItemIdentifier.generate(),
+      userId,
+      ...(product
+        ? {
+            ingredientId: product.id,
+            name: product.name,
+            unit: product.unit,
+            category: product.category,
+            state: product.state,
+          }
+        : { ingredientId: null }),
     })
   }
 

@@ -48,6 +48,7 @@ export interface ApiDefinition {
     purchases: {
       store: typeof routes['shopping.purchases.store']
     }
+    restore: typeof routes['shopping.restore']
     update: typeof routes['shopping.update']
     destroy: typeof routes['shopping.destroy']
   }
