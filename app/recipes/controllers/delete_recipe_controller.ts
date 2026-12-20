@@ -1,24 +1,24 @@
-import { inject } from '@adonisjs/core'
-import { recipeErrorMessages } from '#app/recipes/error_messages'
-import { DeleteRecipe } from '#recipes/actions/delete_recipe'
-import type { HttpContext } from '@adonisjs/core/http'
+import { inject } from '@adonisjs/core';
+import { recipeErrorMessages } from '#app/recipes/error_messages';
+import { DeleteRecipe } from '#recipes/actions/delete_recipe';
+import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class DeleteRecipeController {
-  constructor(private readonly deleteRecipe: DeleteRecipe) {}
+	constructor(private readonly deleteRecipe: DeleteRecipe) {}
 
-  async execute({ response, session, params, householdId }: HttpContext) {
-    const result = await this.deleteRecipe.execute({
-      householdId,
-      id: params.id,
-    })
+	async execute({ response, session, params, householdId }: HttpContext) {
+		const result = await this.deleteRecipe.execute({
+			householdId,
+			id: params.id,
+		});
 
-    if (!result.ok) {
-      session.flash('error', recipeErrorMessages[result.error.type])
-    } else {
-      session.flash('success', 'Recette supprimée')
-    }
+		if (!result.ok) {
+			session.flash('error', recipeErrorMessages[result.error.type]);
+		} else {
+			session.flash('success', 'Recette supprimée');
+		}
 
-    return response.redirect().toRoute('recipes.index', { household: params.household })
-  }
+		return response.redirect().toRoute('recipes.index', { household: params.household });
+	}
 }

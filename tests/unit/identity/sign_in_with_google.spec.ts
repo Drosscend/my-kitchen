@@ -1,96 +1,90 @@
-import app from '@adonisjs/core/services/app'
-import { test } from '@japa/runner'
-import { SignInWithGoogle } from '#identity/actions/sign_in_with_google'
-import { resetState } from '#tests/helpers/state'
-import { createGoogleUser, createUser, storedUser } from '#tests/helpers/users'
+import app from '@adonisjs/core/services/app';
+import { test } from '@japa/runner';
+import { SignInWithGoogle } from '#identity/actions/sign_in_with_google';
+import { resetState } from '#tests/helpers/state';
+import { createGoogleUser, createUser, storedUser } from '#tests/helpers/users';
 
 const profile = {
-  googleId: 'google-ada',
-  email: 'ada@example.com',
-  isEmailVerified: true,
-  name: '  Ada  ',
-}
+	googleId: 'google-ada',
+	email: 'ada@example.com',
+	isEmailVerified: true,
+	name: '  Ada  ',
+};
 
 test.group('SignInWithGoogle', (group) => {
-  group.each.setup(() => resetState())
+	group.each.setup(() => resetState());
 
-  test('creates a confirmed account without a password for a new Google user', async ({
-    assert,
-  }) => {
-    const signInWithGoogle = await app.container.make(SignInWithGoogle)
+	test('creates a confirmed account without a password for a new Google user', async ({ assert }) => {
+		const signInWithGoogle = await app.container.make(SignInWithGoogle);
 
-    const result = await signInWithGoogle.execute(profile)
+		const result = await signInWithGoogle.execute(profile);
 
-    assert.isTrue(result.ok && result.value.isNewAccount)
-    const stored = await storedUser('ada@example.com')
-    assert.equal(stored?.name, 'Ada')
-    assert.equal(stored?.google_id, 'google-ada')
-    assert.isNull(stored?.password)
-    assert.isNotNull(stored?.email_verified_at)
-  })
+		assert.isTrue(result.ok && result.value.isNewAccount);
+		const stored = await storedUser('ada@example.com');
+		assert.equal(stored?.name, 'Ada');
+		assert.equal(stored?.google_id, 'google-ada');
+		assert.isNull(stored?.password);
+		assert.isNotNull(stored?.email_verified_at);
+	});
 
-  test('reads the first name from the address when Google gives none', async ({ assert }) => {
-    const signInWithGoogle = await app.container.make(SignInWithGoogle)
+	test('reads the first name from the address when Google gives none', async ({ assert }) => {
+		const signInWithGoogle = await app.container.make(SignInWithGoogle);
 
-    await signInWithGoogle.execute({ ...profile, email: 'grace.hopper@example.com', name: null })
+		await signInWithGoogle.execute({ ...profile, email: 'grace.hopper@example.com', name: null });
 
-    assert.equal((await storedUser('grace.hopper@example.com'))?.name, 'Grace')
-  })
+		assert.equal((await storedUser('grace.hopper@example.com'))?.name, 'Grace');
+	});
 
-  test('finds the account by its Google subject, whatever address Google sends', async ({
-    assert,
-  }) => {
-    const user = await createGoogleUser('ada@example.com')
-    const signInWithGoogle = await app.container.make(SignInWithGoogle)
+	test('finds the account by its Google subject, whatever address Google sends', async ({ assert }) => {
+		const user = await createGoogleUser('ada@example.com');
+		const signInWithGoogle = await app.container.make(SignInWithGoogle);
 
-    const result = await signInWithGoogle.execute({ ...profile, email: 'ada@gmail.com' })
+		const result = await signInWithGoogle.execute({ ...profile, email: 'ada@gmail.com' });
 
-    assert.isTrue(result.ok && !result.value.isNewAccount)
-    assert.equal(result.ok && result.value.user.id, user.id)
-    assert.isUndefined(await storedUser('ada@gmail.com'))
-  })
+		assert.isTrue(result.ok && !result.value.isNewAccount);
+		assert.equal(result.ok && result.value.user.id, user.id);
+		assert.isUndefined(await storedUser('ada@gmail.com'));
+	});
 
-  test('links the confirmed account holding the same address and keeps its password', async ({
-    assert,
-  }) => {
-    const user = await createUser('ada@example.com')
-    const signInWithGoogle = await app.container.make(SignInWithGoogle)
+	test('links the confirmed account holding the same address and keeps its password', async ({ assert }) => {
+		const user = await createUser('ada@example.com');
+		const signInWithGoogle = await app.container.make(SignInWithGoogle);
 
-    const result = await signInWithGoogle.execute({ ...profile, email: 'ADA@example.com' })
+		const result = await signInWithGoogle.execute({ ...profile, email: 'ADA@example.com' });
 
-    assert.isTrue(result.ok && !result.value.isNewAccount)
-    assert.equal(result.ok && result.value.user.id, user.id)
-    const stored = await storedUser('ada@example.com')
-    assert.equal(stored?.google_id, 'google-ada')
-    assert.isNotNull(stored?.password)
-  })
+		assert.isTrue(result.ok && !result.value.isNewAccount);
+		assert.equal(result.ok && result.value.user.id, user.id);
+		const stored = await storedUser('ada@example.com');
+		assert.equal(stored?.google_id, 'google-ada');
+		assert.isNotNull(stored?.password);
+	});
 
-  test('refuses to link an account whose address was never confirmed', async ({ assert }) => {
-    await createUser('ada@example.com', false)
-    const signInWithGoogle = await app.container.make(SignInWithGoogle)
+	test('refuses to link an account whose address was never confirmed', async ({ assert }) => {
+		await createUser('ada@example.com', false);
+		const signInWithGoogle = await app.container.make(SignInWithGoogle);
 
-    const result = await signInWithGoogle.execute(profile)
+		const result = await signInWithGoogle.execute(profile);
 
-    assert.deepEqual(result, { ok: false, error: { type: 'account_email_unverified' } })
-    assert.isNull((await storedUser('ada@example.com'))?.google_id)
-  })
+		assert.deepEqual(result, { ok: false, error: { type: 'account_email_unverified' } });
+		assert.isNull((await storedUser('ada@example.com'))?.google_id);
+	});
 
-  test('refuses a Google address that Google did not verify', async ({ assert }) => {
-    const signInWithGoogle = await app.container.make(SignInWithGoogle)
+	test('refuses a Google address that Google did not verify', async ({ assert }) => {
+		const signInWithGoogle = await app.container.make(SignInWithGoogle);
 
-    const result = await signInWithGoogle.execute({ ...profile, isEmailVerified: false })
+		const result = await signInWithGoogle.execute({ ...profile, isEmailVerified: false });
 
-    assert.deepEqual(result, { ok: false, error: { type: 'google_email_unverified' } })
-    assert.isUndefined(await storedUser('ada@example.com'))
-  })
+		assert.deepEqual(result, { ok: false, error: { type: 'google_email_unverified' } });
+		assert.isUndefined(await storedUser('ada@example.com'));
+	});
 
-  test('refuses an account already linked to another Google account', async ({ assert }) => {
-    await createGoogleUser('ada@example.com', 'google-former')
-    const signInWithGoogle = await app.container.make(SignInWithGoogle)
+	test('refuses an account already linked to another Google account', async ({ assert }) => {
+		await createGoogleUser('ada@example.com', 'google-former');
+		const signInWithGoogle = await app.container.make(SignInWithGoogle);
 
-    const result = await signInWithGoogle.execute(profile)
+		const result = await signInWithGoogle.execute(profile);
 
-    assert.deepEqual(result, { ok: false, error: { type: 'email_already_taken' } })
-    assert.equal((await storedUser('ada@example.com'))?.google_id, 'google-former')
-  })
-})
+		assert.deepEqual(result, { ok: false, error: { type: 'email_already_taken' } });
+		assert.equal((await storedUser('ada@example.com'))?.google_id, 'google-former');
+	});
+});

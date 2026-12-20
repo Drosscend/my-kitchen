@@ -1,10 +1,10 @@
-import { inject } from '@adonisjs/core'
-import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import { inject } from '@adonisjs/core';
+import { TransactionManager } from '#shared/services/transaction_manager';
+import type { UserIdentifier } from '#identity/domain/user_identifier';
 
 export interface UserProfile {
-  name: string
-  email: string
+	name: string;
+	email: string;
 }
 
 /**
@@ -13,24 +13,24 @@ export interface UserProfile {
  */
 @inject()
 export class UserProfilesQuery {
-  constructor(private readonly transactions: TransactionManager) {}
+	constructor(private readonly transactions: TransactionManager) {}
 
-  async execute(ids: UserIdentifier[]): Promise<Map<string, UserProfile>> {
-    if (ids.length === 0) {
-      return new Map()
-    }
+	async execute(ids: UserIdentifier[]): Promise<Map<string, UserProfile>> {
+		if (ids.length === 0) {
+			return new Map();
+		}
 
-    const records = await this.transactions
-      .currentDatabase()
-      .selectFrom('users')
-      .select(['id', 'name', 'email'])
-      .where(
-        'id',
-        'in',
-        ids.map((id) => id.toString())
-      )
-      .execute()
+		const records = await this.transactions
+			.currentDatabase()
+			.selectFrom('users')
+			.select(['id', 'name', 'email'])
+			.where(
+				'id',
+				'in',
+				ids.map((id) => id.toString()),
+			)
+			.execute();
 
-    return new Map(records.map(({ id, name, email }) => [id, { name, email }]))
-  }
+		return new Map(records.map(({ id, name, email }) => [id, { name, email }]));
+	}
 }

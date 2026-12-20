@@ -1,7 +1,7 @@
-import { defineRule } from '@oxlint/plugins'
-import { isImportPath } from '../import_source.ts'
+import { defineRule } from '@oxlint/plugins';
+import { isImportPath } from '../import_source.ts';
 
-const SHARED_PREFIXES = ['#types/', '#utils/']
+const SHARED_PREFIXES = ['#types/', '#utils/'];
 
 /**
  * Guards the server/client boundary. The subpath imports of package.json
@@ -10,29 +10,28 @@ const SHARED_PREFIXES = ['#types/', '#utils/']
  * utils/, plain functions written for both sides.
  */
 export const noBackendImportInFrontendRule = defineRule({
-  meta: {
-    type: 'problem',
-    docs: { description: 'Disallow importing server modules from the Inertia client.' },
-    messages: {
-      backendImport:
-        'The client cannot import "{{source}}"; only #types/* and #utils/* cross the server boundary.',
-    },
-  },
-  createOnce(context) {
-    return {
-      ImportDeclaration(node) {
-        const source = node.source.value
+	meta: {
+		type: 'problem',
+		docs: { description: 'Disallow importing server modules from the Inertia client.' },
+		messages: {
+			backendImport: 'The client cannot import "{{source}}"; only #types/* and #utils/* cross the server boundary.',
+		},
+	},
+	createOnce(context) {
+		return {
+			ImportDeclaration(node) {
+				const source = node.source.value;
 
-        if (!isImportPath(source) || !source.startsWith('#')) {
-          return
-        }
+				if (!isImportPath(source) || !source.startsWith('#')) {
+					return;
+				}
 
-        if (SHARED_PREFIXES.some((prefix) => source.startsWith(prefix))) {
-          return
-        }
+				if (SHARED_PREFIXES.some((prefix) => source.startsWith(prefix))) {
+					return;
+				}
 
-        context.report({ node: node.source, messageId: 'backendImport', data: { source } })
-      },
-    }
-  },
-})
+				context.report({ node: node.source, messageId: 'backendImport', data: { source } });
+			},
+		};
+	},
+});

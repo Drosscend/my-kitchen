@@ -1,5 +1,5 @@
-import { liveness } from '#start/health'
-import type { HttpContext } from '@adonisjs/core/http'
+import { liveness } from '#start/health';
+import type { HttpContext } from '@adonisjs/core/http';
 
 /**
  * Read by the Docker healthcheck: the process answers and reaches the
@@ -7,9 +7,9 @@ import type { HttpContext } from '@adonisjs/core/http'
  * the container would not fix them.
  */
 export default class LivenessController {
-  async execute({ response }: HttpContext) {
-    const report = await liveness.run()
+	async execute({ response }: HttpContext) {
+		const report = await liveness.run();
 
-    return report.isHealthy ? response.ok('ok') : response.serviceUnavailable('unhealthy')
-  }
+		return report.isHealthy ? response.ok('ok') : response.serviceUnavailable('unhealthy');
+	}
 }

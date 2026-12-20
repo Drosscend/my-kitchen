@@ -1,20 +1,20 @@
-import { inject } from '@adonisjs/core'
-import { TransactionManager } from '#shared/services/transaction_manager'
-import type { HouseholdIdentifier } from '#households/domain/household_identifier'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import { inject } from '@adonisjs/core';
+import { TransactionManager } from '#shared/services/transaction_manager';
+import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { UserIdentifier } from '#identity/domain/user_identifier';
 
 export interface HouseholdRecord {
-  name: string
-  /**
-   * Null once the creator deleted their account.
-   */
-  creatorId: string | null
+	name: string;
+	/**
+	 * Null once the creator deleted their account.
+	 */
+	creatorId: string | null;
 }
 
 interface CreateHouseholdPayload {
-  id: HouseholdIdentifier
-  name: string
-  creatorId: UserIdentifier
+	id: HouseholdIdentifier;
+	name: string;
+	creatorId: UserIdentifier;
 }
 
 /**
@@ -23,101 +23,101 @@ interface CreateHouseholdPayload {
  */
 @inject()
 export class HouseholdRepository {
-  constructor(private readonly transactions: TransactionManager) {}
+	constructor(private readonly transactions: TransactionManager) {}
 
-  async create(payload: CreateHouseholdPayload) {
-    const database = this.transactions.currentDatabase()
+	async create(payload: CreateHouseholdPayload) {
+		const database = this.transactions.currentDatabase();
 
-    await database
-      .insertInto('households')
-      .values({
-        id: payload.id.toString(),
-        name: payload.name,
-        creator_id: payload.creatorId.toString(),
-      })
-      .execute()
-    await database
-      .insertInto('household_members')
-      .values({ household_id: payload.id.toString(), user_id: payload.creatorId.toString() })
-      .execute()
-  }
+		await database
+			.insertInto('households')
+			.values({
+				id: payload.id.toString(),
+				name: payload.name,
+				creator_id: payload.creatorId.toString(),
+			})
+			.execute();
+		await database
+			.insertInto('household_members')
+			.values({ household_id: payload.id.toString(), user_id: payload.creatorId.toString() })
+			.execute();
+	}
 
-  async find(id: HouseholdIdentifier): Promise<HouseholdRecord | null> {
-    const record = await this.transactions
-      .currentDatabase()
-      .selectFrom('households')
-      .select(['name', 'creator_id as creatorId'])
-      .where('id', '=', id.toString())
-      .executeTakeFirst()
+	async find(id: HouseholdIdentifier): Promise<HouseholdRecord | null> {
+		const record = await this.transactions
+			.currentDatabase()
+			.selectFrom('households')
+			.select(['name', 'creator_id as creatorId'])
+			.where('id', '=', id.toString())
+			.executeTakeFirst();
 
-    return record ?? null
-  }
+		return record ?? null;
+	}
 
-  async rename(id: HouseholdIdentifier, name: string) {
-    await this.transactions
-      .currentDatabase()
-      .updateTable('households')
-      .set({ name })
-      .where('id', '=', id.toString())
-      .execute()
-  }
+	async rename(id: HouseholdIdentifier, name: string) {
+		await this.transactions
+			.currentDatabase()
+			.updateTable('households')
+			.set({ name })
+			.where('id', '=', id.toString())
+			.execute();
+	}
 
-  /**
-   * Joining twice changes nothing.
-   */
-  async addMember(id: HouseholdIdentifier, userId: UserIdentifier) {
-    await this.transactions
-      .currentDatabase()
-      .insertInto('household_members')
-      .values({ household_id: id.toString(), user_id: userId.toString() })
-      .onConflict((conflict) => conflict.columns(['household_id', 'user_id']).doNothing())
-      .execute()
-  }
+	/**
+	 * Joining twice changes nothing.
+	 */
+	async addMember(id: HouseholdIdentifier, userId: UserIdentifier) {
+		await this.transactions
+			.currentDatabase()
+			.insertInto('household_members')
+			.values({ household_id: id.toString(), user_id: userId.toString() })
+			.onConflict((conflict) => conflict.columns(['household_id', 'user_id']).doNothing())
+			.execute();
+	}
 
-  /**
-   * Returns whether the user was a member.
-   */
-  async removeMember(id: HouseholdIdentifier, userId: UserIdentifier) {
-    const result = await this.transactions
-      .currentDatabase()
-      .deleteFrom('household_members')
-      .where('household_id', '=', id.toString())
-      .where('user_id', '=', userId.toString())
-      .executeTakeFirst()
+	/**
+	 * Returns whether the user was a member.
+	 */
+	async removeMember(id: HouseholdIdentifier, userId: UserIdentifier) {
+		const result = await this.transactions
+			.currentDatabase()
+			.deleteFrom('household_members')
+			.where('household_id', '=', id.toString())
+			.where('user_id', '=', userId.toString())
+			.executeTakeFirst();
 
-    return result.numDeletedRows > 0n
-  }
+		return result.numDeletedRows > 0n;
+	}
 
-  async deleteIfEmpty(id: HouseholdIdentifier) {
-    await this.transactions
-      .currentDatabase()
-      .deleteFrom('households')
-      .where('id', '=', id.toString())
-      .where(({ not, exists, selectFrom }) =>
-        not(
-          exists(
-            selectFrom('household_members')
-              .select('household_members.user_id')
-              .where('household_members.household_id', '=', id.toString())
-          )
-        )
-      )
-      .execute()
-  }
+	async deleteIfEmpty(id: HouseholdIdentifier) {
+		await this.transactions
+			.currentDatabase()
+			.deleteFrom('households')
+			.where('id', '=', id.toString())
+			.where(({ not, exists, selectFrom }) =>
+				not(
+					exists(
+						selectFrom('household_members')
+							.select('household_members.user_id')
+							.where('household_members.household_id', '=', id.toString()),
+					),
+				),
+			)
+			.execute();
+	}
 
-  async deleteWithoutMembers() {
-    await this.transactions
-      .currentDatabase()
-      .deleteFrom('households')
-      .where(({ not, exists, selectFrom }) =>
-        not(
-          exists(
-            selectFrom('household_members')
-              .select('household_members.user_id')
-              .whereRef('household_members.household_id', '=', 'households.id')
-          )
-        )
-      )
-      .execute()
-  }
+	async deleteWithoutMembers() {
+		await this.transactions
+			.currentDatabase()
+			.deleteFrom('households')
+			.where(({ not, exists, selectFrom }) =>
+				not(
+					exists(
+						selectFrom('household_members')
+							.select('household_members.user_id')
+							.whereRef('household_members.household_id', '=', 'households.id'),
+					),
+				),
+			)
+			.execute();
+	}
 }

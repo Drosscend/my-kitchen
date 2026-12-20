@@ -1,14 +1,14 @@
-import { inject } from '@adonisjs/core'
-import emitter from '@adonisjs/core/services/emitter'
-import mail from '@adonisjs/mail/services/main'
-import ConnectedApplicationMail from '#identity/mails/connected_application_mail'
-import { OAuthModelRepository } from '#identity/repositories/oauth_model_repository'
-import type { User } from '#identity/domain/user'
+import { inject } from '@adonisjs/core';
+import emitter from '@adonisjs/core/services/emitter';
+import mail from '@adonisjs/mail/services/main';
+import ConnectedApplicationMail from '#identity/mails/connected_application_mail';
+import { OAuthModelRepository } from '#identity/repositories/oauth_model_repository';
+import type { User } from '#identity/domain/user';
 
 export interface RecordOAuthConnectionParams {
-  user: User
-  grantId: string
-  clientName: string
+	user: User;
+	grantId: string;
+	clientName: string;
 }
 
 /**
@@ -18,17 +18,15 @@ export interface RecordOAuthConnectionParams {
  */
 @inject()
 export class RecordOAuthConnection {
-  constructor(private readonly models: OAuthModelRepository) {}
+	constructor(private readonly models: OAuthModelRepository) {}
 
-  async execute(params: RecordOAuthConnectionParams) {
-    await this.models.nameGrant(params.grantId, params.clientName)
-    await mail.sendLater(
-      new ConnectedApplicationMail(params.user.email, params.clientName, new Date())
-    )
-    await emitter.emit('account:alert', {
-      type: 'application_connected',
-      user: params.user,
-      clientName: params.clientName,
-    })
-  }
+	async execute(params: RecordOAuthConnectionParams) {
+		await this.models.nameGrant(params.grantId, params.clientName);
+		await mail.sendLater(new ConnectedApplicationMail(params.user.email, params.clientName, new Date()));
+		await emitter.emit('account:alert', {
+			type: 'application_connected',
+			user: params.user,
+			clientName: params.clientName,
+		});
+	}
 }

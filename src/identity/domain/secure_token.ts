@@ -1,12 +1,12 @@
-import { createHash, randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto';
 
 interface SecureToken {
-  value: string
-  hash: string
+	value: string;
+	hash: string;
 }
 
 export interface InvalidTokenError {
-  type: 'invalid_token'
+	type: 'invalid_token';
 }
 
 /**
@@ -14,10 +14,10 @@ export interface InvalidTokenError {
  * a database leak does not hand out usable tokens.
  */
 export function generateSecureToken(): SecureToken {
-  const value = randomBytes(32).toString('base64url')
-  return { value, hash: hashSecureToken(value) }
+	const value = randomBytes(32).toString('base64url');
+	return { value, hash: hashSecureToken(value) };
 }
 
 export function hashSecureToken(value: string) {
-  return createHash('sha256').update(value).digest('hex')
+	return createHash('sha256').update(value).digest('hex');
 }

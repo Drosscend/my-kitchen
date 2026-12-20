@@ -1,22 +1,22 @@
-import { inject } from '@adonisjs/core'
-import { ingredientErrorMessages } from '#app/inventory/error_messages'
-import { RemoveIngredient } from '#inventory/actions/remove_ingredient'
-import type { HttpContext } from '@adonisjs/core/http'
+import { inject } from '@adonisjs/core';
+import { ingredientErrorMessages } from '#app/inventory/error_messages';
+import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
+import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class RemoveIngredientController {
-  constructor(private readonly removeIngredient: RemoveIngredient) {}
+	constructor(private readonly removeIngredient: RemoveIngredient) {}
 
-  async execute({ response, householdId, session, params }: HttpContext) {
-    const result = await this.removeIngredient.execute({
-      householdId,
-      id: params.id,
-    })
+	async execute({ response, householdId, session, params }: HttpContext) {
+		const result = await this.removeIngredient.execute({
+			householdId,
+			id: params.id,
+		});
 
-    if (!result.ok) {
-      session.flash('error', ingredientErrorMessages[result.error.type])
-    }
+		if (!result.ok) {
+			session.flash('error', ingredientErrorMessages[result.error.type]);
+		}
 
-    return response.redirect().toRoute('inventory.index', { household: params.household })
-  }
+		return response.redirect().toRoute('inventory.index', { household: params.household });
+	}
 }

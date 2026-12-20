@@ -1,17 +1,17 @@
-import type { Identifier } from '#core/domain/identifier'
+import type { Identifier } from '#core/domain/identifier';
 
 interface EntityProperties {
-  id: Identifier<string>
+	id: Identifier<string>;
 }
 
 export abstract class Entity<TProperties extends EntityProperties> {
-  protected readonly props: TProperties
+	protected readonly props: TProperties;
 
-  protected constructor(properties: TProperties) {
-    this.props = properties
-  }
+	protected constructor(properties: TProperties) {
+		this.props = properties;
+	}
 
-  getIdentifier(): TProperties['id'] {
-    return this.props.id
-  }
+	getIdentifier(): TProperties['id'] {
+		return this.props.id;
+	}
 }

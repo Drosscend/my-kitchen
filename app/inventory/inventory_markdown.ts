@@ -1,31 +1,29 @@
-import { INGREDIENT_STATE_VALUES, INGREDIENT_STATES } from '#inventory/domain/catalog'
-import type { IngredientView } from '#inventory/queries/inventory_query'
+import { INGREDIENT_STATE_VALUES, INGREDIENT_STATES } from '#inventory/domain/catalog';
+import type { IngredientView } from '#inventory/queries/inventory_query';
 
 /**
  * Dated batches only, in consumption order: the rest of the stock has no date.
  */
 function expiries(item: IngredientView) {
-  return item.batches
-    .filter((batch) => batch.expiresOn !== null)
-    .map((batch) => `, ${batch.expiryKindLabel} ${batch.expiresOn} : ${batch.quantity}`)
-    .join('')
+	return item.batches
+		.filter((batch) => batch.expiresOn !== null)
+		.map((batch) => `, ${batch.expiryKindLabel} ${batch.expiresOn} : ${batch.quantity}`)
+		.join('');
 }
 
 function section(items: IngredientView[], title: string) {
-  const lines = [`## ${title}`]
+	const lines = [`## ${title}`];
 
-  for (const [categoryLabel, categoryItems] of Map.groupBy(items, (item) => item.categoryLabel)) {
-    lines.push('', `### ${categoryLabel}`)
+	for (const [categoryLabel, categoryItems] of Map.groupBy(items, (item) => item.categoryLabel)) {
+		lines.push('', `### ${categoryLabel}`);
 
-    for (const item of categoryItems) {
-      const perishableTag = item.isPerishable ? ' (périssable)' : ''
-      lines.push(
-        `- ${item.name}: ${item.quantity} ${item.unitLabel}${perishableTag}${expiries(item)}`
-      )
-    }
-  }
+		for (const item of categoryItems) {
+			const perishableTag = item.isPerishable ? ' (périssable)' : '';
+			lines.push(`- ${item.name}: ${item.quantity} ${item.unitLabel}${perishableTag}${expiries(item)}`);
+		}
+	}
 
-  return lines.join('\n')
+	return lines.join('\n');
 }
 
 /**
@@ -33,13 +31,13 @@ function section(items: IngredientView[], title: string) {
  * assistant: in-stock items only, fresh, frozen then dry, grouped by category.
  */
 export function formatInventoryMarkdown(items: IngredientView[]) {
-  const inStock = items.filter((item) => item.quantity > 0)
-  const sections = INGREDIENT_STATE_VALUES.map((state) => ({
-    state,
-    items: inStock.filter((item) => item.state === state),
-  }))
-    .filter(({ items: stateItems }) => stateItems.length > 0)
-    .map(({ state, items: stateItems }) => section(stateItems, INGREDIENT_STATES[state].label))
+	const inStock = items.filter((item) => item.quantity > 0);
+	const sections = INGREDIENT_STATE_VALUES.map((state) => ({
+		state,
+		items: inStock.filter((item) => item.state === state),
+	}))
+		.filter(({ items: stateItems }) => stateItems.length > 0)
+		.map(({ state, items: stateItems }) => section(stateItems, INGREDIENT_STATES[state].label));
 
-  return `# Mon Garde-Manger\n\n${sections.join('\n\n')}`
+	return `# Mon Garde-Manger\n\n${sections.join('\n\n')}`;
 }

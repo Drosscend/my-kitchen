@@ -1,1 +1,1 @@
-export type Swatch = 'mustard' | 'tomato' | 'sage' | 'cornflower' | 'cinnamon' | 'neutral'
+export type Swatch = 'mustard' | 'tomato' | 'sage' | 'cornflower' | 'cinnamon' | 'neutral';
