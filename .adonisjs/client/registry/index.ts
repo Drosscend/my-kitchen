@@ -8,12 +8,6 @@ export type { Route, Path } from './schema.d.ts'
 const placeholder: any = {}
 
 const routes = {
-  'households.section': {
-    methods: ["GET","HEAD"],
-    pattern: '/:section',
-    tokens: [[1,"section"]],
-    types: placeholder as Registry['households.section']['types'],
-  },
   'inventory.index': {
     methods: ["GET","HEAD"],
     pattern: '/households/:household/inventory',
@@ -403,6 +397,66 @@ const routes = {
     pattern: '/account/oauth-connections/:id',
     tokens: [[0,"account"],[0,"oauth-connections"],[1,"id"]],
     types: placeholder as Registry['account.oauth_connections.destroy']['types'],
+  },
+  'households.section': {
+    methods: ["GET","HEAD"],
+    pattern: '/:section',
+    tokens: [[1,"section"]],
+    types: placeholder as Registry['households.section']['types'],
+  },
+  'households.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household',
+    tokens: [[0,"households"],[1,"household"]],
+    types: placeholder as Registry['households.show']['types'],
+  },
+  'households.update': {
+    methods: ["PUT"],
+    pattern: '/households/:household',
+    tokens: [[0,"households"],[1,"household"]],
+    types: placeholder as Registry['households.update']['types'],
+  },
+  'households.invitations.store': {
+    methods: ["POST"],
+    pattern: '/households/:household/invitations',
+    tokens: [[0,"households"],[1,"household"],[0,"invitations"]],
+    types: placeholder as Registry['households.invitations.store']['types'],
+  },
+  'households.invitation_links.store': {
+    methods: ["POST"],
+    pattern: '/households/:household/invitation-links',
+    tokens: [[0,"households"],[1,"household"],[0,"invitation-links"]],
+    types: placeholder as Registry['households.invitation_links.store']['types'],
+  },
+  'households.invitations.destroy': {
+    methods: ["DELETE"],
+    pattern: '/households/:household/invitations/:id',
+    tokens: [[0,"households"],[1,"household"],[0,"invitations"],[1,"id"]],
+    types: placeholder as Registry['households.invitations.destroy']['types'],
+  },
+  'invitations.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/invitations/:token',
+    tokens: [[0,"invitations"],[1,"token"]],
+    types: placeholder as Registry['invitations.show']['types'],
+  },
+  'invitations.accept': {
+    methods: ["POST"],
+    pattern: '/invitations/:token',
+    tokens: [[0,"invitations"],[1,"token"]],
+    types: placeholder as Registry['invitations.accept']['types'],
+  },
+  'account.invitations.accept': {
+    methods: ["POST"],
+    pattern: '/account/invitations/:id',
+    tokens: [[0,"account"],[0,"invitations"],[1,"id"]],
+    types: placeholder as Registry['account.invitations.accept']['types'],
+  },
+  'account.invitations.destroy': {
+    methods: ["DELETE"],
+    pattern: '/account/invitations/:id',
+    tokens: [[0,"account"],[0,"invitations"],[1,"id"]],
+    types: placeholder as Registry['account.invitations.destroy']['types'],
   },
   'cooking.start': {
     methods: ["POST"],

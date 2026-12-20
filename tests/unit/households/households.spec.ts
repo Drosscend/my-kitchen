@@ -145,6 +145,7 @@ test.group('Households', (group) => {
     const updateExpiryWarnings = await app.container.make(UpdateExpiryWarnings)
     await updateExpiryWarnings.execute({
       householdId: await ownHousehold(ada),
+      actorId: ada.getIdentifier(),
       warnings: [{ category: 'dairy', perishable: 5, shelfStable: null }],
     })
     const adaHousehold = await db

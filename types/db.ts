@@ -57,6 +57,16 @@ export interface ExpiryWarnings {
   shelf_stable_days: number | null;
 }
 
+export interface HouseholdInvitations {
+  created_at: Generated<Timestamp>;
+  email: string | null;
+  expires_at: Timestamp;
+  household_id: string;
+  id: string;
+  invited_by_id: string;
+  token_hash: string;
+}
+
 export interface HouseholdMembers {
   household_id: string;
   joined_at: Generated<Timestamp>;
@@ -193,6 +203,7 @@ export interface DB {
   email_verification_tokens: EmailVerificationTokens;
   expiry_notices: ExpiryNotices;
   expiry_warnings: ExpiryWarnings;
+  household_invitations: HouseholdInvitations;
   household_members: HouseholdMembers;
   households: Households;
   ingredient_batches: IngredientBatches;

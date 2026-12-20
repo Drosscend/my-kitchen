@@ -28,7 +28,9 @@ declare module '@adonisjs/inertia/types' {
     'features/recipes': ExtractProps<(typeof import('../../inertia/pages/features/recipes.tsx'))['default']>
     'features/shopping': ExtractProps<(typeof import('../../inertia/pages/features/shopping.tsx'))['default']>
     'home': ExtractProps<(typeof import('../../inertia/pages/home.tsx'))['default']>
+    'households/show': ExtractProps<(typeof import('../../inertia/pages/households/show.tsx'))['default']>
     'inventory/index': ExtractProps<(typeof import('../../inertia/pages/inventory/index.tsx'))['default']>
+    'invitations/show': ExtractProps<(typeof import('../../inertia/pages/invitations/show.tsx'))['default']>
     'legal/show': ExtractProps<(typeof import('../../inertia/pages/legal/show.tsx'))['default']>
     'oauth/authorize': ExtractProps<(typeof import('../../inertia/pages/oauth/authorize.tsx'))['default']>
     'recipes/create': ExtractProps<(typeof import('../../inertia/pages/recipes/create.tsx'))['default']>

@@ -3,6 +3,14 @@ import { TransactionManager } from '#shared/services/transaction_manager'
 import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 
+export interface HouseholdRecord {
+  name: string
+  /**
+   * Null once the creator deleted their account.
+   */
+  creatorId: string | null
+}
+
 interface CreateHouseholdPayload {
   id: HouseholdIdentifier
   name: string
@@ -31,6 +39,38 @@ export class HouseholdRepository {
     await database
       .insertInto('household_members')
       .values({ household_id: payload.id.toString(), user_id: payload.creatorId.toString() })
+      .execute()
+  }
+
+  async find(id: HouseholdIdentifier): Promise<HouseholdRecord | null> {
+    const record = await this.transactions
+      .currentDatabase()
+      .selectFrom('households')
+      .select(['name', 'creator_id as creatorId'])
+      .where('id', '=', id.toString())
+      .executeTakeFirst()
+
+    return record ?? null
+  }
+
+  async rename(id: HouseholdIdentifier, name: string) {
+    await this.transactions
+      .currentDatabase()
+      .updateTable('households')
+      .set({ name })
+      .where('id', '=', id.toString())
+      .execute()
+  }
+
+  /**
+   * Joining twice changes nothing.
+   */
+  async addMember(id: HouseholdIdentifier, userId: UserIdentifier) {
+    await this.transactions
+      .currentDatabase()
+      .insertInto('household_members')
+      .values({ household_id: id.toString(), user_id: userId.toString() })
+      .onConflict((conflict) => conflict.columns(['household_id', 'user_id']).doNothing())
       .execute()
   }
 

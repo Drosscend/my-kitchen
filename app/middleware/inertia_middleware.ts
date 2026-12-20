@@ -10,7 +10,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
     // SAFETY: Adonis may invoke this hook before auth middleware hydrates the context,
     // and the household middleware only runs on the pages of a household.
     const { auth, householdId, memberHouseholds } = ctx as Partial<HttpContext>
-    const households = memberHouseholds?.map(({ id, name }) => ({ id, name }))
+    const households = memberHouseholds?.map(({ id, name, isOwn }) => ({ id, name, isOwn }))
 
     return {
       errors: ctx.inertia.always(this.getValidationErrors(ctx)),
