@@ -68,4 +68,26 @@ test.group('Password reset', (group) => {
     oldPassword.assertFlashMessage('error', 'Identifiants incorrects')
     assertRedirectedTo(newPassword, '/inventory')
   })
+
+  test('signs out every device of the account', async ({ client }) => {
+    const mailer = mail.fake()
+    const user = await createUser('ada@example.com')
+    await client
+      .post('/forgot-password')
+      .withCsrfToken()
+      .form({ email: 'ada@example.com' })
+      .redirects(0)
+    const token = await queuedLink(mailer, /\/reset-password\/(\S+)/)
+
+    const before = await client.get('/account').loginAs(user).redirects(0)
+    await client
+      .post('/reset-password')
+      .withCsrfToken()
+      .form({ token, password: 'a-new-password', passwordConfirmation: 'a-new-password' })
+      .redirects(0)
+    const after = await client.get('/account').loginAs(user).redirects(0)
+
+    before.assertStatus(200)
+    assertRedirectedTo(after, '/login')
+  })
 })

@@ -16,11 +16,7 @@ const bodyParserConfig = defineConfig({
     ],
   },
   multipart: {
-    autoProcess: true,
-    convertEmptyStringsToNull: true,
-    processManually: [],
-    limit: '20mb',
-    types: ['multipart/form-data'],
+    types: [],
   },
 })
 
