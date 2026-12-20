@@ -1,7 +1,6 @@
 /**
- * A household takes the first name of its creator, who may not have
- * given one.
+ * A household takes the first name of its creator.
  */
-export function defaultHouseholdName(firstName: string | null) {
-  return firstName ? `Foyer de ${firstName}` : 'Mon foyer'
+export function defaultHouseholdName(firstName: string) {
+  return `Foyer de ${firstName}`
 }

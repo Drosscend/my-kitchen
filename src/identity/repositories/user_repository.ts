@@ -9,7 +9,7 @@ import type { Users } from '#types/db'
 
 interface CreateUserPayload {
   id: UserIdentifier
-  name: string | null
+  name: string
   email: EmailAddress
   passwordHash: string | null
   googleId: string | null
@@ -96,7 +96,7 @@ export class UserRepository {
     return this.#toDomain(record)
   }
 
-  async updateName(id: UserIdentifier, name: string | null) {
+  async updateName(id: UserIdentifier, name: string) {
     await this.transactions
       .currentDatabase()
       .updateTable('users')

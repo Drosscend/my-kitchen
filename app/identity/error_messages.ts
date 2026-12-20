@@ -5,6 +5,7 @@ import type { RequestEmailChangeError } from '#identity/actions/request_email_ch
 import type { ResetPasswordError } from '#identity/actions/reset_password'
 import type { OAuthConnectionNotFoundError } from '#identity/actions/revoke_oauth_connection'
 import type { VerifyEmailError } from '#identity/actions/verify_email'
+import type { InvalidFirstNameError } from '#identity/domain/user'
 
 type IdentityError =
   | DeleteAccountError
@@ -13,6 +14,7 @@ type IdentityError =
   | ResetPasswordError
   | VerifyEmailError
   | OAuthConnectionNotFoundError
+  | InvalidFirstNameError
 
 export const identityErrorMessages = {
   invalid_email_address: "L'adresse e-mail n'est pas valide",
@@ -23,4 +25,5 @@ export const identityErrorMessages = {
   invalid_token: 'Ce lien est invalide ou a expiré',
   oauth_connection_not_found: 'Application introuvable',
   email_mismatch: "L'adresse saisie n'est pas celle du compte",
+  invalid_first_name: 'Indique ton prénom',
 } satisfies Record<IdentityError['type'], string>

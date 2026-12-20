@@ -4,7 +4,7 @@ import { appUrl } from '#config/app'
 export default class EmailChangeMail extends BaseMail {
   constructor(
     private readonly recipient: string,
-    private readonly name: string | null,
+    private readonly name: string,
     private readonly url: string,
     private readonly currentEmail: string
   ) {
@@ -27,7 +27,7 @@ export default class EmailChangeMail extends BaseMail {
       })
       .text(
         [
-          `Bonjour ${this.name ?? ''}`.trim() + ',',
+          `Bonjour ${this.name},`,
           '',
           `Tu as demandé à utiliser ${this.recipient} pour ton compte Mon Garde-Manger. Elle remplacera ${this.currentEmail} dès que tu l'auras confirmée :`,
           this.url,

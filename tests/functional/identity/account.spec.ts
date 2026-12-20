@@ -69,6 +69,20 @@ test.group('Account', (group) => {
     assert.equal((await storedUser('ada@example.com'))?.name, 'Ada')
   })
 
+  test('keeps the first name when the new one is blank', async ({ client, assert }) => {
+    const user = await createUser('ada@example.com')
+
+    await client
+      .post('/account/profile')
+      .loginAs(user)
+      .withCsrfToken()
+      .header('referer', '/account')
+      .form({ name: '   ' })
+      .redirects(0)
+
+    assert.equal((await storedUser('ada@example.com'))?.name, 'Ada Lovelace')
+  })
+
   test('changes the address only once the mailed link is confirmed', async ({ client, assert }) => {
     const mailer = mail.fake()
     const user = await createUser('ada@example.com')

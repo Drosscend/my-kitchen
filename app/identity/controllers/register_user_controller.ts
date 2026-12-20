@@ -10,7 +10,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 @inject()
 export default class RegisterUserController {
   static readonly validator = vine.create({
-    name: nameField.nullable(),
+    name: nameField,
     email: emailField,
     password: confirmedPasswordField,
     passwordConfirmation: vine.string(),

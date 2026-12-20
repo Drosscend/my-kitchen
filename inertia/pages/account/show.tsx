@@ -456,7 +456,9 @@ export default function ShowAccount({
                         <Input
                           id="name"
                           name="name"
-                          defaultValue={account.name ?? ''}
+                          autoComplete="given-name"
+                          defaultValue={account.name}
+                          required
                           aria-invalid={Boolean(errors.name)}
                         />
                         {errors.name && <FieldError>{errors.name}</FieldError>}

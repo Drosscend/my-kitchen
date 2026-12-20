@@ -5,6 +5,7 @@ import { CreateHousehold } from '#households/actions/create_household'
 import { HouseholdRepository } from '#households/repositories/household_repository'
 import { DeleteAccount } from '#identity/actions/delete_account'
 import { RegisterUser } from '#identity/actions/register_user'
+import { SignInWithGoogle } from '#identity/actions/sign_in_with_google'
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items'
 import { UpdateExpiryWarnings } from '#inventory/actions/update_expiry_warnings'
 import { db } from '#shared/services/db'
@@ -48,19 +49,21 @@ test.group('Households', (group) => {
     ])
   })
 
-  test('names the household of an account without a first name', async ({ assert }) => {
-    const registerUser = await app.container.make(RegisterUser)
+  test('names the household of a Google account without a name after its address', async ({
+    assert,
+  }) => {
+    const signInWithGoogle = await app.container.make(SignInWithGoogle)
 
-    await registerUser.execute({
-      name: null,
-      email: 'ada@example.com',
-      password: TEST_PASSWORD,
+    await signInWithGoogle.execute({
+      googleId: 'google-kevin',
+      email: 'kevin.veronesi@example.com',
       isEmailVerified: true,
+      name: null,
     })
 
     assert.deepEqual(
       (await storedHouseholds()).map((household) => household.name),
-      ['Mon foyer']
+      ['Foyer de Kevin']
     )
   })
 

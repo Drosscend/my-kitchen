@@ -6,6 +6,8 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **User**: a person with an account, identified by a confirmed e-mail address, or by a linked Google account.
 
+**First name** ("Prénom"): what the app calls a user, required at signup. Google gives it, or it is read from the start of the address, "kevin.veronesi@" giving "Kevin".
+
 **E-mail verification token**: a single use, hashed link mailed to confirm an address, at signup or when changing it.
 
 **Password reset token**: a single use, hashed link mailed to a user who forgot their password.

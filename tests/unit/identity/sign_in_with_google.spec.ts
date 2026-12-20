@@ -29,6 +29,14 @@ test.group('SignInWithGoogle', (group) => {
     assert.isNotNull(stored?.email_verified_at)
   })
 
+  test('reads the first name from the address when Google gives none', async ({ assert }) => {
+    const signInWithGoogle = await app.container.make(SignInWithGoogle)
+
+    await signInWithGoogle.execute({ ...profile, email: 'grace.hopper@example.com', name: null })
+
+    assert.equal((await storedUser('grace.hopper@example.com'))?.name, 'Grace')
+  })
+
   test('finds the account by its Google subject, whatever address Google sends', async ({
     assert,
   }) => {

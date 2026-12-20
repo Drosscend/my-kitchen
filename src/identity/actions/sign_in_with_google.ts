@@ -2,7 +2,7 @@ import { inject } from '@adonisjs/core'
 import emitter from '@adonisjs/core/services/emitter'
 import { err, ok, type Result } from '#core/result'
 import { EmailAddress, type InvalidEmailAddressError } from '#identity/domain/email_address'
-import { normalizeName, type User } from '#identity/domain/user'
+import { guessFirstName, validateFirstName, type User } from '#identity/domain/user'
 import { UserIdentifier } from '#identity/domain/user_identifier'
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
@@ -72,10 +72,12 @@ export class SignInWithGoogle {
     const existing = await this.users.findUserByEmail(email.value)
 
     if (!existing) {
+      const name = validateFirstName(params.name ?? '')
+
       return this.transactions.run(async () => {
         const created = await this.users.createUser({
           id: UserIdentifier.generate(),
-          name: normalizeName(params.name),
+          name: name.ok ? name.value : guessFirstName(email.value),
           email: email.value,
           passwordHash: null,
           googleId: params.googleId,

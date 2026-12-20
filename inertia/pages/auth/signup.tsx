@@ -39,6 +39,7 @@ export default function Signup({ canSignInWithGoogle }: PageProps) {
                   type="text"
                   name="name"
                   autoComplete="given-name"
+                  required
                   aria-invalid={Boolean(errors.name)}
                 />
                 {errors.name && <FieldError>{errors.name}</FieldError>}
