@@ -29,7 +29,8 @@ export class StartDemoCookingSession {
     await this.sessions.deleteExpired(now)
 
     const code = await this.sessions.create({
-      userId: null,
+      householdId: null,
+      startedById: null,
       recipe: DEMO_RECIPE,
       state: applyUpdate(INITIAL_STATE, params.state, DEMO_RECIPE.steps),
       expiresAt: sessionExpiry(now),

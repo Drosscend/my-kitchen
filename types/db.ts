@@ -26,10 +26,11 @@ export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 export interface CookingSessions {
   code: string;
   expires_at: Timestamp;
+  household_id: string | null;
   recipe: Json;
+  started_by_id: string | null;
   state: Json;
   updated_at: Generated<Timestamp>;
-  user_id: string | null;
 }
 
 export interface EmailVerificationTokens {

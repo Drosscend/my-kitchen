@@ -1,5 +1,6 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
+import { ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { fakePushSender, restorePushSender } from '#tests/helpers/push'
 import { addRecipe, BREAD } from '#tests/helpers/recipes'
@@ -63,6 +64,14 @@ test.group('Cooking sessions', (group) => {
     })
     state.assertStatus(200)
     state.assertBodyContains({ code, state: { closed: false } })
+    assert.deepEqual(
+      await db
+        .selectFrom('cooking_sessions')
+        .select(['household_id', 'started_by_id'])
+        .where('code', '=', code)
+        .executeTakeFirstOrThrow(),
+      { household_id: (await ownHousehold(user)).toString(), started_by_id: user.id }
+    )
   })
 
   test('only starts sessions on recipes of the account', async ({ client }) => {
@@ -260,13 +269,13 @@ test.group('Cooking demo sessions', (group) => {
     const state = await client.get(`/cook/${code}/state`)
     const stored = await db
       .selectFrom('cooking_sessions')
-      .select('user_id')
+      .select(['household_id', 'started_by_id'])
       .where('code', '=', code)
       .executeTakeFirstOrThrow()
 
     response.assertStatus(201)
     assert.match(code, /^\d{6}$/)
-    assert.isNull(stored.user_id)
+    assert.deepEqual(stored, { household_id: null, started_by_id: null })
     assert.equal(state.body().recipe.title, 'Ratatouille au four')
     assert.deepEqual(state.body().state.currentStepIndex, 7)
     assert.deepEqual(state.body().state.activeTimers, { cuisson: timer })

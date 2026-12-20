@@ -24,9 +24,9 @@ export interface CodeExhaustedError {
 export type StartCookingSessionResult = Result<string, RecipeNotFoundError | CodeExhaustedError>
 
 /**
- * Freezes the recipe under a fresh six digit code and announces it to the
- * other devices of the account. Expired sessions are swept on the way,
- * the table never needs a separate cleanup.
+ * Freezes a recipe of the household under a fresh six digit code and
+ * announces it to the other devices of whoever started it. Expired
+ * sessions are swept on the way, the table never needs a separate cleanup.
  */
 @inject()
 export class StartCookingSession {
@@ -46,7 +46,8 @@ export class StartCookingSession {
     await this.sessions.deleteExpired(now)
 
     const code = await this.sessions.create({
-      userId: params.userId,
+      householdId: params.householdId,
+      startedById: params.userId,
       recipe,
       state: INITIAL_STATE,
       expiresAt: sessionExpiry(now),

@@ -1,5 +1,6 @@
 import app from '@adonisjs/core/services/app'
 import { test } from '@japa/runner'
+import { StartCookingSession } from '#cooking/actions/start_cooking_session'
 import { CreateHousehold } from '#households/actions/create_household'
 import { HouseholdRepository } from '#households/repositories/household_repository'
 import { DeleteAccount } from '#identity/actions/delete_account'
@@ -124,8 +125,15 @@ test.group('Households', (group) => {
   test('keeps the kitchen of a household while it has members', async ({ assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await addRecipe(ada, BREAD)
+    const bread = await addRecipe(ada, BREAD)
     await addRecipe(bob, { ...BREAD, title: 'Brioche' })
+    const startCookingSession = await app.container.make(StartCookingSession)
+    await startCookingSession.execute({
+      householdId: await ownHousehold(ada),
+      userId: ada.getIdentifier(),
+      recipeId: bread.id,
+      device: null,
+    })
     const addShoppingItems = await app.container.make(AddShoppingItems)
     await addShoppingItems.execute({
       householdId: await ownHousehold(ada),
@@ -151,6 +159,7 @@ test.group('Households', (group) => {
       recipes: (await titles()).map(({ title }) => title),
       shoppingItems: await db.selectFrom('shopping_items').select('name').execute(),
       expiryWarnings: await db.selectFrom('expiry_warnings').select('perishable_days').execute(),
+      cookingSessions: await db.selectFrom('cooking_sessions').select('started_by_id').execute(),
     })
 
     await deleteAccount(ada)
@@ -159,10 +168,16 @@ test.group('Households', (group) => {
       recipes: ['Brioche', 'Pain maison'],
       shoppingItems: [{ name: 'Lait' }],
       expiryWarnings: [{ perishable_days: 5 }],
+      cookingSessions: [{ started_by_id: null }],
     })
 
     await deleteAccount(bob)
 
-    assert.deepEqual(await kitchen(), { recipes: [], shoppingItems: [], expiryWarnings: [] })
+    assert.deepEqual(await kitchen(), {
+      recipes: [],
+      shoppingItems: [],
+      expiryWarnings: [],
+      cookingSessions: [],
+    })
   })
 })
