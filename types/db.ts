@@ -102,6 +102,11 @@ export interface Ingredients {
   updated_at: Generated<Timestamp>;
 }
 
+export interface MutedHouseholds {
+  household_id: string;
+  user_id: string;
+}
+
 export interface NotificationSettings {
   cooking_push: Generated<boolean>;
   expiry_mail: Generated<boolean>;
@@ -208,6 +213,7 @@ export interface DB {
   households: Households;
   ingredient_batches: IngredientBatches;
   ingredients: Ingredients;
+  muted_households: MutedHouseholds;
   notification_settings: NotificationSettings;
   oauth_models: OauthModels;
   password_reset_tokens: PasswordResetTokens;

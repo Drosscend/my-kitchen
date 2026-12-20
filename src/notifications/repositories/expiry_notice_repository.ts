@@ -40,7 +40,7 @@ export class ExpiryNoticeRepository {
         }))
       )
       .onConflict((conflict) =>
-        conflict.column('batch_id').doUpdateSet((eb) => ({
+        conflict.columns(['user_id', 'batch_id']).doUpdateSet((eb) => ({
           status: eb.ref('excluded.status'),
           expires_on: eb.ref('excluded.expires_on'),
           notified_at: eb.ref('excluded.notified_at'),

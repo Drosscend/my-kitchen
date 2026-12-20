@@ -7,6 +7,7 @@ import {
   expiryDigestSummary,
   groupExpiryAlerts,
   type ExpiryAlert,
+  type HouseholdExpiryAlerts,
   type ExpiryAlertStatus,
 } from '#notifications/domain/expiry_alert'
 import { format, inParis } from '#utils/dates'
@@ -46,25 +47,40 @@ function describe(alert: ExpiryAlert) {
   }
 }
 
+function sectionsOf(alerts: ExpiryAlert[]) {
+  return groupExpiryAlerts(alerts).map((group) => ({
+    ...swatches[group.status],
+    title: expiryAlertTitle(group.status),
+    items: group.alerts.map(describe),
+  }))
+}
+
+/**
+ * The morning digest of a recipient, one part per household they follow
+ * that has news, named once there are several.
+ */
 export default class ExpiryDigestMail extends BaseMail {
   constructor(
     private readonly recipient: string,
     private readonly unsubscribeToken: string,
-    private readonly alerts: ExpiryAlert[]
+    private readonly digest: HouseholdExpiryAlerts[],
+    private readonly inventoryPath: string
   ) {
     super()
   }
 
   prepare() {
-    const sections = groupExpiryAlerts(this.alerts).map((group) => ({
-      ...swatches[group.status],
-      title: expiryAlertTitle(group.status),
-      items: group.alerts.map(describe),
+    const alerts = this.digest.flatMap((household) => household.alerts)
+    const households = this.digest.map((household) => ({
+      name: household.householdName,
+      url: `${appUrl}/households/${household.householdId}/inventory`,
+      sections: sectionsOf(household.alerts),
     }))
-    const subject = expiryDigestHeadline(this.alerts)
-    const preheader = expiryDigestSummary(this.alerts)
+    const isNamed = households.length > 1
+    const subject = expiryDigestHeadline(alerts)
+    const preheader = expiryDigestSummary(alerts)
     const date = format(new Date(), 'EEEE d MMMM', { in: inParis })
-    const inventoryUrl = `${appUrl}/inventory`
+    const inventoryUrl = `${appUrl}${this.inventoryPath}`
     const settingsUrl = `${appUrl}/account#notifications`
 
     this.message
@@ -78,17 +94,21 @@ export default class ExpiryDigestMail extends BaseMail {
         preheader,
         logoUrl: `${appUrl}/email-logo.png`,
         date: capitalize(date),
-        sections,
+        households,
+        isNamed,
         inventoryUrl,
         settingsUrl,
       })
       .text(
         [
           'Ce matin dans ton garde-manger :',
-          ...sections.flatMap((section) => [
-            '',
-            section.title,
-            ...section.items.map((item) => `- ${item.name}, ${item.stamp} (${item.detail})`),
+          ...households.flatMap((household) => [
+            ...(isNamed ? ['', `${household.name.toUpperCase()} : ${household.url}`] : []),
+            ...household.sections.flatMap((section) => [
+              '',
+              section.title,
+              ...section.items.map((item) => `- ${item.name}, ${item.stamp} (${item.detail})`),
+            ]),
           ]),
           '',
           `Ouvrir mon garde-manger : ${inventoryUrl}`,

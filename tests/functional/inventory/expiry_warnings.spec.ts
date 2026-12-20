@@ -1,7 +1,7 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
 import { inDays } from '#tests/helpers/dates'
-import { householdPath, ownHousehold } from '#tests/helpers/households'
+import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
@@ -98,10 +98,7 @@ test.group('Expiry warnings', (group) => {
   }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await db
-      .insertInto('household_members')
-      .values({ household_id: (await ownHousehold(ada)).toString(), user_id: bob.id })
-      .execute()
+    await joinHousehold(bob, ada)
 
     const response = await client
       .put(`${await householdPath(ada)}/expiry-warnings`)

@@ -14,6 +14,15 @@ export interface ExpiryAlert {
   daysLeft: number
 }
 
+/**
+ * The alerts of one household a recipient follows.
+ */
+export interface HouseholdExpiryAlerts {
+  householdId: string
+  householdName: string
+  alerts: ExpiryAlert[]
+}
+
 export function isExpiryAlertStatus(status: string): status is ExpiryAlertStatus {
   return URGENT_STATUSES.some((alertStatus) => alertStatus === status)
 }

@@ -29,6 +29,7 @@ export type ScannedRoutes = {
     'recipes.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.shopping.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'account.notifications.update': { paramsTuple?: []; params?: {} }
+    'account.notifications.households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'account.push_devices.store': { paramsTuple?: []; params?: {} }
     'account.push_devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'account.push_devices.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -223,6 +224,7 @@ export type ScannedRoutes = {
     'expiry_warnings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'account.notifications.update': { paramsTuple?: []; params?: {} }
+    'account.notifications.households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
   }
 }

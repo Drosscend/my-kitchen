@@ -18,7 +18,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Household** ("Foyer"): the people who share a kitchen, with its pantry, shopping list and recipes. Every account has one of its own from its sign-up, named after its first name.
 
-**Own household**: the one an account opened at sign-up, which the assistant works on until it covers every household.
+**Own household**: the one an account opened at sign-up, listed first wherever the user picks a household. The assistant works on every household of its user and asks which one when a request does not say.
 
 **Remembered household**: the household a device opened last, where the short address of a section (`/inventory`, `/shopping`, `/recipes`) and the account page lead; the own household when the device remembers none.
 
@@ -86,7 +86,9 @@ Part of the inventory capability.
 
 ## Notifications
 
-**Expiry digest** ("Point du matin"): the morning mail and push listing the batches of a user's own household that became expiring soon, expired or to check since the previous one.
+**Expiry digest** ("Point du matin"): the morning mail and push listing the batches of the households a user follows that became expiring soon, expired or to check since the previous one, named by household once there are several.
+
+**Followed household**: a household whose expiry alerts reach a member, every one until they mute it from their notifications. Leaving it forgets the choice.
 
 **Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once.
 

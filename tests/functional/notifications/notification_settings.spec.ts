@@ -1,6 +1,7 @@
 import { test } from '@japa/runner'
 import { signUnsubscribeToken } from '#notifications/domain/unsubscribe_token'
 import { db } from '#shared/services/db'
+import { joinHousehold, ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { fakePushSender, restorePushSender } from '#tests/helpers/push'
 import { resetState } from '#tests/helpers/state'
@@ -140,5 +141,76 @@ test.group('Notification settings', (group) => {
       .redirects(0)
     assertRedirectedTo(removed, '/account')
     assert.lengthOf(await db.selectFrom('push_subscriptions').selectAll().execute(), 0)
+  })
+
+  test('follows or mutes each household of a member from the account page', async ({
+    client,
+    assert,
+  }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    await joinHousehold(ada, bob)
+    const bobHousehold = (await ownHousehold(bob)).toString()
+
+    const muted = await client
+      .put(`/account/notifications/households/${bobHousehold}`)
+      .loginAs(ada)
+      .withCsrfToken()
+      .json({ isFollowed: false })
+      .redirects(0)
+    const page = await client.get('/account').loginAs(ada).withInertia()
+
+    assertRedirectedTo(muted, '/account')
+    page.assertInertiaPropsContains({
+      householdAlerts: [
+        { id: (await ownHousehold(ada)).toString(), isFollowed: true },
+        { id: bobHousehold, isFollowed: false },
+      ],
+    })
+
+    await client
+      .put(`/account/notifications/households/${bobHousehold}`)
+      .loginAs(ada)
+      .withCsrfToken()
+      .json({ isFollowed: true })
+      .redirects(0)
+
+    assert.lengthOf(await db.selectFrom('muted_households').selectAll().execute(), 0)
+  })
+
+  test('refuses to mute a household the user does not belong to', async ({ client, assert }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+
+    await client
+      .put(`/account/notifications/households/${(await ownHousehold(bob)).toString()}`)
+      .loginAs(ada)
+      .withCsrfToken()
+      .header('referer', '/account')
+      .json({ isFollowed: false })
+      .redirects(0)
+
+    assert.lengthOf(await db.selectFrom('muted_households').selectAll().execute(), 0)
+  })
+
+  test('forgets a muted household once the member leaves it', async ({ client, assert }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    await joinHousehold(ada, bob)
+    const bobHousehold = (await ownHousehold(bob)).toString()
+    await client
+      .put(`/account/notifications/households/${bobHousehold}`)
+      .loginAs(ada)
+      .withCsrfToken()
+      .json({ isFollowed: false })
+      .redirects(0)
+
+    await client
+      .delete(`/households/${bobHousehold}/membership`)
+      .loginAs(ada)
+      .withCsrfToken()
+      .redirects(0)
+
+    assert.lengthOf(await db.selectFrom('muted_households').selectAll().execute(), 0)
   })
 })
