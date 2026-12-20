@@ -1,4 +1,5 @@
 import '#app/identity/routes'
+import '#app/households/routes'
 import '#app/inventory/routes'
 import '#app/recipes/routes'
 import '#app/cooking/routes'

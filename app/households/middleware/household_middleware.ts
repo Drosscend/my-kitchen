@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core'
-import { OwnHouseholdQuery } from '#households/queries/own_household_query'
-import type { HouseholdIdentifier } from '#households/domain/household_identifier'
+import { HouseholdIdentifier } from '#households/domain/household_identifier'
+import { MemberHouseholdsQuery } from '#households/queries/member_households_query'
+import type { MemberHousehold } from '#households/queries/member_households_query'
 import type { HttpContext } from '@adonisjs/core/http'
 import type { NextFn } from '@adonisjs/core/types/http'
 
@@ -11,19 +12,49 @@ declare module '@adonisjs/core/http' {
      * the household middleware.
      */
     householdId: HouseholdIdentifier
+    /**
+     * Every household of the account, for the pages to switch between.
+     */
+    memberHouseholds: MemberHousehold[]
   }
 }
 
 /**
+ * The cookie under which a device remembers the household it opened last.
+ */
+const REMEMBERED_HOUSEHOLD_COOKIE = 'household'
+
+/**
  * Runs after the auth middleware and picks the household the request
- * works on: the account's own one, until the address carries it.
+ * works on: the one in the address, which the device then remembers, or
+ * else the one it remembers, or else the account's own one. A household
+ * the account is not a member of is not found.
  */
 @inject()
 export default class HouseholdMiddleware {
-  constructor(private readonly ownHousehold: OwnHouseholdQuery) {}
+  constructor(private readonly memberHouseholds: MemberHouseholdsQuery) {}
 
   async handle(ctx: HttpContext, next: NextFn) {
-    ctx.householdId = await this.ownHousehold.execute(ctx.auth.getUserOrFail().getIdentifier())
+    const { auth, params, request, response, inertia } = ctx
+    const households = await this.memberHouseholds.execute(auth.getUserOrFail().getIdentifier())
+    const requested: string | undefined = params.household
+    const household = requested
+      ? households.find(({ id }) => id === requested)
+      : (households.find(({ id }) => id === request.cookie(REMEMBERED_HOUSEHOLD_COOKIE)) ??
+        households.find(({ isOwn }) => isOwn))
+
+    if (!household) {
+      response.status(404)
+      return inertia.render('errors/not_found', {})
+    }
+
+    if (requested) {
+      response.cookie(REMEMBERED_HOUSEHOLD_COOKIE, household.id, { maxAge: '400d' })
+    }
+
+    ctx.householdId = HouseholdIdentifier.fromString(household.id)
+    ctx.memberHouseholds = households
+
     return next()
   }
 }

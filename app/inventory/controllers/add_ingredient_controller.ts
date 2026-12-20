@@ -15,7 +15,7 @@ export default class AddIngredientController {
 
   constructor(private readonly addIngredient: AddIngredient) {}
 
-  async execute({ request, response, householdId, session }: HttpContext) {
+  async execute({ request, response, householdId, session, params }: HttpContext) {
     const fields = await request.validateUsing(AddIngredientController.validator)
     const result = await this.addIngredient.execute({
       householdId,
@@ -29,6 +29,6 @@ export default class AddIngredientController {
       session.flash('error', ingredientErrorMessages[result.error.type])
     }
 
-    return response.redirect().toRoute('inventory.index')
+    return response.redirect().toRoute('inventory.index', { household: params.household })
   }
 }

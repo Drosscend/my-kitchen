@@ -2,6 +2,9 @@
 import type { routes } from './index.ts'
 
 export interface ApiDefinition {
+  households: {
+    section: typeof routes['households.section']
+  }
   inventory: {
     index: typeof routes['inventory.index']
     store: typeof routes['inventory.store']
@@ -15,32 +18,8 @@ export interface ApiDefinition {
       destroy: typeof routes['inventory.batches.destroy']
     }
   }
-  account: {
-    expiryWarnings: {
-      update: typeof routes['account.expiry_warnings.update']
-    }
-    notifications: {
-      update: typeof routes['account.notifications.update']
-    }
-    pushDevices: {
-      store: typeof routes['account.push_devices.store']
-      destroy: typeof routes['account.push_devices.destroy']
-      test: typeof routes['account.push_devices.test']
-    }
-    show: typeof routes['account.show']
-    profile: {
-      update: typeof routes['account.profile.update']
-    }
-    email: {
-      update: typeof routes['account.email.update']
-    }
-    password: {
-      update: typeof routes['account.password.update']
-    }
-    destroy: typeof routes['account.destroy']
-    oauthConnections: {
-      destroy: typeof routes['account.oauth_connections.destroy']
-    }
+  expiryWarnings: {
+    update: typeof routes['expiry_warnings.update']
   }
   shopping: {
     index: typeof routes['shopping.index']
@@ -62,6 +41,30 @@ export interface ApiDefinition {
     destroy: typeof routes['recipes.destroy']
     shopping: {
       store: typeof routes['recipes.shopping.store']
+    }
+  }
+  account: {
+    notifications: {
+      update: typeof routes['account.notifications.update']
+    }
+    pushDevices: {
+      store: typeof routes['account.push_devices.store']
+      destroy: typeof routes['account.push_devices.destroy']
+      test: typeof routes['account.push_devices.test']
+    }
+    show: typeof routes['account.show']
+    profile: {
+      update: typeof routes['account.profile.update']
+    }
+    email: {
+      update: typeof routes['account.email.update']
+    }
+    password: {
+      update: typeof routes['account.password.update']
+    }
+    destroy: typeof routes['account.destroy']
+    oauthConnections: {
+      destroy: typeof routes['account.oauth_connections.destroy']
     }
   }
   notifications: {

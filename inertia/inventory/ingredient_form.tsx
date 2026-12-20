@@ -15,6 +15,7 @@ import {
   InputGroupInput,
 } from '~/components/ui/input-group'
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group'
+import { useHousehold } from '~/households/use_household'
 import { AddedList, type Addition } from '~/inventory/added_list'
 import {
   defaultState,
@@ -94,6 +95,7 @@ export function IngredientForm({
   commonProducts,
   nameInput,
 }: IngredientFormProps) {
+  const household = useHousehold()
   const { today } = usePage().props
   const [draft, setDraft] = useState(EMPTY_DRAFT)
   const [additions, setAdditions] = useState<Addition[]>([])
@@ -224,6 +226,7 @@ export function IngredientForm({
     <>
       <Form
         route="inventory.store"
+        routeParams={{ household: household.id }}
         options={VISIT_OPTIONS}
         transform={() => ({
           name: product?.name,

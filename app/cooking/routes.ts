@@ -1,5 +1,6 @@
 import router from '@adonisjs/core/services/router'
 import { SESSION_CODE_PATTERN } from '#cooking/domain/cooking_session'
+import { HOUSEHOLD_ID_PATTERN } from '#households/domain/household_identifier'
 import { middleware } from '#start/kernel'
 import { demoThrottle, joinThrottle, sessionGuessThrottle } from '#start/limiter'
 
@@ -18,6 +19,8 @@ router
   .group(() => {
     router.post('recipes/:id/cook', [StartCookingSessionController, 'execute']).as('cooking.start')
   })
+  .prefix('households/:household')
+  .where('household', HOUSEHOLD_ID_PATTERN)
   .use([middleware.auth(), middleware.verified(), middleware.household()])
 
 /**

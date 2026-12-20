@@ -11,7 +11,10 @@ export default class GuestMiddleware {
     for (let guard of options.guards || [ctx.auth.defaultGuard]) {
       if (await ctx.auth.use(guard).check()) {
         ctx.session.reflash()
-        return ctx.response.redirect().withQs().toRoute('inventory.index')
+        return ctx.response
+          .redirect()
+          .withQs()
+          .toRoute('households.section', { section: 'inventory' })
       }
     }
 

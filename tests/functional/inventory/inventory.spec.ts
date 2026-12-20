@@ -3,7 +3,7 @@ import { sql } from 'kysely'
 import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog'
 import { db } from '#shared/services/db'
 import { inDays } from '#tests/helpers/dates'
-import { ownHousehold } from '#tests/helpers/households'
+import { householdPath, ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
@@ -62,24 +62,24 @@ test.group('Inventory', (group) => {
     const user = await createUser('ada@example.com')
 
     const added = await client
-      .post('/inventory')
+      .post(`${await householdPath(user)}/inventory`)
       .loginAs(user)
       .withCsrfToken()
       .form(TOMATOES)
       .redirects(0)
-    assertRedirectedTo(added, '/inventory')
+    assertRedirectedTo(added, `${await householdPath(user)}/inventory`)
     added.assertFlashMessage('event', { name: 'ingredient-add' })
     const [ingredient] = await storedIngredients(user)
     assert.equal(ingredient.name, 'Tomates cerises')
 
     await client
-      .patch(`/inventory/${ingredient.id}`)
+      .patch(`${await householdPath(user)}/inventory/${ingredient.id}`)
       .loginAs(user)
       .withCsrfToken()
       .form({ name: 'Tomates', state: 'frozen' })
       .redirects(0)
     await client
-      .post(`/inventory/${ingredient.id}/adjust`)
+      .post(`${await householdPath(user)}/inventory/${ingredient.id}/adjust`)
       .loginAs(user)
       .withCsrfToken()
       .form({ delta: -300 })
@@ -87,7 +87,11 @@ test.group('Inventory', (group) => {
     const [adjusted] = await storedIngredients(user)
     assert.include(adjusted, { name: 'Tomates', state: 'frozen', quantity: 0 })
 
-    await client.delete(`/inventory/${ingredient.id}`).loginAs(user).withCsrfToken().redirects(0)
+    await client
+      .delete(`${await householdPath(user)}/inventory/${ingredient.id}`)
+      .loginAs(user)
+      .withCsrfToken()
+      .redirects(0)
     assert.lengthOf(await storedIngredients(user), 0)
   })
 
@@ -107,10 +111,18 @@ test.group('Inventory', (group) => {
       { ...butter, state: 'frozen' },
       { ...butter, quantity: 2, unit: 'packet' },
     ]) {
-      await client.post('/inventory').loginAs(user).withCsrfToken().form(product).redirects(0)
+      await client
+        .post(`${await householdPath(user)}/inventory`)
+        .loginAs(user)
+        .withCsrfToken()
+        .form(product)
+        .redirects(0)
     }
 
-    const page = await client.get('/inventory').loginAs(user).withInertia()
+    const page = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
 
     const stored = await storedIngredients(user)
     assert.sameDeepMembers(
@@ -138,27 +150,35 @@ test.group('Inventory', (group) => {
   test('never touches another account', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await client.post('/inventory').loginAs(ada).withCsrfToken().form(TOMATOES).redirects(0)
+    await client
+      .post(`${await householdPath(ada)}/inventory`)
+      .loginAs(ada)
+      .withCsrfToken()
+      .form(TOMATOES)
+      .redirects(0)
     const [ingredient] = await storedIngredients(ada)
 
     const update = await client
-      .patch(`/inventory/${ingredient.id}`)
+      .patch(`${await householdPath(bob)}/inventory/${ingredient.id}`)
       .loginAs(bob)
       .withCsrfToken()
       .form({ name: 'Volées' })
       .redirects(0)
     const adjust = await client
-      .post(`/inventory/${ingredient.id}/adjust`)
+      .post(`${await householdPath(bob)}/inventory/${ingredient.id}/adjust`)
       .loginAs(bob)
       .withCsrfToken()
       .form({ delta: -100 })
       .redirects(0)
     const remove = await client
-      .delete(`/inventory/${ingredient.id}`)
+      .delete(`${await householdPath(bob)}/inventory/${ingredient.id}`)
       .loginAs(bob)
       .withCsrfToken()
       .redirects(0)
-    const page = await client.get('/inventory').loginAs(bob).withInertia()
+    const page = await client
+      .get(`${await householdPath(bob)}/inventory`)
+      .loginAs(bob)
+      .withInertia()
 
     update.assertFlashMessage('error', 'Ingrédient introuvable')
     adjust.assertFlashMessage('error', 'Ingrédient introuvable')
@@ -169,9 +189,14 @@ test.group('Inventory', (group) => {
 
   test('renders the pantry with the stock rules applied', async ({ client }) => {
     const user = await createUser('ada@example.com')
-    await client.post('/inventory').loginAs(user).withCsrfToken().form(TOMATOES).redirects(0)
     await client
-      .post('/inventory')
+      .post(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withCsrfToken()
+      .form(TOMATOES)
+      .redirects(0)
+    await client
+      .post(`${await householdPath(user)}/inventory`)
       .loginAs(user)
       .withCsrfToken()
       .form({
@@ -183,7 +208,10 @@ test.group('Inventory', (group) => {
       })
       .redirects(0)
 
-    const page = await client.get('/inventory').loginAs(user).withInertia()
+    const page = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
 
     page.assertInertiaComponent('inventory/index')
     page.assertInertiaPropsContains({
@@ -197,14 +225,25 @@ test.group('Inventory', (group) => {
   test('welcomes an empty pantry until the browser closed the dialog', async ({ client }) => {
     const user = await createUser('ada@example.com')
 
-    const first = await client.get('/inventory').loginAs(user).withInertia()
+    const first = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
     const closed = await client
-      .get('/inventory')
+      .get(`${await householdPath(user)}/inventory`)
       .loginAs(user)
       .plainCookie('pantry-welcome', 'seen')
       .withInertia()
-    await client.post('/inventory').loginAs(user).withCsrfToken().form(TOMATOES).redirects(0)
-    const filled = await client.get('/inventory').loginAs(user).withInertia()
+    await client
+      .post(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withCsrfToken()
+      .form(TOMATOES)
+      .redirects(0)
+    const filled = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
 
     first.assertInertiaPropsContains({ showWelcome: true })
     closed.assertInertiaPropsContains({ showWelcome: false })
@@ -217,7 +256,7 @@ test.group('Inventory', (group) => {
   }) => {
     const user = await createUser('ada@example.com')
     await client
-      .post('/inventory')
+      .post(`${await householdPath(user)}/inventory`)
       .loginAs(user)
       .withCsrfToken()
       .form({
@@ -231,7 +270,10 @@ test.group('Inventory', (group) => {
       .redirects(0)
     const [ingredient] = await storedIngredients(user)
 
-    const page = await client.get('/inventory').loginAs(user).withInertia()
+    const page = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
 
     page.assertInertiaPropsContains({
       ingredients: [
@@ -260,7 +302,7 @@ test.group('Inventory', (group) => {
 
     for (const category of INGREDIENT_CATEGORY_VALUES) {
       await client
-        .post('/inventory')
+        .post(`${await householdPath(user)}/inventory`)
         .loginAs(user)
         .withCsrfToken()
         .form({ ...TOMATOES, name: category, category })
@@ -276,25 +318,39 @@ test.group('Inventory', (group) => {
 
   test('flags an ingredient under its own threshold, never without one', async ({ client }) => {
     const user = await createUser('ada@example.com')
-    await client.post('/inventory').loginAs(user).withCsrfToken().form(TOMATOES).redirects(0)
+    await client
+      .post(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withCsrfToken()
+      .form(TOMATOES)
+      .redirects(0)
     const [ingredient] = await storedIngredients(user)
-    const withoutThreshold = await client.get('/inventory').loginAs(user).withInertia()
+    const withoutThreshold = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
 
     await client
-      .patch(`/inventory/${ingredient.id}`)
+      .patch(`${await householdPath(user)}/inventory/${ingredient.id}`)
       .loginAs(user)
       .withCsrfToken()
       .json({ lowStockThreshold: 300 })
       .redirects(0)
-    const under = await client.get('/inventory').loginAs(user).withInertia()
-    const negative = await client
-      .patch(`/inventory/${ingredient.id}`)
+    const under = await client
+      .get(`${await householdPath(user)}/inventory`)
       .loginAs(user)
-      .header('referer', '/inventory')
+      .withInertia()
+    const negative = await client
+      .patch(`${await householdPath(user)}/inventory/${ingredient.id}`)
+      .loginAs(user)
+      .header('referer', `${await householdPath(user)}/inventory`)
       .withCsrfToken()
       .json({ lowStockThreshold: -1 })
       .redirects(0)
-    const unchanged = await client.get('/inventory').loginAs(user).withInertia()
+    const unchanged = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
 
     withoutThreshold.assertInertiaPropsContains({
       ingredients: [{ lowStockThreshold: 0, isLowStock: false }],
@@ -314,20 +370,23 @@ test.group('Inventory', (group) => {
   }) => {
     const user = await createUser('ada@example.com')
     await client
-      .post('/inventory')
+      .post(`${await householdPath(user)}/inventory`)
       .loginAs(user)
       .withCsrfToken()
       .form({ ...YOGURTS, expiresOn: inDays(1) })
       .redirects(0)
     const [ingredient] = await storedIngredients(user)
     await client
-      .post(`/inventory/${ingredient.id}/batches`)
+      .post(`${await householdPath(user)}/inventory/${ingredient.id}/batches`)
       .loginAs(user)
       .withCsrfToken()
       .form({ quantity: 4, expiresOn: inDays(10) })
       .redirects(0)
 
-    const page = await client.get('/inventory').loginAs(user).withInertia()
+    const page = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
     page.assertInertiaPropsContains({
       ingredients: [
         { name: 'Yaourts', quantity: 8, expiryStatus: 'soon', expiresOn: inDays(1), daysLeft: 1 },
@@ -335,7 +394,7 @@ test.group('Inventory', (group) => {
     })
 
     await client
-      .post(`/inventory/${ingredient.id}/adjust`)
+      .post(`${await householdPath(user)}/inventory/${ingredient.id}/adjust`)
       .loginAs(user)
       .withCsrfToken()
       .form({ delta: -5 })
@@ -346,7 +405,7 @@ test.group('Inventory', (group) => {
     ])
 
     await client
-      .patch(`/inventory/${ingredient.id}/batches/${batch.id}`)
+      .patch(`${await householdPath(user)}/inventory/${ingredient.id}/batches/${batch.id}`)
       .loginAs(user)
       .withCsrfToken()
       .form({ expiresOn: '', quantity: 2 })
@@ -356,7 +415,7 @@ test.group('Inventory', (group) => {
     ])
 
     await client
-      .delete(`/inventory/${ingredient.id}/batches/${batch.id}`)
+      .delete(`${await householdPath(user)}/inventory/${ingredient.id}/batches/${batch.id}`)
       .loginAs(user)
       .withCsrfToken()
       .redirects(0)
@@ -366,24 +425,29 @@ test.group('Inventory', (group) => {
   test('refuses invalid dates and batches of another account', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await client.post('/inventory').loginAs(ada).withCsrfToken().form(YOGURTS).redirects(0)
+    await client
+      .post(`${await householdPath(ada)}/inventory`)
+      .loginAs(ada)
+      .withCsrfToken()
+      .form(YOGURTS)
+      .redirects(0)
     const [ingredient] = await storedIngredients(ada)
     const [batch] = await storedBatches(ingredient.id)
 
     const invalid = await client
-      .post(`/inventory/${ingredient.id}/batches`)
+      .post(`${await householdPath(ada)}/inventory/${ingredient.id}/batches`)
       .loginAs(ada)
       .withCsrfToken()
       .form({ quantity: 1, expiresOn: '2026-02-30' })
       .redirects(0)
     const stolen = await client
-      .patch(`/inventory/${ingredient.id}/batches/${batch.id}`)
+      .patch(`${await householdPath(bob)}/inventory/${ingredient.id}/batches/${batch.id}`)
       .loginAs(bob)
       .withCsrfToken()
       .form({ quantity: 1 })
       .redirects(0)
     const missing = await client
-      .delete(`/inventory/${ingredient.id}/batches/nope`)
+      .delete(`${await householdPath(ada)}/inventory/${ingredient.id}/batches/nope`)
       .loginAs(ada)
       .withCsrfToken()
       .redirects(0)
@@ -398,9 +462,16 @@ test.group('Inventory', (group) => {
 
   test('renders the pantry as Markdown for an assistant', async ({ client, assert }) => {
     const user = await createUser('ada@example.com')
-    await client.post('/inventory').loginAs(user).withCsrfToken().form(TOMATOES).redirects(0)
+    await client
+      .post(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withCsrfToken()
+      .form(TOMATOES)
+      .redirects(0)
 
-    const markdown = await client.get('/inventory/markdown').loginAs(user)
+    const markdown = await client
+      .get(`${await householdPath(user)}/inventory/markdown`)
+      .loginAs(user)
 
     markdown.assertStatus(200)
     assert.include(markdown.header('content-type'), 'text/markdown')

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { formatAmount, plural } from '#utils/text'
 import { CopyButton } from '~/components/copy_button'
 import { Button } from '~/components/ui/button'
+import { useHousehold } from '~/households/use_household'
 import { usePushSubscription } from '~/notifications/use_push_subscription'
 import { formatRecipeText, ingredientsByRef } from '~/recipes/format'
 import { NotesRenderer } from '~/recipes/notes_renderer'
@@ -18,6 +19,7 @@ interface RecipeDetailProps {
 }
 
 export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
+  const household = useHousehold()
   const [completedSteps, setCompleted] = useState<string[]>([])
   const push = usePushSubscription()
   const ingredients = ingredientsByRef(recipe.ingredients)
@@ -39,7 +41,7 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
         </div>
         <div className="flex flex-wrap gap-2">
           {recipe.steps.length > 0 && (
-            <Form route="cooking.start" routeParams={{ id: recipe.id }}>
+            <Form route="cooking.start" routeParams={{ household: household.id, id: recipe.id }}>
               {({ processing }) => (
                 <>
                   {push.endpoint && <input type="hidden" name="device" value={push.endpoint} />}

@@ -6,6 +6,7 @@ import { Page, PageHeader } from '~/components/page'
 import { Button } from '~/components/ui/button'
 import { OngoingCookingSessions } from '~/cooking/ongoing_cooking_sessions'
 import { type OngoingCookingSession } from '~/cooking/types'
+import { useHousehold } from '~/households/use_household'
 import { RecipeLibrary } from '~/recipes/recipe_library'
 import { type RecipeSummary } from '~/recipes/types'
 import { UnitConverter } from '~/recipes/unit_converter'
@@ -17,6 +18,7 @@ type PageProps = InertiaProps<{
 }>
 
 export default function Recipes({ recipes, ongoingSessions }: PageProps) {
+  const household = useHousehold()
   return (
     <>
       <Head title="Recettes" />
@@ -27,7 +29,10 @@ export default function Recipes({ recipes, ongoingSessions }: PageProps) {
           actions={
             <>
               <UnitConverter />
-              <Button nativeButton={false} render={<Link route="recipes.create" />}>
+              <Button
+                nativeButton={false}
+                render={<Link route="recipes.create" routeParams={{ household: household.id }} />}
+              >
                 <PlusIcon data-icon="inline-start" />
                 Créer
               </Button>

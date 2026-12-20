@@ -1,4 +1,5 @@
 import { useRouter } from '@adonisjs/inertia/react'
+import { useHousehold } from '~/households/use_household'
 import { type Ingredient } from '~/inventory/catalog'
 
 export const VISIT_OPTIONS = { preserveScroll: true, preserveState: true } as const
@@ -6,8 +7,9 @@ export const VISIT_OPTIONS = { preserveScroll: true, preserveState: true } as co
 type IngredientChanges = Partial<Pick<Ingredient, 'name' | 'quantity' | 'lowStockThreshold'>>
 
 export function useIngredientActions(ingredient: Ingredient) {
+  const household = useHousehold()
   const router = useRouter()
-  const routeParams = { id: ingredient.id }
+  const routeParams = { household: household.id, id: ingredient.id }
 
   function update(changes: IngredientChanges) {
     router.visit({ route: 'inventory.update', routeParams }, { ...VISIT_OPTIONS, data: changes })
@@ -28,7 +30,7 @@ export function useIngredientActions(ingredient: Ingredient) {
 
   function addToShoppingList() {
     router.visit(
-      { route: 'shopping.store' },
+      { route: 'shopping.store', routeParams: { household: household.id } },
       { ...VISIT_OPTIONS, data: { name: ingredient.name, state: ingredient.state } }
     )
   }

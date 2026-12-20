@@ -5,6 +5,7 @@ import { formatAmount, plural } from '#utils/text'
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Button } from '~/components/ui/button'
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
+import { useHousehold } from '~/households/use_household'
 import { CheckRow } from '~/shopping/check_row'
 import { type RecipeShoppingIngredient } from '~/shopping/types'
 
@@ -29,6 +30,7 @@ function IngredientPicker({
   ingredients,
   onDone,
 }: RecipeShoppingDialogProps & { onDone: () => void }) {
+  const household = useHousehold()
   const router = useRouter()
   const [refs, setRefs] = useState(
     ingredients.filter(({ status }) => status === 'missing').map(({ ref }) => ref)
@@ -59,7 +61,10 @@ function IngredientPicker({
         disabled={refs.length === 0}
         onClick={() =>
           router.visit(
-            { route: 'recipes.shopping.store', routeParams: { id: recipeId } },
+            {
+              route: 'recipes.shopping.store',
+              routeParams: { household: household.id, id: recipeId },
+            },
             { preserveScroll: true, preserveState: true, data: { refs }, onSuccess: onDone }
           )
         }

@@ -1,7 +1,7 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
 import { inDays } from '#tests/helpers/dates'
-import { ownHousehold } from '#tests/helpers/households'
+import { householdPath, ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
@@ -21,7 +21,7 @@ test.group('Expiry warnings', (group) => {
   test('grades the pantry against the warning days the user set', async ({ client, assert }) => {
     const user = await createUser('ada@example.com')
     await client
-      .post('/inventory')
+      .post(`${await householdPath(user)}/inventory`)
       .loginAs(user)
       .withCsrfToken()
       .form({
@@ -35,11 +35,14 @@ test.group('Expiry warnings', (group) => {
       })
       .redirects(0)
 
-    const before = await client.get('/inventory').loginAs(user).withInertia()
+    const before = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
     before.assertInertiaPropsContains({ ingredients: [{ expiryStatus: 'ok' }] })
 
     const response = await client
-      .put('/account/expiry-warnings')
+      .put(`${await householdPath(user)}/expiry-warnings`)
       .loginAs(user)
       .withCsrfToken()
       .json({
@@ -55,7 +58,10 @@ test.group('Expiry warnings', (group) => {
       { category: 'dairy', perishable_days: 7, shelf_stable_days: null },
     ])
 
-    const after = await client.get('/inventory').loginAs(user).withInertia()
+    const after = await client
+      .get(`${await householdPath(user)}/inventory`)
+      .loginAs(user)
+      .withInertia()
     after.assertInertiaPropsContains({ ingredients: [{ expiryStatus: 'soon' }] })
 
     const account = await client.get('/account').loginAs(user).withInertia()
@@ -67,14 +73,14 @@ test.group('Expiry warnings', (group) => {
   test('puts every warning back to its default', async ({ client, assert }) => {
     const user = await createUser('ada@example.com')
     await client
-      .put('/account/expiry-warnings')
+      .put(`${await householdPath(user)}/expiry-warnings`)
       .loginAs(user)
       .withCsrfToken()
       .json({ warnings: [{ category: 'dairy', perishable: 7, shelfStable: 20 }] })
       .redirects(0)
 
     await client
-      .put('/account/expiry-warnings')
+      .put(`${await householdPath(user)}/expiry-warnings`)
       .loginAs(user)
       .withCsrfToken()
       .json({ warnings: [] })
@@ -88,7 +94,7 @@ test.group('Expiry warnings', (group) => {
 
     for (const perishable of [-1, 366, 2.5]) {
       await client
-        .put('/account/expiry-warnings')
+        .put(`${await householdPath(user)}/expiry-warnings`)
         .loginAs(user)
         .withCsrfToken()
         .json({ warnings: [{ category: 'dairy', perishable, shelfStable: null }] })

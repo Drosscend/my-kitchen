@@ -55,6 +55,9 @@ export default class GoogleCallbackController {
     }
 
     await auth.use('web').login(result.value.user)
-    return response.redirect().withQs(false).toIntendedRoute('inventory.index')
+    return response
+      .redirect()
+      .withQs(false)
+      .toIntendedRoute('households.section', { section: 'inventory' })
   }
 }

@@ -1,4 +1,5 @@
 import router from '@adonisjs/core/services/router'
+import { HOUSEHOLD_ID_PATTERN } from '#households/domain/household_identifier'
 import { middleware } from '#start/kernel'
 
 const RecipeLibraryController = () => import('#app/recipes/controllers/recipe_library_controller')
@@ -24,4 +25,6 @@ router
       .post('recipes/:id/shopping', [AddRecipeToShoppingListController, 'execute'])
       .as('recipes.shopping.store')
   })
+  .prefix('households/:household')
+  .where('household', HOUSEHOLD_ID_PATTERN)
   .use([middleware.auth(), middleware.verified(), middleware.household()])

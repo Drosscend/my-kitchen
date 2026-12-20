@@ -23,6 +23,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field
 import { Input } from '~/components/ui/input'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group'
 import { Switch } from '~/components/ui/switch'
+import { useHousehold } from '~/households/use_household'
 import { usePushSubscription } from '~/notifications/use_push_subscription'
 import { type InertiaProps } from '~/types'
 
@@ -289,6 +290,7 @@ function NotificationSettings({
 }
 
 function ExpiryWarningSettings({ warnings }: { warnings: Data.Inventory.ExpiryWarning[] }) {
+  const household = useHousehold()
   const router = useRouter()
   const isCustomized = warnings.some(
     (warning) => warning.custom.perishable !== null || warning.custom.shelfStable !== null
@@ -301,7 +303,8 @@ function ExpiryWarningSettings({ warnings }: { warnings: Data.Inventory.ExpiryWa
       key={warnings
         .map((warning) => `${warning.custom.perishable}:${warning.custom.shelfStable}`)
         .join('|')}
-      route="account.expiry_warnings.update"
+      route="expiry_warnings.update"
+      routeParams={{ household: household.id }}
       errorBag="expiryWarnings"
       options={{ preserveScroll: true }}
       className="space-y-6"
@@ -380,7 +383,7 @@ function ExpiryWarningSettings({ warnings }: { warnings: Data.Inventory.ExpiryWa
                 disabled={processing}
                 onClick={() =>
                   router.visit(
-                    { route: 'account.expiry_warnings.update' },
+                    { route: 'expiry_warnings.update', routeParams: { household: household.id } },
                     { preserveScroll: true, data: { warnings: [] } }
                   )
                 }

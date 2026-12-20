@@ -3,6 +3,7 @@ import { router as inertiaRouter } from '@inertiajs/react'
 import { ArrowLeftIcon, CheckIcon, PlusIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '~/components/ui/button'
+import { useHousehold } from '~/households/use_household'
 import { EditorGuide } from '~/recipes/editor_guide'
 import { IngredientEditor } from '~/recipes/ingredient_editor'
 import { NotesEditor } from '~/recipes/notes_editor'
@@ -46,6 +47,7 @@ function useLeaveGuard(isDirty: boolean) {
 }
 
 export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
+  const household = useHousehold()
   const router = useRouter()
   const [draft, setDraft] = useState(() => draftFrom(recipe))
   const [saved] = useState(() => JSON.stringify(toPayload(draftFrom(recipe))))
@@ -115,8 +117,8 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 
     router.visit(
       recipe
-        ? { route: 'recipes.update', routeParams: { id: recipe.id } }
-        : { route: 'recipes.store' },
+        ? { route: 'recipes.update', routeParams: { household: household.id, id: recipe.id } }
+        : { route: 'recipes.store', routeParams: { household: household.id } },
       {
         data: payload,
         preserveState: true,
@@ -156,9 +158,9 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
   }
 
   const backLink = recipe ? (
-    <Link route="recipes.show" routeParams={{ id: recipe.id }} />
+    <Link route="recipes.show" routeParams={{ household: household.id, id: recipe.id }} />
   ) : (
-    <Link route="recipes.index" />
+    <Link route="recipes.index" routeParams={{ household: household.id }} />
   )
 
   const actions = (

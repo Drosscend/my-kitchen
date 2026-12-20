@@ -4,6 +4,7 @@ import { PlusIcon } from 'lucide-react'
 import { useState } from 'react'
 import { normalizeText } from '#utils/text'
 import { Button } from '~/components/ui/button'
+import { useHousehold } from '~/households/use_household'
 import { type Catalog, type CommonProduct } from '~/inventory/catalog'
 import { CategoryMark } from '~/inventory/category_mark'
 import { search } from '~/search'
@@ -54,6 +55,7 @@ function suggestionsFor({
 const VISIT_OPTIONS = { preserveScroll: true, preserveState: true, async: true }
 
 export function AddItemForm(props: AddItemFormProps) {
+  const household = useHousehold()
   const router = useRouter()
   const [name, setName] = useState('')
   const suggestions = name.trim()
@@ -62,7 +64,7 @@ export function AddItemForm(props: AddItemFormProps) {
 
   function pick(suggestion: Suggestion) {
     router.visit(
-      { route: 'shopping.store' },
+      { route: 'shopping.store', routeParams: { household: household.id } },
       { ...VISIT_OPTIONS, data: { name: suggestion.name, state: suggestion.state } }
     )
     setName('')
@@ -71,6 +73,7 @@ export function AddItemForm(props: AddItemFormProps) {
   return (
     <Form
       route="shopping.store"
+      routeParams={{ household: household.id }}
       options={VISIT_OPTIONS}
       transform={() => ({ name })}
       onBefore={() => name.trim() !== ''}

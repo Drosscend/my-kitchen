@@ -28,6 +28,6 @@ export default class LoginController {
     }
 
     await auth.use('web').login(result.value)
-    return response.redirect().toIntendedRoute('inventory.index')
+    return response.redirect().toIntendedRoute('households.section', { section: 'inventory' })
   }
 }

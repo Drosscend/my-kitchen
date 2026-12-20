@@ -3,6 +3,7 @@ import { XIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '~/components/ui/button'
 import { Checkbox } from '~/components/ui/checkbox'
+import { useHousehold } from '~/households/use_household'
 import { type Catalog } from '~/inventory/catalog'
 import { ItemDialog } from '~/shopping/item_dialog'
 import { purchaseLabel } from '~/shopping/purchase_label'
@@ -24,6 +25,7 @@ function scrollToRow(row: HTMLLIElement | null) {
  * A ticked row stays a moment, long enough to take it back, then folds away.
  */
 export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: ShoppingRowProps) {
+  const household = useHousehold()
   const router = useRouter()
   const toggle = useBasketToggle(item)
   const [isEditing, setEditing] = useState(false)
@@ -62,7 +64,10 @@ export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: Sho
             aria-label={`Retirer ${item.name} de la liste`}
             onClick={() =>
               router.visit(
-                { route: 'shopping.destroy', routeParams: { id: item.id } },
+                {
+                  route: 'shopping.destroy',
+                  routeParams: { household: household.id, id: item.id },
+                },
                 { preserveScroll: true, preserveState: true }
               )
             }

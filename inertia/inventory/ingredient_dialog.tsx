@@ -7,6 +7,7 @@ import { Button } from '~/components/ui/button'
 import { DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog'
 import { Field, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
+import { useHousehold } from '~/households/use_household'
 import { type Batch, type Catalog, type Ingredient } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import { ExpiryStamp } from '~/inventory/expiry_stamp'
@@ -28,8 +29,9 @@ function BatchRow({
   batch: Batch
   catalog: Catalog
 }) {
+  const household = useHousehold()
   const router = useRouter()
-  const routeParams = { id: ingredient.id, batchId: batch.id }
+  const routeParams = { household: household.id, id: ingredient.id, batchId: batch.id }
 
   function update(changes: { quantity?: number; expiresOn?: string | null; expiryKind?: string }) {
     router.visit(
@@ -101,12 +103,13 @@ function BatchRow({
 }
 
 function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
+  const household = useHousehold()
   const [expiryKind, setExpiryKind] = useState<string>(ingredient.defaultExpiryKind)
 
   return (
     <Form
       route="inventory.batches.store"
-      routeParams={{ id: ingredient.id }}
+      routeParams={{ household: household.id, id: ingredient.id }}
       options={VISIT_OPTIONS}
       resetOnSuccess
       className="grid grid-cols-(--batch-columns) items-end gap-2"

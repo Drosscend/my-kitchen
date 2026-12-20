@@ -21,6 +21,6 @@ export default class RemoveIngredientBatchController {
       session.flash('listed', { id, name, isAdded: true })
     }
 
-    return response.redirect().toRoute('inventory.index')
+    return response.redirect().toRoute('inventory.index', { household: params.household })
   }
 }

@@ -6,6 +6,7 @@ import { Button } from '~/components/ui/button'
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog'
 import { Field, FieldError, FieldLabel } from '~/components/ui/field'
 import { Input } from '~/components/ui/input'
+import { useHousehold } from '~/households/use_household'
 import { type Catalog } from '~/inventory/catalog'
 import { CatalogSelect } from '~/inventory/catalog_select'
 import { categoryIcon } from '~/inventory/option_icons'
@@ -20,6 +21,7 @@ interface ItemDialogProps {
 }
 
 function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
+  const household = useHousehold()
   const router = useRouter()
   const [unit, setUnit] = useState<string>(item.unit)
   const [category, setCategory] = useState<string>(item.category)
@@ -28,7 +30,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
   return (
     <Form
       route="shopping.update"
-      routeParams={{ id: item.id }}
+      routeParams={{ household: household.id, id: item.id }}
       options={{ preserveScroll: true, preserveState: true }}
       onSuccess={() => onOpenChange(false)}
       className="flex flex-col gap-6"
@@ -97,7 +99,10 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
               size="lg"
               onClick={() =>
                 router.visit(
-                  { route: 'shopping.destroy', routeParams: { id: item.id } },
+                  {
+                    route: 'shopping.destroy',
+                    routeParams: { household: household.id, id: item.id },
+                  },
                   { preserveScroll: true, preserveState: true }
                 )
               }

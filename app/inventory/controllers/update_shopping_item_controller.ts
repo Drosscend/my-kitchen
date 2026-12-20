@@ -29,6 +29,6 @@ export default class UpdateShoppingItemController {
       session.flash('error', shoppingErrorMessages[result.error.type])
     }
 
-    return response.redirect().toRoute('shopping.index')
+    return response.redirect().toRoute('shopping.index', { household: params.household })
   }
 }
