@@ -80,7 +80,7 @@ test.group('Home page', (group) => {
 	test('sends a signed-in user to the pantry', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 
-		const response = await client.get('/').loginAs(user).redirects(0);
+		const response = await client.get('/').loginAs(user);
 
 		assertRedirectedTo(response, '/inventory');
 	});

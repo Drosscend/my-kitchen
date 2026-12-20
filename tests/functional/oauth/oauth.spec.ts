@@ -5,6 +5,7 @@ import { db } from '#shared/services/db';
 import env from '#start/env';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { queuedMessage } from '#tests/helpers/mail';
+import { rpc } from '#tests/helpers/mcp';
 import {
 	authorize,
 	CLAUDE_CALLBACK,
@@ -22,15 +23,6 @@ import type { ApiClient } from '@japa/api-client';
 
 const ISSUER = 'http://localhost:3333';
 const SERVER = `http://${env.get('HOST')}:${env.get('PORT')}`;
-
-function listTools(client: ApiClient, token: string) {
-	return client
-		.post('/mcp')
-		.header('accept', 'application/json, text/event-stream')
-		.header('mcp-protocol-version', '2025-11-25')
-		.bearerToken(token)
-		.json({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
-}
 
 function refresh(client: ApiClient, clientId: string, refreshToken: string) {
 	return client.post('/oauth/token').form({
@@ -121,8 +113,8 @@ test.group('OAuth authorization', (group) => {
 				resource: MCP_RESOURCE,
 			});
 
-		const anyPort = await client.get(`/oauth/authorize?${query('http://localhost:51234/callback')}`).redirects(0);
-		const otherPath = await client.get(`/oauth/authorize?${query('http://localhost:51234/elsewhere')}`).redirects(0);
+		const anyPort = await client.get(`/oauth/authorize?${query('http://localhost:51234/callback')}`);
+		const otherPath = await client.get(`/oauth/authorize?${query('http://localhost:51234/elsewhere')}`);
 
 		anyPort.assertStatus(303);
 		otherPath.assertStatus(400);
@@ -138,14 +130,12 @@ test.group('OAuth authorization', (group) => {
 		const clientId = await registerClient(client);
 		const { jar, consentPath } = await startAuthorization(client, clientId, pkcePair().challenge);
 
-		const guest = await jar.apply(client.get(consentPath).redirects(0));
+		const guest = await jar.apply(client.get(consentPath));
 
 		const login = await client
 			.post('/login')
 			.withSession({ redirect: { intendedUrl: consentPath } })
-			.withCsrfToken()
-			.form({ email: user.email, password: 'a-secure-password' })
-			.redirects(0);
+			.form({ email: user.email, password: 'a-secure-password' });
 
 		assertRedirectedTo(guest, '/login');
 		guest.assertSession('redirect.intendedUrl', consentPath);
@@ -163,7 +153,7 @@ test.group('OAuth authorization', (group) => {
 		assert.equal(tokens.token_type, 'Bearer');
 		assert.include(tokens.scope ?? '', 'mcp');
 		assert.isString(tokens.refresh_token);
-		const tools = await listTools(client, tokens.access_token);
+		const tools = await rpc(client, tokens.access_token, 'tools/list', {});
 		tools.assertStatus(200);
 	});
 
@@ -202,12 +192,10 @@ test.group('OAuth authorization', (group) => {
 		const clientId = await registerClient(client);
 		const { jar, consentPath } = await startAuthorization(client, clientId, pkcePair().challenge);
 
-		const denied = await jar.apply(
-			client.post(`${consentPath}/deny`).loginAs(user).withCsrfToken().withInertia().redirects(0),
-		);
+		const denied = await jar.apply(client.post(`${consentPath}/deny`).loginAs(user).withInertia());
 
 		denied.assertStatus(409);
-		const resumed = await jar.apply(client.get(locationPath(denied)).redirects(0));
+		const resumed = await jar.apply(client.get(locationPath(denied)));
 
 		const callback = new URL(locationPath(resumed));
 		assert.equal(callback.searchParams.get('error'), 'access_denied');
@@ -226,7 +214,7 @@ test.group('OAuth authorization', (group) => {
 			resource: 'https://api.example.com/',
 		});
 
-		const response = await client.get(`/oauth/authorize?${query}`).redirects(0);
+		const response = await client.get(`/oauth/authorize?${query}`);
 
 		assert.equal(new URL(locationPath(response)).searchParams.get('error'), 'invalid_target');
 	});
@@ -241,7 +229,7 @@ test.group('OAuth authorization', (group) => {
 			resource: MCP_RESOURCE,
 		});
 
-		const response = await client.get(`/oauth/authorize?${query}`).redirects(0);
+		const response = await client.get(`/oauth/authorize?${query}`);
 
 		assert.equal(new URL(locationPath(response)).searchParams.get('error'), 'invalid_request');
 	});
@@ -249,7 +237,7 @@ test.group('OAuth authorization', (group) => {
 	test('sends back to the account page when the request expired', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 
-		const response = await client.get('/oauth/interaction/unknown').loginAs(user).redirects(0);
+		const response = await client.get('/oauth/interaction/unknown').loginAs(user);
 
 		assertRedirectedTo(response, '/account');
 		response.assertFlashMessage('error', "La demande de connexion a expiré : relance-la depuis l'assistant");
@@ -272,13 +260,13 @@ test.group('OAuth tokens', (group) => {
 		refreshed.assertStatus(200);
 		const rotated: OAuthTokens = refreshed.body();
 		assert.notEqual(rotated.refresh_token, tokens.refresh_token);
-		const tools = await listTools(client, rotated.access_token);
+		const tools = await rpc(client, rotated.access_token, 'tools/list', {});
 		tools.assertStatus(200);
 
 		const replayed = await refresh(client, clientId, tokens.refresh_token ?? '');
 		replayed.assertStatus(400);
 		replayed.assertBodyContains({ error: 'invalid_grant' });
-		const toolsAfterReplay = await listTools(client, rotated.access_token);
+		const toolsAfterReplay = await rpc(client, rotated.access_token, 'tools/list', {});
 		toolsAfterReplay.assertStatus(401);
 	});
 });
@@ -294,7 +282,7 @@ test.group('OAuth connections', (group) => {
 	test('lists the connected assistants and revokes their access', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		const { tokens } = await authorize(client, user);
-		await listTools(client, tokens.access_token);
+		await rpc(client, tokens.access_token, 'tools/list', {});
 
 		const page = await client.get('/account').loginAs(user).withInertia();
 		page.assertInertiaPropsContains({ mcpUrl: MCP_RESOURCE });
@@ -302,14 +290,10 @@ test.group('OAuth connections', (group) => {
 		assert.equal(connection.clientName, 'Claude');
 		assert.isNotNull(connection.lastUsedAt);
 
-		const revoked = await client
-			.delete(`/account/oauth-connections/${connection.id}`)
-			.loginAs(user)
-			.withCsrfToken()
-			.redirects(0);
+		const revoked = await client.delete(`/account/oauth-connections/${connection.id}`).loginAs(user);
 
 		revoked.assertFlashMessage('success', 'Accès révoqué');
-		const tools = await listTools(client, tokens.access_token);
+		const tools = await rpc(client, tokens.access_token, 'tools/list', {});
 		tools.assertStatus(401);
 		const accountPage = await client.get('/account').loginAs(user).withInertia();
 		accountPage.assertInertiaPropsContains({
@@ -324,14 +308,10 @@ test.group('OAuth connections', (group) => {
 		const page = await client.get('/account').loginAs(ada).withInertia();
 		const [connection] = page.inertiaProps.oauthConnections;
 
-		const response = await client
-			.delete(`/account/oauth-connections/${connection.id}`)
-			.loginAs(bob)
-			.withCsrfToken()
-			.redirects(0);
+		const response = await client.delete(`/account/oauth-connections/${connection.id}`).loginAs(bob);
 
 		response.assertFlashMessage('error', 'Application introuvable');
-		const tools = await listTools(client, tokens.access_token);
+		const tools = await rpc(client, tokens.access_token, 'tools/list', {});
 		tools.assertStatus(200);
 	});
 
@@ -341,7 +321,7 @@ test.group('OAuth connections', (group) => {
 
 		await db.deleteFrom('users').execute();
 
-		const tools = await listTools(client, tokens.access_token);
+		const tools = await rpc(client, tokens.access_token, 'tools/list', {});
 		tools.assertStatus(401);
 	});
 });

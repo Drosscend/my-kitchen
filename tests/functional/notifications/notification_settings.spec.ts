@@ -34,12 +34,7 @@ test.group('Notification settings', (group) => {
 			householdAlerts: [{ isShared: false }],
 		});
 
-		const response = await client
-			.put('/account/notifications')
-			.loginAs(user)
-			.withCsrfToken()
-			.json({ expiryMail: false })
-			.redirects(0);
+		const response = await client.put('/account/notifications').loginAs(user).json({ expiryMail: false });
 
 		assertRedirectedTo(response, '/account');
 		const expiryMail = await storedExpiryMail(user);
@@ -59,9 +54,7 @@ test.group('Notification settings', (group) => {
 	test('sends a mailbox that opens the unsubscribe link to the settings', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 
-		const response = await client
-			.get(`/notifications/unsubscribe/${signUnsubscribeToken(user.getIdentifier())}`)
-			.redirects(0);
+		const response = await client.get(`/notifications/unsubscribe/${signUnsubscribeToken(user.getIdentifier())}`);
 
 		assertRedirectedTo(response, '/account#notifications');
 		const expiryMail = await storedExpiryMail(user);
@@ -85,9 +78,7 @@ test.group('Notification settings', (group) => {
 			await client
 				.post('/account/push-devices')
 				.loginAs(user)
-				.withCsrfToken()
-				.json({ endpoint, keys: { p256dh: 'p256dh-key', auth: 'auth-secret' } })
-				.redirects(0);
+				.json({ endpoint, keys: { p256dh: 'p256dh-key', auth: 'auth-secret' } });
 		}
 
 		const pushSubscriptions = await db.selectFrom('push_subscriptions').selectAll().execute();
@@ -101,7 +92,6 @@ test.group('Notification settings', (group) => {
 		const added = await client
 			.post('/account/push-devices')
 			.loginAs(user)
-			.withCsrfToken()
 			.header(
 				'user-agent',
 				'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36',
@@ -109,8 +99,7 @@ test.group('Notification settings', (group) => {
 			.json({
 				endpoint: 'https://push.example/one',
 				keys: { p256dh: 'p256dh-key', auth: 'auth-secret' },
-			})
-			.redirects(0);
+			});
 
 		assertRedirectedTo(added, '/account');
 		added.assertFlashMessage('event', { name: 'push-enable' });
@@ -122,20 +111,12 @@ test.group('Notification settings', (group) => {
 		});
 		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
 
-		const tested = await client
-			.post(`/account/push-devices/${device.id}/test`)
-			.loginAs(user)
-			.withCsrfToken()
-			.redirects(0);
+		const tested = await client.post(`/account/push-devices/${device.id}/test`).loginAs(user);
 
 		assertRedirectedTo(tested, '/account');
 		assert.lengthOf(sender.sent, 1);
 
-		const removed = await client
-			.delete(`/account/push-devices/${device.id}`)
-			.loginAs(user)
-			.withCsrfToken()
-			.redirects(0);
+		const removed = await client.delete(`/account/push-devices/${device.id}`).loginAs(user);
 
 		assertRedirectedTo(removed, '/account');
 		const pushSubscriptions = await db.selectFrom('push_subscriptions').selectAll().execute();
@@ -152,9 +133,7 @@ test.group('Notification settings', (group) => {
 		const muted = await client
 			.put(`/account/notifications/households/${bobHousehold}`)
 			.loginAs(ada)
-			.withCsrfToken()
-			.json({ isFollowed: false })
-			.redirects(0);
+			.json({ isFollowed: false });
 
 		const page = await client.get('/account').loginAs(ada).withInertia();
 		const household = await client.get(`/households/${bobHousehold}`).loginAs(ada).withInertia();
@@ -169,12 +148,7 @@ test.group('Notification settings', (group) => {
 			],
 		});
 
-		await client
-			.put(`/account/notifications/households/${bobHousehold}`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.json({ isFollowed: true })
-			.redirects(0);
+		await client.put(`/account/notifications/households/${bobHousehold}`).loginAs(ada).json({ isFollowed: true });
 
 		const mutedHouseholds = await db.selectFrom('muted_households').selectAll().execute();
 		assert.lengthOf(mutedHouseholds, 0);
@@ -188,10 +162,8 @@ test.group('Notification settings', (group) => {
 		await client
 			.put(`/account/notifications/households/${bobHouseholdId.toString()}`)
 			.loginAs(ada)
-			.withCsrfToken()
 			.header('referer', '/account')
-			.json({ isFollowed: false })
-			.redirects(0);
+			.json({ isFollowed: false });
 
 		const mutedHouseholds = await db.selectFrom('muted_households').selectAll().execute();
 		assert.lengthOf(mutedHouseholds, 0);
@@ -203,14 +175,9 @@ test.group('Notification settings', (group) => {
 		await joinHousehold(ada, bob);
 		const bobHouseholdId = await ownHousehold(bob);
 		const bobHousehold = bobHouseholdId.toString();
-		await client
-			.put(`/account/notifications/households/${bobHousehold}`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.json({ isFollowed: false })
-			.redirects(0);
+		await client.put(`/account/notifications/households/${bobHousehold}`).loginAs(ada).json({ isFollowed: false });
 
-		await client.delete(`/households/${bobHousehold}/membership`).loginAs(ada).withCsrfToken().redirects(0);
+		await client.delete(`/households/${bobHousehold}/membership`).loginAs(ada);
 
 		const mutedHouseholds = await db.selectFrom('muted_households').selectAll().execute();
 		assert.lengthOf(mutedHouseholds, 0);

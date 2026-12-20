@@ -17,14 +17,12 @@ test.group('Account', (group) => {
 	test('brings a guest back to the page a link of the app asked for', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 
-		const guest = await client.get('/recipes').withInertia().redirects(0);
+		const guest = await client.get('/recipes').withInertia();
 
 		const login = await client
 			.post('/login')
 			.withSession({ redirect: { intendedUrl: '/recipes' } })
-			.withCsrfToken()
-			.form({ email: user.email, password: TEST_PASSWORD })
-			.redirects(0);
+			.form({ email: user.email, password: TEST_PASSWORD });
 
 		assertRedirectedTo(guest, '/login');
 		guest.assertSession('redirect.intendedUrl', '/recipes');
@@ -60,12 +58,7 @@ test.group('Account', (group) => {
 	test('updates the display name', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 
-		const response = await client
-			.post('/account/profile')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({ name: '  Ada  ' })
-			.redirects(0);
+		const response = await client.post('/account/profile').loginAs(user).form({ name: '  Ada  ' });
 
 		assertRedirectedTo(response, '/account');
 		const adaAccount = await storedUser('ada@example.com');
@@ -75,13 +68,7 @@ test.group('Account', (group) => {
 	test('keeps the first name when the new one is blank', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 
-		await client
-			.post('/account/profile')
-			.loginAs(user)
-			.withCsrfToken()
-			.header('referer', '/account')
-			.form({ name: '   ' })
-			.redirects(0);
+		await client.post('/account/profile').loginAs(user).header('referer', '/account').form({ name: '   ' });
 
 		const adaAccount = await storedUser('ada@example.com');
 		assert.equal(adaAccount?.name, 'Ada Lovelace');
@@ -94,9 +81,7 @@ test.group('Account', (group) => {
 		const request = await client
 			.post('/account/email')
 			.loginAs(user)
-			.withCsrfToken()
-			.form({ email: 'new@example.com', password: TEST_PASSWORD })
-			.redirects(0);
+			.form({ email: 'new@example.com', password: TEST_PASSWORD });
 
 		assertRedirectedTo(request, '/account');
 		const message = await queuedMessage(mailer);
@@ -105,7 +90,7 @@ test.group('Account', (group) => {
 		assert.isUndefined(newAccount);
 
 		const token = await queuedLink(mailer, /\/verify-email\/(\S+)/);
-		const verified = await client.get(`/verify-email/${token}`).loginAs(user).redirects(0);
+		const verified = await client.get(`/verify-email/${token}`).loginAs(user);
 
 		assertRedirectedTo(verified, '/inventory');
 		const adaAccount = await storedUser('ada@example.com');
@@ -121,9 +106,7 @@ test.group('Account', (group) => {
 		const response = await client
 			.post('/account/email')
 			.loginAs(user)
-			.withCsrfToken()
-			.form({ email: 'new@example.com', password: 'wrong-password' })
-			.redirects(0);
+			.form({ email: 'new@example.com', password: 'wrong-password' });
 
 		response.assertFlashMessage('inputErrorsBag', { password: ['Mot de passe incorrect'] });
 		mailer.mails.assertNoneQueued();
@@ -132,35 +115,22 @@ test.group('Account', (group) => {
 	test('changes the password and invalidates pending reset links', async ({ client }) => {
 		const mailer = mail.fake();
 		const user = await createUser('ada@example.com');
-		await client.post('/forgot-password').withCsrfToken().form({ email: 'ada@example.com' }).redirects(0);
+		await client.post('/forgot-password').form({ email: 'ada@example.com' });
 		const resetToken = await queuedLink(mailer, /\/reset-password\/(\S+)/);
 
-		const change = await client
-			.post('/account/password')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({
-				currentPassword: TEST_PASSWORD,
-				password: 'a-new-password',
-				passwordConfirmation: 'a-new-password',
-			})
-			.redirects(0);
+		const change = await client.post('/account/password').loginAs(user).form({
+			currentPassword: TEST_PASSWORD,
+			password: 'a-new-password',
+			passwordConfirmation: 'a-new-password',
+		});
 
-		const staleReset = await client
-			.post('/reset-password')
-			.withCsrfToken()
-			.form({
-				token: resetToken,
-				password: 'another-password',
-				passwordConfirmation: 'another-password',
-			})
-			.redirects(0);
+		const staleReset = await client.post('/reset-password').form({
+			token: resetToken,
+			password: 'another-password',
+			passwordConfirmation: 'another-password',
+		});
 
-		const login = await client
-			.post('/login')
-			.withCsrfToken()
-			.form({ email: 'ada@example.com', password: 'a-new-password' })
-			.redirects(0);
+		const login = await client.post('/login').form({ email: 'ada@example.com', password: 'a-new-password' });
 
 		change.assertFlashMessage('success', 'Mot de passe modifié');
 		assertRedirectedTo(staleReset, '/forgot-password');
@@ -173,19 +143,14 @@ test.group('Account', (group) => {
 	test('a password change signs out the other devices only', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 
-		const change = await client
-			.post('/account/password')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({
-				currentPassword: TEST_PASSWORD,
-				password: 'a-new-password',
-				passwordConfirmation: 'a-new-password',
-			})
-			.redirects(0);
+		const change = await client.post('/account/password').loginAs(user).form({
+			currentPassword: TEST_PASSWORD,
+			password: 'a-new-password',
+			passwordConfirmation: 'a-new-password',
+		});
 
-		const sameDevice = await client.get('/account').withSession(change.session()).redirects(0);
-		const otherDevice = await client.get('/account').loginAs(user).redirects(0);
+		const sameDevice = await client.get('/account').withSession(change.session());
+		const otherDevice = await client.get('/account').loginAs(user);
 
 		sameDevice.assertStatus(200);
 		assertRedirectedTo(otherDevice, '/login');
@@ -194,25 +159,15 @@ test.group('Account', (group) => {
 	test('a password change cancels a pending address change', async ({ client, assert }) => {
 		const mailer = mail.fake();
 		const user = await createUser('ada@example.com');
-		await client
-			.post('/account/email')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({ email: 'new@example.com', password: TEST_PASSWORD })
-			.redirects(0);
+		await client.post('/account/email').loginAs(user).form({ email: 'new@example.com', password: TEST_PASSWORD });
 		const token = await queuedLink(mailer, /\/verify-email\/(\S+)/);
 
-		await client
-			.post('/account/password')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({
-				currentPassword: TEST_PASSWORD,
-				password: 'a-new-password',
-				passwordConfirmation: 'a-new-password',
-			})
-			.redirects(0);
-		const stale = await client.get(`/verify-email/${token}`).loginAs(user).redirects(0);
+		await client.post('/account/password').loginAs(user).form({
+			currentPassword: TEST_PASSWORD,
+			password: 'a-new-password',
+			passwordConfirmation: 'a-new-password',
+		});
+		const stale = await client.get(`/verify-email/${token}`).loginAs(user);
 
 		stale.assertFlashMessage('error', 'Ce lien est invalide ou a expiré');
 		const newAccount = await storedUser('new@example.com');
@@ -222,22 +177,13 @@ test.group('Account', (group) => {
 	test('refuses a password change without the current password', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 
-		const response = await client
-			.post('/account/password')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({
-				currentPassword: 'wrong-password',
-				password: 'a-new-password',
-				passwordConfirmation: 'a-new-password',
-			})
-			.redirects(0);
+		const response = await client.post('/account/password').loginAs(user).form({
+			currentPassword: 'wrong-password',
+			password: 'a-new-password',
+			passwordConfirmation: 'a-new-password',
+		});
 
-		const login = await client
-			.post('/login')
-			.withCsrfToken()
-			.form({ email: 'ada@example.com', password: TEST_PASSWORD })
-			.redirects(0);
+		const login = await client.post('/login').form({ email: 'ada@example.com', password: TEST_PASSWORD });
 
 		response.assertFlashMessage('inputErrorsBag', {
 			currentPassword: ['Mot de passe actuel incorrect'],
@@ -248,19 +194,9 @@ test.group('Account', (group) => {
 	test('deletes the account with the password and ends the session', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 
-		const refused = await client
-			.delete('/account')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({ password: 'wrong-password' })
-			.redirects(0);
+		const refused = await client.delete('/account').loginAs(user).form({ password: 'wrong-password' });
 
-		const deleted = await client
-			.delete('/account')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({ password: TEST_PASSWORD })
-			.redirects(0);
+		const deleted = await client.delete('/account').loginAs(user).form({ password: TEST_PASSWORD });
 
 		refused.assertFlashMessage('inputErrorsBag', { password: ['Mot de passe incorrect'] });
 		assertRedirectedTo(deleted, '/login');
@@ -275,15 +211,9 @@ test.group('Account', (group) => {
 		const response = await client
 			.post('/account/password')
 			.loginAs(user)
-			.withCsrfToken()
-			.form({ password: 'a-new-password', passwordConfirmation: 'a-new-password' })
-			.redirects(0);
+			.form({ password: 'a-new-password', passwordConfirmation: 'a-new-password' });
 
-		const login = await client
-			.post('/login')
-			.withCsrfToken()
-			.form({ email: 'ada@example.com', password: 'a-new-password' })
-			.redirects(0);
+		const login = await client.post('/login').form({ email: 'ada@example.com', password: 'a-new-password' });
 
 		response.assertFlashMessage('success', 'Mot de passe défini');
 		assertRedirectedTo(login, '/inventory');
@@ -293,12 +223,7 @@ test.group('Account', (group) => {
 		const mailer = mail.fake();
 		const user = await createGoogleUser('ada@example.com');
 
-		const response = await client
-			.post('/account/email')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({ email: 'new@example.com' })
-			.redirects(0);
+		const response = await client.post('/account/email').loginAs(user).form({ email: 'new@example.com' });
 
 		assertRedirectedTo(response, '/account');
 		const message = await queuedMessage(mailer);
@@ -308,19 +233,9 @@ test.group('Account', (group) => {
 	test('deletes a Google account once its address is typed', async ({ client, assert }) => {
 		const user = await createGoogleUser('ada@example.com');
 
-		const refused = await client
-			.delete('/account')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({ email: 'other@example.com' })
-			.redirects(0);
+		const refused = await client.delete('/account').loginAs(user).form({ email: 'other@example.com' });
 
-		const deleted = await client
-			.delete('/account')
-			.loginAs(user)
-			.withCsrfToken()
-			.form({ email: 'ADA@example.com' })
-			.redirects(0);
+		const deleted = await client.delete('/account').loginAs(user).form({ email: 'ADA@example.com' });
 
 		refused.assertFlashMessage('inputErrorsBag', {
 			email: ["L'adresse saisie n'est pas celle du compte"],

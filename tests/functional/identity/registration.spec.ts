@@ -22,7 +22,7 @@ test.group('Registration', (group) => {
 	test('creates an unverified account and queues the confirmation link', async ({ client, assert }) => {
 		const mailer = mail.fake();
 
-		const response = await client.post('/signup').withCsrfToken().form(SIGNUP_FORM).redirects(0);
+		const response = await client.post('/signup').form(SIGNUP_FORM);
 
 		assertRedirectedTo(response, '/verify-email');
 		response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'email' } });
@@ -36,10 +36,8 @@ test.group('Registration', (group) => {
 	test('refuses a signup without a first name', async ({ client, assert }) => {
 		const response = await client
 			.post('/signup')
-			.withCsrfToken()
 			.header('referer', '/signup')
-			.form({ ...SIGNUP_FORM, name: '  ' })
-			.redirects(0);
+			.form({ ...SIGNUP_FORM, name: '  ' });
 
 		assertRedirectedTo(response, '/signup');
 		const adaAccount = await storedUser('ada@example.com');
@@ -49,12 +47,7 @@ test.group('Registration', (group) => {
 	test('refuses an address already taken', async ({ client }) => {
 		await createUser('ada@example.com');
 
-		const response = await client
-			.post('/signup')
-			.header('referer', '/signup')
-			.withCsrfToken()
-			.form(SIGNUP_FORM)
-			.redirects(0);
+		const response = await client.post('/signup').header('referer', '/signup').form(SIGNUP_FORM);
 
 		assertRedirectedTo(response, '/signup');
 		response.assertFlashMessage('error', 'Un compte existe déjà pour cette adresse');
@@ -65,9 +58,7 @@ test.group('Registration', (group) => {
 		const response = await client
 			.post('/signup')
 			.header('referer', '/signup')
-			.withCsrfToken()
-			.form({ ...SIGNUP_FORM, passwordConfirmation: 'another-password' })
-			.redirects(0);
+			.form({ ...SIGNUP_FORM, passwordConfirmation: 'another-password' });
 
 		assertRedirectedTo(response, '/signup');
 		response.assertFlashMessage('inputErrorsBag', {
@@ -79,11 +70,11 @@ test.group('Registration', (group) => {
 
 	test('the confirmation link verifies the address once', async ({ client, assert }) => {
 		const mailer = mail.fake();
-		await client.post('/signup').withCsrfToken().form(SIGNUP_FORM).redirects(0);
+		await client.post('/signup').form(SIGNUP_FORM);
 		const link = `/verify-email/${await queuedLink(mailer, /\/verify-email\/(\S+)/)}`;
 
-		const first = await client.get(link).redirects(0);
-		const second = await client.get(link).redirects(0);
+		const first = await client.get(link);
+		const second = await client.get(link);
 
 		assertRedirectedTo(first, '/login');
 		first.assertFlashMessage('success', 'Adresse e-mail confirmée');
@@ -97,7 +88,7 @@ test.group('Registration', (group) => {
 	test('an unverified account only reaches the confirmation notice', async ({ client }) => {
 		const user = await createUser('ada@example.com', false);
 
-		const account = await client.get('/account').loginAs(user).redirects(0);
+		const account = await client.get('/account').loginAs(user);
 		const notice = await client.get('/verify-email').loginAs(user);
 
 		assertRedirectedTo(account, '/verify-email');

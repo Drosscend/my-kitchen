@@ -63,11 +63,11 @@ test.group('Recipes', (group) => {
 
 		const bobPath = await householdPath(bob);
 
-		const foreign = await client.delete(`${bobPath}/recipes/${recipe.id}`).loginAs(bob).withCsrfToken().redirects(0);
+		const foreign = await client.delete(`${bobPath}/recipes/${recipe.id}`).loginAs(bob);
 
 		const adaPath = await householdPath(ada);
 
-		const own = await client.delete(`${adaPath}/recipes/${recipe.id}`).loginAs(ada).withCsrfToken().redirects(0);
+		const own = await client.delete(`${adaPath}/recipes/${recipe.id}`).loginAs(ada);
 
 		foreign.assertFlashMessage('error', 'Recette introuvable');
 		own.assertFlashMessage('success', 'Recette supprimée');
@@ -81,7 +81,7 @@ test.group('Recipes', (group) => {
 
 		const form = await client.get(`${adaPath}/recipes/new`).loginAs(ada).withInertia();
 
-		const response = await client.post(`${adaPath}/recipes`).loginAs(ada).withCsrfToken().json(SOUP).redirects(0);
+		const response = await client.post(`${adaPath}/recipes`).loginAs(ada).json(SOUP);
 
 		form.assertInertiaComponent('recipes/create');
 		const [recipe] = await storedRecipes(ada);
@@ -106,10 +106,8 @@ test.group('Recipes', (group) => {
 		const response = await client
 			.post(`${adaPath}/recipes`)
 			.loginAs(ada)
-			.withCsrfToken()
 			.header('referer', `${adaPath}/recipes/new`)
-			.json({ ...SOUP, title: ' ' })
-			.redirects(0);
+			.json({ ...SOUP, title: ' ' });
 
 		assertRedirectedTo(response, `${adaPath}/recipes/new`);
 		const adaRecipes = await storedRecipes(ada);
@@ -129,19 +127,9 @@ test.group('Recipes', (group) => {
 
 		const foreignForm = await client.get(`${bobPath}/recipes/${recipe.id}/edit`).loginAs(bob).withInertia();
 
-		const foreign = await client
-			.put(`${bobPath}/recipes/${recipe.id}`)
-			.loginAs(bob)
-			.withCsrfToken()
-			.json(SOUP)
-			.redirects(0);
+		const foreign = await client.put(`${bobPath}/recipes/${recipe.id}`).loginAs(bob).json(SOUP);
 
-		const own = await client
-			.put(`${adaPath}/recipes/${recipe.id}`)
-			.loginAs(ada)
-			.withCsrfToken()
-			.json(SOUP)
-			.redirects(0);
+		const own = await client.put(`${adaPath}/recipes/${recipe.id}`).loginAs(ada).json(SOUP);
 
 		form.assertInertiaComponent('recipes/edit');
 		form.assertInertiaPropsContains({ recipe: { title: 'Pain maison' } });

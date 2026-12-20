@@ -9,16 +9,14 @@ test.group('Throttling', (group) => {
 
 	test('sends the eleventh login attempt in a minute back to the form', async ({ client }) => {
 		for (let attempt = 0; attempt < 10; attempt++) {
-			await client.post('/login').withCsrfToken().form(LOGIN_FORM).redirects(0);
+			await client.post('/login').form(LOGIN_FORM);
 		}
 
 		const response = await client
 			.post('/login')
 			.header('referer', '/login')
 			.header('accept', 'text/html')
-			.withCsrfToken()
-			.form(LOGIN_FORM)
-			.redirects(0);
+			.form(LOGIN_FORM);
 
 		assertRedirectedTo(response, '/login');
 		response.assertFlashMessage('error', 'Trop de tentatives, réessaie dans quelques minutes');

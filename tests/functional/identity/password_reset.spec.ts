@@ -18,13 +18,9 @@ test.group('Password reset', (group) => {
 		const mailer = mail.fake();
 		await createUser('ada@example.com');
 
-		const unknown = await client
-			.post('/forgot-password')
-			.withCsrfToken()
-			.form({ email: 'nobody@example.com' })
-			.redirects(0);
+		const unknown = await client.post('/forgot-password').form({ email: 'nobody@example.com' });
 
-		const known = await client.post('/forgot-password').withCsrfToken().form({ email: 'ada@example.com' }).redirects(0);
+		const known = await client.post('/forgot-password').form({ email: 'ada@example.com' });
 
 		for (const response of [unknown, known]) {
 			assertRedirectedTo(response, '/login');
@@ -37,24 +33,16 @@ test.group('Password reset', (group) => {
 	test('mails a link that changes the password once', async ({ client }) => {
 		const mailer = mail.fake();
 		await createUser('ada@example.com');
-		await client.post('/forgot-password').withCsrfToken().form({ email: 'ada@example.com' }).redirects(0);
+		await client.post('/forgot-password').form({ email: 'ada@example.com' });
 		const token = await queuedLink(mailer, /\/reset-password\/(\S+)/);
 		const form = { token, password: 'a-new-password', passwordConfirmation: 'a-new-password' };
 
-		const reset = await client.post('/reset-password').withCsrfToken().form(form).redirects(0);
-		const replay = await client.post('/reset-password').withCsrfToken().form(form).redirects(0);
+		const reset = await client.post('/reset-password').form(form);
+		const replay = await client.post('/reset-password').form(form);
 
-		const oldPassword = await client
-			.post('/login')
-			.withCsrfToken()
-			.form({ email: 'ada@example.com', password: TEST_PASSWORD })
-			.redirects(0);
+		const oldPassword = await client.post('/login').form({ email: 'ada@example.com', password: TEST_PASSWORD });
 
-		const newPassword = await client
-			.post('/login')
-			.withCsrfToken()
-			.form({ email: 'ada@example.com', password: 'a-new-password' })
-			.redirects(0);
+		const newPassword = await client.post('/login').form({ email: 'ada@example.com', password: 'a-new-password' });
 
 		assertRedirectedTo(reset, '/login');
 		reset.assertFlashMessage('success', 'Mot de passe modifié, tu peux te connecter');
@@ -66,16 +54,14 @@ test.group('Password reset', (group) => {
 	test('signs out every device of the account', async ({ client }) => {
 		const mailer = mail.fake();
 		const user = await createUser('ada@example.com');
-		await client.post('/forgot-password').withCsrfToken().form({ email: 'ada@example.com' }).redirects(0);
+		await client.post('/forgot-password').form({ email: 'ada@example.com' });
 		const token = await queuedLink(mailer, /\/reset-password\/(\S+)/);
 
-		const before = await client.get('/account').loginAs(user).redirects(0);
+		const before = await client.get('/account').loginAs(user);
 		await client
 			.post('/reset-password')
-			.withCsrfToken()
-			.form({ token, password: 'a-new-password', passwordConfirmation: 'a-new-password' })
-			.redirects(0);
-		const after = await client.get('/account').loginAs(user).redirects(0);
+			.form({ token, password: 'a-new-password', passwordConfirmation: 'a-new-password' });
+		const after = await client.get('/account').loginAs(user);
 
 		before.assertStatus(200);
 		assertRedirectedTo(after, '/login');

@@ -4,7 +4,6 @@ import { createServer, type AddressInfo, type Socket } from 'node:net';
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { generateVAPIDKeys } from 'web-push';
-import { AddPushDevice } from '#notifications/actions/add_push_device';
 import { NotifyDevices } from '#notifications/actions/notify_devices';
 import { RemovePushDevice } from '#notifications/actions/remove_push_device';
 import { SendTestPush } from '#notifications/actions/send_test_push';
@@ -12,24 +11,10 @@ import { UpdateNotificationSettings } from '#notifications/actions/update_notifi
 import { deviceLabel } from '#notifications/domain/device_label';
 import { PushSender } from '#notifications/services/push_sender';
 import { db } from '#shared/services/db';
-import { fakePushSender, restorePushSender } from '#tests/helpers/push';
+import { addPushDevice, CHROME_ON_WINDOWS, fakePushSender, restorePushSender } from '#tests/helpers/push';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
-
-const CHROME_ON_WINDOWS =
-	'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
-
-async function addDevice(user: User, endpoint: string) {
-	const addPushDevice = await app.container.make(AddPushDevice);
-	await addPushDevice.execute({
-		userId: user.getIdentifier(),
-		endpoint,
-		p256dh: 'p256dh-key',
-		auth: 'auth-secret',
-		userAgent: CHROME_ON_WINDOWS,
-	});
-}
 
 function storedDevices() {
 	return db.selectFrom('push_subscriptions').select(['user_id', 'endpoint', 'label']).orderBy('endpoint').execute();
@@ -73,8 +58,8 @@ test.group('Push devices', (group) => {
 		const ada = await createUser('ada@example.com');
 		const grace = await createUser('grace@example.com');
 
-		await addDevice(ada, 'https://push.example/one');
-		await addDevice(grace, 'https://push.example/one');
+		await addPushDevice(ada, 'https://push.example/one');
+		await addPushDevice(grace, 'https://push.example/one');
 
 		const devices = await storedDevices();
 		assert.deepEqual(devices, [
@@ -85,7 +70,7 @@ test.group('Push devices', (group) => {
 	test('removes only a device of the account', async ({ assert }) => {
 		const ada = await createUser('ada@example.com');
 		const grace = await createUser('grace@example.com');
-		await addDevice(ada, 'https://push.example/one');
+		await addPushDevice(ada, 'https://push.example/one');
 		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
 		const removePushDevice = await app.container.make(RemovePushDevice);
 
@@ -101,8 +86,8 @@ test.group('Push devices', (group) => {
 	test('pushes to every device and forgets the gone ones', async ({ assert }) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
-		await addDevice(ada, 'https://push.example/one');
-		await addDevice(ada, 'https://push.example/two');
+		await addPushDevice(ada, 'https://push.example/one');
+		await addPushDevice(ada, 'https://push.example/two');
 		sender.gone.add('https://push.example/two');
 
 		const reached = await notify(ada, 'security');
@@ -118,8 +103,8 @@ test.group('Push devices', (group) => {
 	test('reaches the other devices when a push service fails', async ({ assert }) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
-		await addDevice(ada, 'https://push.example/one');
-		await addDevice(ada, 'https://push.example/two');
+		await addPushDevice(ada, 'https://push.example/one');
+		await addPushDevice(ada, 'https://push.example/two');
 		sender.failing.add('https://push.example/one');
 
 		const reached = await notify(ada, 'security');
@@ -160,7 +145,7 @@ test.group('Push devices', (group) => {
 	test('pushes nothing for an alert turned off', async ({ assert }) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
-		await addDevice(ada, 'https://push.example/one');
+		await addPushDevice(ada, 'https://push.example/one');
 		const updateNotificationSettings = await app.container.make(UpdateNotificationSettings);
 		await updateNotificationSettings.execute({
 			userId: ada.getIdentifier(),
@@ -176,7 +161,7 @@ test.group('Push devices', (group) => {
 
 	test('pushes nothing while web push is not configured', async ({ assert }) => {
 		const ada = await createUser('ada@example.com');
-		await addDevice(ada, 'https://push.example/one');
+		await addPushDevice(ada, 'https://push.example/one');
 
 		const reached = await notify(ada, 'security');
 		assert.equal(reached, 0);
@@ -185,7 +170,7 @@ test.group('Push devices', (group) => {
 	test('reports a test sent to a device that is gone', async ({ assert }) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
-		await addDevice(ada, 'https://push.example/one');
+		await addPushDevice(ada, 'https://push.example/one');
 		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
 		const sendTestPush = await app.container.make(SendTestPush);
 

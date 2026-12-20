@@ -1,5 +1,21 @@
 import app from '@adonisjs/core/services/app';
+import { AddPushDevice } from '#notifications/actions/add_push_device';
 import { PushSender, type PushMessage, type PushTarget } from '#notifications/services/push_sender';
+import type { User } from '#identity/domain/user';
+
+export const CHROME_ON_WINDOWS =
+	'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
+
+export async function addPushDevice(user: User, endpoint: string) {
+	const addPushDeviceAction = await app.container.make(AddPushDevice);
+	await addPushDeviceAction.execute({
+		userId: user.getIdentifier(),
+		endpoint,
+		p256dh: 'p256dh-key',
+		auth: 'auth-secret',
+		userAgent: CHROME_ON_WINDOWS,
+	});
+}
 
 /**
  * Records the messages instead of calling push services. An endpoint

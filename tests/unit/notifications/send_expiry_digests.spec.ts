@@ -2,7 +2,6 @@ import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
 import { AddIngredient, type AddIngredientParams } from '#inventory/actions/add_ingredient';
-import { AddPushDevice } from '#notifications/actions/add_push_device';
 import { FollowHouseholdAlerts } from '#notifications/actions/follow_household_alerts';
 import { NotifyDevices, type NotifyDevicesParams } from '#notifications/actions/notify_devices';
 import { SendExpiryDigests } from '#notifications/actions/send_expiry_digests';
@@ -11,7 +10,8 @@ import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail';
 import { db } from '#shared/services/db';
 import { inDays } from '#tests/helpers/dates';
 import { joinHousehold, ownHousehold } from '#tests/helpers/households';
-import { fakePushSender, restorePushSender } from '#tests/helpers/push';
+import { addPushDevice, fakePushSender, restorePushSender } from '#tests/helpers/push';
+import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
@@ -31,11 +31,7 @@ async function addIngredient(user: User, params: Partial<AddIngredientParams>) {
 		...params,
 	});
 
-	if (!result.ok) {
-		throw new Error(`Cannot add the test ingredient: ${result.error.type}`);
-	}
-
-	return result.value;
+	return valueOf(result);
 }
 
 /**
@@ -161,14 +157,7 @@ test.group('SendExpiryDigests', (group) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
 		await addIngredient(ada, { name: 'Yaourts', expiresOn: inDays(-1) });
-		const addPushDevice = await app.container.make(AddPushDevice);
-		await addPushDevice.execute({
-			userId: ada.getIdentifier(),
-			endpoint: 'https://push.example/one',
-			p256dh: 'p256dh-key',
-			auth: 'auth-secret',
-			userAgent: '',
-		});
+		await addPushDevice(ada, 'https://push.example/one');
 		const updateNotificationSettings = await app.container.make(UpdateNotificationSettings);
 		await updateNotificationSettings.execute({
 			userId: ada.getIdentifier(),
@@ -200,14 +189,7 @@ test.group('SendExpiryDigests', (group) => {
 		const bob = await shareBobsHousehold(ada);
 		await addIngredient(ada, { name: 'Yaourts', expiresOn: inDays(-1) });
 		await addIngredient(bob, { name: 'Crème fraîche', expiresOn: inDays(1) });
-		const addPushDevice = await app.container.make(AddPushDevice);
-		await addPushDevice.execute({
-			userId: ada.getIdentifier(),
-			endpoint: 'https://push.example/ada',
-			p256dh: 'p256dh-key',
-			auth: 'auth-secret',
-			userAgent: '',
-		});
+		await addPushDevice(ada, 'https://push.example/ada');
 
 		const counts = await sendDigests();
 		assert.deepEqual(counts, { sent: 2, failed: 0 });

@@ -2,7 +2,7 @@ import { test } from '@japa/runner';
 import { db } from '#shared/services/db';
 import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households';
 import { assertRedirectedTo } from '#tests/helpers/http';
-import { fakePushSender, restorePushSender } from '#tests/helpers/push';
+import { addPushDevice, fakePushSender, restorePushSender } from '#tests/helpers/push';
 import { addRecipe, BREAD } from '#tests/helpers/recipes';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
@@ -18,29 +18,11 @@ async function startSession(client: ApiClient, user: User, owner = user) {
 
 	const ownerPath = await householdPath(owner);
 
-	const response = await client
-		.post(`${ownerPath}/recipes/${recipe.id}/cook`)
-		.loginAs(user)
-		.withCsrfToken()
-		.redirects(0);
+	const response = await client.post(`${ownerPath}/recipes/${recipe.id}/cook`).loginAs(user);
 
 	const code = String(response.header('location')).replace('/cook/', '');
 
 	return { recipe, response, code };
-}
-
-async function addDevice(user: User, endpoint: string) {
-	await db
-		.insertInto('push_subscriptions')
-		.values({
-			id: endpoint,
-			user_id: user.id,
-			endpoint,
-			p256dh: 'p256dh-key',
-			auth: 'auth-secret',
-			label: 'Chrome sur Android',
-		})
-		.execute();
 }
 
 test.group('Cooking sessions', (group) => {
@@ -88,7 +70,7 @@ test.group('Cooking sessions', (group) => {
 
 		const bobPath = await householdPath(bob);
 
-		const foreign = await client.post(`${bobPath}/recipes/${recipe.id}/cook`).loginAs(bob).withCsrfToken().redirects(0);
+		const foreign = await client.post(`${bobPath}/recipes/${recipe.id}/cook`).loginAs(bob);
 
 		assertRedirectedTo(foreign, `${bobPath}/recipes`);
 		foreign.assertFlashMessage('error', 'Recette introuvable');
@@ -120,8 +102,8 @@ test.group('Cooking sessions', (group) => {
 		const user = await createUser('ada@example.com');
 		const { code } = await startSession(client, user);
 
-		const joined = await client.post('/cook/join').withCsrfToken().form({ code }).redirects(0);
-		const unknown = await client.post('/cook/join').withCsrfToken().form({ code: '000000' }).redirects(0);
+		const joined = await client.post('/cook/join').form({ code });
+		const unknown = await client.post('/cook/join').form({ code: '000000' });
 		await db
 			.updateTable('cooking_sessions')
 			.set({ expires_at: new Date(Date.now() - 1000) })
@@ -192,9 +174,9 @@ test.group('Cooking sessions', (group) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
-		await addDevice(ada, 'https://push.example/laptop');
-		await addDevice(ada, 'https://push.example/phone');
-		await addDevice(bob, 'https://push.example/bob');
+		await addPushDevice(ada, 'https://push.example/laptop');
+		await addPushDevice(ada, 'https://push.example/phone');
+		await addPushDevice(bob, 'https://push.example/bob');
 		const recipe = await addRecipe(ada, BREAD);
 
 		const adaPath = await householdPath(ada);
@@ -202,9 +184,7 @@ test.group('Cooking sessions', (group) => {
 		const started = await client
 			.post(`${adaPath}/recipes/${recipe.id}/cook`)
 			.loginAs(ada)
-			.withCsrfToken()
-			.form({ device: 'https://push.example/laptop' })
-			.redirects(0);
+			.form({ device: 'https://push.example/laptop' });
 
 		const code = String(started.header('location')).replace('/cook/', '');
 
@@ -224,9 +204,9 @@ test.group('Cooking sessions', (group) => {
 	test('starts a recipe quietly once its push is turned off', async ({ client, assert }) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
-		await addDevice(ada, 'https://push.example/phone');
+		await addPushDevice(ada, 'https://push.example/phone');
 
-		await client.put('/account/notifications').loginAs(ada).withCsrfToken().json({ cookingPush: false }).redirects(0);
+		await client.put('/account/notifications').loginAs(ada).json({ cookingPush: false });
 		await startSession(client, ada);
 
 		assert.lengthOf(sender.sent, 0);
@@ -268,26 +248,19 @@ test.group('Cooking sessions', (group) => {
 			await joinHousehold(member, ada);
 		}
 
-		await addDevice(ada, 'https://push.example/ada');
-		await addDevice(grace, 'https://push.example/grace');
-		await addDevice(linus, 'https://push.example/linus');
+		await addPushDevice(ada, 'https://push.example/ada');
+		await addPushDevice(grace, 'https://push.example/grace');
+		await addPushDevice(linus, 'https://push.example/linus');
 
 		for (const member of [ada, linus]) {
-			await client
-				.put('/account/notifications')
-				.loginAs(member)
-				.withCsrfToken()
-				.json({ householdCookingPush: true })
-				.redirects(0);
+			await client.put('/account/notifications').loginAs(member).json({ householdCookingPush: true });
 		}
 
 		const adaHouseholdId = await ownHousehold(ada);
 		await client
 			.put(`/account/notifications/households/${adaHouseholdId.toString()}`)
 			.loginAs(linus)
-			.withCsrfToken()
-			.json({ isFollowed: false })
-			.redirects(0);
+			.json({ isFollowed: false });
 
 		const { code } = await startSession(client, bob, ada);
 

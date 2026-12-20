@@ -5,6 +5,7 @@ import { EmailAddress } from '#identity/domain/email_address';
 import { User } from '#identity/domain/user';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { db } from '#shared/services/db';
+import { valueOf } from '#tests/helpers/results';
 
 export const TEST_PASSWORD = 'a-secure-password';
 
@@ -12,16 +13,12 @@ export const TEST_PASSWORD = 'a-secure-password';
  * An in-memory user for unit tests, never persisted.
  */
 export function makeUser() {
-	const email = EmailAddress.create('ada@example.com');
-
-	if (!email.ok) {
-		throw new Error('The test email address must be valid');
-	}
+	const email = valueOf(EmailAddress.create('ada@example.com'));
 
 	return User.create({
 		id: UserIdentifier.generate(),
 		name: 'Ada Lovelace',
-		email: email.value,
+		email,
 		passwordHash: 'hashed',
 		googleId: null,
 		emailVerifiedAt: new Date('2026-01-01T00:00:00Z'),
@@ -41,11 +38,7 @@ export async function createUser(email: string, isEmailVerified = true) {
 		isEmailVerified,
 	});
 
-	if (!result.ok) {
-		throw new Error(`Cannot create the test user: ${result.error.type}`);
-	}
-
-	return result.value;
+	return valueOf(result);
 }
 
 /**
@@ -61,11 +54,7 @@ export async function createGoogleUser(email: string, googleId = 'google-ada') {
 		name: 'Ada',
 	});
 
-	if (!result.ok) {
-		throw new Error(`Cannot create the Google test user: ${result.error.type}`);
-	}
-
-	return result.value.user;
+	return valueOf(result).user;
 }
 
 export function storedUser(email: string) {
