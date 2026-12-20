@@ -1,17 +1,10 @@
 import { test } from '@japa/runner'
 import { db } from '#shared/services/db'
-import { householdPath, ownHousehold } from '#tests/helpers/households'
+import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
 import type { User } from '#identity/domain/user'
-
-async function join(user: User, owner: User) {
-  await db
-    .insertInto('household_members')
-    .values({ household_id: (await ownHousehold(owner)).toString(), user_id: user.id })
-    .execute()
-}
 
 async function members(owner: User) {
   const rows = await db
@@ -31,7 +24,7 @@ test.group('Household membership', (group) => {
   test('lets a member leave, leaving behind what they added', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await join(bob, ada)
+    await joinHousehold(bob, ada)
     const path = await householdPath(ada)
     await client
       .post(`${path}/shopping`)
@@ -55,7 +48,7 @@ test.group('Household membership', (group) => {
   test('keeps the creator in their household', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await join(bob, ada)
+    await joinHousehold(bob, ada)
     const path = await householdPath(ada)
 
     const left = await client.delete(`${path}/membership`).loginAs(ada).withCsrfToken().redirects(0)
@@ -75,7 +68,7 @@ test.group('Household membership', (group) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
     const household = (await ownHousehold(ada)).toString()
-    await join(bob, ada)
+    await joinHousehold(bob, ada)
     await db
       .updateTable('households')
       .set({ creator_id: null })
@@ -105,8 +98,8 @@ test.group('Household membership', (group) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
     const eve = await createUser('eve@example.com')
-    await join(bob, ada)
-    await join(eve, ada)
+    await joinHousehold(bob, ada)
+    await joinHousehold(eve, ada)
     const path = await householdPath(ada)
 
     const byMember = await client

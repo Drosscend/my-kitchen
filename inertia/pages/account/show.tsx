@@ -32,6 +32,7 @@ type PageProps = InertiaProps<{
   oauthConnections: Data.Identity.OauthConnection[]
   notifications: Data.Notifications.NotificationSettings
   pushDevices: Data.Notifications.PushDevice[]
+  householdAlerts: Data.Notifications.HouseholdAlerts[]
   vapidPublicKey: string | null
   invitations: Data.Households.ReceivedInvitation[]
   mcpUrl: string
@@ -242,6 +243,39 @@ function NotificationSettings({
 }
 
 /**
+ * One switch per household for its expiry alerts, shown to a member of
+ * several.
+ */
+function FollowedHouseholds({ households }: { households: Data.Notifications.HouseholdAlerts[] }) {
+  const router = useRouter()
+
+  return (
+    <ul>
+      {households.map((household) => (
+        <li key={household.id} className="flex min-h-12 items-center justify-between gap-4">
+          <label htmlFor={`household-alerts-${household.id}`} className="text-sm font-medium">
+            {household.name}
+          </label>
+          <Switch
+            id={`household-alerts-${household.id}`}
+            checked={household.isFollowed}
+            onCheckedChange={(isFollowed) =>
+              router.visit(
+                {
+                  route: 'account.notifications.households.update',
+                  routeParams: { household: household.id },
+                },
+                { preserveScroll: true, preserveState: true, data: { isFollowed } }
+              )
+            }
+          />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/**
  * The households of the account, each opening its page, and the
  * invitations mailed to its address.
  */
@@ -348,6 +382,7 @@ export default function ShowAccount({
   oauthConnections,
   notifications,
   pushDevices,
+  householdAlerts,
   vapidPublicKey,
   invitations,
   mcpUrl,
@@ -530,6 +565,14 @@ export default function ShowAccount({
                   vapidPublicKey={vapidPublicKey}
                 />
               </SettingsSection>
+              {householdAlerts.length > 1 && (
+                <SettingsSection
+                  title="Foyers"
+                  description="Le point du matin regroupe les produits des foyers que tu suis."
+                >
+                  <FollowedHouseholds households={householdAlerts} />
+                </SettingsSection>
+              )}
             </SettingsGroup>
 
             <SettingsGroup id="assistants" title="Assistants">

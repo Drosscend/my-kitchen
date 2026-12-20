@@ -1,6 +1,6 @@
 import mail from '@adonisjs/mail/services/main'
 import { test } from '@japa/runner'
-import { householdPath } from '#tests/helpers/households'
+import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households'
 import { authorize } from '#tests/helpers/oauth'
 import { addRecipe, BREAD, storedRecipes } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
@@ -29,6 +29,7 @@ type RpcParams = ToolCall | InitializeParams | Record<string, never>
 
 interface RpcResult {
   serverInfo?: { title?: string; websiteUrl?: string; icons?: { src: string }[] }
+  instructions?: string
   tools?: { name: string }[]
   isError?: boolean
   content?: { text: string }[]
@@ -124,6 +125,7 @@ test.group('MCP', (group) => {
     assert.equal(serverInfo?.title, 'Mon Garde-Manger')
     assert.equal(serverInfo?.websiteUrl, 'http://localhost:3333')
     assert.equal(serverInfo?.icons?.[0]?.src, 'http://localhost:3333/favicon-192.png')
+    assert.include(rpcResult(response).instructions, 'list_households')
   })
 
   test('lists the tools and reads the pantry of the token owner only', async ({
@@ -159,6 +161,7 @@ test.group('MCP', (group) => {
 
     tools.assertStatus(200)
     assert.sameMembers(rpcResult(tools).tools?.map((tool) => tool.name) ?? [], [
+      'list_households',
       'list_ingredients',
       'add_ingredient',
       'update_ingredient',
@@ -481,5 +484,67 @@ test.group('MCP', (group) => {
     const listed = await rpc(client, token, 'tools/call', { name: 'list_recipes', arguments: {} })
 
     assert.deepEqual(structured(listed), { recipes: [] })
+  })
+
+  test('asks which household to work on when the user has several', async ({ client, assert }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    await joinHousehold(ada, bob)
+    const token = await issueToken(client, ada)
+    const adaHousehold = (await ownHousehold(ada)).toString()
+    const bobHousehold = (await ownHousehold(bob)).toString()
+
+    const households = await rpc(client, token, 'tools/call', {
+      name: 'list_households',
+      arguments: {},
+    })
+    const ambiguous = await rpc(client, token, 'tools/call', {
+      name: 'list_ingredients',
+      arguments: {},
+    })
+    await rpc(client, token, 'tools/call', {
+      name: 'add_ingredient',
+      arguments: { ...FLOUR, household: bobHousehold },
+    })
+    const bobPantry = await rpc(client, token, 'tools/call', {
+      name: 'list_ingredients',
+      arguments: { household: bobHousehold },
+    })
+    const adaPantry = await rpc(client, token, 'tools/call', {
+      name: 'list_ingredients',
+      arguments: { household: adaHousehold },
+    })
+
+    assert.deepEqual(
+      structured<{ households: { id: string; isOwn: boolean }[] }>(households).households.map(
+        ({ id, isOwn }) => ({ id, isOwn })
+      ),
+      [
+        { id: adaHousehold, isOwn: true },
+        { id: bobHousehold, isOwn: false },
+      ]
+    )
+    assert.include(errorText(ambiguous), 'demande-lui dans lequel agir')
+    assert.include(errorText(ambiguous), bobHousehold)
+    assert.deepEqual(
+      structured<{ ingredients: { name: string }[] }>(bobPantry).ingredients.map(
+        (item) => item.name
+      ),
+      ['Farine']
+    )
+    assert.isEmpty(structured<{ ingredients: object[] }>(adaPantry).ingredients)
+  })
+
+  test('refuses a household the user does not belong to', async ({ client, assert }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    const token = await issueToken(client, ada)
+
+    const response = await rpc(client, token, 'tools/call', {
+      name: 'list_shopping_items',
+      arguments: { household: (await ownHousehold(bob)).toString() },
+    })
+
+    assert.include(errorText(response), 'Foyer inconnu')
   })
 })

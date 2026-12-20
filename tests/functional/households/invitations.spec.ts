@@ -2,7 +2,7 @@ import mail from '@adonisjs/mail/services/main'
 import { test } from '@japa/runner'
 import HouseholdInvitationMail from '#households/mails/household_invitation_mail'
 import { db } from '#shared/services/db'
-import { householdPath, ownHousehold } from '#tests/helpers/households'
+import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { queuedLink } from '#tests/helpers/mail'
 import { resetState } from '#tests/helpers/state'
@@ -19,13 +19,6 @@ async function members(owner: User) {
     .execute()
 
   return rows.map(({ email }) => email)
-}
-
-async function join(user: User, owner: User) {
-  await db
-    .insertInto('household_members')
-    .values({ household_id: (await ownHousehold(owner)).toString(), user_id: user.id })
-    .execute()
 }
 
 test.group('Household invitations', (group) => {
@@ -226,7 +219,7 @@ test.group('Household invitations', (group) => {
     const mailer = mail.fake()
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await join(bob, ada)
+    await joinHousehold(bob, ada)
     const path = await householdPath(ada)
 
     const page = await client.get(path).loginAs(bob).withInertia()

@@ -158,6 +158,12 @@ const routes = {
     tokens: [[0,"account"],[0,"notifications"]],
     types: placeholder as Registry['account.notifications.update']['types'],
   },
+  'account.notifications.households.update': {
+    methods: ["PUT"],
+    pattern: '/account/notifications/households/:household',
+    tokens: [[0,"account"],[0,"notifications"],[0,"households"],[1,"household"]],
+    types: placeholder as Registry['account.notifications.households.update']['types'],
+  },
   'account.push_devices.store': {
     methods: ["POST"],
     pattern: '/account/push-devices',

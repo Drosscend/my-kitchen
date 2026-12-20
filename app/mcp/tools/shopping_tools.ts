@@ -1,6 +1,7 @@
 import app from '@adonisjs/core/services/app'
 import { z } from 'zod'
 import { shoppingErrorMessages } from '#app/inventory/error_messages'
+import { householdField, type HouseholdScope } from '#app/mcp/household_scope'
 import { toolError, toolResult } from '#app/mcp/tool_result'
 import {
   category,
@@ -17,7 +18,6 @@ import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items'
 import { StorePurchases } from '#inventory/actions/store_purchases'
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item'
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query'
-import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { ShoppingItem } from '#inventory/domain/shopping_item'
 import type { ShoppingItemView } from '#inventory/queries/shopping_list_query'
 import type { McpServer } from '@modelcontextprotocol/server'
@@ -52,7 +52,7 @@ function toItemOutput(item: ShoppingItem | ShoppingItemView) {
 /**
  * The shopping list as tools, every one scoped to the token's owner.
  */
-export async function registerShoppingTools(server: McpServer, householdId: HouseholdIdentifier) {
+export async function registerShoppingTools(server: McpServer, households: HouseholdScope) {
   const [shoppingList, addShoppingItems, updateShoppingItem, removeShoppingItems, storePurchases] =
     await Promise.all([
       app.container.make(ShoppingListQuery),
@@ -68,16 +68,17 @@ export async function registerShoppingTools(server: McpServer, householdId: Hous
       title: 'Lister les courses',
       description:
         "Liste les articles de la liste de courses, rayon par rayon, ceux déjà dans le panier compris. Un ingrédient qui s'épuise ou passe sous son seuil y entre tout seul.",
-      inputSchema: z.object({}),
+      inputSchema: z.object({ household: householdField }),
       outputSchema: z.object({ items: z.array(itemOutput.extend({ aisle: z.string() })) }),
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    async () => {
-      const items = await shoppingList.execute(householdId)
-      return toolResult({
-        items: items.map((item) => ({ ...toItemOutput(item), aisle: item.aisleLabel })),
+    async ({ household }) =>
+      households.run(household, async (householdId) => {
+        const items = await shoppingList.execute(householdId)
+        return toolResult({
+          items: items.map((item) => ({ ...toItemOutput(item), aisle: item.aisleLabel })),
+        })
       })
-    }
   )
 
   server.registerTool(
@@ -86,6 +87,7 @@ export async function registerShoppingTools(server: McpServer, householdId: Hous
       title: 'Ajouter aux courses',
       description: `Ajoute des articles à la liste de courses. Un nom connu du garde-manger prend son unité et sa catégorie, et sans amount la quantité du dernier achat. Un article déjà dans la liste n'est pas ajouté en double et garde sa quantité. Pour une recette, comparer d'abord avec list_ingredients et n'ajouter que ce qui manque. Catégories : ${categoryHelp}.`,
       inputSchema: z.object({
+        household: householdField,
         items: z
           .array(
             z.object({
@@ -103,16 +105,17 @@ export async function registerShoppingTools(server: McpServer, householdId: Hous
       outputSchema: z.object({ added: z.array(itemOutput), alreadyListed: z.array(itemOutput) }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
-    async ({ items }) => {
-      const result = await addShoppingItems.execute({ householdId, items })
+    async ({ household, items }) =>
+      households.run(household, async (householdId) => {
+        const result = await addShoppingItems.execute({ householdId, items })
 
-      return result.ok
-        ? toolResult({
-            added: result.value.added.map(toItemOutput),
-            alreadyListed: result.value.alreadyListed.map(toItemOutput),
-          })
-        : toolError(shoppingErrorMessages[result.error.type])
-    }
+        return result.ok
+          ? toolResult({
+              added: result.value.added.map(toItemOutput),
+              alreadyListed: result.value.alreadyListed.map(toItemOutput),
+            })
+          : toolError(shoppingErrorMessages[result.error.type])
+      })
   )
 
   server.registerTool(
@@ -122,6 +125,7 @@ export async function registerShoppingTools(server: McpServer, householdId: Hous
       description:
         "Change la quantité d'un article ou le met dans le panier. L'unité, la catégorie et l'état d'un article lié à un ingrédient (ingredientId) viennent du garde-manger et ne changent pas ici : une quantité donnée dans une autre unité est convertie.",
       inputSchema: z.object({
+        household: householdField,
         id: z.string(),
         quantity: z.number().positive().optional(),
         unit: unit.optional(),
@@ -137,13 +141,14 @@ export async function registerShoppingTools(server: McpServer, householdId: Hous
         openWorldHint: false,
       },
     },
-    async ({ id, ...changes }) => {
-      const result = await updateShoppingItem.execute({ householdId, id, changes })
+    async ({ household, id, ...changes }) =>
+      households.run(household, async (householdId) => {
+        const result = await updateShoppingItem.execute({ householdId, id, changes })
 
-      return result.ok
-        ? toolResult({ item: toItemOutput(result.value) })
-        : toolError(shoppingErrorMessages[result.error.type])
-    }
+        return result.ok
+          ? toolResult({ item: toItemOutput(result.value) })
+          : toolError(shoppingErrorMessages[result.error.type])
+      })
   )
 
   server.registerTool(
@@ -152,7 +157,10 @@ export async function registerShoppingTools(server: McpServer, householdId: Hous
       title: 'Retirer des courses',
       description:
         "Retire des articles de la liste sans les ranger. Pour ce qui vient d'être acheté, utiliser store_purchases.",
-      inputSchema: z.object({ ids: z.array(z.string()).min(1) }),
+      inputSchema: z.object({
+        household: householdField,
+        ids: z.array(z.string()).min(1),
+      }),
       outputSchema: z.object({ removed: z.boolean() }),
       annotations: {
         readOnlyHint: false,
@@ -161,10 +169,11 @@ export async function registerShoppingTools(server: McpServer, householdId: Hous
         openWorldHint: false,
       },
     },
-    async ({ ids }) => {
-      await removeShoppingItems.execute({ householdId, ids })
-      return toolResult({ removed: true })
-    }
+    async ({ household, ids }) =>
+      households.run(household, async (householdId) => {
+        await removeShoppingItems.execute({ householdId, ids })
+        return toolResult({ removed: true })
+      })
   )
 
   server.registerTool(
@@ -174,6 +183,7 @@ export async function registerShoppingTools(server: McpServer, householdId: Hous
       description:
         "Range des articles achetés dans le garde-manger et les retire de la liste, en une fois. quantity et unit remplacent ceux de la liste si l'achat diffère. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.",
       inputSchema: z.object({
+        household: householdField,
         purchases: z
           .array(
             z.object({
@@ -190,18 +200,19 @@ export async function registerShoppingTools(server: McpServer, householdId: Hous
       outputSchema: z.object({ ingredients: z.array(ingredientOutput) }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
-    async ({ purchases }) => {
-      const result = await storePurchases.execute({ householdId, purchases, discarded: [] })
+    async ({ household, purchases }) =>
+      households.run(household, async (householdId) => {
+        const result = await storePurchases.execute({ householdId, purchases, discarded: [] })
 
-      if (result.ok) {
-        return toolResult({ ingredients: result.value.map(toOutput) })
-      }
+        if (result.ok) {
+          return toolResult({ ingredients: result.value.map(toOutput) })
+        }
 
-      return toolError(
-        result.error.type === 'missing_expiry_date'
-          ? `${shoppingErrorMessages.missing_expiry_date} : ${result.error.name}`
-          : shoppingErrorMessages[result.error.type]
-      )
-    }
+        return toolError(
+          result.error.type === 'missing_expiry_date'
+            ? `${shoppingErrorMessages.missing_expiry_date} : ${result.error.name}`
+            : shoppingErrorMessages[result.error.type]
+        )
+      })
   )
 }

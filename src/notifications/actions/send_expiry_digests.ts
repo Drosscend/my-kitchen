@@ -4,6 +4,7 @@ import mail from '@adonisjs/mail/services/main'
 import { InventoryQuery, type IngredientView } from '#inventory/queries/inventory_query'
 import { NotifyDevices } from '#notifications/actions/notify_devices'
 import {
+  type HouseholdExpiryAlerts,
   expiryDigestHeadline,
   expiryDigestSummary,
   isExpiryAlertStatus,
@@ -13,6 +14,7 @@ import {
 import { signUnsubscribeToken } from '#notifications/domain/unsubscribe_token'
 import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail'
 import { ExpiryDigestRecipientsQuery } from '#notifications/queries/expiry_digest_recipients_query'
+import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query'
 import { ExpiryNoticeRepository } from '#notifications/repositories/expiry_notice_repository'
 
 function expiryAlerts(item: IngredientView): ExpiryAlert[] {
@@ -38,13 +40,23 @@ function expiryAlerts(item: IngredientView): ExpiryAlert[] {
 }
 
 /**
- * Mails and pushes each recipient the batches that entered their warning window or
- * passed their date since the previous digest, then remembers them.
+ * Where the digest leads: the pantry of its only household, else the one
+ * the device remembers.
+ */
+function inventoryPath(pantries: HouseholdExpiryAlerts[]) {
+  return pantries.length === 1 ? `/households/${pantries[0].householdId}/inventory` : '/inventory'
+}
+
+/**
+ * Mails and pushes each recipient the batches of the households they follow that
+ * entered their warning window or passed their date since the previous digest, then
+ * remembers them.
  */
 @inject()
 export class SendExpiryDigests {
   constructor(
     private readonly recipients: ExpiryDigestRecipientsQuery,
+    private readonly households: HouseholdAlertsQuery,
     private readonly inventory: InventoryQuery,
     private readonly notices: ExpiryNoticeRepository,
     private readonly devices: NotifyDevices
@@ -54,13 +66,33 @@ export class SendExpiryDigests {
     await this.notices.deleteOrphans()
     let sent = 0
     let failed = 0
+    // Members of a household share its pantry: each is read once a run.
+    const pantries = new Map<string, ExpiryAlert[]>()
 
     for (const recipient of await this.recipients.execute()) {
       const notified = await this.notices.findForUser(recipient.userId)
-      const pantry = await this.inventory.execute(recipient.householdId)
-      const alerts = pantry
-        .flatMap(expiryAlerts)
-        .filter((alert) => notified.get(alert.batchId) !== noticeKey(alert))
+      const followed = (await this.households.execute(recipient.userId)).filter(
+        (household) => household.isFollowed
+      )
+      const digest: HouseholdExpiryAlerts[] = []
+
+      for (const household of followed) {
+        const key = household.id.toString()
+
+        if (!pantries.has(key)) {
+          pantries.set(key, (await this.inventory.execute(household.id)).flatMap(expiryAlerts))
+        }
+
+        const alerts = (pantries.get(key) ?? []).filter(
+          (alert) => notified.get(alert.batchId) !== noticeKey(alert)
+        )
+
+        if (alerts.length > 0) {
+          digest.push({ householdId: key, householdName: household.name, alerts })
+        }
+      }
+
+      const alerts = digest.flatMap((household) => household.alerts)
 
       if (alerts.length === 0) {
         continue
@@ -72,14 +104,19 @@ export class SendExpiryDigests {
         message: {
           title: expiryDigestHeadline(alerts),
           body: expiryDigestSummary(alerts),
-          url: '/inventory',
+          url: inventoryPath(digest),
         },
       })
 
       if (recipient.expiryMail) {
         try {
           await mail.send(
-            new ExpiryDigestMail(recipient.email, signUnsubscribeToken(recipient.userId), alerts)
+            new ExpiryDigestMail(
+              recipient.email,
+              signUnsubscribeToken(recipient.userId),
+              digest,
+              inventoryPath(digest)
+            )
           )
         } catch (error) {
           logger.error({ err: error, userId: recipient.userId.toString() }, 'expiry digest failed')

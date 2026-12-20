@@ -1,8 +1,11 @@
 import router from '@adonisjs/core/services/router'
+import { HOUSEHOLD_ID_PATTERN } from '#households/domain/household_identifier'
 import { middleware } from '#start/kernel'
 
 const UpdateNotificationSettingsController = () =>
   import('#app/notifications/controllers/update_notification_settings_controller')
+const FollowHouseholdAlertsController = () =>
+  import('#app/notifications/controllers/follow_household_alerts_controller')
 const AddPushDeviceController = () =>
   import('#app/notifications/controllers/add_push_device_controller')
 const RemovePushDeviceController = () =>
@@ -16,6 +19,13 @@ router
     router
       .put('account/notifications', [UpdateNotificationSettingsController, 'execute'])
       .as('account.notifications.update')
+    router
+      .put('account/notifications/households/:household', [
+        FollowHouseholdAlertsController,
+        'execute',
+      ])
+      .where('household', HOUSEHOLD_ID_PATTERN)
+      .as('account.notifications.households.update')
     router
       .post('account/push-devices', [AddPushDeviceController, 'execute'])
       .as('account.push_devices.store')

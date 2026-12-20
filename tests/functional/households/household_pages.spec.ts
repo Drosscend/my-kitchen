@@ -1,18 +1,9 @@
 import { test } from '@japa/runner'
-import { db } from '#shared/services/db'
-import { householdPath, ownHousehold } from '#tests/helpers/households'
+import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households'
 import { assertRedirectedTo } from '#tests/helpers/http'
 import { addRecipe, BREAD } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
 import { createUser } from '#tests/helpers/users'
-import type { User } from '#identity/domain/user'
-
-async function join(user: User, owner: User) {
-  await db
-    .insertInto('household_members')
-    .values({ household_id: (await ownHousehold(owner)).toString(), user_id: user.id })
-    .execute()
-}
 
 test.group('Household pages', (group) => {
   group.each.setup(() => resetState())
@@ -28,7 +19,7 @@ test.group('Household pages', (group) => {
   test('remembers the household a device opened last', async ({ client }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await join(bob, ada)
+    await joinHousehold(bob, ada)
     const adaHousehold = (await ownHousehold(ada)).toString()
 
     const page = await client
@@ -54,7 +45,7 @@ test.group('Household pages', (group) => {
   test('shares the household on screen and those to switch to', async ({ client, assert }) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
-    await join(bob, ada)
+    await joinHousehold(bob, ada)
 
     const page = await client
       .get(`${await householdPath(ada)}/recipes`)
@@ -78,7 +69,7 @@ test.group('Household pages', (group) => {
     const ada = await createUser('ada@example.com')
     const bob = await createUser('bob@example.com')
     const eve = await createUser('eve@example.com')
-    await join(bob, ada)
+    await joinHousehold(bob, ada)
     const recipe = await addRecipe(ada, BREAD)
     const recipePath = `${await householdPath(ada)}/recipes/${recipe.id}`
 

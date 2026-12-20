@@ -333,6 +333,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'account.notifications.households.update': {
+    methods: ["PUT"]
+    pattern: '/account/notifications/households/:household'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/notifications/controllers/follow_household_alerts_controller').default)['validator']>>
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/notifications/controllers/follow_household_alerts_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'account.push_devices.store': {
     methods: ["POST"]
     pattern: '/account/push-devices'
