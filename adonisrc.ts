@@ -1,10 +1,10 @@
-import { indexEntities } from '@adonisjs/core'
-import { defineConfig } from '@adonisjs/core/app'
-import { indexPages } from '@adonisjs/inertia'
-import { generateRegistry } from '@tuyau/core/hooks'
+import { indexEntities } from '@adonisjs/core';
+import { defineConfig } from '@adonisjs/core/app';
+import { indexPages } from '@adonisjs/inertia';
+import { generateRegistry } from '@tuyau/core/hooks';
 
 export default defineConfig({
-  /*
+	/*
   |--------------------------------------------------------------------------
   | Experimental flags
   |--------------------------------------------------------------------------
@@ -14,9 +14,9 @@ export default defineConfig({
   | during upgrade.
   |
   */
-  experimental: {},
+	experimental: {},
 
-  /*
+	/*
   |--------------------------------------------------------------------------
   | Commands
   |--------------------------------------------------------------------------
@@ -25,14 +25,14 @@ export default defineConfig({
   | will be scanned automatically from the "./commands" directory.
   |
   */
-  commands: [
-    () => import('@adonisjs/core/commands'),
-    () => import('@adonisjs/session/commands'),
-    () => import('@adonisjs/inertia/commands'),
-    () => import('@adonisjs/mail/commands'),
-  ],
+	commands: [
+		() => import('@adonisjs/core/commands'),
+		() => import('@adonisjs/session/commands'),
+		() => import('@adonisjs/inertia/commands'),
+		() => import('@adonisjs/mail/commands'),
+	],
 
-  /*
+	/*
   |--------------------------------------------------------------------------
   | Service providers
   |--------------------------------------------------------------------------
@@ -41,28 +41,28 @@ export default defineConfig({
   | application
   |
   */
-  providers: [
-    () => import('@adonisjs/core/providers/app_provider'),
-    () => import('@adonisjs/core/providers/hash_provider'),
-    {
-      file: () => import('@adonisjs/core/providers/repl_provider'),
-      environment: ['repl', 'test'],
-    },
-    () => import('@adonisjs/core/providers/vinejs_provider'),
-    () => import('@adonisjs/core/providers/edge_provider'),
-    () => import('@adonisjs/session/session_provider'),
-    () => import('@adonisjs/vite/vite_provider'),
-    () => import('@adonisjs/shield/shield_provider'),
-    () => import('@adonisjs/static/static_provider'),
-    () => import('@adonisjs/cors/cors_provider'),
-    () => import('@adonisjs/inertia/inertia_provider'),
-    () => import('@adonisjs/auth/auth_provider'),
-    () => import('@adonisjs/mail/mail_provider'),
-    () => import('@adonisjs/limiter/limiter_provider'),
-    () => import('@adonisjs/ally/ally_provider'),
-  ],
+	providers: [
+		() => import('@adonisjs/core/providers/app_provider'),
+		() => import('@adonisjs/core/providers/hash_provider'),
+		{
+			file: () => import('@adonisjs/core/providers/repl_provider'),
+			environment: ['repl', 'test'],
+		},
+		() => import('@adonisjs/core/providers/vinejs_provider'),
+		() => import('@adonisjs/core/providers/edge_provider'),
+		() => import('@adonisjs/session/session_provider'),
+		() => import('@adonisjs/vite/vite_provider'),
+		() => import('@adonisjs/shield/shield_provider'),
+		() => import('@adonisjs/static/static_provider'),
+		() => import('@adonisjs/cors/cors_provider'),
+		() => import('@adonisjs/inertia/inertia_provider'),
+		() => import('@adonisjs/auth/auth_provider'),
+		() => import('@adonisjs/mail/mail_provider'),
+		() => import('@adonisjs/limiter/limiter_provider'),
+		() => import('@adonisjs/ally/ally_provider'),
+	],
 
-  /*
+	/*
   |--------------------------------------------------------------------------
   | Preloads
   |--------------------------------------------------------------------------
@@ -70,19 +70,19 @@ export default defineConfig({
   | List of modules to import before starting the application.
   |
   */
-  preloads: [
-    () => import('#start/routes'),
-    () => import('#start/kernel'),
-    () => import('#start/validator'),
-    () => import('#start/view'),
-    () => import('#start/events'),
-    {
-      file: () => import('#start/scheduler'),
-      environment: ['web'],
-    },
-  ],
+	preloads: [
+		() => import('#start/routes'),
+		() => import('#start/kernel'),
+		() => import('#start/validator'),
+		() => import('#start/view'),
+		() => import('#start/events'),
+		{
+			file: () => import('#start/scheduler'),
+			environment: ['web'],
+		},
+	],
 
-  /*
+	/*
   |--------------------------------------------------------------------------
   | Tests
   |--------------------------------------------------------------------------
@@ -91,23 +91,23 @@ export default defineConfig({
   | and add additional suites.
   |
   */
-  tests: {
-    suites: [
-      {
-        files: ['tests/unit/**/*.spec.{ts,js}', 'inertia/**/*.spec.{ts,js}'],
-        name: 'unit',
-        timeout: 2000,
-      },
-      {
-        files: ['tests/functional/**/*.spec.{ts,js}'],
-        name: 'functional',
-        timeout: 30000,
-      },
-    ],
-    forceExit: true,
-  },
+	tests: {
+		suites: [
+			{
+				files: ['tests/unit/**/*.spec.{ts,js}', 'inertia/**/*.spec.{ts,js}'],
+				name: 'unit',
+				timeout: 2000,
+			},
+			{
+				files: ['tests/functional/**/*.spec.{ts,js}'],
+				name: 'functional',
+				timeout: 30000,
+			},
+		],
+		forceExit: true,
+	},
 
-  /*
+	/*
   |--------------------------------------------------------------------------
   | Metafiles
   |--------------------------------------------------------------------------
@@ -116,38 +116,38 @@ export default defineConfig({
   | the production build.
   |
   */
-  metaFiles: [
-    {
-      pattern: 'resources/views/**/*.edge',
-      reloadServer: false,
-    },
-    {
-      pattern: 'public/**',
-      reloadServer: false,
-    },
-  ],
+	metaFiles: [
+		{
+			pattern: 'resources/views/**/*.edge',
+			reloadServer: false,
+		},
+		{
+			pattern: 'public/**',
+			reloadServer: false,
+		},
+	],
 
-  hooks: {
-    init: [
-      indexEntities({
-        controllers: {
-          enabled: true,
-          source: './app',
-          importAlias: '#app',
-          glob: ['**/controllers/**/*.ts'],
-        },
-        transformers: {
-          enabled: true,
-          withSharedProps: true,
-          source: './app',
-          importAlias: '#app',
-          glob: ['**/transformers/**/*.ts'],
-          inertiaMiddlewareImportPath: '#app/middleware/inertia_middleware',
-        },
-      }),
-      indexPages({ framework: 'react' }),
-      generateRegistry(),
-    ],
-    buildStarting: [() => import('@adonisjs/vite/build_hook')],
-  },
-})
+	hooks: {
+		init: [
+			indexEntities({
+				controllers: {
+					enabled: true,
+					source: './app',
+					importAlias: '#app',
+					glob: ['**/controllers/**/*.ts'],
+				},
+				transformers: {
+					enabled: true,
+					withSharedProps: true,
+					source: './app',
+					importAlias: '#app',
+					glob: ['**/transformers/**/*.ts'],
+					inertiaMiddlewareImportPath: '#app/middleware/inertia_middleware',
+				},
+			}),
+			indexPages({ framework: 'react' }),
+			generateRegistry(),
+		],
+		buildStarting: [() => import('@adonisjs/vite/build_hook')],
+	},
+});

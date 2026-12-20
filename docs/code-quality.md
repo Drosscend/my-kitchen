@@ -1,6 +1,6 @@
 # Code quality
 
-These rules complete the [architecture](architecture/application.md) and the lint. They favour simple, well ordered code over many small files.
+These rules complete the [architecture](architecture/application.md) and the lint, which is the `@boringnode/tooling` preset plus the project rules of `tools/oxlint/project-style`. They favour simple, well ordered code over many small files.
 
 ## Comments
 

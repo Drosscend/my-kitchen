@@ -1,129 +1,121 @@
-import { BaseCommand, flags } from '@adonisjs/core/ace'
-import {
-  SEED_INGREDIENTS,
-  SEED_RECIPES,
-  SEED_SHOPPING_ITEMS,
-  type SeedBatch,
-} from '#database/seed_data'
-import { OwnHouseholdQuery } from '#households/queries/own_household_query'
-import { EmailAddress } from '#identity/domain/email_address'
-import { UserRepository } from '#identity/repositories/user_repository'
-import { AddIngredient } from '#inventory/actions/add_ingredient'
-import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch'
-import { AddShoppingItems } from '#inventory/actions/add_shopping_items'
-import { AddRecipe } from '#recipes/actions/add_recipe'
-import { db } from '#shared/services/db'
-import { addDays, formatISO, parseISO, subDays, today } from '#utils/dates'
-import type { CommandOptions } from '@adonisjs/core/types/ace'
+import { BaseCommand, flags } from '@adonisjs/core/ace';
+import { SEED_INGREDIENTS, SEED_RECIPES, SEED_SHOPPING_ITEMS, type SeedBatch } from '#database/seed_data';
+import { OwnHouseholdQuery } from '#households/queries/own_household_query';
+import { EmailAddress } from '#identity/domain/email_address';
+import { UserRepository } from '#identity/repositories/user_repository';
+import { AddIngredient } from '#inventory/actions/add_ingredient';
+import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
+import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
+import { AddRecipe } from '#recipes/actions/add_recipe';
+import { db } from '#shared/services/db';
+import { addDays, formatISO, parseISO, subDays, today } from '#utils/dates';
+import type { CommandOptions } from '@adonisjs/core/types/ace';
 
 function expiresOn({ inDays }: SeedBatch, from: string) {
-  return inDays === null
-    ? null
-    : formatISO(addDays(parseISO(from), inDays), { representation: 'date' })
+	return inDays === null ? null : formatISO(addDays(parseISO(from), inDays), { representation: 'date' });
 }
 
 export default class DbSeed extends BaseCommand {
-  static commandName = 'db:seed'
-  static description =
-    'Replace the pantry, shopping list and recipes of the own household of a user with sample data'
-  static options: CommandOptions = { startApp: true }
+	static commandName = 'db:seed';
+	static description = 'Replace the pantry, shopping list and recipes of the own household of a user with sample data';
+	static options: CommandOptions = { startApp: true };
 
-  @flags.string({ description: 'Email of the user to fill' })
-  declare email?: string
+	@flags.string({ description: 'Email of the user to fill' })
+	declare email?: string;
 
-  async run() {
-    if (this.app.inProduction) {
-      this.logger.error('The db:seed command is disabled in production')
-      this.exitCode = 1
-      return
-    }
+	async run() {
+		if (this.app.inProduction) {
+			this.logger.error('The db:seed command is disabled in production');
+			this.exitCode = 1;
 
-    const email = EmailAddress.create(
-      this.email ?? (await this.prompt.ask<string>('Which user email should be filled?'))
-    )
+			return;
+		}
 
-    if (!email.ok) {
-      this.logger.error('The email address is invalid')
-      this.exitCode = 1
-      return
-    }
+		const enteredEmail = this.email ?? (await this.prompt.ask<string>('Which user email should be filled?'));
+		const email = EmailAddress.create(enteredEmail);
 
-    const users = await this.app.container.make(UserRepository)
-    const user = await users.findUserByEmail(email.value)
+		if (!email.ok) {
+			this.logger.error('The email address is invalid');
+			this.exitCode = 1;
 
-    if (!user) {
-      this.logger.error('No user for this email, create it first with node ace create:user')
-      this.exitCode = 1
-      return
-    }
+			return;
+		}
 
-    const ownHousehold = await this.app.container.make(OwnHouseholdQuery)
-    const householdId = await ownHousehold.execute(user.getIdentifier())
-    await db
-      .deleteFrom('shopping_items')
-      .where('household_id', '=', householdId.toString())
-      .execute()
-    await db.deleteFrom('ingredients').where('household_id', '=', householdId.toString()).execute()
-    await db.deleteFrom('recipes').where('household_id', '=', householdId.toString()).execute()
+		const users = await this.app.container.make(UserRepository);
+		const user = await users.findUserByEmail(email.value);
 
-    const addIngredient = await this.app.container.make(AddIngredient)
-    const addBatch = await this.app.container.make(AddIngredientBatch)
-    const addShoppingItems = await this.app.container.make(AddShoppingItems)
-    const addRecipe = await this.app.container.make(AddRecipe)
-    const from = today()
+		if (!user) {
+			this.logger.error('No user for this email, create it first with node ace create:user');
+			this.exitCode = 1;
 
-    for (const { batches, ...ingredient } of SEED_INGREDIENTS) {
-      const [first, ...others] = batches
-      const added = await addIngredient.execute({
-        householdId,
-        ...ingredient,
-        quantity: first?.quantity ?? 0,
-        expiresOn: first ? expiresOn(first, from) : null,
-      })
+			return;
+		}
 
-      if (!added.ok) {
-        throw new Error(`Invalid seed ingredient ${ingredient.name}`)
-      }
+		const ownHousehold = await this.app.container.make(OwnHouseholdQuery);
+		const householdId = await ownHousehold.execute(user.getIdentifier());
+		await db.deleteFrom('shopping_items').where('household_id', '=', householdId.toString()).execute();
+		await db.deleteFrom('ingredients').where('household_id', '=', householdId.toString()).execute();
+		await db.deleteFrom('recipes').where('household_id', '=', householdId.toString()).execute();
 
-      for (const batch of others) {
-        const batched = await addBatch.execute({
-          householdId,
-          id: added.value.id,
-          batch: { quantity: batch.quantity, expiresOn: expiresOn(batch, from) },
-        })
+		const addIngredient = await this.app.container.make(AddIngredient);
+		const addBatch = await this.app.container.make(AddIngredientBatch);
+		const addShoppingItems = await this.app.container.make(AddShoppingItems);
+		const addRecipe = await this.app.container.make(AddRecipe);
+		const from = today();
 
-        if (!batched.ok) {
-          throw new Error(`Invalid seed batch for ${ingredient.name}`)
-        }
-      }
-    }
+		for (const { batches, ...ingredient } of SEED_INGREDIENTS) {
+			const [first, ...others] = batches;
 
-    const listed = await addShoppingItems.execute({ householdId, items: SEED_SHOPPING_ITEMS })
+			const added = await addIngredient.execute({
+				householdId,
+				...ingredient,
+				quantity: first?.quantity ?? 0,
+				expiresOn: first ? expiresOn(first, from) : null,
+			});
 
-    if (!listed.ok) {
-      throw new Error('Invalid seed shopping list')
-    }
+			if (!added.ok) {
+				throw new Error(`Invalid seed ingredient ${ingredient.name}`);
+			}
 
-    for (const [index, content] of SEED_RECIPES.entries()) {
-      const added = await addRecipe.execute({ householdId, content })
+			for (const batch of others) {
+				const batched = await addBatch.execute({
+					householdId,
+					id: added.value.id,
+					batch: { quantity: batch.quantity, expiresOn: expiresOn(batch, from) },
+				});
 
-      if (!added.ok) {
-        throw new Error(`Invalid seed recipe ${content.title}`)
-      }
+				if (!batched.ok) {
+					throw new Error(`Invalid seed batch for ${ingredient.name}`);
+				}
+			}
+		}
 
-      const createdAt = subDays(new Date(), index * 5)
-      await db
-        .updateTable('recipes')
-        .set({
-          created_at: createdAt,
-          updated_at: addDays(createdAt, index % 3),
-        })
-        .where('id', '=', added.value.id)
-        .execute()
-    }
+		const listed = await addShoppingItems.execute({ householdId, items: SEED_SHOPPING_ITEMS });
 
-    this.logger.success(
-      `${SEED_INGREDIENTS.length} ingredients, ${SEED_SHOPPING_ITEMS.length} shopping items and ${SEED_RECIPES.length} recipes added for ${email.value.toString()}`
-    )
-  }
+		if (!listed.ok) {
+			throw new Error('Invalid seed shopping list');
+		}
+
+		for (const [index, content] of SEED_RECIPES.entries()) {
+			const added = await addRecipe.execute({ householdId, content });
+
+			if (!added.ok) {
+				throw new Error(`Invalid seed recipe ${content.title}`);
+			}
+
+			const createdAt = subDays(new Date(), index * 5);
+			await db
+				.updateTable('recipes')
+				.set({
+					created_at: createdAt,
+					updated_at: addDays(createdAt, index % 3),
+				})
+				.where('id', '=', added.value.id)
+				.execute();
+		}
+
+		this.logger.success(
+			`${SEED_INGREDIENTS.length} ingredients, ${SEED_SHOPPING_ITEMS.length} shopping items and ${SEED_RECIPES.length} recipes added for ${email.value.toString()}`,
+		);
+	}
 }

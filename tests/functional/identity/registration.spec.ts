@@ -1,104 +1,106 @@
-import mail from '@adonisjs/mail/services/main'
-import { test } from '@japa/runner'
-import { assertRedirectedTo } from '#tests/helpers/http'
-import { queuedLink, queuedMessage } from '#tests/helpers/mail'
-import { resetState } from '#tests/helpers/state'
-import { createUser, storedUser } from '#tests/helpers/users'
+import mail from '@adonisjs/mail/services/main';
+import { test } from '@japa/runner';
+import { assertRedirectedTo } from '#tests/helpers/http';
+import { queuedLink, queuedMessage } from '#tests/helpers/mail';
+import { resetState } from '#tests/helpers/state';
+import { createUser, storedUser } from '#tests/helpers/users';
 
 const SIGNUP_FORM = {
-  name: 'Ada',
-  email: 'ada@example.com',
-  password: 'a-secure-password',
-  passwordConfirmation: 'a-secure-password',
-}
+	name: 'Ada',
+	email: 'ada@example.com',
+	password: 'a-secure-password',
+	passwordConfirmation: 'a-secure-password',
+};
 
 test.group('Registration', (group) => {
-  group.each.setup(async () => {
-    await resetState()
-    return () => mail.restore()
-  })
+	group.each.setup(async () => {
+		await resetState();
 
-  test('creates an unverified account and queues the confirmation link', async ({
-    client,
-    assert,
-  }) => {
-    const mailer = mail.fake()
+		return () => mail.restore();
+	});
 
-    const response = await client.post('/signup').withCsrfToken().form(SIGNUP_FORM).redirects(0)
+	test('creates an unverified account and queues the confirmation link', async ({ client, assert }) => {
+		const mailer = mail.fake();
 
-    assertRedirectedTo(response, '/verify-email')
-    response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'email' } })
-    assert.isNull((await storedUser('ada@example.com'))?.email_verified_at)
-    const message = await queuedMessage(mailer)
-    message.assertTo('ada@example.com')
-    message.assertTextIncludes('/verify-email/')
-  })
+		const response = await client.post('/signup').withCsrfToken().form(SIGNUP_FORM).redirects(0);
 
-  test('refuses a signup without a first name', async ({ client, assert }) => {
-    const response = await client
-      .post('/signup')
-      .withCsrfToken()
-      .header('referer', '/signup')
-      .form({ ...SIGNUP_FORM, name: '  ' })
-      .redirects(0)
+		assertRedirectedTo(response, '/verify-email');
+		response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'email' } });
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isNull(adaAccount?.email_verified_at);
+		const message = await queuedMessage(mailer);
+		message.assertTo('ada@example.com');
+		message.assertTextIncludes('/verify-email/');
+	});
 
-    assertRedirectedTo(response, '/signup')
-    assert.isUndefined(await storedUser('ada@example.com'))
-  })
+	test('refuses a signup without a first name', async ({ client, assert }) => {
+		const response = await client
+			.post('/signup')
+			.withCsrfToken()
+			.header('referer', '/signup')
+			.form({ ...SIGNUP_FORM, name: '  ' })
+			.redirects(0);
 
-  test('refuses an address already taken', async ({ client }) => {
-    await createUser('ada@example.com')
+		assertRedirectedTo(response, '/signup');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isUndefined(adaAccount);
+	});
 
-    const response = await client
-      .post('/signup')
-      .header('referer', '/signup')
-      .withCsrfToken()
-      .form(SIGNUP_FORM)
-      .redirects(0)
+	test('refuses an address already taken', async ({ client }) => {
+		await createUser('ada@example.com');
 
-    assertRedirectedTo(response, '/signup')
-    response.assertFlashMessage('error', 'Un compte existe déjà pour cette adresse')
-    response.assertFlashMissing('event')
-  })
+		const response = await client
+			.post('/signup')
+			.header('referer', '/signup')
+			.withCsrfToken()
+			.form(SIGNUP_FORM)
+			.redirects(0);
 
-  test('reports a confirmation that differs from the password', async ({ client, assert }) => {
-    const response = await client
-      .post('/signup')
-      .header('referer', '/signup')
-      .withCsrfToken()
-      .form({ ...SIGNUP_FORM, passwordConfirmation: 'another-password' })
-      .redirects(0)
+		assertRedirectedTo(response, '/signup');
+		response.assertFlashMessage('error', 'Un compte existe déjà pour cette adresse');
+		response.assertFlashMissing('event');
+	});
 
-    assertRedirectedTo(response, '/signup')
-    response.assertFlashMessage('inputErrorsBag', {
-      passwordConfirmation: ['Les deux mots de passe ne correspondent pas'],
-    })
-    assert.isUndefined(await storedUser('ada@example.com'))
-  })
+	test('reports a confirmation that differs from the password', async ({ client, assert }) => {
+		const response = await client
+			.post('/signup')
+			.header('referer', '/signup')
+			.withCsrfToken()
+			.form({ ...SIGNUP_FORM, passwordConfirmation: 'another-password' })
+			.redirects(0);
 
-  test('the confirmation link verifies the address once', async ({ client, assert }) => {
-    const mailer = mail.fake()
-    await client.post('/signup').withCsrfToken().form(SIGNUP_FORM).redirects(0)
-    const link = `/verify-email/${await queuedLink(mailer, /\/verify-email\/(\S+)/)}`
+		assertRedirectedTo(response, '/signup');
+		response.assertFlashMessage('inputErrorsBag', {
+			passwordConfirmation: ['Les deux mots de passe ne correspondent pas'],
+		});
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isUndefined(adaAccount);
+	});
 
-    const first = await client.get(link).redirects(0)
-    const second = await client.get(link).redirects(0)
+	test('the confirmation link verifies the address once', async ({ client, assert }) => {
+		const mailer = mail.fake();
+		await client.post('/signup').withCsrfToken().form(SIGNUP_FORM).redirects(0);
+		const link = `/verify-email/${await queuedLink(mailer, /\/verify-email\/(\S+)/)}`;
 
-    assertRedirectedTo(first, '/login')
-    first.assertFlashMessage('success', 'Adresse e-mail confirmée')
-    first.assertFlashMessage('event', { name: 'email-verify' })
-    second.assertFlashMessage('error', 'Ce lien est invalide ou a expiré')
-    second.assertFlashMissing('event')
-    assert.isNotNull((await storedUser('ada@example.com'))?.email_verified_at)
-  })
+		const first = await client.get(link).redirects(0);
+		const second = await client.get(link).redirects(0);
 
-  test('an unverified account only reaches the confirmation notice', async ({ client }) => {
-    const user = await createUser('ada@example.com', false)
+		assertRedirectedTo(first, '/login');
+		first.assertFlashMessage('success', 'Adresse e-mail confirmée');
+		first.assertFlashMessage('event', { name: 'email-verify' });
+		second.assertFlashMessage('error', 'Ce lien est invalide ou a expiré');
+		second.assertFlashMissing('event');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isNotNull(adaAccount?.email_verified_at);
+	});
 
-    const account = await client.get('/account').loginAs(user).redirects(0)
-    const notice = await client.get('/verify-email').loginAs(user)
+	test('an unverified account only reaches the confirmation notice', async ({ client }) => {
+		const user = await createUser('ada@example.com', false);
 
-    assertRedirectedTo(account, '/verify-email')
-    notice.assertStatus(200)
-  })
-})
+		const account = await client.get('/account').loginAs(user).redirects(0);
+		const notice = await client.get('/verify-email').loginAs(user);
+
+		assertRedirectedTo(account, '/verify-email');
+		notice.assertStatus(200);
+	});
+});

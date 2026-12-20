@@ -1,11 +1,11 @@
-type EventData = Record<string, string | number | boolean>
+type EventData = Record<string, string | number | boolean>;
 
 declare global {
-  interface Window {
-    umami?: { track: (name: string, data?: EventData) => void }
-  }
+	interface Window {
+		umami?: { track: (name: string, data?: EventData) => void };
+	}
 }
 
 export function trackEvent(name: string, data?: EventData) {
-  window.umami?.track(name, data)
+	window.umami?.track(name, data);
 }

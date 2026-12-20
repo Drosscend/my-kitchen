@@ -1,8 +1,8 @@
-import uFuzzy from '@leeoniya/ufuzzy'
-import { normalizeText } from '#utils/text'
+import uFuzzy from '@leeoniya/ufuzzy';
+import { normalizeText } from '#utils/text';
 
-const exact = new uFuzzy({ interLft: 1 })
-const tolerant = new uFuzzy({ interLft: 1, intraMode: 1, intraSlice: [0, Infinity] })
+const exact = new uFuzzy({ interLft: 1 });
+const tolerant = new uFuzzy({ interLft: 1, intraMode: 1, intraSlice: [0, Infinity] });
 
 /**
  * The items whose texts hold every word of the query, best match first.
@@ -10,24 +10,25 @@ const tolerant = new uFuzzy({ interLft: 1, intraMode: 1, intraSlice: [0, Infinit
  * word is accepted only when nothing matches exactly.
  */
 export function search<TItem>(items: TItem[], query: string, textsOf: (item: TItem) => string[]) {
-  const needle = normalizeText(query)
+	const needle = normalizeText(query);
 
-  if (!needle) {
-    return items
-  }
+	if (!needle) {
+		return items;
+	}
 
-  const haystack = items.map((item) => {
-    const texts = textsOf(item).map(normalizeText)
-    return [...new Set(texts.flatMap((text) => [text, text.replaceAll(' ', '')]))].join(' ')
-  })
+	const haystack = items.map((item) => {
+		const texts = textsOf(item).map(normalizeText);
 
-  for (const matcher of [exact, tolerant]) {
-    const [, info, order] = matcher.search(haystack, needle, 4, Infinity)
+		return [...new Set(texts.flatMap((text) => [text, text.replaceAll(' ', '')]))].join(' ');
+	});
 
-    if (info && order.length > 0) {
-      return order.map((index) => items[info.idx[index]])
-    }
-  }
+	for (const matcher of [exact, tolerant]) {
+		const [, info, order] = matcher.search(haystack, needle, 4, Infinity);
 
-  return []
+		if (info && order.length > 0) {
+			return order.map((index) => items[info.idx[index]]);
+		}
+	}
+
+	return [];
 }

@@ -1,5 +1,5 @@
-import type { HouseholdIdentifier } from '#households/domain/household_identifier'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { UserIdentifier } from '#identity/domain/user_identifier';
 
 /**
  * A recipe a member started cooking in a household, announced so their
@@ -8,15 +8,15 @@ import type { UserIdentifier } from '#identity/domain/user_identifier'
  * it needs no telling.
  */
 export interface CookingStarted {
-  householdId: HouseholdIdentifier
-  userId: UserIdentifier
-  code: string
-  recipeTitle: string
-  device: string | null
+	householdId: HouseholdIdentifier;
+	userId: UserIdentifier;
+	code: string;
+	recipeTitle: string;
+	device: string | null;
 }
 
 declare module '@adonisjs/core/types' {
-  interface EventsList {
-    'cooking:started': CookingStarted
-  }
+	interface EventsList {
+		'cooking:started': CookingStarted;
+	}
 }

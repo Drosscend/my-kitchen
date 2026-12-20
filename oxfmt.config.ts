@@ -1,37 +1,22 @@
-export default {
-  $schema: './node_modules/oxfmt/configuration_schema.json',
-  arrowParens: 'always',
-  bracketSpacing: true,
-  ignorePatterns: [
-    '**/.adonisjs/**',
-    '**/build/**',
-    '**/public/assets/**',
-    'types/db.ts',
-    'inertia/cn_tables.ts',
-    'inertia/components/ui/**',
-    'tools/oxlint/anti-slop/**',
-  ],
-  printWidth: 100,
-  quoteProps: 'consistent',
-  semi: false,
-  singleQuote: true,
-  sortImports: {
-    groups: [
-      'side_effect',
-      'builtin',
-      'external',
-      'internal',
-      'parent',
-      'sibling',
-      'index',
-      'type',
-      'unknown',
-    ],
-    internalPattern: ['#', '~/', '@generated'],
-    newlinesBetween: false,
-    order: 'asc',
-  },
-  sortPackageJson: false,
-  trailingComma: 'es5',
-  useTabs: false,
-}
+import { boringnodePreset } from '@boringnode/tooling/oxfmt';
+
+export default boringnodePreset({
+	ignorePatterns: [
+		'**/.adonisjs/**',
+		'**/package.json',
+		'types/db.ts',
+		'inertia/cn_tables.ts',
+		'inertia/components/ui/**',
+	],
+	sortImports: {
+		groups: ['side_effect', 'builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'type', 'unknown'],
+		internalPattern: ['#', '~/', '@generated'],
+		newlinesBetween: false,
+		order: 'asc',
+	},
+	sortTailwindcss: {
+		stylesheet: './inertia/css/app.css',
+	},
+	// `.editorconfig` sets indent_size = 4, which OXFmt would read as the tab width and use to re-wrap lines.
+	tabWidth: 2,
+});

@@ -1,8 +1,8 @@
-import { inject } from '@adonisjs/core'
-import { OAuthModelRepository } from '#identity/repositories/oauth_model_repository'
+import { inject } from '@adonisjs/core';
+import { OAuthModelRepository } from '#identity/repositories/oauth_model_repository';
 
 export interface RecordOAuthConnectionUseParams {
-  grantId: string
+	grantId: string;
 }
 
 /**
@@ -10,9 +10,9 @@ export interface RecordOAuthConnectionUseParams {
  */
 @inject()
 export class RecordOAuthConnectionUse {
-  constructor(private readonly models: OAuthModelRepository) {}
+	constructor(private readonly models: OAuthModelRepository) {}
 
-  async execute(params: RecordOAuthConnectionUseParams) {
-    await this.models.touchGrant(params.grantId, new Date())
-  }
+	async execute(params: RecordOAuthConnectionUseParams) {
+		await this.models.touchGrant(params.grantId, new Date());
+	}
 }

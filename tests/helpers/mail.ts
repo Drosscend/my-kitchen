@@ -1,41 +1,40 @@
-import type { BaseMail, FakeMailer } from '@adonisjs/mail'
+import type { BaseMail, FakeMailer } from '@adonisjs/mail';
 
 /**
  * The fake mailer captures class based mails before they are built, so
  * the message has to be assembled here before its content can be read.
  */
 export async function queuedMessage(mailer: FakeMailer) {
-  const [queued] = mailer.mails.queued()
+	const [queued] = mailer.mails.queued();
 
-  if (!queued) {
-    throw new Error('No mail was queued')
-  }
+	if (!queued) {
+		throw new Error('No mail was queued');
+	}
 
-  await queued.build()
-  return queued.message
+	await queued.build();
+
+	return queued.message;
 }
 
-export async function queuedMessageOf(
-  mailer: FakeMailer,
-  mailClass: abstract new (...args: never[]) => BaseMail
-) {
-  const [queued] = mailer.mails.queued((sent) => sent instanceof mailClass)
+export async function queuedMessageOf(mailer: FakeMailer, mailClass: abstract new (...args: never[]) => BaseMail) {
+	const [queued] = mailer.mails.queued((sent) => sent instanceof mailClass);
 
-  if (!queued) {
-    throw new Error(`No ${mailClass.name} was queued`)
-  }
+	if (!queued) {
+		throw new Error(`No ${mailClass.name} was queued`);
+	}
 
-  await queued.build()
-  return queued.message
+	await queued.build();
+
+	return queued.message;
 }
 
 export async function queuedLink(mailer: FakeMailer, pattern: RegExp) {
-  const message = await queuedMessage(mailer)
-  const match = String(message.nodeMailerMessage.text).match(pattern)
+	const message = await queuedMessage(mailer);
+	const match = String(message.nodeMailerMessage.text).match(pattern);
 
-  if (!match) {
-    throw new Error(`No link matching ${pattern} in the queued mail`)
-  }
+	if (!match) {
+		throw new Error(`No link matching ${pattern} in the queued mail`);
+	}
 
-  return match[1]
+	return match[1];
 }

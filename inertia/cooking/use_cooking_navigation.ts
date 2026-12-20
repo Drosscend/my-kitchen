@@ -1,70 +1,72 @@
-import { useEffect, useEffectEvent, useRef, type TouchEvent } from 'react'
+import { useEffect, useEffectEvent, useRef, type TouchEvent } from 'react';
 
 interface CookingNavigationOptions {
-  onPrevious: () => void
-  onNext: () => void
-  onExit: () => void
-  canGoPrevious: boolean
-  canGoNext: boolean
+	onPrevious: () => void;
+	onNext: () => void;
+	onExit: () => void;
+	canGoPrevious: boolean;
+	canGoNext: boolean;
 }
 
-const SWIPE_THRESHOLD = 50
+const SWIPE_THRESHOLD = 50;
 
 export function useCookingNavigation({
-  onPrevious,
-  onNext,
-  onExit,
-  canGoPrevious,
-  canGoNext,
+	onPrevious,
+	onNext,
+	onExit,
+	canGoPrevious,
+	canGoNext,
 }: CookingNavigationOptions) {
-  const touchStart = useRef<{ x: number; y: number } | null>(null)
-  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault()
+	const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-      if (canGoPrevious) {
-        onPrevious()
-      }
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault()
+	const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+		if (event.key === 'ArrowLeft') {
+			event.preventDefault();
 
-      if (canGoNext) {
-        onNext()
-      }
-    } else if (event.key === 'Escape') {
-      event.preventDefault()
-      onExit()
-    }
-  })
+			if (canGoPrevious) {
+				onPrevious();
+			}
+		} else if (event.key === 'ArrowRight') {
+			event.preventDefault();
 
-  useEffect(() => {
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+			if (canGoNext) {
+				onNext();
+			}
+		} else if (event.key === 'Escape') {
+			event.preventDefault();
+			onExit();
+		}
+	});
 
-  function handleTouchStart(event: TouchEvent) {
-    touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
-  }
+	useEffect(() => {
+		window.addEventListener('keydown', onKeyDown);
 
-  function handleTouchEnd(event: TouchEvent) {
-    if (!touchStart.current) {
-      return
-    }
+		return () => window.removeEventListener('keydown', onKeyDown);
+	}, []);
 
-    const deltaX = event.changedTouches[0].clientX - touchStart.current.x
-    const deltaY = event.changedTouches[0].clientY - touchStart.current.y
-    touchStart.current = null
+	function handleTouchStart(event: TouchEvent) {
+		touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+	}
 
-    if (Math.abs(deltaX) < SWIPE_THRESHOLD || Math.abs(deltaY) > Math.abs(deltaX)) {
-      return
-    }
+	function handleTouchEnd(event: TouchEvent) {
+		if (!touchStart.current) {
+			return;
+		}
 
-    if (deltaX < 0 && canGoNext) {
-      onNext()
-    } else if (deltaX > 0 && canGoPrevious) {
-      onPrevious()
-    }
-  }
+		const deltaX = event.changedTouches[0].clientX - touchStart.current.x;
+		const deltaY = event.changedTouches[0].clientY - touchStart.current.y;
+		touchStart.current = null;
 
-  return { handleTouchStart, handleTouchEnd }
+		if (Math.abs(deltaX) < SWIPE_THRESHOLD || Math.abs(deltaY) > Math.abs(deltaX)) {
+			return;
+		}
+
+		if (deltaX < 0 && canGoNext) {
+			onNext();
+		} else if (deltaX > 0 && canGoPrevious) {
+			onPrevious();
+		}
+	}
+
+	return { handleTouchStart, handleTouchEnd };
 }

@@ -1,23 +1,32 @@
-import router from '@adonisjs/core/services/router'
+import router from '@adonisjs/core/services/router';
 
-const HomeController = () => import('#app/shared/controllers/home_controller')
-const HealthChecksController = () => import('#app/shared/controllers/health_checks_controller')
-const LivenessController = () => import('#app/shared/controllers/liveness_controller')
-const LegalController = () => import('#app/shared/controllers/legal_controller')
-const RobotsController = () => import('#app/shared/controllers/robots_controller')
-const SitemapController = () => import('#app/shared/controllers/sitemap_controller')
-const RecipeAppController = () => import('#app/shared/controllers/recipe_app_controller')
-const ExpiryDatesController = () => import('#app/shared/controllers/expiry_dates_controller')
-const ShoppingListController = () => import('#app/shared/controllers/shopping_list_controller')
-const AiAssistantController = () => import('#app/shared/controllers/ai_assistant_controller')
+const HomeController = () => import('#app/shared/controllers/home_controller');
+const HealthChecksController = () => import('#app/shared/controllers/health_checks_controller');
+const LivenessController = () => import('#app/shared/controllers/liveness_controller');
+const LegalController = () => import('#app/shared/controllers/legal_controller');
+const RobotsController = () => import('#app/shared/controllers/robots_controller');
+const SitemapController = () => import('#app/shared/controllers/sitemap_controller');
+const RecipeAppController = () => import('#app/shared/controllers/recipe_app_controller');
+const ExpiryDatesController = () => import('#app/shared/controllers/expiry_dates_controller');
+const ShoppingListController = () => import('#app/shared/controllers/shopping_list_controller');
+const AiAssistantController = () => import('#app/shared/controllers/ai_assistant_controller');
 
-router.get('/', [HomeController, 'render']).as('home')
-router.get('recipe-app', [RecipeAppController, 'render']).as('features.recipes')
-router.get('expiry-dates', [ExpiryDatesController, 'render']).as('features.expiry')
-router.get('shopping-list', [ShoppingListController, 'render']).as('features.shopping')
-router.get('ai-assistant', [AiAssistantController, 'render']).as('features.assistant')
-router.get('up', [LivenessController, 'execute']).as('up')
-router.get('health', [HealthChecksController, 'execute']).as('health')
-router.get('legal', [LegalController, 'render']).as('legal.show')
-router.get('robots.txt', [RobotsController, 'execute']).as('robots')
-router.get('sitemap.xml', [SitemapController, 'execute']).as('sitemap')
+router.get('/', [HomeController, 'render']).as('home');
+
+router.get('recipe-app', [RecipeAppController, 'render']).as('features.recipes');
+
+router.get('expiry-dates', [ExpiryDatesController, 'render']).as('features.expiry');
+
+router.get('shopping-list', [ShoppingListController, 'render']).as('features.shopping');
+
+router.get('ai-assistant', [AiAssistantController, 'render']).as('features.assistant');
+
+router.get('up', [LivenessController, 'execute']).as('up');
+
+router.get('health', [HealthChecksController, 'execute']).as('health');
+
+router.get('legal', [LegalController, 'render']).as('legal.show');
+
+router.get('robots.txt', [RobotsController, 'execute']).as('robots');
+
+router.get('sitemap.xml', [SitemapController, 'execute']).as('sitemap');

@@ -1,10 +1,10 @@
-import { inject } from '@adonisjs/core'
-import HouseholdDetailsTransformer from '#app/households/transformers/household_details_transformer'
-import ExpiryWarningTransformer from '#app/inventory/transformers/expiry_warning_transformer'
-import { HouseholdDetailsQuery } from '#households/queries/household_details_query'
-import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query'
-import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query'
-import type { HttpContext } from '@adonisjs/core/http'
+import { inject } from '@adonisjs/core';
+import HouseholdDetailsTransformer from '#app/households/transformers/household_details_transformer';
+import ExpiryWarningTransformer from '#app/inventory/transformers/expiry_warning_transformer';
+import { HouseholdDetailsQuery } from '#households/queries/household_details_query';
+import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
+import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query';
+import type { HttpContext } from '@adonisjs/core/http';
 
 /**
  * The page of a household: its name, its members, its invitations and
@@ -13,27 +13,28 @@ import type { HttpContext } from '@adonisjs/core/http'
  */
 @inject()
 export default class HouseholdController {
-  constructor(
-    private readonly householdDetails: HouseholdDetailsQuery,
-    private readonly expiryWarnings: ExpiryWarningsQuery,
-    private readonly householdAlerts: HouseholdAlertsQuery
-  ) {}
+	constructor(
+		private readonly householdDetails: HouseholdDetailsQuery,
+		private readonly expiryWarnings: ExpiryWarningsQuery,
+		private readonly householdAlerts: HouseholdAlertsQuery,
+	) {}
 
-  async render({ auth, inertia, householdId, session }: HttpContext) {
-    const user = auth.getUserOrFail()
-    const [household, warnings, alerts] = await Promise.all([
-      this.householdDetails.execute(householdId),
-      this.expiryWarnings.execute(householdId),
-      this.householdAlerts.execute(user.getIdentifier()),
-    ])
+	async render({ auth, inertia, householdId, session }: HttpContext) {
+		const user = auth.getUserOrFail();
 
-    return inertia.render('households/show', {
-      details: HouseholdDetailsTransformer.transform(household),
-      canManage: household.creatorId === user.id,
-      expiryWarnings: ExpiryWarningTransformer.transform(warnings),
-      isFollowed: alerts.some(({ id, isFollowed }) => id.equals(householdId) && isFollowed),
-      // SAFETY: only CreateInvitationLinkController flashes this key, with the address it made.
-      invitationLink: session.flashMessages.get('invitationLink') as string | undefined,
-    })
-  }
+		const [household, warnings, alerts] = await Promise.all([
+			this.householdDetails.execute(householdId),
+			this.expiryWarnings.execute(householdId),
+			this.householdAlerts.execute(user.getIdentifier()),
+		]);
+
+		return inertia.render('households/show', {
+			details: HouseholdDetailsTransformer.transform(household),
+			canManage: household.creatorId === user.id,
+			expiryWarnings: ExpiryWarningTransformer.transform(warnings),
+			isFollowed: alerts.some(({ id, isFollowed }) => id.equals(householdId) && isFollowed),
+			// SAFETY: only CreateInvitationLinkController flashes this key, with the address it made.
+			invitationLink: session.flashMessages.get('invitationLink') as string | undefined,
+		});
+	}
 }
