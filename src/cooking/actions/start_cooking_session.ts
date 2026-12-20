@@ -4,10 +4,12 @@ import { sessionExpiry, INITIAL_STATE } from '#cooking/domain/cooking_session'
 import { CookingSessionRepository } from '#cooking/repositories/cooking_session_repository'
 import { err, ok, type Result } from '#core/result'
 import { RecipeQuery } from '#recipes/queries/recipe_query'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { UserIdentifier } from '#identity/domain/user_identifier'
 import type { RecipeNotFoundError } from '#recipes/domain/recipe'
 
 export interface StartCookingSessionParams {
+  householdId: HouseholdIdentifier
   userId: UserIdentifier
   recipeId: string
   /**
@@ -34,7 +36,7 @@ export class StartCookingSession {
   ) {}
 
   async execute(params: StartCookingSessionParams): Promise<StartCookingSessionResult> {
-    const recipe = await this.recipes.execute(params.userId, params.recipeId)
+    const recipe = await this.recipes.execute(params.householdId, params.recipeId)
 
     if (!recipe) {
       return err({ type: 'recipe_not_found' })

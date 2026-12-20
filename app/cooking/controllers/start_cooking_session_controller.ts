@@ -12,9 +12,10 @@ export default class StartCookingSessionController {
 
   constructor(private readonly startCookingSession: StartCookingSession) {}
 
-  async execute({ request, response, auth, session, params }: HttpContext) {
+  async execute({ request, response, auth, session, params, householdId }: HttpContext) {
     const { device } = await request.validateUsing(StartCookingSessionController.validator)
     const result = await this.startCookingSession.execute({
+      householdId,
       userId: auth.getUserOrFail().getIdentifier(),
       recipeId: params.id,
       device: device ?? null,

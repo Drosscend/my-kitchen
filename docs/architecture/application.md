@@ -21,6 +21,8 @@ A controller has at most two public methods, named in the route:
 
 Both stay together when the page exists for that one command, such as `LoginController`. A page hosting several forms gets a `render` controller and one `execute` controller per form: `AccountController.render`, `UpdateProfileController.execute`, `ChangePasswordController.execute`. A controller holds no business rule and no query.
 
+A route on the content of a household (its recipes, for now) goes through the `household` middleware after `auth`: it sets `ctx.householdId`, which the controller hands to the Actions and Queries. The household is never read from the input.
+
 An outcome worth counting is flashed under `event`, such as `{ name: 'signup-complete', data: { method: 'email' } }`, and the layout sends it to Umami. Event names are kebab-case and their data carries nothing personal.
 
 ## Actions

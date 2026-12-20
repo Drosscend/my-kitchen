@@ -1,6 +1,6 @@
 # Glossary
 
-The words of the domain, as the code and the interface use them. Everything belongs to one user, who has a household of their own; the data moves to the households step by step ([ADR 0016](docs/adr/0016-households-own-the-data.md)).
+The words of the domain, as the code and the interface use them. Recipes belong to a household; everything else still belongs to one user, who has a household of their own, and moves to the households step by step ([ADR 0016](docs/adr/0016-households-own-the-data.md)).
 
 ## Identity
 
@@ -15,6 +15,8 @@ The words of the domain, as the code and the interface use them. Everything belo
 ## Households
 
 **Household** ("Foyer"): the people who share a kitchen, with its pantry, shopping list and recipes. Every account has one of its own from its sign-up, named after its first name.
+
+**Own household**: the one an account opened at sign-up, which the recipe pages and the assistant work on until the address carries the household.
 
 **Member**: a user who belongs to a household. A person may belong to several.
 
@@ -62,7 +64,7 @@ Part of the inventory capability.
 
 ## Recipes
 
-**Recipe**: a title, a description, base servings, notes, ingredients and steps.
+**Recipe**: a title, a description, base servings, notes, ingredients and steps, owned by a household and edited by any of its members. Nobody is credited for it.
 
 **Ref**: the short key of a recipe ingredient or step, kept when the ingredient is renamed. A step mentions an ingredient as `{ref}` and its timer as `{timer}`.
 

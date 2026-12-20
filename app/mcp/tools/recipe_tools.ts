@@ -7,7 +7,7 @@ import { DeleteRecipe } from '#recipes/actions/delete_recipe'
 import { UpdateRecipe } from '#recipes/actions/update_recipe'
 import { RecipeLibraryQuery } from '#recipes/queries/recipe_library_query'
 import { RecipeQuery } from '#recipes/queries/recipe_query'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { Recipe, RecipeContentInput } from '#recipes/domain/recipe'
 import type { RecipeView } from '#recipes/queries/recipe_query'
 import type { McpServer } from '@modelcontextprotocol/server'
@@ -111,7 +111,7 @@ function toOutput(recipe: Recipe | RecipeView) {
   }
 }
 
-export async function registerRecipeTools(server: McpServer, userId: UserIdentifier) {
+export async function registerRecipeTools(server: McpServer, householdId: HouseholdIdentifier) {
   const [library, recipeQuery, addRecipe, updateRecipe, deleteRecipe] = await Promise.all([
     app.container.make(RecipeLibraryQuery),
     app.container.make(RecipeQuery),
@@ -140,7 +140,7 @@ export async function registerRecipeTools(server: McpServer, userId: UserIdentif
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async () => {
-      const recipes = await library.execute(userId)
+      const recipes = await library.execute(householdId)
       return toolResult({
         recipes: recipes.map((recipe) => ({
           id: recipe.id,
@@ -163,7 +163,7 @@ export async function registerRecipeTools(server: McpServer, userId: UserIdentif
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async ({ id }) => {
-      const recipe = await recipeQuery.execute(userId, id)
+      const recipe = await recipeQuery.execute(householdId, id)
       return recipe
         ? toolResult({ recipe: toOutput(recipe) })
         : toolError(recipeErrorMessages.recipe_not_found)
@@ -180,7 +180,7 @@ export async function registerRecipeTools(server: McpServer, userId: UserIdentif
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     async ({ recipe }) => {
-      const result = await addRecipe.execute({ userId, content: toRecipeContent(recipe) })
+      const result = await addRecipe.execute({ householdId, content: toRecipeContent(recipe) })
       return result.ok
         ? toolResult({ recipe: toOutput(result.value) })
         : toolError(invalidRecipeMessage(result.error))
@@ -202,7 +202,11 @@ export async function registerRecipeTools(server: McpServer, userId: UserIdentif
       },
     },
     async ({ id, recipe }) => {
-      const result = await updateRecipe.execute({ userId, id, content: toRecipeContent(recipe) })
+      const result = await updateRecipe.execute({
+        householdId,
+        id,
+        content: toRecipeContent(recipe),
+      })
 
       if (result.ok) {
         return toolResult({ recipe: toOutput(result.value) })
@@ -231,7 +235,7 @@ export async function registerRecipeTools(server: McpServer, userId: UserIdentif
       },
     },
     async ({ id }) => {
-      const result = await deleteRecipe.execute({ userId, id })
+      const result = await deleteRecipe.execute({ householdId, id })
       return result.ok
         ? toolResult({ deleted: true })
         : toolError(recipeErrorMessages[result.error.type])

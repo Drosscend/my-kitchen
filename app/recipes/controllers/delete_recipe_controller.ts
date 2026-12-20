@@ -7,9 +7,9 @@ import type { HttpContext } from '@adonisjs/core/http'
 export default class DeleteRecipeController {
   constructor(private readonly deleteRecipe: DeleteRecipe) {}
 
-  async execute({ response, auth, session, params }: HttpContext) {
+  async execute({ response, session, params, householdId }: HttpContext) {
     const result = await this.deleteRecipe.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       id: params.id,
     })
 

@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 /**
  * `timerSeconds` adds up the step timers: cooking and resting, not the
@@ -22,7 +22,7 @@ export interface RecipeSummary {
 export class RecipeLibraryQuery {
   constructor(private readonly transactions: TransactionManager) {}
 
-  async execute(userId: UserIdentifier): Promise<RecipeSummary[]> {
+  async execute(householdId: HouseholdIdentifier): Promise<RecipeSummary[]> {
     const records = await this.transactions
       .currentDatabase()
       .selectFrom('recipes')
@@ -56,7 +56,7 @@ export class RecipeLibraryQuery {
           .whereRef('recipe_steps.recipe_id', '=', 'recipes.id')
           .as('timer_seconds'),
       ])
-      .where('recipes.user_id', '=', userId.toString())
+      .where('recipes.household_id', '=', householdId.toString())
       .orderBy('recipes.created_at', 'desc')
       .execute()
 

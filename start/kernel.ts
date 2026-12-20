@@ -24,4 +24,5 @@ export const middleware = router.named({
   guest: () => import('#app/middleware/guest_middleware'),
   auth: () => import('#app/middleware/auth_middleware'),
   verified: () => import('#app/middleware/verified_email_middleware'),
+  household: () => import('#app/households/middleware/household_middleware'),
 })

@@ -5,6 +5,7 @@ import {
   SEED_SHOPPING_ITEMS,
   type SeedBatch,
 } from '#database/seed_data'
+import { OwnHouseholdQuery } from '#households/queries/own_household_query'
 import { EmailAddress } from '#identity/domain/email_address'
 import { UserRepository } from '#identity/repositories/user_repository'
 import { AddIngredient } from '#inventory/actions/add_ingredient'
@@ -23,7 +24,8 @@ function expiresOn({ inDays }: SeedBatch, from: string) {
 
 export default class DbSeed extends BaseCommand {
   static commandName = 'db:seed'
-  static description = 'Replace the pantry, shopping list and recipes of a user with sample data'
+  static description =
+    'Replace the pantry and shopping list of a user, and the recipes of their household, with sample data'
   static options: CommandOptions = { startApp: true }
 
   @flags.string({ description: 'Email of the user to fill' })
@@ -56,9 +58,11 @@ export default class DbSeed extends BaseCommand {
     }
 
     const userId = user.getIdentifier()
+    const ownHousehold = await this.app.container.make(OwnHouseholdQuery)
+    const householdId = await ownHousehold.execute(userId)
     await db.deleteFrom('shopping_items').where('user_id', '=', userId.toString()).execute()
     await db.deleteFrom('ingredients').where('user_id', '=', userId.toString()).execute()
-    await db.deleteFrom('recipes').where('user_id', '=', userId.toString()).execute()
+    await db.deleteFrom('recipes').where('household_id', '=', householdId.toString()).execute()
 
     const addIngredient = await this.app.container.make(AddIngredient)
     const addBatch = await this.app.container.make(AddIngredientBatch)
@@ -99,7 +103,7 @@ export default class DbSeed extends BaseCommand {
     }
 
     for (const [index, content] of SEED_RECIPES.entries()) {
-      const added = await addRecipe.execute({ userId, content })
+      const added = await addRecipe.execute({ householdId, content })
 
       if (!added.ok) {
         throw new Error(`Invalid seed recipe ${content.title}`)
