@@ -1,15 +1,34 @@
 import { Form, useRouter } from '@adonisjs/inertia/react'
 import { Head, usePage } from '@inertiajs/react'
-import { LinkIcon, LogOutIcon, MailIcon, ShareIcon, UserMinusIcon, XIcon } from 'lucide-react'
+import {
+  LinkIcon,
+  LogOutIcon,
+  MailIcon,
+  PencilIcon,
+  ShareIcon,
+  UserMinusIcon,
+  UserPlusIcon,
+  XIcon,
+} from 'lucide-react'
+import { type ReactNode, useState } from 'react'
 import { format } from '#utils/dates'
 import { type Data } from '@generated/data'
+import { client } from '~/client'
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog'
 import { CopyButton } from '~/components/copy_button'
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet'
 import { Page, PageHeader } from '~/components/page'
-import { SettingsContents, SettingsGroup, SettingsSection } from '~/components/settings'
+import {
+  SettingsCard,
+  SettingsInput,
+  SettingsLinkRow,
+  SettingsRow,
+  SettingsSection,
+} from '~/components/settings'
 import { Button } from '~/components/ui/button'
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field'
+import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog'
 import { Input } from '~/components/ui/input'
+import { Switch } from '~/components/ui/switch'
 import { ExpiryWarningSettings } from '~/inventory/expiry_warning_settings'
 import { type InertiaProps } from '~/types'
 
@@ -17,123 +36,113 @@ type PageProps = InertiaProps<{
   details: Data.Households.HouseholdDetails
   canManage: boolean
   expiryWarnings: Data.Inventory.ExpiryWarning[]
+  isFollowed: boolean
   invitationLink?: string
 }>
 
-function formatDate(value: string) {
-  return format(value, 'd MMM yyyy')
-}
-
-function RemoveMemberDialog({
-  householdId,
-  member,
-}: {
-  householdId: string
-  member: Data.Households.HouseholdDetails['members'][number]
-}) {
-  const router = useRouter()
+function RenameDialog({ details }: { details: Data.Households.HouseholdDetails }) {
+  const [isOpen, setOpen] = useState(false)
 
   return (
-    <ConfirmDeleteDialog
-      title={`Retirer ${member.name} du foyer ?`}
-      description={`${member.name} n'aura plus accès au garde-manger, à la liste de courses ni aux recettes de ce foyer. Ce que ${member.name} y a ajouté reste au foyer. Pour revenir, il faudra une nouvelle invitation.`}
-      confirmLabel="Retirer"
-      onConfirm={() =>
-        router.delete(
-          {
-            route: 'households.members.destroy',
-            routeParams: { household: householdId, id: member.id },
-          },
-          { preserveScroll: true }
-        )
-      }
-      trigger={
-        <Button variant="ghost" size="icon" aria-label={`Retirer ${member.name}`}>
-          <UserMinusIcon className="text-muted-foreground" />
-        </Button>
-      }
-    />
+    <DialogSheet open={isOpen} onOpenChange={setOpen}>
+      <DialogTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Renommer le foyer"
+            className="text-muted-foreground"
+          />
+        }
+      >
+        <PencilIcon />
+      </DialogTrigger>
+      <DialogSheetContent>
+        <DialogHeader>
+          <DialogTitle className="text-xl font-extrabold">Renommer le foyer</DialogTitle>
+        </DialogHeader>
+        <Form
+          route="households.update"
+          routeParams={{ household: details.id }}
+          errorBag="name"
+          options={{ preserveScroll: true }}
+          onSuccess={() => setOpen(false)}
+          className="flex flex-col gap-5"
+        >
+          {({ errors, processing }) => (
+            <>
+              <SettingsInput
+                id="household-name"
+                name="name"
+                label="Nom du foyer"
+                defaultValue={details.name}
+                required
+                error={errors.name}
+              />
+              <div className="flex flex-wrap justify-end gap-2">
+                <DialogClose render={<Button variant="outline" />}>Annuler</DialogClose>
+                <Button type="submit" disabled={processing}>
+                  Enregistrer
+                </Button>
+              </div>
+            </>
+          )}
+        </Form>
+      </DialogSheetContent>
+    </DialogSheet>
   )
 }
 
-function LeaveHousehold({ details }: { details: Data.Households.HouseholdDetails }) {
-  const router = useRouter()
-  const isLastMember = details.members.length === 1
-  const consequence = isLastMember
-    ? 'Tu es le dernier membre : le foyer est supprimé avec son garde-manger, sa liste de courses et ses recettes.'
-    : "Tu n'auras plus accès à son garde-manger, sa liste de courses ni ses recettes. Ce que tu y as ajouté reste au foyer. Pour revenir, il faudra une nouvelle invitation."
-
-  return (
-    <SettingsSection description={consequence}>
-      <ConfirmDeleteDialog
-        title={`Quitter ${details.name} ?`}
-        description={consequence}
-        confirmLabel="Quitter"
-        onConfirm={() =>
-          router.delete({
-            route: 'households.membership.destroy',
-            routeParams: { household: details.id },
-          })
-        }
-        trigger={
-          <Button variant="destructive" className="w-fit">
-            <LogOutIcon data-icon="inline-start" />
-            Quitter le foyer
-          </Button>
-        }
-      />
-    </SettingsSection>
-  )
-}
-
-function Members({
-  details,
-  canManage,
+/**
+ * A card of the members grid: a member, a pending invitation, or the
+ * button that invites.
+ */
+function MemberCard({
+  avatar,
+  label,
+  value,
+  isPending,
+  children,
 }: {
-  details: Data.Households.HouseholdDetails
-  canManage: boolean
+  avatar: ReactNode
+  label: ReactNode
+  value: string
+  isPending?: boolean
+  children?: ReactNode
 }) {
-  const { user } = usePage().props
-
   return (
-    <SettingsSection
-      description={
-        details.hasCreator
-          ? 'Tous les membres gèrent le garde-manger, la liste de courses et les recettes. Le créateur gère aussi le foyer : son nom, ses invitations et ses alertes.'
-          : 'Le créateur de ce foyer a supprimé son compte : les membres gardent son contenu, mais plus personne ne peut inviter ni changer ses réglages.'
-      }
+    <li
+      data-pending={isPending ? '' : undefined}
+      className="flex min-w-0 flex-col gap-3 rounded-[4px_4px_12px_4px] bg-card px-5 pt-5.5 pb-4.5 shadow-[0_0_0_1px_var(--color-border),0_12px_20px_-14px_rgb(41_35_30/0.6)] data-pending:border-[1.5px] data-pending:border-dashed data-pending:border-input data-pending:bg-transparent data-pending:shadow-none max-sm:p-4"
     >
-      <ul className="space-y-2">
-        {details.members.map((member) => (
-          <li
-            key={member.id}
-            className="flex items-center justify-between gap-4 rounded-md bg-muted px-4 py-3 data-removable:py-2 data-removable:pr-2"
-            data-removable={canManage && !member.isCreator ? '' : undefined}
-          >
-            <div className="min-w-0">
-              <p className="text-sm font-medium">
-                {member.name}
-                {member.email === user?.email && (
-                  <span className="font-normal text-muted-foreground"> (toi)</span>
-                )}
-              </p>
-              <p className="mt-1 truncate text-xs text-muted-foreground">{member.email}</p>
-            </div>
-            {member.isCreator && <span className="text-xs text-muted-foreground">Créateur</span>}
-            {canManage && !member.isCreator && (
-              <RemoveMemberDialog householdId={details.id} member={member} />
-            )}
-          </li>
-        ))}
-      </ul>
-    </SettingsSection>
+      <div className="flex min-w-0 items-center gap-3">
+        {avatar}
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[15px] leading-snug font-semibold">{label}</p>
+          <p className="truncate text-sm text-muted-foreground">{value}</p>
+        </div>
+      </div>
+      {children && (
+        <div className="mt-auto flex min-h-10 items-center justify-between gap-2 max-sm:min-h-0">
+          {children}
+        </div>
+      )}
+    </li>
+  )
+}
+
+function Badge({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex h-5.5 items-center rounded-md bg-muted px-2 text-xs font-semibold whitespace-nowrap text-muted-foreground">
+      {children}
+    </span>
   )
 }
 
 function InvitationLink({ url }: { url: string }) {
   return (
-    <div className="space-y-3 rounded-md bg-muted p-4">
-      <p className="text-sm font-medium">Copie ce lien maintenant : il ne sera plus affiché.</p>
+    <div className="flex flex-col gap-5">
+      <p className="font-semibold">Copie ce lien maintenant : il ne sera plus affiché.</p>
       <Input
         readOnly
         value={url}
@@ -141,7 +150,7 @@ function InvitationLink({ url }: { url: string }) {
         onFocus={(event) => event.target.select()}
       />
       <div className="flex flex-wrap gap-2">
-        <CopyButton text={() => url} label="Copier le lien" />
+        <CopyButton text={() => url} label="Copier le lien" variant="default" />
         {'share' in navigator && (
           <Button
             variant="outline"
@@ -156,116 +165,268 @@ function InvitationLink({ url }: { url: string }) {
           </Button>
         )}
       </div>
+      <p className="text-muted-foreground">
+        Toute personne qui l'ouvre pendant 7 jours peut rejoindre le foyer.
+      </p>
     </div>
   )
 }
 
-function Invitations({
+function InviteDialog({
   details,
   invitationLink,
 }: {
   details: Data.Households.HouseholdDetails
   invitationLink?: string
 }) {
-  const router = useRouter()
+  const [isOpen, setOpen] = useState(false)
   const routeParams = { household: details.id }
 
   return (
-    <>
-      <SettingsSection
-        title="Par e-mail"
-        description="La personne reçoit un lien valable 7 jours. Sans compte, elle pourra en créer un. Si elle a déjà un compte, l'invitation l'attend aussi dans sa page Compte."
-      >
-        <Form
-          route="households.invitations.store"
-          routeParams={routeParams}
-          errorBag="invitation"
-          resetOnSuccess
-        >
-          {({ errors, processing }) => (
-            <FieldGroup className="max-w-md">
-              <Field data-invalid={Boolean(errors.email)}>
-                <FieldLabel htmlFor="invitation-email">Adresse e-mail</FieldLabel>
-                <Input
-                  id="invitation-email"
-                  type="email"
-                  name="email"
-                  autoComplete="off"
-                  required
-                  aria-invalid={Boolean(errors.email)}
-                />
-                {errors.email && <FieldError>{errors.email}</FieldError>}
-              </Field>
-              <Button type="submit" disabled={processing} className="w-fit">
-                <MailIcon data-icon="inline-start" />
-                Envoyer l'invitation
-              </Button>
-            </FieldGroup>
-          )}
-        </Form>
-      </SettingsSection>
-
-      <SettingsSection
-        title="Par lien"
-        description="Un lien à envoyer toi-même, par message. Toute personne qui l'ouvre pendant 7 jours peut rejoindre le foyer : ne le partage qu'avec tes proches."
-      >
+    <DialogSheet open={isOpen} onOpenChange={setOpen}>
+      <li className="flex">
+        <DialogTrigger className="flex min-h-35 flex-1 items-center justify-center gap-2.5 rounded-[4px_4px_12px_4px] border-[1.5px] border-dashed border-input text-[15px] font-bold text-primary hover:bg-card/60 max-sm:min-h-18">
+          <UserPlusIcon aria-hidden className="size-5" />
+          Inviter quelqu'un
+        </DialogTrigger>
+      </li>
+      <DialogSheetContent>
+        <DialogHeader>
+          <DialogTitle className="text-xl font-extrabold">
+            {invitationLink ? "Lien d'invitation" : `Inviter dans ${details.name}`}
+          </DialogTitle>
+        </DialogHeader>
         {invitationLink ? (
           <InvitationLink url={invitationLink} />
         ) : (
-          <Form route="households.invitation_links.store" routeParams={routeParams}>
-            {({ processing }) => (
-              <Button type="submit" variant="outline" disabled={processing}>
-                <LinkIcon data-icon="inline-start" />
-                Créer un lien
-              </Button>
-            )}
-          </Form>
+          <div className="flex flex-col gap-5">
+            <Form
+              route="households.invitations.store"
+              routeParams={routeParams}
+              errorBag="invitation"
+              options={{ preserveScroll: true }}
+              onSuccess={() => setOpen(false)}
+              className="flex flex-col gap-5"
+            >
+              {({ errors, processing }) => (
+                <>
+                  <SettingsInput
+                    id="invitation-email"
+                    type="email"
+                    name="email"
+                    label="Adresse e-mail"
+                    autoComplete="off"
+                    required
+                    error={errors.email}
+                  />
+                  <Button type="submit" disabled={processing} className="w-full">
+                    <MailIcon data-icon="inline-start" />
+                    Envoyer l'invitation
+                  </Button>
+                </>
+              )}
+            </Form>
+            <div className="flex items-center gap-3 text-[13px] font-semibold text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+              ou
+            </div>
+            <Form
+              route="households.invitation_links.store"
+              routeParams={routeParams}
+              options={{ preserveScroll: true }}
+            >
+              {({ processing }) => (
+                <Button type="submit" variant="outline" disabled={processing} className="w-full">
+                  <LinkIcon data-icon="inline-start" />
+                  Créer un lien à partager
+                </Button>
+              )}
+            </Form>
+            <p className="text-muted-foreground">
+              Le lien ouvre {details.name} à toute personne qui le reçoit, pendant 7 jours.
+            </p>
+          </div>
         )}
-      </SettingsSection>
+      </DialogSheetContent>
+    </DialogSheet>
+  )
+}
 
-      {details.invitations.length > 0 && (
-        <SettingsSection title="En attente">
-          <ul className="space-y-2">
-            {details.invitations.map((invitation) => (
-              <li
-                key={invitation.id}
-                className="flex items-center justify-between gap-4 rounded-md bg-muted py-2 pr-2 pl-4"
-              >
-                <div className="min-w-0">
-                  <p className="flex items-center gap-2 text-sm font-medium">
-                    {invitation.email ? (
-                      <MailIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                    ) : (
-                      <LinkIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                    )}
-                    <span className="truncate">{invitation.email ?? "Lien d'invitation"}</span>
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Valable jusqu'au {formatDate(invitation.expiresAt)}
-                  </p>
-                </div>
+function Members({
+  details,
+  canManage,
+  invitationLink,
+}: {
+  details: Data.Households.HouseholdDetails
+  canManage: boolean
+  invitationLink?: string
+}) {
+  const { user } = usePage().props
+  const router = useRouter()
+
+  return (
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(15.5rem,1fr))] gap-x-5 gap-y-6 max-sm:gap-4">
+      {details.members.map((member, index) => (
+        <MemberCard
+          key={member.id}
+          avatar={
+            <span
+              aria-hidden
+              data-swatch={
+                (['mustard', 'sage', 'cornflower', 'tomato', 'cinnamon'] as const)[index % 5]
+              }
+              className="magnet grid size-13 shrink-0 place-items-center text-xl font-extrabold"
+            >
+              {member.name.charAt(0).toUpperCase()}
+            </span>
+          }
+          label={
+            <>
+              {member.name}
+              {member.email === user?.email && (
+                <span className="font-normal text-muted-foreground"> (toi)</span>
+              )}
+            </>
+          }
+          value={member.email}
+        >
+          {member.isCreator && <Badge>Gère le foyer</Badge>}
+          {canManage && !member.isCreator && (
+            <ConfirmDeleteDialog
+              title={`Retirer ${member.name} du foyer ?`}
+              description={`${member.name} n'aura plus accès au garde-manger, à la liste de courses ni aux recettes de ${details.name}. Ce que ${member.name} y a ajouté reste au foyer.`}
+              confirmLabel={`Retirer ${member.name}`}
+              onConfirm={() =>
+                router.delete(
+                  {
+                    route: 'households.members.destroy',
+                    routeParams: { household: details.id, id: member.id },
+                  },
+                  { preserveScroll: true }
+                )
+              }
+              trigger={
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label={`Annuler l'invitation ${invitation.email ?? 'par lien'}`}
-                  onClick={() =>
-                    router.delete(
-                      {
-                        route: 'households.invitations.destroy',
-                        routeParams: { ...routeParams, id: invitation.id },
-                      },
-                      { preserveScroll: true }
-                    )
-                  }
+                  aria-label={`Retirer ${member.name}`}
+                  className="ml-auto"
                 >
-                  <XIcon className="text-muted-foreground" />
+                  <UserMinusIcon className="text-muted-foreground" />
                 </Button>
-              </li>
-            ))}
-          </ul>
-        </SettingsSection>
-      )}
-    </>
+              }
+            />
+          )}
+        </MemberCard>
+      ))}
+      {canManage &&
+        details.invitations.map((invitation) => (
+          <MemberCard
+            key={invitation.id}
+            isPending
+            avatar={
+              <span
+                aria-hidden
+                className="grid size-13 shrink-0 place-items-center rounded-full border-[1.5px] border-dashed border-input text-muted-foreground"
+              >
+                {invitation.email ? (
+                  <MailIcon className="size-5" />
+                ) : (
+                  <LinkIcon className="size-5" />
+                )}
+              </span>
+            }
+            label={invitation.email ?? "Lien d'invitation"}
+            value={`Invitation jusqu'au ${format(invitation.expiresAt, 'd MMM')}`}
+          >
+            <Badge>En attente</Badge>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Annuler l'invitation ${invitation.email ?? 'par lien'}`}
+              onClick={() =>
+                router.delete(
+                  {
+                    route: 'households.invitations.destroy',
+                    routeParams: { household: details.id, id: invitation.id },
+                  },
+                  { preserveScroll: true }
+                )
+              }
+            >
+              <XIcon className="text-muted-foreground" />
+            </Button>
+          </MemberCard>
+        ))}
+      {canManage && <InviteDialog details={details} invitationLink={invitationLink} />}
+    </ul>
+  )
+}
+
+function FollowSwitch({
+  details,
+  isFollowed,
+}: {
+  details: Data.Households.HouseholdDetails
+  isFollowed: boolean
+}) {
+  const router = useRouter()
+
+  return (
+    <SettingsRow label={<label htmlFor="household-alerts">Alertes de ce foyer</label>}>
+      <Switch
+        id="household-alerts"
+        checked={isFollowed}
+        onCheckedChange={(checked) =>
+          router.visit(
+            {
+              route: 'account.notifications.households.update',
+              routeParams: { household: details.id },
+            },
+            { preserveScroll: true, preserveState: true, data: { isFollowed: checked } }
+          )
+        }
+      />
+    </SettingsRow>
+  )
+}
+
+function LeaveHousehold({ details }: { details: Data.Households.HouseholdDetails }) {
+  const router = useRouter()
+  const isLastMember = details.members.length === 1
+
+  return (
+    <SettingsCard destructive>
+      <SettingsRow
+        label="Quitter le foyer"
+        value={
+          isLastMember
+            ? 'Tu es le dernier membre : le foyer sera supprimé.'
+            : "Tu n'auras plus accès à son garde-manger, sa liste de courses ni ses recettes."
+        }
+      >
+        <ConfirmDeleteDialog
+          title={`Quitter ${details.name} ?`}
+          description={
+            isLastMember
+              ? 'Tu es le dernier membre : le foyer est supprimé avec son garde-manger, sa liste de courses et ses recettes.'
+              : "Tu n'auras plus accès à son garde-manger, sa liste de courses ni ses recettes. Ce que tu y as ajouté reste au foyer. Pour revenir, il faudra une nouvelle invitation."
+          }
+          confirmLabel="Quitter le foyer"
+          onConfirm={() =>
+            router.delete({
+              route: 'households.membership.destroy',
+              routeParams: { household: details.id },
+            })
+          }
+          trigger={
+            <Button variant="destructive">
+              <LogOutIcon data-icon="inline-start" />
+              Quitter le foyer
+            </Button>
+          }
+        />
+      </SettingsRow>
+    </SettingsCard>
   )
 }
 
@@ -273,20 +434,11 @@ export default function ShowHousehold({
   details,
   canManage,
   expiryWarnings,
+  isFollowed,
   invitationLink,
 }: PageProps) {
+  const { households = [] } = usePage().props
   const memberCount = details.members.length
-  const contents: [id: string, title: string][] = [['members', 'Membres']]
-
-  if (canManage) {
-    contents.push(['invite', 'Inviter'])
-  }
-
-  contents.push(['settings', 'Réglages'])
-
-  if (!canManage) {
-    contents.push(['leave', 'Quitter le foyer'])
-  }
 
   return (
     <>
@@ -294,73 +446,48 @@ export default function ShowHousehold({
       <Page>
         <PageHeader
           title={details.name}
+          titleAction={canManage && <RenameDialog details={details} />}
           meta={`${memberCount} ${memberCount > 1 ? 'membres' : 'membre'}`}
         />
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-14">
-          <div className="min-w-0 space-y-12">
-            <SettingsGroup id="members" title="Membres">
-              <Members details={details} canManage={canManage} />
-            </SettingsGroup>
-
-            {canManage && (
-              <SettingsGroup id="invite" title="Inviter">
-                <Invitations details={details} invitationLink={invitationLink} />
-              </SettingsGroup>
-            )}
-
-            <SettingsGroup id="settings" title="Réglages">
-              {canManage && (
-                <SettingsSection title="Nom">
-                  <Form
-                    route="households.update"
-                    routeParams={{ household: details.id }}
-                    errorBag="name"
-                    options={{ preserveScroll: true }}
-                  >
-                    {({ errors, processing }) => (
-                      <FieldGroup className="max-w-md">
-                        <Field data-invalid={Boolean(errors.name)}>
-                          <FieldLabel htmlFor="household-name">Nom du foyer</FieldLabel>
-                          <Input
-                            id="household-name"
-                            name="name"
-                            defaultValue={details.name}
-                            required
-                            aria-invalid={Boolean(errors.name)}
-                          />
-                          {errors.name && <FieldError>{errors.name}</FieldError>}
-                        </Field>
-                        <Button type="submit" disabled={processing} className="w-fit">
-                          Enregistrer
-                        </Button>
-                      </FieldGroup>
-                    )}
-                  </Form>
-                </SettingsSection>
-              )}
-              <SettingsSection
-                title="Alertes de péremption"
-                description={
-                  <>
-                    Nombre de jours avant la date à partir duquel un produit est signalé. « Se gâte
-                    » s'applique aux produits frais et aux DLC, « Longue conservation » aux DDM des
-                    produits qui se gardent.
-                    {!canManage && ' Seul le créateur du foyer peut les modifier.'}
-                  </>
-                }
-              >
+        <div className="flex flex-col gap-10">
+          {!details.hasCreator && (
+            <div className="relative max-w-140 rounded-[3px_3px_10px_3px] bg-muted px-5.5 pt-6 pb-5 shadow-[0_10px_18px_-12px_rgb(41_35_30/0.75)]">
+              <span
+                aria-hidden
+                data-swatch="neutral"
+                className="magnet absolute -top-2.25 left-1/2 size-5 -translate-x-1/2"
+              />
+              <p className="text-[15px] leading-snug font-semibold">
+                Plus personne ne gère ce foyer
+              </p>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                Son créateur a supprimé son compte : personne ne peut inviter ni changer les délais.
+              </p>
+            </div>
+          )}
+          <SettingsSection id="members" title="Membres">
+            <Members details={details} canManage={canManage} invitationLink={invitationLink} />
+          </SettingsSection>
+          <div className="grid items-start gap-x-8 gap-y-10 lg:grid-cols-2">
+            <SettingsSection id="alerts" title="Alertes de péremption">
+              <SettingsCard>
                 <ExpiryWarningSettings warnings={expiryWarnings} isReadOnly={!canManage} />
-              </SettingsSection>
-            </SettingsGroup>
-
-            {!canManage && (
-              <SettingsGroup id="leave" title="Quitter le foyer" destructive>
-                <LeaveHousehold details={details} />
-              </SettingsGroup>
-            )}
+                {households.length > 1 && (
+                  <FollowSwitch details={details} isFollowed={isFollowed} />
+                )}
+              </SettingsCard>
+            </SettingsSection>
+            <SettingsSection id="for-me" title="Pour moi">
+              <SettingsCard>
+                <SettingsLinkRow
+                  href={`${client.urlFor('account.show')}#notifications`}
+                  label="E-mail et appareils"
+                  value="Dans Compte"
+                />
+              </SettingsCard>
+            </SettingsSection>
           </div>
-
-          <SettingsContents entries={contents} />
+          {!canManage && <LeaveHousehold details={details} />}
         </div>
       </Page>
     </>

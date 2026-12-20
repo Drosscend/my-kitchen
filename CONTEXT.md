@@ -26,7 +26,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Creator**: the member who created a household, who manages it and is never removed from it: its name, its invitations and its warning days. A household whose creator deleted their account has none, and nobody manages it.
 
-**Invitation**: a link its creator makes to join a household, open seven days to whoever holds it, mailed to an address or handed out. One mailed also waits on the account page of its address, until that address joins or declines it. Joining needs a confirmed address.
+**Invitation**: a link its creator makes to join a household, open seven days to whoever holds it, mailed to an address or handed out. One mailed also waits on the account page of its address, signalled in the household menu of the header, until that address joins or declines it. Joining needs a confirmed address.
 
 ## Inventory
 
@@ -88,7 +88,7 @@ Part of the inventory capability.
 
 **Expiry digest** ("Point du matin"): the morning mail and push listing the batches of the households a user follows that became expiring soon, expired or to check since the previous one, named by household once there are several.
 
-**Followed household**: a household whose expiry alerts and household cooking alerts reach a member, every one until they mute it from their notifications. Leaving it forgets the choice.
+**Followed household**: a household whose expiry alerts and household cooking alerts reach a member, every one until they mute it from its page ("Alertes de ce foyer"). Leaving it forgets the choice.
 
 **Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once.
 

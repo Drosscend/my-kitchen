@@ -13,7 +13,7 @@ import { toast } from 'sonner'
 import { client } from '~/client'
 import { Button } from '~/components/ui/button'
 import { Toaster } from '~/components/ui/sonner'
-import { HouseholdSwitcher } from '~/households/household_switcher'
+import { HouseholdMenu } from '~/households/household_menu'
 import { type Swatch } from '~/swatch'
 import { trackEvent } from '~/track_event'
 
@@ -63,27 +63,10 @@ function sectionUrl(section: (typeof SECTIONS)[number]['section'], household?: {
     : client.urlFor('households.section', { section })
 }
 
-/**
- * The page of a household belongs with the account, which lists them.
- */
-function isCurrentSection(
-  section: (typeof SECTIONS)[number]['section'],
-  url: string,
-  household?: { id: string }
-) {
-  return (
-    url.startsWith(sectionUrl(section, household)) ||
-    (section === 'account' &&
-      household !== undefined &&
-      url.split('?')[0] === client.urlFor('households.show', { household: household.id }))
-  )
-}
-
 export default function Layout({ children }: { children: ReactElement }) {
   const { url, flash, props } = usePage()
   const router = useRouter()
   const { household } = props
-  const hasSwitcher = (props.households?.length ?? 0) > 1
   const isOnShoppingList = url.startsWith(sectionUrl('shopping', household))
 
   useEffect(() => {
@@ -146,19 +129,19 @@ export default function Layout({ children }: { children: ReactElement }) {
               <img src="/logo.svg" alt="" className="size-8" />
               <span
                 className="max-sm:data-switcher:sr-only"
-                data-switcher={hasSwitcher ? '' : undefined}
+                data-switcher={household ? '' : undefined}
               >
                 Mon Garde-Manger
               </span>
             </Link>
-            <HouseholdSwitcher />
+            <HouseholdMenu />
           </div>
 
           {props.user ? (
             <nav aria-label="Navigation" className="hidden gap-1 self-end md:flex">
               {SECTIONS.map(({ section, label, swatch }) => {
                 const href = sectionUrl(section, household)
-                const isCurrent = isCurrentSection(section, url, household)
+                const isCurrent = url.startsWith(href)
 
                 return (
                   <Link
@@ -254,7 +237,7 @@ export default function Layout({ children }: { children: ReactElement }) {
         >
           {SECTIONS.map(({ section, label, icon: Icon, swatch }) => {
             const href = sectionUrl(section, household)
-            const isCurrent = isCurrentSection(section, url, household)
+            const isCurrent = url.startsWith(href)
 
             return (
               <Link
