@@ -3,6 +3,7 @@ import { toRecipeContent } from '#app/mcp/tools/recipe_tools';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { db } from '#shared/services/db';
 import { ownHousehold } from '#tests/helpers/households';
+import { valueOf } from '#tests/helpers/results';
 import type { User } from '#identity/domain/user';
 
 /**
@@ -33,11 +34,7 @@ export async function addRecipe(user: User, document: RecipeDocument) {
 		content: toRecipeContent(document),
 	});
 
-	if (!result.ok) {
-		throw new Error('Cannot add the test recipe');
-	}
-
-	return result.value;
+	return valueOf(result);
 }
 
 export async function storedRecipes(user: User) {

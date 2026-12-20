@@ -26,7 +26,6 @@ test.group('Expiry warnings', (group) => {
 		await client
 			.post(`${path}/inventory`)
 			.loginAs(user)
-			.withCsrfToken()
 			.form({
 				name: 'Yaourts',
 				quantity: 4,
@@ -35,8 +34,7 @@ test.group('Expiry warnings', (group) => {
 				state: 'fresh',
 				lowStockThreshold: 0,
 				expiresOn: inDays(5),
-			})
-			.redirects(0);
+			});
 
 		const before = await client.get(`${path}/inventory`).loginAs(user).withInertia();
 
@@ -45,14 +43,12 @@ test.group('Expiry warnings', (group) => {
 		const response = await client
 			.put(`${path}/expiry-warnings`)
 			.loginAs(user)
-			.withCsrfToken()
 			.json({
 				warnings: [
 					{ category: 'dairy', perishable: 7, shelfStable: null },
 					{ category: 'meat', perishable: null, shelfStable: null },
 				],
-			})
-			.redirects(0);
+			});
 
 		assertRedirectedTo(response, path);
 		const warnings = await storedWarnings(user);
@@ -75,11 +71,9 @@ test.group('Expiry warnings', (group) => {
 		await client
 			.put(`${path}/expiry-warnings`)
 			.loginAs(user)
-			.withCsrfToken()
-			.json({ warnings: [{ category: 'dairy', perishable: 7, shelfStable: 20 }] })
-			.redirects(0);
+			.json({ warnings: [{ category: 'dairy', perishable: 7, shelfStable: 20 }] });
 
-		await client.put(`${path}/expiry-warnings`).loginAs(user).withCsrfToken().json({ warnings: [] }).redirects(0);
+		await client.put(`${path}/expiry-warnings`).loginAs(user).json({ warnings: [] });
 
 		const warnings = await storedWarnings(user);
 		assert.lengthOf(warnings, 0);
@@ -95,9 +89,7 @@ test.group('Expiry warnings', (group) => {
 		const response = await client
 			.put(`${adaPath}/expiry-warnings`)
 			.loginAs(bob)
-			.withCsrfToken()
-			.json({ warnings: [{ category: 'dairy', perishable: 7, shelfStable: null }] })
-			.redirects(0);
+			.json({ warnings: [{ category: 'dairy', perishable: 7, shelfStable: null }] });
 
 		response.assertFlashMessage('error', 'Seul le créateur du foyer peut le gérer');
 		const adaWarnings = await storedWarnings(ada);
@@ -112,9 +104,7 @@ test.group('Expiry warnings', (group) => {
 			await client
 				.put(`${path}/expiry-warnings`)
 				.loginAs(user)
-				.withCsrfToken()
-				.json({ warnings: [{ category: 'dairy', perishable, shelfStable: null }] })
-				.redirects(0);
+				.json({ warnings: [{ category: 'dairy', perishable, shelfStable: null }] });
 		}
 
 		const warnings = await storedWarnings(user);

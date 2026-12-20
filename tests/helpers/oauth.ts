@@ -120,7 +120,7 @@ export function locationPath(response: ApiResponse) {
  */
 export async function startAuthorization(client: ApiClient, clientId: string, challenge: string) {
 	const jar = new CookieJar();
-	const started = await client.get(authorizationUrl(clientId, challenge)).redirects(0);
+	const started = await client.get(authorizationUrl(clientId, challenge));
 	started.assertStatus(303);
 	jar.store(started);
 
@@ -136,9 +136,9 @@ export async function authorize(client: ApiClient, user: User, clientId?: string
 	const { verifier, challenge } = pkcePair();
 	const { jar, consentPath } = await startAuthorization(client, registeredClientId, challenge);
 
-	const approved = await jar.apply(client.post(consentPath).loginAs(user).withCsrfToken().withInertia().redirects(0));
+	const approved = await jar.apply(client.post(consentPath).loginAs(user).withInertia());
 	approved.assertStatus(409);
-	const resumed = await jar.apply(client.get(locationPath(approved)).redirects(0));
+	const resumed = await jar.apply(client.get(locationPath(approved)));
 	resumed.assertStatus(303);
 
 	const callback = new URL(locationPath(resumed));

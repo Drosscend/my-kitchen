@@ -6,6 +6,7 @@ import { VerifyEmail } from '#identity/actions/verify_email';
 import { EmailAddress } from '#identity/domain/email_address';
 import EmailChangedMail from '#identity/mails/email_changed_mail';
 import { queuedLink, queuedMessageOf } from '#tests/helpers/mail';
+import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser, storedUser } from '#tests/helpers/users';
 
@@ -19,15 +20,11 @@ test.group('VerifyEmail', (group) => {
 	test('reports an address taken by another account since the link was sent', async ({ assert }) => {
 		const mailer = mail.fake();
 		const ada = await createUser('ada@example.com');
-		const newEmail = EmailAddress.create('new@example.com');
-
-		if (!newEmail.ok) {
-			throw new Error('The test email address must be valid');
-		}
+		const newEmail = valueOf(EmailAddress.create('new@example.com'));
 
 		const sendEmailVerification = await app.container.make(SendEmailVerification);
 		const verifyEmail = await app.container.make(VerifyEmail);
-		await sendEmailVerification.execute({ user: ada, email: newEmail.value });
+		await sendEmailVerification.execute({ user: ada, email: newEmail });
 		const token = await queuedLink(mailer, /\/verify-email\/(\S+)/);
 		await createUser('new@example.com');
 
@@ -42,15 +39,11 @@ test.group('VerifyEmail', (group) => {
 	test('mails the previous address once a new one is confirmed', async ({ assert }) => {
 		const mailer = mail.fake();
 		const ada = await createUser('ada@example.com');
-		const newEmail = EmailAddress.create('new@example.com');
-
-		if (!newEmail.ok) {
-			throw new Error('The test email address must be valid');
-		}
+		const newEmail = valueOf(EmailAddress.create('new@example.com'));
 
 		const sendEmailVerification = await app.container.make(SendEmailVerification);
 		const verifyEmail = await app.container.make(VerifyEmail);
-		await sendEmailVerification.execute({ user: ada, email: newEmail.value });
+		await sendEmailVerification.execute({ user: ada, email: newEmail });
 		const token = await queuedLink(mailer, /\/verify-email\/(\S+)/);
 
 		const result = await verifyEmail.execute({ token });

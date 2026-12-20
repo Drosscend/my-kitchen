@@ -39,7 +39,7 @@ test.group('Google sign-in', (group) => {
 	});
 
 	test('sends the user to the Google consent page', async ({ client, assert }) => {
-		const response = await client.get('/auth/google/redirect').redirects(0);
+		const response = await client.get('/auth/google/redirect');
 
 		response.assertStatus(302);
 		const location = new URL(response.header('location') ?? '');
@@ -53,8 +53,7 @@ test.group('Google sign-in', (group) => {
 
 		const response = await client
 			.get(`/auth/google/callback?state=${STATE}&code=a-code`)
-			.withEncryptedCookie('google_oauth_state', STATE)
-			.redirects(0);
+			.withEncryptedCookie('google_oauth_state', STATE);
 
 		assertRedirectedTo(response, '/inventory');
 		response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'google' } });
@@ -69,8 +68,7 @@ test.group('Google sign-in', (group) => {
 
 		const response = await client
 			.get(`/auth/google/callback?state=${STATE}&code=a-code`)
-			.withEncryptedCookie('google_oauth_state', STATE)
-			.redirects(0);
+			.withEncryptedCookie('google_oauth_state', STATE);
 
 		assertRedirectedTo(response, '/inventory');
 		response.assertFlashMissing('event');
@@ -85,8 +83,7 @@ test.group('Google sign-in', (group) => {
 
 		const response = await client
 			.get(`/auth/google/callback?state=${STATE}&code=a-code`)
-			.withEncryptedCookie('google_oauth_state', STATE)
-			.redirects(0);
+			.withEncryptedCookie('google_oauth_state', STATE);
 
 		assertRedirectedTo(response, '/login');
 		response.assertSessionMissing('auth_web');
@@ -99,8 +96,7 @@ test.group('Google sign-in', (group) => {
 	test('rejects a callback whose state does not match', async ({ client }) => {
 		const response = await client
 			.get(`/auth/google/callback?state=${STATE}&code=a-code`)
-			.withEncryptedCookie('google_oauth_state', 'another-state')
-			.redirects(0);
+			.withEncryptedCookie('google_oauth_state', 'another-state');
 
 		assertRedirectedTo(response, '/login');
 		response.assertFlashMessage('error', 'La connexion avec Google a échoué, réessaie');
@@ -109,8 +105,7 @@ test.group('Google sign-in', (group) => {
 	test('reports a consent the user declined', async ({ client }) => {
 		const response = await client
 			.get(`/auth/google/callback?state=${STATE}&error=access_denied`)
-			.withEncryptedCookie('google_oauth_state', STATE)
-			.redirects(0);
+			.withEncryptedCookie('google_oauth_state', STATE);
 
 		assertRedirectedTo(response, '/login');
 		response.assertFlashMessage('error', 'Connexion avec Google annulée');
@@ -119,11 +114,7 @@ test.group('Google sign-in', (group) => {
 	test('never logs a Google account in with a password', async ({ client }) => {
 		await createGoogleUser('ada@example.com');
 
-		const response = await client
-			.post('/login')
-			.withCsrfToken()
-			.form({ email: 'ada@example.com', password: TEST_PASSWORD })
-			.redirects(0);
+		const response = await client.post('/login').form({ email: 'ada@example.com', password: TEST_PASSWORD });
 
 		response.assertFlashMessage('error', 'Identifiants incorrects');
 	});

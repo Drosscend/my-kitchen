@@ -11,7 +11,7 @@ test.group('Household pages', (group) => {
 	test('opens a section from its short address in the own household', async ({ client }) => {
 		const ada = await createUser('ada@example.com');
 
-		const response = await client.get('/shopping').loginAs(ada).redirects(0);
+		const response = await client.get('/shopping').loginAs(ada);
 
 		const adaPath = await householdPath(ada);
 		assertRedirectedTo(response, `${adaPath}/shopping`);
@@ -28,15 +28,11 @@ test.group('Household pages', (group) => {
 
 		const page = await client.get(`${adaPath}/inventory`).loginAs(bob).withInertia();
 
-		const remembered = await client.get('/recipes').loginAs(bob).withCookie('household', adaHousehold).redirects(0);
+		const remembered = await client.get('/recipes').loginAs(bob).withCookie('household', adaHousehold);
 
 		const bobHouseholdId = await ownHousehold(bob);
 
-		const forgotten = await client
-			.get('/recipes')
-			.loginAs(ada)
-			.withCookie('household', bobHouseholdId.toString())
-			.redirects(0);
+		const forgotten = await client.get('/recipes').loginAs(ada).withCookie('household', bobHouseholdId.toString());
 
 		page.assertCookie('household', adaHousehold);
 		assertRedirectedTo(remembered, `/households/${adaHousehold}/recipes`);
@@ -83,9 +79,7 @@ test.group('Household pages', (group) => {
 		const strangerWrite = await client
 			.post(`${adaPath}/inventory`)
 			.loginAs(eve)
-			.withCsrfToken()
-			.form({ name: 'Lait', quantity: 1, unit: 'L', category: 'dairy', state: 'fresh' })
-			.redirects(0);
+			.form({ name: 'Lait', quantity: 1, unit: 'L', category: 'dairy', state: 'fresh' });
 
 		member.assertStatus(200);
 		member.assertInertiaPropsContains({ recipe: { title: 'Pain maison' } });

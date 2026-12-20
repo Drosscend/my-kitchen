@@ -1,15 +1,12 @@
 import { test } from '@japa/runner';
 import { EmailAddress } from '#identity/domain/email_address';
 import { guessFirstName, validateFirstName } from '#identity/domain/user';
+import { valueOf } from '#tests/helpers/results';
 
 function guess(address: string) {
-	const email = EmailAddress.create(address);
+	const email = valueOf(EmailAddress.create(address));
 
-	if (!email.ok) {
-		throw new Error('The test email address must be valid');
-	}
-
-	return guessFirstName(email.value);
+	return guessFirstName(email);
 }
 
 test.group('First name', () => {

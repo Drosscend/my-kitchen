@@ -7,6 +7,7 @@ import { db } from '#shared/services/db';
 import { householdPath, ownHousehold } from '#tests/helpers/households';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { addRecipe, BREAD } from '#tests/helpers/recipes';
+import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import { today } from '#utils/dates';
@@ -26,22 +27,14 @@ async function addMilk(user: User, quantity = 2) {
 		lowStockThreshold: 1,
 	});
 
-	if (!result.ok) {
-		throw new Error('Cannot add the test ingredient');
-	}
-
-	return result.value;
+	return valueOf(result);
 }
 
 async function listItems(user: User, items: NewShoppingItem[]) {
 	const addShoppingItems = await app.container.make(AddShoppingItems);
 	const result = await addShoppingItems.execute({ householdId: await ownHousehold(user), items });
 
-	if (!result.ok) {
-		throw new Error('Cannot list the test items');
-	}
-
-	return result.value.added;
+	return valueOf(result).added;
 }
 
 async function storedItems(user: User) {
@@ -86,16 +79,9 @@ test.group('Shopping list', (group) => {
 			.post(`${path}/shopping`)
 			.header('referer', `${path}/shopping`)
 			.loginAs(user)
-			.withCsrfToken()
-			.form({ name: 'laits' })
-			.redirects(0);
+			.form({ name: 'laits' });
 
-		const again = await client
-			.post(`${path}/shopping`)
-			.loginAs(user)
-			.withCsrfToken()
-			.form({ name: 'Lait' })
-			.redirects(0);
+		const again = await client.post(`${path}/shopping`).loginAs(user).form({ name: 'Lait' });
 
 		const items = await storedItems(user);
 
@@ -136,12 +122,7 @@ test.group('Shopping list', (group) => {
 		async function adjust(delta: number) {
 			const path = await householdPath(user);
 
-			return client
-				.post(`${path}/inventory/${milk.id}/adjust`)
-				.loginAs(user)
-				.withCsrfToken()
-				.form({ delta })
-				.redirects(0);
+			return client.post(`${path}/inventory/${milk.id}/adjust`).loginAs(user).form({ delta });
 		}
 
 		const stillEnough = await adjust(-2);
@@ -157,7 +138,7 @@ test.group('Shopping list', (group) => {
 		assert.equal(items[0].quantity, 3);
 
 		const path = await householdPath(user);
-		await client.delete(`${path}/shopping/${items[0].id}`).loginAs(user).withCsrfToken().redirects(0);
+		await client.delete(`${path}/shopping/${items[0].id}`).loginAs(user);
 		await adjust(0);
 		const remaining = await storedItems(user);
 		assert.lengthOf(remaining, 0);
@@ -166,15 +147,10 @@ test.group('Shopping list', (group) => {
 	test('does not list a product that runs out twice when it was written by hand', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		const path = await householdPath(user);
-		await client.post(`${path}/shopping`).loginAs(user).withCsrfToken().form({ name: 'lait' });
+		await client.post(`${path}/shopping`).loginAs(user).form({ name: 'lait' });
 		const milk = await addMilk(user, 1);
 
-		await client
-			.post(`${path}/inventory/${milk.id}/adjust`)
-			.loginAs(user)
-			.withCsrfToken()
-			.form({ delta: -1 })
-			.redirects(0);
+		await client.post(`${path}/inventory/${milk.id}/adjust`).loginAs(user).form({ delta: -1 });
 
 		const items = await storedItems(user);
 		assert.lengthOf(items, 1);
@@ -186,7 +162,7 @@ test.group('Shopping list', (group) => {
 		await listItems(user, [{ name: 'Lait' }]);
 
 		const path = await householdPath(user);
-		await client.delete(`${path}/inventory/${milk.id}`).loginAs(user).withCsrfToken().redirects(0);
+		await client.delete(`${path}/inventory/${milk.id}`).loginAs(user);
 
 		const items = await storedItems(user);
 		assert.containsSubset(items, [{ name: 'Lait', ingredient_id: null }]);
@@ -199,11 +175,9 @@ test.group('Shopping list', (group) => {
 		await client
 			.patch(`${path}/shopping/${leeks.id}`)
 			.loginAs(user)
-			.withCsrfToken()
-			.form({ quantity: 6, unit: 'packet', isInBasket: true })
-			.redirects(0);
+			.form({ quantity: 6, unit: 'packet', isInBasket: true });
 
-		const removed = await client.delete(`${path}/shopping/${leeks.id}`).loginAs(user).withCsrfToken().redirects(0);
+		const removed = await client.delete(`${path}/shopping/${leeks.id}`).loginAs(user);
 
 		const unlisted = removed.flashMessages().unlisted;
 
@@ -214,19 +188,9 @@ test.group('Shopping list', (group) => {
 		);
 		assert.containsSubset(unlisted, { name: 'Poireaux', quantity: 6, unit: 'packet' });
 
-		const restored = await client
-			.post(`${path}/shopping/restore`)
-			.loginAs(user)
-			.withCsrfToken()
-			.json(unlisted)
-			.redirects(0);
+		const restored = await client.post(`${path}/shopping/restore`).loginAs(user).json(unlisted);
 
-		const restoredTwice = await client
-			.post(`${path}/shopping/restore`)
-			.loginAs(user)
-			.withCsrfToken()
-			.json(unlisted)
-			.redirects(0);
+		const restoredTwice = await client.post(`${path}/shopping/restore`).loginAs(user).json(unlisted);
 
 		const items = await storedItems(user);
 		assert.lengthOf(items, 2);
@@ -250,13 +214,13 @@ test.group('Shopping list', (group) => {
 
 		const path = await householdPath(user);
 
-		const removed = await client.delete(`${path}/shopping/${item.id}`).loginAs(user).withCsrfToken().redirects(0);
+		const removed = await client.delete(`${path}/shopping/${item.id}`).loginAs(user);
 
 		const unlisted = removed.flashMessages().unlisted;
 
 		const bobPath = await householdPath(bob);
-		await client.post(`${bobPath}/shopping/restore`).loginAs(bob).withCsrfToken().json(unlisted).redirects(0);
-		await client.post(`${path}/shopping/restore`).loginAs(user).withCsrfToken().json(unlisted).redirects(0);
+		await client.post(`${bobPath}/shopping/restore`).loginAs(bob).json(unlisted);
+		await client.post(`${path}/shopping/restore`).loginAs(user).json(unlisted);
 
 		const items = await storedItems(user);
 		assert.containsSubset(items, [{ name: 'Lait', ingredient_id: milk.id }]);
@@ -264,9 +228,9 @@ test.group('Shopping list', (group) => {
 		assert.containsSubset(bobItems, [{ name: 'Lait', ingredient_id: null }]);
 
 		const [listed] = await storedItems(user);
-		await client.delete(`${path}/shopping/${listed.id}`).loginAs(user).withCsrfToken().redirects(0);
-		await client.delete(`${path}/inventory/${milk.id}`).loginAs(user).withCsrfToken().redirects(0);
-		await client.post(`${path}/shopping/restore`).loginAs(user).withCsrfToken().json(unlisted).redirects(0);
+		await client.delete(`${path}/shopping/${listed.id}`).loginAs(user);
+		await client.delete(`${path}/inventory/${milk.id}`).loginAs(user);
+		await client.post(`${path}/shopping/restore`).loginAs(user).json(unlisted);
 
 		const restoredItems = await storedItems(user);
 		assert.containsSubset(restoredItems, [{ name: 'Lait', ingredient_id: null }]);
@@ -282,12 +246,7 @@ test.group('Shopping list', (group) => {
 			[leeks, 6, 'packet'],
 		] as const) {
 			const path = await householdPath(user);
-			await client
-				.patch(`${path}/shopping/${item.id}`)
-				.loginAs(user)
-				.withCsrfToken()
-				.form({ quantity, unit, isInBasket: true })
-				.redirects(0);
+			await client.patch(`${path}/shopping/${item.id}`).loginAs(user).form({ quantity, unit, isInBasket: true });
 		}
 
 		const items = await storedItems(user);
@@ -305,15 +264,13 @@ test.group('Shopping list', (group) => {
 		const stored = await client
 			.post(`${path}/shopping/purchases`)
 			.loginAs(user)
-			.withCsrfToken()
 			.json({
 				purchases: [
 					{ id: milk.id, quantity: 4, unit: 'L', category: 'dairy', expiresOn: today() },
 					{ id: rice.id, quantity: 1, unit: 'kg', category: 'starches' },
 				],
 				discarded: [sponges.id],
-			})
-			.redirects(0);
+			});
 
 		assertRedirectedTo(stored, `${path}/shopping`);
 		stored.assertFlashMessage('success', "2 produits rangés dans l'inventaire");
@@ -344,12 +301,7 @@ test.group('Shopping list', (group) => {
 		]) {
 			const path = await householdPath(user);
 
-			const response = await client
-				.post(`${path}/shopping/purchases`)
-				.loginAs(user)
-				.withCsrfToken()
-				.json(body)
-				.redirects(0);
+			const response = await client.post(`${path}/shopping/purchases`).loginAs(user).json(body);
 
 			assertRedirectedTo(response, `${path}/shopping`);
 		}
@@ -369,15 +321,13 @@ test.group('Shopping list', (group) => {
 		const stored = await client
 			.post(`${path}/shopping/purchases`)
 			.loginAs(user)
-			.withCsrfToken()
 			.json({
 				purchases: [
 					{ id: rice.id, quantity: 1, unit: 'kg', category: 'starches' },
 					{ id: leeks.id, quantity: 3, unit: 'piece', category: 'vegetables' },
 				],
 				discarded: [],
-			})
-			.redirects(0);
+			});
 
 		stored.assertFlashMessage('error', 'Un produit frais demande une date de péremption, ou « Sans date »');
 		const items = await storedItems(user);
@@ -398,9 +348,7 @@ test.group('Shopping list', (group) => {
 		const added = await client
 			.post(`${path}/recipes/${recipe.id}/shopping`)
 			.loginAs(user)
-			.withCsrfToken()
-			.json({ refs: ['flour'] })
-			.redirects(0);
+			.json({ refs: ['flour'] });
 
 		page.assertInertiaPropsContains({
 			shopping: [
@@ -422,31 +370,22 @@ test.group('Shopping list', (group) => {
 
 		const bobPath = await householdPath(bob);
 
-		const updated = await client
-			.patch(`${bobPath}/shopping/${leeks.id}`)
-			.loginAs(bob)
-			.withCsrfToken()
-			.form({ isInBasket: true })
-			.redirects(0);
+		const updated = await client.patch(`${bobPath}/shopping/${leeks.id}`).loginAs(bob).form({ isInBasket: true });
 
-		await client.delete(`${bobPath}/shopping/${leeks.id}`).loginAs(bob).withCsrfToken().redirects(0);
+		await client.delete(`${bobPath}/shopping/${leeks.id}`).loginAs(bob);
 
 		const stored = await client
 			.post(`${bobPath}/shopping/purchases`)
 			.loginAs(bob)
-			.withCsrfToken()
 			.json({
 				purchases: [{ id: leeks.id, quantity: 1, unit: 'g', category: 'vegetables', expiresOn: null }],
 				discarded: [leeks.id],
-			})
-			.redirects(0);
+			});
 
 		const copied = await client
 			.post(`${bobPath}/recipes/${recipe.id}/shopping`)
 			.loginAs(bob)
-			.withCsrfToken()
-			.json({ refs: ['flour'] })
-			.redirects(0);
+			.json({ refs: ['flour'] });
 
 		updated.assertFlashMessage('error', 'Article introuvable dans la liste de courses');
 		stored.assertFlashMessage('error', 'Article introuvable dans la liste de courses');

@@ -29,3 +29,17 @@ export async function joinHousehold(user: User, owner: User) {
 		.values({ household_id: ownerHouseholdId.toString(), user_id: user.id })
 		.execute();
 }
+
+export async function memberEmails(owner: User) {
+	const ownerHouseholdId = await ownHousehold(owner);
+
+	const rows = await db
+		.selectFrom('household_members')
+		.innerJoin('users', 'users.id', 'household_members.user_id')
+		.select('users.email')
+		.where('household_members.household_id', '=', ownerHouseholdId.toString())
+		.orderBy('users.email')
+		.execute();
+
+	return rows.map(({ email }) => email);
+}

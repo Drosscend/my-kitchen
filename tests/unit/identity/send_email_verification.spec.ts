@@ -7,6 +7,7 @@ import EmailChangeMail from '#identity/mails/email_change_mail';
 import EmailVerificationMail from '#identity/mails/email_verification_mail';
 import { db } from '#shared/services/db';
 import { queuedMessage } from '#tests/helpers/mail';
+import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import { addDays } from '#utils/dates';
@@ -47,15 +48,11 @@ test.group('SendEmailVerification', (group) => {
 	test('confirms another address when one is given', async ({ assert }) => {
 		const mailer = mail.fake();
 		const user = await createUser('ada@example.com');
-		const email = EmailAddress.create('new@example.com');
-
-		if (!email.ok) {
-			throw new Error('The test email address must be valid');
-		}
+		const email = valueOf(EmailAddress.create('new@example.com'));
 
 		const sendEmailVerification = await app.container.make(SendEmailVerification);
 
-		await sendEmailVerification.execute({ user, email: email.value });
+		await sendEmailVerification.execute({ user, email });
 
 		const [token] = await storedTokens();
 		assert.equal(token.email, 'new@example.com');
