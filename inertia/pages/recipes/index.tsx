@@ -4,14 +4,19 @@ import { PlusIcon } from 'lucide-react'
 import { plural } from '#utils/text'
 import { Page, PageHeader } from '~/components/page'
 import { Button } from '~/components/ui/button'
+import { OngoingCookingSessions } from '~/cooking/ongoing_cooking_sessions'
+import { type OngoingCookingSession } from '~/cooking/types'
 import { RecipeLibrary } from '~/recipes/recipe_library'
 import { type RecipeSummary } from '~/recipes/types'
 import { UnitConverter } from '~/recipes/unit_converter'
 import { type InertiaProps } from '~/types'
 
-type PageProps = InertiaProps<{ recipes: RecipeSummary[] }>
+type PageProps = InertiaProps<{
+  recipes: RecipeSummary[]
+  ongoingSessions: OngoingCookingSession[]
+}>
 
-export default function Recipes({ recipes }: PageProps) {
+export default function Recipes({ recipes, ongoingSessions }: PageProps) {
   return (
     <>
       <Head title="Recettes" />
@@ -29,6 +34,7 @@ export default function Recipes({ recipes }: PageProps) {
             </>
           }
         />
+        <OngoingCookingSessions sessions={ongoingSessions} />
         <RecipeLibrary recipes={recipes} />
       </Page>
     </>

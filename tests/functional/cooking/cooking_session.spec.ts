@@ -128,6 +128,38 @@ test.group('Cooking sessions', (group) => {
     blocked.assertStatus(429)
   })
 
+  test('lists the open sessions of the account on its recipe library', async ({
+    client,
+    assert,
+  }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    const open = await startSession(client, ada)
+    const closed = await startSession(client, ada)
+    const expired = await startSession(client, ada)
+    await startSession(client, bob)
+    await client.patch(`/cook/${open.code}/state`).json({ currentStepIndex: 1 })
+    await client.patch(`/cook/${closed.code}/state`).json({ closed: true })
+    await db
+      .updateTable('cooking_sessions')
+      .set({ expires_at: new Date(Date.now() - 1000) })
+      .where('code', '=', expired.code)
+      .execute()
+
+    const page = await client.get('/recipes').loginAs(ada).withInertia()
+
+    const { ongoingSessions } = page.inertiaProps
+
+    page.assertInertiaComponent('recipes/index')
+    assert.lengthOf(ongoingSessions, 1)
+    assert.containsSubset(ongoingSessions[0], {
+      code: open.code,
+      recipeTitle: 'Pain maison',
+      currentStepIndex: 1,
+      stepCount: 2,
+    })
+  })
+
   test('closes a session for every device and never reopens it', async ({ client }) => {
     const user = await createUser('ada@example.com')
     const { code } = await startSession(client, user)

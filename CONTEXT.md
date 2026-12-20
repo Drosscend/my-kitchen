@@ -64,6 +64,8 @@ Part of the inventory capability.
 
 **Cooking session**: a frozen copy of a recipe under a six digit code, open to whoever holds the code, valid six hours after its last change.
 
+**Ongoing session** ("En cours"): a cooking session an account started and nobody closed, listed on its recipe library so its other devices open it without the code.
+
 **Synced timer**: a timer every device derives from the server clock: a running one stores when it started, a paused one what is left.
 
 ## Notifications

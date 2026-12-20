@@ -1,6 +1,7 @@
 import { type Data } from '@generated/data'
 
 export type CookingSessionPayload = Data.Cooking.CookingSession
+export type OngoingCookingSession = Data.Cooking.OngoingCookingSession
 export type SyncedTimer = CookingSessionPayload['state']['activeTimers'][string]
 export type CookingSessionUpdate = Partial<Omit<CookingSessionPayload['state'], 'updatedAt'>>
 
