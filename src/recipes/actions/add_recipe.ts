@@ -9,10 +9,10 @@ import {
 import { RecipeIdentifier } from '#recipes/domain/recipe_identifier'
 import { RecipeRepository } from '#recipes/repositories/recipe_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 export interface AddRecipeParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   content: RecipeContentInput
 }
 
@@ -35,7 +35,7 @@ export class AddRecipe {
     const now = new Date()
     const recipe = Recipe.create({
       id: RecipeIdentifier.generate(),
-      userId: params.userId,
+      householdId: params.householdId,
       ...content.value,
       createdAt: now,
       updatedAt: now,

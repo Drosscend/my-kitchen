@@ -12,9 +12,8 @@ export default class RecipeController {
     private readonly recipeShopping: RecipeShoppingQuery
   ) {}
 
-  async render({ auth, inertia, params, response }: HttpContext) {
-    const userId = auth.getUserOrFail().getIdentifier()
-    const recipe = await this.recipeQuery.execute(userId, params.id)
+  async render({ auth, inertia, params, response, householdId }: HttpContext) {
+    const recipe = await this.recipeQuery.execute(householdId, params.id)
 
     if (!recipe) {
       response.status(404)
@@ -24,7 +23,7 @@ export default class RecipeController {
     return inertia.render('recipes/show', {
       recipe: RecipeTransformer.transform(recipe),
       shopping: ShoppingIngredientTransformer.transform(
-        await this.recipeShopping.execute(userId, recipe.ingredients)
+        await this.recipeShopping.execute(auth.getUserOrFail().getIdentifier(), recipe.ingredients)
       ),
     })
   }

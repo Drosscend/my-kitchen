@@ -24,4 +24,4 @@ router
       .post('recipes/:id/shopping', [AddRecipeToShoppingListController, 'execute'])
       .as('recipes.shopping.store')
   })
-  .use([middleware.auth(), middleware.verified()])
+  .use([middleware.auth(), middleware.verified(), middleware.household()])

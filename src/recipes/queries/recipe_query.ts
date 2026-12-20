@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
 import { jsonArrayFrom } from 'kysely/helpers/postgres'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { RecipeIngredientProperties, RecipeStepProperties } from '#recipes/domain/recipe'
 
 /**
@@ -22,7 +22,7 @@ export interface RecipeView {
 export class RecipeQuery {
   constructor(private readonly transactions: TransactionManager) {}
 
-  async execute(userId: UserIdentifier, id: string): Promise<RecipeView | null> {
+  async execute(householdId: HouseholdIdentifier, id: string): Promise<RecipeView | null> {
     const record = await this.transactions
       .currentDatabase()
       .selectFrom('recipes')
@@ -47,7 +47,7 @@ export class RecipeQuery {
             .orderBy('position')
         ).as('steps'),
       ])
-      .where('user_id', '=', userId.toString())
+      .where('household_id', '=', householdId.toString())
       .where('id', '=', id)
       .executeTakeFirst()
 

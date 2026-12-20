@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
 import { createId } from '@paralleldrive/cuid2'
 import { jsonArrayFrom } from 'kysely/helpers/postgres'
-import { UserIdentifier } from '#identity/domain/user_identifier'
+import { HouseholdIdentifier } from '#households/domain/household_identifier'
 import { Recipe } from '#recipes/domain/recipe'
 import { RecipeIdentifier } from '#recipes/domain/recipe_identifier'
 import { TransactionManager } from '#shared/services/transaction_manager'
@@ -20,7 +20,7 @@ export class RecipeRepository {
       .insertInto('recipes')
       .values({
         id: recipe.id,
-        user_id: recipe.userId.toString(),
+        household_id: recipe.householdId.toString(),
         title: recipe.title,
         description: recipe.description,
         base_servings: recipe.baseServings,
@@ -49,20 +49,20 @@ export class RecipeRepository {
         updated_at: recipe.updatedAt,
       })
       .where('id', '=', recipe.id)
-      .where('user_id', '=', recipe.userId.toString())
+      .where('household_id', '=', recipe.householdId.toString())
       .execute()
     await database.deleteFrom('recipe_ingredients').where('recipe_id', '=', recipe.id).execute()
     await database.deleteFrom('recipe_steps').where('recipe_id', '=', recipe.id).execute()
     await this.#insertContent(recipe)
   }
 
-  async findForUser(userId: UserIdentifier, id: string) {
+  async findInHousehold(householdId: HouseholdIdentifier, id: string) {
     const record = await this.transactions
       .currentDatabase()
       .selectFrom('recipes')
       .select((eb) => [
         'id',
-        'user_id',
+        'household_id',
         'title',
         'description',
         'base_servings',
@@ -84,14 +84,14 @@ export class RecipeRepository {
             .orderBy('position')
         ).as('steps'),
       ])
-      .where('user_id', '=', userId.toString())
+      .where('household_id', '=', householdId.toString())
       .where('id', '=', id)
       .executeTakeFirst()
 
     return record
       ? Recipe.create({
           id: RecipeIdentifier.fromString(record.id),
-          userId: UserIdentifier.fromString(record.user_id),
+          householdId: HouseholdIdentifier.fromString(record.household_id),
           title: record.title,
           description: record.description,
           baseServings: record.base_servings,
@@ -109,7 +109,7 @@ export class RecipeRepository {
       .currentDatabase()
       .deleteFrom('recipes')
       .where('id', '=', recipe.id)
-      .where('user_id', '=', recipe.userId.toString())
+      .where('household_id', '=', recipe.householdId.toString())
       .execute()
   }
 

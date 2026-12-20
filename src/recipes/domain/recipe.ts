@@ -1,6 +1,6 @@
 import { Entity } from '#core/domain/entity'
 import { err, ok, type Result } from '#core/result'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 import type { RecipeIdentifier } from '#recipes/domain/recipe_identifier'
 
 /**
@@ -32,7 +32,7 @@ interface RecipeContent {
 
 interface RecipeProperties extends RecipeContent {
   id: RecipeIdentifier
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   createdAt: Date
   updatedAt: Date
 }
@@ -136,8 +136,8 @@ export class Recipe extends Entity<RecipeProperties> {
     return this.getIdentifier().toString()
   }
 
-  get userId() {
-    return this.props.userId
+  get householdId() {
+    return this.props.householdId
   }
 
   get title() {

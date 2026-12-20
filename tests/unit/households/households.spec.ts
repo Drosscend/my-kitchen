@@ -6,6 +6,7 @@ import { DeleteAccount } from '#identity/actions/delete_account'
 import { RegisterUser } from '#identity/actions/register_user'
 import { db } from '#shared/services/db'
 import { TransactionManager } from '#shared/services/transaction_manager'
+import { addRecipe, BREAD } from '#tests/helpers/recipes'
 import { resetState } from '#tests/helpers/state'
 import { createGoogleUser, createUser, TEST_PASSWORD } from '#tests/helpers/users'
 import type { User } from '#identity/domain/user'
@@ -115,5 +116,30 @@ test.group('Households', (group) => {
     await deleteAccount(bob)
 
     assert.lengthOf(await storedHouseholds(), 0)
+  })
+
+  test('keeps the recipes of a household while it has members', async ({ assert }) => {
+    const ada = await createUser('ada@example.com')
+    const bob = await createUser('bob@example.com')
+    await addRecipe(ada, BREAD)
+    await addRecipe(bob, { ...BREAD, title: 'Brioche' })
+    const adaHousehold = await db
+      .selectFrom('households')
+      .select('id')
+      .where('creator_id', '=', ada.id)
+      .executeTakeFirstOrThrow()
+    await db
+      .insertInto('household_members')
+      .values({ household_id: adaHousehold.id, user_id: bob.id })
+      .execute()
+    const titles = () => db.selectFrom('recipes').select('title').orderBy('title').execute()
+
+    await deleteAccount(ada)
+
+    assert.deepEqual(await titles(), [{ title: 'Brioche' }, { title: 'Pain maison' }])
+
+    await deleteAccount(bob)
+
+    assert.lengthOf(await titles(), 0)
   })
 })

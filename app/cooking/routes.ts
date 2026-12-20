@@ -18,7 +18,7 @@ router
   .group(() => {
     router.post('recipes/:id/cook', [StartCookingSessionController, 'execute']).as('cooking.start')
   })
-  .use([middleware.auth(), middleware.verified()])
+  .use([middleware.auth(), middleware.verified(), middleware.household()])
 
 /**
  * Open to anyone holding a session code: the phone scanning the QR

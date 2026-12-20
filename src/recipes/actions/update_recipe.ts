@@ -9,10 +9,10 @@ import {
 } from '#recipes/domain/recipe'
 import { RecipeRepository } from '#recipes/repositories/recipe_repository'
 import { TransactionManager } from '#shared/services/transaction_manager'
-import type { UserIdentifier } from '#identity/domain/user_identifier'
+import type { HouseholdIdentifier } from '#households/domain/household_identifier'
 
 export interface UpdateRecipeParams {
-  userId: UserIdentifier
+  householdId: HouseholdIdentifier
   id: string
   content: RecipeContentInput
 }
@@ -35,7 +35,7 @@ export class UpdateRecipe {
     }
 
     return this.transactions.run(async () => {
-      const recipe = await this.recipes.findForUser(params.userId, params.id)
+      const recipe = await this.recipes.findInHousehold(params.householdId, params.id)
 
       if (!recipe) {
         return err({ type: 'recipe_not_found' })

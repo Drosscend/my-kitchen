@@ -8,10 +8,10 @@ import type { HttpContext } from '@adonisjs/core/http'
 export default class UpdateRecipeController {
   constructor(private readonly updateRecipe: UpdateRecipe) {}
 
-  async execute({ request, response, auth, session, params }: HttpContext) {
+  async execute({ request, response, session, params, householdId }: HttpContext) {
     const content = await request.validateUsing(recipeValidator)
     const result = await this.updateRecipe.execute({
-      userId: auth.getUserOrFail().getIdentifier(),
+      householdId,
       id: params.id,
       content,
     })

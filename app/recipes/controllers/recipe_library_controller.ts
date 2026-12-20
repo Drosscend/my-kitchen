@@ -12,11 +12,10 @@ export default class RecipeLibraryController {
     private readonly ongoingSessions: OngoingCookingSessionsQuery
   ) {}
 
-  async render({ auth, inertia }: HttpContext) {
-    const userId = auth.getUserOrFail().getIdentifier()
+  async render({ auth, inertia, householdId }: HttpContext) {
     const [recipes, sessions] = await Promise.all([
-      this.library.execute(userId),
-      this.ongoingSessions.execute(userId),
+      this.library.execute(householdId),
+      this.ongoingSessions.execute(auth.getUserOrFail().getIdentifier()),
     ])
 
     return inertia.render('recipes/index', {

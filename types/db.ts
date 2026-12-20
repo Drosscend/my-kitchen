@@ -146,11 +146,11 @@ export interface Recipes {
   base_servings: number;
   created_at: Generated<Timestamp>;
   description: string | null;
+  household_id: string;
   id: string;
   notes: string | null;
   title: string;
   updated_at: Generated<Timestamp>;
-  user_id: string;
 }
 
 export interface RecipeSteps {
