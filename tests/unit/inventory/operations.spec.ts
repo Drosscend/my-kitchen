@@ -225,6 +225,79 @@ test.group('Inventory operations', (group) => {
 		);
 	});
 
+	test('adds up a product asked for twice at once', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+
+		const result = await addItems.execute(ada, {
+			householdId,
+			items: [
+				{ name: 'Farine', amount: { quantity: 500, unit: 'g' } },
+				{ name: 'Beurre' },
+				{ name: 'farines', amount: { quantity: 0.2, unit: 'kg' } },
+				{ name: 'lait', amount: { quantity: 9, unit: 'L' } },
+			],
+		});
+
+		const { added, alreadyListed } = valueOf(result);
+
+		assert.deepEqual(
+			added.map(({ name, quantity, unit }) => [name, quantity, unit]),
+			[
+				['Farine', 700, 'g'],
+				['Beurre', 250, 'g'],
+			],
+		);
+		assert.deepEqual(
+			alreadyListed.map(({ name, quantity }) => [name, quantity]),
+			[['Lait', 1]],
+		);
+	});
+
+	test('says an item is already listed when its ingredient ran out in the meantime', async ({ assert }) => {
+		const { ada, bob, householdId, id } = await sharedKitchen();
+		const adjust = await app.container.make(AdjustIngredientQuantity);
+		const addBatch = await app.container.make(AddIngredientBatch);
+		const addItems = await app.container.make(AddShoppingItems);
+		const removeItems = await app.container.make(RemoveShoppingItems);
+		const restoreItem = await app.container.make(RestoreShoppingItem);
+
+		const second = await overlap(
+			() => adjust.execute(ada, { householdId, id, delta: -8 }),
+			() => addItems.execute(bob, { householdId, items: [{ name: 'Yaourts' }] }),
+		);
+
+		const { added, alreadyListed } = valueOf(second);
+		const yogurts = await db.selectFrom('shopping_items').select('id').where('ingredient_id', '=', id).execute();
+		assert.lengthOf(added, 0);
+		assert.deepEqual(
+			alreadyListed.map((item) => ({ id: item.id })),
+			yogurts,
+		);
+
+		await addBatch.execute(ada, { householdId, id, quantity: 1, expiresOn: null });
+		const removal = await removeItems.execute(ada, { householdId, ids: [yogurts[0].id] });
+		const [removed] = valueOf(removal);
+
+		const restored = await overlap(
+			() => adjust.execute(ada, { householdId, id, delta: -1 }),
+			() =>
+				restoreItem.execute(bob, {
+					householdId,
+					ingredientId: id,
+					name: removed.name,
+					quantity: removed.quantity,
+					unit: removed.unit,
+					category: removed.category,
+					state: removed.state,
+					isInBasket: false,
+					createdAt: removed.createdAt.toISOString(),
+				}),
+		);
+
+		assert.isFalse(valueOf(restored).isRestored);
+	});
+
 	test('dates eggs with a best before date, however they reach the pantry', async ({ assert }) => {
 		const { ada, householdId } = await sharedKitchen();
 		const addIngredient = await app.container.make(AddIngredient);

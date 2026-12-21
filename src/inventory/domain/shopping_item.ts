@@ -3,6 +3,7 @@ import { err, ok, type Result } from '#core/result';
 import {
 	convertQuantity,
 	defaultState,
+	roundQuantity,
 	type IngredientCategory,
 	type IngredientState,
 	type IngredientUnit,
@@ -69,6 +70,16 @@ type Product = Pick<
 	PantryProduct,
 	'id' | 'name' | 'unit' | 'category' | 'state' | 'lowStockThreshold' | 'lastBatchQuantity'
 >;
+
+/**
+ * What two lines of a recipe ask of the same product. Amounts that do not
+ * measure the same thing cannot add up: the first one stays.
+ */
+export function addAmounts(first?: Amount, second?: Amount): Amount | undefined {
+	const converted = first && second ? convertQuantity(second.quantity, second.unit, first.unit) : null;
+
+	return first && converted ? { ...first, quantity: roundQuantity(first.quantity + converted) } : (first ?? second);
+}
 
 /**
  * Without a past purchase, the threshold gives the scale.
@@ -145,7 +156,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	/**
 	 * Something the pantry does not know: the common products fill in what
-	 * is not said.
+	 * is not said. The state of a common product goes with its category: green
+	 * beans asked for in a can are no longer fresh.
 	 */
 	static unlinked(householdId: HouseholdIdentifier, input: NewShoppingItem) {
 		const name = input.name.trim();
@@ -160,7 +172,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			quantity: input.amount?.quantity ?? common?.quantity ?? 1,
 			unit: input.amount?.unit ?? common?.unit ?? 'piece',
 			category,
-			state: input.state ?? common?.state ?? defaultState(category),
+			state: input.state ?? (common?.category === category ? common.state : defaultState(category)),
 			isInBasket: false,
 			createdAt: new Date(),
 		});

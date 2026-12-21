@@ -385,6 +385,39 @@ test.group('Shopping list', (group) => {
 		assert.containsSubset(items, [{ name: 'Farine', quantity: 500, unit: 'g' }]);
 	});
 
+	test('adds up a product a recipe names twice, and shortens a name too long for the list', async ({
+		client,
+		assert,
+	}) => {
+		const user = await createUser('ada@example.com');
+
+		const recipe = await addRecipe(user, {
+			...BREAD,
+			ingredients: [
+				{ id: 'flour', name: 'Farine', amount: 500, unit: 'g' },
+				{ id: 'dusting', name: 'farine', amount: 50, unit: 'g' },
+				{ id: 'water', name: 'e'.repeat(150), amount: 1, unit: 'L' },
+			],
+		});
+
+		const path = await householdPath(user);
+
+		const added = await client
+			.post(`${path}/recipes/${recipe.id}/shopping`)
+			.loginAs(user)
+			.json({ refs: ['flour', 'dusting', 'water'] });
+
+		added.assertFlashMessage('success', '2 articles ajoutés aux courses');
+		const items = await storedItems(user);
+		assert.sameDeepMembers(
+			items.map(({ name, quantity, unit }) => ({ name, quantity, unit })),
+			[
+				{ name: 'Farine', quantity: 550, unit: 'g' },
+				{ name: `E${'e'.repeat(99)}`, quantity: 1, unit: 'L' },
+			],
+		);
+	});
+
 	test('never touches another account', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');

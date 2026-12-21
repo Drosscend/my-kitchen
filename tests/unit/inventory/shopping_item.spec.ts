@@ -1,7 +1,7 @@
 import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
-import { ShoppingItem } from '#inventory/domain/shopping_item';
+import { addAmounts, ShoppingItem } from '#inventory/domain/shopping_item';
 import { purchaseAmount } from '#recipes/domain/recipe_amount';
 
 const FLOUR = {
@@ -33,6 +33,27 @@ test.group('Shopping item', () => {
 
 		assert.deepEqual([weighed.quantity, weighed.unit], [0.32, 'kg']);
 		assert.deepEqual([counted.quantity, counted.unit], [2, 'kg']);
+	});
+
+	test('keeps the state of a common product in its own category only', ({ assert }) => {
+		const householdId = HouseholdIdentifier.generate();
+
+		const canned = ShoppingItem.unlinked(householdId, { name: 'Haricots verts', category: 'canned' });
+		const frozen = ShoppingItem.unlinked(householdId, { name: 'Épinards surgelés', category: 'vegetables' });
+		const asked = ShoppingItem.unlinked(householdId, { name: 'Haricots verts', category: 'canned', state: 'fresh' });
+
+		assert.equal(canned.state, 'dry');
+		assert.equal(frozen.state, 'frozen');
+		assert.equal(asked.state, 'fresh');
+	});
+
+	test('adds up the amounts that measure the same thing', ({ assert }) => {
+		const half = { quantity: 0.5, unit: 'kg' } as const;
+
+		assert.deepEqual(addAmounts(half, { quantity: 200, unit: 'g' }), { quantity: 0.7, unit: 'kg' });
+		assert.deepEqual(addAmounts(half, { quantity: 2, unit: 'piece' }), half);
+		assert.deepEqual(addAmounts(undefined, half), half);
+		assert.isUndefined(addAmounts());
 	});
 
 	test('brings the default state along with a new category only', ({ assert }) => {

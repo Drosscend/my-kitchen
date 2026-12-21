@@ -67,9 +67,9 @@ export class RestoreShoppingItem {
 				return ok({ item: twin, isRestored: false });
 			}
 
-			await this.shoppingItems.insertUnlessListed(item);
+			const onList = await this.shoppingItems.insertUnlessListed(item);
 
-			return ok({ item, isRestored: true });
+			return ok({ item: onList, isRestored: onList.id === item.id });
 		});
 	}
 }
