@@ -51,22 +51,49 @@ test.group('Notification settings', (group) => {
 		assert.isFalse(expiryMail);
 	});
 
-	test('sends a mailbox that opens the unsubscribe link to the settings', async ({ client, assert }) => {
+	test('unsubscribes a visitor from the page of the link, which changes nothing by itself', async ({
+		client,
+		assert,
+	}) => {
 		const user = await createUser('ada@example.com');
+		const link = `/notifications/unsubscribe/${signUnsubscribeToken(user.getIdentifier())}`;
 
-		const response = await client.get(`/notifications/unsubscribe/${signUnsubscribeToken(user.getIdentifier())}`);
+		const opened = await client.get(link).withInertia();
 
-		assertRedirectedTo(response, '/account#notifications');
+		opened.assertStatus(200);
+		opened.assertInertiaPropsContains({ isSubscribed: true });
+		const untouched = await storedExpiryMail(user);
+		assert.isUndefined(untouched);
+
+		const unsubscribed = await client.post(link).withInertia();
+
+		assertRedirectedTo(unsubscribed, link);
+		const confirmed = await client.get(link).withInertia();
+		confirmed.assertInertiaPropsContains({ isSubscribed: false });
 		const expiryMail = await storedExpiryMail(user);
-		assert.isUndefined(expiryMail);
+		assert.isFalse(expiryMail);
+	});
+
+	test('takes a deleted account as unsubscribed', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+		const link = `/notifications/unsubscribe/${signUnsubscribeToken(user.getIdentifier())}`;
+		await db.deleteFrom('users').where('id', '=', user.id).execute();
+
+		const opened = await client.get(link).withInertia();
+		const posted = await client.post(link);
+
+		opened.assertInertiaPropsContains({ isSubscribed: false });
+		posted.assertStatus(204);
 	});
 
 	test('refuses a forged unsubscribe token', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 
-		const response = await client.post('/notifications/unsubscribe/forged');
+		const opened = await client.get('/notifications/unsubscribe/forged').withInertia();
+		const posted = await client.post('/notifications/unsubscribe/forged');
 
-		response.assertStatus(404);
+		opened.assertStatus(404);
+		posted.assertStatus(404);
 		const expiryMail = await storedExpiryMail(user);
 		assert.isUndefined(expiryMail);
 	});

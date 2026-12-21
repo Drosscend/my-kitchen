@@ -54,40 +54,6 @@ export interface ApiDefinition {
       store: typeof routes['recipes.shopping.store']
     }
   }
-  account: {
-    notifications: {
-      update: typeof routes['account.notifications.update']
-      households: {
-        update: typeof routes['account.notifications.households.update']
-      }
-    }
-    pushDevices: {
-      store: typeof routes['account.push_devices.store']
-      destroy: typeof routes['account.push_devices.destroy']
-      test: typeof routes['account.push_devices.test']
-    }
-    show: typeof routes['account.show']
-    profile: {
-      update: typeof routes['account.profile.update']
-    }
-    email: {
-      update: typeof routes['account.email.update']
-    }
-    password: {
-      update: typeof routes['account.password.update']
-    }
-    destroy: typeof routes['account.destroy']
-    oauthConnections: {
-      destroy: typeof routes['account.oauth_connections.destroy']
-    }
-    invitations: {
-      accept: typeof routes['account.invitations.accept']
-      destroy: typeof routes['account.invitations.destroy']
-    }
-  }
-  notifications: {
-    unsubscribe: typeof routes['notifications.unsubscribe']
-  }
   oauth: {
     authorization: {
       show: typeof routes['oauth.authorization.show']
@@ -118,6 +84,37 @@ export interface ApiDefinition {
     verify: typeof routes['verification.verify']
     notice: typeof routes['verification.notice']
     resend: typeof routes['verification.resend']
+  }
+  account: {
+    show: typeof routes['account.show']
+    profile: {
+      update: typeof routes['account.profile.update']
+    }
+    email: {
+      update: typeof routes['account.email.update']
+    }
+    password: {
+      update: typeof routes['account.password.update']
+    }
+    destroy: typeof routes['account.destroy']
+    oauthConnections: {
+      destroy: typeof routes['account.oauth_connections.destroy']
+    }
+    invitations: {
+      accept: typeof routes['account.invitations.accept']
+      destroy: typeof routes['account.invitations.destroy']
+    }
+    notifications: {
+      update: typeof routes['account.notifications.update']
+      households: {
+        update: typeof routes['account.notifications.households.update']
+      }
+    }
+    pushDevices: {
+      store: typeof routes['account.push_devices.store']
+      destroy: typeof routes['account.push_devices.destroy']
+      test: typeof routes['account.push_devices.test']
+    }
   }
   households: {
     section: typeof routes['households.section']
@@ -152,6 +149,11 @@ export interface ApiDefinition {
     show: typeof routes['cooking.show']
     state: typeof routes['cooking.state'] & {
       update: typeof routes['cooking.state.update']
+    }
+  }
+  notifications: {
+    unsubscribe: typeof routes['notifications.unsubscribe'] & {
+      show: typeof routes['notifications.unsubscribe.show']
     }
   }
   mcp: typeof routes['mcp'] & {

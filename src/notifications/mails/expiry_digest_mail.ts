@@ -83,14 +83,12 @@ export default class ExpiryDigestMail extends BaseMail {
 		const preheader = expiryDigestSummary(alerts);
 		const date = format(new Date(), 'EEEE d MMMM', { in: inParis });
 		const inventoryUrl = `${appUrl}${this.inventoryPath}`;
-		const settingsUrl = `${appUrl}/account#notifications`;
+		const unsubscribeUrl = `${appUrl}/notifications/unsubscribe/${this.unsubscribeToken}`;
 
 		this.message
 			.to(this.recipient)
 			.subject(subject)
-			.listUnsubscribe(`${appUrl}/notifications/unsubscribe/${this.unsubscribeToken}`, {
-				oneClick: true,
-			})
+			.listUnsubscribe(unsubscribeUrl, { oneClick: true })
 			.htmlView('emails/expiry_digest', {
 				subject,
 				preheader,
@@ -99,7 +97,7 @@ export default class ExpiryDigestMail extends BaseMail {
 				households,
 				isNamed,
 				inventoryUrl,
-				settingsUrl,
+				unsubscribeUrl,
 			})
 			.text(
 				[
@@ -115,7 +113,7 @@ export default class ExpiryDigestMail extends BaseMail {
 					'',
 					`Ouvrir mon garde-manger : ${inventoryUrl}`,
 					'',
-					`Tu reçois ce mail car les alertes de péremption sont activées. Pour te désabonner : ${settingsUrl}`,
+					`Tu reçois ce mail car les alertes de péremption sont activées. Pour te désabonner : ${unsubscribeUrl}`,
 				].join('\n'),
 			);
 	}

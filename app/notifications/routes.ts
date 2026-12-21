@@ -34,6 +34,6 @@ router
 	})
 	.use([middleware.auth(), middleware.verified()]);
 
-router.post('notifications/unsubscribe/:token', [UnsubscribeController, 'execute']).as('notifications.unsubscribe');
+router.get('notifications/unsubscribe/:token', [UnsubscribeController, 'render']).as('notifications.unsubscribe.show');
 
-router.on('notifications/unsubscribe/:token').redirectToPath('/account#notifications');
+router.post('notifications/unsubscribe/:token', [UnsubscribeController, 'execute']).as('notifications.unsubscribe');
