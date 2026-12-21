@@ -25,10 +25,9 @@ function ServingsStepper({ value, onChange }: { value: number; onChange: (value:
 			<span id="servings-label" className="text-sm text-muted-foreground">
 				Portions
 			</span>
-			<div
-				role="group"
+			<fieldset
 				aria-labelledby="servings-label"
-				className="flex items-center rounded-full border bg-background"
+				className="flex min-w-0 items-center rounded-full border bg-background"
 			>
 				<Button
 					variant="ghost"
@@ -51,7 +50,7 @@ function ServingsStepper({ value, onChange }: { value: number; onChange: (value:
 				>
 					<PlusIcon />
 				</Button>
-			</div>
+			</fieldset>
 		</div>
 	);
 }
@@ -153,7 +152,7 @@ function IngredientDialog({ ingredient, first, last, onUpdate, onMove, onRemove,
 						/>
 						<datalist id="unit-suggestions">
 							{UNIT_SUGGESTIONS.map((unit) => (
-								<option key={unit} value={unit} />
+								<option key={unit}>{unit}</option>
 							))}
 						</datalist>
 					</Field>

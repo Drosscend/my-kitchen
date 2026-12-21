@@ -72,6 +72,25 @@ export default boringnodePreset({
 			},
 		},
 		{
+			// The Button that renders these links gives them their text.
+			files: ['inertia/components/connector_guide.tsx', 'inertia/components/google_sign_in.tsx'],
+			rules: { 'jsx-a11y/control-has-associated-label': 'off' },
+		},
+		{
+			// The focus follows what was just asked for: a new recipe, step, title or timer.
+			files: ['inertia/recipes/recipe_editor.tsx', 'inertia/recipes/step_editor.tsx'],
+			rules: { 'jsx-a11y/no-autofocus': 'off' },
+		},
+		{
+			// The ingredients suggested in a step: the focus stays in the editor,
+			// which no native list allows.
+			files: ['inertia/recipes/step_editor.tsx'],
+			rules: {
+				'jsx-a11y/no-noninteractive-element-to-interactive-role': 'off',
+				'jsx-a11y/prefer-tag-over-role': 'off',
+			},
+		},
+		{
 			// AdonisJS passes its PageObject, which lacks fields of the Page
 			// createInertiaApp expects, such as rememberedState.
 			files: ['inertia/ssr.tsx'],

@@ -206,19 +206,17 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 			})}
 			onBefore={askForDate}
 			onSuccess={onDone}
+			onKeyDown={(event) => {
+				// Enter confirms a field, it does not store the basket.
+				if (event.key === 'Enter' && event.target instanceof HTMLInputElement) {
+					event.preventDefault();
+				}
+			}}
 			className="contents"
 		>
 			{({ processing }) => (
 				<>
-					<ul
-						onKeyDown={(event) => {
-							// Enter confirms a field, it does not store the basket.
-							if (event.key === 'Enter' && event.target instanceof HTMLInputElement) {
-								event.preventDefault();
-							}
-						}}
-						className="-my-3 divide-y divide-dashed"
-					>
+					<ul className="-my-3 divide-y divide-dashed">
 						{purchases.map((purchase) => (
 							<PurchaseRow
 								key={purchase.item.id}
