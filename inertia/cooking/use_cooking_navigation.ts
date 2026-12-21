@@ -6,6 +6,7 @@ interface CookingNavigationOptions {
 	onExit: () => void;
 	canGoPrevious: boolean;
 	canGoNext: boolean;
+	isPaused: boolean;
 }
 
 const SWIPE_THRESHOLD = 50;
@@ -16,10 +17,15 @@ export function useCookingNavigation({
 	onExit,
 	canGoPrevious,
 	canGoNext,
+	isPaused,
 }: CookingNavigationOptions) {
 	const touchStart = useRef<{ x: number; y: number } | null>(null);
 
 	const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+		if (isPaused) {
+			return;
+		}
+
 		if (event.key === 'ArrowLeft') {
 			event.preventDefault();
 
@@ -39,9 +45,10 @@ export function useCookingNavigation({
 	});
 
 	useEffect(() => {
-		window.addEventListener('keydown', onKeyDown);
+		// Captured before a dialog closes on Escape, or the same key would leave the cooking mode too.
+		window.addEventListener('keydown', onKeyDown, { capture: true });
 
-		return () => window.removeEventListener('keydown', onKeyDown);
+		return () => window.removeEventListener('keydown', onKeyDown, { capture: true });
 	}, []);
 
 	function handleTouchStart(event: TouchEvent) {

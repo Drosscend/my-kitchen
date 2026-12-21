@@ -17,7 +17,14 @@ export default function CookingSession({ session: initial, user }: PageProps) {
 	const shareUrl = `${window.location.origin}${client.urlFor('cooking.show', { code: initial.code })}`;
 
 	function exit() {
-		router.visit({ route: user ? 'recipes.index' : 'cooking.join' });
+		router.visit(
+			user ? { route: 'households.section', routeParams: { section: 'recipes' } } : { route: 'cooking.join' },
+		);
+	}
+
+	async function finish() {
+		await session.close();
+		exit();
 	}
 
 	return (
@@ -32,14 +39,12 @@ export default function CookingSession({ session: initial, user }: PageProps) {
 					recipe={session.recipe}
 					currentStepIndex={session.currentStepIndex}
 					activeTimers={session.activeTimers}
+					isCovered={showQr}
 					onPreviousStep={session.previousStep}
 					onNextStep={session.nextStep}
 					onGoToStep={session.goToStep}
 					onExit={exit}
-					onFinish={() => {
-						session.close();
-						exit();
-					}}
+					onFinish={finish}
 					onStartTimer={session.startTimer}
 					onStopTimer={session.stopTimer}
 					onResetTimer={session.resetTimer}
