@@ -3,8 +3,10 @@ import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { HouseholdInvitationRepository } from '#households/repositories/household_invitation_repository';
 import { HouseholdRepository } from '#households/repositories/household_repository';
 import { UserIdentifier } from '#identity/domain/user_identifier';
+import { UserProfilesQuery } from '#identity/queries/user_profiles_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { CreatorStaysError, MemberNotFoundError, NotCreatorError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
@@ -13,7 +15,9 @@ import type { InferInput } from '@vinejs/vine/types';
 type RemoveMemberResult = Result<void, NotCreatorError | CreatorStaysError | MemberNotFoundError>;
 
 /**
- * The creator removes a member, who leaves without taking anything.
+ * The creator removes a member, who leaves without taking anything and
+ * only comes back with a new invitation: the links handed out and the
+ * invitation of their address end with their membership.
  */
 @inject()
 export class RemoveMember {
@@ -24,7 +28,9 @@ export class RemoveMember {
 
 	constructor(
 		private readonly roles: HouseholdRoleQuery,
+		private readonly profiles: UserProfilesQuery,
 		private readonly households: HouseholdRepository,
+		private readonly invitations: HouseholdInvitationRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -43,9 +49,17 @@ export class RemoveMember {
 				return err({ type: 'creator_stays' });
 			}
 
+			const profiles = await this.profiles.execute([memberId]);
+			const member = profiles.get(memberId.toString());
 			const isRemoved = await this.households.removeMember(householdId, memberId);
 
-			return isRemoved ? ok(undefined) : err({ type: 'member_not_found' });
+			if (!member || !isRemoved) {
+				return err({ type: 'member_not_found' });
+			}
+
+			await this.invitations.deleteOpenTo(householdId, member.email);
+
+			return ok(undefined);
 		});
 	}
 }

@@ -95,6 +95,19 @@ export class HouseholdInvitationRepository {
 	}
 
 	/**
+	 * Ends the invitations a removed member could come back with: the links
+	 * open to whoever holds them, and the one sent to their address.
+	 */
+	async deleteOpenTo(householdId: HouseholdIdentifier, email: string) {
+		await this.transactions
+			.currentDatabase()
+			.deleteFrom('household_invitations')
+			.where('household_id', '=', householdId.toString())
+			.where((eb) => eb.or([eb('email', 'is', null), eb('email', '=', email)]))
+			.execute();
+	}
+
+	/**
 	 * Returns whether the address had this invitation, still open.
 	 */
 	async deleteValidForEmail(id: string, email: string, now: Date) {

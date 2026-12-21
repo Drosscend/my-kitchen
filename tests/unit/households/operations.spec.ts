@@ -6,6 +6,7 @@ import { errors } from '@vinejs/vine';
 import { CancelInvitation } from '#households/actions/cancel_invitation';
 import { CreateInvitationLink } from '#households/actions/create_invitation_link';
 import { InviteByEmail } from '#households/actions/invite_by_email';
+import { JoinHousehold } from '#households/actions/join_household';
 import { LeaveHousehold } from '#households/actions/leave_household';
 import { RemoveMember } from '#households/actions/remove_member';
 import { RenameHousehold } from '#households/actions/rename_household';
@@ -13,7 +14,7 @@ import { HouseholdDetailsQuery } from '#households/queries/household_details_que
 import { DeleteAccount } from '#identity/actions/delete_account';
 import { db } from '#shared/services/db';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import { joinHousehold, ownHousehold } from '#tests/helpers/households';
+import { joinHousehold, memberEmails, ownHousehold } from '#tests/helpers/households';
 import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
@@ -125,6 +126,61 @@ test.group('Household operations', (group) => {
 				errors.E_VALIDATION_ERROR,
 			);
 		}
+	});
+
+	test('lets a removed member come back only with a new invitation', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		const household = await ownHousehold(ada);
+		const householdId = household.toString();
+		const inviteByEmail = await app.container.make(InviteByEmail);
+		const join = await app.container.make(JoinHousehold);
+		const removeMember = await app.container.make(RemoveMember);
+		const token = await invitationToken(ada);
+		await join.execute(bob, { token });
+		await inviteByEmail.execute(ada, { householdId, email: 'bob@example.com' });
+		await inviteByEmail.execute(ada, { householdId, email: 'grace@example.com' });
+
+		const toBob = await db
+			.selectFrom('household_invitations')
+			.select('id')
+			.where('email', '=', 'bob@example.com')
+			.executeTakeFirstOrThrow();
+
+		await removeMember.execute(ada, { householdId, memberId: bob.id });
+		const byLink = await join.execute(bob, { token });
+		const byAddress = await join.execute(bob, { invitationId: toBob.id });
+
+		for (const refusal of [byLink, byAddress]) {
+			assert.deepEqual(refusal, { ok: false, error: { type: 'invitation_not_found' } });
+		}
+
+		const remaining = await db.selectFrom('household_invitations').select('email').execute();
+		assert.deepEqual(remaining, [{ email: 'grace@example.com' }]);
+
+		const newToken = await invitationToken(ada);
+		await join.execute(bob, { token: newToken });
+		const members = await memberEmails(ada);
+		assert.deepEqual(members, ['ada@example.com', 'bob@example.com']);
+	});
+
+	test('keeps out a member who uses their link while they are removed', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		const household = await ownHousehold(ada);
+		const join = await app.container.make(JoinHousehold);
+		const removeMember = await app.container.make(RemoveMember);
+		const token = await invitationToken(ada);
+		await join.execute(bob, { token });
+
+		const joined = await overlap(
+			() => removeMember.execute(ada, { householdId: household.toString(), memberId: bob.id }),
+			() => join.execute(bob, { token }),
+		);
+
+		assert.deepEqual(joined, { ok: false, error: { type: 'invitation_not_found' } });
+		const members = await memberEmails(ada);
+		assert.deepEqual(members, ['ada@example.com']);
 	});
 
 	test('deletes a household its last two members leave at the same time', async ({ assert }) => {
