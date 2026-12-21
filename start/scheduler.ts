@@ -1,7 +1,21 @@
+import { setTimeout } from 'node:timers/promises';
 import app from '@adonisjs/core/services/app';
 import logger from '@adonisjs/core/services/logger';
 import { Cron } from 'croner';
 import { SendExpiryDigests } from '#notifications/actions/send_expiry_digests';
+
+/**
+ * Docker kills the container ten seconds after asking it to stop.
+ */
+const STOP_TIMEOUT_MS = 8000;
+
+let running: Promise<void> | undefined;
+
+async function sendDigests() {
+	const sendExpiryDigests = await app.container.make(SendExpiryDigests);
+	const { sent, failed } = await sendExpiryDigests.execute();
+	logger.info({ sent, failed }, 'expiry digests sent');
+}
 
 const expiryDigests = new Cron(
 	'0 8 * * *',
@@ -11,13 +25,14 @@ const expiryDigests = new Cron(
 		name: 'expiry-digests',
 		catch: (error) => logger.error({ err: error }, 'expiry digests failed'),
 	},
-	async () => {
-		const sendExpiryDigests = await app.container.make(SendExpiryDigests);
-		const { sent, failed } = await sendExpiryDigests.execute();
-		logger.info({ sent, failed }, 'expiry digests sent');
+	() => {
+		running = sendDigests();
+
+		return running;
 	},
 );
 
-app.terminating(() => {
+app.terminating(async () => {
 	expiryDigests.stop();
+	await Promise.race([Promise.allSettled([running]), setTimeout(STOP_TIMEOUT_MS, undefined, { ref: false })]);
 });

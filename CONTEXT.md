@@ -90,7 +90,7 @@ Part of the inventory capability.
 
 **Followed household**: a household whose expiry alerts and household cooking alerts reach a member, every one until they mute it from its page ("Alertes de ce foyer"). Leaving it forgets the choice.
 
-**Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once.
+**Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once; when the push left and the mail failed, the next digest sends the mail alone.
 
 **Notification settings**: the channels, mail and push, a user chose for each alert. Security mails cannot be turned off.
 

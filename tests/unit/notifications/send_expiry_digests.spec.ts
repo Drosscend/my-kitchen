@@ -179,6 +179,42 @@ test.group('SendExpiryDigests', (group) => {
 		assert.deepEqual(repeated, { sent: 0, failed: 0 });
 	});
 
+	test('pushes a batch once while its mail fails, then mails it alone', async ({ assert, cleanup }) => {
+		const mailer = mail.fake();
+		const sender = fakePushSender();
+		const ada = await createUser('ada@example.com');
+		await addIngredient(ada, { name: 'Yaourts', expiresOn: inDays(-1) });
+		await addPushDevice(ada, 'https://push.example/one');
+		const send = mailer.send.bind(mailer);
+		cleanup(() => {
+			mailer.send = send;
+		});
+		mailer.send = () => Promise.reject(new Error('The relay is down'));
+
+		const failures = [await sendDigests(), await sendDigests()];
+		assert.deepEqual(failures, [
+			{ sent: 0, failed: 1 },
+			{ sent: 0, failed: 1 },
+		]);
+		assert.lengthOf(sender.sent, 1);
+
+		mailer.send = send;
+		await addIngredient(ada, { name: 'Crème fraîche', expiresOn: inDays(1) });
+		const recovered = await sendDigests();
+		const repeated = await sendDigests();
+
+		assert.deepEqual(recovered, { sent: 1, failed: 0 });
+		assert.deepEqual(repeated, { sent: 0, failed: 0 });
+		const message = await sentDigest(mailer);
+		message.assertHtmlIncludes('Yaourts');
+		message.assertHtmlIncludes('Crème fraîche');
+		mailer.mails.assertSentCount(ExpiryDigestMail, 1);
+		assert.deepEqual(
+			sender.sent.map((push) => push.message.title),
+			['Yaourts à surveiller', 'Crème fraîche à surveiller'],
+		);
+	});
+
 	test('groups the households a member follows in one digest', async ({ assert }) => {
 		const mailer = mail.fake();
 		const sender = fakePushSender();

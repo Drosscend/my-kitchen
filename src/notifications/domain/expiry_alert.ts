@@ -64,7 +64,7 @@ export function expiryDigestSummary(alerts: ExpiryAlert[]) {
 }
 
 /**
- * A batch is mailed again once its status or its date changes.
+ * A batch is told again once its status or its date changes.
  */
 export function noticeKey(notice: { status: string; expiresOn: string }) {
 	return `${notice.status}:${notice.expiresOn}`;
