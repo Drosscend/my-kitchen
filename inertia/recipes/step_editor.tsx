@@ -250,7 +250,7 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 						<input
 							type="number"
 							min={1}
-							max={1440}
+							max={525_600}
 							inputMode="numeric"
 							aria-label={`Minuteur de l’étape ${index + 1}, en minutes`}
 							autoFocus={focused}

@@ -28,13 +28,21 @@ export interface CookingSessionState {
 	closed: boolean;
 }
 
-export type CookingSessionUpdate = Partial<CookingSessionState>;
+type CookingSessionUpdate = Partial<CookingSessionState>;
 
 export interface CookingSession {
 	code: string;
 	recipe: RecipeView;
 	state: CookingSessionState;
 	updatedAt: Date;
+}
+
+export interface SessionNotFoundError {
+	type: 'session_not_found';
+}
+
+export interface CodeExhaustedError {
+	type: 'code_exhausted';
 }
 
 export const INITIAL_STATE: CookingSessionState = {

@@ -75,7 +75,7 @@ export class CookingSessionRepository {
 	 * Locks the row until the caller's transaction ends, so two updates
 	 * of the same session are applied one after the other.
 	 */
-	async findLiveForUpdate(code: string, now: Date): Promise<CookingSession | null> {
+	async lockLive(code: string): Promise<CookingSession | null> {
 		const record = await this.transactions
 			.currentDatabase()
 			.selectFrom('cooking_sessions')
@@ -87,7 +87,7 @@ export class CookingSessionRepository {
 				eb.ref('state').$castTo<CookingSessionState>().as('state'),
 			])
 			.where('code', '=', code)
-			.where('expires_at', '>', now)
+			.where('expires_at', '>', new Date())
 			.forUpdate()
 			.executeTakeFirst();
 

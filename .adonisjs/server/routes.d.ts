@@ -4,6 +4,16 @@ type ParamValue = string | number | bigint | boolean
 
 export type ScannedRoutes = {
   ALL: {
+    'home': { paramsTuple?: []; params?: {} }
+    'features.recipes': { paramsTuple?: []; params?: {} }
+    'features.expiry': { paramsTuple?: []; params?: {} }
+    'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.assistant': { paramsTuple?: []; params?: {} }
+    'up': { paramsTuple?: []; params?: {} }
+    'health': { paramsTuple?: []; params?: {} }
+    'legal.show': { paramsTuple?: []; params?: {} }
+    'robots': { paramsTuple?: []; params?: {} }
+    'sitemap': { paramsTuple?: []; params?: {} }
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -34,22 +44,9 @@ export type ScannedRoutes = {
     'account.push_devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'account.push_devices.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'notifications.unsubscribe': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
-    'mcp': { paramsTuple?: []; params?: {} }
-    'mcp.protected_resource': { paramsTuple?: []; params?: {} }
-    'mcp.protected_resource.root': { paramsTuple?: []; params?: {} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
-    'home': { paramsTuple?: []; params?: {} }
-    'features.recipes': { paramsTuple?: []; params?: {} }
-    'features.expiry': { paramsTuple?: []; params?: {} }
-    'features.shopping': { paramsTuple?: []; params?: {} }
-    'features.assistant': { paramsTuple?: []; params?: {} }
-    'up': { paramsTuple?: []; params?: {} }
-    'health': { paramsTuple?: []; params?: {} }
-    'legal.show': { paramsTuple?: []; params?: {} }
-    'robots': { paramsTuple?: []; params?: {} }
-    'sitemap': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
@@ -90,19 +87,11 @@ export type ScannedRoutes = {
     'cooking.show': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
     'cooking.state': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
     'cooking.state.update': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
-  }
-  GET: {
-    'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'recipes.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'recipes.create': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'recipes.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
-    'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'mcp': { paramsTuple?: []; params?: {} }
     'mcp.protected_resource': { paramsTuple?: []; params?: {} }
     'mcp.protected_resource.root': { paramsTuple?: []; params?: {} }
-    'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
+  }
+  GET: {
     'home': { paramsTuple?: []; params?: {} }
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
@@ -113,24 +102,6 @@ export type ScannedRoutes = {
     'legal.show': { paramsTuple?: []; params?: {} }
     'robots': { paramsTuple?: []; params?: {} }
     'sitemap': { paramsTuple?: []; params?: {} }
-    'new_account.create': { paramsTuple?: []; params?: {} }
-    'session.create': { paramsTuple?: []; params?: {} }
-    'password.forgot': { paramsTuple?: []; params?: {} }
-    'password.reset': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
-    'google.redirect': { paramsTuple?: []; params?: {} }
-    'google.callback': { paramsTuple?: []; params?: {} }
-    'verification.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
-    'verification.notice': { paramsTuple?: []; params?: {} }
-    'account.show': { paramsTuple?: []; params?: {} }
-    'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
-    'households.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'invitations.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
-    'cooking.join': { paramsTuple?: []; params?: {} }
-    'cooking.demo': { paramsTuple?: []; params?: {} }
-    'cooking.show': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
-    'cooking.state': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
-  }
-  HEAD: {
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -138,19 +109,7 @@ export type ScannedRoutes = {
     'recipes.create': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
-    'mcp.protected_resource': { paramsTuple?: []; params?: {} }
-    'mcp.protected_resource.root': { paramsTuple?: []; params?: {} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
-    'home': { paramsTuple?: []; params?: {} }
-    'features.recipes': { paramsTuple?: []; params?: {} }
-    'features.expiry': { paramsTuple?: []; params?: {} }
-    'features.shopping': { paramsTuple?: []; params?: {} }
-    'features.assistant': { paramsTuple?: []; params?: {} }
-    'up': { paramsTuple?: []; params?: {} }
-    'health': { paramsTuple?: []; params?: {} }
-    'legal.show': { paramsTuple?: []; params?: {} }
-    'robots': { paramsTuple?: []; params?: {} }
-    'sitemap': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'password.forgot': { paramsTuple?: []; params?: {} }
@@ -167,6 +126,47 @@ export type ScannedRoutes = {
     'cooking.demo': { paramsTuple?: []; params?: {} }
     'cooking.show': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
     'cooking.state': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
+    'mcp': { paramsTuple?: []; params?: {} }
+    'mcp.protected_resource': { paramsTuple?: []; params?: {} }
+    'mcp.protected_resource.root': { paramsTuple?: []; params?: {} }
+  }
+  HEAD: {
+    'home': { paramsTuple?: []; params?: {} }
+    'features.recipes': { paramsTuple?: []; params?: {} }
+    'features.expiry': { paramsTuple?: []; params?: {} }
+    'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.assistant': { paramsTuple?: []; params?: {} }
+    'up': { paramsTuple?: []; params?: {} }
+    'health': { paramsTuple?: []; params?: {} }
+    'legal.show': { paramsTuple?: []; params?: {} }
+    'robots': { paramsTuple?: []; params?: {} }
+    'sitemap': { paramsTuple?: []; params?: {} }
+    'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'recipes.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'recipes.create': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'recipes.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
+    'new_account.create': { paramsTuple?: []; params?: {} }
+    'session.create': { paramsTuple?: []; params?: {} }
+    'password.forgot': { paramsTuple?: []; params?: {} }
+    'password.reset': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'google.redirect': { paramsTuple?: []; params?: {} }
+    'google.callback': { paramsTuple?: []; params?: {} }
+    'verification.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'verification.notice': { paramsTuple?: []; params?: {} }
+    'account.show': { paramsTuple?: []; params?: {} }
+    'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
+    'households.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'invitations.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'cooking.join': { paramsTuple?: []; params?: {} }
+    'cooking.demo': { paramsTuple?: []; params?: {} }
+    'cooking.show': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
+    'cooking.state': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
+    'mcp.protected_resource': { paramsTuple?: []; params?: {} }
+    'mcp.protected_resource.root': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'inventory.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -180,7 +180,6 @@ export type ScannedRoutes = {
     'account.push_devices.store': { paramsTuple?: []; params?: {} }
     'account.push_devices.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'notifications.unsubscribe': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
-    'mcp': { paramsTuple?: []; params?: {} }
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'new_account.store': { paramsTuple?: []; params?: {} }
@@ -199,6 +198,7 @@ export type ScannedRoutes = {
     'cooking.start': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'cooking.demo.store': { paramsTuple?: []; params?: {} }
     'cooking.join.store': { paramsTuple?: []; params?: {} }
+    'mcp': { paramsTuple?: []; params?: {} }
   }
   PATCH: {
     'inventory.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
@@ -212,13 +212,13 @@ export type ScannedRoutes = {
     'shopping.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'account.push_devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'mcp': { paramsTuple?: []; params?: {} }
     'account.destroy': { paramsTuple?: []; params?: {} }
     'account.oauth_connections.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'households.invitations.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'households.members.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'households.membership.destroy': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'account.invitations.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'mcp': { paramsTuple?: []; params?: {} }
   }
   PUT: {
     'expiry_warnings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }

@@ -1,6 +1,6 @@
 import { errors as vineErrors, type VineValidator } from '@vinejs/vine';
 import { shoppingErrorMessages } from '#app/inventory/error_messages';
-import { invalidRecipeMessage, recipeErrorMessages } from '#app/recipes/error_messages';
+import { recipeErrorMessages, recipeRefusal } from '#app/recipes/error_messages';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { MemberHousehold } from '#households/queries/member_households_query';
 import type { InvalidRecipeError } from '#recipes/domain/recipe';
@@ -151,7 +151,7 @@ export class McpToolbox {
 			| InvalidRecipeError,
 	): CallToolResult {
 		if (error.type === 'invalid_recipe') {
-			return this.#error(invalidRecipeMessage(error));
+			return this.#error(recipeRefusal(error));
 		}
 
 		const message = { ...shoppingErrorMessages, ...recipeErrorMessages }[error.type];

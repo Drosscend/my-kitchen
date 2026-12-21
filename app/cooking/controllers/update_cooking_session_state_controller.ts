@@ -1,35 +1,20 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { cookingErrorMessages } from '#app/cooking/error_messages';
 import CookingSessionTransformer from '#app/cooking/transformers/cooking_session_transformer';
 import { UpdateCookingSession } from '#cooking/actions/update_cooking_session';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * The six digit code is the only credential: whoever holds it drives
- * the steps and the timers, which is the point of sharing it.
- */
 @inject()
 export default class UpdateCookingSessionStateController {
-	static readonly validator = vine.create({
-		currentStepIndex: vine.number().withoutDecimals().optional(),
-		activeTimers: vine
-			.record(
-				vine.object({
-					total: vine.number().min(0),
-					startedAt: vine.number(),
-					pausedRemaining: vine.number().min(0).optional(),
-				}),
-			)
-			.optional(),
-		closed: vine.boolean().optional(),
-	});
+	static readonly validator = UpdateCookingSession.validator;
 
 	constructor(private readonly updateCookingSession: UpdateCookingSession) {}
 
 	async execute({ request, params, response }: HttpContext) {
-		const update = await request.validateUsing(UpdateCookingSessionStateController.validator);
-		const result = await this.updateCookingSession.execute({ code: params.code, update });
+		const result = await this.updateCookingSession.execute({
+			...request.only(['currentStepIndex', 'activeTimers', 'closed']),
+			code: params.code,
+		});
 
 		if (!result.ok) {
 			return response.notFound({ error: cookingErrorMessages.session_not_found });

@@ -426,12 +426,19 @@ test.group('MCP', (group) => {
 			},
 		});
 
+		const incomplete = await rpc(client, token, 'tools/call', {
+			name: 'add_recipe',
+			arguments: { recipe: { title: 'Pain', steps: [{ id: '', content: 'Cuire' }] } },
+		});
+
 		const unknown = await rpc(client, token, 'tools/call', {
 			name: 'update_recipe',
 			arguments: { id: 'nope', recipe: BREAD },
 		});
 
 		assert.equal(errorText(duplicate), 'Recette invalide : deux ingrédients ou deux étapes portent le même id');
+		assert.include(errorText(incomplete), 'recipe.ingredients : ');
+		assert.include(errorText(incomplete), 'recipe.steps.0.id : ');
 		assert.equal(errorText(unknown), 'Recette introuvable');
 		const adaRecipes = await storedRecipes(ada);
 		assert.lengthOf(adaRecipes, 0);

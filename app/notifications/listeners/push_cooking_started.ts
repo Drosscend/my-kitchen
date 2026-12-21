@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { NotifyDevices } from '#notifications/actions/notify_devices';
 import { NotifyHouseholdCooking } from '#notifications/actions/notify_household_cooking';
-import type { CookingStarted } from '#cooking/cooking_started';
+import type { CookingStarted } from '#cooking/events/cooking_started';
 
 @inject()
 export default class PushCookingStarted {
@@ -10,19 +10,19 @@ export default class PushCookingStarted {
 		private readonly household: NotifyHouseholdCooking,
 	) {}
 
-	async handle(started: CookingStarted) {
+	async handle({ user, session }: CookingStarted) {
 		await Promise.all([
 			this.devices.execute({
-				userId: started.user.getIdentifier(),
+				userId: user.getIdentifier(),
 				alert: 'cooking',
-				exceptEndpoint: started.device,
+				exceptEndpoint: session.device,
 				message: {
-					title: started.recipeTitle,
+					title: session.recipeTitle,
 					body: 'Recette lancée sur un autre appareil. Touche pour la suivre ici.',
-					url: `/cook/${started.code}`,
+					url: `/cook/${session.code}`,
 				},
 			}),
-			this.household.execute(started),
+			this.household.execute({ user, ...session }),
 		]);
 	}
 }

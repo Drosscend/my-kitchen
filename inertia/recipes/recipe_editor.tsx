@@ -112,7 +112,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 				? { route: 'recipes.update', routeParams: { household: household.id, id: recipe.id } }
 				: { route: 'recipes.store', routeParams: { household: household.id } },
 			{
-				data: payload,
+				data: { recipe: payload },
 				preserveState: true,
 				onStart: () => {
 					setProcessing(true);
@@ -129,11 +129,11 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 
 	/**
 	 * Names the part of the recipe a refused field such as
-	 * `steps.1.content` belongs to. Blank steps are not sent, so a step
+	 * `recipe.steps.1.content` belongs to. Blank steps are not sent, so a step
 	 * is found back by its ref.
 	 */
 	function refusedPart(field: string) {
-		const [section, index] = field.split('.');
+		const [, section, index] = field.split('.');
 
 		if (section === 'steps') {
 			const ref = payload.steps[Number(index)]?.ref;
@@ -200,7 +200,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 						<input
 							aria-label="Description"
 							placeholder="Description"
-							maxLength={1000}
+							maxLength={20_000}
 							value={draft.description}
 							onChange={(event) => change({ description: event.target.value })}
 							className="mt-2 w-full border-b border-dashed border-input bg-transparent pb-1 text-lg text-muted-foreground outline-none placeholder:text-muted-foreground/70 focus:border-solid focus:border-primary"

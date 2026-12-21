@@ -3,6 +3,10 @@ import { TransactionManager } from '#shared/services/transaction_manager';
 import type { CookingSession, CookingSessionState } from '#cooking/domain/cooking_session';
 import type { RecipeView } from '#recipes/queries/recipe_query';
 
+/**
+ * It takes no actor on purpose: the code is the only credential, for a phone
+ * without an account.
+ */
 @inject()
 export class CookingSessionQuery {
 	constructor(private readonly transactions: TransactionManager) {}

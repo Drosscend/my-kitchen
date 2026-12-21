@@ -1,6 +1,5 @@
 import { inject } from '@adonisjs/core';
 import { createId } from '@paralleldrive/cuid2';
-import { jsonArrayFrom } from 'kysely/helpers/postgres';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { Recipe } from '#recipes/domain/recipe';
 import { RecipeIdentifier } from '#recipes/domain/recipe_identifier';
@@ -56,61 +55,65 @@ export class RecipeRepository {
 		await this.#insertContent(recipe);
 	}
 
-	async findInHousehold(householdId: HouseholdIdentifier, id: string) {
-		const record = await this.transactions
-			.currentDatabase()
+	/**
+	 * Reads a recipe and holds it until the end of the transaction, so it is
+	 * still there when its new content is written.
+	 */
+	async lock(householdId: HouseholdIdentifier, id: string) {
+		const database = this.transactions.currentDatabase();
+
+		const record = await database
 			.selectFrom('recipes')
-			.select((eb) => [
-				'id',
-				'household_id',
-				'title',
-				'description',
-				'base_servings',
-				'notes',
-				'created_at',
-				'updated_at',
-				jsonArrayFrom(
-					eb
-						.selectFrom('recipe_ingredients')
-						.select(['ref', 'name', 'amount', 'unit'])
-						.whereRef('recipe_ingredients.recipe_id', '=', 'recipes.id')
-						.orderBy('position'),
-				).as('ingredients'),
-				jsonArrayFrom(
-					eb
-						.selectFrom('recipe_steps')
-						.select(['ref', 'title', 'content', 'timer_seconds as timerSeconds'])
-						.whereRef('recipe_steps.recipe_id', '=', 'recipes.id')
-						.orderBy('position'),
-				).as('steps'),
-			])
+			.selectAll()
 			.where('household_id', '=', householdId.toString())
 			.where('id', '=', id)
+			.forNoKeyUpdate()
 			.executeTakeFirst();
 
-		return record
-			? Recipe.create({
-					id: RecipeIdentifier.fromString(record.id),
-					householdId: HouseholdIdentifier.fromString(record.household_id),
-					title: record.title,
-					description: record.description,
-					baseServings: record.base_servings,
-					notes: record.notes,
-					ingredients: record.ingredients,
-					steps: record.steps,
-					createdAt: record.created_at,
-					updatedAt: record.updated_at,
-				})
-			: null;
+		if (!record) {
+			return null;
+		}
+
+		const ingredients = await database
+			.selectFrom('recipe_ingredients')
+			.select(['ref', 'name', 'amount', 'unit'])
+			.where('recipe_id', '=', id)
+			.orderBy('position')
+			.execute();
+
+		const steps = await database
+			.selectFrom('recipe_steps')
+			.select(['ref', 'title', 'content', 'timer_seconds as timerSeconds'])
+			.where('recipe_id', '=', id)
+			.orderBy('position')
+			.execute();
+
+		return Recipe.create({
+			id: RecipeIdentifier.fromString(record.id),
+			householdId: HouseholdIdentifier.fromString(record.household_id),
+			title: record.title,
+			description: record.description,
+			baseServings: record.base_servings,
+			notes: record.notes,
+			ingredients,
+			steps,
+			createdAt: record.created_at,
+			updatedAt: record.updated_at,
+		});
 	}
 
-	async delete(recipe: Recipe) {
-		await this.transactions
+	/**
+	 * Returns whether the household had it.
+	 */
+	async delete(householdId: HouseholdIdentifier, id: string) {
+		const result = await this.transactions
 			.currentDatabase()
 			.deleteFrom('recipes')
-			.where('id', '=', recipe.id)
-			.where('household_id', '=', recipe.householdId.toString())
-			.execute();
+			.where('id', '=', id)
+			.where('household_id', '=', householdId.toString())
+			.executeTakeFirst();
+
+		return result.numDeletedRows > 0n;
 	}
 
 	async #insertContent(recipe: Recipe) {

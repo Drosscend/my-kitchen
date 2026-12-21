@@ -1,20 +1,19 @@
 import { inject } from '@adonisjs/core';
-import { invalidRecipeMessage, recipeErrorMessages } from '#app/recipes/error_messages';
-import { recipeValidator } from '#app/recipes/validators';
+import { recipeRefusal } from '#app/recipes/error_messages';
 import { UpdateRecipe } from '#recipes/actions/update_recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class UpdateRecipeController {
+	static readonly validator = UpdateRecipe.validator;
+
 	constructor(private readonly updateRecipe: UpdateRecipe) {}
 
-	async execute({ request, response, session, params, householdId }: HttpContext) {
-		const content = await request.validateUsing(recipeValidator);
-
-		const result = await this.updateRecipe.execute({
-			householdId,
+	async execute({ request, response, session, params, auth, householdId }: HttpContext) {
+		const result = await this.updateRecipe.execute(auth.getUserOrFail(), {
+			...request.only(['recipe']),
+			householdId: householdId.toString(),
 			id: params.id,
-			content,
 		});
 
 		if (result.ok) {
@@ -23,14 +22,10 @@ export default class UpdateRecipeController {
 			return response.redirect().toRoute('recipes.show', { household: params.household, id: params.id });
 		}
 
-		if (result.error.type === 'recipe_not_found') {
-			session.flash('error', recipeErrorMessages.recipe_not_found);
+		session.flash('error', recipeRefusal(result.error));
 
-			return response.redirect().toRoute('recipes.index', { household: params.household });
-		}
-
-		session.flash('error', invalidRecipeMessage(result.error));
-
-		return response.redirect().back();
+		return result.error.type === 'invalid_recipe'
+			? response.redirect().back()
+			: response.redirect().toRoute('recipes.index', { household: params.household });
 	}
 }

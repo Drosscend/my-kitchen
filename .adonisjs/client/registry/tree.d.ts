@@ -2,6 +2,20 @@
 import type { routes } from './index.ts'
 
 export interface ApiDefinition {
+  home: typeof routes['home']
+  features: {
+    recipes: typeof routes['features.recipes']
+    expiry: typeof routes['features.expiry']
+    shopping: typeof routes['features.shopping']
+    assistant: typeof routes['features.assistant']
+  }
+  up: typeof routes['up']
+  health: typeof routes['health']
+  legal: {
+    show: typeof routes['legal.show']
+  }
+  robots: typeof routes['robots']
+  sitemap: typeof routes['sitemap']
   inventory: {
     index: typeof routes['inventory.index']
     store: typeof routes['inventory.store']
@@ -74,11 +88,6 @@ export interface ApiDefinition {
   notifications: {
     unsubscribe: typeof routes['notifications.unsubscribe']
   }
-  mcp: typeof routes['mcp'] & {
-    protectedResource: typeof routes['mcp.protected_resource'] & {
-      root: typeof routes['mcp.protected_resource.root']
-    }
-  }
   oauth: {
     authorization: {
       show: typeof routes['oauth.authorization.show']
@@ -86,20 +95,6 @@ export interface ApiDefinition {
       deny: typeof routes['oauth.authorization.deny']
     }
   }
-  home: typeof routes['home']
-  features: {
-    recipes: typeof routes['features.recipes']
-    expiry: typeof routes['features.expiry']
-    shopping: typeof routes['features.shopping']
-    assistant: typeof routes['features.assistant']
-  }
-  up: typeof routes['up']
-  health: typeof routes['health']
-  legal: {
-    show: typeof routes['legal.show']
-  }
-  robots: typeof routes['robots']
-  sitemap: typeof routes['sitemap']
   newAccount: {
     create: typeof routes['new_account.create']
     store: typeof routes['new_account.store']
@@ -157,6 +152,11 @@ export interface ApiDefinition {
     show: typeof routes['cooking.show']
     state: typeof routes['cooking.state'] & {
       update: typeof routes['cooking.state.update']
+    }
+  }
+  mcp: typeof routes['mcp'] & {
+    protectedResource: typeof routes['mcp.protected_resource'] & {
+      root: typeof routes['mcp.protected_resource.root']
     }
   }
 }

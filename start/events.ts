@@ -1,9 +1,8 @@
 import emitter from '@adonisjs/core/services/emitter';
+import { CookingStarted } from '#cooking/events/cooking_started';
 import { AccountAlert } from '#identity/events/account_alert';
 import { AccountCreated } from '#identity/events/account_created';
 import { AccountDeleted } from '#identity/events/account_deleted';
-
-const PushCookingStarted = () => import('#app/notifications/listeners/push_cooking_started');
 
 emitter.listen(AccountCreated, [() => import('#households/listeners/create_own_household_on_account_created')]);
 
@@ -11,4 +10,4 @@ emitter.listen(AccountDeleted, [() => import('#households/listeners/leave_househ
 
 emitter.listen(AccountAlert, [() => import('#app/notifications/listeners/push_account_alert')]);
 
-emitter.on('cooking:started', [PushCookingStarted, 'handle']);
+emitter.listen(CookingStarted, [() => import('#app/notifications/listeners/push_cooking_started')]);

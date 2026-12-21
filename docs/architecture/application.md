@@ -25,11 +25,11 @@ A route on the content of a household lives under `/households/:household`. Afte
 
 The route of the MCP endpoint checks the access token, loads its owner as `ctx.tokenOwner`, counts the request against the limit of its account, and only then reads the body. `McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`: it finds the household among those of the owner, turns a `Result` error into its French message, and logs an unexpected failure, of which the assistant only reads a generic message.
 
-An operation validates its arguments itself, so its tool advertises the JSON Schema of the validator, with `household` in place of `householdId`, and passes them on untouched. The tools of the recipes still use zod.
+An operation validates its arguments itself, so its tool advertises the JSON Schema of the validator, with `household` in place of `householdId`, and passes them on untouched.
 
 ## Events and mails
 
-An operation announces what a capability above its own reacts to with an event dispatched inside its transaction. The emitter awaits the listener, so its writes join the transaction. `AccountAlert` is dispatched after the commit instead: its listener only calls the push services, which must not hold a transaction. `cooking:started` is still a named event. The listeners of these two live in `app/notifications`.
+An operation announces what a capability above its own reacts to with an event dispatched inside its transaction. The emitter awaits the listener, so its writes join the transaction. `AccountAlert` and `CookingStarted` are dispatched after the commit instead: their listeners only call the push services, which must not hold a transaction. They live in `app/notifications`.
 
 `mail.sendLater` stores the mail in the queue, where the worker of the web process sends it ([ADR 0017](../adr/0017-queue-the-mails-in-postgres.md)).
 

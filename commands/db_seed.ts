@@ -104,11 +104,11 @@ export default class DbSeed extends BaseCommand {
 			throw new Error('Invalid seed shopping list');
 		}
 
-		for (const [index, content] of SEED_RECIPES.entries()) {
-			const added = await addRecipe.execute({ householdId, content });
+		for (const [index, recipe] of SEED_RECIPES.entries()) {
+			const added = await addRecipe.execute(user, { householdId: householdId.toString(), recipe });
 
 			if (!added.ok) {
-				throw new Error(`Invalid seed recipe ${content.title}`);
+				throw new Error(`Invalid seed recipe ${recipe.title}`);
 			}
 
 			const createdAt = subDays(new Date(), index * 5);
