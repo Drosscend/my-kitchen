@@ -21,7 +21,8 @@ yarn-error.log
 .fleet
 .idea
 .vscode
-.claude
+.claude/*
+!.claude/rules
 .mcp.json
 
 # Platform specific
