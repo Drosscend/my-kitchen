@@ -170,7 +170,7 @@ test.group('Household operations', (group) => {
 		const household = await ownHousehold(ada);
 		const householdId = household.toString();
 		const deleteAccount = await app.container.make(DeleteAccount);
-		await deleteAccount.execute({ user: ada, password: TEST_PASSWORD });
+		await deleteAccount.execute(ada, { password: TEST_PASSWORD });
 		const leaveHousehold = await app.container.make(LeaveHousehold);
 
 		await overlap(
@@ -190,8 +190,8 @@ test.group('Household operations', (group) => {
 		const deleteAccount = await app.container.make(DeleteAccount);
 
 		await overlap(
-			() => deleteAccount.execute({ user: ada, password: TEST_PASSWORD }),
-			() => deleteAccount.execute({ user: bob, password: TEST_PASSWORD }),
+			() => deleteAccount.execute(ada, { password: TEST_PASSWORD }),
+			() => deleteAccount.execute(bob, { password: TEST_PASSWORD }),
 		);
 
 		const after = await storedHouseholds();

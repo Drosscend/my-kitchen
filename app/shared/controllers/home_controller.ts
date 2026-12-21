@@ -1,5 +1,5 @@
-import { mcpResourceUrl } from '#app/oauth/provider';
 import { seo } from '#app/shared/seo';
+import { mcpResourceUrl } from '#config/mcp';
 import type { HttpContext } from '@adonisjs/core/http';
 
 /**

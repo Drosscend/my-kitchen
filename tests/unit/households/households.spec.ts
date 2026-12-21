@@ -33,7 +33,7 @@ function storedHouseholds() {
 
 async function deleteAccount(user: User) {
 	const deleteAccountAction = await app.container.make(DeleteAccount);
-	await deleteAccountAction.execute({ user, password: TEST_PASSWORD });
+	await deleteAccountAction.execute(user, { password: TEST_PASSWORD });
 }
 
 test.group('Households', (group) => {
@@ -75,7 +75,7 @@ test.group('Households', (group) => {
 			name: 'Ada',
 			email: 'ADA@example.com',
 			password: TEST_PASSWORD,
-			isEmailVerified: true,
+			passwordConfirmation: TEST_PASSWORD,
 		});
 
 		assert.deepEqual(taken, { ok: false, error: { type: 'email_already_taken' } });

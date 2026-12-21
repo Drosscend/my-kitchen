@@ -1,18 +1,13 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { OAuthModelRepository } from '#identity/repositories/oauth_model_repository';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
-
-export interface RevokeOAuthConnectionParams {
-	userId: UserIdentifier;
-	id: string;
-}
+import type { User } from '#identity/domain/user';
+import type { InferInput } from '@vinejs/vine/types';
 
 export interface OAuthConnectionNotFoundError {
 	type: 'oauth_connection_not_found';
 }
-
-export type RevokeOAuthConnectionResult = Result<void, OAuthConnectionNotFoundError>;
 
 /**
  * Deletes the grant with its codes and tokens: the assistant has to go
@@ -20,11 +15,19 @@ export type RevokeOAuthConnectionResult = Result<void, OAuthConnectionNotFoundEr
  */
 @inject()
 export class RevokeOAuthConnection {
+	static readonly validator = vine.create({
+		connectionId: vine.string(),
+	});
+
 	constructor(private readonly models: OAuthModelRepository) {}
 
-	async execute(params: RevokeOAuthConnectionParams): Promise<RevokeOAuthConnectionResult> {
-		const deleted = await this.models.deleteGrant(params.userId, params.id);
+	async execute(
+		actor: User,
+		input: InferInput<typeof RevokeOAuthConnection.validator>,
+	): Promise<Result<void, OAuthConnectionNotFoundError>> {
+		const { connectionId } = await RevokeOAuthConnection.validator.validate(input);
+		const isDeleted = await this.models.deleteGrant(actor.getIdentifier(), connectionId);
 
-		return deleted ? ok(undefined) : err({ type: 'oauth_connection_not_found' });
+		return isDeleted ? ok(undefined) : err({ type: 'oauth_connection_not_found' });
 	}
 }

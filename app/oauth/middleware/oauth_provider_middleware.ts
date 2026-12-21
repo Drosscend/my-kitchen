@@ -1,5 +1,6 @@
 import limiter from '@adonisjs/limiter/services/main';
 import { OAUTH_DISCOVERY_PATHS, OAUTH_PREFIX, oauthProvider } from '#app/oauth/provider';
+import { networkOf } from '#start/limiter';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { NextFn } from '@adonisjs/core/types/http';
 
@@ -17,6 +18,13 @@ const INTERACTION_PREFIX = `${OAUTH_PREFIX}/interaction/`;
  */
 const REGISTRATION_PATH = `${OAUTH_PREFIX}/register`;
 const registrationLimiter = limiter.use({ requests: 30, duration: '1 hour' });
+
+/**
+ * oidc-provider matches its routes in any case, with or without a trailing slash.
+ */
+function isRegistration(path: string) {
+	return path.toLowerCase().replace(/\/$/u, '') === REGISTRATION_PATH;
+}
 
 function servedByProvider(path: string) {
 	return (
@@ -36,8 +44,8 @@ export default class OAuthProviderMiddleware {
 			return next();
 		}
 
-		if (request.method() === 'POST' && request.url() === REGISTRATION_PATH) {
-			await registrationLimiter.consume(`oauth_register_${request.ip()}`);
+		if (request.method() === 'POST' && isRegistration(request.url())) {
+			await registrationLimiter.consume(`oauth_register_${networkOf(request.ip())}`);
 		}
 
 		await handleOAuthRequest(request.request, response.response);

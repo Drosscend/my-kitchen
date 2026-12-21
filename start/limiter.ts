@@ -1,14 +1,48 @@
+import { createHash } from 'node:crypto';
+import { isIPv6 } from 'node:net';
 import { errors } from '@adonisjs/limiter';
 import limiter from '@adonisjs/limiter/services/main';
+import vine from '@vinejs/vine';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { NextFn } from '@adonisjs/core/types/http';
 
-export const loginThrottle = limiter.define('login', ({ request }) => {
-	return limiter.allowRequests(10).every('1 minute').usingKey(`login_${request.ip()}`);
+/**
+ * Trying many accounts or links from one address is stopped there, with room for the homes behind a single address.
+ */
+export const guestThrottle = limiter.define('guest', ({ request }) => {
+	return limiter
+		.allowRequests(100)
+		.every('15 minutes')
+		.usingKey(`guest_${networkOf(request.ip())}`);
+});
+
+/**
+ * Counted per account and per address: across addresses, anyone could lock another person out. The key holds a digest,
+ * as the e-mail is not validated yet and may be of any size.
+ */
+export const accountThrottle = limiter.define('account', ({ request }) => {
+	const email = request.input('email');
+	const account = vine.helpers.isString(email) ? email.trim().toLowerCase() : '';
+	const digest = createHash('sha256').update(account).digest('base64url');
+
+	return limiter
+		.allowRequests(10)
+		.every('15 minutes')
+		.usingKey(`account_${networkOf(request.ip())}_${digest}`);
+});
+
+/**
+ * A session left open must not serve to guess the password behind it.
+ */
+export const passwordThrottle = limiter.define('password', ({ auth }) => {
+	return limiter.allowRequests(10).every('15 minutes').usingKey(`password_${auth.getUserOrFail().id}`);
 });
 
 export const signupThrottle = limiter.define('signup', ({ request }) => {
-	return limiter.allowRequests(5).every('1 hour').usingKey(`signup_${request.ip()}`);
+	return limiter
+		.allowRequests(5)
+		.every('1 hour')
+		.usingKey(`signup_${networkOf(request.ip())}`);
 });
 
 /**
@@ -16,7 +50,10 @@ export const signupThrottle = limiter.define('signup', ({ request }) => {
  * mail on demand.
  */
 export const mailThrottle = limiter.define('mail', ({ request }) => {
-	return limiter.allowRequests(3).every('1 hour').usingKey(`mail_${request.ip()}`);
+	return limiter
+		.allowRequests(3)
+		.every('1 hour')
+		.usingKey(`mail_${networkOf(request.ip())}`);
 });
 
 /**
@@ -34,7 +71,10 @@ export const invitationThrottle = limiter.define('invitation', ({ auth, request 
  * A six digit code is guessable: joining gets its own budget per address.
  */
 export const joinThrottle = limiter.define('join', ({ request }) => {
-	return limiter.allowRequests(20).every('1 minute').usingKey(`join_${request.ip()}`);
+	return limiter
+		.allowRequests(20)
+		.every('1 minute')
+		.usingKey(`join_${networkOf(request.ip())}`);
 });
 
 export const mcpThrottle = limiter.define('mcp', ({ tokenOwner }) => {
@@ -45,7 +85,10 @@ export const mcpThrottle = limiter.define('mcp', ({ tokenOwner }) => {
  * Every share of the home page demo stores a session.
  */
 export const demoThrottle = limiter.define('demo', ({ request }) => {
-	return limiter.allowRequests(10).every('1 hour').usingKey(`demo_${request.ip()}`);
+	return limiter
+		.allowRequests(10)
+		.every('1 hour')
+		.usingKey(`demo_${networkOf(request.ip())}`);
 });
 
 /**
@@ -54,7 +97,7 @@ export const demoThrottle = limiter.define('demo', ({ request }) => {
  */
 export async function sessionGuessThrottle({ request, response }: HttpContext, next: NextFn) {
 	const misses = limiter.use({ requests: 20, duration: '1 minute' });
-	const key = `session_guess_${request.ip()}`;
+	const key = `session_guess_${networkOf(request.ip())}`;
 	const usage = await misses.get(key);
 
 	if (usage?.remaining === 0) {
@@ -66,4 +109,19 @@ export async function sessionGuessThrottle({ request, response }: HttpContext, n
 	if (response.getStatus() === 404) {
 		await misses.increment(key);
 	}
+}
+
+/**
+ * A connection in IPv6 usually holds a whole /64 block, and may change address within it for each request. An IPv4
+ * address written in IPv6 stays whole, as all of them share one block.
+ */
+export function networkOf(address: string) {
+	if (!isIPv6(address) || address.includes('.')) {
+		return address;
+	}
+
+	const [start, end] = address.split('::').map((part) => part.split(':'));
+	const groups = end ? [...start, ...Array<string>(8 - start.length - end.length).fill('0'), ...end] : start;
+
+	return groups.slice(0, 4).join(':');
 }

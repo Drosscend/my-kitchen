@@ -87,8 +87,7 @@ Tools: `list_ingredients`, `add_ingredient`, `update_ingredient`, `add_ingredien
 
 ## Documentation
 
-- [Agent instructions](AGENTS.md): repository-wide rules and verification commands.
+- [Agent instructions](AGENTS.md): repository-wide rules and verification commands, completed by the rules of each folder in [.claude/rules](.claude/rules).
 - [Domain glossary](CONTEXT.md): canonical language of the capabilities.
-- [Application architecture](docs/architecture/application.md): controllers, Actions, Queries, persistence and Results.
-- [Code quality](docs/code-quality.md): comments, names, duplication and where logic goes.
+- [Application architecture](docs/architecture/application.md): the layers and the way of a request.
 - [Decision records](docs/adr): the choices behind the structure.

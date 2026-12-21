@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress, type InvalidEmailAddressError } from '#identity/domain/email_address';
 import { guessFirstName, validateFirstName, type User } from '#identity/domain/user';
@@ -6,16 +7,7 @@ import { UserIdentifier } from '#identity/domain/user_identifier';
 import { AccountCreated } from '#identity/events/account_created';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
-
-/**
- * The profile Google returns once the user consented.
- */
-export interface SignInWithGoogleParams {
-	googleId: string;
-	email: string;
-	isEmailVerified: boolean;
-	name: string | null;
-}
+import type { InferInput } from '@vinejs/vine/types';
 
 export interface GoogleEmailUnverifiedError {
 	type: 'google_email_unverified';
@@ -35,7 +27,7 @@ export type SignInWithGoogleError =
 	| InvalidEmailAddressError
 	| EmailAlreadyTakenError;
 
-export type SignInWithGoogleResult = Result<{ user: User; isNewAccount: boolean }, SignInWithGoogleError>;
+type SignInWithGoogleResult = Result<{ user: User; isNewAccount: boolean }, SignInWithGoogleError>;
 
 /**
  * Finds the account of a Google user by its Google subject, else links
@@ -45,40 +37,52 @@ export type SignInWithGoogleResult = Result<{ user: User; isNewAccount: boolean 
  */
 @inject()
 export class SignInWithGoogle {
+	/**
+	 * The profile Google returns once the user consented.
+	 */
+	static readonly validator = vine.create({
+		googleId: vine.string(),
+		email: vine.string(),
+		isEmailVerified: vine.boolean({ strict: true }),
+		name: vine.string().nullable(),
+	});
+
 	constructor(
 		private readonly users: UserRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: SignInWithGoogleParams): Promise<SignInWithGoogleResult> {
-		const linked = await this.users.findUserByGoogleId(params.googleId);
+	async execute(input: InferInput<typeof SignInWithGoogle.validator>): Promise<SignInWithGoogleResult> {
+		const profile = await SignInWithGoogle.validator.validate(input);
 
-		if (linked) {
-			return ok({ user: linked, isNewAccount: false });
-		}
+		return this.transactions.run(async (): Promise<SignInWithGoogleResult> => {
+			const linked = await this.users.findUserByGoogleId(profile.googleId);
 
-		if (!params.isEmailVerified) {
-			return err({ type: 'google_email_unverified' });
-		}
+			if (linked) {
+				return ok({ user: linked, isNewAccount: false });
+			}
 
-		const email = EmailAddress.create(params.email);
+			if (!profile.isEmailVerified) {
+				return err({ type: 'google_email_unverified' });
+			}
 
-		if (!email.ok) {
-			return err(email.error);
-		}
+			const email = EmailAddress.create(profile.email);
 
-		const existing = await this.users.findUserByEmail(email.value);
+			if (!email.ok) {
+				return email;
+			}
 
-		if (!existing) {
-			const name = validateFirstName(params.name ?? '');
+			const existing = await this.users.lockUserByEmail(email.value);
 
-			return this.transactions.run(async () => {
+			if (!existing) {
+				const name = validateFirstName(profile.name ?? '');
+
 				const created = await this.users.createUser({
 					id: UserIdentifier.generate(),
 					name: name.ok ? name.value : guessFirstName(email.value),
 					email: email.value,
 					passwordHash: null,
-					googleId: params.googleId,
+					googleId: profile.googleId,
 					emailVerifiedAt: new Date(),
 				});
 
@@ -89,24 +93,24 @@ export class SignInWithGoogle {
 				await AccountCreated.dispatch(created.value);
 
 				return ok({ user: created.value, isNewAccount: true });
+			}
+
+			if (!existing.isEmailVerified) {
+				return err({ type: 'account_email_unverified' });
+			}
+
+			/**
+			 * The account already belongs to another Google account, one that
+			 * used to carry this address.
+			 */
+			if (existing.googleId !== null) {
+				return err({ type: 'email_already_taken' });
+			}
+
+			return ok({
+				user: await this.users.linkGoogleAccount(existing.getIdentifier(), profile.googleId),
+				isNewAccount: false,
 			});
-		}
-
-		if (!existing.isEmailVerified) {
-			return err({ type: 'account_email_unverified' });
-		}
-
-		/**
-		 * The account already belongs to another Google account, one that
-		 * used to carry this address.
-		 */
-		if (existing.googleId !== null) {
-			return err({ type: 'email_already_taken' });
-		}
-
-		return ok({
-			user: await this.users.linkGoogleAccount(existing.getIdentifier(), params.googleId),
-			isNewAccount: false,
 		});
 	}
 }

@@ -1,37 +1,40 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { RequestEmailChange } from '#identity/actions/request_email_change';
 import { SendEmailVerification } from '#identity/actions/send_email_verification';
-import { EmailAddress } from '#identity/domain/email_address';
 import EmailChangeMail from '#identity/mails/email_change_mail';
 import EmailVerificationMail from '#identity/mails/email_verification_mail';
 import { db } from '#shared/services/db';
 import { queuedMessage } from '#tests/helpers/mail';
-import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
-import { createUser } from '#tests/helpers/users';
+import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
 import { addDays } from '#utils/dates';
 
 function storedTokens() {
 	return db.selectFrom('email_verification_tokens').select(['user_id', 'email', 'expires_at']).execute();
 }
 
-test.group('SendEmailVerification', (group) => {
+test.group('E-mail verification links', (group) => {
 	group.each.setup(async () => {
 		await resetState();
+		mail.fake();
 
 		return () => mail.restore();
 	});
 
-	test('issues a 24 hour token for the account address', async ({ assert }) => {
-		const mailer = mail.fake();
+	test('issues a 24 hour token for the account address, in place of the previous one', async ({ assert }) => {
 		const user = await createUser('ada@example.com', false);
+		const mailer = mail.fake();
 		const sendEmailVerification = await app.container.make(SendEmailVerification);
 
 		const before = new Date();
-		await sendEmailVerification.execute({ user });
+		const sent = await sendEmailVerification.execute(user);
 
-		const [token] = await storedTokens();
+		assert.isTrue(sent.ok);
+		const tokens = await storedTokens();
+		assert.lengthOf(tokens, 1);
+		const [token] = tokens;
 		assert.equal(token.user_id, user.id);
 		assert.equal(token.email, 'ada@example.com');
 		assert.isAtLeast(token.expires_at.getTime(), addDays(before, 1).getTime());
@@ -45,14 +48,23 @@ test.group('SendEmailVerification', (group) => {
 		assert.notInclude(String(message.nodeMailerMessage.html), '@!');
 	});
 
-	test('confirms another address when one is given', async ({ assert }) => {
+	test('sends nothing to an address already confirmed', async ({ assert }) => {
 		const mailer = mail.fake();
 		const user = await createUser('ada@example.com');
-		const email = valueOf(EmailAddress.create('new@example.com'));
-
 		const sendEmailVerification = await app.container.make(SendEmailVerification);
 
-		await sendEmailVerification.execute({ user, email });
+		const sent = await sendEmailVerification.execute(user);
+
+		assert.deepEqual(sent, { ok: false, error: { type: 'email_already_verified' } });
+		mailer.mails.assertNoneQueued();
+	});
+
+	test('confirms the new address of an account that changes it', async ({ assert }) => {
+		const mailer = mail.fake();
+		const user = await createUser('ada@example.com');
+		const requestEmailChange = await app.container.make(RequestEmailChange);
+
+		await requestEmailChange.execute(user, { email: 'new@example.com', password: TEST_PASSWORD });
 
 		const [token] = await storedTokens();
 		assert.equal(token.email, 'new@example.com');

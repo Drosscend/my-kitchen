@@ -1,25 +1,16 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { identityErrorMessages } from '#app/identity/error_messages';
-import { nameField } from '#app/identity/validators';
 import { UpdateProfile } from '#identity/actions/update_profile';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class UpdateProfileController {
-	static readonly validator = vine.create({
-		name: nameField,
-	});
+	static readonly validator = UpdateProfile.validator;
 
 	constructor(private readonly updateProfile: UpdateProfile) {}
 
 	async execute({ request, response, auth, session }: HttpContext) {
-		const params = await request.validateUsing(UpdateProfileController.validator);
-
-		const result = await this.updateProfile.execute({
-			user: auth.getUserOrFail(),
-			name: params.name,
-		});
+		const result = await this.updateProfile.execute(auth.getUserOrFail(), request.only(['name']));
 
 		if (!result.ok) {
 			session.flashInputErrors({ name: identityErrorMessages[result.error.type] });

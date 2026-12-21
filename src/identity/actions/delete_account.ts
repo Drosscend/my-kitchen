@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress } from '#identity/domain/email_address';
 import { verifyPassword, type InvalidCredentialsError } from '#identity/domain/password';
@@ -6,24 +7,13 @@ import { AccountDeleted } from '#identity/events/account_deleted';
 import { UserRepository } from '#identity/repositories/user_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
-
-/**
- * An account with a password confirms with it. An account created through
- * Google has none, so its owner types the account address instead.
- */
-export interface DeleteAccountParams {
-	user: User;
-	password?: string;
-	email?: string;
-}
+import type { Infer, InferInput } from '@vinejs/vine/types';
 
 export interface EmailMismatchError {
 	type: 'email_mismatch';
 }
 
-export type DeleteAccountError = InvalidCredentialsError | EmailMismatchError;
-
-export type DeleteAccountResult = Result<void, DeleteAccountError>;
+type DeleteAccountResult = Result<void, InvalidCredentialsError | EmailMismatchError>;
 
 /**
  * What the account owns alone hangs off the users row through cascading
@@ -31,33 +21,51 @@ export type DeleteAccountResult = Result<void, DeleteAccountError>;
  */
 @inject()
 export class DeleteAccount {
+	/**
+	 * An account with a password confirms with it. An account created
+	 * through Google has none, so its owner types the account address
+	 * instead.
+	 */
+	static readonly validator = vine.create({
+		password: vine.string().optional(),
+		email: vine.string().optional(),
+	});
+
 	constructor(
 		private readonly users: UserRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: DeleteAccountParams): Promise<DeleteAccountResult> {
-		const confirmation = await this.#confirm(params);
+	async execute(actor: User, input: InferInput<typeof DeleteAccount.validator>): Promise<DeleteAccountResult> {
+		const validated = await DeleteAccount.validator.validate(input);
 
-		if (!confirmation.ok) {
-			return err(confirmation.error);
-		}
+		return this.transactions.run(async (): Promise<DeleteAccountResult> => {
+			const user = await this.users.lockUserById(actor.getIdentifier());
 
-		await this.transactions.run(async () => {
-			await AccountDeleted.dispatch(params.user);
-			await this.users.deleteUser(params.user.getIdentifier());
+			if (!user) {
+				return ok(undefined);
+			}
+
+			const confirmation = await this.#confirm(user, validated);
+
+			if (!confirmation.ok) {
+				return confirmation;
+			}
+
+			await AccountDeleted.dispatch(user);
+			await this.users.deleteUser(user.getIdentifier());
+
+			return ok(undefined);
 		});
-
-		return ok(undefined);
 	}
 
-	async #confirm(params: DeleteAccountParams): Promise<Result<void, DeleteAccountError>> {
-		if (params.user.passwordHash !== null) {
-			return verifyPassword(params.user.passwordHash, params.password ?? '');
+	async #confirm(user: User, { password, email }: Infer<typeof DeleteAccount.validator>): Promise<DeleteAccountResult> {
+		if (user.passwordHash !== null) {
+			return verifyPassword(user.passwordHash, password ?? '');
 		}
 
-		const email = EmailAddress.create(params.email ?? '');
+		const typed = EmailAddress.create(email ?? '');
 
-		return email.ok && email.value.equals(params.user.emailAddress) ? ok(undefined) : err({ type: 'email_mismatch' });
+		return typed.ok && typed.value.equals(user.emailAddress) ? ok(undefined) : err({ type: 'email_mismatch' });
 	}
 }

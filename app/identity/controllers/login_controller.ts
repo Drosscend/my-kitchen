@@ -1,16 +1,11 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
-import { emailField, passwordField } from '#app/identity/validators';
 import { isGoogleSignInEnabled } from '#config/ally';
 import { VerifyUserCredentials } from '#identity/actions/verify_user_credentials';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class LoginController {
-	static readonly validator = vine.create({
-		email: emailField,
-		password: passwordField,
-	});
+	static readonly validator = VerifyUserCredentials.validator;
 
 	constructor(private readonly verifyUserCredentials: VerifyUserCredentials) {}
 
@@ -19,8 +14,7 @@ export default class LoginController {
 	}
 
 	async execute({ request, response, auth, session }: HttpContext) {
-		const params = await request.validateUsing(LoginController.validator);
-		const result = await this.verifyUserCredentials.execute(params);
+		const result = await this.verifyUserCredentials.execute(request.only(['email', 'password']));
 
 		if (!result.ok) {
 			session.flash('error', 'Identifiants incorrects');

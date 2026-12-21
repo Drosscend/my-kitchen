@@ -315,6 +315,19 @@ test.group('OAuth connections', (group) => {
 		tools.assertStatus(200);
 	});
 
+	test('refuses an access token issued while its connection was revoked', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+		const { clientId, tokens } = await authorize(client, user);
+
+		// A refresh under way at the revocation stores its tokens once the grant is gone.
+		await db.deleteFrom('oauth_models').where('kind', '=', 'Grant').execute();
+
+		const tools = await rpc(client, tokens.access_token, 'tools/list', {});
+		tools.assertStatus(401);
+		const refreshed = await refresh(client, clientId, tokens.refresh_token ?? '');
+		refreshed.assertStatus(400);
+	});
+
 	test('revokes every access with the account', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 		const { tokens } = await authorize(client, user);
@@ -329,17 +342,19 @@ test.group('OAuth connections', (group) => {
 test.group('OAuth registration', (group) => {
 	group.each.setup(() => resetState());
 
-	test('throttles dynamic client registration per address', async ({ client }) => {
+	test('throttles dynamic client registration per address, however its path is written', async ({ client }) => {
 		for (let attempt = 0; attempt < 30; attempt++) {
 			await registerClient(client);
 		}
 
-		const response = await client.post('/oauth/register').json({
-			client_name: 'Spam',
-			redirect_uris: [CLAUDE_CALLBACK],
-			token_endpoint_auth_method: 'none',
-		});
+		for (const path of ['/oauth/register', '/oauth/register/', '/oauth/REGISTER', '/oauth/Register/?again=1']) {
+			const response = await client.post(path).json({
+				client_name: 'Spam',
+				redirect_uris: [CLAUDE_CALLBACK],
+				token_endpoint_auth_method: 'none',
+			});
 
-		response.assertStatus(429);
+			response.assertStatus(429);
+		}
 	});
 });

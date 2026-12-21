@@ -1,77 +1,92 @@
 import { inject } from '@adonisjs/core';
 import hash from '@adonisjs/core/services/hash';
-import { err } from '#core/result';
-import { EmailAddress, type InvalidEmailAddressError } from '#identity/domain/email_address';
-import { validatePassword, type InvalidPasswordError } from '#identity/domain/password';
-import { validateFirstName, type InvalidFirstNameError } from '#identity/domain/user';
+import mail from '@adonisjs/mail/services/main';
+import vine from '@vinejs/vine';
+import { ok, type Result } from '#core/result';
+import { EmailAddress, MAX_EMAIL_LENGTH, type InvalidEmailAddressError } from '#identity/domain/email_address';
+import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '#identity/domain/password';
+import { MAX_NAME_LENGTH, validateFirstName, type InvalidFirstNameError, type User } from '#identity/domain/user';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { AccountCreated } from '#identity/events/account_created';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
+import { EmailVerificationLink } from '#identity/services/email_verification_link';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { Result } from '#core/result';
-import type { User } from '#identity/domain/user';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface RegisterUserParams {
-	name: string;
-	email: string;
-	password: string;
-	/**
-	 * Accounts created from the command line skip the e-mail confirmation.
-	 */
-	isEmailVerified: boolean;
-}
+export type RegisterUserError = EmailAlreadyTakenError | InvalidEmailAddressError | InvalidFirstNameError;
 
-export type RegisterUserError =
-	| EmailAlreadyTakenError
-	| InvalidEmailAddressError
-	| InvalidPasswordError
-	| InvalidFirstNameError;
-
-export type RegisterUserResult = Result<User, RegisterUserError>;
-
+/**
+ * Opens an account and mails the link that confirms its address. An
+ * account opened from the command line counts as confirmed.
+ */
 @inject()
 export class RegisterUser {
+	static readonly validator = vine.create({
+		name: vine.string().trim().maxLength(MAX_NAME_LENGTH),
+		email: vine.string().trim().email().maxLength(MAX_EMAIL_LENGTH),
+		password: vine
+			.string()
+			.minLength(PASSWORD_MIN_LENGTH)
+			.maxLength(PASSWORD_MAX_LENGTH)
+			.confirmed({ confirmationField: 'passwordConfirmation' }),
+		passwordConfirmation: vine.string(),
+	});
+
 	constructor(
 		private readonly users: UserRepository,
+		private readonly verificationLink: EmailVerificationLink,
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: RegisterUserParams): Promise<RegisterUserResult> {
-		const name = validateFirstName(params.name);
+	async execute(
+		input: InferInput<typeof RegisterUser.validator>,
+		{ isEmailVerified }: { isEmailVerified: boolean } = { isEmailVerified: false },
+	): Promise<Result<User, RegisterUserError>> {
+		const validated = await RegisterUser.validator.validate(input);
+		const name = validateFirstName(validated.name);
 
 		if (!name.ok) {
-			return err(name.error);
+			return name;
 		}
 
-		const email = EmailAddress.create(params.email);
+		const email = EmailAddress.create(validated.email);
 
 		if (!email.ok) {
-			return err(email.error);
+			return email;
 		}
 
-		const password = validatePassword(params.password);
+		const passwordHash = await hash.make(validated.password);
 
-		if (!password.ok) {
-			return err(password.error);
-		}
-
-		const passwordHash = await hash.make(password.value);
-
-		return this.transactions.run(async () => {
+		const registered = await this.transactions.run(async () => {
 			const created = await this.users.createUser({
 				id: UserIdentifier.generate(),
 				name: name.value,
 				email: email.value,
 				passwordHash,
 				googleId: null,
-				emailVerifiedAt: params.isEmailVerified ? new Date() : null,
+				emailVerifiedAt: isEmailVerified ? new Date() : null,
 			});
 
-			if (created.ok) {
-				await AccountCreated.dispatch(created.value);
+			if (!created.ok) {
+				return created;
 			}
 
-			return created;
+			await AccountCreated.dispatch(created.value);
+			const verificationMail = isEmailVerified ? null : await this.verificationLink.issue(created.value);
+
+			return ok({ user: created.value, verificationMail });
 		});
+
+		if (!registered.ok) {
+			return registered;
+		}
+
+		const { user, verificationMail } = registered.value;
+
+		if (verificationMail) {
+			await mail.sendLater(verificationMail);
+		}
+
+		return ok(user);
 	}
 }

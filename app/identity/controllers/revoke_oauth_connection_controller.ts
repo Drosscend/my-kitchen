@@ -8,10 +8,7 @@ export default class RevokeOAuthConnectionController {
 	constructor(private readonly revokeOAuthConnection: RevokeOAuthConnection) {}
 
 	async execute({ response, auth, session, params }: HttpContext) {
-		const result = await this.revokeOAuthConnection.execute({
-			userId: auth.getUserOrFail().getIdentifier(),
-			id: params.id,
-		});
+		const result = await this.revokeOAuthConnection.execute(auth.getUserOrFail(), { connectionId: params.id });
 
 		if (!result.ok) {
 			session.flash('error', identityErrorMessages[result.error.type]);
