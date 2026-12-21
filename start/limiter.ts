@@ -68,6 +68,13 @@ export const invitationThrottle = limiter.define('invitation', ({ auth, request 
 });
 
 /**
+ * Each test makes the server call the push service of a device.
+ */
+export const testPushThrottle = limiter.define('test_push', ({ auth }) => {
+	return limiter.allowRequests(10).every('15 minutes').usingKey(`test_push_${auth.getUserOrFail().id}`);
+});
+
+/**
  * A six digit code is guessable: joining gets its own budget per address.
  */
 export const joinThrottle = limiter.define('join', ({ request }) => {

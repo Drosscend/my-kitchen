@@ -71,20 +71,6 @@ test.group('Notification settings', (group) => {
 		assert.isUndefined(expiryMail);
 	});
 
-	test('refuses a device endpoint the server should not call', async ({ client, assert }) => {
-		const user = await createUser('ada@example.com');
-
-		for (const endpoint of ['http://push.example/one', 'https://127.0.0.1/push', 'https://postgres:5432/push']) {
-			await client
-				.post('/account/push-devices')
-				.loginAs(user)
-				.json({ endpoint, keys: { p256dh: 'p256dh-key', auth: 'auth-secret' } });
-		}
-
-		const pushSubscriptions = await db.selectFrom('push_subscriptions').selectAll().execute();
-		assert.lengthOf(pushSubscriptions, 0);
-	});
-
 	test('adds, tests and removes a device from the account page', async ({ client, assert }) => {
 		const sender = fakePushSender();
 		const user = await createUser('ada@example.com');
@@ -97,7 +83,7 @@ test.group('Notification settings', (group) => {
 				'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36',
 			)
 			.json({
-				endpoint: 'https://push.example/one',
+				endpoint: 'https://1.1.1.1/one',
 				keys: { p256dh: 'p256dh-key', auth: 'auth-secret' },
 			});
 
@@ -106,7 +92,7 @@ test.group('Notification settings', (group) => {
 
 		const page = await client.get('/account').loginAs(user).withInertia();
 		page.assertInertiaPropsContains({
-			pushDevices: [{ label: 'Chrome sur Android', endpoint: 'https://push.example/one' }],
+			pushDevices: [{ label: 'Chrome sur Android', endpoint: 'https://1.1.1.1/one' }],
 			notifications: { expiryPush: true, securityPush: true },
 		});
 		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();

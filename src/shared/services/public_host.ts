@@ -26,10 +26,10 @@ PRIVATE_RANGES.addSubnet('fc00::', 7, 'ipv6');
 PRIVATE_RANGES.addSubnet('fe80::', 10, 'ipv6');
 
 /**
- * A client identified by a metadata document makes the server fetch an
- * URL it chose: refuse hosts that resolve inside the private network
- * (the database, the Docker services) to keep that fetch from reaching
- * them.
+ * A client identified by a metadata document, or a browser adding its push
+ * endpoint, makes the server call an URL it chose: refuse hosts that resolve
+ * inside the private network (the database, the Docker services) to keep
+ * that call from reaching them.
  */
 export async function resolvesToPublicAddresses(hostname: string) {
 	const addresses = await lookup(hostname, { all: true }).catch(() => []);

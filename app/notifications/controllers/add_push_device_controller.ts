@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { notificationErrorMessages } from '#app/notifications/error_messages';
 import { AddPushDevice } from '#notifications/actions/add_push_device';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,10 +10,16 @@ export default class AddPushDeviceController {
 	constructor(private readonly addPushDevice: AddPushDevice) {}
 
 	async execute({ request, response, auth, session }: HttpContext) {
-		await this.addPushDevice.execute(auth.getUserOrFail(), {
+		const result = await this.addPushDevice.execute(auth.getUserOrFail(), {
 			...request.only(['endpoint', 'keys']),
 			userAgent: request.header('user-agent'),
 		});
+
+		if (!result.ok) {
+			session.flash('error', notificationErrorMessages[result.error.type]);
+
+			return response.redirect().toRoute('account.show');
+		}
 
 		session.flash('success', 'Cet appareil recevra les notifications');
 		session.flash('event', { name: 'push-enable' });

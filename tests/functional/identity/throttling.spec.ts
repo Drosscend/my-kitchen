@@ -2,6 +2,7 @@ import { test } from '@japa/runner';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { resetState } from '#tests/helpers/state';
 import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
+import type { User } from '#identity/domain/user';
 import type { ApiClient } from '@japa/api-client';
 
 const THROTTLED = 'Trop de tentatives, réessaie dans quelques minutes';
@@ -84,5 +85,21 @@ test.group('Throttling', (group) => {
 		const response = await change(TEST_PASSWORD);
 
 		response.assertFlashMessage('error', THROTTLED);
+	});
+
+	test('stops an account sending tests to its devices, not the next one', async ({ client }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+
+		const sendTest = (user: User) =>
+			client.post('/account/push-devices/unknown/test').loginAs(user).header('accept', 'text/html');
+
+		await Promise.all(Array.from({ length: 10 }, () => sendTest(ada)));
+
+		const fromAda = await sendTest(ada);
+		const fromBob = await sendTest(bob);
+
+		fromAda.assertFlashMessage('error', THROTTLED);
+		fromBob.assertFlashMessage('error', 'Appareil introuvable');
 	});
 });

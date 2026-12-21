@@ -1,6 +1,8 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
+import { errors } from '@vinejs/vine';
 import { LeaveHousehold } from '#households/actions/leave_household';
+import { AddPushDevice } from '#notifications/actions/add_push_device';
 import { FollowHouseholdAlerts } from '#notifications/actions/follow_household_alerts';
 import { RemovePushDevice } from '#notifications/actions/remove_push_device';
 import { SendTestPush } from '#notifications/actions/send_test_push';
@@ -19,6 +21,29 @@ test.group('Notification operations', (group) => {
 		await resetState();
 
 		return () => restorePushSender();
+	});
+
+	test('refuses a push service the server should not call', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const addPushDevice = await app.container.make(AddPushDevice);
+		const keys = { p256dh: 'p256dh-key', auth: 'auth-secret' };
+
+		for (const endpoint of ['http://1.1.1.1/one', 'https://postgres/one', 'https://localhost/one']) {
+			await assert.rejects(() => addPushDevice.execute(ada, { endpoint, keys }), errors.E_VALIDATION_ERROR);
+		}
+
+		for (const endpoint of [
+			'https://127.0.0.1/one',
+			'https://[::1]/one',
+			'https://10.0.0.4/one',
+			'https://1.1.1.1:5432/one',
+		]) {
+			const refused = await addPushDevice.execute(ada, { endpoint, keys });
+			assert.deepEqual(refused, { ok: false, error: { type: 'push_service_refused' } }, endpoint);
+		}
+
+		const devices = await db.selectFrom('push_subscriptions').selectAll().execute();
+		assert.lengthOf(devices, 0);
 	});
 
 	test('answers a stranger as if the device did not exist', async ({ assert }) => {

@@ -3,9 +3,9 @@ import string from '@adonisjs/core/helpers/string';
 import logger from '@adonisjs/core/services/logger';
 import Provider, { errors, interactionPolicy, type Configuration } from 'oidc-provider';
 import { OAuthAdapter } from '#app/oauth/adapter';
-import { resolvesToPublicAddresses } from '#app/oauth/public_host';
 import { appUrl } from '#config/app';
 import { MCP_SCOPE, mcpResourceUrl } from '#config/mcp';
+import { resolvesToPublicAddresses } from '#shared/services/public_host';
 import env from '#start/env';
 
 /**
