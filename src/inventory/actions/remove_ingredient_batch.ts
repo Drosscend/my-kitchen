@@ -1,42 +1,63 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { TransactionManager } from '#shared/services/transaction_manager';
+import type { HouseholdNotFoundError } from '#households/domain/household';
+import type { User } from '#identity/domain/user';
 import type { BatchNotFoundError, IngredientNotFoundError } from '#inventory/domain/ingredient';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface RemoveIngredientBatchParams {
-	householdId: HouseholdIdentifier;
-	id: string;
-	batchId: string;
-}
-
-export type RemoveIngredientBatchError = IngredientNotFoundError | BatchNotFoundError;
-
-export type RemoveIngredientBatchResult = Result<StockChange, RemoveIngredientBatchError>;
+type RemoveIngredientBatchResult = Result<
+	StockChange,
+	HouseholdNotFoundError | IngredientNotFoundError | BatchNotFoundError
+>;
 
 @inject()
 export class RemoveIngredientBatch {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		id: vine.string(),
+		batchId: vine.string(),
+	});
+
 	constructor(
+		private readonly roles: HouseholdRoleQuery,
 		private readonly ingredients: IngredientRepository,
 		private readonly stock: StockWriter,
+		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: RemoveIngredientBatchParams): Promise<RemoveIngredientBatchResult> {
-		const ingredient = await this.ingredients.findInHousehold(params.householdId, params.id);
+	async execute(
+		actor: User,
+		input: InferInput<typeof RemoveIngredientBatch.validator>,
+	): Promise<RemoveIngredientBatchResult> {
+		const { householdId, id, batchId } = await RemoveIngredientBatch.validator.validate(input);
 
-		if (!ingredient) {
-			return err({ type: 'ingredient_not_found' });
-		}
+		return this.transactions.run(async (): Promise<RemoveIngredientBatchResult> => {
+			const ingredient = await this.ingredients.lock(householdId, id);
+			const role = await this.roles.execute(actor, householdId);
 
-		const updated = ingredient.withoutBatch(params.batchId, new Date());
+			if (!role) {
+				return err({ type: 'household_not_found' });
+			}
 
-		if (!updated.ok) {
-			return updated;
-		}
+			if (!ingredient) {
+				return err({ type: 'ingredient_not_found' });
+			}
 
-		const change = await this.stock.save(ingredient, updated.value);
+			const updated = ingredient.withoutBatch(batchId, new Date());
 
-		return ok(change);
+			if (!updated.ok) {
+				return updated;
+			}
+
+			const change = await this.stock.save(ingredient, updated.value);
+
+			return ok(change);
+		});
 	}
 }

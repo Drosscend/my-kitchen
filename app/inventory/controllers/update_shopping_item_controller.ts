@@ -1,29 +1,19 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { shoppingErrorMessages } from '#app/inventory/error_messages';
-import { ingredientFields } from '#app/inventory/validators';
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class UpdateShoppingItemController {
-	static readonly validator = vine.create({
-		quantity: vine.number().positive().optional(),
-		unit: ingredientFields.unit.optional(),
-		category: ingredientFields.category.optional(),
-		state: ingredientFields.state.optional(),
-		isInBasket: vine.boolean().optional(),
-	});
+	static readonly validator = UpdateShoppingItem.validator;
 
 	constructor(private readonly updateShoppingItem: UpdateShoppingItem) {}
 
-	async execute({ request, response, householdId, session, params }: HttpContext) {
-		const changes = await request.validateUsing(UpdateShoppingItemController.validator);
-
-		const result = await this.updateShoppingItem.execute({
-			householdId,
+	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
+		const result = await this.updateShoppingItem.execute(auth.getUserOrFail(), {
+			...request.only(['quantity', 'unit', 'category', 'state', 'isInBasket']),
+			householdId: householdId.toString(),
 			id: params.id,
-			changes,
 		});
 
 		if (!result.ok) {

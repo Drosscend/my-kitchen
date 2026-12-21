@@ -1,47 +1,60 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { HouseholdLock } from '#households/services/household_lock';
+import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog';
 import { ExpiryWarningRepository } from '#inventory/repositories/expiry_warning_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { NotCreatorError } from '#households/domain/household';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
-import type { IngredientCategory } from '#inventory/domain/catalog';
-import type { CustomWarningDays } from '#inventory/domain/expiry';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface UpdateExpiryWarningsParams {
-	householdId: HouseholdIdentifier;
-	actor: User;
-	/**
-	 * The full set of custom days: a category left out, or a null day,
-	 * goes back to the catalog value.
-	 */
-	warnings: (CustomWarningDays & { category: IngredientCategory })[];
-}
-
-export type UpdateExpiryWarningsResult = Result<void, NotCreatorError>;
+type UpdateExpiryWarningsResult = Result<void, NotCreatorError>;
 
 /**
- * The warning days are a setting of the household, which only its
- * creator changes.
+ * The warning days are a setting of the household, which only its creator
+ * changes. They come as a full set: a category left out, or a null day, goes
+ * back to the catalog value.
  */
 @inject()
 export class UpdateExpiryWarnings {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		warnings: vine.array(
+			vine.object({
+				category: vine.enum(INGREDIENT_CATEGORY_VALUES),
+				perishable: vine.number().withoutDecimals().min(0).max(365).nullable(),
+				shelfStable: vine.number().withoutDecimals().min(0).max(365).nullable(),
+			}),
+		),
+	});
+
 	constructor(
+		private readonly household: HouseholdLock,
 		private readonly roles: HouseholdRoleQuery,
 		private readonly warnings: ExpiryWarningRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: UpdateExpiryWarningsParams): Promise<UpdateExpiryWarningsResult> {
-		const role = await this.roles.execute(params.actor, params.householdId);
+	async execute(
+		actor: User,
+		input: InferInput<typeof UpdateExpiryWarnings.validator>,
+	): Promise<UpdateExpiryWarningsResult> {
+		const { householdId, warnings } = await UpdateExpiryWarnings.validator.validate(input);
 
-		if (role !== 'creator') {
-			return err({ type: 'not_creator' });
-		}
+		return this.transactions.run(async (): Promise<UpdateExpiryWarningsResult> => {
+			await this.household.acquire(householdId);
+			const role = await this.roles.execute(actor, householdId);
 
-		await this.transactions.run(() => this.warnings.replace(params.householdId, params.warnings));
+			if (role !== 'creator') {
+				return err({ type: 'not_creator' });
+			}
 
-		return ok(undefined);
+			await this.warnings.replace(householdId, warnings);
+
+			return ok(undefined);
+		});
 	}
 }

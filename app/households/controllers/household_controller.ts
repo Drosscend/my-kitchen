@@ -24,11 +24,11 @@ export default class HouseholdController {
 
 		const [household, warnings, alerts] = await Promise.all([
 			this.householdDetails.execute(user, householdId),
-			this.expiryWarnings.execute(householdId),
+			this.expiryWarnings.execute(user, householdId),
 			this.householdAlerts.execute(user.getIdentifier()),
 		]);
 
-		if (!household) {
+		if (!household || !warnings) {
 			response.status(404);
 
 			return inertia.render('errors/not_found', {});

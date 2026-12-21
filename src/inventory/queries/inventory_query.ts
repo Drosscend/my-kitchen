@@ -1,9 +1,14 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { sql } from 'kysely';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import {
 	defaultExpiryKind,
 	EXPIRY_KINDS,
 	INGREDIENT_CATEGORIES,
+	INGREDIENT_CATEGORY_VALUES,
+	INGREDIENT_STATE_VALUES,
 	INGREDIENT_STATES,
 	isPerishable,
 	parseCatalogValues,
@@ -25,7 +30,8 @@ import {
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import { daysUntil, today } from '#utils/dates';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { User } from '#identity/domain/user';
+import type { InferInput } from '@vinejs/vine/types';
 
 interface BatchView {
 	id: string;
@@ -74,14 +80,6 @@ export interface IngredientView {
 	updatedAt: Date;
 }
 
-export interface InventoryFilters {
-	search?: string;
-	category?: IngredientCategory;
-	state?: IngredientState;
-	lowStockOnly?: boolean;
-	expiringWithinDays?: number;
-}
-
 function escapeLikePattern(value: string) {
 	return value.replace(/[\\%_]/g, '\\$&');
 }
@@ -108,18 +106,37 @@ function expiresWithin(item: IngredientView, days: number) {
  * The pantry of one household, with the stock and expiry rules already applied
  * so the client only filters and sorts. The search matches the name
  * literally, whatever its case and accents. Batches come in consumption order.
+ * Null for a stranger.
  */
 @inject()
 export class InventoryQuery {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		search: vine.string().trim().optional(),
+		category: vine.enum(INGREDIENT_CATEGORY_VALUES).optional(),
+		state: vine.enum(INGREDIENT_STATE_VALUES).optional(),
+		lowStockOnly: vine.boolean({ strict: true }).optional(),
+		expiringWithinDays: vine.number().withoutDecimals().min(0).optional(),
+	});
+
 	constructor(
+		private readonly roles: HouseholdRoleQuery,
 		private readonly transactions: TransactionManager,
 		private readonly expiryWarnings: ExpiryWarningsQuery,
 	) {}
 
-	async execute(householdId: HouseholdIdentifier, filters: InventoryFilters = {}): Promise<IngredientView[]> {
+	async execute(
+		actor: Pick<User, 'id'>,
+		input: InferInput<typeof InventoryQuery.validator>,
+	): Promise<IngredientView[] | null> {
+		const { householdId, search, expiringWithinDays, ...filters } = await InventoryQuery.validator.validate(input);
+		const role = await this.roles.execute(actor, householdId);
+
+		if (!role) {
+			return null;
+		}
+
 		const database = this.transactions.currentDatabase();
-		const search = filters.search?.trim();
-		const { expiringWithinDays } = filters;
 
 		let query = database
 			.selectFrom('ingredients')
@@ -154,11 +171,11 @@ export class InventoryQuery {
 				.orderBy(sql`ingredient_batches.expires_on asc nulls last`)
 				.orderBy('ingredient_batches.created_at')
 				.execute(),
-			this.expiryWarnings.execute(householdId),
+			this.expiryWarnings.execute(actor, householdId),
 		]);
 
 		const currentDay = today();
-		const warningDays = new Map(warnings.map((warning) => [warning.category, warning.warningDays]));
+		const warningDays = new Map(warnings?.map((warning) => [warning.category, warning.warningDays]));
 		const batchesByIngredient = Map.groupBy(batchRecords, (batch) => batch.ingredient_id);
 
 		return records

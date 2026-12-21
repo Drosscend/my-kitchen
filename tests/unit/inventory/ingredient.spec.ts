@@ -1,12 +1,6 @@
 import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import {
-	Ingredient,
-	validateBatch,
-	validateName,
-	validateQuantity,
-	type IngredientBatchProperties,
-} from '#inventory/domain/ingredient';
+import { Ingredient, type IngredientBatchProperties } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 
 const CREATED_AT = new Date('2026-01-01T00:00:00Z');
@@ -144,23 +138,5 @@ test.group('Ingredient', () => {
 		});
 		assert.deepEqual(removed.ok && quantities(removed.value), [['b', 1]]);
 		assert.deepEqual(missing, { ok: false, error: { type: 'batch_not_found' } });
-	});
-
-	test('validates names, quantities and batches', ({ assert }) => {
-		assert.deepEqual(validateName('  Farine  '), { ok: true, value: 'Farine' });
-		assert.deepEqual(validateName('   '), { ok: false, error: { type: 'invalid_name' } });
-		assert.deepEqual(validateQuantity(-1), { ok: false, error: { type: 'invalid_quantity' } });
-		assert.deepEqual(validateQuantity(Number.NaN), {
-			ok: false,
-			error: { type: 'invalid_quantity' },
-		});
-		assert.deepEqual(validateBatch({ quantity: 0 }), {
-			ok: false,
-			error: { type: 'invalid_quantity' },
-		});
-		assert.deepEqual(validateBatch({ quantity: 1, expiresOn: '2026-02-30' }), {
-			ok: false,
-			error: { type: 'invalid_expiry_date' },
-		});
 	});
 });

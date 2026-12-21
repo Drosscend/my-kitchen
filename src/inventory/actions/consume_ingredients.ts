@@ -1,19 +1,21 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { HouseholdLock } from '#households/services/household_lock';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { HouseholdNotFoundError } from '#households/domain/household';
+import type { User } from '#identity/domain/user';
 import type { Ingredient, IngredientNotFoundError } from '#inventory/domain/ingredient';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface ConsumeIngredientsParams {
-	householdId: HouseholdIdentifier;
-	items: { id: string; quantity: number }[];
-}
-
-export type ConsumedIngredientNotFoundError = IngredientNotFoundError & { id: string };
-
-export type ConsumeIngredientsResult = Result<StockChange[], ConsumedIngredientNotFoundError>;
+type ConsumeIngredientsResult = Result<
+	StockChange[],
+	HouseholdNotFoundError | (IngredientNotFoundError & { id: string })
+>;
 
 /**
  * What a recipe used, taken off the shelves in one go: nothing changes
@@ -21,29 +23,47 @@ export type ConsumeIngredientsResult = Result<StockChange[], ConsumedIngredientN
  */
 @inject()
 export class ConsumeIngredients {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		items: vine.array(vine.object({ id: vine.string(), quantity: vine.number().min(0) })).minLength(1),
+	});
+
 	constructor(
+		private readonly household: HouseholdLock,
+		private readonly roles: HouseholdRoleQuery,
 		private readonly ingredients: IngredientRepository,
 		private readonly stock: StockWriter,
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: ConsumeIngredientsParams): Promise<ConsumeIngredientsResult> {
-		const now = new Date();
-		const changes = new Map<string, { before: Ingredient; after: Ingredient }>();
+	async execute(
+		actor: User,
+		input: InferInput<typeof ConsumeIngredients.validator>,
+	): Promise<ConsumeIngredientsResult> {
+		const { householdId, items } = await ConsumeIngredients.validator.validate(input);
 
-		for (const item of params.items) {
-			const change = changes.get(item.id);
-			const before = change?.before ?? (await this.ingredients.findInHousehold(params.householdId, item.id));
+		return this.transactions.run(async (): Promise<ConsumeIngredientsResult> => {
+			await this.household.acquire(householdId);
+			const role = await this.roles.execute(actor, householdId);
 
-			if (!before) {
-				return err({ type: 'ingredient_not_found', id: item.id });
+			if (!role) {
+				return err({ type: 'household_not_found' });
 			}
 
-			const after = (change?.after ?? before).adjustedBy(-Math.abs(item.quantity), now);
-			changes.set(item.id, { before, after });
-		}
+			const now = new Date();
+			const changes = new Map<string, { before: Ingredient; after: Ingredient }>();
 
-		return this.transactions.run(async () => {
+			for (const { id, quantity } of items) {
+				const change = changes.get(id);
+				const before = change?.before ?? (await this.ingredients.lock(householdId, id));
+
+				if (!before) {
+					return err({ type: 'ingredient_not_found', id });
+				}
+
+				changes.set(id, { before, after: (change?.after ?? before).adjustedBy(-quantity, now) });
+			}
+
 			const consumed: StockChange[] = [];
 
 			for (const { before, after } of changes.values()) {

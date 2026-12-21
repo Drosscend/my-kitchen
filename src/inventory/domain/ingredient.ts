@@ -8,8 +8,8 @@ import {
 	type IngredientState,
 	type IngredientUnit,
 } from '#inventory/domain/catalog';
-import { validateExpiryDate, type Expiry, type InvalidExpiryDateError } from '#inventory/domain/expiry';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { Expiry } from '#inventory/domain/expiry';
 import type { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 
 /**
@@ -59,16 +59,6 @@ export interface BatchInput {
 
 export type BatchChanges = Partial<BatchInput>;
 
-interface InvalidNameError {
-	type: 'invalid_name';
-}
-
-interface InvalidQuantityError {
-	type: 'invalid_quantity';
-}
-
-export type InvalidIngredientError = InvalidNameError | InvalidQuantityError | InvalidExpiryDateError;
-
 export interface IngredientNotFoundError {
 	type: 'ingredient_not_found';
 }
@@ -81,33 +71,6 @@ export interface BatchNotFoundError {
  * Below this, what floating point subtraction leaves of a batch is dust.
  */
 const DUST_QUANTITY = 1e-9;
-
-export function validateName(value: string): Result<string, InvalidNameError> {
-	const name = value.trim();
-
-	return name.length > 0 && name.length <= 100 ? ok(name) : err({ type: 'invalid_name' });
-}
-
-export function validateQuantity(value: number): Result<number, InvalidQuantityError> {
-	return Number.isFinite(value) && value >= 0 ? ok(value) : err({ type: 'invalid_quantity' });
-}
-
-/**
- * A batch holds something: its quantity is strictly positive.
- */
-export function validateBatch<TBatch extends BatchChanges>(
-	batch: TBatch,
-): Result<TBatch, InvalidQuantityError | InvalidExpiryDateError> {
-	if (batch.quantity !== undefined && !(Number.isFinite(batch.quantity) && batch.quantity > 0)) {
-		return err({ type: 'invalid_quantity' });
-	}
-
-	if (batch.expiresOn && !validateExpiryDate(batch.expiresOn).ok) {
-		return err({ type: 'invalid_expiry_date' });
-	}
-
-	return ok(batch);
-}
 
 /**
  * First expired, first out: dated batches by date, undated ones last, the

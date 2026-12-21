@@ -17,8 +17,10 @@ import type { NewShoppingItem } from '#inventory/domain/shopping_item';
 async function addMilk(user: User, quantity = 2) {
 	const addIngredient = await app.container.make(AddIngredient);
 
-	const result = await addIngredient.execute({
-		householdId: await ownHousehold(user),
+	const householdId = await ownHousehold(user);
+
+	const result = await addIngredient.execute(user, {
+		householdId: householdId.toString(),
 		name: 'Lait',
 		quantity,
 		unit: 'L',
@@ -32,7 +34,8 @@ async function addMilk(user: User, quantity = 2) {
 
 async function listItems(user: User, items: NewShoppingItem[]) {
 	const addShoppingItems = await app.container.make(AddShoppingItems);
-	const result = await addShoppingItems.execute({ householdId: await ownHousehold(user), items });
+	const householdId = await ownHousehold(user);
+	const result = await addShoppingItems.execute(user, { householdId: householdId.toString(), items });
 
 	return valueOf(result).added;
 }

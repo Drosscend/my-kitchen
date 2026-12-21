@@ -1,26 +1,19 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { ingredientErrorMessages } from '#app/inventory/error_messages';
-import { expiryFields } from '#app/inventory/validators';
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class AddIngredientBatchController {
-	static readonly validator = vine.create({
-		quantity: vine.number().positive(),
-		...expiryFields,
-	});
+	static readonly validator = AddIngredientBatch.validator;
 
 	constructor(private readonly addIngredientBatch: AddIngredientBatch) {}
 
-	async execute({ request, response, householdId, session, params }: HttpContext) {
-		const batch = await request.validateUsing(AddIngredientBatchController.validator);
-
-		const result = await this.addIngredientBatch.execute({
-			householdId,
+	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
+		const result = await this.addIngredientBatch.execute(auth.getUserOrFail(), {
+			...request.only(['quantity', 'expiresOn', 'expiryKind']),
+			householdId: householdId.toString(),
 			id: params.id,
-			batch,
 		});
 
 		if (!result.ok) {

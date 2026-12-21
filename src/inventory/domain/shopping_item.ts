@@ -55,11 +55,11 @@ export interface ShoppingItemNotFoundError {
 	type: 'shopping_item_not_found';
 }
 
-export interface InvalidPurchaseQuantityError {
+interface InvalidPurchaseQuantityError {
 	type: 'invalid_purchase_quantity';
 }
 
-export interface IncompatibleUnitError {
+interface IncompatibleUnitError {
 	type: 'incompatible_unit';
 }
 
@@ -69,13 +69,6 @@ type Product = Pick<
 	PantryProduct,
 	'id' | 'name' | 'unit' | 'category' | 'state' | 'lowStockThreshold' | 'lastBatchQuantity'
 >;
-
-/**
- * There is always something to buy: the quantity is strictly positive.
- */
-export function validatePurchaseQuantity(value: number): Result<number, InvalidPurchaseQuantityError> {
-	return Number.isFinite(value) && value > 0 ? ok(value) : err({ type: 'invalid_purchase_quantity' });
-}
 
 /**
  * Without a past purchase, the threshold gives the scale.
@@ -201,8 +194,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	/**
 	 * The pantry decides the unit, category and state of a linked item: a
-	 * quantity given in another unit is converted. A new category brings its
-	 * default state along.
+	 * quantity given in another unit is converted. There is always something to
+	 * buy, never zero. A new category brings its default state along.
 	 */
 	with({
 		quantity,
@@ -220,16 +213,14 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			return err({ type: 'incompatible_unit' });
 		}
 
-		const validQuantity = validatePurchaseQuantity(converted ?? this.props.quantity);
-
-		if (!validQuantity.ok) {
-			return validQuantity;
+		if (converted === 0) {
+			return err({ type: 'invalid_purchase_quantity' });
 		}
 
 		return ok(
 			new ShoppingItem({
 				...this.props,
-				quantity: validQuantity.value,
+				quantity: converted ?? this.props.quantity,
 				unit: isLinked ? this.props.unit : (unit ?? this.props.unit),
 				category: category ?? this.props.category,
 				state: state ?? (category && category !== this.props.category ? defaultState(category) : this.props.state),

@@ -12,16 +12,17 @@ export default class RecipeController {
 		private readonly recipeShopping: RecipeShoppingQuery,
 	) {}
 
-	async render({ inertia, params, response, householdId }: HttpContext) {
+	async render({ inertia, params, response, auth, householdId }: HttpContext) {
 		const recipe = await this.recipeQuery.execute(householdId, params.id);
 
-		if (!recipe) {
+		const shopping =
+			recipe && (await this.recipeShopping.execute(auth.getUserOrFail(), householdId, recipe.ingredients));
+
+		if (!recipe || !shopping) {
 			response.status(404);
 
 			return inertia.render('errors/not_found', {});
 		}
-
-		const shopping = await this.recipeShopping.execute(householdId, recipe.ingredients);
 
 		return inertia.render('recipes/show', {
 			recipe: RecipeTransformer.transform(recipe),

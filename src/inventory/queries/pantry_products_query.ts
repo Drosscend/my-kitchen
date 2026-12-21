@@ -1,18 +1,29 @@
 import { inject } from '@adonisjs/core';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { parseCatalogValues } from '#inventory/domain/catalog';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { User } from '#identity/domain/user';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 
 /**
  * Every product the pantry knows, the ones out of stock included, to
- * recognize a name written elsewhere.
+ * recognize a name written elsewhere. Null for a stranger.
  */
 @inject()
 export class PantryProductsQuery {
-	constructor(private readonly transactions: TransactionManager) {}
+	constructor(
+		private readonly roles: HouseholdRoleQuery,
+		private readonly transactions: TransactionManager,
+	) {}
 
-	async execute(householdId: HouseholdIdentifier): Promise<PantryProduct[]> {
+	async execute(actor: User, householdId: HouseholdIdentifier): Promise<PantryProduct[] | null> {
+		const role = await this.roles.execute(actor, householdId);
+
+		if (!role) {
+			return null;
+		}
+
 		const records = await this.transactions
 			.currentDatabase()
 			.selectFrom('ingredients')

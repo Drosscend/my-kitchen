@@ -11,12 +11,13 @@ export type HouseholdRole = 'creator' | 'member';
 /**
  * The single check of what an actor may do in a household, for every
  * capability: read afresh by each operation, null for someone outside it.
+ * Only the id of the actor counts, which is all the morning digest knows.
  */
 @inject()
 export class HouseholdRoleQuery {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	async execute(actor: User, householdId: HouseholdIdentifier) {
+	async execute(actor: Pick<User, 'id'>, householdId: HouseholdIdentifier) {
 		const record = await this.transactions
 			.currentDatabase()
 			.selectFrom('household_members')
