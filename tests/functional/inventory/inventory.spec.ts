@@ -361,7 +361,6 @@ test.group('Inventory', (group) => {
 		const markdown = await client.get(`${path}/inventory/markdown`).loginAs(user);
 
 		markdown.assertStatus(200);
-		assert.include(markdown.header('content-type'), 'text/markdown');
-		markdown.assertTextIncludes('Tomates cerises');
+		assert.include(markdown.body().markdown, 'Tomates cerises');
 	});
 });

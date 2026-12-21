@@ -1,5 +1,5 @@
+import { useHttp } from '@adonisjs/inertia/react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { client } from '~/client';
 import { toast } from '~/components/ui/toast';
 import { acquireWakeLock, ensureAudioContext, playTimerSound, releaseWakeLock } from '~/cooking/device';
 import {
@@ -49,7 +49,9 @@ export function useCookingSession(initial: CookingSessionPayload) {
 		latest.current = session;
 	}, [session]);
 
-	const stateUrl = client.urlFor('cooking.state', { code: initial.code });
+	const reading = useHttp({ route: 'cooking.state', routeParams: { code: initial.code } });
+	const writing = useHttp({ route: 'cooking.state.update', routeParams: { code: initial.code } });
+	const readState = useEffectEvent(reading.submit);
 
 	function serverNow() {
 		return Date.now() + clockOffset.current;
@@ -74,22 +76,15 @@ export function useCookingSession(initial: CookingSessionPayload) {
 			}
 
 			polling = true;
+			let isExpired = false;
 
 			if (pending.current === 0) {
 				try {
-					const response = await fetch(stateUrl, { headers: { accept: 'application/json' } });
-
-					if (response.status === 404) {
-						setExpired(true);
-
-						return;
-					}
-
-					if (!response.ok) {
-						throw new Error();
-					}
-
-					const payload: CookingSessionPayload = await response.json();
+					const payload = await readState({
+						onHttpException: ({ status }) => {
+							isExpired = status === 404;
+						},
+					});
 
 					clockOffset.current = payload.serverNow - Date.now();
 
@@ -99,6 +94,12 @@ export function useCookingSession(initial: CookingSessionPayload) {
 
 					delay = POLL_INTERVAL_MS;
 				} catch {
+					if (isExpired) {
+						setExpired(true);
+
+						return;
+					}
+
 					// A missed poll is caught up by the next one.
 					delay = Math.min(delay * 2, MAX_RETRY_DELAY_MS);
 				}
@@ -129,7 +130,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
 			clearTimeout(timeout);
 			document.removeEventListener('visibilitychange', catchUp);
 		};
-	}, [stateUrl, initial.serverNow]);
+	}, [initial.serverNow]);
 
 	const syncedTimers = session.state.activeTimers;
 
@@ -185,13 +186,11 @@ export function useCookingSession(initial: CookingSessionPayload) {
 
 		pending.current += 1;
 
-		return fetch(client.urlFor('cooking.state.update', { code: initial.code }), {
-			method: 'PATCH',
-			headers: { 'content-type': 'application/json', 'accept': 'application/json' },
-			body: JSON.stringify({ ...change, activeTimers: timerChange }),
-		})
-			.then((response) => (response.ok ? response.json() : Promise.reject(new Error())))
-			.then((payload: CookingSessionPayload) => {
+		writing.transform(() => ({ ...change, activeTimers: timerChange }));
+
+		return writing
+			.submit()
+			.then((payload) => {
 				clockOffset.current = payload.serverNow - Date.now();
 			})
 			.catch(() => {

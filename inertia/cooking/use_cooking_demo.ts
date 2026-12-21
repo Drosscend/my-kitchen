@@ -1,5 +1,5 @@
+import { useHttp } from '@adonisjs/inertia/react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { client } from '~/client';
 import { toast } from '~/components/ui/toast';
 import {
 	computeTimers,
@@ -38,6 +38,7 @@ export function useCookingDemo(
 	const [now, setNow] = useState(Date.now);
 	const latest = useRef(state);
 	const channel = useRef<BroadcastChannel | null>(null);
+	const sharing = useHttp({ route: 'cooking.demo.store' });
 
 	const receive = useEffectEvent((message: DemoMessage) => {
 		if (message.type === 'shared') {
@@ -87,21 +88,15 @@ export function useCookingDemo(
 	async function share() {
 		const { currentStepIndex, activeTimers } = latest.current;
 
-		const response = await fetch(client.urlFor('cooking.demo.store'), {
-			method: 'POST',
-			headers: { 'content-type': 'application/json', 'accept': 'application/json' },
-			body: JSON.stringify({ currentStepIndex, activeTimers }),
-		});
+		sharing.transform(() => ({ currentStepIndex, activeTimers }));
 
-		if (!response.ok) {
+		try {
+			const { code } = await sharing.submit();
+			channel.current?.postMessage({ type: 'shared', code });
+			onShared(code, true);
+		} catch {
 			toast.error('Impossible de partager la démo, réessaie plus tard');
-
-			return;
 		}
-
-		const { code }: { code: string } = await response.json();
-		channel.current?.postMessage({ type: 'shared', code });
-		onShared(code, true);
 	}
 
 	function goToStep(index: number) {
