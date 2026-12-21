@@ -1,5 +1,5 @@
 import { BaseTransformer } from '@adonisjs/core/transformers';
-import type { NotificationSettings } from '#notifications/queries/notification_settings_query';
+import type { NotificationSettings } from '#notifications/domain/notification_settings';
 
 export default class NotificationSettingsTransformer extends BaseTransformer<NotificationSettings> {
 	toObject() {
