@@ -4,8 +4,8 @@ import OAuthConnectionTransformer from '#app/identity/transformers/oauth_connect
 import HouseholdAlertsTransformer from '#app/notifications/transformers/household_alerts_transformer';
 import NotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer';
 import PushDeviceTransformer from '#app/notifications/transformers/push_device_transformer';
-import { mcpResourceUrl } from '#app/oauth/provider';
 import { isGoogleSignInEnabled } from '#config/ally';
+import { mcpResourceUrl } from '#config/mcp';
 import { webPushConfig } from '#config/web_push';
 import { AccountDetailsQuery } from '#identity/queries/account_details_query';
 import { OAuthConnectionsQuery } from '#identity/queries/oauth_connections_query';
@@ -28,8 +28,8 @@ export default class AccountController {
 		const user = auth.getUserOrFail();
 
 		const [account, connections, notifications, devices, alerts] = await Promise.all([
-			this.accountDetails.execute(user.getIdentifier()),
-			this.oauthConnections.execute(user.getIdentifier()),
+			this.accountDetails.execute(user),
+			this.oauthConnections.execute(user),
 			this.notificationSettings.execute(user.getIdentifier()),
 			this.pushDevices.execute(user.getIdentifier()),
 			this.householdAlerts.execute(user.getIdentifier()),

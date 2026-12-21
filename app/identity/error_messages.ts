@@ -1,24 +1,24 @@
-import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '#identity/domain/password';
-import type { DeleteAccountError } from '#identity/actions/delete_account';
-import type { RegisterUserError } from '#identity/actions/register_user';
-import type { RequestEmailChangeError } from '#identity/actions/request_email_change';
-import type { ResetPasswordError } from '#identity/actions/reset_password';
+import type { EmailMismatchError } from '#identity/actions/delete_account';
+import type { SameEmailError } from '#identity/actions/request_email_change';
 import type { OAuthConnectionNotFoundError } from '#identity/actions/revoke_oauth_connection';
-import type { VerifyEmailError } from '#identity/actions/verify_email';
+import type { InvalidEmailAddressError } from '#identity/domain/email_address';
+import type { InvalidCredentialsError } from '#identity/domain/password';
+import type { InvalidTokenError } from '#identity/domain/secure_token';
 import type { InvalidFirstNameError } from '#identity/domain/user';
+import type { EmailAlreadyTakenError } from '#identity/repositories/user_repository';
 
 type IdentityError =
-	| DeleteAccountError
-	| RegisterUserError
-	| RequestEmailChangeError
-	| ResetPasswordError
-	| VerifyEmailError
+	| InvalidEmailAddressError
+	| EmailAlreadyTakenError
+	| InvalidCredentialsError
+	| SameEmailError
+	| InvalidTokenError
 	| OAuthConnectionNotFoundError
+	| EmailMismatchError
 	| InvalidFirstNameError;
 
 export const identityErrorMessages = {
 	invalid_email_address: "L'adresse e-mail n'est pas valide",
-	invalid_password: `Le mot de passe doit contenir entre ${PASSWORD_MIN_LENGTH} et ${PASSWORD_MAX_LENGTH} caractères`,
 	email_already_taken: 'Un compte existe déjà pour cette adresse',
 	invalid_credentials: 'Mot de passe incorrect',
 	same_email: "C'est déjà l'adresse du compte",

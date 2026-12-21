@@ -29,7 +29,7 @@ An operation validates its arguments itself, so its tool advertises the JSON Sch
 
 ## Events and mails
 
-An operation announces what a capability above its own reacts to with an event dispatched inside its transaction. The emitter awaits the listener, so its writes join the transaction. `account:alert` and `cooking:started` are named events instead, whose listeners live in `app/notifications`.
+An operation announces what a capability above its own reacts to with an event dispatched inside its transaction. The emitter awaits the listener, so its writes join the transaction. `AccountAlert` is dispatched after the commit instead: its listener only calls the push services, which must not hold a transaction. `cooking:started` is still a named event. The listeners of these two live in `app/notifications`.
 
 `mail.sendLater` stores the mail in the queue, where the worker of the web process sends it ([ADR 0017](../adr/0017-queue-the-mails-in-postgres.md)).
 

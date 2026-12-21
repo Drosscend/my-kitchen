@@ -10,7 +10,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **E-mail verification token**: a single use, hashed link mailed to confirm an address, at signup or when changing it.
 
-**Password reset token**: a single use, hashed link mailed to a user who forgot their password.
+**Password reset token**: a single use, hashed link mailed to a user who forgot their password. A change of password or address ends it.
 
 **Connected application**: an assistant the user authorized on the consent page to call the MCP endpoint, an OAuth connection in the code. Revoked from the account page.
 

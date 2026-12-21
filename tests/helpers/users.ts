@@ -31,12 +31,10 @@ export function makeUser() {
 export async function createUser(email: string, isEmailVerified = true) {
 	const registerUser = await app.container.make(RegisterUser);
 
-	const result = await registerUser.execute({
-		name: 'Ada Lovelace',
-		email,
-		password: TEST_PASSWORD,
-		isEmailVerified,
-	});
+	const result = await registerUser.execute(
+		{ name: 'Ada Lovelace', email, password: TEST_PASSWORD, passwordConfirmation: TEST_PASSWORD },
+		{ isEmailVerified },
+	);
 
 	return valueOf(result);
 }

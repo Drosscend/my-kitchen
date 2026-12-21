@@ -1,23 +1,32 @@
 import app from '@adonisjs/core/services/app';
 import { OAuthError, OAuthErrorCode, type OAuthTokenVerifier } from '@modelcontextprotocol/server';
-import { mcpResourceUrl, oauthProvider } from '#app/oauth/provider';
+import { oauthProvider } from '#app/oauth/provider';
+import { mcpResourceUrl } from '#config/mcp';
 import { RecordOAuthConnectionUse } from '#identity/actions/record_oauth_connection_use';
 
 /**
  * Checks an access token against the authorization server storage: it
- * must exist, be unexpired and have been issued for the MCP endpoint.
+ * must exist, be unexpired, have been issued for the MCP endpoint and
+ * belong to a connection nobody revoked.
  */
 export const mcpTokenVerifier: OAuthTokenVerifier = {
 	async verifyAccessToken(token) {
 		const accessToken = await oauthProvider.AccessToken.find(token);
 
-		if (!accessToken?.accountId || !accessToken.clientId || accessToken.aud !== mcpResourceUrl) {
+		if (
+			!accessToken?.accountId ||
+			!accessToken.clientId ||
+			!accessToken.grantId ||
+			accessToken.aud !== mcpResourceUrl
+		) {
 			throw new OAuthError(OAuthErrorCode.InvalidToken, 'Invalid access token');
 		}
 
-		if (accessToken.grantId) {
-			const recordUse = await app.container.make(RecordOAuthConnectionUse);
-			await recordUse.execute({ grantId: accessToken.grantId });
+		const recordUse = await app.container.make(RecordOAuthConnectionUse);
+		const recorded = await recordUse.execute({ grantId: accessToken.grantId });
+
+		if (!recorded.ok) {
+			throw new OAuthError(OAuthErrorCode.InvalidToken, 'Invalid access token');
 		}
 
 		return {

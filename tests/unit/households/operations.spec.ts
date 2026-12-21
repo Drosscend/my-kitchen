@@ -1,4 +1,3 @@
-import { setTimeout } from 'node:timers/promises';
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
@@ -13,8 +12,8 @@ import { RenameHousehold } from '#households/actions/rename_household';
 import { HouseholdDetailsQuery } from '#households/queries/household_details_query';
 import { DeleteAccount } from '#identity/actions/delete_account';
 import { db } from '#shared/services/db';
-import { TransactionManager } from '#shared/services/transaction_manager';
 import { joinHousehold, memberEmails, ownHousehold } from '#tests/helpers/households';
+import { overlap } from '#tests/helpers/overlap';
 import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
@@ -34,27 +33,6 @@ async function storedHouseholds() {
 		members: await db.selectFrom('household_members').selectAll().orderBy('household_id').orderBy('user_id').execute(),
 		invitations: await db.selectFrom('household_invitations').selectAll().orderBy('id').execute(),
 	};
-}
-
-/**
- * Starts the second operation once the first one is done but has not
- * committed yet, and gives it the time to read what it would still see.
- */
-async function overlap<First, Second>(first: () => Promise<First>, second: () => Promise<Second>) {
-	const transactions = await app.container.make(TransactionManager);
-	const isDone = Promise.withResolvers<void>();
-
-	const committed = transactions.run(async () => {
-		await first();
-		isDone.resolve();
-		await setTimeout(150);
-	});
-
-	await isDone.promise;
-	const result = await second();
-	await committed;
-
-	return result;
 }
 
 test.group('Household operations', (group) => {
@@ -192,7 +170,7 @@ test.group('Household operations', (group) => {
 		const household = await ownHousehold(ada);
 		const householdId = household.toString();
 		const deleteAccount = await app.container.make(DeleteAccount);
-		await deleteAccount.execute({ user: ada, password: TEST_PASSWORD });
+		await deleteAccount.execute(ada, { password: TEST_PASSWORD });
 		const leaveHousehold = await app.container.make(LeaveHousehold);
 
 		await overlap(
@@ -212,8 +190,8 @@ test.group('Household operations', (group) => {
 		const deleteAccount = await app.container.make(DeleteAccount);
 
 		await overlap(
-			() => deleteAccount.execute({ user: ada, password: TEST_PASSWORD }),
-			() => deleteAccount.execute({ user: bob, password: TEST_PASSWORD }),
+			() => deleteAccount.execute(ada, { password: TEST_PASSWORD }),
+			() => deleteAccount.execute(bob, { password: TEST_PASSWORD }),
 		);
 
 		const after = await storedHouseholds();

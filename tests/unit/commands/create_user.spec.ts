@@ -1,20 +1,20 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { ok } from '#core/result';
-import { RegisterUser, type RegisterUserParams } from '#identity/actions/register_user';
+import { RegisterUser } from '#identity/actions/register_user';
 import { makeUser } from '#tests/helpers/users';
 
 test.group('Create user command', (group) => {
 	group.each.teardown(() => app.container.restore(RegisterUser));
 
 	test('delegates user creation to RegisterUser', async ({ assert }) => {
-		let receivedParams: RegisterUserParams | undefined;
+		let received: Parameters<RegisterUser['execute']> | undefined;
 		const user = makeUser();
 
 		// SAFETY: The command only calls `execute`; this focused double implements that contract.
 		const registerUser = {
-			execute(params: RegisterUserParams) {
-				receivedParams = params;
+			execute(...params: Parameters<RegisterUser['execute']>) {
+				received = params;
 
 				return Promise.resolve(ok(user));
 			},
@@ -30,22 +30,25 @@ test.group('Create user command', (group) => {
 		]);
 
 		assert.equal(command.exitCode, 0);
-		assert.deepEqual(receivedParams, {
-			name: '  Ada Lovelace  ',
-			email: '  ADA@example.com  ',
-			password: 'a-secure-password',
-			isEmailVerified: true,
-		});
+		assert.deepEqual(received, [
+			{
+				name: '  Ada Lovelace  ',
+				email: '  ADA@example.com  ',
+				password: 'a-secure-password',
+				passwordConfirmation: 'a-secure-password',
+			},
+			{ isEmailVerified: true },
+		]);
 	});
 
 	test('asks only for values not provided as flags', async ({ assert }) => {
-		let receivedParams: RegisterUserParams | undefined;
+		let received: Parameters<RegisterUser['execute']> | undefined;
 		const user = makeUser();
 
 		// SAFETY: The command only calls `execute`; this focused double implements that contract.
 		const registerUser = {
-			execute(params: RegisterUserParams) {
-				receivedParams = params;
+			execute(...params: Parameters<RegisterUser['execute']>) {
+				received = params;
 
 				return Promise.resolve(ok(user));
 			},
@@ -58,11 +61,14 @@ test.group('Create user command', (group) => {
 		const command = await ace.exec('create:user', ['--name=Ada Lovelace']);
 
 		assert.equal(command.exitCode, 0);
-		assert.deepEqual(receivedParams, {
-			name: 'Ada Lovelace',
-			email: 'ada@example.com',
-			password: 'a-secure-password',
-			isEmailVerified: true,
-		});
+		assert.deepEqual(received, [
+			{
+				name: 'Ada Lovelace',
+				email: 'ada@example.com',
+				password: 'a-secure-password',
+				passwordConfirmation: 'a-secure-password',
+			},
+			{ isEmailVerified: true },
+		]);
 	});
 });

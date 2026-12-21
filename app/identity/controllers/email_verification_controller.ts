@@ -15,10 +15,9 @@ export default class EmailVerificationController {
 	}
 
 	async execute({ auth, response, session }: HttpContext) {
-		const user = auth.getUserOrFail();
+		const result = await this.sendEmailVerification.execute(auth.getUserOrFail());
 
-		if (!user.isEmailVerified) {
-			await this.sendEmailVerification.execute({ user });
+		if (result.ok) {
 			session.flash('success', "Un nouvel e-mail de confirmation vient de t'être envoyé");
 		}
 

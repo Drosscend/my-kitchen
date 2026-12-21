@@ -133,14 +133,19 @@ export class OAuthModelRepository {
 			.execute();
 	}
 
+	/**
+	 * Returns whether the grant still exists.
+	 */
 	async touchGrant(grantId: string, at: Date) {
-		await this.transactions
+		const result = await this.transactions
 			.currentDatabase()
 			.updateTable('oauth_models')
 			.set({ last_used_at: at })
 			.where('kind', '=', 'Grant')
 			.where('id', '=', grantId)
-			.execute();
+			.executeTakeFirst();
+
+		return result.numUpdatedRows > 0n;
 	}
 
 	/**

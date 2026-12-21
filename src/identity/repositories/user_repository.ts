@@ -20,6 +20,13 @@ export interface EmailAlreadyTakenError {
 	type: 'email_already_taken';
 }
 
+class InvalidPersistedUserError extends Error {
+	constructor(readonly userId: string) {
+		super(`User "${userId}" has an invalid persisted email address`);
+		this.name = 'InvalidPersistedUserError';
+	}
+}
+
 @inject()
 export class UserRepository {
 	constructor(private readonly transactions: TransactionManager) {}
@@ -75,6 +82,39 @@ export class UserRepository {
 			.selectFrom('users')
 			.selectAll()
 			.where('id', '=', id.toString())
+			.executeTakeFirst();
+
+		return record ? this.#toDomain(record) : null;
+	}
+
+	/**
+	 * Holds the account until the end of the transaction, so what is read of
+	 * it and of its links after this stays true until the commit. The lock
+	 * leaves another operation add a row that belongs to the account: one
+	 * that holds a household never waits for an account waiting for it.
+	 */
+	async lockUserById(id: UserIdentifier) {
+		const record = await this.transactions
+			.currentDatabase()
+			.selectFrom('users')
+			.selectAll()
+			.where('id', '=', id.toString())
+			.forNoKeyUpdate()
+			.executeTakeFirst();
+
+		return record ? this.#toDomain(record) : null;
+	}
+
+	/**
+	 * Null too when the account leaves this address while its lock is awaited.
+	 */
+	async lockUserByEmail(email: EmailAddress) {
+		const record = await this.transactions
+			.currentDatabase()
+			.selectFrom('users')
+			.selectAll()
+			.where('email', '=', email.toString())
+			.forNoKeyUpdate()
 			.executeTakeFirst();
 
 		return record ? this.#toDomain(record) : null;
@@ -137,7 +177,7 @@ export class UserRepository {
 		const email = EmailAddress.create(record.email);
 
 		if (!email.ok) {
-			throw new Error(`Invalid email address persisted for user ${record.id}`);
+			throw new InvalidPersistedUserError(record.id);
 		}
 
 		return User.create({

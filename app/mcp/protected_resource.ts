@@ -2,7 +2,8 @@ import {
 	buildOAuthProtectedResourceMetadata,
 	getOAuthProtectedResourceMetadataUrl,
 } from '@modelcontextprotocol/server';
-import { MCP_SCOPE, mcpResourceUrl, OAUTH_PREFIX, oauthProvider } from '#app/oauth/provider';
+import { OAUTH_PREFIX, oauthProvider } from '#app/oauth/provider';
+import { MCP_SCOPE, mcpResourceUrl } from '#config/mcp';
 
 /**
  * RFC 9728 document of the MCP endpoint: where assistants find the

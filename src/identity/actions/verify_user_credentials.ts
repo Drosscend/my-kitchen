@@ -1,24 +1,32 @@
 import { inject } from '@adonisjs/core';
 import hash from '@adonisjs/core/services/hash';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
-import { EmailAddress } from '#identity/domain/email_address';
-import { verifyPassword, type InvalidCredentialsError } from '#identity/domain/password';
+import { EmailAddress, MAX_EMAIL_LENGTH } from '#identity/domain/email_address';
+import {
+	PASSWORD_MAX_LENGTH,
+	PASSWORD_MIN_LENGTH,
+	verifyPassword,
+	type InvalidCredentialsError,
+} from '#identity/domain/password';
 import { UserRepository } from '#identity/repositories/user_repository';
 import type { User } from '#identity/domain/user';
-
-export interface VerifyUserCredentialsParams {
-	email: string;
-	password: string;
-}
-
-export type VerifyUserCredentialsResult = Result<User, InvalidCredentialsError>;
+import type { InferInput } from '@vinejs/vine/types';
 
 @inject()
 export class VerifyUserCredentials {
+	static readonly validator = vine.create({
+		email: vine.string().trim().email().maxLength(MAX_EMAIL_LENGTH),
+		password: vine.string().minLength(PASSWORD_MIN_LENGTH).maxLength(PASSWORD_MAX_LENGTH),
+	});
+
 	constructor(private readonly users: UserRepository) {}
 
-	async execute(params: VerifyUserCredentialsParams): Promise<VerifyUserCredentialsResult> {
-		const email = EmailAddress.create(params.email);
+	async execute(
+		input: InferInput<typeof VerifyUserCredentials.validator>,
+	): Promise<Result<User, InvalidCredentialsError>> {
+		const validated = await VerifyUserCredentials.validator.validate(input);
+		const email = EmailAddress.create(validated.email);
 		const user = email.ok ? await this.users.findUserByEmail(email.value) : null;
 
 		/**
@@ -31,8 +39,8 @@ export class VerifyUserCredentials {
 			return err({ type: 'invalid_credentials' });
 		}
 
-		const credentials = await verifyPassword(user.passwordHash, params.password);
+		const credentials = await verifyPassword(user.passwordHash, validated.password);
 
-		return credentials.ok ? ok(user) : err(credentials.error);
+		return credentials.ok ? ok(user) : credentials;
 	}
 }

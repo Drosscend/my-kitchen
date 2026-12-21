@@ -1,14 +1,10 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
-import { emailField } from '#app/identity/validators';
 import { RequestPasswordReset } from '#identity/actions/request_password_reset';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class ForgotPasswordController {
-	static readonly validator = vine.create({
-		email: emailField,
-	});
+	static readonly validator = RequestPasswordReset.validator;
 
 	constructor(private readonly requestPasswordReset: RequestPasswordReset) {}
 
@@ -17,8 +13,7 @@ export default class ForgotPasswordController {
 	}
 
 	async execute({ request, response, session }: HttpContext) {
-		const params = await request.validateUsing(ForgotPasswordController.validator);
-		await this.requestPasswordReset.execute(params);
+		await this.requestPasswordReset.execute(request.only(['email']));
 
 		session.flash('success', "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé");
 
