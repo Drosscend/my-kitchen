@@ -19,10 +19,13 @@ export interface PushServiceRefusedError {
 @inject()
 export class AddPushDevice {
 	static readonly validator = vine.create({
-		endpoint: vine.string().url({ protocols: ['https'], require_protocol: true }),
+		endpoint: vine
+			.string()
+			.url({ protocols: ['https'], require_protocol: true })
+			.maxLength(2048),
 		keys: vine.object({
-			p256dh: vine.string(),
-			auth: vine.string(),
+			p256dh: vine.string().maxLength(255),
+			auth: vine.string().maxLength(255),
 		}),
 		userAgent: vine.string().optional(),
 	});

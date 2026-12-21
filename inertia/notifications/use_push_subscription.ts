@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { toast } from '~/components/ui/toast';
 
 /**
  * - `install_app`: iPhone and iPad only offer push to the app installed
@@ -50,10 +51,16 @@ export function usePushSubscription() {
 
 		const registration = await navigator.serviceWorker.ready;
 
-		const subscription = await registration.pushManager.subscribe({
-			userVisibleOnly: true,
-			applicationServerKey: vapidPublicKey,
-		});
+		// The push service of the browser can be out of reach or turned off, as in Brave.
+		const subscription = await registration.pushManager
+			.subscribe({ userVisibleOnly: true, applicationServerKey: vapidPublicKey })
+			.catch(() => null);
+
+		if (!subscription) {
+			toast.error("Ce navigateur n'a pas pu activer les notifications, réessaie plus tard");
+
+			return null;
+		}
 
 		const { keys } = subscription.toJSON();
 		setEndpoint(subscription.endpoint);
