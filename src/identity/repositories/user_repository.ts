@@ -20,6 +20,13 @@ export interface EmailAlreadyTakenError {
 	type: 'email_already_taken';
 }
 
+class InvalidPersistedUserError extends Error {
+	constructor(readonly userId: string) {
+		super(`User "${userId}" has an invalid persisted email address`);
+		this.name = 'InvalidPersistedUserError';
+	}
+}
+
 @inject()
 export class UserRepository {
 	constructor(private readonly transactions: TransactionManager) {}
@@ -137,7 +144,7 @@ export class UserRepository {
 		const email = EmailAddress.create(record.email);
 
 		if (!email.ok) {
-			throw new Error(`Invalid email address persisted for user ${record.id}`);
+			throw new InvalidPersistedUserError(record.id);
 		}
 
 		return User.create({
