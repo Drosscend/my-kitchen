@@ -2,6 +2,7 @@ import { setTimeout } from 'node:timers/promises';
 import app from '@adonisjs/core/services/app';
 import logger from '@adonisjs/core/services/logger';
 import { Cron } from 'croner';
+import { DeleteExpiredInvitations } from '#households/actions/delete_expired_invitations';
 import { SendExpiryDigests } from '#notifications/actions/send_expiry_digests';
 
 /**
@@ -32,7 +33,21 @@ const expiryDigests = new Cron(
 	},
 );
 
+const expiredInvitations = new Cron(
+	'0 4 * * *',
+	{
+		timezone: 'Europe/Paris',
+		name: 'expired-invitations',
+		catch: (error) => logger.error({ err: error }, 'expired invitations were not deleted'),
+	},
+	async () => {
+		const deleteExpiredInvitations = await app.container.make(DeleteExpiredInvitations);
+		await deleteExpiredInvitations.execute();
+	},
+);
+
 app.terminating(async () => {
 	expiryDigests.stop();
+	expiredInvitations.stop();
 	await Promise.race([Promise.allSettled([running]), setTimeout(STOP_TIMEOUT_MS, undefined, { ref: false })]);
 });

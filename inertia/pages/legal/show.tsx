@@ -204,6 +204,10 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								Pour ne pas t'envoyer deux fois le même rappel, l'application retient les lots déjà signalés et la date
 								d'envoi.
 							</p>
+							<p>
+								Quand un membre invite quelqu'un par e-mail, l'adresse invitée est conservée jusqu'à la réponse, et au
+								plus tard jusqu'à la nuit qui suit l'expiration de l'invitation, au bout de sept jours.
+							</p>
 						</Subsection>
 
 						<Subsection title="Notifications">

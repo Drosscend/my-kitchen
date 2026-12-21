@@ -4,6 +4,7 @@ import { test } from '@japa/runner';
 import { errors } from '@vinejs/vine';
 import { CancelInvitation } from '#households/actions/cancel_invitation';
 import { CreateInvitationLink } from '#households/actions/create_invitation_link';
+import { DeleteExpiredInvitations } from '#households/actions/delete_expired_invitations';
 import { InviteByEmail } from '#households/actions/invite_by_email';
 import { JoinHousehold } from '#households/actions/join_household';
 import { LeaveHousehold } from '#households/actions/leave_household';
@@ -196,5 +197,27 @@ test.group('Household operations', (group) => {
 
 		const after = await storedHouseholds();
 		assert.deepEqual(after, { households: [], members: [], invitations: [] });
+	});
+
+	test('deletes the expired invitations and keeps those still open', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const household = await ownHousehold(ada);
+		const householdId = household.toString();
+		const invite = await app.container.make(InviteByEmail);
+		await invite.execute(ada, { householdId, email: 'late@example.com' });
+		await db
+			.updateTable('household_invitations')
+			.set({ expires_at: new Date(Date.now() - 1000) })
+			.execute();
+		await invite.execute(ada, { householdId, email: 'open@example.com' });
+
+		const deleteExpiredInvitations = await app.container.make(DeleteExpiredInvitations);
+		await deleteExpiredInvitations.execute();
+
+		const { invitations } = await storedHouseholds();
+		assert.deepEqual(
+			invitations.map(({ email }) => email),
+			['open@example.com'],
+		);
 	});
 });
