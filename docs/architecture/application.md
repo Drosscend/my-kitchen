@@ -25,6 +25,10 @@ A route on the content of a household (its pantry, shopping list, warning days, 
 
 An outcome worth counting is flashed under `event`, such as `{ name: 'signup-complete', data: { method: 'email' } }`, and the layout sends it to Umami. Event names are kebab-case and their data carries nothing personal.
 
+## MCP tools
+
+The route of the endpoint checks the access token, counts the request against the limit of its account, and only then reads the body. `McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`. A tool of `app/mcp/tools` is a thin adapter like a controller: it calls one Action or Query for a household of the token's owner (`inHousehold`) and answers with `result`, or with `refusal`, which turns a `Result` error into its French message. Its handler goes through `guard`: an unexpected failure is logged and the assistant only reads a generic message.
+
 ## Actions
 
 An Action is a use case that changes state, named as an imperative (`RegisterUser`), with an `execute` method and explicit parameter and result types.
@@ -47,6 +51,8 @@ Aggregate roots take a cuid2 from an `Identifier` subclass ([ADR 0005](../adr/00
 Repositories load and save whole aggregates and own the row mapping. Migrations hold the database invariants, the last defense for uniqueness and relations.
 
 A failed statement aborts its Postgres transaction: catching the error to carry on, or to return a `Result`, makes the commit raise `AbortedTransactionError`. Avoid the conflict instead, with `onConflict` for instance.
+
+In the web process, a statement waits at most 20 seconds for a lock and PostgreSQL ends a transaction left idle for 5 minutes. Ace commands, the migrations among them, have neither limit.
 
 ## Results and errors
 

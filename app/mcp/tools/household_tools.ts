@@ -1,14 +1,20 @@
 import { z } from 'zod';
-import { toolResult } from '#app/mcp/tool_result';
-import type { HouseholdScope } from '#app/mcp/household_scope';
-import type { McpServer } from '@modelcontextprotocol/server';
+import type { McpToolbox } from '#app/mcp/toolbox';
+
+/**
+ * The household a tool works on, among those of the token's owner.
+ */
+export const householdField = z
+	.string()
+	.optional()
+	.describe("L'id du foyer, donné par list_households. Facultatif quand l'utilisateur n'a qu'un foyer.");
 
 /**
  * The households the token's owner belongs to, so the assistant can name
  * one when a request could reach several.
  */
-export function registerHouseholdTools(server: McpServer, households: HouseholdScope) {
-	server.registerTool(
+export function registerHouseholdTools(toolbox: McpToolbox) {
+	toolbox.server.registerTool(
 		'list_households',
 		{
 			title: 'Lister les foyers',
@@ -26,9 +32,8 @@ export function registerHouseholdTools(server: McpServer, households: HouseholdS
 			}),
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
-		async () =>
-			toolResult({
-				households: households.households.map(({ id, name, isOwn }) => ({ id, name, isOwn })),
-			}),
+		toolbox.guard(async () =>
+			toolbox.result({ households: toolbox.households.map(({ id, name, isOwn }) => ({ id, name, isOwn })) }),
+		),
 	);
 }

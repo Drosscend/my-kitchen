@@ -1,8 +1,6 @@
 import app from '@adonisjs/core/services/app';
 import { z } from 'zod';
-import { shoppingErrorMessages } from '#app/inventory/error_messages';
-import { householdField, type HouseholdScope } from '#app/mcp/household_scope';
-import { toolError, toolResult } from '#app/mcp/tool_result';
+import { householdField } from '#app/mcp/tools/household_tools';
 import {
 	category,
 	categoryHelp,
@@ -18,9 +16,9 @@ import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items';
 import { StorePurchases } from '#inventory/actions/store_purchases';
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
+import type { McpToolbox } from '#app/mcp/toolbox';
 import type { ShoppingItem } from '#inventory/domain/shopping_item';
 import type { ShoppingItemView } from '#inventory/queries/shopping_list_query';
-import type { McpServer } from '@modelcontextprotocol/server';
 
 const itemOutput = z.object({
 	id: z.string(),
@@ -47,9 +45,9 @@ function toItemOutput(item: ShoppingItem | ShoppingItemView) {
 }
 
 /**
- * The shopping list as tools, every one scoped to the token's owner.
+ * The shopping list as tools, every one scoped to a household of the token's owner.
  */
-export async function registerShoppingTools(server: McpServer, households: HouseholdScope) {
+export async function registerShoppingTools(toolbox: McpToolbox) {
 	const [shoppingList, addShoppingItems, updateShoppingItem, removeShoppingItems, storePurchases] = await Promise.all([
 		app.container.make(ShoppingListQuery),
 		app.container.make(AddShoppingItems),
@@ -58,7 +56,7 @@ export async function registerShoppingTools(server: McpServer, households: House
 		app.container.make(StorePurchases),
 	]);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'list_shopping_items',
 		{
 			title: 'Lister les courses',
@@ -68,17 +66,18 @@ export async function registerShoppingTools(server: McpServer, households: House
 			outputSchema: z.object({ items: z.array(itemOutput.extend({ aisle: z.string() })) }),
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
-		async ({ household }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const items = await shoppingList.execute(householdId);
 
-				return toolResult({
+				return toolbox.result({
 					items: items.map((item) => ({ ...toItemOutput(item), aisle: item.aisleLabel })),
 				});
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'add_shopping_items',
 		{
 			title: 'Ajouter aux courses',
@@ -102,20 +101,21 @@ export async function registerShoppingTools(server: McpServer, households: House
 			outputSchema: z.object({ added: z.array(itemOutput), alreadyListed: z.array(itemOutput) }),
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
 		},
-		async ({ household, items }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, items }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await addShoppingItems.execute({ householdId, items });
 
 				return result.ok
-					? toolResult({
+					? toolbox.result({
 							added: result.value.added.map(toItemOutput),
 							alreadyListed: result.value.alreadyListed.map(toItemOutput),
 						})
-					: toolError(shoppingErrorMessages[result.error.type]);
+					: toolbox.refusal(result.error);
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'update_shopping_item',
 		{
 			title: 'Modifier un article des courses',
@@ -138,17 +138,16 @@ export async function registerShoppingTools(server: McpServer, households: House
 				openWorldHint: false,
 			},
 		},
-		async ({ household, id, ...changes }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, id, ...changes }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await updateShoppingItem.execute({ householdId, id, changes });
 
-				return result.ok
-					? toolResult({ item: toItemOutput(result.value) })
-					: toolError(shoppingErrorMessages[result.error.type]);
+				return result.ok ? toolbox.result({ item: toItemOutput(result.value) }) : toolbox.refusal(result.error);
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'remove_shopping_items',
 		{
 			title: 'Retirer des courses',
@@ -166,15 +165,16 @@ export async function registerShoppingTools(server: McpServer, households: House
 				openWorldHint: false,
 			},
 		},
-		async ({ household, ids }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, ids }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				await removeShoppingItems.execute({ householdId, ids });
 
-				return toolResult({ removed: true });
+				return toolbox.result({ removed: true });
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'store_purchases',
 		{
 			title: 'Ranger les achats',
@@ -198,19 +198,12 @@ export async function registerShoppingTools(server: McpServer, households: House
 			outputSchema: z.object({ ingredients: z.array(ingredientOutput) }),
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
 		},
-		async ({ household, purchases }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, purchases }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await storePurchases.execute({ householdId, purchases, discarded: [] });
 
-				if (result.ok) {
-					return toolResult({ ingredients: result.value.map(toOutput) });
-				}
-
-				return toolError(
-					result.error.type === 'missing_expiry_date'
-						? `${shoppingErrorMessages.missing_expiry_date} : ${result.error.name}`
-						: shoppingErrorMessages[result.error.type],
-				);
+				return result.ok ? toolbox.result({ ingredients: result.value.map(toOutput) }) : toolbox.refusal(result.error);
 			}),
+		),
 	);
 }
