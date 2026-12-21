@@ -25,6 +25,18 @@ interface CookingModeProps {
 	onShare: () => void;
 }
 
+/**
+ * The header and the footer stay under the cooking mode, out of reach of the
+ * Tab key and of screen readers. A modal dialog would also take the back button
+ * of Android, away from the home page that shows two demos in frames.
+ */
+function coverPage() {
+	const covered = document.querySelectorAll('header, footer, nav');
+	covered.forEach((element) => element.toggleAttribute('inert', true));
+
+	return () => covered.forEach((element) => element.toggleAttribute('inert', false));
+}
+
 export function CookingMode({
 	recipe,
 	currentStepIndex,
@@ -59,8 +71,19 @@ export function CookingMode({
 		.map((step, index) => ({ step, index, timer: activeTimers[step.ref] }))
 		.filter(({ timer, index }) => timer?.isRunning && index !== currentStepIndex);
 
+	const endedTimers = recipe.steps
+		.map((step, index) => ({ name: step.title ?? `Étape ${index + 1}`, timer: activeTimers[step.ref] }))
+		.filter(({ timer }) => timer?.remaining === 0);
+
 	return (
-		<div className="fixed inset-0 z-50 flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+		<main
+			ref={coverPage}
+			className="fixed inset-0 z-50 flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+		>
+			<h1 className="sr-only">{recipe.title}</h1>
+			<p role="alert" className="sr-only">
+				{endedTimers.map(({ name }) => `Minuteur terminé : ${name}`).join(', ')}
+			</p>
 			<div className="flex h-14 items-center justify-between gap-4 px-2 sm:px-4">
 				<Button variant="ghost" onClick={onExit}>
 					<XIcon data-icon="inline-start" /> Quitter
@@ -84,7 +107,12 @@ export function CookingMode({
 
 			<div className="flex-1 overflow-auto" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
 				<div className="flex min-h-full items-center justify-center px-6 py-8 sm:px-8">
-					<div className="w-full max-w-3xl">
+					<div aria-live="polite" aria-atomic className="w-full max-w-3xl">
+						{!isOnIngredients && (
+							<p className="sr-only">
+								Étape {currentStepIndex + 1} sur {totalSteps}
+							</p>
+						)}
 						{isOnIngredients && (
 							<>
 								<h2 className="mb-8 text-3xl sm:text-4xl lg:text-5xl">Ingrédients</h2>
@@ -163,6 +191,6 @@ export function CookingMode({
 					)}
 				</Button>
 			</div>
-		</div>
+		</main>
 	);
 }
