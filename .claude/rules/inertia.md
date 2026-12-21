@@ -9,7 +9,9 @@ paths:
 
 ## Components
 
-- `inertia/components/ui/` is shadcn registry code: never reformat, lint or clean it, only adapt an import path ([ADR 0006](../../docs/adr/0006-vendor-shadcn-components-instead-of-a-design-system.md)). Look there before writing a component.
+- `inertia/components/ui/` is shadcn registry code built on UI SDK: never reformat, lint or clean it. Only an import path and a text the user gets are adapted, and `toast.tsx` carries our look ([ADR 0006](../../docs/adr/0006-vendor-shadcn-components-instead-of-a-design-system.md)). Look there before writing a component.
+- Import a part of UI SDK directly only when `ui/` has no component for it, as the suggestions of a field do. Read `node_modules/@ui-sdk/react/docs/llms.txt` and the page of the component first.
+- A list or a menu renders in place, above the page: it inherits the styles of its parent and its events bubble there.
 - A page of the kitchen or of the settings goes in `Page`, and a settings page is made of the parts of `components/settings.tsx`.
 - A dialog is a `DialogSheet`, docked to the bottom on phones; a confirmation without a form is a `ConfirmDeleteDialog`. A dialog with a form closes only once its submission succeeds.
 - A search box filters with `search` of `inertia/search.ts`.

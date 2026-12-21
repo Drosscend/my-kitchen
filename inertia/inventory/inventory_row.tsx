@@ -94,7 +94,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 				value={ingredient[field]}
 				ariaLabel={editLabel}
 				icon={icon}
-				open
+				opensOnMount
 				onOpenChange={(open) => !open && setEditing(null)}
 				onValueChange={(value) => {
 					updateField(field, value);

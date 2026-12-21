@@ -134,7 +134,9 @@ function InvitationLink({ url }: { url: string }) {
 				{'share' in navigator && (
 					<Button
 						variant="outline"
-						onClick={() => navigator.share({ title: 'Rejoins mon foyer sur Mon Garde-Manger', url }).catch(() => {})}
+						onClick={() => {
+							navigator.share({ title: 'Rejoins mon foyer sur Mon Garde-Manger', url }).catch(() => {});
+						}}
 					>
 						<ShareIcon data-icon="inline-start" />
 						Partager

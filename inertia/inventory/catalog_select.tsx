@@ -11,8 +11,12 @@ interface CatalogSelectProps<T extends string> {
 	allLabel?: string;
 	icon?: (value: T) => ReactNode;
 	triggerClassName?: string;
-	open?: boolean;
+	opensOnMount?: boolean;
 	onOpenChange?: (open: boolean) => void;
+}
+
+function openList(trigger: HTMLButtonElement | null) {
+	trigger?.click();
 }
 
 export function CatalogSelect<T extends string>({
@@ -25,7 +29,7 @@ export function CatalogSelect<T extends string>({
 	allLabel,
 	icon,
 	triggerClassName,
-	open,
+	opensOnMount,
 	onOpenChange,
 }: CatalogSelectProps<T>) {
 	const label = value === 'all' ? allLabel : (options.find((option) => option.value === value)?.label ?? 'Choisir');
@@ -35,10 +39,14 @@ export function CatalogSelect<T extends string>({
 			name={name}
 			value={value}
 			onValueChange={(next) => next !== null && onValueChange(next)}
-			open={open}
 			onOpenChange={onOpenChange}
 		>
-			<SelectTrigger id={id} aria-label={ariaLabel} className={triggerClassName ?? 'w-full'}>
+			<SelectTrigger
+				ref={opensOnMount ? openList : undefined}
+				id={id}
+				aria-label={ariaLabel}
+				className={triggerClassName ?? 'w-full'}
+			>
 				<SelectValue>
 					{icon?.(value)}
 					{label}
@@ -46,16 +54,17 @@ export function CatalogSelect<T extends string>({
 			</SelectTrigger>
 			<SelectContent
 				align="start"
+				initialFocus="[aria-selected=true]"
 				className="w-max min-w-(--anchor-width) rounded-lg shadow-[0_12px_24px_-12px_rgb(74_55_40/0.45)] ring-input"
 			>
 				{allLabel && (
-					<SelectItem value="all">
+					<SelectItem value="all" label={allLabel}>
 						{icon && <span className="w-6 shrink-0" />}
 						{allLabel}
 					</SelectItem>
 				)}
 				{options.map((option) => (
-					<SelectItem key={option.value} value={option.value}>
+					<SelectItem key={option.value} value={option.value} label={option.label}>
 						{icon && <span className="flex w-6 shrink-0 justify-center">{icon(option.value)}</span>}
 						{option.label}
 					</SelectItem>

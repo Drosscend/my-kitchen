@@ -91,7 +91,7 @@ export function ExpiryWarningSettings({
 															min={0}
 															max={365}
 															name={`warnings[${index}][perishable]`}
-															defaultValue={warning.custom.perishable ?? ''}
+															defaultValue={warning.custom.perishable?.toString() ?? ''}
 															placeholder={String(warning.defaults.perishable)}
 															aria-label={`${warning.categoryLabel}, se gâte vite, jours avant la date`}
 															aria-invalid={Boolean(perishableError)}
@@ -110,7 +110,7 @@ export function ExpiryWarningSettings({
 															min={0}
 															max={365}
 															name={`warnings[${index}][shelfStable]`}
-															defaultValue={warning.custom.shelfStable ?? ''}
+															defaultValue={warning.custom.shelfStable?.toString() ?? ''}
 															placeholder={String(warning.defaults.shelfStable)}
 															aria-label={`${warning.categoryLabel}, se garde, jours avant la date`}
 															aria-invalid={Boolean(shelfStableError)}

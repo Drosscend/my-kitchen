@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { client } from '~/client';
+import { toast } from '~/components/ui/toast';
 import {
 	computeTimers,
 	hasRunningTimer,

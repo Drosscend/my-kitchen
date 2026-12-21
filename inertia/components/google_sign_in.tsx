@@ -40,7 +40,6 @@ export function GoogleSignIn() {
 				variant="outline"
 				size="lg"
 				className="w-full"
-				nativeButton={false}
 				render={<a href={client.urlFor('google.redirect')} />}
 				onClick={() => trackEvent('google-click')}
 			>

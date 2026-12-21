@@ -40,7 +40,6 @@ export default function ShowRecipe({ recipe, shopping }: PageProps) {
 				<div className="-mt-2 mb-4 flex items-center justify-between sm:mb-6">
 					<Button
 						variant="ghost"
-						nativeButton={false}
 						className="-ml-2.5 text-muted-foreground"
 						render={<Link route="recipes.index" routeParams={{ household: household.id }} />}
 					>
@@ -50,7 +49,6 @@ export default function ShowRecipe({ recipe, shopping }: PageProps) {
 					<div className="flex items-center gap-1">
 						<Button
 							variant="outline"
-							nativeButton={false}
 							render={<Link route="recipes.edit" routeParams={{ household: household.id, id: recipe.id }} />}
 						>
 							<PencilIcon data-icon="inline-start" />

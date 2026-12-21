@@ -43,7 +43,7 @@ export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: Sho
 						<Checkbox
 							checked={item.isInBasket}
 							onCheckedChange={toggle}
-							className="size-6.5 rounded-full border-2 shadow-none transition-colors duration-200 hover:border-primary"
+							className="size-6.5 cursor-pointer rounded-full border-2 shadow-none transition-colors duration-200 hover:border-primary"
 						/>
 						<span className="truncate text-[17px] font-semibold transition-colors duration-200 peer-data-checked:text-muted-foreground peer-data-checked:line-through">
 							{item.name}

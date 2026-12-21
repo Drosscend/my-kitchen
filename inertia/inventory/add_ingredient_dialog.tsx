@@ -37,7 +37,7 @@ export function AddIngredientDialog({
 					</Button>
 				}
 			/>
-			<DialogSheetContent initialFocus={() => usesTouch() || nameInput.current} className="sm:max-w-lg">
+			<DialogSheetContent initialFocus={usesTouch() ? 'content' : 'auto'} className="sm:max-w-lg">
 				<DialogHeader>
 					<DialogTitle className="text-xl font-extrabold">Ajouter au garde-manger</DialogTitle>
 				</DialogHeader>

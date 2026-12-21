@@ -21,8 +21,8 @@ const shieldConfig = defineConfig({
 			defaultSrc: [`'self'`],
 			scriptSrc: [`'self'`, '@nonce', ...(umamiOrigin ? [umamiOrigin] : [])],
 			/**
-			 * unsafe-inline is required for style attributes: Base UI and
-			 * the toaster position their elements with inline styles.
+			 * unsafe-inline is required by UI SDK, which adds its styles to
+			 * the page and positions the lists and sheets with inline ones.
 			 */
 			styleSrc: [`'self'`, `'unsafe-inline'`],
 			imgSrc: [`'self'`, 'data:'],

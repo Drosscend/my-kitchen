@@ -167,7 +167,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 
 	const actions = (
 		<>
-			<Button variant="outline" size="lg" nativeButton={false} render={backLink}>
+			<Button variant="outline" size="lg" render={backLink}>
 				Annuler
 			</Button>
 			<Button size="lg" className="flex-1" disabled={isEmpty || processing} onClick={save}>
@@ -181,7 +181,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 		<RecipeIngredientsContext value={draft.ingredients}>
 			<div className="max-md:pb-16">
 				<div className="-mt-2 mb-4 sm:mb-6">
-					<Button variant="ghost" nativeButton={false} className="-ml-2.5 text-muted-foreground" render={backLink}>
+					<Button variant="ghost" className="-ml-2.5 text-muted-foreground" render={backLink}>
 						<ArrowLeftIcon data-icon="inline-start" />
 						{recipe ? recipe.title : 'Recettes'}
 					</Button>

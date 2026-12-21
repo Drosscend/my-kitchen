@@ -86,7 +86,6 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 					<Button
 						size="lg"
 						className="h-12 w-fit px-5 text-base"
-						nativeButton={false}
 						render={<a href={claudeLink} target="_blank" rel="noreferrer" />}
 						onClick={() => trackEvent('connector-open', { assistant })}
 					>
@@ -96,7 +95,6 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 					<Button
 						size="lg"
 						className="h-12 w-fit px-5 text-base"
-						nativeButton={false}
 						render={<a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer" />}
 						onClick={() => trackEvent('connector-open', { assistant })}
 					>

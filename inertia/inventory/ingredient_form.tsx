@@ -424,9 +424,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 								</>
 							)}
 						</Button>
-						<span role="status" className="sr-only">
-							{addedName && `${addedName} : ajouté`}
-						</span>
+						<output className="sr-only">{addedName && `${addedName} : ajouté`}</output>
 					</>
 				)}
 			</Form>

@@ -2,11 +2,10 @@ import { Link, useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
 import { cn } from 'cn';
 import { BookOpenIcon, CircleUserRoundIcon, type LucideIcon, ShelvingUnitIcon, ShoppingBasketIcon } from 'lucide-react';
-import { type ReactElement, useEffect } from 'react';
-import { toast } from 'sonner';
+import { type ReactElement, useEffect, useEffectEvent } from 'react';
 import { client } from '~/client';
 import { Button } from '~/components/ui/button';
-import { Toaster } from '~/components/ui/sonner';
+import { Toaster, toast } from '~/components/ui/toast';
 import { HouseholdMenu } from '~/households/household_menu';
 import { type Swatch } from '~/swatch';
 import { trackEvent } from '~/track_event';
@@ -67,7 +66,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 		toast.dismiss();
 	}, [url]);
 
-	useEffect(() => {
+	const announce = useEffectEvent(() => {
 		if (flash.error) {
 			toast.error(flash.error);
 		}
@@ -80,14 +79,16 @@ export default function Layout({ children }: { children: ReactElement }) {
 			const { id, name, isAdded } = flash.listed;
 			toast.success(`${name} : ${isAdded ? 'ajouté aux courses' : 'déjà dans les courses'}`, {
 				duration: 6000,
-				action: isAdded && {
-					label: 'Annuler',
-					onClick: () =>
-						router.delete(
-							{ route: 'shopping.destroy', routeParams: { household: household.id, id } },
-							{ preserveScroll: true, preserveState: true },
-						),
-				},
+				action: isAdded
+					? {
+							label: 'Annuler',
+							onAction: () =>
+								router.delete(
+									{ route: 'shopping.destroy', routeParams: { household: household.id, id } },
+									{ preserveScroll: true, preserveState: true },
+								),
+						}
+					: undefined,
 			});
 		}
 
@@ -97,7 +98,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 				duration: 6000,
 				action: {
 					label: 'Annuler',
-					onClick: () =>
+					onAction: () =>
 						router.visit(
 							{ route: 'shopping.restore', routeParams: { household: household.id } },
 							{ data: removed, preserveScroll: true, preserveState: true },
@@ -109,7 +110,9 @@ export default function Layout({ children }: { children: ReactElement }) {
 		if (flash.event) {
 			trackEvent(flash.event.name, flash.event.data);
 		}
-	}, [flash, household, isOnShoppingList, router]);
+	});
+
+	useEffect(() => announce(), [flash]);
 
 	return (
 		<div className="flex min-h-dvh flex-col">
@@ -153,16 +156,10 @@ export default function Layout({ children }: { children: ReactElement }) {
 						</nav>
 					) : (
 						<div className="flex items-center gap-2">
-							<Button
-								variant="ghost"
-								nativeButton={false}
-								className="max-sm:hidden"
-								render={<Link route="session.create" />}
-							>
+							<Button variant="ghost" className="max-sm:hidden" render={<Link route="session.create" />}>
 								Se connecter
 							</Button>
 							<Button
-								nativeButton={false}
 								render={<Link route="new_account.create" />}
 								onClick={() => trackEvent('signup-click', { location: 'header' })}
 							>
@@ -250,7 +247,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 				</nav>
 			)}
 
-			<Toaster position="top-center" />
+			<Toaster />
 		</div>
 	);
 }

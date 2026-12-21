@@ -33,11 +33,7 @@ export function OngoingCookingSessions({ sessions }: { sessions: OngoingCookingS
 								{session.startedBy && ` · lancée par ${session.startedBy}`}
 							</p>
 						</div>
-						<Button
-							variant="outline"
-							nativeButton={false}
-							render={<Link route="cooking.show" routeParams={{ code: session.code }} />}
-						>
+						<Button variant="outline" render={<Link route="cooking.show" routeParams={{ code: session.code }} />}>
 							Reprendre
 						</Button>
 					</li>

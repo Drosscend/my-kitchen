@@ -66,7 +66,7 @@ export function ExpiryChoice({ label, state, expiresOn, onChange }: ExpiryChoice
 	}
 
 	return (
-		<div role="group" aria-label={label} className="flex flex-col gap-2">
+		<fieldset aria-label={label} className="flex min-w-0 flex-col gap-2">
 			<div className="grid grid-cols-3 gap-2">
 				{options.map((option) => (
 					<Chip key={option.label} aria-pressed={expiresOn === option.value} onClick={() => choose(option.value)}>
@@ -97,6 +97,6 @@ export function ExpiryChoice({ label, state, expiresOn, onChange }: ExpiryChoice
 					}}
 				/>
 			)}
-		</div>
+		</fieldset>
 	);
 }

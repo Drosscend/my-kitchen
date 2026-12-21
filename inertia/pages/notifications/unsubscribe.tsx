@@ -13,7 +13,7 @@ export default function Unsubscribe({ token, isSubscribed }: PageProps) {
 				<Head title="Désabonnement confirmé" />
 				<AuthShell title="Désabonnement confirmé">
 					<p className="text-sm">Tu ne recevras plus les péremptions du matin par e-mail.</p>
-					<Button nativeButton={false} size="lg" className="mt-6 w-full" render={<Link route="home" />}>
+					<Button size="lg" className="mt-6 w-full" render={<Link route="home" />}>
 						Retour à l'accueil
 					</Button>
 				</AuthShell>
