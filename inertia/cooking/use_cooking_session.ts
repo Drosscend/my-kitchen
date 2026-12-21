@@ -5,17 +5,26 @@ import { acquireWakeLock, ensureAudioContext, playTimerSound, releaseWakeLock } 
 import {
 	computeTimers,
 	hasRunningTimer,
-	resetTimer as withoutTimer,
-	startTimer as withStartedTimer,
-	stopTimer as withStoppedTimer,
+	resetTimer as timerReset,
+	startTimer as timerStarted,
+	stopTimer as timerStopped,
+	withTimerChange,
+	type TimerChange,
 } from '~/cooking/timers';
-import { type CookingSessionPayload, type CookingSessionUpdate } from '~/cooking/types';
+import { type CookingSessionPayload } from '~/cooking/types';
 
 const POLL_INTERVAL_MS = 500;
 
 // A hidden tab still has to hear about a timer started on another device.
 const HIDDEN_POLL_INTERVAL_MS = 5000;
 const MAX_RETRY_DELAY_MS = 30_000;
+
+// A browser runs a longer timeout at once.
+const MAX_TIMEOUT_MS = 2 ** 31 - 1;
+
+type SessionState = CookingSessionPayload['state'];
+
+type CookingSessionUpdate = Partial<Pick<SessionState, 'currentStepIndex' | 'closed'> & { activeTimers: TimerChange }>;
 
 /**
  * Every date of a session (updatedAt, a timer's startedAt) is in server
@@ -29,7 +38,9 @@ export function useCookingSession(initial: CookingSessionPayload) {
 	const clockOffset = useRef(0);
 	const [activeTimers, setActiveTimers] = useState(() => computeTimers(initial.state.activeTimers, initial.serverNow));
 	const latest = useRef(session);
-	const lastUpdate = useRef(initial.state.updatedAt);
+	// The browser restores a page left earlier with the props it had, its server clock included: the first answer is
+	// always applied.
+	const lastUpdate = useRef(0);
 	// In-flight PATCH count. A poll answer that left before them describes
 	// an earlier state, and applying it would undo the change just made.
 	const pending = useRef(0);
@@ -45,7 +56,6 @@ export function useCookingSession(initial: CookingSessionPayload) {
 	}
 
 	const applyRemote = useEffectEvent((payload: CookingSessionPayload) => {
-		clockOffset.current = payload.serverNow - Date.now();
 		setSession(payload);
 		lastUpdate.current = payload.state.updatedAt;
 		setActiveTimers(computeTimers(payload.state.activeTimers, serverNow()));
@@ -81,6 +91,8 @@ export function useCookingSession(initial: CookingSessionPayload) {
 
 					const payload: CookingSessionPayload = await response.json();
 
+					clockOffset.current = payload.serverNow - Date.now();
+
 					if (pending.current === 0 && payload.state.updatedAt > lastUpdate.current) {
 						applyRemote(payload);
 					}
@@ -109,7 +121,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
 			}
 		}
 
-		let timeout = setTimeout(poll, delay);
+		let timeout = setTimeout(poll, 0);
 		document.addEventListener('visibilitychange', catchUp);
 
 		return () => {
@@ -139,7 +151,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
 		const timeouts = Object.values(syncedTimers)
 			.filter((timer) => timer.pausedRemaining === undefined)
 			.map((timer) => timer.startedAt + timer.total * 1000 - now)
-			.filter((delay) => delay > 0)
+			.filter((delay) => delay > 0 && delay <= MAX_TIMEOUT_MS)
 			.map((delay) => setTimeout(playTimerSound, delay));
 
 		return () => timeouts.forEach(clearTimeout);
@@ -162,21 +174,21 @@ export function useCookingSession(initial: CookingSessionPayload) {
 		};
 	}, []);
 
-	function update(change: CookingSessionUpdate) {
+	function update({ activeTimers: timerChange, ...change }: CookingSessionUpdate) {
 		const current = latest.current;
-		const optimistic = { ...current, state: { ...current.state, ...change } };
+		const timers = withTimerChange(current.state.activeTimers, timerChange ?? {});
+		const optimistic = { ...current, state: { ...current.state, ...change, activeTimers: timers } };
 		setSession(optimistic);
 		latest.current = optimistic;
 
-		if (change.activeTimers) {
-			setActiveTimers(computeTimers(change.activeTimers, serverNow()));
-		}
+		setActiveTimers(computeTimers(timers, serverNow()));
 
 		pending.current += 1;
-		fetch(client.urlFor('cooking.state.update', { code: initial.code }), {
+
+		return fetch(client.urlFor('cooking.state.update', { code: initial.code }), {
 			method: 'PATCH',
 			headers: { 'content-type': 'application/json', 'accept': 'application/json' },
-			body: JSON.stringify(change),
+			body: JSON.stringify({ ...change, activeTimers: timerChange }),
 		})
 			.then((response) => (response.ok ? response.json() : Promise.reject(new Error())))
 			.then((payload: CookingSessionPayload) => {
@@ -201,17 +213,15 @@ export function useCookingSession(initial: CookingSessionPayload) {
 
 	function startTimer(id: string, duration: number) {
 		ensureAudioContext();
-		update({
-			activeTimers: withStartedTimer(latest.current.state.activeTimers, id, duration, serverNow()),
-		});
+		update({ activeTimers: timerStarted(latest.current.state.activeTimers, id, duration, serverNow()) });
 	}
 
 	function stopTimer(id: string) {
-		update({ activeTimers: withStoppedTimer(latest.current.state.activeTimers, id, serverNow()) });
+		update({ activeTimers: timerStopped(latest.current.state.activeTimers, id, serverNow()) });
 	}
 
 	function resetTimer(id: string) {
-		update({ activeTimers: withoutTimer(latest.current.state.activeTimers, id) });
+		update({ activeTimers: timerReset(id) });
 	}
 
 	return {

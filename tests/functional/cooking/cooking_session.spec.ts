@@ -78,7 +78,7 @@ test.group('Cooking sessions', (group) => {
 		assert.lengthOf(cookingSessions, 0);
 	});
 
-	test('stamps updates on the server and merges timers as a whole', async ({ client, assert }) => {
+	test('stamps updates on the server and keeps the timers they do not change', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		const { code } = await startSession(client, user);
 		const before = await client.get(`/cook/${code}/state`);

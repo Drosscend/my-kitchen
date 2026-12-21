@@ -1,24 +1,23 @@
 import '@japa/assert';
 import { test } from '@japa/runner';
-import { computeTimers, hasRunningTimer, resetTimer, startTimer, stopTimer } from './timers.js';
+import { computeTimers, hasRunningTimer, resetTimer, startTimer, stopTimer, withTimerChange } from './timers.js';
 
 const START = Date.UTC(2026, 11, 12, 18);
+const RUNNING = withTimerChange({}, startTimer({}, 'rest', 60, START));
 
 test.group('Cooking timers', () => {
 	test('counts down to zero, then stops', ({ assert }) => {
-		const timers = startTimer({}, 'rest', 60, START);
-
-		assert.deepEqual(computeTimers(timers, START + 20_900), {
+		assert.deepEqual(computeTimers(RUNNING, START + 20_900), {
 			rest: { remaining: 40, total: 60, isRunning: true },
 		});
-		assert.deepEqual(computeTimers(timers, START + 90_000), {
+		assert.deepEqual(computeTimers(RUNNING, START + 90_000), {
 			rest: { remaining: 0, total: 60, isRunning: false },
 		});
 	});
 
 	test('holds the remaining time while paused, then starts again from it', ({ assert }) => {
-		const paused = stopTimer(startTimer({}, 'rest', 60, START), 'rest', START + 20_000);
-		const resumed = startTimer(paused, 'rest', 60, START + 100_000);
+		const paused = withTimerChange(RUNNING, stopTimer(RUNNING, 'rest', START + 20_000));
+		const resumed = withTimerChange(paused, startTimer(paused, 'rest', 60, START + 100_000));
 
 		assert.deepEqual(computeTimers(paused, START + 100_000), {
 			rest: { remaining: 40, total: 60, isRunning: false },
@@ -27,20 +26,20 @@ test.group('Cooking timers', () => {
 		assert.isTrue(computeTimers(resumed, START + 110_000).rest.isRunning);
 	});
 
-	test('leaves the timers of the other steps alone', ({ assert }) => {
-		const timers = startTimer(startTimer({}, 'rest', 60, START), 'bake', 600, START);
+	test('changes only the timer it is asked for', ({ assert }) => {
+		const baking = startTimer(RUNNING, 'bake', 600, START);
+		const both = withTimerChange(RUNNING, baking);
 
-		assert.sameMembers(Object.keys(timers), ['rest', 'bake']);
-		assert.equal(computeTimers(stopTimer(timers, 'rest', START), START + 5_000).bake.remaining, 595);
-		assert.deepEqual(Object.keys(resetTimer(timers, 'rest')), ['bake']);
-		assert.deepEqual(stopTimer(timers, 'unknown', START), timers);
+		assert.deepEqual(Object.keys(baking), ['bake']);
+		assert.sameMembers(Object.keys(both), ['rest', 'bake']);
+		assert.deepEqual(Object.keys(stopTimer(both, 'rest', START)), ['rest']);
+		assert.deepEqual(Object.keys(withTimerChange(both, resetTimer('rest'))), ['bake']);
+		assert.deepEqual(stopTimer(both, 'unknown', START), {});
 	});
 
 	test('knows whether a timer is running', ({ assert }) => {
-		const timers = startTimer({}, 'rest', 60, START);
-
-		assert.isTrue(hasRunningTimer(timers));
-		assert.isFalse(hasRunningTimer(stopTimer(timers, 'rest', START)));
+		assert.isTrue(hasRunningTimer(RUNNING));
+		assert.isFalse(hasRunningTimer(withTimerChange(RUNNING, stopTimer(RUNNING, 'rest', START))));
 		assert.isFalse(hasRunningTimer({}));
 	});
 });

@@ -57,7 +57,7 @@ export class StartCookingSession {
 					startedById: actor.getIdentifier(),
 					recipe,
 					state: INITIAL_STATE,
-					expiresAt: sessionExpiry(now),
+					expiresAt: sessionExpiry(INITIAL_STATE, now),
 				});
 
 				return code ? ok({ code, recipeTitle: recipe.title }) : err({ type: 'code_exhausted' });

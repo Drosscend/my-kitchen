@@ -38,14 +38,14 @@ export class StartDemoCookingSession {
 		return this.transactions.run(async (): Promise<Result<string, CodeExhaustedError>> => {
 			const now = new Date();
 			await this.sessions.deleteExpired(now);
-			const state = applyUpdate(INITIAL_STATE, update, DEMO_RECIPE.steps);
+			const state = applyUpdate(INITIAL_STATE, update, DEMO_RECIPE.steps, now);
 
 			const code = await this.sessions.create({
 				householdId: null,
 				startedById: null,
 				recipe: DEMO_RECIPE,
 				state,
-				expiresAt: sessionExpiry(now),
+				expiresAt: sessionExpiry(state, now),
 			});
 
 			return code ? ok(code) : err({ type: 'code_exhausted' });

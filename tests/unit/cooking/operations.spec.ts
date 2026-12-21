@@ -1,10 +1,13 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { StartCookingSession } from '#cooking/actions/start_cooking_session';
+import { UpdateCookingSession } from '#cooking/actions/update_cooking_session';
+import { CookingSessionQuery } from '#cooking/queries/cooking_session_query';
 import { OngoingCookingSessionsQuery } from '#cooking/queries/ongoing_cooking_sessions_query';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { db } from '#shared/services/db';
 import { ownHousehold } from '#tests/helpers/households';
+import { overlap } from '#tests/helpers/overlap';
 import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
@@ -29,9 +32,9 @@ async function startedSession() {
 
 	const recipeId = valueOf(added).id;
 	const start = await app.container.make(StartCookingSession);
-	await start.execute(ada, { householdId, recipeId });
+	const started = await start.execute(ada, { householdId, recipeId });
 
-	return { household, householdId, recipeId };
+	return { household, householdId, recipeId, code: valueOf(started) };
 }
 
 test.group('Cooking operations', (group) => {
@@ -50,5 +53,53 @@ test.group('Cooking operations', (group) => {
 		assert.isNull(listed);
 		const sessions = await db.selectFrom('cooking_sessions').select('code').execute();
 		assert.lengthOf(sessions, 1);
+	});
+
+	test('keeps the timers two devices start at the same time', async ({ assert }) => {
+		const { code } = await startedSession();
+		const update = await app.container.make(UpdateCookingSession);
+		const read = await app.container.make(CookingSessionQuery);
+		const rest = { total: 12 * 3600, startedAt: Date.now() };
+		const bake = { total: 1800, startedAt: Date.now() };
+
+		await overlap(
+			() => update.execute({ code, activeTimers: { rest } }),
+			() => update.execute({ code, activeTimers: { bake } }),
+		);
+
+		const session = await read.execute(code);
+		assert.deepEqual(session?.state.activeTimers, { rest, bake });
+	});
+
+	test('stamps a change once the previous one is committed', async ({ assert }) => {
+		const { code } = await startedSession();
+		const update = await app.container.make(UpdateCookingSession);
+		let committedAfter = 0;
+
+		const second = await overlap(
+			async () => {
+				await update.execute({ code, currentStepIndex: 0 });
+				committedAfter = Date.now() + 100;
+			},
+			() => update.execute({ code, currentStepIndex: 1 }),
+		);
+
+		assert.isAbove(valueOf(second).updatedAt.getTime(), committedAfter);
+	});
+
+	test('outlives its longest running timer', async ({ assert }) => {
+		const { code } = await startedSession();
+		const update = await app.container.make(UpdateCookingSession);
+		const startedAt = Date.now();
+		await update.execute({ code, activeTimers: { rest: { total: 12 * 3600, startedAt } } });
+		await update.execute({ code, currentStepIndex: 1 });
+
+		const { expires_at: expiresAt } = await db
+			.selectFrom('cooking_sessions')
+			.select('expires_at')
+			.where('code', '=', code)
+			.executeTakeFirstOrThrow();
+
+		assert.isAbove(expiresAt.getTime(), startedAt + 12 * 3600 * 1000);
 	});
 });
