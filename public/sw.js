@@ -17,11 +17,22 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
 	event.notification.close();
 	const url = new URL(event.notification.data.url, self.location.origin).href;
-	event.waitUntil(
-		self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windows) => {
-			const open = windows.find((client) => client.url.startsWith(self.location.origin));
-
-			return open ? open.navigate(url).then((client) => client?.focus()) : self.clients.openWindow(url);
-		}),
-	);
+	event.waitUntil(openPage(url));
 });
+
+// Reuses a window of the app, unless a recipe is being edited in one, which holds
+// a lock (use_editing_lock.ts): nothing tells here which one, as the address of a
+// client stays the one it was loaded with. A window this worker does not control
+// refuses to navigate.
+async function openPage(url) {
+	const [windows, locks] = await Promise.all([
+		self.clients.matchAll({ type: 'window', includeUncontrolled: true }),
+		self.navigator.locks.query(),
+	]);
+
+	const isEditing = locks.held.some((lock) => lock.name === 'recipe-editing');
+	const reusable = isEditing ? undefined : windows[0];
+	const page = await reusable?.navigate(url).catch(() => null);
+
+	return page ? page.focus() : self.clients.openWindow(url);
+}
