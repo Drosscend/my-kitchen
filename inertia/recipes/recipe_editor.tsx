@@ -12,8 +12,9 @@ import { RecipeIngredientsContext, StepEditor } from '~/recipes/step_editor';
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/types';
 
 /**
- * Asks before leaving a recipe with unsaved changes, whether through a
- * link of the app or by closing the tab.
+ * Asks before leaving a recipe with unsaved changes: through a link of the
+ * app, the back button, which Inertia announces to nobody, or by closing
+ * the tab.
  */
 function useLeaveGuard(isDirty: boolean) {
 	useEffect(() => {
@@ -21,18 +22,28 @@ function useLeaveGuard(isDirty: boolean) {
 			return;
 		}
 
+		const canLeave = () => window.confirm('Quitter sans enregistrer les modifications ?');
 		const warnOnUnload = (event: BeforeUnloadEvent) => event.preventDefault();
 		window.addEventListener('beforeunload', warnOnUnload);
 
 		const removeVisitGuard = inertiaRouter.on('before', (event) => {
-			if (event.detail.visit.method === 'get' && !window.confirm('Quitter sans enregistrer les modifications ?')) {
+			if (event.detail.visit.method === 'get' && !canLeave()) {
 				event.preventDefault();
 			}
 		});
 
+		const guardTraversal = (event: NavigateEvent) => {
+			if (event.navigationType === 'traverse' && event.cancelable && !canLeave()) {
+				event.preventDefault();
+			}
+		};
+
+		window.navigation?.addEventListener('navigate', guardTraversal);
+
 		return () => {
 			window.removeEventListener('beforeunload', warnOnUnload);
 			removeVisitGuard();
+			window.navigation?.removeEventListener('navigate', guardTraversal);
 		};
 	}, [isDirty]);
 }

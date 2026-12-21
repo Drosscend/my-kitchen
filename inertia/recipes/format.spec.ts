@@ -1,6 +1,6 @@
 import '@japa/assert';
 import { test } from '@japa/runner';
-import { formatSince } from './format.js';
+import { formatSince, resolveStep } from './format.js';
 
 test.group('Recipe age', () => {
 	test('says {expected}')
@@ -25,5 +25,14 @@ test.group('Recipe age', () => {
 		assert.equal(formatSince(new Date(2026, 11, 5).toISOString(), sunday), 'la semaine dernière');
 		assert.equal(formatSince(new Date(2026, 10, 30).toISOString(), sunday), 'la semaine dernière');
 		assert.equal(formatSince(new Date(2026, 10, 29).toISOString(), sunday), 'il y a 2 semaines');
+	});
+});
+
+test.group('Step text', () => {
+	test('shows its timer where it is mentioned, and nothing once it has none', ({ assert }) => {
+		const step = { ref: 'rest', title: null, content: 'Laisser lever {timer}.', timerSeconds: 600 };
+
+		assert.equal(resolveStep(step, new Map()), 'Laisser lever 10min.');
+		assert.equal(resolveStep({ ...step, timerSeconds: null }, new Map()), 'Laisser lever.');
 	});
 });
