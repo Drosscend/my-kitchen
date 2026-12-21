@@ -30,6 +30,7 @@ export default defineConfig({
 		() => import('@adonisjs/session/commands'),
 		() => import('@adonisjs/inertia/commands'),
 		() => import('@adonisjs/mail/commands'),
+		() => import('@adonisjs/queue/commands'),
 	],
 
 	/*
@@ -58,6 +59,7 @@ export default defineConfig({
 		() => import('@adonisjs/inertia/inertia_provider'),
 		() => import('@adonisjs/auth/auth_provider'),
 		() => import('@adonisjs/mail/mail_provider'),
+		() => import('@adonisjs/queue/queue_provider'),
 		() => import('@adonisjs/limiter/limiter_provider'),
 		() => import('@adonisjs/ally/ally_provider'),
 	],
@@ -76,8 +78,13 @@ export default defineConfig({
 		() => import('#start/validator'),
 		() => import('#start/view'),
 		() => import('#start/events'),
+		() => import('#start/mail'),
 		{
 			file: () => import('#start/scheduler'),
+			environment: ['web'],
+		},
+		{
+			file: () => import('#start/worker'),
 			environment: ['web'],
 		},
 	],

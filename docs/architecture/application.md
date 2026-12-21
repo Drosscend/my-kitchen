@@ -5,7 +5,7 @@ A modular monolith: one slice per capability, delivery in `app`, application cod
 ## Layout
 
 ```text
-app/<capability>/   routes.ts, controllers, validators, transformers
+app/<capability>/   routes.ts, controllers, validators, transformers, jobs
 src/<capability>/   actions, queries, domain, repositories, services
 inertia/            pages, layouts, browser state
 ```
@@ -38,6 +38,8 @@ An Action is a use case that changes state, named as an imperative (`RegisterUse
 - It knows nothing of HTTP: no status, redirect, flash or translated text.
 - It may call another Action that is a use case on its own. Shared implementation details go in a private method or in `src/<capability>/services`.
 
+`mail.sendLater` stores the mail in the queue, where the worker of the web process sends it ([ADR 0017](../adr/0017-queue-the-mails-in-postgres.md)). A job keeps its thrown errors for the retry policy and never logs what it carries.
+
 Ace commands are thin adapters: `create:user` calls `RegisterUser`, like the signup form. `db:seed`, a development tool, also writes directly to empty the account and backdate its sample recipes.
 
 ## Queries
@@ -49,6 +51,8 @@ A Query is a read with business meaning: joins, aggregates, filters, a screen. I
 Aggregate roots take a cuid2 from an `Identifier` subclass ([ADR 0005](../adr/0005-use-cuid2-identifiers-generated-in-the-domain.md)). Value Objects are immutable and validate themselves, aggregates protect their invariants on command paths. A write with no behavior may stay in an Action and its repository.
 
 Repositories load and save whole aggregates and own the row mapping. Migrations hold the database invariants, the last defense for uniqueness and relations.
+
+Create a migration with `node ace make:migration <name>`, so its file name starts with the time it was created. The migrator runs every pending one in name order, even when a newer one is already applied, so migrations from parallel branches must not depend on each other. Once a migration is on `main`, leave it unchanged.
 
 A failed statement aborts its Postgres transaction: catching the error to carry on, or to return a `Result`, makes the commit raise `AbortedTransactionError`. Avoid the conflict instead, with `onConflict` for instance.
 
