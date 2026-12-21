@@ -1,0 +1,32 @@
+---
+paths:
+  - 'inertia/**'
+---
+
+# Interface
+
+`inertia/pages` holds the pages, `inertia/components` what several of them share, and the other folders the components, hooks and helpers of one part of the application, such as `inertia/recipes`.
+
+## Components
+
+- `inertia/components/ui/` is shadcn registry code: never reformat, lint or clean it, only adapt an import path ([ADR 0006](../../docs/adr/0006-vendor-shadcn-components-instead-of-a-design-system.md)). Look there before writing a component.
+- A page of the kitchen or of the settings goes in `Page`, and a settings page is made of the parts of `components/settings.tsx`.
+- A dialog is a `DialogSheet`, docked to the bottom on phones; a confirmation without a form is a `ConfirmDeleteDialog`. A dialog with a form closes only once its submission succeeds.
+- A search box filters with `search` of `inertia/search.ts`.
+- Recipe steps and notes are edited with TipTap.
+- React Compiler is on: no `useMemo`, `useCallback` or `memo`.
+
+## Styles
+
+- The theme lives in `inertia/css/app.css`, light only: no `dark:` class. Use its colours and its utilities, such as `magnet`, `highlight`, `paper-stack`, `ruled` and `page-width`.
+- Tailwind classes live in `className` only, never in a constant or a lookup table: a variant goes through a `data-*` attribute, a colour through `data-swatch`, a grid shared by siblings through a CSS variable on their parent, a recurring block through an `@utility`.
+
+## Navigation and forms
+
+- Navigate and submit with `Link`, `Form` and `useRouter` of `@adonisjs/inertia/react` and a route name. A URL text comes from `client.urlFor`, never from a string built by hand.
+- A link or a form on the content of a household carries the one of `useHousehold`.
+- Each form of a settings page has its own `errorBag`.
+
+## Rendering on the server
+
+The pages listed in `config/inertia.ts` are rendered on the server ([ADR 0013](../../docs/adr/0013-render-the-indexed-pages-on-the-server.md)): they and the layout read nothing from `window`, the clock or the local time zone during render. The current day is the `today` shared prop.

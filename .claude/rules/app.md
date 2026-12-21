@@ -1,0 +1,37 @@
+---
+paths:
+  - 'app/**'
+  - 'start/**'
+---
+
+# Delivery
+
+## Controllers
+
+- A controller has at most two public methods, named in the route: `render` reads through Queries and renders the page; `execute` passes the request to an Action. No query, validation or transaction of its own.
+- A page with several forms gets one `execute` controller per form. Both methods share a controller only when the page exists for that one command, such as `LoginController`.
+- `execute` gives the Action the signed-in user, then the fields of its form with `request.only([...])` before the identifiers of the route, so the body never replaces them.
+- The controller of a form exposes the validator of its Action as `static readonly validator`, which only types the route.
+- It maps every `Result` error to its French text in `error_messages.ts`: under its field with `session.flashInputErrors()` when the user can fix it there, otherwise as an `error` flash. It then redirects.
+- A Query that returns null renders `errors/not_found` with a 404.
+- An outcome worth counting is flashed under `event`, such as `{ name: 'signup-complete', data: { method: 'email' } }`: the name in kebab-case, nothing personal in the data.
+
+## Routes
+
+- A route on the content of a household lives under `/households/:household` and goes through `auth`, `verified` and `household`. Read the household from `ctx.householdId`, never from the body.
+- A route that sends a mail on demand or accepts a guessable code takes a throttle of `start/limiter.ts`.
+- A page search engines index is rendered on the server by `config/inertia.ts`, listed in the sitemap controller, and passes its `seo` props.
+
+## Transformers
+
+- Transformers define what the browser sees: named fields, never a whole domain object, an exception or a secret.
+
+## MCP tools
+
+- A tool is a thin adapter like a controller: one Action or Query, called in `inHousehold`, answered with `result` or `refusal`, its handler wrapped in `guard`.
+- Its schemas are written with VineJS, never zod: `operationInput` advertises the validator of an operation, `toolSchema` serves the input of a tool that is no operation and the output of any.
+- A boolean is `vine.boolean({ strict: true })`, or its JSON Schema lists every text a form may send.
+
+## Jobs
+
+- A job keeps its thrown errors for the retry policy and never logs what it carries.
