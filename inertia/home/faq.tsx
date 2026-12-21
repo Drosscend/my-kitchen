@@ -49,7 +49,7 @@ const questions = [
 	{
 		question: 'Où sont stockées mes données ?',
 		answer:
-			'Sur un serveur en Allemagne, dans l’Union européenne. Tu les supprimes depuis ton compte, en un clic. Un foyer partagé reste à ses autres membres.',
+			'Sur un serveur en Allemagne, dans l’Union européenne. Tu les supprimes quand tu veux depuis ton compte. Un foyer partagé reste à ses autres membres.',
 	},
 ];
 

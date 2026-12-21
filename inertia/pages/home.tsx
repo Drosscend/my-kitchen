@@ -211,7 +211,7 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 							['Prix', 'Gratuit, partage compris'],
 							['Publicité et pistage', 'Aucun'],
 							['Hébergement', 'Allemagne, Union européenne'],
-							['Tes données', 'Supprimées depuis ton compte, en un clic'],
+							['Tes données', 'Supprimées quand tu veux depuis ton compte'],
 							['Invités en cuisine', 'Sans compte'],
 						].map(([term, value]) => (
 							<div key={term} className="flex justify-between gap-6 py-3.5">

@@ -152,9 +152,8 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 
 						<Subsection title="Compte">
 							<p>
-								Ton compte conserve ton adresse e-mail, ton prénom si tu le renseignes et ton mot de passe, enregistré
-								sous forme hachée et jamais en clair. Ces données sont nécessaires au service que tu demandes en créant
-								un compte.
+								Ton compte conserve ton adresse e-mail, ton prénom et ton mot de passe, enregistré sous forme hachée et
+								jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte.
 							</p>
 						</Subsection>
 
@@ -169,7 +168,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							<p>
 								Lancer une session de cuisine crée une copie de la recette, consultable sans compte par toute personne
 								qui connaît son code à six chiffres. Elle cesse d'être accessible six heures après sa dernière
-								modification, puis est supprimée.
+								modification, ou après la fin du dernier minuteur s'il se termine plus tard, puis est supprimée.
 							</p>
 						</Subsection>
 
@@ -197,9 +196,9 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						<Subsection title="E-mails">
 							<p>
 								Ton adresse ne sert qu'aux e-mails liés à ton compte : confirmation d'adresse, réinitialisation du mot
-								de passe, alertes de sécurité et rappels de péremption. Ces rappels sont activés par défaut et se
-								désactivent depuis ton compte ou par la désinscription en un clic de ta messagerie. Aucune lettre
-								d'information ni aucun message commercial ne t'est envoyé.
+								de passe, alertes de sécurité, invitations dans un foyer et rappels de péremption. Ces rappels sont
+								activés par défaut et se désactivent depuis ton compte ou par la désinscription en un clic de ta
+								messagerie. Aucune lettre d'information ni aucun message commercial ne t'est envoyé.
 							</p>
 							<p>
 								Pour ne pas t'envoyer deux fois le même rappel, l'application retient les lots déjà signalés et la date
@@ -211,9 +210,10 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							<p>
 								Si tu actives les notifications sur un appareil, l'application conserve son nom, comme Chrome sur
 								Windows, l'adresse de notification fournie par ton navigateur et ses clés de chiffrement. Elles servent
-								aux rappels de péremption et aux alertes de sécurité. Les messages sont chiffrés et passent par le
-								service de notification de ton navigateur (Google, Apple, Mozilla ou Microsoft), parfois hors de l'Union
-								européenne. Tu peux retirer un appareil à tout moment depuis ton compte.
+								aux rappels de péremption, aux alertes de sécurité et à prévenir quand une recette est lancée. Les
+								messages sont chiffrés et passent par le service de notification de ton navigateur (Google, Apple,
+								Mozilla ou Microsoft), parfois hors de l'Union européenne. Tu peux retirer un appareil à tout moment
+								depuis ton compte.
 							</p>
 						</Subsection>
 
