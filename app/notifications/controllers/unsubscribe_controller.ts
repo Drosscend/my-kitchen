@@ -1,6 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { UpdateNotificationSettings } from '#notifications/actions/update_notification_settings';
-import { readUnsubscribeToken } from '#notifications/domain/unsubscribe_token';
+import { UnsubscribeFromExpiryMail } from '#notifications/actions/unsubscribe_from_expiry_mail';
 import type { HttpContext } from '@adonisjs/core/http';
 
 /**
@@ -8,16 +7,14 @@ import type { HttpContext } from '@adonisjs/core/http';
  */
 @inject()
 export default class UnsubscribeController {
-	constructor(private readonly updateNotificationSettings: UpdateNotificationSettings) {}
+	constructor(private readonly unsubscribe: UnsubscribeFromExpiryMail) {}
 
 	async execute({ params, response }: HttpContext) {
-		const userId = readUnsubscribeToken(params.token);
+		const result = await this.unsubscribe.execute({ token: params.token });
 
-		if (!userId) {
+		if (!result.ok) {
 			return response.notFound();
 		}
-
-		await this.updateNotificationSettings.execute({ userId, changes: { expiryMail: false } });
 
 		return response.noContent();
 	}

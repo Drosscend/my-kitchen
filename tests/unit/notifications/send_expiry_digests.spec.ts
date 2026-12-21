@@ -132,10 +132,7 @@ test.group('SendExpiryDigests', (group) => {
 		await addIngredient(ada, { expiresOn: inDays(-1) });
 		await addIngredient(grace, { expiresOn: inDays(-1) });
 		const updateNotificationSettings = await app.container.make(UpdateNotificationSettings);
-		await updateNotificationSettings.execute({
-			userId: ada.getIdentifier(),
-			changes: { expiryMail: false },
-		});
+		await updateNotificationSettings.execute(ada, { expiryMail: false });
 
 		const counts = await sendDigests();
 		assert.deepEqual(counts, { sent: 0, failed: 0 });
@@ -162,10 +159,7 @@ test.group('SendExpiryDigests', (group) => {
 		await addIngredient(ada, { name: 'Yaourts', expiresOn: inDays(-1) });
 		await addPushDevice(ada, 'https://push.example/one');
 		const updateNotificationSettings = await app.container.make(UpdateNotificationSettings);
-		await updateNotificationSettings.execute({
-			userId: ada.getIdentifier(),
-			changes: { expiryMail: false },
-		});
+		await updateNotificationSettings.execute(ada, { expiryMail: false });
 
 		const counts = await sendDigests();
 		assert.deepEqual(counts, { sent: 1, failed: 0 });
@@ -217,12 +211,9 @@ test.group('SendExpiryDigests', (group) => {
 		const bob = await shareBobsHousehold(ada);
 		await addIngredient(ada, { name: 'Yaourts', expiresOn: inDays(-1) });
 		await addIngredient(bob, { name: 'Crème fraîche', expiresOn: inDays(1) });
+		const bobHouseholdId = await ownHousehold(bob);
 		const followHouseholdAlerts = await app.container.make(FollowHouseholdAlerts);
-		await followHouseholdAlerts.execute({
-			actor: ada,
-			householdId: await ownHousehold(bob),
-			isFollowed: false,
-		});
+		await followHouseholdAlerts.execute(ada, { householdId: bobHouseholdId.toString(), isFollowed: false });
 
 		await sendDigests();
 

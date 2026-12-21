@@ -116,7 +116,7 @@ export class SendExpiryDigests {
 
 	async #digestFor(userId: UserIdentifier) {
 		const notified = await this.notices.findForUser(userId);
-		const households = await this.households.execute(userId);
+		const households = await this.households.execute({ id: userId.toString() });
 		const digest: HouseholdExpiryAlerts[] = [];
 
 		for (const household of households.filter((household) => household.isFollowed)) {

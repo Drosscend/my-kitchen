@@ -1,20 +1,12 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdDetailsQuery } from '#households/queries/household_details_query';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { NotifyDevices } from '#notifications/actions/notify_devices';
 import { MutedMembersQuery } from '#notifications/queries/muted_members_query';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
-
-export interface NotifyHouseholdCookingParams {
-	householdId: HouseholdIdentifier;
-	/**
-	 * The member who started the recipe, who needs no telling.
-	 */
-	user: User;
-	code: string;
-	recipeTitle: string;
-}
+import type { InferInput } from '@vinejs/vine/types';
 
 /**
  * Pushes a recipe a member started to the other members of the household
@@ -22,16 +14,24 @@ export interface NotifyHouseholdCookingParams {
  */
 @inject()
 export class NotifyHouseholdCooking {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		code: vine.string(),
+		recipeTitle: vine.string(),
+	});
+
 	constructor(
 		private readonly households: HouseholdDetailsQuery,
 		private readonly mutedMembers: MutedMembersQuery,
 		private readonly devices: NotifyDevices,
 	) {}
 
-	async execute(params: NotifyHouseholdCookingParams) {
+	async execute(actor: User, input: InferInput<typeof NotifyHouseholdCooking.validator>) {
+		const { householdId, code, recipeTitle } = await NotifyHouseholdCooking.validator.validate(input);
+
 		const [household, muted] = await Promise.all([
-			this.households.execute(params.user, params.householdId),
-			this.mutedMembers.execute(params.householdId),
+			this.households.execute(actor, householdId),
+			this.mutedMembers.execute(householdId),
 		]);
 
 		if (!household) {
@@ -40,15 +40,15 @@ export class NotifyHouseholdCooking {
 
 		await Promise.all(
 			household.members
-				.filter((member) => member.id !== params.user.id && !muted.has(member.id))
+				.filter((member) => member.id !== actor.id && !muted.has(member.id))
 				.map((member) =>
 					this.devices.execute({
 						userId: UserIdentifier.fromString(member.id),
 						alert: 'householdCooking',
 						message: {
-							title: params.recipeTitle,
-							body: `${params.user.name} vient de lancer cette recette. Touche pour la suivre.`,
-							url: `/cook/${params.code}`,
+							title: recipeTitle,
+							body: `${actor.name} vient de lancer cette recette. Touche pour la suivre.`,
+							url: `/cook/${code}`,
 						},
 					}),
 				),

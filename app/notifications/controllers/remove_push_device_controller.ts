@@ -8,10 +8,7 @@ export default class RemovePushDeviceController {
 	constructor(private readonly removePushDevice: RemovePushDevice) {}
 
 	async execute({ response, auth, session, params }: HttpContext) {
-		const result = await this.removePushDevice.execute({
-			userId: auth.getUserOrFail().getIdentifier(),
-			id: params.id,
-		});
+		const result = await this.removePushDevice.execute(auth.getUserOrFail(), { deviceId: params.id });
 
 		if (!result.ok) {
 			session.flash('error', notificationErrorMessages[result.error.type]);

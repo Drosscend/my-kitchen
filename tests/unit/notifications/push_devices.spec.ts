@@ -74,8 +74,8 @@ test.group('Push devices', (group) => {
 		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
 		const removePushDevice = await app.container.make(RemovePushDevice);
 
-		const refused = await removePushDevice.execute({ userId: grace.getIdentifier(), id: device.id });
-		const removed = await removePushDevice.execute({ userId: ada.getIdentifier(), id: device.id });
+		const refused = await removePushDevice.execute(grace, { deviceId: device.id });
+		const removed = await removePushDevice.execute(ada, { deviceId: device.id });
 
 		assert.deepEqual(refused, { ok: false, error: { type: 'push_device_not_found' } });
 		assert.isTrue(removed.ok);
@@ -147,10 +147,7 @@ test.group('Push devices', (group) => {
 		const ada = await createUser('ada@example.com');
 		await addPushDevice(ada, 'https://push.example/one');
 		const updateNotificationSettings = await app.container.make(UpdateNotificationSettings);
-		await updateNotificationSettings.execute({
-			userId: ada.getIdentifier(),
-			changes: { securityPush: false },
-		});
+		await updateNotificationSettings.execute(ada, { securityPush: false });
 
 		const reached = await notify(ada, 'security');
 		assert.equal(reached, 0);
@@ -174,17 +171,11 @@ test.group('Push devices', (group) => {
 		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
 		const sendTestPush = await app.container.make(SendTestPush);
 
-		const test = {
-			userId: ada.getIdentifier(),
-			id: device.id,
-			message: { title: 'Test', body: '', url: '/' },
-		};
-
-		const delivered = await sendTestPush.execute(test);
+		const delivered = await sendTestPush.execute(ada, { deviceId: device.id });
 		assert.isTrue(delivered.ok);
 
 		sender.gone.add('https://push.example/one');
-		const result = await sendTestPush.execute(test);
+		const result = await sendTestPush.execute(ada, { deviceId: device.id });
 
 		assert.deepEqual(result, { ok: false, error: { type: 'push_device_gone' } });
 		const devices = await storedDevices();

@@ -1,8 +1,9 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { MemberHouseholdsQuery } from '#households/queries/member_households_query';
+import { UserIdentifier } from '#identity/domain/user_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
+import type { User } from '#identity/domain/user';
 
 export interface HouseholdAlerts {
 	id: HouseholdIdentifier;
@@ -28,14 +29,14 @@ export class HouseholdAlertsQuery {
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(userId: UserIdentifier): Promise<HouseholdAlerts[]> {
+	async execute(actor: Pick<User, 'id'>): Promise<HouseholdAlerts[]> {
 		const [households, muted] = await Promise.all([
-			this.memberHouseholds.execute(userId),
+			this.memberHouseholds.execute(UserIdentifier.fromString(actor.id)),
 			this.transactions
 				.currentDatabase()
 				.selectFrom('muted_households')
 				.select('household_id')
-				.where('user_id', '=', userId.toString())
+				.where('user_id', '=', actor.id)
 				.execute(),
 		]);
 

@@ -8,11 +8,9 @@ export const CHROME_ON_WINDOWS =
 
 export async function addPushDevice(user: User, endpoint: string) {
 	const addPushDeviceAction = await app.container.make(AddPushDevice);
-	await addPushDeviceAction.execute({
-		userId: user.getIdentifier(),
+	await addPushDeviceAction.execute(user, {
 		endpoint,
-		p256dh: 'p256dh-key',
-		auth: 'auth-secret',
+		keys: { p256dh: 'p256dh-key', auth: 'auth-secret' },
 		userAgent: CHROME_ON_WINDOWS,
 	});
 }

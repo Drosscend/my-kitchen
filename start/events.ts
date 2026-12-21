@@ -8,6 +8,6 @@ emitter.listen(AccountCreated, [() => import('#households/listeners/create_own_h
 
 emitter.listen(AccountDeleted, [() => import('#households/listeners/leave_households_on_account_deleted')]);
 
-emitter.listen(AccountAlert, [() => import('#app/notifications/listeners/push_account_alert')]);
+emitter.listen(AccountAlert, [() => import('#notifications/listeners/push_account_alert')]);
 
-emitter.listen(CookingStarted, [() => import('#app/notifications/listeners/push_cooking_started')]);
+emitter.listen(CookingStarted, [() => import('#notifications/listeners/push_cooking_started')]);

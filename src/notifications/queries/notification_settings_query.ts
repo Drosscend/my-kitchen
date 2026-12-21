@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
+import type { User } from '#identity/domain/user';
 
 /**
  * Push settings only apply once the user added a device.
@@ -20,12 +20,12 @@ export interface NotificationSettings {
 export class NotificationSettingsQuery {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	async execute(userId: UserIdentifier): Promise<NotificationSettings> {
+	async execute(actor: Pick<User, 'id'>): Promise<NotificationSettings> {
 		const record = await this.transactions
 			.currentDatabase()
 			.selectFrom('notification_settings')
 			.select(['expiry_mail', 'expiry_push', 'security_push', 'cooking_push', 'household_cooking_push'])
-			.where('user_id', '=', userId.toString())
+			.where('user_id', '=', actor.id)
 			.executeTakeFirst();
 
 		return {
