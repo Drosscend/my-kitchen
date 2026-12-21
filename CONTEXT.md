@@ -98,4 +98,4 @@ Part of the inventory capability.
 
 **Household cooking alert** ("Recettes du foyer"): the push a recipe started by a member sends to the other members of the household who turned it on, off by default and offered once a household is shared. It lasts fifteen minutes too.
 
-**Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system.
+**Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system. Signing out of it removes it.

@@ -109,6 +109,22 @@ test.group('Notification settings', (group) => {
 		assert.lengthOf(pushSubscriptions, 0);
 	});
 
+	test('signs a device out with its user, leaving the others', async ({ client, assert }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		await addPushDevice(ada, 'https://push.example/phone');
+		await addPushDevice(ada, 'https://push.example/laptop');
+		await addPushDevice(bob, 'https://push.example/bob');
+
+		const signedOut = await client.post('/logout').loginAs(ada).form({ device: 'https://push.example/phone' });
+		await client.post('/logout').loginAs(ada).form({ device: 'https://push.example/bob' });
+		await client.post('/logout').loginAs(ada);
+
+		assertRedirectedTo(signedOut, '/login');
+		const devices = await db.selectFrom('push_subscriptions').select('endpoint').orderBy('endpoint').execute();
+		assert.deepEqual(devices, [{ endpoint: 'https://push.example/bob' }, { endpoint: 'https://push.example/laptop' }]);
+	});
+
 	test('never sends a test to the device of another account', async ({ client, assert }) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
