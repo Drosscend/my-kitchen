@@ -1,21 +1,7 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import app from '@adonisjs/core/services/app';
-import { FileMigrationProvider, Migrator } from 'kysely/migration';
 import { db } from '#shared/services/db';
+import { migrator } from '#shared/services/migrator';
 
 export async function migrateTestDatabase() {
-	const migrator = new Migrator({
-		db,
-		provider: new FileMigrationProvider({
-			fs,
-			path,
-			migrationFolder: app.migrationsPath(),
-			import: (file) => import(pathToFileURL(file).href),
-		}),
-	});
-
 	const { error } = await migrator.migrateToLatest();
 
 	if (error) {

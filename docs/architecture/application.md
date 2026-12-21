@@ -50,6 +50,8 @@ Aggregate roots take a cuid2 from an `Identifier` subclass ([ADR 0005](../adr/00
 
 Repositories load and save whole aggregates and own the row mapping. Migrations hold the database invariants, the last defense for uniqueness and relations.
 
+Create a migration with `node ace make:migration <name>`, so its file name starts with the time it was created. The migrator runs every pending one in name order, even when a newer one is already applied, so migrations from parallel branches must not depend on each other. Once a migration is on `main`, leave it unchanged.
+
 A failed statement aborts its Postgres transaction: catching the error to carry on, or to return a `Result`, makes the commit raise `AbortedTransactionError`. Avoid the conflict instead, with `onConflict` for instance.
 
 In the web process, a statement waits at most 20 seconds for a lock and PostgreSQL ends a transaction left idle for 5 minutes. Ace commands, the migrations among them, have neither limit.
