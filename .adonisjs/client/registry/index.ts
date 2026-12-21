@@ -350,6 +350,18 @@ const routes = {
     tokens: [[0,"account"],[0,"password"]],
     types: placeholder as Registry['account.password.update']['types'],
   },
+  'account.google.store': {
+    methods: ["POST"],
+    pattern: '/account/google',
+    tokens: [[0,"account"],[0,"google"]],
+    types: placeholder as Registry['account.google.store']['types'],
+  },
+  'account.google.destroy': {
+    methods: ["DELETE"],
+    pattern: '/account/google',
+    tokens: [[0,"account"],[0,"google"]],
+    types: placeholder as Registry['account.google.destroy']['types'],
+  },
   'account.destroy': {
     methods: ["DELETE"],
     pattern: '/account',

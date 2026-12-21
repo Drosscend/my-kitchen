@@ -98,6 +98,10 @@ export interface ApiDefinition {
     password: {
       update: typeof routes['account.password.update']
     }
+    google: {
+      store: typeof routes['account.google.store']
+      destroy: typeof routes['account.google.destroy']
+    }
     destroy: typeof routes['account.destroy']
     oauthConnections: {
       destroy: typeof routes['account.oauth_connections.destroy']

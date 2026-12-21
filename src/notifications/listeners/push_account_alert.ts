@@ -27,6 +27,16 @@ export default class PushAccountAlert {
 					title: "L'adresse de ton compte a changé",
 					body: `Nouvelle adresse : ${user.email}`,
 				};
+			case 'google_linked':
+				return {
+					title: 'Un compte Google est lié à ton compte',
+					body: "Si ce n'est pas toi, délie-le, puis change ton mot de passe.",
+				};
+			case 'google_unlinked':
+				return {
+					title: 'Ton compte Google est délié',
+					body: "Si ce n'est pas toi, change ton mot de passe tout de suite.",
+				};
 			case 'application_connected':
 				return {
 					title: `Nouvelle application connectée : ${change.clientName}`,

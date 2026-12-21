@@ -164,7 +164,10 @@ function ConnectionCard({
 	account: Data.Identity.AccountDetails;
 	canSignInWithGoogle: boolean;
 }) {
+	const router = useRouter();
 	const passwordTitle = account.hasPassword ? 'Modifier le mot de passe' : 'Définir un mot de passe';
+	const linkedStatus = account.hasPassword ? 'Lié' : 'Lié, ta seule façon de te connecter';
+	const googleStatus = account.isGoogleLinked ? linkedStatus : 'Non lié';
 
 	return (
 		<SettingsCard>
@@ -252,7 +255,30 @@ function ConnectionCard({
 				</FormDialog>
 			</SettingsRow>
 			{(canSignInWithGoogle || account.isGoogleLinked) && (
-				<SettingsRow label="Google" value={account.isGoogleLinked ? 'Lié' : 'Non lié'} />
+				<SettingsRow label="Google" value={googleStatus}>
+					{!account.isGoogleLinked && (
+						<Form route="account.google.store">
+							{({ processing }) => (
+								<Button type="submit" variant="outline" disabled={processing} aria-label="Lier mon compte Google">
+									Lier
+								</Button>
+							)}
+						</Form>
+					)}
+					{account.isGoogleLinked && account.hasPassword && (
+						<ConfirmDeleteDialog
+							title="Délier ton compte Google ?"
+							description="Tu te connecteras avec ton adresse e-mail et ton mot de passe."
+							confirmLabel="Délier"
+							onConfirm={() => router.delete({ route: 'account.google.destroy' }, { preserveScroll: true })}
+							trigger={
+								<Button variant="outline" aria-label="Délier mon compte Google">
+									Délier
+								</Button>
+							}
+						/>
+					)}
+				</SettingsRow>
 			)}
 		</SettingsCard>
 	);

@@ -1,10 +1,13 @@
 import { inject } from '@adonisjs/core';
+import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress, type InvalidEmailAddressError } from '#identity/domain/email_address';
 import { guessFirstName, validateFirstName, type User } from '#identity/domain/user';
 import { UserIdentifier } from '#identity/domain/user_identifier';
+import { AccountAlert } from '#identity/events/account_alert';
 import { AccountCreated } from '#identity/events/account_created';
+import GoogleLinkMail from '#identity/mails/google_link_mail';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { InferInput } from '@vinejs/vine/types';
@@ -27,7 +30,7 @@ export type SignInWithGoogleError =
 	| InvalidEmailAddressError
 	| EmailAlreadyTakenError;
 
-type SignInWithGoogleResult = Result<{ user: User; isNewAccount: boolean }, SignInWithGoogleError>;
+type SignInWithGoogleResult = Result<{ user: User; isNewAccount: boolean; isNewLink: boolean }, SignInWithGoogleError>;
 
 /**
  * Finds the account of a Google user by its Google subject, else links
@@ -55,11 +58,11 @@ export class SignInWithGoogle {
 	async execute(input: InferInput<typeof SignInWithGoogle.validator>): Promise<SignInWithGoogleResult> {
 		const profile = await SignInWithGoogle.validator.validate(input);
 
-		return this.transactions.run(async (): Promise<SignInWithGoogleResult> => {
+		const signedIn = await this.transactions.run(async (): Promise<SignInWithGoogleResult> => {
 			const linked = await this.users.findUserByGoogleId(profile.googleId);
 
 			if (linked) {
-				return ok({ user: linked, isNewAccount: false });
+				return ok({ user: linked, isNewAccount: false, isNewLink: false });
 			}
 
 			if (!profile.isEmailVerified) {
@@ -92,7 +95,7 @@ export class SignInWithGoogle {
 
 				await AccountCreated.dispatch(created.value);
 
-				return ok({ user: created.value, isNewAccount: true });
+				return ok({ user: created.value, isNewAccount: true, isNewLink: false });
 			}
 
 			if (!existing.isEmailVerified) {
@@ -108,9 +111,17 @@ export class SignInWithGoogle {
 			}
 
 			return ok({
-				user: await this.users.linkGoogleAccount(existing.getIdentifier(), profile.googleId),
+				user: await this.users.updateGoogleId(existing.getIdentifier(), profile.googleId),
 				isNewAccount: false,
+				isNewLink: true,
 			});
 		});
+
+		if (signedIn.ok && signedIn.value.isNewLink) {
+			await mail.sendLater(new GoogleLinkMail(signedIn.value.user.email, 'linked', new Date()));
+			await AccountAlert.dispatch(signedIn.value.user, { type: 'google_linked' });
+		}
+
+		return signedIn;
 	}
 }

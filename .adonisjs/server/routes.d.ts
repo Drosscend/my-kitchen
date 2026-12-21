@@ -61,6 +61,8 @@ export type ScannedRoutes = {
     'account.profile.update': { paramsTuple?: []; params?: {} }
     'account.email.update': { paramsTuple?: []; params?: {} }
     'account.password.update': { paramsTuple?: []; params?: {} }
+    'account.google.store': { paramsTuple?: []; params?: {} }
+    'account.google.destroy': { paramsTuple?: []; params?: {} }
     'account.destroy': { paramsTuple?: []; params?: {} }
     'account.oauth_connections.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
@@ -197,6 +199,7 @@ export type ScannedRoutes = {
     'account.profile.update': { paramsTuple?: []; params?: {} }
     'account.email.update': { paramsTuple?: []; params?: {} }
     'account.password.update': { paramsTuple?: []; params?: {} }
+    'account.google.store': { paramsTuple?: []; params?: {} }
     'households.invitations.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.invitation_links.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'invitations.accept': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
@@ -220,6 +223,7 @@ export type ScannedRoutes = {
     'inventory.batches.destroy': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
     'shopping.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'account.google.destroy': { paramsTuple?: []; params?: {} }
     'account.destroy': { paramsTuple?: []; params?: {} }
     'account.oauth_connections.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'households.invitations.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }

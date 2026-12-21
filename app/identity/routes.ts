@@ -17,6 +17,8 @@ const ForgotPasswordController = () => import('#app/identity/controllers/forgot_
 const ResetPasswordController = () => import('#app/identity/controllers/reset_password_controller');
 const GoogleRedirectController = () => import('#app/identity/controllers/google_redirect_controller');
 const GoogleCallbackController = () => import('#app/identity/controllers/google_callback_controller');
+const GoogleLinkController = () => import('#app/identity/controllers/google_link_controller');
+const UnlinkGoogleAccountController = () => import('#app/identity/controllers/unlink_google_account_controller');
 
 router
 	.group(() => {
@@ -29,9 +31,13 @@ router
 		router.get('reset-password/:token', [ResetPasswordController, 'render']).as('password.reset');
 		router.post('reset-password', [ResetPasswordController, 'execute']).as('password.update').use(guestThrottle);
 		router.get('auth/google/redirect', [GoogleRedirectController, 'execute']).as('google.redirect');
-		router.get('auth/google/callback', [GoogleCallbackController, 'execute']).as('google.callback').use(guestThrottle);
 	})
 	.use(middleware.guest());
+
+/**
+ * Brings back a guest who signs in and a user who links their account.
+ */
+router.get('auth/google/callback', [GoogleCallbackController, 'execute']).as('google.callback').use(guestThrottle);
 
 /**
  * The confirmation link may be opened from a browser without a session.
@@ -61,6 +67,8 @@ router
 			.post('account/password', [ChangePasswordController, 'execute'])
 			.as('account.password.update')
 			.use(passwordThrottle);
+		router.post('account/google', [GoogleLinkController, 'execute']).as('account.google.store');
+		router.delete('account/google', [UnlinkGoogleAccountController, 'execute']).as('account.google.destroy');
 		router.delete('account', [DeleteAccountController, 'execute']).as('account.destroy').use(passwordThrottle);
 		router
 			.delete('account/oauth-connections/:id', [RevokeOAuthConnectionController, 'execute'])

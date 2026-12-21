@@ -1,4 +1,5 @@
 import { GoogleDriver } from '@adonisjs/ally/drivers/google';
+import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { resetState } from '#tests/helpers/state';
@@ -30,7 +31,12 @@ function fakeGoogleProfile(profile: { sub: string; email: string }) {
 }
 
 test.group('Google sign-in', (group) => {
-	group.each.setup(() => resetState());
+	group.each.setup(async () => {
+		await resetState();
+		mail.fake();
+
+		return () => mail.restore();
+	});
 
 	test('offers Google on the login page', async ({ client }) => {
 		const response = await client.get('/login').withInertia();
@@ -117,6 +123,67 @@ test.group('Google sign-in', (group) => {
 		const response = await client.get(`/auth/google/callback?state=${STATE}&code=a-code`).loginAs(user);
 
 		assertRedirectedTo(response, '/inventory');
+	});
+
+	test('links nothing for a signed-in user who did not ask for it', async ({ client, assert, cleanup }) => {
+		const user = await createUser('ada@example.com');
+		cleanup(fakeGoogleProfile({ sub: 'google-ada', email: 'ada@example.com' }));
+
+		const response = await client
+			.get(`/auth/google/callback?state=${STATE}&code=a-code`)
+			.withEncryptedCookie('google_oauth_state', STATE)
+			.withSession({ google_link_user_id: 'another-user' })
+			.loginAs(user);
+
+		assertRedirectedTo(response, '/inventory');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isNull(adaAccount?.google_id);
+	});
+
+	test('sends a signed-in user to Google and links the account they chose', async ({ client, assert, cleanup }) => {
+		const user = await createUser('ada@example.com');
+		cleanup(fakeGoogleProfile({ sub: 'google-ada', email: 'ada@gmail.com' }));
+
+		const start = await client.post('/account/google').loginAs(user);
+
+		const callback = await client
+			.get(`/auth/google/callback?state=${STATE}&code=a-code`)
+			.withEncryptedCookie('google_oauth_state', STATE)
+			.withSession({ google_link_user_id: user.id })
+			.loginAs(user);
+
+		assert.equal(new URL(start.header('location') ?? '').origin, 'https://accounts.google.com');
+		start.assertSession('google_link_user_id', user.id);
+		assertRedirectedTo(callback, '/account');
+		callback.assertFlashMessage('success', 'Compte Google lié');
+		callback.assertSessionMissing('google_link_user_id');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.equal(adaAccount?.google_id, 'google-ada');
+	});
+
+	test('brings back to the account page a user who gives up linking', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+
+		const response = await client
+			.get(`/auth/google/callback?state=${STATE}&error=access_denied`)
+			.withEncryptedCookie('google_oauth_state', STATE)
+			.withSession({ google_link_user_id: user.id })
+			.loginAs(user);
+
+		assertRedirectedTo(response, '/account');
+		response.assertFlashMessage('error', 'Connexion avec Google annulée');
+	});
+
+	test('unlinks the Google account', async ({ client, assert }) => {
+		const user = await createUser('ada@example.com');
+		await createGoogleUser('ada@example.com');
+
+		const response = await client.delete('/account/google').loginAs(user);
+
+		assertRedirectedTo(response, '/account');
+		response.assertFlashMessage('success', 'Compte Google délié');
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isNull(adaAccount?.google_id);
 	});
 
 	test('never logs a Google account in with a password', async ({ client }) => {
