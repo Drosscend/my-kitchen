@@ -27,7 +27,7 @@ An outcome worth counting is flashed under `event`, such as `{ name: 'signup-com
 
 ## MCP tools
 
-The route of the endpoint checks the access token, counts the request against the limit of its account, and only then reads the body. `McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`. A tool of `app/mcp/tools` is a thin adapter like a controller: it calls one Action or Query for a household of the token's owner (`inHousehold`) and answers with `result`, or with `refusal`, which turns a `Result` error into its French message. Its handler goes through `guard`: an unexpected failure is logged and the assistant only reads a generic message.
+The route of the endpoint checks the access token, loads its owner as `ctx.tokenOwner`, counts the request against the limit of its account, and only then reads the body. `McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`. A tool of `app/mcp/tools` is a thin adapter like a controller: it calls one Action or Query for a household of the token's owner (`inHousehold`) and answers with `result`, or with `refusal`, which turns a `Result` error into its French message. Its handler goes through `guard`: an unexpected failure is logged and the assistant only reads a generic message. A schema is written with VineJS: `operationInput` advertises the validator of an operation, which validates the arguments itself, and `toolSchema` serves the input of a tool that is no operation and the output of any. A boolean is `strict` there, or its JSON Schema lists every text a form may send. The tools of the pantry, the shopping list and the recipes still use zod.
 
 ## Actions
 
