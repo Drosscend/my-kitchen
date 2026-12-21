@@ -13,6 +13,11 @@ import type { DB } from '#types/db';
 const postgresClient = postgres(env.get('DATABASE_URL').release(), {
 	max: 20,
 	types: { calendarDay: { from: [1082], parse: (value: string) => value } },
+	// A request waiting too long for a lock fails instead of hanging, and PostgreSQL ends a transaction left open
+	// instead of holding its locks. Console commands, such as the migrations, stay unbounded.
+	...(app.getEnvironment() === 'web' && {
+		connection: { lock_timeout: 20_000, idle_in_transaction_session_timeout: 5 * 60_000 },
+	}),
 });
 
 export const db = new Kysely<DB>({

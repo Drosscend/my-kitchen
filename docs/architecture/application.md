@@ -52,6 +52,8 @@ Repositories load and save whole aggregates and own the row mapping. Migrations 
 
 A failed statement aborts its Postgres transaction: catching the error to carry on, or to return a `Result`, makes the commit raise `AbortedTransactionError`. Avoid the conflict instead, with `onConflict` for instance.
 
+In the web process, a statement waits at most 20 seconds for a lock and PostgreSQL ends a transaction left idle for 5 minutes. Ace commands, the migrations among them, have neither limit.
+
 ## Results and errors
 
 An expected refusal is a `Result` error, a discriminated union of facts such as `{ type: 'email_already_taken' }`, with no status, field name or message ([ADR 0004](../adr/0004-use-result-for-expected-business-outcomes.md)). The controller maps each variant. Infrastructure failures, invalid stored data and impossible states throw; `src` throws no HTTP exception.
