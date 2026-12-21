@@ -5,7 +5,7 @@ A modular monolith: one slice per capability, delivery in `app`, application cod
 ## Layout
 
 ```text
-app/<capability>/   routes.ts, controllers, validators, transformers
+app/<capability>/   routes.ts, controllers, validators, transformers, jobs
 src/<capability>/   actions, queries, domain, repositories, services
 inertia/            pages, layouts, browser state
 ```
@@ -37,6 +37,8 @@ An Action is a use case that changes state, named as an imperative (`RegisterUse
 - It owns the transaction when its writes must be atomic; nested work reuses it through `TransactionManager`. Controllers never open one.
 - It knows nothing of HTTP: no status, redirect, flash or translated text.
 - It may call another Action that is a use case on its own. Shared implementation details go in a private method or in `src/<capability>/services`.
+
+`mail.sendLater` stores the mail in the queue, where the worker of the web process sends it ([ADR 0017](../adr/0017-queue-the-mails-in-postgres.md)). A job keeps its thrown errors for the retry policy and never logs what it carries.
 
 Ace commands are thin adapters: `create:user` calls `RegisterUser`, like the signup form. `db:seed`, a development tool, also writes directly to empty the account and backdate its sample recipes.
 

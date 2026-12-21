@@ -9,6 +9,8 @@ export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   ? ColumnType<S, I | undefined, U>
   : ColumnType<T, T | undefined, T>;
 
+export type Int8 = ColumnType<string, bigint | number | string, bigint | number | string>;
+
 export type Json = JsonValue;
 
 export type JsonArray = JsonValue[];
@@ -149,6 +151,39 @@ export interface PushSubscriptions {
   user_id: string;
 }
 
+export interface QueueJobs {
+  acquired_at: Int8 | null;
+  data: string;
+  dedup_at: Int8 | null;
+  dedup_id: string | null;
+  dedup_ttl: Int8 | null;
+  error: string | null;
+  execute_at: Int8 | null;
+  finished_at: Int8 | null;
+  id: string;
+  queue: string;
+  score: Int8 | null;
+  status: string;
+  worker_id: string | null;
+}
+
+export interface QueueSchedules {
+  created_at: Int8;
+  cron_expression: string | null;
+  every_ms: Int8 | null;
+  from_date: Int8 | null;
+  id: string;
+  last_run_at: Int8 | null;
+  name: string;
+  next_run_at: Int8 | null;
+  payload: string;
+  run_count: Generated<number>;
+  run_limit: number | null;
+  status: Generated<string>;
+  timezone: Generated<string>;
+  to_date: Int8 | null;
+}
+
 export interface RecipeIngredients {
   amount: number | null;
   id: string;
@@ -219,6 +254,8 @@ export interface DB {
   oauth_models: OauthModels;
   password_reset_tokens: PasswordResetTokens;
   push_subscriptions: PushSubscriptions;
+  queue_jobs: QueueJobs;
+  queue_schedules: QueueSchedules;
   recipe_ingredients: RecipeIngredients;
   recipe_steps: RecipeSteps;
   recipes: Recipes;
