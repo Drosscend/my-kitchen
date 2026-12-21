@@ -117,7 +117,8 @@ test.group('OAuth authorization', (group) => {
 		const otherPath = await client.get(`/oauth/authorize?${query('http://localhost:51234/elsewhere')}`);
 
 		anyPort.assertStatus(303);
-		otherPath.assertStatus(400);
+		otherPath.assertStatus(303);
+		otherPath.assertHeader('location', '/connection-error');
 		const jar = new CookieJar();
 		jar.store(anyPort);
 		const consent = await jar.apply(client.get(locationPath(anyPort)).loginAs(user).withInertia());
@@ -232,6 +233,20 @@ test.group('OAuth authorization', (group) => {
 		const response = await client.get(`/oauth/authorize?${query}`);
 
 		assert.equal(new URL(locationPath(response)).searchParams.get('error'), 'invalid_request');
+	});
+
+	test('explains a failure in French to a person, and in detail to a program', async ({ client }) => {
+		const unknownClient = '/oauth/authorize?client_id=unknown&response_type=code';
+		const person = await client.get(unknownClient).header('accept', 'text/html');
+		const program = await client.post('/oauth/token').form({ grant_type: 'authorization_code' });
+		const page = await client.get('/connection-error').withInertia();
+
+		person.assertStatus(303);
+		person.assertHeader('location', '/connection-error');
+		program.assertStatus(400);
+		program.assertBodyContains({ error: 'invalid_request' });
+		page.assertStatus(400);
+		page.assertInertiaComponent('oauth/error');
 	});
 
 	test('sends back to the account page when the request expired', async ({ client }) => {

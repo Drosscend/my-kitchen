@@ -60,6 +60,7 @@ export interface ApiDefinition {
       approve: typeof routes['oauth.authorization.approve']
       deny: typeof routes['oauth.authorization.deny']
     }
+    error: typeof routes['oauth.error']
   }
   newAccount: {
     create: typeof routes['new_account.create']
