@@ -1,6 +1,6 @@
 import router from '@adonisjs/core/services/router';
 import { middleware } from '#start/kernel';
-import { loginThrottle, mailThrottle, signupThrottle } from '#start/limiter';
+import { accountThrottle, guestThrottle, mailThrottle, passwordThrottle, signupThrottle } from '#start/limiter';
 
 const LoginController = () => import('#app/identity/controllers/login_controller');
 const RegisterUserController = () => import('#app/identity/controllers/register_user_controller');
@@ -23,13 +23,13 @@ router
 		router.get('signup', [RegisterUserController, 'render']).as('new_account.create');
 		router.post('signup', [RegisterUserController, 'execute']).as('new_account.store').use(signupThrottle);
 		router.get('login', [LoginController, 'render']).as('session.create');
-		router.post('login', [LoginController, 'execute']).as('session.store').use(loginThrottle);
+		router.post('login', [LoginController, 'execute']).as('session.store').use([guestThrottle, accountThrottle]);
 		router.get('forgot-password', [ForgotPasswordController, 'render']).as('password.forgot');
 		router.post('forgot-password', [ForgotPasswordController, 'execute']).as('password.email').use(mailThrottle);
 		router.get('reset-password/:token', [ResetPasswordController, 'render']).as('password.reset');
-		router.post('reset-password', [ResetPasswordController, 'execute']).as('password.update');
+		router.post('reset-password', [ResetPasswordController, 'execute']).as('password.update').use(guestThrottle);
 		router.get('auth/google/redirect', [GoogleRedirectController, 'execute']).as('google.redirect');
-		router.get('auth/google/callback', [GoogleCallbackController, 'execute']).as('google.callback').use(loginThrottle);
+		router.get('auth/google/callback', [GoogleCallbackController, 'execute']).as('google.callback').use(guestThrottle);
 	})
 	.use(middleware.guest());
 
@@ -60,8 +60,8 @@ router
 		router
 			.post('account/password', [ChangePasswordController, 'execute'])
 			.as('account.password.update')
-			.use(loginThrottle);
-		router.delete('account', [DeleteAccountController, 'execute']).as('account.destroy').use(loginThrottle);
+			.use(passwordThrottle);
+		router.delete('account', [DeleteAccountController, 'execute']).as('account.destroy').use(passwordThrottle);
 		router
 			.delete('account/oauth-connections/:id', [RevokeOAuthConnectionController, 'execute'])
 			.as('account.oauth_connections.destroy');

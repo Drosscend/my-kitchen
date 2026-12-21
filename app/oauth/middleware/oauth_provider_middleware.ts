@@ -1,5 +1,6 @@
 import limiter from '@adonisjs/limiter/services/main';
 import { OAUTH_DISCOVERY_PATHS, OAUTH_PREFIX, oauthProvider } from '#app/oauth/provider';
+import { networkOf } from '#start/limiter';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { NextFn } from '@adonisjs/core/types/http';
 
@@ -44,7 +45,7 @@ export default class OAuthProviderMiddleware {
 		}
 
 		if (request.method() === 'POST' && isRegistration(request.url())) {
-			await registrationLimiter.consume(`oauth_register_${request.ip()}`);
+			await registrationLimiter.consume(`oauth_register_${networkOf(request.ip())}`);
 		}
 
 		await handleOAuthRequest(request.request, response.response);
