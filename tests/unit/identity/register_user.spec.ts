@@ -4,6 +4,7 @@ import { ok } from '#core/result';
 import { RegisterUser } from '#identity/actions/register_user';
 import { EmailAddress } from '#identity/domain/email_address';
 import { User } from '#identity/domain/user';
+import { AccountCreated } from '#identity/events/account_created';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 import type { UserRepository } from '#identity/repositories/user_repository';
@@ -19,7 +20,7 @@ interface CreateUserPayload {
 
 test.group('RegisterUser', () => {
 	test('normalizes user data before persistence and announces the account', async ({ assert, cleanup }) => {
-		const events = emitter.fake(['account:created']);
+		const events = emitter.fake([AccountCreated]);
 		cleanup(() => emitter.restore());
 		let receivedPayload: CreateUserPayload | undefined;
 
@@ -45,6 +46,6 @@ test.group('RegisterUser', () => {
 		assert.equal(receivedPayload?.name, 'Ada Lovelace');
 		assert.equal(receivedPayload?.email.toString(), 'ada@example.com');
 		assert.notEqual(receivedPayload?.passwordHash, 'a-secure-password');
-		events.assertEmitted('account:created');
+		events.assertEmitted(AccountCreated);
 	});
 });

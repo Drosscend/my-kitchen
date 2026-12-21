@@ -5,13 +5,13 @@ import { ExpiryWarningRepository } from '#inventory/repositories/expiry_warning_
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { NotCreatorError } from '#households/domain/household';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
+import type { User } from '#identity/domain/user';
 import type { IngredientCategory } from '#inventory/domain/catalog';
 import type { CustomWarningDays } from '#inventory/domain/expiry';
 
 export interface UpdateExpiryWarningsParams {
 	householdId: HouseholdIdentifier;
-	actorId: UserIdentifier;
+	actor: User;
 	/**
 	 * The full set of custom days: a category left out, or a null day,
 	 * goes back to the catalog value.
@@ -34,7 +34,7 @@ export class UpdateExpiryWarnings {
 	) {}
 
 	async execute(params: UpdateExpiryWarningsParams): Promise<UpdateExpiryWarningsResult> {
-		const role = await this.roles.execute(params.householdId, params.actorId);
+		const role = await this.roles.execute(params.actor, params.householdId);
 
 		if (role !== 'creator') {
 			return err({ type: 'not_creator' });

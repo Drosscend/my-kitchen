@@ -8,9 +8,8 @@ export default class CreateInvitationLinkController {
 	constructor(private readonly createInvitationLink: CreateInvitationLink) {}
 
 	async execute({ response, auth, householdId, session }: HttpContext) {
-		const result = await this.createInvitationLink.execute({
-			householdId,
-			inviterId: auth.getUserOrFail().getIdentifier(),
+		const result = await this.createInvitationLink.execute(auth.getUserOrFail(), {
+			householdId: householdId.toString(),
 		});
 
 		if (!result.ok) {

@@ -86,4 +86,15 @@ test.group('Household pages', (group) => {
 		stranger.assertStatus(404);
 		strangerWrite.assertStatus(404);
 	});
+
+	test('sends the errors of a form back to it, in French', async ({ client }) => {
+		const ada = await createUser('ada@example.com');
+		const path = await householdPath(ada);
+
+		const renamed = await client.put(path).loginAs(ada).form({ name: '   ' });
+		const invited = await client.post(`${path}/invitations`).loginAs(ada).form({ email: 'bob' });
+
+		renamed.assertFlashMessage('inputErrorsBag', { name: ['Ce champ est obligatoire'] });
+		invited.assertFlashMessage('inputErrorsBag', { email: ["L'adresse e-mail n'est pas valide"] });
+	});
 });

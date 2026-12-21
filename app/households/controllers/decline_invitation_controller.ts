@@ -8,10 +8,7 @@ export default class DeclineInvitationController {
 	constructor(private readonly declineInvitation: DeclineInvitation) {}
 
 	async execute({ params, response, auth, session }: HttpContext) {
-		const result = await this.declineInvitation.execute({
-			user: auth.getUserOrFail(),
-			invitationId: params.id,
-		});
+		const result = await this.declineInvitation.execute(auth.getUserOrFail(), { invitationId: params.id });
 
 		if (!result.ok) {
 			session.flash('error', householdErrorMessages[result.error.type]);

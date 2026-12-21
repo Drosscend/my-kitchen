@@ -8,9 +8,8 @@ export default class LeaveHouseholdController {
 	constructor(private readonly leaveHousehold: LeaveHousehold) {}
 
 	async execute({ response, auth, householdId, session }: HttpContext) {
-		const result = await this.leaveHousehold.execute({
-			householdId,
-			userId: auth.getUserOrFail().getIdentifier(),
+		const result = await this.leaveHousehold.execute(auth.getUserOrFail(), {
+			householdId: householdId.toString(),
 		});
 
 		if (!result.ok) {

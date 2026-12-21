@@ -1,8 +1,10 @@
 import { inject } from '@adonisjs/core';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { UserProfilesQuery } from '#identity/queries/user_profiles_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { User } from '#identity/domain/user';
 
 export interface HouseholdMember {
 	id: string;
@@ -29,20 +31,31 @@ export interface HouseholdDetails {
 	creatorId: string | null;
 	members: HouseholdMember[];
 	invitations: PendingInvitation[];
+	/**
+	 * Whether the actor is its creator.
+	 */
+	canManage: boolean;
 }
 
 /**
  * A household with its members, by order of arrival, and its invitations
- * still open.
+ * still open, for one of its members: null for anyone else.
  */
 @inject()
 export class HouseholdDetailsQuery {
 	constructor(
+		private readonly roles: HouseholdRoleQuery,
 		private readonly transactions: TransactionManager,
 		private readonly profiles: UserProfilesQuery,
 	) {}
 
-	async execute(householdId: HouseholdIdentifier): Promise<HouseholdDetails> {
+	async execute(actor: User, householdId: HouseholdIdentifier): Promise<HouseholdDetails | null> {
+		const role = await this.roles.execute(actor, householdId);
+
+		if (!role) {
+			return null;
+		}
+
 		const database = this.transactions.currentDatabase();
 
 		const [household, members, invitations] = await Promise.all([
@@ -72,6 +85,7 @@ export class HouseholdDetailsQuery {
 
 		return {
 			...household,
+			canManage: role === 'creator',
 			members: members.flatMap(({ userId }) => {
 				const profile = profiles.get(userId);
 

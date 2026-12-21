@@ -5,10 +5,6 @@ import { HouseholdRepository } from '#households/repositories/household_reposito
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
 
-export interface CreateHouseholdParams {
-	creator: User;
-}
-
 /**
  * Opens a household with its creator as its only member.
  */
@@ -19,15 +15,11 @@ export class CreateHousehold {
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: CreateHouseholdParams) {
+	async execute(actor: User) {
 		const id = HouseholdIdentifier.generate();
 
 		await this.transactions.run(() =>
-			this.households.create({
-				id,
-				name: defaultHouseholdName(params.creator.name),
-				creatorId: params.creator.getIdentifier(),
-			}),
+			this.households.create({ id, name: defaultHouseholdName(actor.name), creatorId: actor.getIdentifier() }),
 		);
 
 		return id;

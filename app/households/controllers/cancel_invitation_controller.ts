@@ -8,9 +8,8 @@ export default class CancelInvitationController {
 	constructor(private readonly cancelInvitation: CancelInvitation) {}
 
 	async execute({ params, response, auth, householdId, session }: HttpContext) {
-		const result = await this.cancelInvitation.execute({
-			householdId,
-			actorId: auth.getUserOrFail().getIdentifier(),
+		const result = await this.cancelInvitation.execute(auth.getUserOrFail(), {
+			householdId: householdId.toString(),
 			invitationId: params.id,
 		});
 

@@ -37,8 +37,8 @@ export const joinThrottle = limiter.define('join', ({ request }) => {
 	return limiter.allowRequests(20).every('1 minute').usingKey(`join_${request.ip()}`);
 });
 
-export const mcpThrottle = limiter.define('mcp', ({ tokenOwnerId }) => {
-	return limiter.allowRequests(300).every('1 minute').usingKey(`mcp_${tokenOwnerId.toString()}`);
+export const mcpThrottle = limiter.define('mcp', ({ tokenOwner }) => {
+	return limiter.allowRequests(300).every('1 minute').usingKey(`mcp_${tokenOwner.id}`);
 });
 
 /**

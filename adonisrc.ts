@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { indexEntities } from '@adonisjs/core';
 import { defineConfig } from '@adonisjs/core/app';
 import { indexPages } from '@adonisjs/inertia';
@@ -156,5 +157,25 @@ export default defineConfig({
 			generateRegistry(),
 		],
 		buildStarting: [() => import('@adonisjs/vite/build_hook')],
+		// A controller hands its form to an Action, which validates it: the validator it exposes types the route.
+		routesScanning: [
+			{
+				run(_parent, routesScanner) {
+					routesScanner.extractValidators(async (_route, controller) => {
+						if (controller.method !== 'execute') {
+							return undefined;
+						}
+
+						const source = await readFile(controller.path, 'utf8');
+
+						if (!source.includes('static readonly validator =')) {
+							return undefined;
+						}
+
+						return [{ name: `${controller.import.value}.validator`, import: controller.import }];
+					});
+				},
+			},
+		],
 	},
 });

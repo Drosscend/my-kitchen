@@ -1,4 +1,4 @@
-import { errors as vineErrors } from '@vinejs/vine';
+import { errors as vineErrors, type VineValidator } from '@vinejs/vine';
 import { shoppingErrorMessages } from '#app/inventory/error_messages';
 import { invalidRecipeMessage, recipeErrorMessages } from '#app/recipes/error_messages';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -6,6 +6,7 @@ import type { MemberHousehold } from '#households/queries/member_households_quer
 import type { InvalidRecipeError } from '#recipes/domain/recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { CallToolResult, McpServer, StandardSchemaWithJSON } from '@modelcontextprotocol/server';
+import type { Infer, InferInput, SchemaTypes } from '@vinejs/vine/types';
 
 /**
  * An operation validates its own input: its tool advertises the JSON Schema of the validator and passes the
@@ -19,6 +20,35 @@ export function operationInput<Validator extends StandardSchemaWithJSON>(validat
 			jsonSchema: validator['~standard'].jsonSchema,
 			// SAFETY: the operation validates the value with the same validator before using it.
 			validate: (value) => ({ value: value as StandardSchemaWithJSON.InferInput<Validator> }),
+		},
+	};
+
+	return schema;
+}
+
+/**
+ * The input of a tool that is no operation, or what any tool answers. VineJS describes its input only, which is its
+ * output too for a schema without transform, and gives the path of an error as a text where the SDK reads a list.
+ */
+export function toolSchema<Schema extends SchemaTypes>(validator: VineValidator<Schema, undefined>) {
+	const { vendor, jsonSchema } = validator['~standard'];
+
+	const schema: StandardSchemaWithJSON<InferInput<typeof validator>, Infer<typeof validator>> = {
+		'~standard': {
+			version: 1,
+			vendor,
+			jsonSchema: { input: jsonSchema.input, output: jsonSchema.input },
+			async validate(value) {
+				const [error, output] = await validator.tryValidate(value, { meta: undefined });
+
+				if (!error) {
+					return { value: output };
+				}
+
+				const messages: { field: string; message: string }[] = error.messages;
+
+				return { issues: messages.map(({ field, message }) => ({ message, path: [field] })) };
+			},
 		},
 	};
 

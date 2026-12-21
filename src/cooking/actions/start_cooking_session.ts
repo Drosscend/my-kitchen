@@ -5,12 +5,12 @@ import { CookingSessionRepository } from '#cooking/repositories/cooking_session_
 import { err, ok, type Result } from '#core/result';
 import { RecipeQuery } from '#recipes/queries/recipe_query';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
+import type { User } from '#identity/domain/user';
 import type { RecipeNotFoundError } from '#recipes/domain/recipe';
 
 export interface StartCookingSessionParams {
 	householdId: HouseholdIdentifier;
-	userId: UserIdentifier;
+	user: User;
 	recipeId: string;
 	/**
 	 * The push endpoint of the browser starting the session, if it has one.
@@ -49,7 +49,7 @@ export class StartCookingSession {
 
 		const code = await this.sessions.create({
 			householdId: params.householdId,
-			startedById: params.userId,
+			startedById: params.user.getIdentifier(),
 			recipe,
 			state: INITIAL_STATE,
 			expiresAt: sessionExpiry(now),
@@ -61,7 +61,7 @@ export class StartCookingSession {
 
 		await emitter.emit('cooking:started', {
 			householdId: params.householdId,
-			userId: params.userId,
+			user: params.user,
 			code,
 			recipeTitle: recipe.title,
 			device: params.device,

@@ -35,7 +35,7 @@ export default class InvitationController {
 	async render({ params, auth, inertia, request, response, session }: HttpContext) {
 		const token: string = params.token;
 		const user = auth.user;
-		const invitation = await this.invitationQuery.execute(token, user?.getIdentifier());
+		const invitation = await this.invitationQuery.execute(user, token);
 		const status = statusOf(invitation, user);
 
 		if (status === 'expired') {

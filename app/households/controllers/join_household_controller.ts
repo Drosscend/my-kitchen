@@ -12,11 +12,10 @@ export default class JoinHouseholdController {
 	constructor(private readonly joinHousehold: JoinHousehold) {}
 
 	async execute({ params, response, auth, session }: HttpContext) {
-		const user = auth.getUserOrFail();
-
-		const result = await this.joinHousehold.execute(
-			params.token ? { user, token: params.token } : { user, invitationId: params.id },
-		);
+		const result = await this.joinHousehold.execute(auth.getUserOrFail(), {
+			token: params.token,
+			invitationId: params.id,
+		});
 
 		if (!result.ok) {
 			session.flash('error', householdErrorMessages[result.error.type]);

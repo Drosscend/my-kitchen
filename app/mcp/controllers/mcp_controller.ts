@@ -20,11 +20,11 @@ export default class McpController {
 	 * itself, so the controller returns nothing.
 	 */
 	async execute(ctx: HttpContext) {
-		const { logger, request, tokenOwnerId } = ctx;
+		const { logger, request, tokenOwner } = ctx;
 
 		const handler = createMcpHandler(
 			async () => {
-				const households = await this.memberHouseholds.execute(tokenOwnerId);
+				const households = await this.memberHouseholds.execute(tokenOwner.getIdentifier());
 
 				const server = new McpServer(
 					{

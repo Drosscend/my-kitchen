@@ -216,7 +216,7 @@ test.group('SendExpiryDigests', (group) => {
 		await addIngredient(bob, { name: 'Crème fraîche', expiresOn: inDays(1) });
 		const followHouseholdAlerts = await app.container.make(FollowHouseholdAlerts);
 		await followHouseholdAlerts.execute({
-			userId: ada.getIdentifier(),
+			actor: ada,
 			householdId: await ownHousehold(bob),
 			isFollowed: false,
 		});
