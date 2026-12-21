@@ -40,7 +40,7 @@ export function RecipeTimer({ id, duration, timer, onStart, onStop, onReset }: R
 				size="lg"
 				variant={isDone ? 'secondary' : 'outline'}
 				data-done={isDone}
-				className="h-16 w-full max-w-72 gap-4 rounded-xl border-2 data-[done=false]:border-primary/40 data-[done=false]:text-primary data-[done=false]:hover:bg-primary/10 data-[done=false]:hover:text-primary"
+				className="h-16 w-full max-w-72 shrink gap-4 rounded-xl border-2 data-[done=false]:border-primary/40 data-[done=false]:text-primary data-[done=false]:hover:bg-primary/10 data-[done=false]:hover:text-primary"
 				onClick={main.action}
 			>
 				<span className="text-4xl font-bold font-stretch-80% tabular-nums sm:text-5xl">{formatTimer(remaining)}</span>
