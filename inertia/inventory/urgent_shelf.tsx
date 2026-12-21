@@ -48,12 +48,17 @@ export function UrgentShelf({ ingredients, catalog }: { ingredients: Ingredient[
 		);
 	}
 
-	function attach(list: HTMLUListElement | null) {
+	function attach(list: HTMLUListElement) {
 		shelf.current = list;
+		const resizes = new ResizeObserver(() => measure(list));
+		const notes = new MutationObserver(() => measure(list));
+		resizes.observe(list);
+		notes.observe(list, { childList: true });
 
-		if (list) {
-			measure(list);
-		}
+		return () => {
+			resizes.disconnect();
+			notes.disconnect();
+		};
 	}
 
 	function scroll(direction: 1 | -1) {
