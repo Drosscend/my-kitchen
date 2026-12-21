@@ -86,7 +86,7 @@ test.group('Ingredient', () => {
 			batch('new', 2, '2026-03-20', new Date('2026-01-05T00:00:00Z')),
 		]);
 
-		const restocked = ingredient.withQuantity(7, new Date());
+		const restocked = ingredient.with({ quantity: 7 }, new Date());
 		const started = makeIngredient([]).adjustedBy(3, new Date());
 
 		assert.deepEqual(quantities(restocked), [
@@ -107,6 +107,46 @@ test.group('Ingredient', () => {
 
 		assert.deepEqual(quantities(same), [['a', 6]]);
 		assert.lengthOf(other.batches, 2);
+	});
+
+	test('converts the stock, the threshold and the last purchase to a new unit', ({ assert }) => {
+		const at = new Date();
+		const flour = makeIngredient([]).with({ unit: 'g', lowStockThreshold: 300 }, at).withBatch({ quantity: 500 }, at);
+
+		const weighed = flour.with({ unit: 'kg' }, at);
+		const changed = flour.with({ unit: 'kg', lowStockThreshold: 1 }, at);
+		const counted = flour.with({ unit: 'packet' }, at);
+
+		assert.deepEqual([weighed.quantity, weighed.lowStockThreshold, weighed.lastBatchQuantity], [0.5, 0.3, 0.5]);
+		assert.deepEqual([changed.quantity, changed.lowStockThreshold], [0.5, 1]);
+		assert.deepEqual([counted.quantity, counted.lowStockThreshold, counted.lastBatchQuantity], [500, 300, 500]);
+	});
+
+	test('keeps every batch when the unit and the quantity change together', ({ assert }) => {
+		const at = new Date();
+
+		const flour = makeIngredient([batch('early', 300, '2026-03-12'), batch('late', 200, '2026-03-20')]).with(
+			{ unit: 'g', quantity: 500 },
+			at,
+		);
+
+		assert.deepEqual(quantities(flour.with({ unit: 'kg', quantity: 0.5 }, at)), [
+			['early', 0.3],
+			['late', 0.2],
+		]);
+		assert.deepEqual(quantities(flour.with({ unit: 'packet', quantity: 2 }, at)), [
+			['early', 1.2],
+			['late', 0.8],
+		]);
+		assert.lengthOf(flour.with({ unit: 'packet', quantity: 0 }, at).batches, 0);
+	});
+
+	test('does not run out by changing its unit', ({ assert }) => {
+		const at = new Date();
+		const low = makeIngredient([batch('a', 200, null)]).with({ unit: 'g', lowStockThreshold: 300 }, at);
+
+		assert.isFalse(low.with({ unit: 'kg' }, at).ranOutSince(low));
+		assert.isTrue(low.with({ unit: 'kg', quantity: 0 }, at).ranOutSince(low));
 	});
 
 	test('counts tenths without a remainder', ({ assert }) => {

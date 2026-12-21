@@ -257,6 +257,26 @@ test.group('Shopping list', (group) => {
 		assert.include(items[1], { name: 'Poireaux', quantity: 6, unit: 'packet', in_basket: true });
 	});
 
+	test('counts what is left to buy in the new unit of its ingredient', async ({ client, assert }) => {
+		const user = await createUser('ada@example.com');
+		const milk = await addMilk(user);
+		const [item] = await listItems(user, [{ name: 'Lait', amount: { quantity: 3, unit: 'L' } }]);
+		const path = await householdPath(user);
+		const removed = await client.delete(`${path}/shopping/${item.id}`).loginAs(user);
+		await listItems(user, [{ name: 'Lait', amount: { quantity: 3, unit: 'L' } }]);
+
+		await client.patch(`${path}/inventory/${milk.id}`).loginAs(user).form({ unit: 'mL' });
+		const [converted] = await storedItems(user);
+		await client.delete(`${path}/shopping/${converted.id}`).loginAs(user);
+		await client.post(`${path}/shopping/restore`).loginAs(user).json(removed.flashMessages().unlisted);
+		const [restored] = await storedItems(user);
+
+		const stock = await storedStock(user);
+		assert.containsSubset(stock, [{ name: 'Lait', unit: 'mL', quantity: 2000 }]);
+		assert.include(converted, { quantity: 3000, unit: 'mL' });
+		assert.include(restored, { quantity: 3000, unit: 'mL' });
+	});
+
 	test('puts the purchases on the shelves and empties the basket', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		await addMilk(user);

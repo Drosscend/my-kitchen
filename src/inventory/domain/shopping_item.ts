@@ -168,7 +168,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	/**
 	 * An item put back as it was, at its place in the list. A linked item
-	 * whose ingredient is gone keeps its own copy and loses the link.
+	 * whose ingredient is gone keeps its own copy and loses the link; one whose
+	 * ingredient changed its unit is counted in the new one.
 	 */
 	static restored(householdId: HouseholdIdentifier, removed: RemovedShoppingItem, product?: Product) {
 		return new ShoppingItem({
@@ -179,6 +180,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 				? {
 						ingredientId: product.id,
 						name: product.name,
+						quantity: convertQuantity(removed.quantity, removed.unit, product.unit) || removed.quantity,
 						unit: product.unit,
 						category: product.category,
 						state: product.state,

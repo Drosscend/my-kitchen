@@ -2,6 +2,7 @@ import { createId } from '@paralleldrive/cuid2';
 import { Entity } from '#core/domain/entity';
 import { err, ok, type Result } from '#core/result';
 import {
+	convertQuantity,
 	defaultExpiryKind,
 	roundQuantity,
 	type ExpiryKind,
@@ -45,9 +46,12 @@ interface IngredientProperties {
 	updatedAt: Date;
 }
 
-export type IngredientChanges = Partial<
+/**
+ * The quantity and the threshold are in the new unit, if there is one.
+ */
+type IngredientChanges = Partial<
 	Pick<IngredientProperties, 'name' | 'unit' | 'category' | 'state' | 'lowStockThreshold'>
->;
+> & { quantity?: number };
 
 /**
  * Without a kind, a new date takes the default kind of the category.
@@ -166,18 +170,38 @@ export class Ingredient extends Entity<IngredientProperties> {
 	 * the low stock threshold. Staying low, or restocking, never counts.
 	 */
 	ranOutSince(before: Ingredient) {
-		const wasEnough = before.quantity > 0 && !isLowStock(before.quantity, this.lowStockThreshold);
+		const previous = before.with({ unit: this.unit }, this.updatedAt).quantity;
+		const wasEnough = previous > 0 && !isLowStock(previous, this.lowStockThreshold);
 		const isLow = isLowStock(this.quantity, this.lowStockThreshold);
 
-		return this.quantity < before.quantity && (this.quantity === 0 || (wasEnough && isLow));
+		return this.quantity < previous && (this.quantity === 0 || (wasEnough && isLow));
 	}
 
 	/**
 	 * A new entity carrying the changes: the stored one stays untouched
-	 * until the repository persists the result.
+	 * until the repository persists the result. A new unit converts what is
+	 * counted in the former one, and keeps the numbers when it measures
+	 * something else. Grams counted again in packets are shared out between
+	 * the batches, so each keeps its date.
 	 */
-	with(changes: IngredientChanges, at: Date) {
-		return new Ingredient({ ...this.props, ...changes, updatedAt: at });
+	with({ quantity, ...changes }: IngredientChanges, at: Date) {
+		const { unit, lowStockThreshold, lastBatchQuantity } = this.props;
+		const newUnit = changes.unit ?? unit;
+		const isComparable = convertQuantity(1, unit, newUnit) !== null;
+		const share = !isComparable && quantity && this.quantity > 0 ? quantity / this.quantity : 1;
+		const convert = (value: number) => convertQuantity(value, unit, newUnit) ?? value;
+
+		const changed = this.#withBatches(
+			this.props.batches.map((batch) => ({ ...batch, quantity: convert(batch.quantity) * share })),
+			at,
+			{
+				lowStockThreshold: convert(lowStockThreshold),
+				lastBatchQuantity: lastBatchQuantity && convert(lastBatchQuantity),
+				...changes,
+			},
+		);
+
+		return quantity === undefined ? changed : changed.adjustedBy(quantity - changed.quantity, at);
 	}
 
 	/**
@@ -187,10 +211,6 @@ export class Ingredient extends Entity<IngredientProperties> {
 	 */
 	adjustedBy(delta: number, at: Date) {
 		return delta < 0 ? this.#consumed(-delta, at) : this.#restocked(delta, at);
-	}
-
-	withQuantity(quantity: number, at: Date) {
-		return this.adjustedBy(quantity - this.quantity, at);
 	}
 
 	/**
