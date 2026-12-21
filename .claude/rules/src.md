@@ -8,14 +8,14 @@ paths:
 
 Create only the folders a capability needs, among those of the [layout](../../docs/architecture/application.md#layout).
 
-Every operation you add or change takes the form of [ADR 0018](../../docs/adr/0018-self-contained-operations.md), even in a capability not rewritten yet. Copy `RemoveMember` for an Action, `HouseholdDetailsQuery` for a Query and `tests/unit/households/operations.spec.ts` for their tests.
+Every operation you add or change takes the form of [ADR 0018](../../docs/adr/0018-self-contained-operations.md). Copy `RemoveMember` for an Action, `HouseholdDetailsQuery` for a Query and `tests/unit/households/operations.spec.ts` for their tests.
 
 ## Actions
 
 - An Action changes state. It is named as an imperative (`RenameHousehold`) and has one method, `execute(actor, input)`, where the input is `InferInput<typeof RenameHousehold.validator>` and the result an explicit `Result` type.
 - It builds Value Objects from its validated input and loads whole aggregates before asking them to decide.
 - Only Actions and services open a transaction, with `TransactionManager.run`; nested work joins it.
-- It knows nothing of HTTP: no status, redirect or flash, and no French message for its refusals. The text of a mail lives in its class of `mails`.
+- It knows nothing of HTTP. The text of a mail lives in its class of `mails`.
 - It sends its mails with `mail.sendLater`, after its transaction.
 - It may call another Action that is an operation on its own. Shared implementation details go in a private method or in `src/<capability>/services`.
 - An Ace command that changes the data of the application calls an Action, as `create:user` calls `RegisterUser`. `db:seed`, a development tool, also writes directly.

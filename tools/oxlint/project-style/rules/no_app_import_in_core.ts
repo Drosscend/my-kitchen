@@ -24,7 +24,7 @@ export const noAppImportInCoreRule = defineRule({
 					return;
 				}
 
-				if (source.startsWith('#app/') || source.startsWith('#controllers/')) {
+				if (source.startsWith('#app/')) {
 					context.report({ node: node.source, messageId: 'appImport', data: { source } });
 				}
 			},

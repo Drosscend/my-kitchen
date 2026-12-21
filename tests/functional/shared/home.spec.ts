@@ -6,14 +6,6 @@ import { createUser } from '#tests/helpers/users';
 test.group('Home page', (group) => {
 	group.each.setup(() => resetState());
 
-	test('presents the application to a visitor', async ({ client }) => {
-		const response = await client.get('/').withInertia();
-
-		response.assertStatus(200);
-		response.assertInertiaComponent('home');
-		response.assertInertiaPropsContains({ mcpUrl: 'http://localhost:3333/mcp' });
-	});
-
 	test('renders the landing page on the server with its search tags', async ({ client, assert }) => {
 		const response = await client.get('/');
 

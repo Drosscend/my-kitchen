@@ -1,13 +1,15 @@
 # Mon Garde-Manger
 
-Kitchen inventory, shopping list, recipe library, shared cooking mode and an MCP server for assistants, one account per user. AdonisJS 7 with Inertia 3 and React 19, PostgreSQL through Kysely, deployed on a Dokploy VPS.
+Kitchen inventory, shopping list, recipe library, shared cooking mode and an MCP server for assistants, shared by the members of a household. AdonisJS 7 with Inertia 3 and React 19, PostgreSQL through Kysely, deployed on a Dokploy VPS.
 
 ## Features
 
-- Pantry with categories, units, fresh, frozen or dry state, batches with their own expiry date, a low stock threshold per ingredient, expiry alerts, Markdown copy for assistants.
+- Pantry with categories, units, fresh, frozen or dry state, batches with their own expiry date, a low stock threshold per ingredient, Markdown copy for assistants.
 - Shopping list sorted by aisle, filled by what runs out or by the missing ingredients of a recipe, then stored back into the pantry.
 - Recipe library written in the app or by assistants through MCP, with ingredient mentions in the steps, timers and a unit converter.
 - Cooking mode step by step with synced timers, shared with any phone through a QR code or a six digit code.
+- Households: a pantry, a shopping list and recipes shared by several people, invited by mail or by link.
+- Expiry alerts each morning, by mail and as push notifications, and push notifications when someone starts cooking.
 - Accounts with confirmed e-mail addresses and password reset by mail, or sign-in with Google.
 - MCP endpoint at `/mcp` exposing the pantry, the shopping list and the recipes as tools, authorized through the embedded OAuth server.
 
@@ -79,7 +81,7 @@ Add `https://<domain>/mcp` as a server in the client, without any header: it dis
 
 The account page lists the connected assistants and revokes their access. The authorization server lives under `/oauth`: discovery at `/.well-known/oauth-authorization-server`, protected resource metadata at `/.well-known/oauth-protected-resource/mcp`, clients identified by a metadata document or registered dynamically, PKCE required, rotating refresh tokens.
 
-Tools: `list_ingredients`, `add_ingredient`, `update_ingredient`, `add_ingredient_batch`, `update_ingredient_batch`, `consume_ingredients`, `remove_ingredient`, `list_shopping_items`, `add_shopping_items`, `update_shopping_item`, `remove_shopping_items`, `store_purchases`, `list_recipes`, `get_recipe`, `add_recipe`, `update_recipe`, `delete_recipe`. Recipes are JSON documents with `title`, `description`, `baseServings`, `ingredients` with `id`, `name`, `amount`, `unit`, `steps` with `id`, `title`, `content` mentioning ingredients as `{id}` and the step timer as `{timer}`, `timerSeconds`, and `notes`.
+Tools: `list_households`, `list_ingredients`, `add_ingredient`, `update_ingredient`, `add_ingredient_batch`, `update_ingredient_batch`, `consume_ingredients`, `remove_ingredient`, `list_shopping_items`, `add_shopping_items`, `update_shopping_item`, `remove_shopping_items`, `store_purchases`, `list_recipes`, `get_recipe`, `add_recipe`, `update_recipe`, `delete_recipe`. Recipes are JSON documents with `title`, `description`, `baseServings`, `ingredients` with `id`, `name`, `amount`, `unit`, `steps` with `id`, `title`, `content` mentioning ingredients as `{id}` and the step timer as `{timer}`, `timerSeconds`, and `notes`.
 
 ## Deployment
 

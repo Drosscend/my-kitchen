@@ -9,7 +9,7 @@ import { preferAdonisjsInertiaComponentRule } from './rules/prefer_adonisjs_iner
 import { requireLucideIconSuffixRule } from './rules/require_lucide_icon_suffix.ts';
 
 /**
- * Project invariants that CLAUDE.md states in prose and that no shared
+ * Project invariants that AGENTS.md and .claude/rules state in prose and that no shared
  * config can know about. Every rule here guards a boundary a reviewer
  * would otherwise have to catch by eye.
  */

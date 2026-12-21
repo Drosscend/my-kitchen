@@ -123,11 +123,6 @@
     "vite": "^8.4.4",
     "youch": "^4.1.1"
   },
-  "overrides": {
-    "@ts-morph/common": {
-      "minimatch": "^11.0.5"
-    }
-  },
   "hotHook": {
     "boundaries": [
       "./app/**/controllers/**/*.ts",
