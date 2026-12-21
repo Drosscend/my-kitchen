@@ -1,25 +1,18 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { householdErrorMessages } from '#app/households/error_messages';
-import { emailField } from '#app/identity/validators';
 import { InviteByEmail } from '#households/actions/invite_by_email';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class InviteByEmailController {
-	static readonly validator = vine.create({
-		email: emailField,
-	});
+	static readonly validator = InviteByEmail.validator;
 
 	constructor(private readonly inviteByEmail: InviteByEmail) {}
 
 	async execute({ request, response, auth, householdId, session }: HttpContext) {
-		const { email } = await request.validateUsing(InviteByEmailController.validator);
-
-		const result = await this.inviteByEmail.execute({
-			householdId,
-			inviter: auth.getUserOrFail(),
-			email,
+		const result = await this.inviteByEmail.execute(auth.getUserOrFail(), {
+			...request.only(['email']),
+			householdId: householdId.toString(),
 		});
 
 		if (!result.ok) {

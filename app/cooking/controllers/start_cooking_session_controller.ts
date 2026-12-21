@@ -17,7 +17,7 @@ export default class StartCookingSessionController {
 
 		const result = await this.startCookingSession.execute({
 			householdId,
-			userId: auth.getUserOrFail().getIdentifier(),
+			user: auth.getUserOrFail(),
 			recipeId: params.id,
 			device: device ?? null,
 		});

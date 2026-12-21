@@ -1,9 +1,9 @@
 import { inject } from '@adonisjs/core';
-import emitter from '@adonisjs/core/services/emitter';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress, type InvalidEmailAddressError } from '#identity/domain/email_address';
 import { guessFirstName, validateFirstName, type User } from '#identity/domain/user';
 import { UserIdentifier } from '#identity/domain/user_identifier';
+import { AccountCreated } from '#identity/events/account_created';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 
@@ -86,7 +86,7 @@ export class SignInWithGoogle {
 					return created;
 				}
 
-				await emitter.emit('account:created', { user: created.value });
+				await AccountCreated.dispatch(created.value);
 
 				return ok({ user: created.value, isNewAccount: true });
 			});

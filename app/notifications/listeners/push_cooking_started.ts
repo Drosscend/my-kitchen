@@ -13,7 +13,7 @@ export default class PushCookingStarted {
 	async handle(started: CookingStarted) {
 		await Promise.all([
 			this.devices.execute({
-				userId: started.userId,
+				userId: started.user.getIdentifier(),
 				alert: 'cooking',
 				exceptEndpoint: started.device,
 				message: {

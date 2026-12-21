@@ -24,7 +24,7 @@ export default class UpdateExpiryWarningsController {
 
 		const result = await this.updateExpiryWarnings.execute({
 			householdId,
-			actorId: auth.getUserOrFail().getIdentifier(),
+			actor: auth.getUserOrFail(),
 			warnings,
 		});
 

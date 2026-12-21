@@ -19,18 +19,24 @@ export default class HouseholdController {
 		private readonly householdAlerts: HouseholdAlertsQuery,
 	) {}
 
-	async render({ auth, inertia, householdId, session }: HttpContext) {
+	async render({ auth, inertia, response, householdId, session }: HttpContext) {
 		const user = auth.getUserOrFail();
 
 		const [household, warnings, alerts] = await Promise.all([
-			this.householdDetails.execute(householdId),
+			this.householdDetails.execute(user, householdId),
 			this.expiryWarnings.execute(householdId),
 			this.householdAlerts.execute(user.getIdentifier()),
 		]);
 
+		if (!household) {
+			response.status(404);
+
+			return inertia.render('errors/not_found', {});
+		}
+
 		return inertia.render('households/show', {
 			details: HouseholdDetailsTransformer.transform(household),
-			canManage: household.creatorId === user.id,
+			canManage: household.canManage,
 			expiryWarnings: ExpiryWarningTransformer.transform(warnings),
 			isFollowed: alerts.some(({ id, isFollowed }) => id.equals(householdId) && isFollowed),
 			// SAFETY: only CreateInvitationLinkController flashes this key, with the address it made.

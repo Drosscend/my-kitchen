@@ -4,13 +4,14 @@ import { UserIdentifier } from '#identity/domain/user_identifier';
 import { NotifyDevices } from '#notifications/actions/notify_devices';
 import { MutedMembersQuery } from '#notifications/queries/muted_members_query';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { User } from '#identity/domain/user';
 
 export interface NotifyHouseholdCookingParams {
 	householdId: HouseholdIdentifier;
 	/**
 	 * The member who started the recipe, who needs no telling.
 	 */
-	userId: UserIdentifier;
+	user: User;
 	code: string;
 	recipeTitle: string;
 }
@@ -28,27 +29,25 @@ export class NotifyHouseholdCooking {
 	) {}
 
 	async execute(params: NotifyHouseholdCookingParams) {
-		const [{ members }, muted] = await Promise.all([
-			this.households.execute(params.householdId),
+		const [household, muted] = await Promise.all([
+			this.households.execute(params.user, params.householdId),
 			this.mutedMembers.execute(params.householdId),
 		]);
 
-		const starter = members.find((member) => member.id === params.userId.toString());
-
-		if (!starter) {
+		if (!household) {
 			return;
 		}
 
 		await Promise.all(
-			members
-				.filter((member) => member.id !== starter.id && !muted.has(member.id))
+			household.members
+				.filter((member) => member.id !== params.user.id && !muted.has(member.id))
 				.map((member) =>
 					this.devices.execute({
 						userId: UserIdentifier.fromString(member.id),
 						alert: 'householdCooking',
 						message: {
 							title: params.recipeTitle,
-							body: `${starter.name} vient de lancer cette recette. Touche pour la suivre.`,
+							body: `${params.user.name} vient de lancer cette recette. Touche pour la suivre.`,
 							url: `/cook/${params.code}`,
 						},
 					}),

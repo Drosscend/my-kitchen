@@ -1,15 +1,7 @@
 import { inject } from '@adonisjs/core';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
-
-export interface HouseholdRecord {
-	name: string;
-	/**
-	 * Null once the creator deleted their account.
-	 */
-	creatorId: string | null;
-}
 
 interface CreateHouseholdPayload {
 	id: HouseholdIdentifier;
@@ -42,15 +34,39 @@ export class HouseholdRepository {
 			.execute();
 	}
 
-	async find(id: HouseholdIdentifier): Promise<HouseholdRecord | null> {
-		const record = await this.transactions
+	/**
+	 * Holds the household until the end of the transaction: who belongs to
+	 * it and who manages it, read after this, stay true until the commit.
+	 */
+	async lock(id: HouseholdIdentifier) {
+		const household = await this.transactions
 			.currentDatabase()
 			.selectFrom('households')
-			.select(['name', 'creator_id as creatorId'])
+			.select('name')
 			.where('id', '=', id.toString())
+			.forUpdate()
 			.executeTakeFirst();
 
-		return record ?? null;
+		return household ?? null;
+	}
+
+	/**
+	 * Locks every household of a member, always in the same order, so two
+	 * members of the same ones never wait for each other.
+	 */
+	async lockOfMember(userId: UserIdentifier) {
+		const households = await this.transactions
+			.currentDatabase()
+			.selectFrom('households')
+			.select('id')
+			.where('id', 'in', (eb) =>
+				eb.selectFrom('household_members').select('household_id').where('user_id', '=', userId.toString()),
+			)
+			.orderBy('id')
+			.forUpdate()
+			.execute();
+
+		return households.map(({ id }) => HouseholdIdentifier.fromString(id));
 	}
 
 	async rename(id: HouseholdIdentifier, name: string) {
@@ -99,22 +115,6 @@ export class HouseholdRepository {
 						selectFrom('household_members')
 							.select('household_members.user_id')
 							.where('household_members.household_id', '=', id.toString()),
-					),
-				),
-			)
-			.execute();
-	}
-
-	async deleteWithoutMembers() {
-		await this.transactions
-			.currentDatabase()
-			.deleteFrom('households')
-			.where(({ not, exists, selectFrom }) =>
-				not(
-					exists(
-						selectFrom('household_members')
-							.select('household_members.user_id')
-							.whereRef('household_members.household_id', '=', 'households.id'),
 					),
 				),
 			)

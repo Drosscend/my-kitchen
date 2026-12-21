@@ -94,6 +94,21 @@ export class HouseholdInvitationRepository {
 		return result.numDeletedRows > 0n;
 	}
 
+	/**
+	 * Returns whether the address had this invitation, still open.
+	 */
+	async deleteValidForEmail(id: string, email: string, now: Date) {
+		const result = await this.transactions
+			.currentDatabase()
+			.deleteFrom('household_invitations')
+			.where('id', '=', id)
+			.where('email', '=', email)
+			.where('expires_at', '>', now)
+			.executeTakeFirst();
+
+		return result.numDeletedRows > 0n;
+	}
+
 	async delete(id: string) {
 		await this.transactions.currentDatabase().deleteFrom('household_invitations').where('id', '=', id).execute();
 	}

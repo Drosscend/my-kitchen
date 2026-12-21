@@ -20,7 +20,7 @@ A few lines repeated in two places stay where they are: do not extract a four li
 
 ## Where business logic goes
 
-Business logic lives in the Action, Query or domain object of its capability, never in a controller, a transformer or a React component. Move it into the existing file that owns it before creating a new one. The browser does not recompute a rule the server knows: the transformer sends the computed value.
+Business logic lives in the Action, Query or domain object of its capability, never in a controller, a transformer or a React component. Move it into the existing file that owns it before creating a new one. Lengths and formats are written once, in the validator of the Action, and what a user may do in a household is asked to `HouseholdRoleQuery`, never compared by hand ([ADR 0018](adr/0018-self-contained-operations.md)). The browser does not recompute a rule the server knows: the transformer sends the computed value.
 
 A capability may call the Action or Query of a capability below it instead of duplicating it, never one above it ([ADR 0015](adr/0015-one-way-dependencies-between-capabilities.md)). It never reaches into another capability's repository, nor into its tables beyond the reads ADR 0015 lists.
 

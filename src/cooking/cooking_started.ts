@@ -1,5 +1,5 @@
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
+import type { User } from '#identity/domain/user';
 
 /**
  * A recipe a member started cooking in a household, announced so their
@@ -9,7 +9,7 @@ import type { UserIdentifier } from '#identity/domain/user_identifier';
  */
 export interface CookingStarted {
 	householdId: HouseholdIdentifier;
-	userId: UserIdentifier;
+	user: User;
 	code: string;
 	recipeTitle: string;
 	device: string | null;

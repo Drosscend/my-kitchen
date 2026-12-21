@@ -3,6 +3,7 @@ import { hashSecureToken } from '#identity/domain/secure_token';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { UserProfilesQuery } from '#identity/queries/user_profiles_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
+import type { User } from '#identity/domain/user';
 
 export interface InvitationView {
 	householdId: string;
@@ -10,13 +11,14 @@ export interface InvitationView {
 	inviterName: string;
 	expiresAt: Date;
 	/**
-	 * Whether the viewer already belongs to the household.
+	 * Whether the visitor already belongs to the household.
 	 */
 	isMember: boolean;
 }
 
 /**
- * What the link of an invitation opens, while it is valid.
+ * What the link of an invitation opens, while it is valid, to whoever
+ * holds it: a visitor without an account too.
  */
 @inject()
 export class InvitationQuery {
@@ -25,7 +27,7 @@ export class InvitationQuery {
 		private readonly profiles: UserProfilesQuery,
 	) {}
 
-	async execute(token: string, viewerId?: UserIdentifier): Promise<InvitationView | null> {
+	async execute(visitor: User | undefined, token: string): Promise<InvitationView | null> {
 		const invitation = await this.transactions
 			.currentDatabase()
 			.selectFrom('household_invitations')
@@ -41,7 +43,7 @@ export class InvitationQuery {
 							.selectFrom('household_members')
 							.select('household_members.user_id')
 							.whereRef('household_members.household_id', '=', 'households.id')
-							.where('household_members.user_id', '=', viewerId?.toString() ?? null),
+							.where('household_members.user_id', '=', visitor?.id ?? null),
 					)
 					.$castTo<boolean>()
 					.as('isMember'),

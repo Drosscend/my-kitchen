@@ -6,7 +6,7 @@ A modular monolith: one slice per capability, delivery in `app`, application cod
 
 ```text
 app/<capability>/   routes.ts, controllers, validators, transformers, jobs
-src/<capability>/   actions, queries, domain, repositories, services
+src/<capability>/   actions, queries, domain, repositories, services, mails, events, listeners
 inertia/            pages, layouts, browser state
 ```
 
@@ -17,11 +17,11 @@ inertia/            pages, layouts, browser state
 A controller has at most two public methods, named in the route:
 
 - `render` composes Queries and renders the Inertia page;
-- `execute` validates the input with VineJS, calls an Action and maps each outcome to a redirect, a flash or a response.
+- `execute` calls an Action with the signed-in user and the fields of its form, which the Action validates, and maps each outcome to a redirect, a flash or a response. The controller of a form exposes the validator of its Action as `static readonly validator`, which only types the route.
 
 Both stay together when the page exists for that one command, such as `LoginController`. A page hosting several forms gets a `render` controller and one `execute` controller per form: `AccountController.render`, `UpdateProfileController.execute`, `ChangePasswordController.execute`. A controller holds no business rule and no query.
 
-A route on the content of a household (its pantry, shopping list, warning days, recipes and cooking sessions) lives under `/households/:household` and goes through the `household` middleware after `auth`. The middleware checks the membership on every request, sets `ctx.householdId`, which the controller hands to the Actions and Queries, and shares the household with the pages, whose links and forms carry it. A route without the parameter, such as the short address of a section, gets the remembered household. The household is never read from the request body. The middleware only proves membership: what the creator alone may do, such as inviting or changing the warning days, is checked by the Action, which reads the role afresh through `HouseholdRoleQuery`.
+A route on the content of a household (its pantry, shopping list, warning days, recipes and cooking sessions) lives under `/households/:household` and goes through the `household` middleware after `auth`. The middleware checks the membership on every request, sets `ctx.householdId`, which the controller hands to the Actions and Queries, and shares the household with the pages, whose links and forms carry it. A route without the parameter, such as the short address of a section, gets the remembered household. The household is never read from the request body. The operation then checks what the user may do there through `HouseholdRoleQuery`: every operation of `households`, and elsewhere only those kept for the creator or for the alerts of a member, until their capability moves to [ADR 0018](../adr/0018-self-contained-operations.md).
 
 An outcome worth counting is flashed under `event`, such as `{ name: 'signup-complete', data: { method: 'email' } }`, and the layout sends it to Umami. Event names are kebab-case and their data carries nothing personal.
 
@@ -31,10 +31,10 @@ The route of the endpoint checks the access token, loads its owner as `ctx.token
 
 ## Actions
 
-An Action is a use case that changes state, named as an imperative (`RegisterUser`), with an `execute` method and explicit parameter and result types.
+An Action is an operation that changes state, named as an imperative (`RegisterUser`), with an `execute` method, explicit input and result types, and its VineJS validator as `static readonly validator`. It is self-contained as [ADR 0018](../adr/0018-self-contained-operations.md) states and `RemoveMember` shows. Only `households` follows it so far: the Actions of the other capabilities take validated parameters from their controller.
 
-- It builds Value Objects from its input and loads whole aggregates before asking them to decide.
-- It owns the transaction when its writes must be atomic; nested work reuses it through `TransactionManager`. Controllers never open one.
+- It builds Value Objects from its validated input and loads whole aggregates before asking them to decide.
+- It owns the transaction when its writes must be atomic, or when it reads before writing, with a lock on the row its decision depends on; nested work reuses it through `TransactionManager`. Controllers never open one.
 - It knows nothing of HTTP: no status, redirect, flash or translated text.
 - It may call another Action that is a use case on its own. Shared implementation details go in a private method or in `src/<capability>/services`.
 
@@ -44,7 +44,11 @@ Ace commands are thin adapters: `create:user` calls `RegisterUser`, like the sig
 
 ## Queries
 
-A Query is a read with business meaning: joins, aggregates, filters, a screen. It selects its columns, returns a projection shaped for its caller and opens no transaction ([ADR 0003](../adr/0003-use-command-models-and-read-model-projections.md)).
+A Query is a read with business meaning: joins, aggregates, filters, a screen. It selects its columns, returns a projection shaped for its caller and opens no transaction ([ADR 0003](../adr/0003-use-command-models-and-read-model-projections.md)). One that reads a household takes the actor first and returns null to a stranger ([ADR 0018](../adr/0018-self-contained-operations.md)).
+
+## Events
+
+An operation announces what a capability above its own reacts to with a class of its `events` folder, dispatched inside its transaction. The listener, in the `listeners` folder of the other capability, is registered in `start/events.ts` and calls one of its Actions; the emitter awaits it, so its writes join the transaction. `account:alert` and `cooking:started` are still named events, whose listeners live in `app/notifications`.
 
 ## Domain and persistence
 

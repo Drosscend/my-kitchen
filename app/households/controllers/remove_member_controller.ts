@@ -8,9 +8,8 @@ export default class RemoveMemberController {
 	constructor(private readonly removeMember: RemoveMember) {}
 
 	async execute({ params, response, auth, householdId, session }: HttpContext) {
-		const result = await this.removeMember.execute({
-			householdId,
-			actorId: auth.getUserOrFail().getIdentifier(),
+		const result = await this.removeMember.execute(auth.getUserOrFail(), {
+			householdId: householdId.toString(),
 			memberId: params.id,
 		});
 

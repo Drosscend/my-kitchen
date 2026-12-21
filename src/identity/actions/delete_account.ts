@@ -1,8 +1,8 @@
 import { inject } from '@adonisjs/core';
-import emitter from '@adonisjs/core/services/emitter';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress } from '#identity/domain/email_address';
 import { verifyPassword, type InvalidCredentialsError } from '#identity/domain/password';
+import { AccountDeleted } from '#identity/events/account_deleted';
 import { UserRepository } from '#identity/repositories/user_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
@@ -44,8 +44,8 @@ export class DeleteAccount {
 		}
 
 		await this.transactions.run(async () => {
+			await AccountDeleted.dispatch(params.user);
 			await this.users.deleteUser(params.user.getIdentifier());
-			await emitter.emit('account:deleted', { userId: params.user.getIdentifier() });
 		});
 
 		return ok(undefined);

@@ -126,7 +126,7 @@ test.group('Households', (group) => {
 		const startCookingSession = await app.container.make(StartCookingSession);
 		await startCookingSession.execute({
 			householdId: await ownHousehold(ada),
-			userId: ada.getIdentifier(),
+			user: ada,
 			recipeId: bread.id,
 			device: null,
 		});
@@ -138,7 +138,7 @@ test.group('Households', (group) => {
 		const updateExpiryWarnings = await app.container.make(UpdateExpiryWarnings);
 		await updateExpiryWarnings.execute({
 			householdId: await ownHousehold(ada),
-			actorId: ada.getIdentifier(),
+			actor: ada,
 			warnings: [{ category: 'dairy', perishable: 5, shelfStable: null }],
 		});
 

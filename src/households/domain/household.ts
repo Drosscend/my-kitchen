@@ -1,17 +1,17 @@
-import { err, ok, type Result } from '#core/result';
-
-export const MAX_HOUSEHOLD_NAME_LENGTH = 100;
-
-export interface InvalidHouseholdNameError {
-	type: 'invalid_household_name';
-}
-
 /**
  * Only the creator manages a household: its name, its invitations and
  * its expiry warnings. A household whose creator left has no manager.
  */
 export interface NotCreatorError {
 	type: 'not_creator';
+}
+
+/**
+ * The household does not exist, or its actor is not one of its members:
+ * a stranger cannot tell which.
+ */
+export interface HouseholdNotFoundError {
+	type: 'household_not_found';
 }
 
 /**
@@ -30,10 +30,4 @@ export interface MemberNotFoundError {
  */
 export function defaultHouseholdName(firstName: string) {
 	return `Foyer de ${firstName}`;
-}
-
-export function validateHouseholdName(value: string): Result<string, InvalidHouseholdNameError> {
-	const name = value.trim();
-
-	return name && name.length <= MAX_HOUSEHOLD_NAME_LENGTH ? ok(name) : err({ type: 'invalid_household_name' });
 }
