@@ -58,7 +58,7 @@ export function HouseholdMenu() {
 									key={id}
 									aria-current={id === household.id ? 'true' : undefined}
 									className="min-h-11 px-2.5 aria-current:font-bold"
-									onClick={() =>
+									onSelect={() =>
 										router.visit({
 											route: isOnHouseholdPage ? 'households.show' : `${section ?? 'inventory'}.index`,
 											routeParams: { household: id },

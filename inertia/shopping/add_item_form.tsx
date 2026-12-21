@@ -1,8 +1,14 @@
 import { Form, useRouter } from '@adonisjs/inertia/react';
-import { Autocomplete } from '@base-ui/react/autocomplete';
+import {
+	Autocomplete,
+	AutocompleteContent,
+	AutocompleteInput,
+	AutocompleteItem,
+	AutocompleteList,
+} from '@ui-sdk/react/autocomplete';
 import { PlusIcon } from 'lucide-react';
 import { useState } from 'react';
-import { normalizeText } from '#utils/text';
+import { normalizeText, plural } from '#utils/text';
 import { Button } from '~/components/ui/button';
 import { useHousehold } from '~/households/use_household';
 import { type Catalog, type CommonProduct } from '~/inventory/catalog';
@@ -50,18 +56,31 @@ function suggestionsFor({ items, pantry, commonProducts, catalog }: AddItemFormP
 	return [...listed, ...stocked, ...common];
 }
 
+function suggestionId({ name, state }: Suggestion) {
+	return `${name}:${state}`;
+}
+
 const VISIT_OPTIONS = { preserveScroll: true, preserveState: true, async: true };
 
 export function AddItemForm(props: AddItemFormProps) {
 	const household = useHousehold();
 	const router = useRouter();
 	const [name, setName] = useState('');
+	const [field, setField] = useState<HTMLDivElement | null>(null);
 
 	const suggestions = name.trim()
 		? search(suggestionsFor(props), name, (suggestion) => [suggestion.name]).slice(0, 5)
 		: [];
 
-	function pick(suggestion: Suggestion) {
+	function change(value: string, picked?: string) {
+		const suggestion = suggestions.find((candidate) => suggestionId(candidate) === picked);
+
+		if (!suggestion) {
+			setName(value);
+
+			return;
+		}
+
 		router.visit(
 			{ route: 'shopping.store', routeParams: { household: household.id } },
 			{ ...VISIT_OPTIONS, data: { name: suggestion.name, state: suggestion.state } },
@@ -79,18 +98,14 @@ export function AddItemForm(props: AddItemFormProps) {
 			onStart={() => setName('')}
 			className="relative flex h-12 items-center rounded-xl border border-input bg-card shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 lg:w-md"
 		>
-			<Autocomplete.Root
-				filteredItems={suggestions}
+			<Autocomplete
+				filter={false}
 				value={name}
-				onValueChange={(value, { reason }) => {
-					if (reason !== 'item-press') {
-						setName(value);
-					}
-				}}
-				itemToStringValue={(suggestion) => suggestion.name}
+				onValueChange={(value, { item }) => change(value, item?.value)}
+				announcement={() => plural(suggestions.length, 'suggestion')}
 			>
-				<Autocomplete.InputGroup className="flex h-full min-w-0 flex-1 items-center">
-					<Autocomplete.Input
+				<div ref={setField} className="flex h-full min-w-0 flex-1 items-center">
+					<AutocompleteInput
 						aria-label="Ajouter un article"
 						placeholder="Ajouter un article"
 						enterKeyHint="done"
@@ -100,28 +115,30 @@ export function AddItemForm(props: AddItemFormProps) {
 					<Button type="submit" size="icon" aria-label="Ajouter" className="mr-1.5 rounded-lg">
 						<PlusIcon className="size-5" />
 					</Button>
-				</Autocomplete.InputGroup>
-				<Autocomplete.Portal>
-					<Autocomplete.Positioner sideOffset={6} className="z-30">
-						<Autocomplete.Popup className="w-(--anchor-width) rounded-lg bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-foreground/10 data-empty:hidden">
-							<Autocomplete.List>
-								{(suggestion: Suggestion) => (
-									<Autocomplete.Item
-										key={`${suggestion.name}:${suggestion.state}`}
-										value={suggestion}
-										onClick={() => pick(suggestion)}
-										className="flex h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-base outline-none data-highlighted:bg-accent lg:h-10 lg:text-sm"
-									>
-										<CategoryMark category={suggestion.category} className="size-7" />
-										<span className="min-w-0 flex-1 truncate font-semibold">{suggestion.name}</span>
-										<span className="text-xs text-muted-foreground">{suggestion.note}</span>
-									</Autocomplete.Item>
-								)}
-							</Autocomplete.List>
-						</Autocomplete.Popup>
-					</Autocomplete.Positioner>
-				</Autocomplete.Portal>
-			</Autocomplete.Root>
+				</div>
+				{suggestions.length > 0 && (
+					<AutocompleteContent
+						anchor={field}
+						sideOffset={6}
+						className="w-(--anchor-width) rounded-lg bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-foreground/10"
+					>
+						<AutocompleteList>
+							{suggestions.map((suggestion) => (
+								<AutocompleteItem
+									key={suggestionId(suggestion)}
+									value={suggestionId(suggestion)}
+									label={suggestion.name}
+									className="flex h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-base outline-none data-highlighted:bg-accent lg:h-10 lg:text-sm"
+								>
+									<CategoryMark category={suggestion.category} className="size-7" />
+									<span className="min-w-0 flex-1 truncate font-semibold">{suggestion.name}</span>
+									<span className="text-xs text-muted-foreground">{suggestion.note}</span>
+								</AutocompleteItem>
+							))}
+						</AutocompleteList>
+					</AutocompleteContent>
+				)}
+			</Autocomplete>
 		</Form>
 	);
 }

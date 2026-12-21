@@ -7,7 +7,26 @@ import { Button } from '~/components/ui/button';
  * A dialog that docks to the bottom of the screen on phones, within thumb reach,
  * where a swipe down dismisses it. Dialog parts (trigger, title, header) work inside.
  */
-export const DialogSheet = Drawer.Root;
+export function DialogSheet({ onOpenChange, ...props }: Drawer.Root.Props) {
+	return (
+		<Drawer.Root
+			onOpenChange={(open, details) => {
+				// Base UI does not know the lists of UI SDK: the Escape key closes the open one, not the sheet.
+				const isListEscape =
+					details.reason === 'escape-key' &&
+					(details.event.defaultPrevented || document.querySelector('[popover][data-open]') !== null);
+
+				if (isListEscape) {
+					details.cancel();
+					details.allowPropagation();
+				} else {
+					onOpenChange?.(open, details);
+				}
+			}}
+			{...props}
+		/>
+	);
+}
 
 /**
  * It focuses the sheet itself rather than its first field, so the keyboard stays down.
