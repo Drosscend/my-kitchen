@@ -33,7 +33,7 @@ type PageProps = InertiaProps<{
 	oauthConnections: Data.Identity.OauthConnection[];
 	notifications: Data.Notifications.NotificationSettings;
 	pushDevices: Data.Notifications.PushDevice[];
-	householdAlerts: Data.Notifications.HouseholdAlerts[];
+	isSharingKitchen: boolean;
 	vapidPublicKey: string | null;
 	mcpUrl: string;
 	canSignInWithGoogle: boolean;
@@ -175,7 +175,7 @@ function ConnectionCard({
 							route="account.email.update"
 							errorBag="email"
 							options={{ preserveScroll: true }}
-							onSuccess={close}
+							onSuccess={(page) => page.flash.error || close()}
 							className="flex flex-col gap-5"
 						>
 							{({ errors, processing }) => (
@@ -213,7 +213,7 @@ function ConnectionCard({
 							route="account.password.update"
 							errorBag="password"
 							options={{ preserveScroll: true }}
-							onSuccess={close}
+							onSuccess={(page) => page.flash.error || close()}
 							className="flex flex-col gap-5"
 						>
 							{({ errors, processing }) => (
@@ -602,14 +602,13 @@ export default function ShowAccount({
 	oauthConnections,
 	notifications,
 	pushDevices,
-	householdAlerts,
+	isSharingKitchen,
 	vapidPublicKey,
 	mcpUrl,
 	canSignInWithGoogle,
 }: PageProps) {
 	const { household, invitations = [] } = usePage().props;
 	const push = usePushSubscription();
-	const isSharingKitchen = householdAlerts.some(({ isShared }) => isShared);
 
 	return (
 		<>

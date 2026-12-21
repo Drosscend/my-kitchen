@@ -3,6 +3,6 @@ import type { OAuthConnectionView } from '#identity/queries/oauth_connections_qu
 
 export default class OAuthConnectionTransformer extends BaseTransformer<OAuthConnectionView> {
 	toObject() {
-		return this.pick(this.resource, ['id', 'clientName', 'createdAt', 'lastUsedAt']);
+		return this.pick(this.resource, ['id', 'clientName', 'lastUsedAt']);
 	}
 }

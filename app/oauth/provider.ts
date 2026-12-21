@@ -94,8 +94,8 @@ const configuration: Configuration = {
 	},
 
 	/**
-	 * Assistants keep their access for as long as they use it: refresh
-	 * tokens rotate on every use, each one valid 30 days.
+	 * An assistant keeps its access while it comes back within 30 days, the
+	 * life of a refresh token, and for a year at most, that of its grant.
 	 */
 	expiresWithSession: () => false,
 	issueRefreshToken: (_ctx, client) => client.grantTypeAllowed('refresh_token'),

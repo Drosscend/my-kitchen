@@ -2,7 +2,7 @@ import { inject } from '@adonisjs/core';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
-export interface UserProfile {
+interface UserProfile {
 	name: string;
 	email: string;
 }

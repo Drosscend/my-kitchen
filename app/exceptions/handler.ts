@@ -41,7 +41,7 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 			ctx.request.accepts(['html', 'json']) === 'html';
 
 		if (isThrottledFormSubmission && ctx.session) {
-			ctx.session.flash('error', 'Trop de tentatives, réessaie dans quelques minutes');
+			ctx.session.flash('error', 'Trop de tentatives, réessaie plus tard');
 
 			return ctx.response.redirect().back();
 		}

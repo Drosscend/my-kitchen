@@ -6,7 +6,7 @@ import { readUnsubscribeToken } from '#notifications/domain/unsubscribe_token';
 import { NotificationSettingsRepository } from '#notifications/repositories/notification_settings_repository';
 import type { InferInput } from '@vinejs/vine/types';
 
-export interface InvalidUnsubscribeTokenError {
+interface InvalidUnsubscribeTokenError {
 	type: 'invalid_unsubscribe_token';
 }
 

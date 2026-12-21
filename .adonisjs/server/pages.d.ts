@@ -33,13 +33,13 @@ declare module '@adonisjs/inertia/types' {
     'inventory/index': ExtractProps<(typeof import('../../inertia/pages/inventory/index.tsx'))['default']>
     'invitations/show': ExtractProps<(typeof import('../../inertia/pages/invitations/show.tsx'))['default']>
     'legal/show': ExtractProps<(typeof import('../../inertia/pages/legal/show.tsx'))['default']>
+    'notifications/unsubscribe': ExtractProps<(typeof import('../../inertia/pages/notifications/unsubscribe.tsx'))['default']>
     'oauth/authorize': ExtractProps<(typeof import('../../inertia/pages/oauth/authorize.tsx'))['default']>
+    'oauth/error': ExtractProps<(typeof import('../../inertia/pages/oauth/error.tsx'))['default']>
     'recipes/create': ExtractProps<(typeof import('../../inertia/pages/recipes/create.tsx'))['default']>
     'recipes/edit': ExtractProps<(typeof import('../../inertia/pages/recipes/edit.tsx'))['default']>
     'recipes/index': ExtractProps<(typeof import('../../inertia/pages/recipes/index.tsx'))['default']>
     'recipes/show': ExtractProps<(typeof import('../../inertia/pages/recipes/show.tsx'))['default']>
     'shopping/index': ExtractProps<(typeof import('../../inertia/pages/shopping/index.tsx'))['default']>
-    'notifications/unsubscribe': ExtractProps<(typeof import('../../inertia/pages/notifications/unsubscribe.tsx'))['default']>
-    'oauth/error': ExtractProps<(typeof import('../../inertia/pages/oauth/error.tsx'))['default']>
   }
 }

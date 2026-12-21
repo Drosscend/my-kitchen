@@ -6,14 +6,14 @@ import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
 
-export interface HouseholdMember {
+interface HouseholdMember {
 	id: string;
 	name: string;
 	email: string;
 	isCreator: boolean;
 }
 
-export interface PendingInvitation {
+interface PendingInvitation {
 	id: string;
 	/**
 	 * Null for a link the creator hands out themselves.
@@ -91,10 +91,7 @@ export class HouseholdDetailsQuery {
 
 				return profile ? [{ id: userId, ...profile, isCreator: userId === household.creatorId }] : [];
 			}),
-			invitations: invitations.map((invitation) => ({
-				...invitation,
-				expiresAt: new Date(invitation.expiresAt),
-			})),
+			invitations,
 		};
 	}
 }

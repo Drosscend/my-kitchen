@@ -1,7 +1,6 @@
 import { inject } from '@adonisjs/core';
 import AccountDetailsTransformer from '#app/identity/transformers/account_details_transformer';
 import OAuthConnectionTransformer from '#app/identity/transformers/oauth_connection_transformer';
-import HouseholdAlertsTransformer from '#app/notifications/transformers/household_alerts_transformer';
 import NotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer';
 import PushDeviceTransformer from '#app/notifications/transformers/push_device_transformer';
 import { isGoogleSignInEnabled } from '#config/ally';
@@ -40,7 +39,7 @@ export default class AccountController {
 			oauthConnections: OAuthConnectionTransformer.transform(connections),
 			notifications: NotificationSettingsTransformer.transform(notifications),
 			pushDevices: PushDeviceTransformer.transform(devices),
-			householdAlerts: HouseholdAlertsTransformer.transform(alerts),
+			isSharingKitchen: alerts.some(({ isShared }) => isShared),
 			vapidPublicKey: webPushConfig?.publicKey ?? null,
 			mcpUrl: mcpResourceUrl,
 			canSignInWithGoogle: isGoogleSignInEnabled,

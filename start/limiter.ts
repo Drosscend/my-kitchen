@@ -46,8 +46,8 @@ export const signupThrottle = limiter.define('signup', ({ request }) => {
 });
 
 /**
- * Shared by the reset request and the confirmation resend: both send a
- * mail on demand.
+ * Shared by what sends a mail on demand: the reset request, the resend of a
+ * confirmation and the change of address.
  */
 export const mailThrottle = limiter.define('mail', ({ request }) => {
 	return limiter
@@ -60,11 +60,8 @@ export const mailThrottle = limiter.define('mail', ({ request }) => {
  * Invitations are mailed to addresses the creator types: a budget of its
  * own, per account.
  */
-export const invitationThrottle = limiter.define('invitation', ({ auth, request }) => {
-	return limiter
-		.allowRequests(10)
-		.every('1 hour')
-		.usingKey(`invitation_${auth.user?.id ?? request.ip()}`);
+export const invitationThrottle = limiter.define('invitation', ({ auth }) => {
+	return limiter.allowRequests(10).every('1 hour').usingKey(`invitation_${auth.getUserOrFail().id}`);
 });
 
 /**

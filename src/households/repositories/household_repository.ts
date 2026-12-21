@@ -37,6 +37,7 @@ export class HouseholdRepository {
 	/**
 	 * Holds the household until the end of the transaction: who belongs to
 	 * it and who manages it, read after this, stay true until the commit.
+	 * The rows that only refer to it are let through, as `HouseholdLock` does.
 	 */
 	async lock(id: HouseholdIdentifier) {
 		const household = await this.transactions
@@ -44,7 +45,7 @@ export class HouseholdRepository {
 			.selectFrom('households')
 			.select('name')
 			.where('id', '=', id.toString())
-			.forUpdate()
+			.forNoKeyUpdate()
 			.executeTakeFirst();
 
 		return household ?? null;
@@ -63,7 +64,7 @@ export class HouseholdRepository {
 				eb.selectFrom('household_members').select('household_id').where('user_id', '=', userId.toString()),
 			)
 			.orderBy('id')
-			.forUpdate()
+			.forNoKeyUpdate()
 			.execute();
 
 		return households.map(({ id }) => HouseholdIdentifier.fromString(id));

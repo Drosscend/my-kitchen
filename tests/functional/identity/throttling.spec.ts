@@ -1,11 +1,12 @@
 import { test } from '@japa/runner';
+import { householdPath } from '#tests/helpers/households';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { resetState } from '#tests/helpers/state';
 import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
 import type { ApiClient } from '@japa/api-client';
 
-const THROTTLED = 'Trop de tentatives, réessaie dans quelques minutes';
+const THROTTLED = 'Trop de tentatives, réessaie plus tard';
 
 function logIn(client: ApiClient, address: string, email: string, password = 'wrong-password') {
 	return client
@@ -85,6 +86,33 @@ test.group('Throttling', (group) => {
 		const response = await change(TEST_PASSWORD);
 
 		response.assertFlashMessage('error', THROTTLED);
+	});
+
+	test('stops what sends mails or opens accounts and sessions on demand', async ({ client, assert }) => {
+		const ada = await createUser('ada@example.com');
+		const household = await householdPath(ada);
+
+		const forms = [
+			{ path: '/signup', allowed: 5 },
+			{ path: '/forgot-password', allowed: 3 },
+			{ path: '/cook/join', allowed: 20 },
+			{ path: '/cook/demo', allowed: 10 },
+			{ path: `${household}/invitations`, allowed: 10, user: ada },
+		];
+
+		for (const { path, allowed, user } of forms) {
+			const submit = () => {
+				const request = client.post(path).header('accept', 'text/html').form({});
+
+				return user ? request.loginAs(user) : request;
+			};
+
+			const accepted = await Promise.all(Array.from({ length: allowed }, submit));
+			const refused = await submit();
+
+			assert.isTrue(accepted.every((response) => response.flashMessages().error !== THROTTLED, path));
+			refused.assertFlashMessage('error', THROTTLED);
+		}
 	});
 
 	test('stops an account sending tests to its devices, not the next one', async ({ client }) => {

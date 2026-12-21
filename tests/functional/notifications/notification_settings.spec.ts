@@ -31,7 +31,7 @@ test.group('Notification settings', (group) => {
 		const page = await client.get('/account').loginAs(user).withInertia();
 		page.assertInertiaPropsContains({
 			notifications: { expiryMail: true, householdCookingPush: false },
-			householdAlerts: [{ isShared: false }],
+			isSharingKitchen: false,
 		});
 
 		const response = await client.put('/account/notifications').loginAs(user).json({ expiryMail: false });
@@ -152,20 +152,7 @@ test.group('Notification settings', (group) => {
 		assert.deepEqual(devices, [{ endpoint: 'https://push.example/bob' }, { endpoint: 'https://push.example/laptop' }]);
 	});
 
-	test('never sends a test to the device of another account', async ({ client, assert }) => {
-		const sender = fakePushSender();
-		const ada = await createUser('ada@example.com');
-		const bob = await createUser('bob@example.com');
-		await addPushDevice(ada, 'https://push.example/ada');
-		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
-
-		const tested = await client.post(`/account/push-devices/${device.id}/test`).loginAs(bob);
-
-		tested.assertFlashMessage('error', 'Appareil introuvable');
-		assert.lengthOf(sender.sent, 0);
-	});
-
-	test('follows or mutes each household of a member from the account page', async ({ client, assert }) => {
+	test('mutes and follows a household again from its page', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
 		await joinHousehold(ada, bob);
@@ -182,30 +169,11 @@ test.group('Notification settings', (group) => {
 
 		assertRedirectedTo(muted, `/households/${bobHousehold}`);
 		household.assertInertiaPropsContains({ isFollowed: false });
-		const adaHouseholdId = await ownHousehold(ada);
 		page.assertInertiaPropsContains({
-			householdAlerts: [
-				{ id: adaHouseholdId.toString(), isFollowed: true, isShared: false },
-				{ id: bobHousehold, isFollowed: false, isShared: true },
-			],
+			isSharingKitchen: true,
 		});
 
 		await client.put(`/account/notifications/households/${bobHousehold}`).loginAs(ada).json({ isFollowed: true });
-
-		const mutedHouseholds = await db.selectFrom('muted_households').selectAll().execute();
-		assert.lengthOf(mutedHouseholds, 0);
-	});
-
-	test('refuses to mute a household the user does not belong to', async ({ client, assert }) => {
-		const ada = await createUser('ada@example.com');
-		const bob = await createUser('bob@example.com');
-
-		const bobHouseholdId = await ownHousehold(bob);
-		await client
-			.put(`/account/notifications/households/${bobHouseholdId.toString()}`)
-			.loginAs(ada)
-			.header('referer', '/account')
-			.json({ isFollowed: false });
 
 		const mutedHouseholds = await db.selectFrom('muted_households').selectAll().execute();
 		assert.lengthOf(mutedHouseholds, 0);

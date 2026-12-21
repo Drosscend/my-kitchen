@@ -13,11 +13,6 @@ export interface MemberHousehold {
 	memberCount: number;
 }
 
-const memberCount = sql<number>`(
-  select count(*)::int from household_members as members
-  where members.household_id = households.id
-)`;
-
 /**
  * The households a user belongs to, their own one first.
  */
@@ -34,7 +29,10 @@ export class MemberHouseholdsQuery {
 				'households.id',
 				'households.name',
 				eb('households.creator_id', 'is not distinct from', userId.toString()).$castTo<boolean>().as('isOwn'),
-				memberCount.as('memberCount'),
+				sql<number>`(
+					select count(*)::int from household_members as members
+					where members.household_id = households.id
+				)`.as('memberCount'),
 			])
 			.where('household_members.user_id', '=', userId.toString())
 			.orderBy('isOwn', 'desc')

@@ -20,7 +20,6 @@ import type InventoryExpiryWarningTransformer from '#app/inventory/transformers/
 import type InventoryIngredientTransformer from '#app/inventory/transformers/ingredient_transformer'
 import type InventoryPantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer'
 import type InventoryShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer'
-import type NotificationsHouseholdAlertsTransformer from '#app/notifications/transformers/household_alerts_transformer'
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
@@ -94,10 +93,6 @@ export namespace Data {
     }
   }
   export namespace Notifications {
-    export type HouseholdAlerts = InferData<NotificationsHouseholdAlertsTransformer>
-    export namespace HouseholdAlerts {
-      export type Variants = InferVariants<NotificationsHouseholdAlertsTransformer>
-    }
     export type NotificationSettings = InferData<NotificationsNotificationSettingsTransformer>
     export namespace NotificationSettings {
       export type Variants = InferVariants<NotificationsNotificationSettingsTransformer>

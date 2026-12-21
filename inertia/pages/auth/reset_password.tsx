@@ -26,7 +26,7 @@ export default function ResetPassword({ token }: PageProps) {
 							<input type="hidden" name="token" value={token} />
 
 							<TextField
-								label="Nouveau mot de passe (8 caractères minimum)"
+								label="Nouveau mot de passe, 8 caractères ou plus"
 								type="password"
 								name="password"
 								autoComplete="new-password"

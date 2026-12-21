@@ -17,6 +17,19 @@ test.group('Household pages', (group) => {
 		assertRedirectedTo(response, `${adaPath}/shopping`);
 	});
 
+	test('carries the messages of the previous page through a short address', async ({ client }) => {
+		const ada = await createUser('ada@example.com');
+		const event = { name: 'email-verify' };
+
+		const response = await client
+			.get('/inventory')
+			.loginAs(ada)
+			.withFlashMessages({ success: 'Adresse e-mail confirmée', event });
+
+		response.assertFlashMessage('success', 'Adresse e-mail confirmée');
+		response.assertFlashMessage('event', event);
+	});
+
 	test('remembers the household a device opened last', async ({ client }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');

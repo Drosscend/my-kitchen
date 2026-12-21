@@ -51,7 +51,7 @@ export default function Signup({ canSignInWithGoogle }: PageProps) {
 							/>
 
 							<TextField
-								label="Mot de passe (8 caractères minimum)"
+								label="Mot de passe, 8 caractères ou plus"
 								type="password"
 								name="password"
 								autoComplete="new-password"

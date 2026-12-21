@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { format } from '#utils/dates';
+import { plural } from '#utils/text';
 import { type Data } from '@generated/data';
 import { client } from '~/client';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
@@ -54,7 +55,7 @@ function RenameDialog({ details }: { details: Data.Households.HouseholdDetails }
 					routeParams={{ household: details.id }}
 					errorBag="name"
 					options={{ preserveScroll: true }}
-					onSuccess={() => setOpen(false)}
+					onSuccess={(page) => page.flash.error || setOpen(false)}
 					className="flex flex-col gap-5"
 				>
 					{({ errors, processing }) => (
@@ -149,11 +150,21 @@ function InviteDialog({
 	details: Data.Households.HouseholdDetails;
 	invitationLink?: string;
 }) {
+	const router = useRouter();
 	const [isOpen, setOpen] = useState(false);
 	const routeParams = { household: details.id };
 
+	function changeOpen(open: boolean) {
+		setOpen(open);
+
+		// A link is shown once: the next opening offers to invite someone else.
+		if (!open && invitationLink) {
+			router.visit({ route: 'households.show', routeParams }, { preserveScroll: true, preserveState: true });
+		}
+	}
+
 	return (
-		<DialogSheet open={isOpen} onOpenChange={setOpen}>
+		<DialogSheet open={isOpen} onOpenChange={changeOpen}>
 			<li className="flex">
 				<DialogTrigger className="flex min-h-35 flex-1 items-center justify-center gap-2.5 rounded-[4px_4px_12px_4px] border-[1.5px] border-dashed border-input text-[15px] font-bold text-primary hover:bg-card/60 max-sm:min-h-18">
 					<UserPlusIcon aria-hidden className="size-5" />
@@ -175,7 +186,7 @@ function InviteDialog({
 							routeParams={routeParams}
 							errorBag="invitation"
 							options={{ preserveScroll: true }}
-							onSuccess={() => setOpen(false)}
+							onSuccess={(page) => page.flash.error || setOpen(false)}
 							className="flex flex-col gap-5"
 						>
 							{({ errors, processing }) => (
@@ -382,7 +393,6 @@ function LeaveHousehold({ details }: { details: Data.Households.HouseholdDetails
 
 export default function ShowHousehold({ details, canManage, expiryWarnings, isFollowed, invitationLink }: PageProps) {
 	const { households = [] } = usePage().props;
-	const memberCount = details.members.length;
 
 	return (
 		<>
@@ -391,7 +401,7 @@ export default function ShowHousehold({ details, canManage, expiryWarnings, isFo
 				<PageHeader
 					title={details.name}
 					titleAction={canManage && <RenameDialog details={details} />}
-					meta={`${memberCount} ${memberCount > 1 ? 'membres' : 'membre'}`}
+					meta={plural(details.members.length, 'membre')}
 				/>
 				<div className="flex flex-col gap-10">
 					{!details.hasCreator && (
@@ -411,7 +421,7 @@ export default function ShowHousehold({ details, canManage, expiryWarnings, isFo
 						<Members details={details} canManage={canManage} invitationLink={invitationLink} />
 					</SettingsSection>
 					<div className="grid items-start gap-x-8 gap-y-10 lg:grid-cols-2">
-						<SettingsSection id="alerts" title="Alertes de péremption">
+						<SettingsSection id="alerts" title="Alertes">
 							<SettingsCard>
 								<ExpiryWarningSettings warnings={expiryWarnings} isReadOnly={!canManage} />
 								{households.length > 1 && <FollowSwitch details={details} isFollowed={isFollowed} />}

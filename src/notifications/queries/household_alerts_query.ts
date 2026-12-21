@@ -9,7 +9,7 @@ export interface HouseholdAlerts {
 	id: HouseholdIdentifier;
 	name: string;
 	/**
-	 * Whether its expiry alerts reach the user: on until they mute it.
+	 * Whether its alerts reach the user: on until they mute it.
 	 */
 	isFollowed: boolean;
 	/**
@@ -19,7 +19,7 @@ export interface HouseholdAlerts {
 }
 
 /**
- * Every household of a user, the own one first, with whether its expiry
+ * Every household of a user, the own one first, with whether its
  * alerts reach them.
  */
 @inject()
