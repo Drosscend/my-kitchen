@@ -67,7 +67,7 @@ test.group('Cooking operations', (group) => {
 			() => update.execute({ code, activeTimers: { bake } }),
 		);
 
-		const session = await read.execute(code);
+		const session = await read.execute({ code });
 		assert.deepEqual(session?.state.activeTimers, { rest, bake });
 	});
 

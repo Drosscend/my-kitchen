@@ -40,7 +40,6 @@ test.group('Recipes', (group) => {
 					title: 'Pain maison',
 					baseServings: 2,
 					ingredientNames: ['Farine', 'Eau'],
-					stepCount: 2,
 					timerSeconds: 3600,
 				},
 			],

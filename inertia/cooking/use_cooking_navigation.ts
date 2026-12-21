@@ -22,7 +22,9 @@ export function useCookingNavigation({
 	const touchStart = useRef<{ x: number; y: number } | null>(null);
 
 	const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-		if (isPaused) {
+		const isBrowserShortcut = event.altKey || event.ctrlKey || event.metaKey;
+
+		if (isPaused || isBrowserShortcut) {
 			return;
 		}
 

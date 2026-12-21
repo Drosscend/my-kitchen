@@ -12,7 +12,7 @@ export default class CookingSessionStateController {
 	constructor(private readonly cookingSessions: CookingSessionQuery) {}
 
 	async execute({ params, response }: HttpContext) {
-		const session = await this.cookingSessions.execute(params.code);
+		const session = await this.cookingSessions.execute({ code: params.code });
 
 		if (!session) {
 			return response.notFound({ error: cookingErrorMessages.session_not_found });

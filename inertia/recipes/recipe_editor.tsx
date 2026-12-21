@@ -94,6 +94,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 			ingredients: current.ingredients.filter((ingredient) => ingredient.ref !== removed.ref),
 			steps: forgetIngredient(current.steps, removed),
 		}));
+		setAddedStep(null);
 		setRevision((current) => current + 1);
 	}
 

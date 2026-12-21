@@ -22,7 +22,7 @@ export function RecipeStepDisplay({ step, index, isCompleted, onToggle, ingredie
 				type="button"
 				onClick={() => onToggle(step.ref)}
 				aria-pressed={isCompleted}
-				aria-label={isCompleted ? 'Marquer comme non faite' : 'Marquer comme faite'}
+				aria-label={`Étape ${index + 1} faite`}
 				className="flex size-10 shrink-0 -rotate-4 cursor-pointer items-center justify-center rounded-[52%_46%_50%_48%/48%_52%_46%_50%] border-2 border-primary text-[19px] font-extrabold text-primary font-stretch-80% tabular-nums transition-colors not-aria-pressed:hover:bg-primary/10 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
 			>
 				{isCompleted ? <CheckIcon className="size-5" /> : index + 1}
