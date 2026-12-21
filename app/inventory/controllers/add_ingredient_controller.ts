@@ -18,8 +18,10 @@ export default class AddIngredientController {
 		if (result.ok) {
 			session.flash('stored', { id: result.value.id });
 			session.flash('event', { name: 'ingredient-add' });
-		} else {
+		} else if (result.error.type === 'household_not_found') {
 			session.flash('error', ingredientErrorMessages[result.error.type]);
+		} else {
+			session.flashInputErrors({ expiresOn: ingredientErrorMessages[result.error.type] });
 		}
 
 		return response.redirect().toRoute('inventory.index', { household: params.household });

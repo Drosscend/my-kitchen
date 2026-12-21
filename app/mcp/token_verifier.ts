@@ -13,17 +13,17 @@ export const mcpTokenVerifier: OAuthTokenVerifier = {
 	async verifyAccessToken(token) {
 		const accessToken = await oauthProvider.AccessToken.find(token);
 
-		if (
-			!accessToken?.accountId ||
-			!accessToken.clientId ||
-			!accessToken.grantId ||
-			accessToken.aud !== mcpResourceUrl
-		) {
+		const accountId = accessToken?.accountId;
+		const clientId = accessToken?.clientId;
+		const grantId = accessToken?.grantId;
+		const isFromConnection = accountId && clientId && grantId;
+
+		if (!isFromConnection || accessToken?.aud !== mcpResourceUrl) {
 			throw new OAuthError(OAuthErrorCode.InvalidToken, 'Invalid access token');
 		}
 
 		const recordUse = await app.container.make(RecordOAuthConnectionUse);
-		const recorded = await recordUse.execute({ grantId: accessToken.grantId });
+		const recorded = await recordUse.execute({ grantId });
 
 		if (!recorded.ok) {
 			throw new OAuthError(OAuthErrorCode.InvalidToken, 'Invalid access token');
@@ -31,11 +31,11 @@ export const mcpTokenVerifier: OAuthTokenVerifier = {
 
 		return {
 			token,
-			clientId: accessToken.clientId,
+			clientId,
 			scopes: accessToken.scope?.split(' ') ?? [],
 			expiresAt: accessToken.exp,
 			resource: new URL(mcpResourceUrl),
-			extra: { userId: accessToken.accountId },
+			extra: { userId: accountId },
 		};
 	},
 };

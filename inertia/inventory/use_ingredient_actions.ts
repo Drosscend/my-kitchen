@@ -1,4 +1,5 @@
 import { useRouter } from '@adonisjs/inertia/react';
+import { useState } from 'react';
 import { useHousehold } from '~/households/use_household';
 import { type Ingredient } from '~/inventory/catalog';
 
@@ -9,10 +10,14 @@ type IngredientChanges = Partial<Pick<Ingredient, 'name' | 'quantity' | 'lowStoc
 export function useIngredientActions(ingredient: Ingredient) {
 	const household = useHousehold();
 	const router = useRouter();
+	const [errors, setErrors] = useState<Record<string, string>>({});
 	const routeParams = { household: household.id, id: ingredient.id };
 
 	function update(changes: IngredientChanges) {
-		router.visit({ route: 'inventory.update', routeParams }, { ...VISIT_OPTIONS, data: changes });
+		router.visit(
+			{ route: 'inventory.update', routeParams },
+			{ ...VISIT_OPTIONS, data: changes, onStart: () => setErrors({}), onError: setErrors },
+		);
 	}
 
 	function updateField(field: 'unit' | 'category' | 'state', value: string) {
@@ -36,5 +41,5 @@ export function useIngredientActions(ingredient: Ingredient) {
 		router.visit({ route: 'inventory.destroy', routeParams }, VISIT_OPTIONS);
 	}
 
-	return { update, updateField, adjust, addToShoppingList, destroy };
+	return { errors, update, updateField, adjust, addToShoppingList, destroy };
 }

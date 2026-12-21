@@ -14,7 +14,7 @@ export default function CookingSession({ session: initial, user }: PageProps) {
 	const router = useRouter();
 	const session = useCookingSession(initial);
 	const [showQr, setShowQr] = useState(() => new URLSearchParams(window.location.search).has('share'));
-	const shareUrl = `${window.location.origin}${client.urlFor('cooking.show', { code: initial.code })}`;
+	const shareUrl = client.urlFor('cooking.show', { code: initial.code }, { prefixUrl: window.location.origin });
 
 	function exit() {
 		router.visit(

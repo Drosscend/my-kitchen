@@ -2,9 +2,9 @@ import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon, Trash2Icon } from 
 import { useState } from 'react';
 import { formatAmount } from '#utils/text';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { FormField, TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
 import { DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog';
-import { Field, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { parseIngredient, UNIT_SUGGESTIONS } from '~/recipes/recipe_document';
 import { type RecipeIngredient } from '~/recipes/types';
@@ -108,43 +108,35 @@ function IngredientDialog({ ingredient, first, last, onUpdate, onMove, onRemove,
 					<DialogTitle className="text-xl font-extrabold">{ingredient.name}</DialogTitle>
 				</DialogHeader>
 				<div className="grid grid-cols-2 gap-4">
-					<Field className="col-span-2">
-						<FieldLabel htmlFor="ingredient-name">Nom</FieldLabel>
-						<Input
-							id="ingredient-name"
-							defaultValue={ingredient.name}
-							onChange={(event) => {
-								const name = event.target.value.trim();
+					<TextField
+						label="Nom"
+						className="col-span-2"
+						defaultValue={ingredient.name}
+						onChange={(event) => {
+							const name = event.target.value.trim();
 
-								if (name) {
-									onUpdate({ name });
-								}
-							}}
-						/>
-					</Field>
-					<Field>
-						<FieldLabel htmlFor="ingredient-amount">Quantité</FieldLabel>
-						<Input
-							id="ingredient-amount"
-							type="number"
-							min={0}
-							step="any"
-							inputMode="decimal"
-							defaultValue={ingredient.amount?.toString() ?? ''}
-							onChange={(event) => {
-								const amount = event.target.value === '' ? null : Number(event.target.value);
+							if (name) {
+								onUpdate({ name });
+							}
+						}}
+					/>
+					<TextField
+						label="Quantité"
+						type="number"
+						min={0}
+						step="any"
+						inputMode="decimal"
+						defaultValue={ingredient.amount?.toString() ?? ''}
+						onChange={(event) => {
+							const amount = event.target.value === '' ? null : Number(event.target.value);
 
-								if (amount === null || (Number.isFinite(amount) && amount >= 0)) {
-									onUpdate({ amount });
-								}
-							}}
-							className="tabular-nums"
-						/>
-					</Field>
-					<Field>
-						<FieldLabel htmlFor="ingredient-unit">Unité</FieldLabel>
+							if (amount === null || (Number.isFinite(amount) && amount >= 0)) {
+								onUpdate({ amount });
+							}
+						}}
+					/>
+					<FormField label="Unité">
 						<Input
-							id="ingredient-unit"
 							list="unit-suggestions"
 							maxLength={50}
 							defaultValue={ingredient.unit ?? ''}
@@ -155,7 +147,7 @@ function IngredientDialog({ ingredient, first, last, onUpdate, onMove, onRemove,
 								<option key={unit}>{unit}</option>
 							))}
 						</datalist>
-					</Field>
+					</FormField>
 					<Button variant="outline" disabled={first} onClick={() => onMove(-1)}>
 						<ChevronUpIcon data-icon="inline-start" />
 						Monter

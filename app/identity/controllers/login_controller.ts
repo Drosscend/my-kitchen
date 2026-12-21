@@ -17,7 +17,7 @@ export default class LoginController {
 		const result = await this.verifyUserCredentials.execute(request.only(['email', 'password']));
 
 		if (!result.ok) {
-			session.flash('error', 'Identifiants incorrects');
+			session.flashInputErrors({ password: 'Identifiants incorrects' });
 
 			return response.redirect().back();
 		}

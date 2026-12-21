@@ -1,7 +1,8 @@
 import { CalendarIcon } from 'lucide-react';
-import { type ComponentProps, useRef, useState } from 'react';
+import { type ComponentProps, useRef, useState, useId } from 'react';
 import { flushSync } from 'react-dom';
 import { Button } from '~/components/ui/button';
+import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { dateIn } from '~/inventory/expiry';
 
@@ -43,6 +44,7 @@ function Chip(props: ComponentProps<typeof Button>) {
 interface ExpiryChoiceProps {
 	label: string;
 	state: string;
+	error?: string;
 	/**
 	 * Undefined until chosen, null for no date.
 	 */
@@ -50,9 +52,10 @@ interface ExpiryChoiceProps {
 	onChange: (expiresOn: string | null) => void;
 }
 
-export function ExpiryChoice({ label, state, expiresOn, onChange }: ExpiryChoiceProps) {
+export function ExpiryChoice({ label, state, error, expiresOn, onChange }: ExpiryChoiceProps) {
 	const [picking, setPicking] = useState(false);
 	const dateInput = useRef<HTMLInputElement>(null);
+	const errorId = useId();
 	const options = durations(state);
 
 	function choose(value: string | null) {
@@ -66,7 +69,7 @@ export function ExpiryChoice({ label, state, expiresOn, onChange }: ExpiryChoice
 	}
 
 	return (
-		<fieldset aria-label={label} className="flex min-w-0 flex-col gap-2">
+		<fieldset aria-label={label} aria-describedby={error && errorId} className="flex min-w-0 flex-col gap-2">
 			<div className="grid grid-cols-3 gap-2">
 				{options.map((option) => (
 					<Chip key={option.label} aria-pressed={expiresOn === option.value} onClick={() => choose(option.value)}>
@@ -97,6 +100,7 @@ export function ExpiryChoice({ label, state, expiresOn, onChange }: ExpiryChoice
 					}}
 				/>
 			)}
+			{error && <FieldError id={errorId}>{error}</FieldError>}
 		</fieldset>
 	);
 }

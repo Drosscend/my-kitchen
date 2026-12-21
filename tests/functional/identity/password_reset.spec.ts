@@ -47,7 +47,7 @@ test.group('Password reset', (group) => {
 		assertRedirectedTo(reset, '/login');
 		reset.assertFlashMessage('success', 'Mot de passe modifié, tu peux te connecter');
 		assertRedirectedTo(replay, '/forgot-password');
-		oldPassword.assertFlashMessage('error', 'Identifiants incorrects');
+		oldPassword.assertFlashMessage('inputErrorsBag', { password: ['Identifiants incorrects'] });
 		assertRedirectedTo(newPassword, '/inventory');
 	});
 

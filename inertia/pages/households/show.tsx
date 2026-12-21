@@ -17,8 +17,9 @@ import { client } from '~/client';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { CopyButton } from '~/components/copy_button';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { TextField } from '~/components/form_field';
 import { Page, PageHeader } from '~/components/page';
-import { SettingsCard, SettingsInput, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
+import { SettingsCard, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
@@ -58,14 +59,7 @@ function RenameDialog({ details }: { details: Data.Households.HouseholdDetails }
 				>
 					{({ errors, processing }) => (
 						<>
-							<SettingsInput
-								id="household-name"
-								name="name"
-								label="Nom du foyer"
-								defaultValue={details.name}
-								required
-								error={errors.name}
-							/>
+							<TextField name="name" label="Nom du foyer" defaultValue={details.name} required error={errors.name} />
 							<div className="flex flex-wrap justify-end gap-2">
 								<DialogClose render={<Button variant="outline" />}>Annuler</DialogClose>
 								<Button type="submit" disabled={processing}>
@@ -186,8 +180,7 @@ function InviteDialog({
 						>
 							{({ errors, processing }) => (
 								<>
-									<SettingsInput
-										id="invitation-email"
+									<TextField
 										type="email"
 										name="email"
 										label="Adresse e-mail"

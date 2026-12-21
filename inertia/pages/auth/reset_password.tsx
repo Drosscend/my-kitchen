@@ -1,9 +1,9 @@
 import { Form, Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { AuthShell } from '~/components/auth_shell';
+import { TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
-import { Input } from '~/components/ui/input';
+import { FieldGroup } from '~/components/ui/field';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ token: string }>;
@@ -25,31 +25,23 @@ export default function ResetPassword({ token }: PageProps) {
 						<FieldGroup>
 							<input type="hidden" name="token" value={token} />
 
-							<Field data-invalid={Boolean(errors.password)}>
-								<FieldLabel htmlFor="password">Nouveau mot de passe (8 caractères minimum)</FieldLabel>
-								<Input
-									id="password"
-									type="password"
-									name="password"
-									autoComplete="new-password"
-									required
-									aria-invalid={Boolean(errors.password)}
-								/>
-								{errors.password && <FieldError>{errors.password}</FieldError>}
-							</Field>
+							<TextField
+								label="Nouveau mot de passe (8 caractères minimum)"
+								type="password"
+								name="password"
+								autoComplete="new-password"
+								required
+								error={errors.password}
+							/>
 
-							<Field data-invalid={Boolean(errors.passwordConfirmation)}>
-								<FieldLabel htmlFor="passwordConfirmation">Confirmer le mot de passe</FieldLabel>
-								<Input
-									id="passwordConfirmation"
-									type="password"
-									name="passwordConfirmation"
-									autoComplete="new-password"
-									required
-									aria-invalid={Boolean(errors.passwordConfirmation)}
-								/>
-								{errors.passwordConfirmation && <FieldError>{errors.passwordConfirmation}</FieldError>}
-							</Field>
+							<TextField
+								label="Confirmer le mot de passe"
+								type="password"
+								name="passwordConfirmation"
+								autoComplete="new-password"
+								required
+								error={errors.passwordConfirmation}
+							/>
 
 							<Button type="submit" size="lg" disabled={processing} className="w-full">
 								Enregistrer le mot de passe

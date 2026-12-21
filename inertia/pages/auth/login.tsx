@@ -1,10 +1,10 @@
 import { Form, Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { AuthShell } from '~/components/auth_shell';
+import { TextField } from '~/components/form_field';
 import { GoogleSignIn } from '~/components/google_sign_in';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
-import { Input } from '~/components/ui/input';
+import { FieldGroup } from '~/components/ui/field';
 import { trackEvent } from '~/track_event';
 import { type InertiaProps } from '~/types';
 
@@ -35,31 +35,23 @@ export default function Login({ canSignInWithGoogle }: PageProps) {
 				<Form route="session.store">
 					{({ errors, processing }) => (
 						<FieldGroup>
-							<Field data-invalid={Boolean(errors.email)}>
-								<FieldLabel htmlFor="email">Adresse e-mail</FieldLabel>
-								<Input
-									id="email"
-									type="email"
-									name="email"
-									autoComplete="username"
-									required
-									aria-invalid={Boolean(errors.email)}
-								/>
-								{errors.email && <FieldError>{errors.email}</FieldError>}
-							</Field>
+							<TextField
+								label="Adresse e-mail"
+								type="email"
+								name="email"
+								autoComplete="username"
+								required
+								error={errors.email}
+							/>
 
-							<Field data-invalid={Boolean(errors.password)}>
-								<FieldLabel htmlFor="password">Mot de passe</FieldLabel>
-								<Input
-									id="password"
-									type="password"
-									name="password"
-									autoComplete="current-password"
-									required
-									aria-invalid={Boolean(errors.password)}
-								/>
-								{errors.password && <FieldError>{errors.password}</FieldError>}
-							</Field>
+							<TextField
+								label="Mot de passe"
+								type="password"
+								name="password"
+								autoComplete="current-password"
+								required
+								error={errors.password}
+							/>
 
 							<Button type="submit" size="lg" disabled={processing} className="w-full">
 								Se connecter

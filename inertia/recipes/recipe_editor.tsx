@@ -193,6 +193,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 							id="recipe-title"
 							aria-label="Titre de la recette"
 							aria-invalid={titleMissing}
+							aria-describedby={titleMissing ? 'recipe-title-error' : undefined}
 							placeholder="Titre de la recette"
 							maxLength={200}
 							autoFocus={!recipe}
@@ -204,7 +205,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 							className="w-full border-b-2 border-dashed border-input bg-transparent pb-1 text-4xl leading-tight font-extrabold tracking-tight font-stretch-80% outline-none placeholder:text-muted-foreground/70 focus:border-solid focus:border-primary aria-invalid:border-destructive sm:text-5xl"
 						/>
 						{titleMissing && (
-							<p role="alert" className="text-sm text-destructive">
+							<p id="recipe-title-error" role="alert" className="text-sm text-destructive">
 								Donne un titre à la recette
 							</p>
 						)}

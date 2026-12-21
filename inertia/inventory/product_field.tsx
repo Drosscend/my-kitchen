@@ -7,7 +7,7 @@ import {
 } from '@ui-sdk/react/autocomplete';
 import { type RefObject } from 'react';
 import { formatAmount, plural } from '#utils/text';
-import { Field, FieldError, FieldLabel } from '~/components/ui/field';
+import { FormField } from '~/components/form_field';
 import { Input } from '~/components/ui/input';
 import { categoryIcon } from '~/inventory/option_icons';
 import { type Product } from '~/inventory/product';
@@ -39,8 +39,7 @@ export function ProductField({ name, suggestions, error, inputRef, onNameChange,
 	}
 
 	return (
-		<Field data-invalid={Boolean(error)}>
-			<FieldLabel htmlFor="new-name">Nom</FieldLabel>
+		<FormField label="Nom" error={error}>
 			<Autocomplete
 				filter={false}
 				value={name}
@@ -48,13 +47,11 @@ export function ProductField({ name, suggestions, error, inputRef, onNameChange,
 				announcement={() => plural(suggestions.length, 'suggestion')}
 			>
 				<AutocompleteInput
-					id="new-name"
 					ref={inputRef}
 					render={<Input />}
 					placeholder="Ex : Beurre doux"
 					maxLength={100}
 					required
-					aria-invalid={Boolean(error)}
 					onBlur={onBlur}
 				/>
 				{suggestions.length > 0 && (
@@ -91,7 +88,6 @@ export function ProductField({ name, suggestions, error, inputRef, onNameChange,
 					</AutocompleteContent>
 				)}
 			</Autocomplete>
-			{error && <FieldError>{error}</FieldError>}
-		</Field>
+		</FormField>
 	);
 }

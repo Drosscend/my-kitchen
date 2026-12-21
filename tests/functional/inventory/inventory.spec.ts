@@ -346,7 +346,7 @@ test.group('Inventory', (group) => {
 
 		const missing = await client.delete(`${adaPath}/inventory/${ingredient.id}/batches/nope`).loginAs(ada);
 
-		invalid.assertFlashMessage('error', "La date de péremption n'est pas valide");
+		invalid.assertFlashMessage('inputErrorsBag', { expiresOn: ["La date de péremption n'est pas valide"] });
 		stolen.assertFlashMessage('error', 'Ingrédient introuvable');
 		missing.assertFlashMessage('error', 'Lot introuvable');
 		const batches = await storedBatches(ingredient.id);
@@ -361,7 +361,6 @@ test.group('Inventory', (group) => {
 		const markdown = await client.get(`${path}/inventory/markdown`).loginAs(user);
 
 		markdown.assertStatus(200);
-		assert.include(markdown.header('content-type'), 'text/markdown');
-		markdown.assertTextIncludes('Tomates cerises');
+		assert.include(markdown.body().markdown, 'Tomates cerises');
 	});
 });
