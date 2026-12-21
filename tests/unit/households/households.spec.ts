@@ -130,15 +130,13 @@ test.group('Households', (group) => {
 			recipeId: bread.id,
 			device: null,
 		});
+		const adaHousehold = await ownHousehold(ada);
+		const householdId = adaHousehold.toString();
 		const addShoppingItems = await app.container.make(AddShoppingItems);
-		await addShoppingItems.execute({
-			householdId: await ownHousehold(ada),
-			items: [{ name: 'Lait' }],
-		});
+		await addShoppingItems.execute(ada, { householdId, items: [{ name: 'Lait' }] });
 		const updateExpiryWarnings = await app.container.make(UpdateExpiryWarnings);
-		await updateExpiryWarnings.execute({
-			householdId: await ownHousehold(ada),
-			actor: ada,
+		await updateExpiryWarnings.execute(ada, {
+			householdId,
 			warnings: [{ category: 'dairy', perishable: 5, shelfStable: null }],
 		});
 

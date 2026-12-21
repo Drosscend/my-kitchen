@@ -1,7 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
-import { AddIngredient, type AddIngredientParams } from '#inventory/actions/add_ingredient';
+import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { FollowHouseholdAlerts } from '#notifications/actions/follow_household_alerts';
 import { NotifyDevices, type NotifyDevicesParams } from '#notifications/actions/notify_devices';
 import { SendExpiryDigests } from '#notifications/actions/send_expiry_digests';
@@ -15,12 +15,15 @@ import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
+import type { InferInput } from '@vinejs/vine/types';
 
-async function addIngredient(user: User, params: Partial<AddIngredientParams>) {
+async function addIngredient(user: User, fields: Partial<InferInput<typeof AddIngredient.validator>>) {
 	const addIngredient = await app.container.make(AddIngredient);
 
-	const result = await addIngredient.execute({
-		householdId: await ownHousehold(user),
+	const householdId = await ownHousehold(user);
+
+	const result = await addIngredient.execute(user, {
+		householdId: householdId.toString(),
 		name: 'Yaourts',
 		quantity: 4,
 		unit: 'piece',
@@ -28,7 +31,7 @@ async function addIngredient(user: User, params: Partial<AddIngredientParams>) {
 		state: 'fresh',
 		lowStockThreshold: 0,
 		expiryKind: 'use_by',
-		...params,
+		...fields,
 	});
 
 	return valueOf(result);

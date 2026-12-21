@@ -1,112 +1,120 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
-import { convertQuantity, defaultState } from '#inventory/domain/catalog';
-import { validateExpiryDate } from '#inventory/domain/expiry';
-import { Ingredient, validateName, validateQuantity, type InvalidIngredientError } from '#inventory/domain/ingredient';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { HouseholdLock } from '#households/services/household_lock';
+import {
+	convertQuantity,
+	defaultState,
+	EXPIRY_KIND_VALUES,
+	INGREDIENT_CATEGORY_VALUES,
+	INGREDIENT_STATE_VALUES,
+	INGREDIENT_UNIT_VALUES,
+} from '#inventory/domain/catalog';
+import {
+	validateNewExpiryDate,
+	type InvalidExpiryDateError,
+	type MissingExpiryDateError,
+} from '#inventory/domain/expiry';
+import { Ingredient } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { findProduct } from '#inventory/domain/pantry_product';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
-import type { ExpiryKind, IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog';
+import type { HouseholdNotFoundError } from '#households/domain/household';
+import type { User } from '#identity/domain/user';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface AddIngredientParams {
-	householdId: HouseholdIdentifier;
-	name: string;
-	quantity: number;
-	unit: IngredientUnit;
-	category: IngredientCategory;
-	/**
-	 * The default state of the category when not given.
-	 */
-	state?: IngredientState;
-	lowStockThreshold?: number;
-	expiresOn?: string | null;
-	expiryKind?: ExpiryKind;
-}
-
-export type AddIngredientResult = Result<Ingredient, InvalidIngredientError>;
+type AddIngredientResult = Result<Ingredient, HouseholdNotFoundError | InvalidExpiryDateError | MissingExpiryDateError>;
 
 /**
  * The quantity becomes a batch, with the expiry date if any. A product the
  * pantry already keeps in that state gets it, and only a new one, or one
- * counted in a unit that does not convert, becomes another ingredient; an
- * empty ingredient starts with no batch.
+ * counted in a unit that does not convert, becomes another ingredient. A
+ * threshold given along replaces the one of the product already there.
  */
 @inject()
 export class AddIngredient {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		name: vine.string().trim().minLength(1).maxLength(100),
+		quantity: vine.number().positive(),
+		unit: vine.enum(INGREDIENT_UNIT_VALUES),
+		category: vine.enum(INGREDIENT_CATEGORY_VALUES),
+		state: vine.enum(INGREDIENT_STATE_VALUES).optional(),
+		lowStockThreshold: vine.number().min(0).optional(),
+		expiresOn: vine
+			.string()
+			.regex(/^\d{4}-\d{2}-\d{2}$/)
+			.nullable()
+			.optional(),
+		expiryKind: vine.enum(EXPIRY_KIND_VALUES).optional(),
+	});
+
 	constructor(
-		private readonly ingredients: IngredientRepository,
+		private readonly household: HouseholdLock,
 		private readonly pantryProducts: PantryProductsQuery,
+		private readonly ingredients: IngredientRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: AddIngredientParams): Promise<AddIngredientResult> {
-		const name = validateName(params.name);
-
-		if (!name.ok) {
-			return err(name.error);
-		}
-
-		const quantity = validateQuantity(params.quantity);
-
-		if (!quantity.ok) {
-			return err(quantity.error);
-		}
-
-		const lowStockThreshold = validateQuantity(params.lowStockThreshold ?? 0);
-
-		if (!lowStockThreshold.ok) {
-			return err(lowStockThreshold.error);
-		}
-
-		const expiresOn = params.expiresOn ? validateExpiryDate(params.expiresOn) : ok(null);
+	async execute(actor: User, input: InferInput<typeof AddIngredient.validator>): Promise<AddIngredientResult> {
+		const { householdId, name, unit, category, expiryKind, ...details } = await AddIngredient.validator.validate(input);
+		const state = details.state ?? defaultState(category);
+		const expiresOn = validateNewExpiryDate({ name, state }, details.expiresOn);
 
 		if (!expiresOn.ok) {
-			return err(expiresOn.error);
+			return expiresOn;
 		}
 
-		const state = params.state ?? defaultState(params.category);
-		const now = new Date();
-		const known = await this.#findKnown(params.householdId, params.unit, state, name.value);
+		return this.transactions.run(async (): Promise<AddIngredientResult> => {
+			await this.household.acquire(householdId);
+			const products = await this.pantryProducts.execute(actor, householdId);
 
-		const ingredient =
-			known ??
-			Ingredient.create({
-				id: IngredientIdentifier.generate(),
-				householdId: params.householdId,
-				name: name.value,
-				unit: params.unit,
-				category: params.category,
+			if (!products) {
+				return err({ type: 'household_not_found' });
+			}
+
+			const product = findProduct(
+				products.filter((candidate) => convertQuantity(1, unit, candidate.unit) !== null),
+				name,
 				state,
-				lowStockThreshold: lowStockThreshold.value,
-				lastBatchQuantity: null,
-				batches: [],
-				createdAt: now,
-				updatedAt: now,
-			});
+			);
 
-		const converted = convertQuantity(quantity.value, params.unit, ingredient.unit);
+			const known = product ? await this.ingredients.lock(householdId, product.id) : null;
+			const now = new Date();
 
-		const stocked = converted
-			? ingredient.withBatch({ quantity: converted, expiresOn: expiresOn.value, expiryKind: params.expiryKind }, now)
-			: ingredient;
+			const ingredient =
+				known ??
+				Ingredient.create({
+					id: IngredientIdentifier.generate(),
+					householdId,
+					name,
+					unit,
+					category,
+					state,
+					lowStockThreshold: 0,
+					lastBatchQuantity: null,
+					batches: [],
+					createdAt: now,
+					updatedAt: now,
+				});
 
-		await this.transactions.run(() => (known ? this.ingredients.update(stocked) : this.ingredients.insert(stocked)));
+			const quantity = convertQuantity(details.quantity, unit, ingredient.unit);
 
-		return ok(stocked);
-	}
+			const lowStockThreshold =
+				details.lowStockThreshold === undefined
+					? null
+					: convertQuantity(details.lowStockThreshold, unit, ingredient.unit);
 
-	async #findKnown(householdId: HouseholdIdentifier, unit: IngredientUnit, state: IngredientState, name: string) {
-		const products = await this.pantryProducts.execute(householdId);
+			const watched = lowStockThreshold === null ? ingredient : ingredient.with({ lowStockThreshold }, now);
 
-		const product = findProduct(
-			products.filter((candidate) => convertQuantity(1, unit, candidate.unit) !== null),
-			name,
-			state,
-		);
+			const stocked = quantity ? watched.withBatch({ quantity, expiresOn: expiresOn.value, expiryKind }, now) : watched;
 
-		return product ? this.ingredients.findInHousehold(householdId, product.id) : null;
+			await (known ? this.ingredients.update(stocked) : this.ingredients.insert(stocked));
+
+			return ok(stocked);
+		});
 	}
 }

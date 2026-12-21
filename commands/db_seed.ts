@@ -66,10 +66,10 @@ export default class DbSeed extends BaseCommand {
 		for (const { batches, ...ingredient } of SEED_INGREDIENTS) {
 			const [first, ...others] = batches;
 
-			const added = await addIngredient.execute({
-				householdId,
+			const added = await addIngredient.execute(user, {
 				...ingredient,
-				quantity: first?.quantity ?? 0,
+				householdId: householdId.toString(),
+				quantity: first?.quantity ?? 250,
 				expiresOn: first ? expiresOn(first, from) : null,
 			});
 
@@ -77,11 +77,16 @@ export default class DbSeed extends BaseCommand {
 				throw new Error(`Invalid seed ingredient ${ingredient.name}`);
 			}
 
+			if (!first) {
+				await db.deleteFrom('ingredient_batches').where('ingredient_id', '=', added.value.id).execute();
+			}
+
 			for (const batch of others) {
-				const batched = await addBatch.execute({
-					householdId,
+				const batched = await addBatch.execute(user, {
+					householdId: householdId.toString(),
 					id: added.value.id,
-					batch: { quantity: batch.quantity, expiresOn: expiresOn(batch, from) },
+					quantity: batch.quantity,
+					expiresOn: expiresOn(batch, from),
 				});
 
 				if (!batched.ok) {
@@ -90,7 +95,10 @@ export default class DbSeed extends BaseCommand {
 			}
 		}
 
-		const listed = await addShoppingItems.execute({ householdId, items: SEED_SHOPPING_ITEMS });
+		const listed = await addShoppingItems.execute(user, {
+			householdId: householdId.toString(),
+			items: SEED_SHOPPING_ITEMS,
+		});
 
 		if (!listed.ok) {
 			throw new Error('Invalid seed shopping list');

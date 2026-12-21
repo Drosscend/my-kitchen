@@ -3,6 +3,7 @@ import { err, ok, type Result } from '#core/result';
 import {
 	convertQuantity,
 	defaultState,
+	roundQuantity,
 	type IngredientCategory,
 	type IngredientState,
 	type IngredientUnit,
@@ -55,11 +56,11 @@ export interface ShoppingItemNotFoundError {
 	type: 'shopping_item_not_found';
 }
 
-export interface InvalidPurchaseQuantityError {
+interface InvalidPurchaseQuantityError {
 	type: 'invalid_purchase_quantity';
 }
 
-export interface IncompatibleUnitError {
+interface IncompatibleUnitError {
 	type: 'incompatible_unit';
 }
 
@@ -71,10 +72,13 @@ type Product = Pick<
 >;
 
 /**
- * There is always something to buy: the quantity is strictly positive.
+ * What two lines of a recipe ask of the same product. Amounts that do not
+ * measure the same thing cannot add up: the first one stays.
  */
-export function validatePurchaseQuantity(value: number): Result<number, InvalidPurchaseQuantityError> {
-	return Number.isFinite(value) && value > 0 ? ok(value) : err({ type: 'invalid_purchase_quantity' });
+export function addAmounts(first?: Amount, second?: Amount): Amount | undefined {
+	const converted = first && second ? convertQuantity(second.quantity, second.unit, first.unit) : null;
+
+	return first && converted ? { ...first, quantity: roundQuantity(first.quantity + converted) } : (first ?? second);
 }
 
 /**
@@ -82,8 +86,7 @@ export function validatePurchaseQuantity(value: number): Result<number, InvalidP
  */
 function usualQuantity(product: Product) {
 	return (
-		product.lastBatchQuantity ??
-		(product.lowStockThreshold || (product.unit === 'g' || product.unit === 'mL' ? 500 : 1))
+		product.lastBatchQuantity || product.lowStockThreshold || (product.unit === 'g' || product.unit === 'mL' ? 500 : 1)
 	);
 }
 
@@ -142,7 +145,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			householdId,
 			ingredientId: product.id,
 			name: product.name,
-			quantity: (amount && convertQuantity(amount.quantity, amount.unit, product.unit)) ?? usualQuantity(product),
+			quantity: (amount && convertQuantity(amount.quantity, amount.unit, product.unit)) || usualQuantity(product),
 			unit: product.unit,
 			category: product.category,
 			state: product.state,
@@ -153,7 +156,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	/**
 	 * Something the pantry does not know: the common products fill in what
-	 * is not said.
+	 * is not said. The state of a common product goes with its category: green
+	 * beans asked for in a can are no longer fresh.
 	 */
 	static unlinked(householdId: HouseholdIdentifier, input: NewShoppingItem) {
 		const name = input.name.trim();
@@ -168,7 +172,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			quantity: input.amount?.quantity ?? common?.quantity ?? 1,
 			unit: input.amount?.unit ?? common?.unit ?? 'piece',
 			category,
-			state: input.state ?? common?.state ?? defaultState(category),
+			state: input.state ?? (common?.category === category ? common.state : defaultState(category)),
 			isInBasket: false,
 			createdAt: new Date(),
 		});
@@ -176,7 +180,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	/**
 	 * An item put back as it was, at its place in the list. A linked item
-	 * whose ingredient is gone keeps its own copy and loses the link.
+	 * whose ingredient is gone keeps its own copy and loses the link; one whose
+	 * ingredient changed its unit is counted in the new one.
 	 */
 	static restored(householdId: HouseholdIdentifier, removed: RemovedShoppingItem, product?: Product) {
 		return new ShoppingItem({
@@ -187,6 +192,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 				? {
 						ingredientId: product.id,
 						name: product.name,
+						quantity: convertQuantity(removed.quantity, removed.unit, product.unit) || removed.quantity,
 						unit: product.unit,
 						category: product.category,
 						state: product.state,
@@ -201,8 +207,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	/**
 	 * The pantry decides the unit, category and state of a linked item: a
-	 * quantity given in another unit is converted. A new category brings its
-	 * default state along.
+	 * quantity given in another unit is converted. There is always something to
+	 * buy, never zero. A new category brings its default state along.
 	 */
 	with({
 		quantity,
@@ -220,16 +226,14 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			return err({ type: 'incompatible_unit' });
 		}
 
-		const validQuantity = validatePurchaseQuantity(converted ?? this.props.quantity);
-
-		if (!validQuantity.ok) {
-			return validQuantity;
+		if (converted === 0) {
+			return err({ type: 'invalid_purchase_quantity' });
 		}
 
 		return ok(
 			new ShoppingItem({
 				...this.props,
-				quantity: validQuantity.value,
+				quantity: converted ?? this.props.quantity,
 				unit: isLinked ? this.props.unit : (unit ?? this.props.unit),
 				category: category ?? this.props.category,
 				state: state ?? (category && category !== this.props.category ? defaultState(category) : this.props.state),

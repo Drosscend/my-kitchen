@@ -17,13 +17,16 @@ import type { NewShoppingItem } from '#inventory/domain/shopping_item';
 async function addMilk(user: User, quantity = 2) {
 	const addIngredient = await app.container.make(AddIngredient);
 
-	const result = await addIngredient.execute({
-		householdId: await ownHousehold(user),
+	const householdId = await ownHousehold(user);
+
+	const result = await addIngredient.execute(user, {
+		householdId: householdId.toString(),
 		name: 'Lait',
 		quantity,
 		unit: 'L',
 		category: 'dairy',
 		state: 'fresh',
+		expiresOn: null,
 		lowStockThreshold: 1,
 	});
 
@@ -32,7 +35,8 @@ async function addMilk(user: User, quantity = 2) {
 
 async function listItems(user: User, items: NewShoppingItem[]) {
 	const addShoppingItems = await app.container.make(AddShoppingItems);
-	const result = await addShoppingItems.execute({ householdId: await ownHousehold(user), items });
+	const householdId = await ownHousehold(user);
+	const result = await addShoppingItems.execute(user, { householdId: householdId.toString(), items });
 
 	return valueOf(result).added;
 }
@@ -254,6 +258,26 @@ test.group('Shopping list', (group) => {
 		assert.include(items[1], { name: 'Poireaux', quantity: 6, unit: 'packet', in_basket: true });
 	});
 
+	test('counts what is left to buy in the new unit of its ingredient', async ({ client, assert }) => {
+		const user = await createUser('ada@example.com');
+		const milk = await addMilk(user);
+		const [item] = await listItems(user, [{ name: 'Lait', amount: { quantity: 3, unit: 'L' } }]);
+		const path = await householdPath(user);
+		const removed = await client.delete(`${path}/shopping/${item.id}`).loginAs(user);
+		await listItems(user, [{ name: 'Lait', amount: { quantity: 3, unit: 'L' } }]);
+
+		await client.patch(`${path}/inventory/${milk.id}`).loginAs(user).form({ unit: 'mL' });
+		const [converted] = await storedItems(user);
+		await client.delete(`${path}/shopping/${converted.id}`).loginAs(user);
+		await client.post(`${path}/shopping/restore`).loginAs(user).json(removed.flashMessages().unlisted);
+		const [restored] = await storedItems(user);
+
+		const stock = await storedStock(user);
+		assert.containsSubset(stock, [{ name: 'Lait', unit: 'mL', quantity: 2000 }]);
+		assert.include(converted, { quantity: 3000, unit: 'mL' });
+		assert.include(restored, { quantity: 3000, unit: 'mL' });
+	});
+
 	test('puts the purchases on the shelves and empties the basket', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		await addMilk(user);
@@ -360,6 +384,39 @@ test.group('Shopping list', (group) => {
 		added.assertFlashMessage('success', '1 article ajouté aux courses');
 		const items = await storedItems(user);
 		assert.containsSubset(items, [{ name: 'Farine', quantity: 500, unit: 'g' }]);
+	});
+
+	test('adds up a product a recipe names twice, and shortens a name too long for the list', async ({
+		client,
+		assert,
+	}) => {
+		const user = await createUser('ada@example.com');
+
+		const recipe = await addRecipe(user, {
+			...BREAD,
+			ingredients: [
+				{ id: 'flour', name: 'Farine', amount: 500, unit: 'g' },
+				{ id: 'dusting', name: 'farine', amount: 50, unit: 'g' },
+				{ id: 'water', name: 'e'.repeat(150), amount: 1, unit: 'L' },
+			],
+		});
+
+		const path = await householdPath(user);
+
+		const added = await client
+			.post(`${path}/recipes/${recipe.id}/shopping`)
+			.loginAs(user)
+			.json({ refs: ['flour', 'dusting', 'water'] });
+
+		added.assertFlashMessage('success', '2 articles ajoutés aux courses');
+		const items = await storedItems(user);
+		assert.sameDeepMembers(
+			items.map(({ name, quantity, unit }) => ({ name, quantity, unit })),
+			[
+				{ name: 'Farine', quantity: 550, unit: 'g' },
+				{ name: `E${'e'.repeat(99)}`, quantity: 1, unit: 'L' },
+			],
+		);
 	});
 
 	test('never touches another account', async ({ client, assert }) => {

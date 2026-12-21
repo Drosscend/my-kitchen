@@ -16,9 +16,16 @@ export default class ShoppingListController {
 		private readonly pantryProducts: PantryProductsQuery,
 	) {}
 
-	async render({ householdId, inertia }: HttpContext) {
-		const items = await this.shoppingList.execute(householdId);
-		const pantry = await this.pantryProducts.execute(householdId);
+	async render({ auth, householdId, inertia, response }: HttpContext) {
+		const user = auth.getUserOrFail();
+		const items = await this.shoppingList.execute(user, householdId);
+		const pantry = await this.pantryProducts.execute(user, householdId);
+
+		if (!items || !pantry) {
+			response.status(404);
+
+			return inertia.render('errors/not_found', {});
+		}
 
 		return inertia.render('shopping/index', {
 			items: ShoppingItemTransformer.transform(items),

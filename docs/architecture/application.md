@@ -25,7 +25,7 @@ A route on the content of a household lives under `/households/:household`. Afte
 
 The route of the MCP endpoint checks the access token, loads its owner as `ctx.tokenOwner`, counts the request against the limit of its account, and only then reads the body. `McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`: it finds the household among those of the owner, turns a `Result` error into its French message, and logs an unexpected failure, of which the assistant only reads a generic message.
 
-An operation validates its arguments itself, so its tool advertises the JSON Schema of the validator and passes them on untouched.
+An operation validates its arguments itself, so its tool advertises the JSON Schema of the validator, with `household` in place of `householdId`, and passes them on untouched. The tools of the recipes still use zod.
 
 ## Events and mails
 

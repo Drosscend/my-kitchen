@@ -15,6 +15,7 @@ const TOMATOES = {
 	unit: 'g',
 	category: 'vegetables',
 	state: 'fresh',
+	expiresOn: '',
 };
 
 const YOGURTS = {
@@ -23,6 +24,7 @@ const YOGURTS = {
 	unit: 'piece',
 	category: 'dairy',
 	state: 'fresh',
+	expiresOn: '',
 };
 
 async function storedIngredients(user: User) {

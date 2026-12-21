@@ -8,18 +8,67 @@ import type { HttpContext } from '@adonisjs/core/http';
 import type { CallToolResult, McpServer, StandardSchemaWithJSON } from '@modelcontextprotocol/server';
 import type { Infer, InferInput, SchemaTypes } from '@vinejs/vine/types';
 
+interface FieldHint {
+	description?: string;
+	format?: string;
+	exclusiveMinimum?: number;
+	minItems?: number;
+}
+
+interface AdvertisedField extends FieldHint {
+	type?: string;
+	properties?: Record<string, AdvertisedField>;
+	required?: string[];
+	items?: AdvertisedField;
+}
+
+type HouseholdInput<Input> = Omit<Input, 'householdId'> & { household?: string };
+
 /**
- * An operation validates its own input: its tool advertises the JSON Schema of the validator and passes the
- * arguments on untouched, because what VineJS outputs, such as a date, is not a valid input for a second pass.
+ * An operation on a household validates its own input: its tool advertises the JSON Schema of the validator and passes
+ * the arguments on untouched, because what VineJS outputs, such as a date, is not a valid input for a second pass. The
+ * assistant names the `household`, which `inHousehold` turns into the `householdId` of the operation. The hints
+ * complete the schema of a field, under its path, such as `items.quantity`: a `meta` on the validator would let null in.
  */
-export function operationInput<Validator extends StandardSchemaWithJSON>(validator: Validator) {
-	const schema: StandardSchemaWithJSON<StandardSchemaWithJSON.InferInput<Validator>> = {
+export function operationInput<Schema extends SchemaTypes>(
+	validator: VineValidator<Schema, undefined>,
+	hints: Record<string, FieldHint> = {},
+) {
+	// SAFETY: VineJS describes a validator as the JSON Schema of an object.
+	const { properties, required, ...rest } = structuredClone(validator.toJSONSchema()) as AdvertisedField;
+	const { householdId: _, ...fields } = properties ?? {};
+
+	const advertised: AdvertisedField = {
+		...rest,
+		properties: {
+			household: {
+				type: 'string',
+				description: "L'id du foyer, donné par list_households. Facultatif quand l'utilisateur n'a qu'un foyer.",
+			},
+			...fields,
+		},
+		required: required?.filter((field) => field !== 'householdId'),
+	};
+
+	for (const [path, hint] of Object.entries(hints)) {
+		const field = path
+			.split('.')
+			.reduce<AdvertisedField | undefined>((parent, key) => (parent?.items ?? parent)?.properties?.[key], advertised);
+
+		if (!field) {
+			throw new Error(`No field ${path} to describe to the assistant`);
+		}
+
+		Object.assign(field, hint);
+	}
+
+	const schema: StandardSchemaWithJSON<HouseholdInput<InferInput<typeof validator>>> = {
 		'~standard': {
 			version: 1,
 			vendor: validator['~standard'].vendor,
-			jsonSchema: validator['~standard'].jsonSchema,
+			jsonSchema: { input: () => ({ ...advertised }), output: () => ({ ...advertised }) },
 			// SAFETY: the operation validates the value with the same validator before using it.
-			validate: (value) => ({ value: value as StandardSchemaWithJSON.InferInput<Validator> }),
+			validate: (value) => ({ value: value as HouseholdInput<InferInput<typeof validator>> }),
 		},
 	};
 

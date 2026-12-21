@@ -13,4 +13,4 @@ paths:
 - The API client follows no redirect and sends a CSRF token with every request. Shared helpers live in `tests/helpers`.
 - `tests/functional/shared/signed_out.spec.ts` and `tests/functional/households/other_household.spec.ts` read every route from the router, to keep visitors and strangers out. List a new route there only if it is public, and give the second one a real id for a new kind of object.
 - A new MCP tool that takes an id joins the calls of `tests/functional/mcp/other_household.spec.ts`.
-- Two operations that race are tested with one holding its transaction open, as `overlap` does in `tests/unit/households/operations.spec.ts`: `Promise.all` proves nothing.
+- Two operations that race are tested with one holding its transaction open, as `overlap` of `tests/helpers/overlap.ts` does: `Promise.all` proves nothing.

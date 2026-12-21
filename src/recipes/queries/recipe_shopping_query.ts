@@ -3,6 +3,7 @@ import { findProduct } from '#inventory/domain/pantry_product';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { User } from '#identity/domain/user';
 import type { RecipeIngredientProperties } from '#recipes/domain/recipe';
 
 export interface RecipeShoppingView extends RecipeIngredientProperties {
@@ -11,7 +12,7 @@ export interface RecipeShoppingView extends RecipeIngredientProperties {
 
 /**
  * What the pantry and the shopping list already hold of a recipe, by name:
- * quantities are not compared.
+ * quantities are not compared. Null for a stranger.
  */
 @inject()
 export class RecipeShoppingQuery {
@@ -21,23 +22,28 @@ export class RecipeShoppingQuery {
 	) {}
 
 	async execute(
+		actor: User,
 		householdId: HouseholdIdentifier,
 		ingredients: RecipeIngredientProperties[],
-	): Promise<RecipeShoppingView[]> {
+	): Promise<RecipeShoppingView[] | null> {
 		const [items, products] = await Promise.all([
-			this.shoppingList.execute(householdId),
-			this.pantryProducts.execute(householdId),
+			this.shoppingList.execute(actor, householdId),
+			this.pantryProducts.execute(actor, householdId),
 		]);
+
+		if (!items || !products) {
+			return null;
+		}
 
 		const inStock = products.filter((product) => product.quantity > 0);
 
-		function status(name: string): RecipeShoppingView['status'] {
+		const status = (name: string): RecipeShoppingView['status'] => {
 			if (findProduct(items, name)) {
 				return 'listed';
 			}
 
 			return findProduct(inStock, name) ? 'in_stock' : 'missing';
-		}
+		};
 
 		return ingredients.map((ingredient) => ({ ...ingredient, status: status(ingredient.name) }));
 	}

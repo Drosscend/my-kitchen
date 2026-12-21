@@ -7,9 +7,9 @@ import type { HttpContext } from '@adonisjs/core/http';
 export default class RemoveIngredientBatchController {
 	constructor(private readonly removeIngredientBatch: RemoveIngredientBatch) {}
 
-	async execute({ response, householdId, session, params }: HttpContext) {
-		const result = await this.removeIngredientBatch.execute({
-			householdId,
+	async execute({ response, auth, householdId, session, params }: HttpContext) {
+		const result = await this.removeIngredientBatch.execute(auth.getUserOrFail(), {
+			householdId: householdId.toString(),
 			id: params.id,
 			batchId: params.batchId,
 		});

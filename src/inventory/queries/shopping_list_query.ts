@@ -1,9 +1,11 @@
 import { inject } from '@adonisjs/core';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { AISLE_VALUES, AISLES, aisleOf, type Aisle } from '#inventory/domain/aisle';
 import { parseCatalogValues } from '#inventory/domain/catalog';
 import { isHouseholdProduct } from '#inventory/domain/common_products';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { User } from '#identity/domain/user';
 import type { IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog';
 
 export interface ShoppingItemView {
@@ -25,13 +27,23 @@ export interface ShoppingItemView {
 }
 
 /**
- * The shopping list of one household, basket included, aisle after aisle.
+ * The shopping list of one household, basket included, aisle after aisle. Null for
+ * a stranger.
  */
 @inject()
 export class ShoppingListQuery {
-	constructor(private readonly transactions: TransactionManager) {}
+	constructor(
+		private readonly roles: HouseholdRoleQuery,
+		private readonly transactions: TransactionManager,
+	) {}
 
-	async execute(householdId: HouseholdIdentifier): Promise<ShoppingItemView[]> {
+	async execute(actor: User, householdId: HouseholdIdentifier): Promise<ShoppingItemView[] | null> {
+		const role = await this.roles.execute(actor, householdId);
+
+		if (!role) {
+			return null;
+		}
+
 		const records = await this.transactions
 			.currentDatabase()
 			.selectFrom('shopping_items')

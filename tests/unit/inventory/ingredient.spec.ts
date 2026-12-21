@@ -1,12 +1,6 @@
 import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import {
-	Ingredient,
-	validateBatch,
-	validateName,
-	validateQuantity,
-	type IngredientBatchProperties,
-} from '#inventory/domain/ingredient';
+import { Ingredient, isLowStock, type IngredientBatchProperties } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 
 const CREATED_AT = new Date('2026-01-01T00:00:00Z');
@@ -92,7 +86,7 @@ test.group('Ingredient', () => {
 			batch('new', 2, '2026-03-20', new Date('2026-01-05T00:00:00Z')),
 		]);
 
-		const restocked = ingredient.withQuantity(7, new Date());
+		const restocked = ingredient.with({ quantity: 7 }, new Date());
 		const started = makeIngredient([]).adjustedBy(3, new Date());
 
 		assert.deepEqual(quantities(restocked), [
@@ -113,6 +107,73 @@ test.group('Ingredient', () => {
 
 		assert.deepEqual(quantities(same), [['a', 6]]);
 		assert.lengthOf(other.batches, 2);
+	});
+
+	test('converts the stock, the threshold and the last purchase to a new unit', ({ assert }) => {
+		const at = new Date();
+		const flour = makeIngredient([]).with({ unit: 'g', lowStockThreshold: 300 }, at).withBatch({ quantity: 500 }, at);
+
+		const weighed = flour.with({ unit: 'kg' }, at);
+		const changed = flour.with({ unit: 'kg', lowStockThreshold: 1 }, at);
+		const counted = flour.with({ unit: 'packet' }, at);
+
+		assert.deepEqual([weighed.quantity, weighed.lowStockThreshold, weighed.lastBatchQuantity], [0.5, 0.3, 0.5]);
+		assert.deepEqual([changed.quantity, changed.lowStockThreshold], [0.5, 1]);
+		assert.deepEqual([counted.quantity, counted.lowStockThreshold, counted.lastBatchQuantity], [500, 300, 500]);
+	});
+
+	test('keeps every batch when the unit and the quantity change together', ({ assert }) => {
+		const at = new Date();
+
+		const flour = makeIngredient([batch('early', 300, '2026-03-12'), batch('late', 200, '2026-03-20')]).with(
+			{ unit: 'g', quantity: 500 },
+			at,
+		);
+
+		assert.deepEqual(quantities(flour.with({ unit: 'kg', quantity: 0.5 }, at)), [
+			['early', 0.3],
+			['late', 0.2],
+		]);
+		assert.deepEqual(quantities(flour.with({ unit: 'packet', quantity: 2 }, at)), [
+			['early', 1.2],
+			['late', 0.8],
+		]);
+		assert.lengthOf(flour.with({ unit: 'packet', quantity: 0 }, at).batches, 0);
+	});
+
+	test('does not run out by changing its unit', ({ assert }) => {
+		const at = new Date();
+		const low = makeIngredient([batch('a', 200, null)]).with({ unit: 'g', lowStockThreshold: 300 }, at);
+
+		assert.isFalse(low.with({ unit: 'kg' }, at).ranOutSince(low));
+		assert.isTrue(low.with({ unit: 'kg', quantity: 0 }, at).ranOutSince(low));
+	});
+
+	test('counts tenths without a remainder', ({ assert }) => {
+		const at = new Date();
+		const flour = makeIngredient([batch('a', 0.7, null)]).with({ lowStockThreshold: 0.3 }, at);
+
+		const consumed = flour.adjustedBy(-0.4, at);
+		const emptied = [1, 2, 3].reduce((left) => left.adjustedBy(-1 / 3, at), makeIngredient([batch('a', 1, null)]));
+
+		assert.equal(consumed.quantity, 0.3);
+		assert.isFalse(consumed.ranOutSince(flour));
+		assert.lengthOf(emptied.batches, 0);
+		assert.isFalse(isLowStock(0.7 - 0.4, 0.3));
+	});
+
+	test('adds to the batch a purchase just joined', ({ assert }) => {
+		const ingredient = makeIngredient([
+			batch('joined', 2, '2026-03-12', new Date('2026-01-01T00:00:00Z')),
+			batch('other', 2, '2026-03-20', new Date('2026-01-05T00:00:00Z')),
+		]);
+
+		const bought = ingredient.withBatch({ quantity: 4, expiresOn: '2026-03-12' }, new Date('2026-01-10T00:00:00Z'));
+
+		assert.deepEqual(quantities(bought.adjustedBy(1, new Date())), [
+			['joined', 7],
+			['other', 2],
+		]);
 	});
 
 	test('gives a new date the default kind of the category', ({ assert }) => {
@@ -144,23 +205,5 @@ test.group('Ingredient', () => {
 		});
 		assert.deepEqual(removed.ok && quantities(removed.value), [['b', 1]]);
 		assert.deepEqual(missing, { ok: false, error: { type: 'batch_not_found' } });
-	});
-
-	test('validates names, quantities and batches', ({ assert }) => {
-		assert.deepEqual(validateName('  Farine  '), { ok: true, value: 'Farine' });
-		assert.deepEqual(validateName('   '), { ok: false, error: { type: 'invalid_name' } });
-		assert.deepEqual(validateQuantity(-1), { ok: false, error: { type: 'invalid_quantity' } });
-		assert.deepEqual(validateQuantity(Number.NaN), {
-			ok: false,
-			error: { type: 'invalid_quantity' },
-		});
-		assert.deepEqual(validateBatch({ quantity: 0 }), {
-			ok: false,
-			error: { type: 'invalid_quantity' },
-		});
-		assert.deepEqual(validateBatch({ quantity: 1, expiresOn: '2026-02-30' }), {
-			ok: false,
-			error: { type: 'invalid_expiry_date' },
-		});
 	});
 });

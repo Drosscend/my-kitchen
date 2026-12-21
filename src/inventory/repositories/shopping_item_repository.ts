@@ -83,8 +83,8 @@ export class ShoppingItemRepository {
 	}
 
 	/**
-	 * An ingredient holds one line at most. Returns false when it was listed
-	 * already.
+	 * An ingredient holds one line at most. Returns the item the list holds:
+	 * another one when the ingredient ran out in the meantime and listed itself.
 	 */
 	async insertUnlessListed(item: ShoppingItem) {
 		const inserted = await this.transactions
@@ -106,7 +106,18 @@ export class ShoppingItemRepository {
 			.returning('id')
 			.executeTakeFirst();
 
-		return inserted !== undefined;
+		if (inserted) {
+			return item;
+		}
+
+		const items = await this.listForHousehold(item.householdId);
+		const listed = items.find(({ ingredientId }) => ingredientId === item.ingredientId);
+
+		if (!listed) {
+			throw new Error(`Ingredient ${item.ingredientId} is neither listed nor free to list`);
+		}
+
+		return listed;
 	}
 
 	async update(item: ShoppingItem) {

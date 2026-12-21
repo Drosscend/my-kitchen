@@ -34,7 +34,12 @@ export class IngredientRepository {
 		await this.#insertBatches(ingredient);
 	}
 
-	async findInHousehold(householdId: HouseholdIdentifier, id: string) {
+	/**
+	 * Reads an ingredient and holds it until the end of the transaction: its
+	 * stock stays true until the commit. The rows that only refer to it, such
+	 * as a shopping item, are let through.
+	 */
+	async lock(householdId: HouseholdIdentifier, id: string) {
 		const database = this.transactions.currentDatabase();
 
 		const record = await database
@@ -42,6 +47,7 @@ export class IngredientRepository {
 			.selectAll()
 			.where('household_id', '=', householdId.toString())
 			.where('id', '=', id)
+			.forNoKeyUpdate()
 			.executeTakeFirst();
 
 		if (!record) {
@@ -96,13 +102,18 @@ export class IngredientRepository {
 		await this.#insertBatches(ingredient);
 	}
 
-	async delete(ingredient: Ingredient) {
-		await this.transactions
+	/**
+	 * Returns whether the household had it.
+	 */
+	async delete(householdId: HouseholdIdentifier, id: string) {
+		const result = await this.transactions
 			.currentDatabase()
 			.deleteFrom('ingredients')
-			.where('id', '=', ingredient.id)
-			.where('household_id', '=', ingredient.householdId.toString())
-			.execute();
+			.where('id', '=', id)
+			.where('household_id', '=', householdId.toString())
+			.executeTakeFirst();
+
+		return result.numDeletedRows > 0n;
 	}
 
 	async #insertBatches(ingredient: Ingredient) {

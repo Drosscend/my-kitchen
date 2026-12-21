@@ -29,7 +29,7 @@ paths:
 ## MCP tools
 
 - A tool is a thin adapter like a controller: one Action or Query, called in `inHousehold`, answered with `result` or `refusal`, its handler wrapped in `guard`.
-- Its schemas are written with VineJS, never zod: `operationInput` advertises the validator of an operation, `toolSchema` serves the input of a tool that is no operation and the output of any.
+- Its schemas are written with VineJS, never zod: `operationInput` advertises the validator of an operation, with `household` in place of `householdId` and what the assistant should know of each field, `toolSchema` serves the input of a tool that is no operation and the output of any.
 - A boolean is `vine.boolean({ strict: true })`, or its JSON Schema lists every text a form may send.
 
 ## Jobs

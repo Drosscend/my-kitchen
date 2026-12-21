@@ -1,29 +1,46 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { HouseholdLock } from '#households/services/household_lock';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { TransactionManager } from '#shared/services/transaction_manager';
+import type { HouseholdNotFoundError } from '#households/domain/household';
+import type { User } from '#identity/domain/user';
 import type { IngredientNotFoundError } from '#inventory/domain/ingredient';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface RemoveIngredientParams {
-	householdId: HouseholdIdentifier;
-	id: string;
-}
-
-export type RemoveIngredientResult = Result<void, IngredientNotFoundError>;
+type RemoveIngredientResult = Result<void, HouseholdNotFoundError | IngredientNotFoundError>;
 
 @inject()
 export class RemoveIngredient {
-	constructor(private readonly ingredients: IngredientRepository) {}
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		id: vine.string(),
+	});
 
-	async execute(params: RemoveIngredientParams): Promise<RemoveIngredientResult> {
-		const ingredient = await this.ingredients.findInHousehold(params.householdId, params.id);
+	constructor(
+		private readonly household: HouseholdLock,
+		private readonly roles: HouseholdRoleQuery,
+		private readonly ingredients: IngredientRepository,
+		private readonly transactions: TransactionManager,
+	) {}
 
-		if (!ingredient) {
-			return err({ type: 'ingredient_not_found' });
-		}
+	async execute(actor: User, input: InferInput<typeof RemoveIngredient.validator>): Promise<RemoveIngredientResult> {
+		const { householdId, id } = await RemoveIngredient.validator.validate(input);
 
-		await this.ingredients.delete(ingredient);
+		return this.transactions.run(async (): Promise<RemoveIngredientResult> => {
+			await this.household.acquire(householdId);
+			const role = await this.roles.execute(actor, householdId);
 
-		return ok(undefined);
+			if (!role) {
+				return err({ type: 'household_not_found' });
+			}
+
+			const isRemoved = await this.ingredients.delete(householdId, id);
+
+			return isRemoved ? ok(undefined) : err({ type: 'ingredient_not_found' });
+		});
 	}
 }

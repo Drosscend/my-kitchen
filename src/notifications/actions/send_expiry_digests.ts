@@ -70,12 +70,10 @@ export class SendExpiryDigests {
 		await this.notices.deleteOrphans();
 		let sent = 0;
 		let failed = 0;
-		// Members of a household share its pantry: each is read once a run.
-		const pantries = new Map<string, ExpiryAlert[]>();
 
 		for (const recipient of await this.recipients.execute()) {
 			try {
-				const digest = await this.#digestFor(recipient.userId, pantries);
+				const digest = await this.#digestFor(recipient.userId);
 				const alerts = digest.flatMap((household) => household.alerts);
 
 				if (alerts.length === 0) {
@@ -116,23 +114,21 @@ export class SendExpiryDigests {
 		return { sent, failed };
 	}
 
-	async #digestFor(userId: UserIdentifier, pantries: Map<string, ExpiryAlert[]>) {
+	async #digestFor(userId: UserIdentifier) {
 		const notified = await this.notices.findForUser(userId);
 		const households = await this.households.execute(userId);
 		const digest: HouseholdExpiryAlerts[] = [];
 
 		for (const household of households.filter((household) => household.isFollowed)) {
-			const key = household.id.toString();
+			const householdId = household.id.toString();
+			const pantry = await this.inventory.execute({ id: userId.toString() }, { householdId });
 
-			if (!pantries.has(key)) {
-				const pantry = await this.inventory.execute(household.id);
-				pantries.set(key, pantry.flatMap(expiryAlerts));
-			}
-
-			const alerts = (pantries.get(key) ?? []).filter((alert) => notified.get(alert.batchId) !== noticeKey(alert));
+			const alerts = (pantry ?? [])
+				.flatMap(expiryAlerts)
+				.filter((alert) => notified.get(alert.batchId) !== noticeKey(alert));
 
 			if (alerts.length > 0) {
-				digest.push({ householdId: key, householdName: household.name, alerts });
+				digest.push({ householdId, householdName: household.name, alerts });
 			}
 		}
 

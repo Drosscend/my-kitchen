@@ -25,10 +25,11 @@ export default class AddRecipeToShoppingListController {
 
 	constructor(private readonly addRecipeToShoppingList: AddRecipeToShoppingList) {}
 
-	async execute({ request, response, session, params, householdId }: HttpContext) {
+	async execute({ request, response, auth, session, params, householdId }: HttpContext) {
 		const { refs } = await request.validateUsing(AddRecipeToShoppingListController.validator);
 
 		const result = await this.addRecipeToShoppingList.execute({
+			actor: auth.getUserOrFail(),
 			householdId,
 			recipeId: params.id,
 			refs,

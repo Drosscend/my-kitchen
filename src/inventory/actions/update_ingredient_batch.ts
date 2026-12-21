@@ -1,55 +1,77 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
-import {
-	validateBatch,
-	type BatchChanges,
-	type BatchNotFoundError,
-	type IngredientNotFoundError,
-	type InvalidIngredientError,
-} from '#inventory/domain/ingredient';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { EXPIRY_KIND_VALUES } from '#inventory/domain/catalog';
+import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { TransactionManager } from '#shared/services/transaction_manager';
+import type { HouseholdNotFoundError } from '#households/domain/household';
+import type { User } from '#identity/domain/user';
+import type { BatchNotFoundError, IngredientNotFoundError } from '#inventory/domain/ingredient';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface UpdateIngredientBatchParams {
-	householdId: HouseholdIdentifier;
-	id: string;
-	batchId: string;
-	changes: BatchChanges;
-}
-
-export type UpdateIngredientBatchError = IngredientNotFoundError | BatchNotFoundError | InvalidIngredientError;
-
-export type UpdateIngredientBatchResult = Result<StockChange, UpdateIngredientBatchError>;
+type UpdateIngredientBatchResult = Result<
+	StockChange,
+	HouseholdNotFoundError | IngredientNotFoundError | BatchNotFoundError | InvalidExpiryDateError
+>;
 
 @inject()
 export class UpdateIngredientBatch {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		id: vine.string(),
+		batchId: vine.string(),
+		quantity: vine.number().positive().optional(),
+		expiresOn: vine
+			.string()
+			.regex(/^\d{4}-\d{2}-\d{2}$/)
+			.nullable()
+			.optional(),
+		expiryKind: vine.enum(EXPIRY_KIND_VALUES).optional(),
+	});
+
 	constructor(
+		private readonly roles: HouseholdRoleQuery,
 		private readonly ingredients: IngredientRepository,
 		private readonly stock: StockWriter,
+		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: UpdateIngredientBatchParams): Promise<UpdateIngredientBatchResult> {
-		const changes = validateBatch(params.changes);
+	async execute(
+		actor: User,
+		input: InferInput<typeof UpdateIngredientBatch.validator>,
+	): Promise<UpdateIngredientBatchResult> {
+		const { householdId, id, batchId, ...changes } = await UpdateIngredientBatch.validator.validate(input);
+		const expiresOn = changes.expiresOn ? validateExpiryDate(changes.expiresOn) : ok(null);
 
-		if (!changes.ok) {
-			return err(changes.error);
+		if (!expiresOn.ok) {
+			return expiresOn;
 		}
 
-		const ingredient = await this.ingredients.findInHousehold(params.householdId, params.id);
+		return this.transactions.run(async (): Promise<UpdateIngredientBatchResult> => {
+			const ingredient = await this.ingredients.lock(householdId, id);
+			const role = await this.roles.execute(actor, householdId);
 
-		if (!ingredient) {
-			return err({ type: 'ingredient_not_found' });
-		}
+			if (!role) {
+				return err({ type: 'household_not_found' });
+			}
 
-		const updated = ingredient.withBatchChanges(params.batchId, changes.value, new Date());
+			if (!ingredient) {
+				return err({ type: 'ingredient_not_found' });
+			}
 
-		if (!updated.ok) {
-			return updated;
-		}
+			const updated = ingredient.withBatchChanges(batchId, changes, new Date());
 
-		const change = await this.stock.save(ingredient, updated.value);
+			if (!updated.ok) {
+				return updated;
+			}
 
-		return ok(change);
+			const change = await this.stock.save(ingredient, updated.value);
+
+			return ok(change);
+		});
 	}
 }

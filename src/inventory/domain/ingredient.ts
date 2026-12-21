@@ -2,14 +2,16 @@ import { createId } from '@paralleldrive/cuid2';
 import { Entity } from '#core/domain/entity';
 import { err, ok, type Result } from '#core/result';
 import {
-	defaultExpiryKind,
+	convertQuantity,
+	roundQuantity,
 	type ExpiryKind,
 	type IngredientCategory,
 	type IngredientState,
 	type IngredientUnit,
 } from '#inventory/domain/catalog';
-import { validateExpiryDate, type Expiry, type InvalidExpiryDateError } from '#inventory/domain/expiry';
+import { usualExpiryKind } from '#inventory/domain/common_products';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { Expiry } from '#inventory/domain/expiry';
 import type { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 
 /**
@@ -44,12 +46,15 @@ interface IngredientProperties {
 	updatedAt: Date;
 }
 
-export type IngredientChanges = Partial<
+/**
+ * The quantity and the threshold are in the new unit, if there is one.
+ */
+type IngredientChanges = Partial<
 	Pick<IngredientProperties, 'name' | 'unit' | 'category' | 'state' | 'lowStockThreshold'>
->;
+> & { quantity?: number };
 
 /**
- * Without a kind, a new date takes the default kind of the category.
+ * Without a kind, a new date takes the usual one of the product.
  */
 export interface BatchInput {
 	quantity: number;
@@ -58,16 +63,6 @@ export interface BatchInput {
 }
 
 export type BatchChanges = Partial<BatchInput>;
-
-interface InvalidNameError {
-	type: 'invalid_name';
-}
-
-interface InvalidQuantityError {
-	type: 'invalid_quantity';
-}
-
-export type InvalidIngredientError = InvalidNameError | InvalidQuantityError | InvalidExpiryDateError;
 
 export interface IngredientNotFoundError {
 	type: 'ingredient_not_found';
@@ -78,35 +73,16 @@ export interface BatchNotFoundError {
 }
 
 /**
- * Below this, what floating point subtraction leaves of a batch is dust.
+ * Below this, what is left of a batch is dust: three thirds, each rounded,
+ * leave a millionth.
  */
-const DUST_QUANTITY = 1e-9;
-
-export function validateName(value: string): Result<string, InvalidNameError> {
-	const name = value.trim();
-
-	return name.length > 0 && name.length <= 100 ? ok(name) : err({ type: 'invalid_name' });
-}
-
-export function validateQuantity(value: number): Result<number, InvalidQuantityError> {
-	return Number.isFinite(value) && value >= 0 ? ok(value) : err({ type: 'invalid_quantity' });
-}
+const DUST_QUANTITY = 1e-5;
 
 /**
- * A batch holds something: its quantity is strictly positive.
+ * A zero threshold never triggers.
  */
-export function validateBatch<TBatch extends BatchChanges>(
-	batch: TBatch,
-): Result<TBatch, InvalidQuantityError | InvalidExpiryDateError> {
-	if (batch.quantity !== undefined && !(Number.isFinite(batch.quantity) && batch.quantity > 0)) {
-		return err({ type: 'invalid_quantity' });
-	}
-
-	if (batch.expiresOn && !validateExpiryDate(batch.expiresOn).ok) {
-		return err({ type: 'invalid_expiry_date' });
-	}
-
-	return ok(batch);
+export function isLowStock(quantity: number, lowStockThreshold: number) {
+	return roundQuantity(quantity) < roundQuantity(lowStockThreshold);
 }
 
 /**
@@ -147,7 +123,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	get quantity() {
-		return this.props.batches.reduce((total, batch) => total + batch.quantity, 0);
+		return roundQuantity(this.props.batches.reduce((total, batch) => total + batch.quantity, 0));
 	}
 
 	get unit() {
@@ -194,19 +170,38 @@ export class Ingredient extends Entity<IngredientProperties> {
 	 * the low stock threshold. Staying low, or restocking, never counts.
 	 */
 	ranOutSince(before: Ingredient) {
-		const wasEnough = before.quantity > 0 && before.quantity >= this.lowStockThreshold;
+		const previous = before.with({ unit: this.unit }, this.updatedAt).quantity;
+		const wasEnough = previous > 0 && !isLowStock(previous, this.lowStockThreshold);
+		const isLow = isLowStock(this.quantity, this.lowStockThreshold);
 
-		return (
-			this.quantity < before.quantity && (this.quantity === 0 || (wasEnough && this.quantity < this.lowStockThreshold))
-		);
+		return this.quantity < previous && (this.quantity === 0 || (wasEnough && isLow));
 	}
 
 	/**
 	 * A new entity carrying the changes: the stored one stays untouched
-	 * until the repository persists the result.
+	 * until the repository persists the result. A new unit converts what is
+	 * counted in the former one, and keeps the numbers when it measures
+	 * something else. Grams counted again in packets are shared out between
+	 * the batches, so each keeps its date.
 	 */
-	with(changes: IngredientChanges, at: Date) {
-		return new Ingredient({ ...this.props, ...changes, updatedAt: at });
+	with({ quantity, ...changes }: IngredientChanges, at: Date) {
+		const { unit, lowStockThreshold, lastBatchQuantity } = this.props;
+		const newUnit = changes.unit ?? unit;
+		const isComparable = convertQuantity(1, unit, newUnit) !== null;
+		const share = !isComparable && quantity && this.quantity > 0 ? quantity / this.quantity : 1;
+		const convert = (value: number) => convertQuantity(value, unit, newUnit) ?? value;
+
+		const changed = this.#withBatches(
+			this.props.batches.map((batch) => ({ ...batch, quantity: convert(batch.quantity) * share })),
+			at,
+			{
+				lowStockThreshold: convert(lowStockThreshold),
+				lastBatchQuantity: lastBatchQuantity && convert(lastBatchQuantity),
+				...changes,
+			},
+		);
+
+		return quantity === undefined ? changed : changed.adjustedBy(quantity - changed.quantity, at);
 	}
 
 	/**
@@ -218,12 +213,9 @@ export class Ingredient extends Entity<IngredientProperties> {
 		return delta < 0 ? this.#consumed(-delta, at) : this.#restocked(delta, at);
 	}
 
-	withQuantity(quantity: number, at: Date) {
-		return this.adjustedBy(quantity - this.quantity, at);
-	}
-
 	/**
-	 * A batch with the same expiry as an existing one joins it.
+	 * A batch with the same expiry as an existing one joins it, and makes it
+	 * the latest.
 	 */
 	withBatch(input: BatchInput, at: Date) {
 		const expiry = this.#expiryOf(input, null);
@@ -231,16 +223,11 @@ export class Ingredient extends Entity<IngredientProperties> {
 
 		const batches = twin
 			? this.props.batches.map((batch) =>
-					batch === twin ? { ...batch, quantity: batch.quantity + input.quantity } : batch,
+					batch === twin ? { ...batch, quantity: batch.quantity + input.quantity, createdAt: at } : batch,
 				)
 			: [...this.props.batches, { id: createId(), quantity: input.quantity, expiry, createdAt: at }];
 
-		return new Ingredient({
-			...this.props,
-			batches,
-			lastBatchQuantity: input.quantity,
-			updatedAt: at,
-		});
+		return this.#withBatches(batches, at, { lastBatchQuantity: roundQuantity(input.quantity) });
 	}
 
 	withBatchChanges(batchId: string, changes: BatchChanges, at: Date): Result<Ingredient, BatchNotFoundError> {
@@ -318,7 +305,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 			return null;
 		}
 
-		const kind = changes.expiryKind ?? current?.kind ?? defaultExpiryKind(this.props.category, this.props.state);
+		const kind = changes.expiryKind ?? current?.kind ?? usualExpiryKind(this.props);
 
 		if (changes.expiresOn !== undefined) {
 			return { on: changes.expiresOn, kind };
@@ -327,7 +314,18 @@ export class Ingredient extends Entity<IngredientProperties> {
 		return current && { on: current.on, kind };
 	}
 
-	#withBatches(batches: IngredientBatchProperties[], at: Date) {
-		return new Ingredient({ ...this.props, batches, updatedAt: at });
+	/**
+	 * Every change of the stock goes through here, which rounds it: a batch
+	 * rounded to nothing is gone.
+	 */
+	#withBatches(batches: IngredientBatchProperties[], at: Date, changes: Partial<IngredientProperties> = {}) {
+		const rounded = batches.map((batch) => ({ ...batch, quantity: roundQuantity(batch.quantity) }));
+
+		return new Ingredient({
+			...this.props,
+			...changes,
+			batches: rounded.filter((batch) => batch.quantity > 0),
+			updatedAt: at,
+		});
 	}
 }
