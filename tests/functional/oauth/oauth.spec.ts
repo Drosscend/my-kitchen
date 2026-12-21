@@ -329,17 +329,19 @@ test.group('OAuth connections', (group) => {
 test.group('OAuth registration', (group) => {
 	group.each.setup(() => resetState());
 
-	test('throttles dynamic client registration per address', async ({ client }) => {
+	test('throttles dynamic client registration per address, however its path is written', async ({ client }) => {
 		for (let attempt = 0; attempt < 30; attempt++) {
 			await registerClient(client);
 		}
 
-		const response = await client.post('/oauth/register').json({
-			client_name: 'Spam',
-			redirect_uris: [CLAUDE_CALLBACK],
-			token_endpoint_auth_method: 'none',
-		});
+		for (const path of ['/oauth/register', '/oauth/register/', '/oauth/REGISTER', '/oauth/Register/?again=1']) {
+			const response = await client.post(path).json({
+				client_name: 'Spam',
+				redirect_uris: [CLAUDE_CALLBACK],
+				token_endpoint_auth_method: 'none',
+			});
 
-		response.assertStatus(429);
+			response.assertStatus(429);
+		}
 	});
 });

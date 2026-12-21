@@ -18,6 +18,13 @@ const INTERACTION_PREFIX = `${OAUTH_PREFIX}/interaction/`;
 const REGISTRATION_PATH = `${OAUTH_PREFIX}/register`;
 const registrationLimiter = limiter.use({ requests: 30, duration: '1 hour' });
 
+/**
+ * oidc-provider matches its routes in any case, with or without a trailing slash.
+ */
+function isRegistration(path: string) {
+	return path.toLowerCase().replace(/\/$/u, '') === REGISTRATION_PATH;
+}
+
 function servedByProvider(path: string) {
 	return (
 		OAUTH_DISCOVERY_PATHS.includes(path) ||
@@ -36,7 +43,7 @@ export default class OAuthProviderMiddleware {
 			return next();
 		}
 
-		if (request.method() === 'POST' && request.url() === REGISTRATION_PATH) {
+		if (request.method() === 'POST' && isRegistration(request.url())) {
 			await registrationLimiter.consume(`oauth_register_${request.ip()}`);
 		}
 
