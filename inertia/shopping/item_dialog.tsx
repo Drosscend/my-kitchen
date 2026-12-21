@@ -2,10 +2,9 @@ import { Form, useRouter } from '@adonisjs/inertia/react';
 import { Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { FormField, TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
-import { Field, FieldError, FieldLabel } from '~/components/ui/field';
-import { Input } from '~/components/ui/input';
 import { useHousehold } from '~/households/use_household';
 import { type Catalog } from '~/inventory/catalog';
 import { CatalogSelect } from '~/inventory/catalog_select';
@@ -32,59 +31,40 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 			route="shopping.update"
 			routeParams={{ household: household.id, id: item.id }}
 			options={{ preserveScroll: true, preserveState: true }}
-			onSuccess={() => onOpenChange(false)}
+			onSuccess={(page) => page.flash.error || onOpenChange(false)}
 			className="flex flex-col gap-6"
 		>
 			{({ errors, processing }) => (
 				<>
 					<div className="grid grid-cols-2 gap-4">
-						<Field
-							data-invalid={Boolean(errors.quantity)}
-							data-linked={isLinked ? '' : undefined}
-							className="data-linked:col-span-2"
-						>
-							<FieldLabel htmlFor={`item-quantity-${item.id}`}>
-								{isLinked
-									? `Quantité, en ${catalog.units.find(({ value }) => value === item.unit)?.plural}`
-									: 'Quantité'}
-							</FieldLabel>
-							<Input
-								id={`item-quantity-${item.id}`}
-								name="quantity"
-								type="number"
-								inputMode="decimal"
-								min={0}
-								step="any"
-								defaultValue={String(item.quantity)}
-								required
-								aria-invalid={Boolean(errors.quantity)}
-								className="tabular-nums"
-							/>
-							{errors.quantity && <FieldError>{errors.quantity}</FieldError>}
-						</Field>
+						<TextField
+							label={
+								isLinked ? `Quantité, en ${catalog.units.find(({ value }) => value === item.unit)?.plural}` : 'Quantité'
+							}
+							error={errors.quantity}
+							className={isLinked ? 'col-span-2' : undefined}
+							name="quantity"
+							type="number"
+							inputMode="decimal"
+							min={0}
+							step="any"
+							defaultValue={String(item.quantity)}
+							required
+						/>
 						{!isLinked && (
 							<>
-								<Field>
-									<FieldLabel htmlFor={`item-unit-${item.id}`}>Unité</FieldLabel>
+								<FormField label="Unité" error={errors.unit}>
+									<CatalogSelect name="unit" options={catalog.units} value={unit} onValueChange={setUnit} />
+								</FormField>
+								<FormField label="Catégorie" error={errors.category} className="col-span-2">
 									<CatalogSelect
-										id={`item-unit-${item.id}`}
-										name="unit"
-										options={catalog.units}
-										value={unit}
-										onValueChange={setUnit}
-									/>
-								</Field>
-								<Field className="col-span-2">
-									<FieldLabel htmlFor={`item-category-${item.id}`}>Catégorie</FieldLabel>
-									<CatalogSelect
-										id={`item-category-${item.id}`}
 										name="category"
 										options={catalog.categories}
 										value={category}
 										icon={categoryIcon}
 										onValueChange={setCategory}
 									/>
-								</Field>
+								</FormField>
 							</>
 						)}
 						{item.stock && (

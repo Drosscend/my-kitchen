@@ -17,7 +17,11 @@ export default class AddIngredientBatchController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', ingredientErrorMessages[result.error.type]);
+			if (result.error.type === 'invalid_expiry_date' || result.error.type === 'missing_expiry_date') {
+				session.flashInputErrors({ expiresOn: ingredientErrorMessages[result.error.type] });
+			} else {
+				session.flash('error', ingredientErrorMessages[result.error.type]);
+			}
 		}
 
 		return response.redirect().toRoute('inventory.index', { household: params.household });

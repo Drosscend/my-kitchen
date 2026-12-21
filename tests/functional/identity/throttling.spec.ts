@@ -19,7 +19,7 @@ function logIn(client: ApiClient, address: string, email: string, password = 'wr
 async function guessTenTimes(client: ApiClient, address: string, email: string) {
 	for (let attempt = 0; attempt < 10; attempt++) {
 		const response = await logIn(client, address, email);
-		response.assertFlashMessage('error', 'Identifiants incorrects');
+		response.assertFlashMessage('inputErrorsBag', { password: ['Identifiants incorrects'] });
 	}
 }
 

@@ -18,7 +18,11 @@ export default class UpdateIngredientBatchController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', ingredientErrorMessages[result.error.type]);
+			if (result.error.type === 'invalid_expiry_date') {
+				session.flashInputErrors({ expiresOn: ingredientErrorMessages[result.error.type] });
+			} else {
+				session.flash('error', ingredientErrorMessages[result.error.type]);
+			}
 		} else if (result.value.listed) {
 			const { id, name } = result.value.listed;
 			session.flash('listed', { id, name, isAdded: true });

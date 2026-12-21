@@ -1,11 +1,12 @@
 import { Form, useRouter } from '@adonisjs/inertia/react';
 import { PlusIcon, ShoppingBasketIcon, Trash2Icon } from 'lucide-react';
-import { useState, type KeyboardEvent } from 'react';
+import { type KeyboardEvent, useId, useState } from 'react';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { FormField, TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
 import { DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog';
-import { Field, FieldLabel } from '~/components/ui/field';
+import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { useHousehold } from '~/households/use_household';
 import { type Batch, type Catalog, type Ingredient } from '~/inventory/catalog';
@@ -23,10 +24,15 @@ function commitOnEnter(event: KeyboardEvent<HTMLInputElement>) {
 function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batch: Batch; catalog: Catalog }) {
 	const household = useHousehold();
 	const router = useRouter();
+	const [errors, setErrors] = useState<Record<string, string>>({});
+	const errorId = useId();
 	const routeParams = { household: household.id, id: ingredient.id, batchId: batch.id };
 
 	function update(changes: { quantity?: number; expiresOn?: string | null; expiryKind?: string }) {
-		router.visit({ route: 'inventory.batches.update', routeParams }, { ...VISIT_OPTIONS, data: changes });
+		router.visit(
+			{ route: 'inventory.batches.update', routeParams },
+			{ ...VISIT_OPTIONS, data: changes, onStart: () => setErrors({}), onError: setErrors },
+		);
 	}
 
 	return (
@@ -39,10 +45,15 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 					aria-label={`Quantité du lot, en ${ingredient.unitLabel}`}
 					defaultValue={String(batch.quantity)}
 					onKeyDown={commitOnEnter}
+					aria-invalid={Boolean(errors.quantity)}
+					aria-describedby={errors.quantity && errorId}
 					onBlur={(event) => {
 						const quantity = Number(event.target.value);
 
-						if (Number.isFinite(quantity) && quantity > 0 && quantity !== batch.quantity) {
+						if (event.target.value === '') {
+							event.target.value = String(batch.quantity);
+							setErrors({});
+						} else if (quantity !== batch.quantity) {
 							update({ quantity });
 						}
 					}}
@@ -53,10 +64,15 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 					aria-label="Date de péremption"
 					defaultValue={batch.expiresOn ?? ''}
 					onKeyDown={commitOnEnter}
+					aria-invalid={Boolean(errors.expiresOn)}
+					aria-describedby={errors.expiresOn && errorId}
 					onBlur={(event) => {
 						const expiresOn = event.target.value || null;
 
-						if (expiresOn !== batch.expiresOn) {
+						// A date half erased reads as empty, and is not a date removed.
+						if (event.target.validity.badInput) {
+							event.target.value = batch.expiresOn ?? '';
+						} else if (expiresOn !== batch.expiresOn) {
 							update({ expiresOn });
 						}
 					}}
@@ -82,6 +98,9 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 					}
 				/>
 			</div>
+			{(errors.quantity || errors.expiresOn) && (
+				<FieldError id={errorId}>{errors.quantity ?? errors.expiresOn}</FieldError>
+			)}
 			{batch.expiresOn && <ExpiryStamp {...batch} className="self-start" />}
 		</li>
 	);
@@ -89,7 +108,8 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 
 function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
 	const household = useHousehold();
-	const [expiryKind, setExpiryKind] = useState<string>(ingredient.defaultExpiryKind);
+	const [chosenKind, setChosenKind] = useState<string | null>(null);
+	const errorId = useId();
 
 	return (
 		<Form
@@ -97,31 +117,44 @@ function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog
 			routeParams={{ household: household.id, id: ingredient.id }}
 			options={VISIT_OPTIONS}
 			resetOnSuccess
+			onSuccess={() => setChosenKind(null)}
 			className="grid grid-cols-(--batch-columns) items-end gap-2"
 		>
-			{({ processing }) => (
+			{({ errors, processing }) => (
 				<>
-					<Field>
-						<FieldLabel htmlFor={`batch-quantity-${ingredient.id}`}>Quantité</FieldLabel>
-						<Input id={`batch-quantity-${ingredient.id}`} name="quantity" type="number" min={0} step="any" required />
-					</Field>
-					<Field>
-						<FieldLabel htmlFor={`batch-expires-on-${ingredient.id}`}>Péremption</FieldLabel>
-						<Input id={`batch-expires-on-${ingredient.id}`} name="expiresOn" type="date" />
-					</Field>
-					<Field>
-						<FieldLabel htmlFor={`batch-kind-${ingredient.id}`}>Type</FieldLabel>
+					<TextField
+						label="Quantité"
+						name="quantity"
+						type="number"
+						min={0}
+						step="any"
+						required
+						aria-invalid={Boolean(errors.quantity)}
+						aria-describedby={errors.quantity && errorId}
+					/>
+					<TextField
+						label="Péremption"
+						name="expiresOn"
+						type="date"
+						aria-invalid={Boolean(errors.expiresOn)}
+						aria-describedby={errors.expiresOn && errorId}
+					/>
+					<FormField label="Type">
 						<CatalogSelect
-							id={`batch-kind-${ingredient.id}`}
 							name="expiryKind"
 							options={catalog.expiryKinds}
-							value={expiryKind}
-							onValueChange={setExpiryKind}
+							value={chosenKind ?? ingredient.defaultExpiryKind}
+							onValueChange={setChosenKind}
 						/>
-					</Field>
+					</FormField>
 					<Button type="submit" size="icon" aria-label="Ajouter le lot" disabled={processing}>
 						<PlusIcon />
 					</Button>
+					{(errors.quantity || errors.expiresOn) && (
+						<FieldError id={errorId} className="col-span-full">
+							{errors.quantity ?? errors.expiresOn}
+						</FieldError>
+					)}
 				</>
 			)}
 		</Form>
@@ -136,7 +169,7 @@ interface IngredientDialogProps {
 }
 
 export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: IngredientDialogProps) {
-	const { update, updateField, addToShoppingList, destroy } = useIngredientActions(ingredient);
+	const { errors, update, updateField, addToShoppingList, destroy } = useIngredientActions(ingredient);
 
 	return (
 		<DialogSheet open={open} onOpenChange={onOpenChange}>
@@ -146,73 +179,65 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 				</DialogHeader>
 
 				<div className="grid grid-cols-2 gap-4">
-					<Field className="col-span-2">
-						<FieldLabel htmlFor={`name-${ingredient.id}`}>Nom</FieldLabel>
-						<Input
-							id={`name-${ingredient.id}`}
-							key={ingredient.name}
-							defaultValue={ingredient.name}
-							onKeyDown={commitOnEnter}
-							onBlur={(event) => {
-								const name = event.target.value.trim();
+					<TextField
+						label="Nom"
+						error={errors.name}
+						className="col-span-2"
+						key={ingredient.name}
+						defaultValue={ingredient.name}
+						maxLength={100}
+						onKeyDown={commitOnEnter}
+						onBlur={(event) => {
+							const name = event.target.value.trim();
 
-								if (name && name !== ingredient.name) {
-									update({ name });
-								}
-							}}
-						/>
-					</Field>
-					<Field>
-						<FieldLabel htmlFor={`unit-${ingredient.id}`}>Unité</FieldLabel>
+							if (!name) {
+								event.target.value = ingredient.name;
+							} else if (name !== ingredient.name) {
+								update({ name });
+							}
+						}}
+					/>
+					<FormField label="Unité">
 						<CatalogSelect
-							id={`unit-${ingredient.id}`}
 							options={catalog.units}
 							value={ingredient.unit}
 							onValueChange={(unit) => updateField('unit', unit)}
 						/>
-					</Field>
-					<Field>
-						<FieldLabel htmlFor={`state-${ingredient.id}`}>État</FieldLabel>
+					</FormField>
+					<FormField label="État">
 						<CatalogSelect
-							id={`state-${ingredient.id}`}
 							options={catalog.states}
 							value={ingredient.state}
 							icon={stateIcon}
 							onValueChange={(state) => updateField('state', state)}
 						/>
-					</Field>
-					<Field className="col-span-2">
-						<FieldLabel htmlFor={`category-${ingredient.id}`}>Catégorie</FieldLabel>
+					</FormField>
+					<FormField label="Catégorie" className="col-span-2">
 						<CatalogSelect
-							id={`category-${ingredient.id}`}
 							options={catalog.categories}
 							value={ingredient.category}
 							icon={categoryIcon}
 							onValueChange={(category) => updateField('category', category)}
 						/>
-					</Field>
-					<Field className="col-span-2">
-						<FieldLabel htmlFor={`low-stock-threshold-${ingredient.id}`}>
-							Seuil de stock bas, en {ingredient.unitLabel}
-						</FieldLabel>
-						<Input
-							id={`low-stock-threshold-${ingredient.id}`}
-							key={ingredient.lowStockThreshold}
-							type="number"
-							min={0}
-							step="any"
-							defaultValue={String(ingredient.lowStockThreshold)}
-							onKeyDown={commitOnEnter}
-							onBlur={(event) => {
-								const lowStockThreshold = Number(event.target.value);
+					</FormField>
+					<TextField
+						label={`Seuil de stock bas, en ${ingredient.unitLabel}`}
+						error={errors.lowStockThreshold}
+						className="col-span-2"
+						key={ingredient.lowStockThreshold}
+						type="number"
+						min={0}
+						step="any"
+						defaultValue={String(ingredient.lowStockThreshold)}
+						onKeyDown={commitOnEnter}
+						onBlur={(event) => {
+							const lowStockThreshold = Number(event.target.value);
 
-								if (lowStockThreshold >= 0 && lowStockThreshold !== ingredient.lowStockThreshold) {
-									update({ lowStockThreshold });
-								}
-							}}
-							className="tabular-nums"
-						/>
-					</Field>
+							if (lowStockThreshold !== ingredient.lowStockThreshold) {
+								update({ lowStockThreshold });
+							}
+						}}
+					/>
 				</div>
 
 				<section className="flex flex-col gap-4 border-t pt-5 [--batch-columns:4.5rem_minmax(0,1fr)_5rem_auto]">

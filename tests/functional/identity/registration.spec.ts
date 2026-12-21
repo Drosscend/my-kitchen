@@ -50,7 +50,7 @@ test.group('Registration', (group) => {
 		const response = await client.post('/signup').header('referer', '/signup').form(SIGNUP_FORM);
 
 		assertRedirectedTo(response, '/signup');
-		response.assertFlashMessage('error', 'Un compte existe déjà pour cette adresse');
+		response.assertFlashMessage('inputErrorsBag', { email: ['Un compte existe déjà pour cette adresse'] });
 		response.assertFlashMissing('event');
 	});
 

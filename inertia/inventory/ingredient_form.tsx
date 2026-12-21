@@ -6,8 +6,9 @@ import { type KeyboardEvent, type MouseEvent, type RefObject, useRef, useState }
 import { flushSync } from 'react-dom';
 import { daysUntil } from '#utils/dates';
 import { formatAmount } from '#utils/text';
+import { FormField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldLabel, FieldTitle } from '~/components/ui/field';
+import { Field, FieldTitle } from '~/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '~/components/ui/input-group';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { useHousehold } from '~/households/use_household';
@@ -287,10 +288,8 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							)}
 
 							{isEditingProduct && !ingredient && (
-								<Field data-invalid={missing === 'category'}>
-									<FieldLabel htmlFor="new-category">Catégorie</FieldLabel>
+								<FormField label="Catégorie" error={missing === 'category' ? 'Choisis une catégorie' : errors.category}>
 									<CatalogSelect
-										id="new-category"
 										options={catalog.categories}
 										value={product.category}
 										icon={categoryIcon}
@@ -303,8 +302,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 											})
 										}
 									/>
-									{missing === 'category' && <FieldError>Choisis une catégorie</FieldError>}
-								</Field>
+								</FormField>
 							)}
 
 							{isEditingProduct && (
@@ -332,11 +330,9 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							)}
 						</div>
 
-						<Field data-invalid={Boolean(errors.quantity)}>
-							<FieldLabel htmlFor="new-quantity">Quantité</FieldLabel>
+						<FormField label="Quantité" error={errors.quantity}>
 							<InputGroup>
 								<InputGroupInput
-									id="new-quantity"
 									ref={quantityInput}
 									type="number"
 									inputMode="decimal"
@@ -348,7 +344,6 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 									onFocus={(event) => event.target.select()}
 									onKeyDown={closeKeyboardOnEnter}
 									onChange={(event) => change({ quantity: event.target.value })}
-									aria-invalid={Boolean(errors.quantity)}
 									className="tabular-nums"
 								/>
 								<InputGroupAddon align="inline-end" className="gap-1">
@@ -384,8 +379,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 									</InputGroupButton>
 								</InputGroupAddon>
 							</InputGroup>
-							{errors.quantity && <FieldError>{errors.quantity}</FieldError>}
-						</Field>
+						</FormField>
 
 						<Field data-invalid={missing === 'date' || Boolean(errors.expiresOn)}>
 							<div className="flex h-6 items-center justify-between">
@@ -398,11 +392,10 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 								key={additions.length}
 								label="Péremption"
 								state={state}
+								error={missing === 'date' ? 'Choisis une date, ou « Sans date »' : errors.expiresOn}
 								expiresOn={expiresOn}
 								onChange={(date) => change({ expiresOn: date, missing: null })}
 							/>
-							{missing === 'date' && <FieldError>Choisis une date, ou « Sans date »</FieldError>}
-							{errors.expiresOn && <FieldError>{errors.expiresOn}</FieldError>}
 						</Field>
 
 						<Button

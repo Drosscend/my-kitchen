@@ -1,9 +1,9 @@
 import { Form, Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { AuthShell } from '~/components/auth_shell';
+import { TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
-import { Input } from '~/components/ui/input';
+import { FieldGroup } from '~/components/ui/field';
 
 export default function ForgotPassword() {
 	return (
@@ -20,18 +20,14 @@ export default function ForgotPassword() {
 				<Form route="password.email">
 					{({ errors, processing }) => (
 						<FieldGroup>
-							<Field data-invalid={Boolean(errors.email)}>
-								<FieldLabel htmlFor="email">Adresse e-mail du compte</FieldLabel>
-								<Input
-									id="email"
-									type="email"
-									name="email"
-									autoComplete="email"
-									required
-									aria-invalid={Boolean(errors.email)}
-								/>
-								{errors.email && <FieldError>{errors.email}</FieldError>}
-							</Field>
+							<TextField
+								label="Adresse e-mail du compte"
+								type="email"
+								name="email"
+								autoComplete="email"
+								required
+								error={errors.email}
+							/>
 
 							<Button type="submit" size="lg" disabled={processing} className="w-full">
 								Envoyer le lien de réinitialisation

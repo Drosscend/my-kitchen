@@ -258,6 +258,24 @@ test.group('Shopping list', (group) => {
 		assert.include(items[1], { name: 'Poireaux', quantity: 6, unit: 'packet', in_basket: true });
 	});
 
+	test('says under the unit that it does not convert to the one of the pantry', async ({ client, assert }) => {
+		const user = await createUser('ada@example.com');
+		await addMilk(user);
+		const [milk] = await listItems(user, [{ name: 'Lait' }]);
+		const path = await householdPath(user);
+
+		const response = await client
+			.patch(`${path}/shopping/${milk.id}`)
+			.loginAs(user)
+			.form({ quantity: 2, unit: 'packet' });
+
+		response.assertFlashMessage('inputErrorsBag', {
+			unit: ["Cette unité ne se convertit pas dans celle de l'inventaire"],
+		});
+		const items = await storedItems(user);
+		assert.include(items[0], { name: 'Lait', unit: 'L' });
+	});
+
 	test('counts what is left to buy in the new unit of its ingredient', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		const milk = await addMilk(user);

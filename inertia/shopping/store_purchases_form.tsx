@@ -1,6 +1,6 @@
 import { Form } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { daysUntil } from '#utils/dates';
 import { plural } from '#utils/text';
 import { Button } from '~/components/ui/button';
@@ -33,20 +33,32 @@ interface PurchaseRowProps {
 	state: string;
 	undated: boolean;
 	open: boolean;
-	invalid: boolean;
+	dateError?: string;
+	quantityError?: string;
 	catalog: Catalog;
 	onChange: (changes: Partial<Purchase>) => void;
 	onToggle: () => void;
 }
 
-function PurchaseRow({ purchase, state, undated, open, invalid, catalog, onChange, onToggle }: PurchaseRowProps) {
+function PurchaseRow({
+	purchase,
+	state,
+	undated,
+	open,
+	dateError,
+	quantityError,
+	catalog,
+	onChange,
+	onToggle,
+}: PurchaseRowProps) {
 	const { item, kept, quantity, unit, category, expiresOn } = purchase;
 	const { today } = usePage().props;
 	const [isEditing, setEditing] = useState(false);
+	const quantityErrorId = useId();
 
 	return (
 		<li
-			ref={invalid ? (row) => row?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) : null}
+			ref={dateError || quantityError ? (row) => row?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) : null}
 			data-open={open ? '' : undefined}
 			className="flex flex-col gap-2 py-1.5 data-open:pb-3.5"
 		>
@@ -76,7 +88,7 @@ function PurchaseRow({ purchase, state, undated, open, invalid, catalog, onChang
 						<Button
 							variant="secondary"
 							size="sm"
-							aria-expanded={isEditing}
+							aria-expanded={isEditing || Boolean(quantityError)}
 							aria-label={`Modifier ${item.name}`}
 							onClick={() => setEditing(!isEditing)}
 							className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
@@ -86,7 +98,7 @@ function PurchaseRow({ purchase, state, undated, open, invalid, catalog, onChang
 					</>
 				)}
 			</div>
-			{kept && isEditing && (
+			{kept && (isEditing || quantityError) && (
 				<div className="grid grid-cols-[4.5rem_6.5rem_minmax(0,1fr)] gap-2">
 					<Input
 						type="number"
@@ -94,6 +106,8 @@ function PurchaseRow({ purchase, state, undated, open, invalid, catalog, onChang
 						min={0}
 						step="any"
 						aria-label="Quantité"
+						aria-invalid={Boolean(quantityError)}
+						aria-describedby={quantityError && quantityErrorId}
 						value={quantity}
 						onChange={(event) => onChange({ quantity: event.target.value })}
 						className="tabular-nums"
@@ -117,15 +131,16 @@ function PurchaseRow({ purchase, state, undated, open, invalid, catalog, onChang
 					)}
 				</div>
 			)}
+			{quantityError && <FieldError id={quantityErrorId}>{quantityError}</FieldError>}
 			{open && (
 				<ExpiryChoice
 					label={`Péremption : ${item.name}`}
 					state={state}
+					error={dateError}
 					expiresOn={expiresOn}
 					onChange={(date) => onChange({ expiresOn: date })}
 				/>
 			)}
-			{invalid && <FieldError>Choisis une date, ou « Sans date »</FieldError>}
 		</li>
 	);
 }
@@ -197,7 +212,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 			transform={() => ({
 				purchases: kept.map(({ item, quantity, unit, category, expiresOn }) => ({
 					id: item.id,
-					quantity: Number(quantity) || item.quantity,
+					quantity: quantity === '' ? item.quantity : Number(quantity),
 					unit,
 					category,
 					expiresOn,
@@ -205,7 +220,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 				discarded: purchases.filter((purchase) => !purchase.kept).map(({ item }) => item.id),
 			})}
 			onBefore={askForDate}
-			onSuccess={onDone}
+			onSuccess={(page) => page.flash.error || onDone()}
 			onKeyDown={(event) => {
 				// Enter confirms a field, it does not store the basket.
 				if (event.key === 'Enter' && event.target instanceof HTMLInputElement) {
@@ -214,7 +229,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 			}}
 			className="contents"
 		>
-			{({ processing }) => (
+			{({ errors, processing }) => (
 				<>
 					<ul className="-my-3 divide-y divide-dashed">
 						{purchases.map((purchase) => (
@@ -224,7 +239,12 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 								state={stateOf(purchase)}
 								undated={isUndated(purchase)}
 								open={purchase.kept && openId === purchase.item.id}
-								invalid={submitted && openId === purchase.item.id && isUndated(purchase)}
+								dateError={
+									submitted && openId === purchase.item.id && isUndated(purchase)
+										? 'Choisis une date, ou « Sans date »'
+										: errors[`purchases.${kept.indexOf(purchase)}.expiresOn`]
+								}
+								quantityError={errors[`purchases.${kept.indexOf(purchase)}.quantity`]}
 								catalog={catalog}
 								onChange={(changes) => change(purchase.item.id, changes)}
 								onToggle={() => setOpenId(openId === purchase.item.id ? null : purchase.item.id)}

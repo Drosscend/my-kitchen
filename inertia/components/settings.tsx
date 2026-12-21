@@ -1,8 +1,6 @@
 import { Link } from '@adonisjs/inertia/react';
 import { ChevronRightIcon } from 'lucide-react';
-import { type ComponentProps, type ReactNode } from 'react';
-import { Field, FieldError, FieldLabel } from '~/components/ui/field';
-import { Input } from '~/components/ui/input';
+import { type ReactNode } from 'react';
 
 /**
  * A titled block of a settings page, such as the account or a household,
@@ -61,24 +59,5 @@ export function SettingsLinkRow({ href, label, value }: { href: string; label: s
 			</div>
 			<ChevronRightIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
 		</Link>
-	);
-}
-
-/**
- * A labelled input of a settings form, with the error the server sent
- * back for it.
- */
-export function SettingsInput({
-	id,
-	label,
-	error,
-	...props
-}: ComponentProps<typeof Input> & { id: string; label: string; error?: string }) {
-	return (
-		<Field data-invalid={Boolean(error)}>
-			<FieldLabel htmlFor={id}>{label}</FieldLabel>
-			<Input id={id} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined} {...props} />
-			{error && <FieldError id={`${id}-error`}>{error}</FieldError>}
-		</Field>
 	);
 }

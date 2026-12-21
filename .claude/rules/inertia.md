@@ -13,6 +13,7 @@ paths:
 - Import a part of UI SDK directly only when `ui/` has no component for it, as the suggestions of a field do. Read `node_modules/@ui-sdk/react/docs/llms.txt` and the page of the component first.
 - A list or a menu renders in place, above the page: it inherits the styles of its parent and its events bubble there.
 - A page of the kitchen or of the settings goes in `Page`, and a settings page is made of the parts of `components/settings.tsx`.
+- A control with its label is a `FormField`, or a `TextField` for an input: it ties the label and the error to the control.
 - A dialog is a `DialogSheet`, docked to the bottom on phones; a confirmation without a form is a `ConfirmDeleteDialog`. A dialog with a form closes only once its submission succeeds.
 - A search box filters with `search` of `inertia/search.ts`.
 - Recipe steps and notes are edited with TipTap.
@@ -28,6 +29,8 @@ paths:
 - Navigate and submit with `Link`, `Form` and `useRouter` of `@adonisjs/inertia/react` and a route name. A URL text comes from `client.urlFor`, never from a string built by hand.
 - A link or a form on the content of a household carries the one of `useHousehold`.
 - Each form of a settings page has its own `errorBag`.
+- `onSuccess` also runs for a refusal flashed as `error`: check `page.flash.error` before emptying or closing a form.
+- An answer without navigation, such as a text to copy or the state of a cooking session, goes through `useHttp`, never `fetch`.
 
 ## Rendering on the server
 

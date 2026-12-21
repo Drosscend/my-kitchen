@@ -19,8 +19,9 @@ import { client } from '~/client';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { ConnectorGuide } from '~/components/connector_guide';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { TextField } from '~/components/form_field';
 import { Page, PageHeader } from '~/components/page';
-import { SettingsCard, SettingsInput, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
+import { SettingsCard, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { Switch } from '~/components/ui/switch';
@@ -98,8 +99,7 @@ function ProfileCard({ account }: { account: Data.Identity.AccountDetails }) {
 				{({ errors, processing }) => (
 					<>
 						<div className="min-w-0 flex-[1_1_13.75rem]">
-							<SettingsInput
-								id="name"
+							<TextField
 								name="name"
 								label="Prénom"
 								autoComplete="given-name"
@@ -181,8 +181,7 @@ function ConnectionCard({
 							{({ errors, processing }) => (
 								<>
 									<p className="rounded-lg bg-muted px-3.5 py-3 font-semibold break-all">{account.email}</p>
-									<SettingsInput
-										id="new-email"
+									<TextField
 										type="email"
 										name="email"
 										label="Nouvelle adresse e-mail"
@@ -191,8 +190,7 @@ function ConnectionCard({
 										error={errors.email}
 									/>
 									{account.hasPassword && (
-										<SettingsInput
-											id="email-password"
+										<TextField
 											type="password"
 											name="password"
 											label="Mot de passe actuel"
@@ -221,8 +219,7 @@ function ConnectionCard({
 							{({ errors, processing }) => (
 								<>
 									{account.hasPassword && (
-										<SettingsInput
-											id="current-password"
+										<TextField
 											type="password"
 											name="currentPassword"
 											label="Mot de passe actuel"
@@ -231,8 +228,7 @@ function ConnectionCard({
 											error={errors.currentPassword}
 										/>
 									)}
-									<SettingsInput
-										id="new-password"
+									<TextField
 										type="password"
 										name="password"
 										label="Nouveau mot de passe, 8 caractères ou plus"
@@ -240,8 +236,7 @@ function ConnectionCard({
 										required
 										error={errors.password}
 									/>
-									<SettingsInput
-										id="new-password-confirmation"
+									<TextField
 										type="password"
 										name="passwordConfirmation"
 										label="Confirmer le nouveau mot de passe"
@@ -568,8 +563,7 @@ function DeleteAccount({ account }: { account: Data.Identity.AccountDetails }) {
 								<>
 									<p className="text-muted-foreground">{consequence}</p>
 									{account.hasPassword ? (
-										<SettingsInput
-											id="delete-password"
+										<TextField
 											type="password"
 											name="password"
 											label="Mot de passe"
@@ -578,8 +572,7 @@ function DeleteAccount({ account }: { account: Data.Identity.AccountDetails }) {
 											error={errors.password}
 										/>
 									) : (
-										<SettingsInput
-											id="delete-email"
+										<TextField
 											type="email"
 											name="email"
 											label="Adresse e-mail du compte"

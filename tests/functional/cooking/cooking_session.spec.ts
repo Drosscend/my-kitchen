@@ -116,7 +116,7 @@ test.group('Cooking sessions', (group) => {
 		assertRedirectedTo(joined, `/cook/${code}`);
 		joined.assertFlashMessage('event', { name: 'cooking-join' });
 		assertRedirectedTo(unknown, '/cook/join');
-		unknown.assertFlashMessage('error', 'Session introuvable ou expirée');
+		unknown.assertFlashMessage('inputErrorsBag', { code: ['Session introuvable ou expirée'] });
 		expired.assertStatus(404);
 		expired.assertInertiaComponent('errors/not_found');
 	});

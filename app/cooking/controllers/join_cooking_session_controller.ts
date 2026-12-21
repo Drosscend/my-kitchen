@@ -23,7 +23,7 @@ export default class JoinCookingSessionController {
 		const cookingSession = await this.cookingSessions.execute(code);
 
 		if (!cookingSession) {
-			session.flash('error', cookingErrorMessages.session_not_found);
+			session.flashInputErrors({ code: cookingErrorMessages.session_not_found });
 
 			return response.redirect().toRoute('cooking.join');
 		}

@@ -18,7 +18,9 @@ export default class RegisterUserController {
 		const result = await this.registerUser.execute(request.only(['name', 'email', 'password', 'passwordConfirmation']));
 
 		if (!result.ok) {
-			session.flash('error', identityErrorMessages[result.error.type]);
+			session.flashInputErrors({
+				[result.error.type === 'invalid_first_name' ? 'name' : 'email']: identityErrorMessages[result.error.type],
+			});
 
 			return response.redirect().back();
 		}

@@ -124,6 +124,6 @@ test.group('Google sign-in', (group) => {
 
 		const response = await client.post('/login').form({ email: 'ada@example.com', password: TEST_PASSWORD });
 
-		response.assertFlashMessage('error', 'Identifiants incorrects');
+		response.assertFlashMessage('inputErrorsBag', { password: ['Identifiants incorrects'] });
 	});
 });

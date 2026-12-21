@@ -17,7 +17,13 @@ export default class UpdateShoppingItemController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', shoppingErrorMessages[result.error.type]);
+			if (result.error.type === 'incompatible_unit') {
+				session.flashInputErrors({ unit: shoppingErrorMessages[result.error.type] });
+			} else if (result.error.type === 'invalid_purchase_quantity') {
+				session.flashInputErrors({ quantity: shoppingErrorMessages[result.error.type] });
+			} else {
+				session.flash('error', shoppingErrorMessages[result.error.type]);
+			}
 		}
 
 		return response.redirect().toRoute('shopping.index', { household: params.household });
