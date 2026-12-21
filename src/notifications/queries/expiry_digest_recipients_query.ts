@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { sql } from 'kysely';
 import { UserIdentifier } from '#identity/domain/user_identifier';
+import { DEFAULT_NOTIFICATION_SETTINGS } from '#notifications/domain/notification_settings';
 import { TransactionManager } from '#shared/services/transaction_manager';
 
 export interface ExpiryDigestRecipient {
@@ -22,20 +22,21 @@ export class ExpiryDigestRecipientsQuery {
 			.currentDatabase()
 			.selectFrom('users')
 			.leftJoin('notification_settings', 'notification_settings.user_id', 'users.id')
-			.select(({ fn }) => [
+			.select(({ fn, val }) => [
 				'users.id',
 				'users.email',
-				fn.coalesce('notification_settings.expiry_mail', sql<boolean>`true`).as('expiry_mail'),
+				fn
+					.coalesce('notification_settings.expiry_mail', val(DEFAULT_NOTIFICATION_SETTINGS.expiryMail))
+					.as('expiry_mail'),
 			])
 			.where('users.email_verified_at', 'is not', null)
-			.where((eb) =>
-				eb.or([
-					eb('notification_settings.expiry_mail', 'is not', false),
-					eb.and([
-						eb('notification_settings.expiry_push', 'is not', false),
-						eb.exists(
-							eb
-								.selectFrom('push_subscriptions')
+			.where(({ and, exists, fn, or, selectFrom, val }) =>
+				or([
+					fn.coalesce('notification_settings.expiry_mail', val(DEFAULT_NOTIFICATION_SETTINGS.expiryMail)),
+					and([
+						fn.coalesce('notification_settings.expiry_push', val(DEFAULT_NOTIFICATION_SETTINGS.expiryPush)),
+						exists(
+							selectFrom('push_subscriptions')
 								.select('push_subscriptions.id')
 								.whereRef('push_subscriptions.user_id', '=', 'users.id'),
 						),

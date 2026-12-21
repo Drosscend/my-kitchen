@@ -132,10 +132,7 @@ test.group('SendExpiryDigests', (group) => {
 		await addIngredient(ada, { expiresOn: inDays(-1) });
 		await addIngredient(grace, { expiresOn: inDays(-1) });
 		const updateNotificationSettings = await app.container.make(UpdateNotificationSettings);
-		await updateNotificationSettings.execute({
-			userId: ada.getIdentifier(),
-			changes: { expiryMail: false },
-		});
+		await updateNotificationSettings.execute(ada, { expiryMail: false });
 
 		const counts = await sendDigests();
 		assert.deepEqual(counts, { sent: 0, failed: 0 });
@@ -162,10 +159,7 @@ test.group('SendExpiryDigests', (group) => {
 		await addIngredient(ada, { name: 'Yaourts', expiresOn: inDays(-1) });
 		await addPushDevice(ada, 'https://push.example/one');
 		const updateNotificationSettings = await app.container.make(UpdateNotificationSettings);
-		await updateNotificationSettings.execute({
-			userId: ada.getIdentifier(),
-			changes: { expiryMail: false },
-		});
+		await updateNotificationSettings.execute(ada, { expiryMail: false });
 
 		const counts = await sendDigests();
 		assert.deepEqual(counts, { sent: 1, failed: 0 });
@@ -183,6 +177,42 @@ test.group('SendExpiryDigests', (group) => {
 		);
 		const repeated = await sendDigests();
 		assert.deepEqual(repeated, { sent: 0, failed: 0 });
+	});
+
+	test('pushes a batch once while its mail fails, then mails it alone', async ({ assert, cleanup }) => {
+		const mailer = mail.fake();
+		const sender = fakePushSender();
+		const ada = await createUser('ada@example.com');
+		await addIngredient(ada, { name: 'Yaourts', expiresOn: inDays(-1) });
+		await addPushDevice(ada, 'https://push.example/one');
+		const send = mailer.send.bind(mailer);
+		cleanup(() => {
+			mailer.send = send;
+		});
+		mailer.send = () => Promise.reject(new Error('The relay is down'));
+
+		const failures = [await sendDigests(), await sendDigests()];
+		assert.deepEqual(failures, [
+			{ sent: 0, failed: 1 },
+			{ sent: 0, failed: 1 },
+		]);
+		assert.lengthOf(sender.sent, 1);
+
+		mailer.send = send;
+		await addIngredient(ada, { name: 'Crème fraîche', expiresOn: inDays(1) });
+		const recovered = await sendDigests();
+		const repeated = await sendDigests();
+
+		assert.deepEqual(recovered, { sent: 1, failed: 0 });
+		assert.deepEqual(repeated, { sent: 0, failed: 0 });
+		const message = await sentDigest(mailer);
+		message.assertHtmlIncludes('Yaourts');
+		message.assertHtmlIncludes('Crème fraîche');
+		mailer.mails.assertSentCount(ExpiryDigestMail, 1);
+		assert.deepEqual(
+			sender.sent.map((push) => push.message.title),
+			['Yaourts à surveiller', 'Crème fraîche à surveiller'],
+		);
 	});
 
 	test('groups the households a member follows in one digest', async ({ assert }) => {
@@ -217,12 +247,9 @@ test.group('SendExpiryDigests', (group) => {
 		const bob = await shareBobsHousehold(ada);
 		await addIngredient(ada, { name: 'Yaourts', expiresOn: inDays(-1) });
 		await addIngredient(bob, { name: 'Crème fraîche', expiresOn: inDays(1) });
+		const bobHouseholdId = await ownHousehold(bob);
 		const followHouseholdAlerts = await app.container.make(FollowHouseholdAlerts);
-		await followHouseholdAlerts.execute({
-			actor: ada,
-			householdId: await ownHousehold(bob),
-			isFollowed: false,
-		});
+		await followHouseholdAlerts.execute(ada, { householdId: bobHouseholdId.toString(), isFollowed: false });
 
 		await sendDigests();
 

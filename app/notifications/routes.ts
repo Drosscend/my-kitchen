@@ -1,6 +1,7 @@
 import router from '@adonisjs/core/services/router';
 import { HOUSEHOLD_ID_PATTERN } from '#households/domain/household_identifier';
 import { middleware } from '#start/kernel';
+import { testPushThrottle } from '#start/limiter';
 
 const UpdateNotificationSettingsController = () =>
 	import('#app/notifications/controllers/update_notification_settings_controller');
@@ -26,10 +27,13 @@ router
 		router
 			.delete('account/push-devices/:id', [RemovePushDeviceController, 'execute'])
 			.as('account.push_devices.destroy');
-		router.post('account/push-devices/:id/test', [SendTestPushController, 'execute']).as('account.push_devices.test');
+		router
+			.post('account/push-devices/:id/test', [SendTestPushController, 'execute'])
+			.as('account.push_devices.test')
+			.use(testPushThrottle);
 	})
 	.use([middleware.auth(), middleware.verified()]);
 
-router.post('notifications/unsubscribe/:token', [UnsubscribeController, 'execute']).as('notifications.unsubscribe');
+router.get('notifications/unsubscribe/:token', [UnsubscribeController, 'render']).as('notifications.unsubscribe.show');
 
-router.on('notifications/unsubscribe/:token').redirectToPath('/account#notifications');
+router.post('notifications/unsubscribe/:token', [UnsubscribeController, 'execute']).as('notifications.unsubscribe');

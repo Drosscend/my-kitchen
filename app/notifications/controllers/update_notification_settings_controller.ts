@@ -1,26 +1,18 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { UpdateNotificationSettings } from '#notifications/actions/update_notification_settings';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class UpdateNotificationSettingsController {
-	static readonly validator = vine.create({
-		expiryMail: vine.boolean().optional(),
-		expiryPush: vine.boolean().optional(),
-		securityPush: vine.boolean().optional(),
-		cookingPush: vine.boolean().optional(),
-		householdCookingPush: vine.boolean().optional(),
-	});
+	static readonly validator = UpdateNotificationSettings.validator;
 
 	constructor(private readonly updateNotificationSettings: UpdateNotificationSettings) {}
 
 	async execute({ request, response, auth, session }: HttpContext) {
-		const changes = await request.validateUsing(UpdateNotificationSettingsController.validator);
-		await this.updateNotificationSettings.execute({
-			userId: auth.getUserOrFail().getIdentifier(),
-			changes,
-		});
+		await this.updateNotificationSettings.execute(
+			auth.getUserOrFail(),
+			request.only(['expiryMail', 'expiryPush', 'securityPush', 'cookingPush', 'householdCookingPush']),
+		);
 
 		session.flash('success', 'Notifications mises à jour');
 

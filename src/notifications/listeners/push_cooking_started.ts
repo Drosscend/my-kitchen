@@ -22,7 +22,11 @@ export default class PushCookingStarted {
 					url: `/cook/${session.code}`,
 				},
 			}),
-			this.household.execute({ user, ...session }),
+			this.household.execute(user, {
+				householdId: session.householdId.toString(),
+				code: session.code,
+				recipeTitle: session.recipeTitle,
+			}),
 		]);
 	}
 }

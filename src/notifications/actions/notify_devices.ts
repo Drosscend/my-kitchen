@@ -40,7 +40,7 @@ export class NotifyDevices {
 			return 0;
 		}
 
-		const settings = await this.settings.execute(params.userId);
+		const settings = await this.settings.execute({ id: params.userId.toString() });
 
 		const isOn = {
 			expiry: settings.expiryPush,

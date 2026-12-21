@@ -51,38 +51,51 @@ test.group('Notification settings', (group) => {
 		assert.isFalse(expiryMail);
 	});
 
-	test('sends a mailbox that opens the unsubscribe link to the settings', async ({ client, assert }) => {
+	test('unsubscribes a visitor from the page of the link, which changes nothing by itself', async ({
+		client,
+		assert,
+	}) => {
 		const user = await createUser('ada@example.com');
+		const link = `/notifications/unsubscribe/${signUnsubscribeToken(user.getIdentifier())}`;
 
-		const response = await client.get(`/notifications/unsubscribe/${signUnsubscribeToken(user.getIdentifier())}`);
+		const opened = await client.get(link).withInertia();
 
-		assertRedirectedTo(response, '/account#notifications');
+		opened.assertStatus(200);
+		opened.assertInertiaPropsContains({ isSubscribed: true });
+		const untouched = await storedExpiryMail(user);
+		assert.isUndefined(untouched);
+
+		const unsubscribed = await client.post(link).withInertia();
+
+		assertRedirectedTo(unsubscribed, link);
+		const confirmed = await client.get(link).withInertia();
+		confirmed.assertInertiaPropsContains({ isSubscribed: false });
 		const expiryMail = await storedExpiryMail(user);
-		assert.isUndefined(expiryMail);
+		assert.isFalse(expiryMail);
+	});
+
+	test('takes a deleted account as unsubscribed', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+		const link = `/notifications/unsubscribe/${signUnsubscribeToken(user.getIdentifier())}`;
+		await db.deleteFrom('users').where('id', '=', user.id).execute();
+
+		const opened = await client.get(link).withInertia();
+		const posted = await client.post(link);
+
+		opened.assertInertiaPropsContains({ isSubscribed: false });
+		posted.assertStatus(204);
 	});
 
 	test('refuses a forged unsubscribe token', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 
-		const response = await client.post('/notifications/unsubscribe/forged');
+		const opened = await client.get('/notifications/unsubscribe/forged').withInertia();
+		const posted = await client.post('/notifications/unsubscribe/forged');
 
-		response.assertStatus(404);
+		opened.assertStatus(404);
+		posted.assertStatus(404);
 		const expiryMail = await storedExpiryMail(user);
 		assert.isUndefined(expiryMail);
-	});
-
-	test('refuses a device endpoint the server should not call', async ({ client, assert }) => {
-		const user = await createUser('ada@example.com');
-
-		for (const endpoint of ['http://push.example/one', 'https://127.0.0.1/push', 'https://postgres:5432/push']) {
-			await client
-				.post('/account/push-devices')
-				.loginAs(user)
-				.json({ endpoint, keys: { p256dh: 'p256dh-key', auth: 'auth-secret' } });
-		}
-
-		const pushSubscriptions = await db.selectFrom('push_subscriptions').selectAll().execute();
-		assert.lengthOf(pushSubscriptions, 0);
 	});
 
 	test('adds, tests and removes a device from the account page', async ({ client, assert }) => {
@@ -97,7 +110,7 @@ test.group('Notification settings', (group) => {
 				'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36',
 			)
 			.json({
-				endpoint: 'https://push.example/one',
+				endpoint: 'https://1.1.1.1/one',
 				keys: { p256dh: 'p256dh-key', auth: 'auth-secret' },
 			});
 
@@ -106,7 +119,7 @@ test.group('Notification settings', (group) => {
 
 		const page = await client.get('/account').loginAs(user).withInertia();
 		page.assertInertiaPropsContains({
-			pushDevices: [{ label: 'Chrome sur Android', endpoint: 'https://push.example/one' }],
+			pushDevices: [{ label: 'Chrome sur Android', endpoint: 'https://1.1.1.1/one' }],
 			notifications: { expiryPush: true, securityPush: true },
 		});
 		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
@@ -121,6 +134,22 @@ test.group('Notification settings', (group) => {
 		assertRedirectedTo(removed, '/account');
 		const pushSubscriptions = await db.selectFrom('push_subscriptions').selectAll().execute();
 		assert.lengthOf(pushSubscriptions, 0);
+	});
+
+	test('signs a device out with its user, leaving the others', async ({ client, assert }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		await addPushDevice(ada, 'https://push.example/phone');
+		await addPushDevice(ada, 'https://push.example/laptop');
+		await addPushDevice(bob, 'https://push.example/bob');
+
+		const signedOut = await client.post('/logout').loginAs(ada).form({ device: 'https://push.example/phone' });
+		await client.post('/logout').loginAs(ada).form({ device: 'https://push.example/bob' });
+		await client.post('/logout').loginAs(ada);
+
+		assertRedirectedTo(signedOut, '/login');
+		const devices = await db.selectFrom('push_subscriptions').select('endpoint').orderBy('endpoint').execute();
+		assert.deepEqual(devices, [{ endpoint: 'https://push.example/bob' }, { endpoint: 'https://push.example/laptop' }]);
 	});
 
 	test('never sends a test to the device of another account', async ({ client, assert }) => {

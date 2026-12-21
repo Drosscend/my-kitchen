@@ -65,6 +65,15 @@ export class PushSubscriptionRepository {
 		return Number(result.numDeletedRows) > 0;
 	}
 
+	async removeByEndpoint(userId: UserIdentifier, endpoint: string) {
+		await this.transactions
+			.currentDatabase()
+			.deleteFrom('push_subscriptions')
+			.where('user_id', '=', userId.toString())
+			.where('endpoint', '=', endpoint)
+			.execute();
+	}
+
 	async removeById(id: string) {
 		await this.transactions.currentDatabase().deleteFrom('push_subscriptions').where('id', '=', id).execute();
 	}

@@ -450,84 +450,6 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
-  'account.notifications.update': {
-    methods: ["PUT"]
-    pattern: '/account/notifications'
-    types: {
-      body: ExtractBody<InferInput<(typeof import('#app/notifications/controllers/update_notification_settings_controller').default)['validator']>>
-      paramsTuple: []
-      params: {}
-      query: ExtractQuery<InferInput<(typeof import('#app/notifications/controllers/update_notification_settings_controller').default)['validator']>>
-      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-    }
-  }
-  'account.notifications.households.update': {
-    methods: ["PUT"]
-    pattern: '/account/notifications/households/:household'
-    types: {
-      body: ExtractBody<InferInput<(typeof import('#app/notifications/controllers/follow_household_alerts_controller').default)['validator']>>
-      paramsTuple: [ParamValue]
-      params: { household: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#app/notifications/controllers/follow_household_alerts_controller').default)['validator']>>
-      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-    }
-  }
-  'account.push_devices.store': {
-    methods: ["POST"]
-    pattern: '/account/push-devices'
-    types: {
-      body: ExtractBody<InferInput<(typeof import('#app/notifications/controllers/add_push_device_controller').default)['validator']>>
-      paramsTuple: []
-      params: {}
-      query: ExtractQuery<InferInput<(typeof import('#app/notifications/controllers/add_push_device_controller').default)['validator']>>
-      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/add_push_device_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/add_push_device_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/add_push_device_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-    }
-  }
-  'account.push_devices.destroy': {
-    methods: ["DELETE"]
-    pattern: '/account/push-devices/:id'
-    types: {
-      body: {}
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/remove_push_device_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/remove_push_device_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/remove_push_device_controller').default['execute']>>>
-    }
-  }
-  'account.push_devices.test': {
-    methods: ["POST"]
-    pattern: '/account/push-devices/:id/test'
-    types: {
-      body: {}
-      paramsTuple: [ParamValue]
-      params: { id: ParamValue }
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/send_test_push_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/send_test_push_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/send_test_push_controller').default['execute']>>>
-    }
-  }
-  'notifications.unsubscribe': {
-    methods: ["POST"]
-    pattern: '/notifications/unsubscribe/:token'
-    types: {
-      body: {}
-      paramsTuple: [ParamValue]
-      params: { token: ParamValue }
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['execute']>>>
-    }
-  }
   'oauth.authorization.show': {
     methods: ["GET","HEAD"]
     pattern: '/oauth/interaction/:uid'
@@ -740,13 +662,13 @@ export interface Registry {
     methods: ["POST"]
     pattern: '/logout'
     types: {
-      body: {}
+      body: ExtractBody<InferInput<(typeof import('#app/identity/controllers/logout_controller').default)['validator']>>
       paramsTuple: []
       params: {}
-      query: {}
+      query: ExtractQuery<InferInput<(typeof import('#app/identity/controllers/logout_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'account.show': {
@@ -1085,6 +1007,97 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/cooking/controllers/update_cooking_session_state_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/cooking/controllers/update_cooking_session_state_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/cooking/controllers/update_cooking_session_state_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'account.notifications.update': {
+    methods: ["PUT"]
+    pattern: '/account/notifications'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/notifications/controllers/update_notification_settings_controller').default)['validator']>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#app/notifications/controllers/update_notification_settings_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'account.notifications.households.update': {
+    methods: ["PUT"]
+    pattern: '/account/notifications/households/:household'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/notifications/controllers/follow_household_alerts_controller').default)['validator']>>
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/notifications/controllers/follow_household_alerts_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'account.push_devices.store': {
+    methods: ["POST"]
+    pattern: '/account/push-devices'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/notifications/controllers/add_push_device_controller').default)['validator']>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#app/notifications/controllers/add_push_device_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/add_push_device_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/add_push_device_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/add_push_device_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'account.push_devices.destroy': {
+    methods: ["DELETE"]
+    pattern: '/account/push-devices/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/remove_push_device_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/remove_push_device_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/remove_push_device_controller').default['execute']>>>
+    }
+  }
+  'account.push_devices.test': {
+    methods: ["POST"]
+    pattern: '/account/push-devices/:id/test'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/send_test_push_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/send_test_push_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/send_test_push_controller').default['execute']>>>
+    }
+  }
+  'notifications.unsubscribe.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/notifications/unsubscribe/:token'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { token: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['render']>>>
+    }
+  }
+  'notifications.unsubscribe': {
+    methods: ["POST"]
+    pattern: '/notifications/unsubscribe/:token'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { token: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['execute']>>>
     }
   }
   'mcp': {

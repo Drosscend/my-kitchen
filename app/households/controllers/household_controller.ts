@@ -25,7 +25,7 @@ export default class HouseholdController {
 		const [household, warnings, alerts] = await Promise.all([
 			this.householdDetails.execute(user, householdId),
 			this.expiryWarnings.execute(user, householdId),
-			this.householdAlerts.execute(user.getIdentifier()),
+			this.householdAlerts.execute(user),
 		]);
 
 		if (!household || !warnings) {

@@ -360,18 +360,19 @@ function NotificationSwitch({
 }
 
 function NotificationsCard({
+	push,
 	notifications,
 	pushDevices,
 	vapidPublicKey,
 	isSharingKitchen,
 }: {
+	push: ReturnType<typeof usePushSubscription>;
 	notifications: Data.Notifications.NotificationSettings;
 	pushDevices: Data.Notifications.PushDevice[];
 	vapidPublicKey: string | null;
 	isSharingKitchen: boolean;
 }) {
 	const router = useRouter();
-	const push = usePushSubscription();
 	const hasDevice = pushDevices.length > 0;
 	const isThisDeviceAdded = pushDevices.some((device) => device.endpoint === push.endpoint);
 
@@ -614,6 +615,7 @@ export default function ShowAccount({
 	canSignInWithGoogle,
 }: PageProps) {
 	const { household, invitations = [] } = usePage().props;
+	const push = usePushSubscription();
 	const isSharingKitchen = householdAlerts.some(({ isShared }) => isShared);
 
 	return (
@@ -624,6 +626,7 @@ export default function ShowAccount({
 					title="Compte"
 					actions={
 						<Form route="session.destroy">
+							{push.endpoint && <input type="hidden" name="device" value={push.endpoint} />}
 							<Button type="submit" variant="outline" size="lg">
 								<LogOutIcon data-icon="inline-start" />
 								Se déconnecter
@@ -647,6 +650,7 @@ export default function ShowAccount({
 						</div>
 						<SettingsSection id="notifications" title="Notifications">
 							<NotificationsCard
+								push={push}
 								notifications={notifications}
 								pushDevices={pushDevices}
 								vapidPublicKey={vapidPublicKey}

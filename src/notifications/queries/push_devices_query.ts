@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { isMobileDevice } from '#notifications/domain/device_label';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
+import type { User } from '#identity/domain/user';
 
 export interface PushDevice {
 	id: string;
@@ -18,12 +18,12 @@ export interface PushDevice {
 export class PushDevicesQuery {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	async execute(userId: UserIdentifier): Promise<PushDevice[]> {
+	async execute(actor: User): Promise<PushDevice[]> {
 		const records = await this.transactions
 			.currentDatabase()
 			.selectFrom('push_subscriptions')
 			.select(['id', 'label', 'endpoint', 'created_at'])
-			.where('user_id', '=', userId.toString())
+			.where('user_id', '=', actor.id)
 			.orderBy('created_at', 'desc')
 			.execute();
 

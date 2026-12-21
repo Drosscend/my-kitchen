@@ -8,22 +8,29 @@ export class ExpiryNoticeRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * The status and date last mailed for each batch of the user.
+	 * The status and date last told for each batch of the user, and whether
+	 * its mail is still to send.
 	 */
 	async findForUser(userId: UserIdentifier) {
 		const records = await this.transactions
 			.currentDatabase()
 			.selectFrom('expiry_notices')
-			.select(['batch_id', 'status', 'expires_on'])
+			.select(['batch_id', 'status', 'expires_on', 'is_mail_pending'])
 			.where('user_id', '=', userId.toString())
 			.execute();
 
 		return new Map(
-			records.map((record) => [record.batch_id, noticeKey({ status: record.status, expiresOn: record.expires_on })]),
+			records.map((record) => [
+				record.batch_id,
+				{
+					key: noticeKey({ status: record.status, expiresOn: record.expires_on }),
+					isMailPending: record.is_mail_pending,
+				},
+			]),
 		);
 	}
 
-	async record(userId: UserIdentifier, alerts: ExpiryAlert[], notifiedAt: Date) {
+	async record(userId: UserIdentifier, alerts: ExpiryAlert[], { isMailPending }: { isMailPending: boolean }) {
 		await this.transactions
 			.currentDatabase()
 			.insertInto('expiry_notices')
@@ -33,13 +40,15 @@ export class ExpiryNoticeRepository {
 					user_id: userId.toString(),
 					status: alert.status,
 					expires_on: alert.expiresOn,
-					notified_at: notifiedAt,
+					is_mail_pending: isMailPending,
+					notified_at: new Date(),
 				})),
 			)
 			.onConflict((conflict) =>
 				conflict.columns(['user_id', 'batch_id']).doUpdateSet((eb) => ({
 					status: eb.ref('excluded.status'),
 					expires_on: eb.ref('excluded.expires_on'),
+					is_mail_pending: eb.ref('excluded.is_mail_pending'),
 					notified_at: eb.ref('excluded.notified_at'),
 				})),
 			)

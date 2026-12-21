@@ -47,6 +47,7 @@ export interface EmailVerificationTokens {
 export interface ExpiryNotices {
   batch_id: string;
   expires_on: string;
+  is_mail_pending: Generated<boolean>;
   notified_at: Generated<Timestamp>;
   status: string;
   user_id: string;

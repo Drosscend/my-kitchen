@@ -1,39 +1,26 @@
 import { inject } from '@adonisjs/core';
+import { DEFAULT_NOTIFICATION_SETTINGS, type NotificationSettings } from '#notifications/domain/notification_settings';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
-
-/**
- * Push settings only apply once the user added a device.
- */
-export interface NotificationSettings {
-	expiryMail: boolean;
-	expiryPush: boolean;
-	securityPush: boolean;
-	cookingPush: boolean;
-	/**
-	 * The recipes the other members of a household start, off by default.
-	 */
-	householdCookingPush: boolean;
-}
+import type { User } from '#identity/domain/user';
 
 @inject()
 export class NotificationSettingsQuery {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	async execute(userId: UserIdentifier): Promise<NotificationSettings> {
-		const record = await this.transactions
+	async execute(actor: Pick<User, 'id'>): Promise<NotificationSettings> {
+		const settings = await this.transactions
 			.currentDatabase()
 			.selectFrom('notification_settings')
-			.select(['expiry_mail', 'expiry_push', 'security_push', 'cooking_push', 'household_cooking_push'])
-			.where('user_id', '=', userId.toString())
+			.select([
+				'expiry_mail as expiryMail',
+				'expiry_push as expiryPush',
+				'security_push as securityPush',
+				'cooking_push as cookingPush',
+				'household_cooking_push as householdCookingPush',
+			])
+			.where('user_id', '=', actor.id)
 			.executeTakeFirst();
 
-		return {
-			expiryMail: record?.expiry_mail ?? true,
-			expiryPush: record?.expiry_push ?? true,
-			securityPush: record?.security_push ?? true,
-			cookingPush: record?.cooking_push ?? true,
-			householdCookingPush: record?.household_cooking_push ?? false,
-		};
+		return settings ?? DEFAULT_NOTIFICATION_SETTINGS;
 	}
 }

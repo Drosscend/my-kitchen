@@ -30,9 +30,9 @@ export default class AccountController {
 		const [account, connections, notifications, devices, alerts] = await Promise.all([
 			this.accountDetails.execute(user),
 			this.oauthConnections.execute(user),
-			this.notificationSettings.execute(user.getIdentifier()),
-			this.pushDevices.execute(user.getIdentifier()),
-			this.householdAlerts.execute(user.getIdentifier()),
+			this.notificationSettings.execute(user),
+			this.pushDevices.execute(user),
+			this.householdAlerts.execute(user),
 		]);
 
 		return inertia.render('account/show', {

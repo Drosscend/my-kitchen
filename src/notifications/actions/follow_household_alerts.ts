@@ -1,40 +1,53 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { HouseholdLock } from '#households/services/household_lock';
 import { MutedHouseholdRepository } from '#notifications/repositories/muted_household_repository';
+import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface FollowHouseholdAlertsParams {
-	actor: User;
-	householdId: HouseholdIdentifier;
-	isFollowed: boolean;
-}
-
-export type FollowHouseholdAlertsResult = Result<void, HouseholdNotFoundError>;
+type FollowHouseholdAlertsResult = Result<void, HouseholdNotFoundError>;
 
 /**
- * Turns on or off the expiry alerts of one household of the user.
+ * Turns on or off the alerts of one household of the user.
  */
 @inject()
 export class FollowHouseholdAlerts {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		isFollowed: vine.boolean(),
+	});
+
 	constructor(
+		private readonly household: HouseholdLock,
 		private readonly roles: HouseholdRoleQuery,
 		private readonly muted: MutedHouseholdRepository,
+		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: FollowHouseholdAlertsParams): Promise<FollowHouseholdAlertsResult> {
-		const role = await this.roles.execute(params.actor, params.householdId);
+	async execute(
+		actor: User,
+		input: InferInput<typeof FollowHouseholdAlerts.validator>,
+	): Promise<FollowHouseholdAlertsResult> {
+		const { householdId, isFollowed } = await FollowHouseholdAlerts.validator.validate(input);
 
-		if (!role) {
-			return err({ type: 'household_not_found' });
-		}
+		return this.transactions.run(async (): Promise<FollowHouseholdAlertsResult> => {
+			await this.household.acquire(householdId);
+			const role = await this.roles.execute(actor, householdId);
 
-		await (params.isFollowed
-			? this.muted.unmute(params.actor.getIdentifier(), params.householdId)
-			: this.muted.mute(params.actor.getIdentifier(), params.householdId));
+			if (!role) {
+				return err({ type: 'household_not_found' });
+			}
 
-		return ok(undefined);
+			await (isFollowed
+				? this.muted.unmute(actor.getIdentifier(), householdId)
+				: this.muted.mute(actor.getIdentifier(), householdId));
+
+			return ok(undefined);
+		});
 	}
 }

@@ -12,4 +12,4 @@ Pages and the MCP server reach the same Actions and Queries. As long as only the
 
 Joining the members in each query was the other way to check. It saves one read by primary key per operation, but has to be repeated in every statement, several for one screen, and answers a stranger with an empty pantry that looks like a real one. The shared check is one line, the same in an Action and in a Query. The `household` middleware keeps its own check, which chooses the household of the page and answers a stranger with a 404 before any work.
 
-`identity`, `households`, `inventory`, `recipes` and `cooking` are written this way. `notifications` still trusts what its door hands it.
+Every capability is written this way. `NotifyDevices`, which only the listeners and the morning digest call, takes the person to tell instead of an actor.
