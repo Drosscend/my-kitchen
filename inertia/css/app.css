@@ -73,7 +73,7 @@
 	--warning: #e0a82e;
 	--warning-foreground: #6a4700;
 	--border: #e0d7c5;
-	--input: #cbbfa8;
+	--input: #8f8268;
 	--ring: #2a4290;
 	--radius: 0.625rem;
 
@@ -131,7 +131,7 @@
 	}
 
 	[data-swatch='neutral'] {
-		--swatch: var(--color-input);
+		--swatch: #cbbfa8;
 	}
 
 	.tiptap p.is-editor-empty:first-child::before {
