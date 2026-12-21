@@ -30,10 +30,7 @@ export default function Recipes({ recipes, ongoingSessions }: PageProps) {
 					actions={
 						<>
 							<UnitConverter />
-							<Button
-								nativeButton={false}
-								render={<Link route="recipes.create" routeParams={{ household: household.id }} />}
-							>
+							<Button render={<Link route="recipes.create" routeParams={{ household: household.id }} />}>
 								<PlusIcon data-icon="inline-start" />
 								Créer
 							</Button>

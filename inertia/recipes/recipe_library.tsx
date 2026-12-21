@@ -82,10 +82,7 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 					<EmptyTitle>Aucune recette</EmptyTitle>
 				</EmptyHeader>
 				<EmptyContent>
-					<Button
-						nativeButton={false}
-						render={<Link route="recipes.create" routeParams={{ household: household.id }} />}
-					>
+					<Button render={<Link route="recipes.create" routeParams={{ household: household.id }} />}>
 						<PlusIcon data-icon="inline-start" />
 						Créer une recette
 					</Button>

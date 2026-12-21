@@ -31,7 +31,6 @@ function Starter({ icon: Icon, swatch, title, text, link, onClick }: StarterProp
 		<li className="py-1">
 			<Button
 				variant="ghost"
-				nativeButton={!link}
 				render={link}
 				onClick={onClick}
 				className="h-auto w-full gap-3.5 py-2.5 text-left whitespace-normal"

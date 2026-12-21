@@ -37,7 +37,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 					min={0}
 					step="any"
 					aria-label={`Quantité du lot, en ${ingredient.unitLabel}`}
-					defaultValue={batch.quantity}
+					defaultValue={String(batch.quantity)}
 					onKeyDown={commitOnEnter}
 					onBlur={(event) => {
 						const quantity = Number(event.target.value);
@@ -201,7 +201,7 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 							type="number"
 							min={0}
 							step="any"
-							defaultValue={ingredient.lowStockThreshold}
+							defaultValue={String(ingredient.lowStockThreshold)}
 							onKeyDown={commitOnEnter}
 							onBlur={(event) => {
 								const lowStockThreshold = Number(event.target.value);

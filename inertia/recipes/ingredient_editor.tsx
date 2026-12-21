@@ -131,7 +131,7 @@ function IngredientDialog({ ingredient, first, last, onUpdate, onMove, onRemove,
 							min={0}
 							step="any"
 							inputMode="decimal"
-							defaultValue={ingredient.amount ?? ''}
+							defaultValue={ingredient.amount?.toString() ?? ''}
 							onChange={(event) => {
 								const amount = event.target.value === '' ? null : Number(event.target.value);
 

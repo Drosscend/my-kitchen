@@ -22,7 +22,7 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 						Ce lien d'invitation n'est plus valable : il a expiré ou a été annulé. Demande un nouveau lien à la personne
 						qui t'a invité.
 					</p>
-					<Button nativeButton={false} size="lg" className="mt-6 w-full" render={<Link route="home" />}>
+					<Button size="lg" className="mt-6 w-full" render={<Link route="home" />}>
 						Retour à l'accueil
 					</Button>
 				</AuthShell>
@@ -45,10 +45,10 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 				<div className="mt-6 flex flex-col gap-3">
 					{status === 'guest' && (
 						<>
-							<Button nativeButton={false} size="lg" render={<Link route="new_account.create" />}>
+							<Button size="lg" render={<Link route="new_account.create" />}>
 								Créer un compte
 							</Button>
-							<Button nativeButton={false} variant="outline" size="lg" render={<Link route="session.create" />}>
+							<Button variant="outline" size="lg" render={<Link route="session.create" />}>
 								J'ai déjà un compte
 							</Button>
 						</>
@@ -59,7 +59,7 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 							<p className="text-sm text-muted-foreground">
 								Confirme d'abord ton adresse e-mail avec le lien reçu à l'inscription, puis reviens ici.
 							</p>
-							<Button nativeButton={false} size="lg" render={<Link route="verification.notice" />}>
+							<Button size="lg" render={<Link route="verification.notice" />}>
 								Confirmer mon adresse
 							</Button>
 						</>
@@ -69,7 +69,6 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 						<>
 							<p className="text-sm text-muted-foreground">Tu fais déjà partie de ce foyer.</p>
 							<Button
-								nativeButton={false}
 								size="lg"
 								render={<Link route="inventory.index" routeParams={{ household: invitation.householdId }} />}
 							>
@@ -87,7 +86,7 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 									</Button>
 								)}
 							</Form>
-							<Button nativeButton={false} variant="outline" size="lg" render={<Link route="home" />}>
+							<Button variant="outline" size="lg" render={<Link route="home" />}>
 								Plus tard
 							</Button>
 						</>

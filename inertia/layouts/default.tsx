@@ -153,16 +153,10 @@ export default function Layout({ children }: { children: ReactElement }) {
 						</nav>
 					) : (
 						<div className="flex items-center gap-2">
-							<Button
-								variant="ghost"
-								nativeButton={false}
-								className="max-sm:hidden"
-								render={<Link route="session.create" />}
-							>
+							<Button variant="ghost" className="max-sm:hidden" render={<Link route="session.create" />}>
 								Se connecter
 							</Button>
 							<Button
-								nativeButton={false}
 								render={<Link route="new_account.create" />}
 								onClick={() => trackEvent('signup-click', { location: 'header' })}
 							>

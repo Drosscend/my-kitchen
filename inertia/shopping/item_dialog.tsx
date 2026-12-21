@@ -55,7 +55,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 								inputMode="decimal"
 								min={0}
 								step="any"
-								defaultValue={item.quantity}
+								defaultValue={String(item.quantity)}
 								required
 								aria-invalid={Boolean(errors.quantity)}
 								className="tabular-nums"
