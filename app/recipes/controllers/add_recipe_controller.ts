@@ -1,23 +1,22 @@
 import { inject } from '@adonisjs/core';
-import { invalidRecipeMessage } from '#app/recipes/error_messages';
-import { recipeValidator } from '#app/recipes/validators';
+import { recipeRefusal } from '#app/recipes/error_messages';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class AddRecipeController {
+	static readonly validator = AddRecipe.validator;
+
 	constructor(private readonly addRecipe: AddRecipe) {}
 
-	async execute({ request, response, session, householdId, params }: HttpContext) {
-		const content = await request.validateUsing(recipeValidator);
-
-		const result = await this.addRecipe.execute({
-			householdId,
-			content,
+	async execute({ request, response, session, auth, householdId, params }: HttpContext) {
+		const result = await this.addRecipe.execute(auth.getUserOrFail(), {
+			...request.only(['recipe']),
+			householdId: householdId.toString(),
 		});
 
 		if (!result.ok) {
-			session.flash('error', invalidRecipeMessage(result.error));
+			session.flash('error', recipeRefusal(result.error));
 
 			return response.redirect().back();
 		}

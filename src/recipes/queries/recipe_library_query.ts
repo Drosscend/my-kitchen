@@ -1,6 +1,8 @@
 import { inject } from '@adonisjs/core';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { User } from '#identity/domain/user';
 
 /**
  * `timerSeconds` adds up the step timers: cooking and resting, not the
@@ -18,11 +20,23 @@ export interface RecipeSummary {
 	updatedAt: Date;
 }
 
+/**
+ * The recipes of a household, the latest first. Null for a stranger.
+ */
 @inject()
 export class RecipeLibraryQuery {
-	constructor(private readonly transactions: TransactionManager) {}
+	constructor(
+		private readonly roles: HouseholdRoleQuery,
+		private readonly transactions: TransactionManager,
+	) {}
 
-	async execute(householdId: HouseholdIdentifier): Promise<RecipeSummary[]> {
+	async execute(actor: User, householdId: HouseholdIdentifier): Promise<RecipeSummary[] | null> {
+		const role = await this.roles.execute(actor, householdId);
+
+		if (!role) {
+			return null;
+		}
+
 		const records = await this.transactions
 			.currentDatabase()
 			.selectFrom('recipes')

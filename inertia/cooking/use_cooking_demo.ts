@@ -1,7 +1,15 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { client } from '~/client';
-import { computeTimers, hasRunningTimer, resetTimer, startTimer, stopTimer } from '~/cooking/timers';
+import {
+	computeTimers,
+	hasRunningTimer,
+	resetTimer,
+	startTimer,
+	stopTimer,
+	withTimerChange,
+	type TimerChange,
+} from '~/cooking/timers';
 import { type CookingSessionPayload } from '~/cooking/types';
 
 type DemoState = Pick<CookingSessionPayload['state'], 'currentStepIndex' | 'activeTimers'> & {
@@ -72,6 +80,10 @@ export function useCookingDemo(
 		channel.current?.postMessage({ type: 'state', state: next });
 	}
 
+	function changeTimer(change: TimerChange) {
+		update({ activeTimers: withTimerChange(latest.current.activeTimers, change) });
+	}
+
 	async function share() {
 		const { currentStepIndex, activeTimers } = latest.current;
 
@@ -103,9 +115,9 @@ export function useCookingDemo(
 		nextStep: () => goToStep(state.currentStepIndex + 1),
 		goToStep,
 		startTimer: (id: string, duration: number) =>
-			update({ activeTimers: startTimer(latest.current.activeTimers, id, duration, Date.now()) }),
-		stopTimer: (id: string) => update({ activeTimers: stopTimer(latest.current.activeTimers, id, Date.now()) }),
-		resetTimer: (id: string) => update({ activeTimers: resetTimer(latest.current.activeTimers, id) }),
+			changeTimer(startTimer(latest.current.activeTimers, id, duration, Date.now())),
+		stopTimer: (id: string) => changeTimer(stopTimer(latest.current.activeTimers, id, Date.now())),
+		resetTimer: (id: string) => changeTimer(resetTimer(id)),
 		restart: () => update({ currentStepIndex: -1, activeTimers: {} }),
 		share,
 	};

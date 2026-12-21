@@ -8,6 +8,136 @@ import type { routes } from './index.ts'
 export type ParamValue = string | number | bigint | boolean
 
 export interface Registry {
+  'home': {
+    methods: ["GET","HEAD"]
+    pattern: '/'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/home_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/home_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/home_controller').default['render']>>>
+    }
+  }
+  'features.recipes': {
+    methods: ["GET","HEAD"]
+    pattern: '/recipe-app'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/recipe_app_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/recipe_app_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/recipe_app_controller').default['render']>>>
+    }
+  }
+  'features.expiry': {
+    methods: ["GET","HEAD"]
+    pattern: '/expiry-dates'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
+    }
+  }
+  'features.shopping': {
+    methods: ["GET","HEAD"]
+    pattern: '/shopping-list'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
+    }
+  }
+  'features.assistant': {
+    methods: ["GET","HEAD"]
+    pattern: '/ai-assistant'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/ai_assistant_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/ai_assistant_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/ai_assistant_controller').default['render']>>>
+    }
+  }
+  'up': {
+    methods: ["GET","HEAD"]
+    pattern: '/up'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/liveness_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/liveness_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/liveness_controller').default['execute']>>>
+    }
+  }
+  'health': {
+    methods: ["GET","HEAD"]
+    pattern: '/health'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/health_checks_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/health_checks_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/health_checks_controller').default['execute']>>>
+    }
+  }
+  'legal.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/legal'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/legal_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/legal_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/legal_controller').default['render']>>>
+    }
+  }
+  'robots': {
+    methods: ["GET","HEAD"]
+    pattern: '/robots.txt'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/robots_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/robots_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/robots_controller').default['execute']>>>
+    }
+  }
+  'sitemap': {
+    methods: ["GET","HEAD"]
+    pattern: '/sitemap.xml'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/sitemap_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/sitemap_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/sitemap_controller').default['execute']>>>
+    }
+  }
   'inventory.index': {
     methods: ["GET","HEAD"]
     pattern: '/households/:household/inventory'
@@ -155,13 +285,13 @@ export interface Registry {
     methods: ["POST"]
     pattern: '/households/:household/shopping'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/add_shopping_item_controller').default)['validator']>>
+      body: {}
       paramsTuple: [ParamValue]
       params: { household: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/add_shopping_item_controller').default)['validator']>>
+      query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_shopping_item_controller').default['execute']>>>
     }
   }
   'shopping.purchases.store': {
@@ -246,10 +376,10 @@ export interface Registry {
     methods: ["POST"]
     pattern: '/households/:household/recipes'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#app/recipes/validators').recipeValidator)>>
+      body: ExtractBody<InferInput<(typeof import('#app/recipes/controllers/add_recipe_controller').default)['validator']>>
       paramsTuple: [ParamValue]
       params: { household: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#app/recipes/validators').recipeValidator)>>
+      query: ExtractQuery<InferInput<(typeof import('#app/recipes/controllers/add_recipe_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -285,10 +415,10 @@ export interface Registry {
     methods: ["PUT"]
     pattern: '/households/:household/recipes/:id'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#app/recipes/validators').recipeValidator)>>
+      body: ExtractBody<InferInput<(typeof import('#app/recipes/controllers/update_recipe_controller').default)['validator']>>
       paramsTuple: [ParamValue, ParamValue]
       params: { household: ParamValue; id: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#app/recipes/validators').recipeValidator)>>
+      query: ExtractQuery<InferInput<(typeof import('#app/recipes/controllers/update_recipe_controller').default)['validator']>>
       response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/update_recipe_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/update_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/update_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
@@ -398,45 +528,6 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/unsubscribe_controller').default['execute']>>>
     }
   }
-  'mcp': {
-    methods: ["POST","GET","DELETE"]
-    pattern: '/mcp'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/mcp/controllers/mcp_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/mcp/controllers/mcp_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/mcp/controllers/mcp_controller').default['execute']>>>
-    }
-  }
-  'mcp.protected_resource': {
-    methods: ["GET","HEAD"]
-    pattern: '/.well-known/oauth-protected-resource/mcp'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
-    }
-  }
-  'mcp.protected_resource.root': {
-    methods: ["GET","HEAD"]
-    pattern: '/.well-known/oauth-protected-resource'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
-    }
-  }
   'oauth.authorization.show': {
     methods: ["GET","HEAD"]
     pattern: '/oauth/interaction/:uid'
@@ -474,136 +565,6 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/oauth/controllers/deny_client_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/oauth/controllers/deny_client_controller').default['execute']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/oauth/controllers/deny_client_controller').default['execute']>>>
-    }
-  }
-  'home': {
-    methods: ["GET","HEAD"]
-    pattern: '/'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/home_controller').default['render']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/home_controller').default['render']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/home_controller').default['render']>>>
-    }
-  }
-  'features.recipes': {
-    methods: ["GET","HEAD"]
-    pattern: '/recipe-app'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/recipe_app_controller').default['render']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/recipe_app_controller').default['render']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/recipe_app_controller').default['render']>>>
-    }
-  }
-  'features.expiry': {
-    methods: ["GET","HEAD"]
-    pattern: '/expiry-dates'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/expiry_dates_controller').default['render']>>>
-    }
-  }
-  'features.shopping': {
-    methods: ["GET","HEAD"]
-    pattern: '/shopping-list'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
-    }
-  }
-  'features.assistant': {
-    methods: ["GET","HEAD"]
-    pattern: '/ai-assistant'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/ai_assistant_controller').default['render']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/ai_assistant_controller').default['render']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/ai_assistant_controller').default['render']>>>
-    }
-  }
-  'up': {
-    methods: ["GET","HEAD"]
-    pattern: '/up'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/liveness_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/liveness_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/liveness_controller').default['execute']>>>
-    }
-  }
-  'health': {
-    methods: ["GET","HEAD"]
-    pattern: '/health'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/health_checks_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/health_checks_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/health_checks_controller').default['execute']>>>
-    }
-  }
-  'legal.show': {
-    methods: ["GET","HEAD"]
-    pattern: '/legal'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/legal_controller').default['render']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/legal_controller').default['render']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/legal_controller').default['render']>>>
-    }
-  }
-  'robots': {
-    methods: ["GET","HEAD"]
-    pattern: '/robots.txt'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/robots_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/robots_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/robots_controller').default['execute']>>>
-    }
-  }
-  'sitemap': {
-    methods: ["GET","HEAD"]
-    pattern: '/sitemap.xml'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/sitemap_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/sitemap_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/sitemap_controller').default['execute']>>>
     }
   }
   'new_account.create': {
@@ -1124,6 +1085,45 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/cooking/controllers/update_cooking_session_state_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/cooking/controllers/update_cooking_session_state_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/cooking/controllers/update_cooking_session_state_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'mcp': {
+    methods: ["POST","GET","DELETE"]
+    pattern: '/mcp'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/mcp/controllers/mcp_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/mcp/controllers/mcp_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/mcp/controllers/mcp_controller').default['execute']>>>
+    }
+  }
+  'mcp.protected_resource': {
+    methods: ["GET","HEAD"]
+    pattern: '/.well-known/oauth-protected-resource/mcp'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
+    }
+  }
+  'mcp.protected_resource.root': {
+    methods: ["GET","HEAD"]
+    pattern: '/.well-known/oauth-protected-resource'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/mcp/controllers/protected_resource_controller').default['execute']>>>
     }
   }
 }

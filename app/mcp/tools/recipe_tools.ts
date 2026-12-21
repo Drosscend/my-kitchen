@@ -1,86 +1,76 @@
 import app from '@adonisjs/core/services/app';
-import { z } from 'zod';
-import { householdField } from '#app/mcp/tools/household_tools';
+import vine from '@vinejs/vine';
+import { operationInput, toolSchema, type McpToolbox } from '#app/mcp/toolbox';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { DeleteRecipe } from '#recipes/actions/delete_recipe';
 import { UpdateRecipe } from '#recipes/actions/update_recipe';
+import {
+	recipeIngredientSchema,
+	recipeSchema,
+	recipeStepSchema,
+	type RecipeInput,
+} from '#recipes/domain/recipe_schema';
 import { RecipeLibraryQuery } from '#recipes/queries/recipe_library_query';
 import { RecipeQuery } from '#recipes/queries/recipe_query';
-import type { McpToolbox } from '#app/mcp/toolbox';
-import type { Recipe, RecipeContentInput } from '#recipes/domain/recipe';
+import type { Recipe } from '#recipes/domain/recipe';
 import type { RecipeView } from '#recipes/queries/recipe_query';
+import type { Infer } from '@vinejs/vine/types';
+
+const { ref: ingredientRef, ...ingredientFields } = recipeIngredientSchema.getProperties();
+const { ref: stepRef, ...stepFields } = recipeStepSchema.getProperties();
 
 /**
- * The document assistants send: `id` is the ref a step mentions as
- * "{id}", "{timer}" stands for the step's own timer.
+ * The document assistants send, under the rules of the recipe: `id` is the
+ * ref a step mentions as "{id}", "{timer}" stands for the step's own timer.
  */
-const recipeDocument = z.object({
-	title: z.string().min(1).max(200),
-	description: z.string().optional(),
-	baseServings: z.number().int().positive().optional().describe('Portions de base, 4 par défaut'),
-	ingredients: z.array(
-		z.object({
-			id: z.string().min(1).max(100).describe('Clé courte mentionnée dans les étapes comme {id}'),
-			name: z.string().min(1).max(200),
-			amount: z.number().min(0).optional(),
-			unit: z.string().max(50).optional(),
-		}),
-	),
-	steps: z.array(
-		z.object({
-			id: z.string().min(1).max(100),
-			title: z.string().max(200).optional(),
-			content: z.string().min(1).describe('Texte de l’étape, avec {id} pour un ingrédient et {timer} pour son chrono'),
-			timerSeconds: z.number().int().positive().optional(),
-		}),
-	),
-	notes: z.string().optional().describe('Notes libres, **gras** autorisé'),
+const recipeDocument = vine.object({
+	...recipeSchema.getProperties(),
+	ingredients: vine.array(vine.object({ id: ingredientRef, ...ingredientFields })),
+	steps: vine.array(vine.object({ id: stepRef, ...stepFields })),
 });
 
-const recipeOutput = z.object({
-	id: z.string(),
-	title: z.string(),
-	description: z.string().nullable(),
-	baseServings: z.number(),
-	notes: z.string().nullable(),
-	ingredients: z.array(
-		z.object({
-			id: z.string(),
-			name: z.string(),
-			amount: z.number().nullable(),
-			unit: z.string().nullable(),
+const recipeHints = {
+	'recipe.baseServings': { description: 'Portions de base, 4 par défaut' },
+	'recipe.ingredients.id': { description: 'Clé courte mentionnée dans les étapes comme {id}' },
+	'recipe.steps.content': {
+		description: 'Texte de l’étape, avec {id} pour un ingrédient et {timer} pour son chrono',
+	},
+	'recipe.notes': { description: 'Notes libres, **gras** autorisé' },
+};
+
+const addRecipeInput = vine.create({ householdId: vine.string(), recipe: recipeDocument });
+
+const updateRecipeInput = vine.create({ householdId: vine.string(), id: vine.string(), recipe: recipeDocument });
+
+const recipeOutput = vine.object({
+	id: vine.string(),
+	title: vine.string(),
+	description: vine.string().nullable(),
+	baseServings: vine.number(),
+	notes: vine.string().nullable(),
+	ingredients: vine.array(
+		vine.object({
+			id: vine.string(),
+			name: vine.string(),
+			amount: vine.number().nullable(),
+			unit: vine.string().nullable(),
 		}),
 	),
-	steps: z.array(
-		z.object({
-			id: z.string(),
-			title: z.string().nullable(),
-			content: z.string(),
-			timerSeconds: z.number().nullable(),
+	steps: vine.array(
+		vine.object({
+			id: vine.string(),
+			title: vine.string().nullable(),
+			content: vine.string(),
+			timerSeconds: vine.number().nullable(),
 		}),
 	),
 });
 
-type RecipeDocument = z.infer<typeof recipeDocument>;
-
-export function toRecipeContent(document: RecipeDocument): RecipeContentInput {
+export function toRecipeInput({ ingredients, steps, ...fields }: Infer<typeof recipeDocument>): RecipeInput {
 	return {
-		title: document.title,
-		description: document.description,
-		baseServings: document.baseServings,
-		notes: document.notes,
-		ingredients: document.ingredients.map((ingredient) => ({
-			ref: ingredient.id,
-			name: ingredient.name,
-			amount: ingredient.amount,
-			unit: ingredient.unit,
-		})),
-		steps: document.steps.map((step) => ({
-			ref: step.id,
-			title: step.title,
-			content: step.content,
-			timerSeconds: step.timerSeconds,
-		})),
+		...fields,
+		ingredients: ingredients.map(({ id, ...ingredient }) => ({ ref: id, ...ingredient })),
+		steps: steps.map(({ id, ...step }) => ({ ref: id, ...step })),
 	};
 }
 
@@ -115,28 +105,36 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 		app.container.make(DeleteRecipe),
 	]);
 
+	const actor = toolbox.ctx.tokenOwner;
+
 	toolbox.server.registerTool(
 		'list_recipes',
 		{
 			title: 'Lister les recettes',
 			description: 'Liste les recettes de la bibliothèque avec leur résumé.',
-			inputSchema: z.object({ household: householdField }),
-			outputSchema: z.object({
-				recipes: z.array(
-					z.object({
-						id: z.string(),
-						title: z.string(),
-						description: z.string().nullable(),
-						ingredientCount: z.number(),
-						stepCount: z.number(),
-					}),
-				),
-			}),
+			inputSchema: operationInput(vine.create({ householdId: vine.string() })),
+			outputSchema: toolSchema(
+				vine.create({
+					recipes: vine.array(
+						vine.object({
+							id: vine.string(),
+							title: vine.string(),
+							description: vine.string().nullable(),
+							ingredientCount: vine.number(),
+							stepCount: vine.number(),
+						}),
+					),
+				}),
+			),
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
 		toolbox.guard(async ({ household }) =>
 			toolbox.inHousehold(household, async (householdId) => {
-				const recipes = await library.execute(householdId);
+				const recipes = await library.execute(actor, householdId);
+
+				if (!recipes) {
+					return toolbox.refusal({ type: 'household_not_found' });
+				}
 
 				return toolbox.result({
 					recipes: recipes.map((recipe) => ({
@@ -156,16 +154,13 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 		{
 			title: 'Lire une recette',
 			description: 'Renvoie une recette complète : ingrédients, étapes, notes.',
-			inputSchema: z.object({
-				household: householdField,
-				id: z.string(),
-			}),
-			outputSchema: z.object({ recipe: recipeOutput }),
+			inputSchema: operationInput(vine.create({ householdId: vine.string(), id: vine.string() })),
+			outputSchema: toolSchema(vine.create({ recipe: recipeOutput })),
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
 		toolbox.guard(async ({ household, id }) =>
 			toolbox.inHousehold(household, async (householdId) => {
-				const recipe = await recipeQuery.execute(householdId, id);
+				const recipe = await recipeQuery.execute(actor, householdId, id);
 
 				return recipe ? toolbox.result({ recipe: toOutput(recipe) }) : toolbox.refusal({ type: 'recipe_not_found' });
 			}),
@@ -177,16 +172,18 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 		{
 			title: 'Ajouter une recette',
 			description: 'Ajoute une recette à la bibliothèque, au format document.',
-			inputSchema: z.object({
-				household: householdField,
-				recipe: recipeDocument,
-			}),
-			outputSchema: z.object({ recipe: recipeOutput }),
+			inputSchema: operationInput(addRecipeInput, recipeHints),
+			outputSchema: toolSchema(vine.create({ recipe: recipeOutput })),
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
 		},
-		toolbox.guard(async ({ household, recipe }) =>
+		toolbox.guard(async ({ household, ...input }) =>
 			toolbox.inHousehold(household, async (householdId) => {
-				const result = await addRecipe.execute({ householdId, content: toRecipeContent(recipe) });
+				const { recipe } = await addRecipeInput.validate({ ...input, householdId: householdId.toString() });
+
+				const result = await addRecipe.execute(actor, {
+					householdId: householdId.toString(),
+					recipe: toRecipeInput(recipe),
+				});
 
 				return result.ok ? toolbox.result({ recipe: toOutput(result.value) }) : toolbox.refusal(result.error);
 			}),
@@ -198,12 +195,8 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 		{
 			title: 'Remplacer une recette',
 			description: 'Remplace entièrement une recette existante par le document fourni.',
-			inputSchema: z.object({
-				household: householdField,
-				id: z.string(),
-				recipe: recipeDocument,
-			}),
-			outputSchema: z.object({ recipe: recipeOutput }),
+			inputSchema: operationInput(updateRecipeInput, recipeHints),
+			outputSchema: toolSchema(vine.create({ recipe: recipeOutput })),
 			annotations: {
 				readOnlyHint: false,
 				destructiveHint: true,
@@ -211,12 +204,14 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 				openWorldHint: false,
 			},
 		},
-		toolbox.guard(async ({ household, id, recipe }) =>
+		toolbox.guard(async ({ household, ...input }) =>
 			toolbox.inHousehold(household, async (householdId) => {
-				const result = await updateRecipe.execute({
-					householdId,
+				const { id, recipe } = await updateRecipeInput.validate({ ...input, householdId: householdId.toString() });
+
+				const result = await updateRecipe.execute(actor, {
+					householdId: householdId.toString(),
 					id,
-					content: toRecipeContent(recipe),
+					recipe: toRecipeInput(recipe),
 				});
 
 				return result.ok ? toolbox.result({ recipe: toOutput(result.value) }) : toolbox.refusal(result.error);
@@ -229,11 +224,8 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 		{
 			title: 'Supprimer une recette',
 			description: 'Supprime une recette de la bibliothèque.',
-			inputSchema: z.object({
-				household: householdField,
-				id: z.string(),
-			}),
-			outputSchema: z.object({ deleted: z.boolean() }),
+			inputSchema: operationInput(DeleteRecipe.validator),
+			outputSchema: toolSchema(vine.create({ deleted: vine.boolean({ strict: true }) })),
 			annotations: {
 				readOnlyHint: false,
 				destructiveHint: true,
@@ -243,7 +235,7 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 		},
 		toolbox.guard(async ({ household, id }) =>
 			toolbox.inHousehold(household, async (householdId) => {
-				const result = await deleteRecipe.execute({ householdId, id });
+				const result = await deleteRecipe.execute(actor, { householdId: householdId.toString(), id });
 
 				return result.ok ? toolbox.result({ deleted: true }) : toolbox.refusal(result.error);
 			}),

@@ -78,7 +78,7 @@ Part of the inventory capability.
 
 ## Cooking
 
-**Cooking session**: a frozen copy of a recipe of a household under a six digit code, open to whoever holds the code, valid six hours after its last change. It remembers the member who started it; the demo session has no household.
+**Cooking session**: a frozen copy of a recipe of a household under a six digit code, open to whoever holds the code, valid six hours after its last change, or after the end of its last running timer when that comes later. It remembers the member who started it; the demo session has no household.
 
 **Ongoing session** ("En cours"): a cooking session of a household that nobody closed, listed on its recipe library so the devices of its members open it without the code, with the first name of the member who started it when it is someone else.
 

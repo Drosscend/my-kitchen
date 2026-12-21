@@ -5,7 +5,7 @@ import {
 	type IngredientUnit,
 } from '#inventory/domain/catalog';
 import type { NewShoppingItem } from '#inventory/domain/shopping_item';
-import type { RecipeContentInput } from '#recipes/domain/recipe';
+import type { RecipeInput } from '#recipes/domain/recipe_schema';
 
 /**
  * A batch expires `inDays` days from the seed date, or never when null.
@@ -203,7 +203,7 @@ export const SEED_SHOPPING_ITEMS: NewShoppingItem[] = [
 	{ name: 'Éponges' },
 ];
 
-export const SEED_RECIPES: RecipeContentInput[] = [
+export const SEED_RECIPES: RecipeInput[] = [
 	{
 		title: 'Ratatouille au four',
 		description: 'Les légumes du soleil confits lentement au four.',

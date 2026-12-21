@@ -10,6 +10,10 @@ interface CookingModeProps {
 	recipe: Recipe;
 	currentStepIndex: number;
 	activeTimers: ActiveTimers;
+	/**
+	 * Whether a dialog is open over it.
+	 */
+	isCovered: boolean;
 	onPreviousStep: () => void;
 	onNextStep: () => void;
 	onGoToStep: (index: number) => void;
@@ -25,6 +29,7 @@ export function CookingMode({
 	recipe,
 	currentStepIndex,
 	activeTimers,
+	isCovered,
 	onPreviousStep,
 	onNextStep,
 	onGoToStep,
@@ -47,6 +52,7 @@ export function CookingMode({
 		onExit,
 		canGoPrevious: !isOnIngredients,
 		canGoNext: !isLastStep,
+		isPaused: isCovered,
 	});
 
 	const otherRunningTimers = recipe.steps

@@ -8,6 +8,66 @@ export type { Route, Path } from './schema.d.ts'
 const placeholder: any = {}
 
 const routes = {
+  'home': {
+    methods: ["GET","HEAD"],
+    pattern: '/',
+    tokens: [[0,"/"]],
+    types: placeholder as Registry['home']['types'],
+  },
+  'features.recipes': {
+    methods: ["GET","HEAD"],
+    pattern: '/recipe-app',
+    tokens: [[0,"recipe-app"]],
+    types: placeholder as Registry['features.recipes']['types'],
+  },
+  'features.expiry': {
+    methods: ["GET","HEAD"],
+    pattern: '/expiry-dates',
+    tokens: [[0,"expiry-dates"]],
+    types: placeholder as Registry['features.expiry']['types'],
+  },
+  'features.shopping': {
+    methods: ["GET","HEAD"],
+    pattern: '/shopping-list',
+    tokens: [[0,"shopping-list"]],
+    types: placeholder as Registry['features.shopping']['types'],
+  },
+  'features.assistant': {
+    methods: ["GET","HEAD"],
+    pattern: '/ai-assistant',
+    tokens: [[0,"ai-assistant"]],
+    types: placeholder as Registry['features.assistant']['types'],
+  },
+  'up': {
+    methods: ["GET","HEAD"],
+    pattern: '/up',
+    tokens: [[0,"up"]],
+    types: placeholder as Registry['up']['types'],
+  },
+  'health': {
+    methods: ["GET","HEAD"],
+    pattern: '/health',
+    tokens: [[0,"health"]],
+    types: placeholder as Registry['health']['types'],
+  },
+  'legal.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/legal',
+    tokens: [[0,"legal"]],
+    types: placeholder as Registry['legal.show']['types'],
+  },
+  'robots': {
+    methods: ["GET","HEAD"],
+    pattern: '/robots.txt',
+    tokens: [[0,"robots.txt"]],
+    types: placeholder as Registry['robots']['types'],
+  },
+  'sitemap': {
+    methods: ["GET","HEAD"],
+    pattern: '/sitemap.xml',
+    tokens: [[0,"sitemap.xml"]],
+    types: placeholder as Registry['sitemap']['types'],
+  },
   'inventory.index': {
     methods: ["GET","HEAD"],
     pattern: '/households/:household/inventory',
@@ -188,24 +248,6 @@ const routes = {
     tokens: [[0,"notifications"],[0,"unsubscribe"],[1,"token"]],
     types: placeholder as Registry['notifications.unsubscribe']['types'],
   },
-  'mcp': {
-    methods: ["POST","GET","DELETE"],
-    pattern: '/mcp',
-    tokens: [[0,"mcp"]],
-    types: placeholder as Registry['mcp']['types'],
-  },
-  'mcp.protected_resource': {
-    methods: ["GET","HEAD"],
-    pattern: '/.well-known/oauth-protected-resource/mcp',
-    tokens: [[0,".well-known"],[0,"oauth-protected-resource"],[0,"mcp"]],
-    types: placeholder as Registry['mcp.protected_resource']['types'],
-  },
-  'mcp.protected_resource.root': {
-    methods: ["GET","HEAD"],
-    pattern: '/.well-known/oauth-protected-resource',
-    tokens: [[0,".well-known"],[0,"oauth-protected-resource"]],
-    types: placeholder as Registry['mcp.protected_resource.root']['types'],
-  },
   'oauth.authorization.show': {
     methods: ["GET","HEAD"],
     pattern: '/oauth/interaction/:uid',
@@ -223,66 +265,6 @@ const routes = {
     pattern: '/oauth/interaction/:uid/deny',
     tokens: [[0,"oauth"],[0,"interaction"],[1,"uid"],[0,"deny"]],
     types: placeholder as Registry['oauth.authorization.deny']['types'],
-  },
-  'home': {
-    methods: ["GET","HEAD"],
-    pattern: '/',
-    tokens: [[0,"/"]],
-    types: placeholder as Registry['home']['types'],
-  },
-  'features.recipes': {
-    methods: ["GET","HEAD"],
-    pattern: '/recipe-app',
-    tokens: [[0,"recipe-app"]],
-    types: placeholder as Registry['features.recipes']['types'],
-  },
-  'features.expiry': {
-    methods: ["GET","HEAD"],
-    pattern: '/expiry-dates',
-    tokens: [[0,"expiry-dates"]],
-    types: placeholder as Registry['features.expiry']['types'],
-  },
-  'features.shopping': {
-    methods: ["GET","HEAD"],
-    pattern: '/shopping-list',
-    tokens: [[0,"shopping-list"]],
-    types: placeholder as Registry['features.shopping']['types'],
-  },
-  'features.assistant': {
-    methods: ["GET","HEAD"],
-    pattern: '/ai-assistant',
-    tokens: [[0,"ai-assistant"]],
-    types: placeholder as Registry['features.assistant']['types'],
-  },
-  'up': {
-    methods: ["GET","HEAD"],
-    pattern: '/up',
-    tokens: [[0,"up"]],
-    types: placeholder as Registry['up']['types'],
-  },
-  'health': {
-    methods: ["GET","HEAD"],
-    pattern: '/health',
-    tokens: [[0,"health"]],
-    types: placeholder as Registry['health']['types'],
-  },
-  'legal.show': {
-    methods: ["GET","HEAD"],
-    pattern: '/legal',
-    tokens: [[0,"legal"]],
-    types: placeholder as Registry['legal.show']['types'],
-  },
-  'robots': {
-    methods: ["GET","HEAD"],
-    pattern: '/robots.txt',
-    tokens: [[0,"robots.txt"]],
-    types: placeholder as Registry['robots']['types'],
-  },
-  'sitemap': {
-    methods: ["GET","HEAD"],
-    pattern: '/sitemap.xml',
-    tokens: [[0,"sitemap.xml"]],
-    types: placeholder as Registry['sitemap']['types'],
   },
   'new_account.create': {
     methods: ["GET","HEAD"],
@@ -523,6 +505,24 @@ const routes = {
     pattern: '/cook/:code/state',
     tokens: [[0,"cook"],[1,"code"],[0,"state"]],
     types: placeholder as Registry['cooking.state.update']['types'],
+  },
+  'mcp': {
+    methods: ["POST","GET","DELETE"],
+    pattern: '/mcp',
+    tokens: [[0,"mcp"]],
+    types: placeholder as Registry['mcp']['types'],
+  },
+  'mcp.protected_resource': {
+    methods: ["GET","HEAD"],
+    pattern: '/.well-known/oauth-protected-resource/mcp',
+    tokens: [[0,".well-known"],[0,"oauth-protected-resource"],[0,"mcp"]],
+    types: placeholder as Registry['mcp.protected_resource']['types'],
+  },
+  'mcp.protected_resource.root': {
+    methods: ["GET","HEAD"],
+    pattern: '/.well-known/oauth-protected-resource',
+    tokens: [[0,".well-known"],[0,"oauth-protected-resource"]],
+    types: placeholder as Registry['mcp.protected_resource.root']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 

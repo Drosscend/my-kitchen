@@ -13,10 +13,9 @@ export default class RecipeController {
 	) {}
 
 	async render({ inertia, params, response, auth, householdId }: HttpContext) {
-		const recipe = await this.recipeQuery.execute(householdId, params.id);
-
-		const shopping =
-			recipe && (await this.recipeShopping.execute(auth.getUserOrFail(), householdId, recipe.ingredients));
+		const user = auth.getUserOrFail();
+		const recipe = await this.recipeQuery.execute(user, householdId, params.id);
+		const shopping = recipe && (await this.recipeShopping.execute(user, householdId, recipe.ingredients));
 
 		if (!recipe || !shopping) {
 			response.status(404);

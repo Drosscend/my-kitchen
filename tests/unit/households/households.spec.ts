@@ -124,14 +124,9 @@ test.group('Households', (group) => {
 		const bread = await addRecipe(ada, BREAD);
 		await addRecipe(bob, { ...BREAD, title: 'Brioche' });
 		const startCookingSession = await app.container.make(StartCookingSession);
-		await startCookingSession.execute({
-			householdId: await ownHousehold(ada),
-			user: ada,
-			recipeId: bread.id,
-			device: null,
-		});
 		const adaHousehold = await ownHousehold(ada);
 		const householdId = adaHousehold.toString();
+		await startCookingSession.execute(ada, { householdId, recipeId: bread.id });
 		const addShoppingItems = await app.container.make(AddShoppingItems);
 		await addShoppingItems.execute(ada, { householdId, items: [{ name: 'Lait' }] });
 		const updateExpiryWarnings = await app.container.make(UpdateExpiryWarnings);

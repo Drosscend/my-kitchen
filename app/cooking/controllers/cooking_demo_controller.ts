@@ -1,5 +1,4 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { cookingErrorMessages } from '#app/cooking/error_messages';
 import { StartDemoCookingSession } from '#cooking/actions/start_demo_cooking_session';
 import { DEMO_RECIPE } from '#cooking/domain/demo_recipe';
@@ -12,16 +11,7 @@ import type { HttpContext } from '@adonisjs/core/http';
  */
 @inject()
 export default class CookingDemoController {
-	static readonly validator = vine.create({
-		currentStepIndex: vine.number().withoutDecimals(),
-		activeTimers: vine.record(
-			vine.object({
-				total: vine.number().min(0),
-				startedAt: vine.number(),
-				pausedRemaining: vine.number().min(0).optional(),
-			}),
-		),
-	});
+	static readonly validator = StartDemoCookingSession.validator;
 
 	constructor(private readonly startDemoCookingSession: StartDemoCookingSession) {}
 
@@ -30,8 +20,7 @@ export default class CookingDemoController {
 	}
 
 	async execute({ request, response }: HttpContext) {
-		const state = await request.validateUsing(CookingDemoController.validator);
-		const result = await this.startDemoCookingSession.execute({ state });
+		const result = await this.startDemoCookingSession.execute(request.only(['currentStepIndex', 'activeTimers']));
 
 		if (!result.ok) {
 			return response.serviceUnavailable({ error: cookingErrorMessages.code_exhausted });

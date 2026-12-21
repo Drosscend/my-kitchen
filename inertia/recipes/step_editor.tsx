@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { createContext, use, useImperativeHandle, useState, type Ref } from 'react';
 import { Button } from '~/components/ui/button';
-import { formatIngredient } from '~/recipes/format';
+import { formatIngredient, withoutTimerMention } from '~/recipes/format';
 import { type RecipeIngredient, type RecipeStep } from '~/recipes/types';
 import { search } from '~/search';
 
@@ -211,6 +211,12 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 		onUpdate: ({ editor: current }) => onChange({ content: current.getText() }),
 	});
 
+	function removeTimer() {
+		const content = withoutTimerMention(step.content);
+		editor.commands.setContent(toDocument(content, ingredients), { emitUpdate: false });
+		onChange({ timerSeconds: null, content });
+	}
+
 	return (
 		<li className="flex items-start gap-3 sm:gap-4">
 			<span
@@ -250,7 +256,7 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 						<input
 							type="number"
 							min={1}
-							max={1440}
+							max={525_600}
 							inputMode="numeric"
 							aria-label={`Minuteur de l’étape ${index + 1}, en minutes`}
 							autoFocus={focused}
@@ -266,12 +272,7 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 							className="w-14 rounded-md bg-muted px-2 py-0.5 text-center tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
 						/>
 						min
-						<Button
-							variant="ghost"
-							size="icon-xs"
-							aria-label="Retirer le minuteur"
-							onClick={() => onChange({ timerSeconds: null })}
-						>
+						<Button variant="ghost" size="icon-xs" aria-label="Retirer le minuteur" onClick={removeTimer}>
 							<XIcon />
 						</Button>
 					</div>
@@ -309,7 +310,7 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 								variant="ghost"
 								size="sm"
 								aria-pressed={step.timerSeconds !== null}
-								onClick={() => onChange({ timerSeconds: step.timerSeconds === null ? 600 : null })}
+								onClick={() => (step.timerSeconds === null ? onChange({ timerSeconds: 600 }) : removeTimer())}
 							>
 								<TimerIcon data-icon="inline-start" />
 								Minuteur

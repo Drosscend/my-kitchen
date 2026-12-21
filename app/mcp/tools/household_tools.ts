@@ -1,14 +1,5 @@
 import vine from '@vinejs/vine';
-import { z } from 'zod';
 import { toolSchema, type McpToolbox } from '#app/mcp/toolbox';
-
-/**
- * The household a tool works on, among those of the token's owner.
- */
-export const householdField = z
-	.string()
-	.optional()
-	.describe("L'id du foyer, donné par list_households. Facultatif quand l'utilisateur n'a qu'un foyer.");
 
 /**
  * The households the token's owner belongs to, so the assistant can name

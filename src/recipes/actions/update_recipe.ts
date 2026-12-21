@@ -1,45 +1,59 @@
 import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import {
-	validateRecipeContent,
+	createRecipeContent,
 	type InvalidRecipeError,
 	type Recipe,
-	type RecipeContentInput,
 	type RecipeNotFoundError,
 } from '#recipes/domain/recipe';
+import { recipeSchema } from '#recipes/domain/recipe_schema';
 import { RecipeRepository } from '#recipes/repositories/recipe_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { HouseholdNotFoundError } from '#households/domain/household';
+import type { User } from '#identity/domain/user';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface UpdateRecipeParams {
-	householdId: HouseholdIdentifier;
-	id: string;
-	content: RecipeContentInput;
-}
+type UpdateRecipeResult = Result<Recipe, HouseholdNotFoundError | RecipeNotFoundError | InvalidRecipeError>;
 
-export type UpdateRecipeError = RecipeNotFoundError | InvalidRecipeError;
-
-export type UpdateRecipeResult = Result<Recipe, UpdateRecipeError>;
-
+/**
+ * Replaces the whole recipe: when two members save it, the last one wins.
+ */
 @inject()
 export class UpdateRecipe {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		id: vine.string(),
+		recipe: recipeSchema,
+	});
+
 	constructor(
+		private readonly roles: HouseholdRoleQuery,
 		private readonly recipes: RecipeRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: UpdateRecipeParams): Promise<UpdateRecipeResult> {
-		const content = validateRecipeContent(params.content);
+	async execute(actor: User, input: InferInput<typeof UpdateRecipe.validator>): Promise<UpdateRecipeResult> {
+		const { householdId, id, recipe: written } = await UpdateRecipe.validator.validate(input);
 
-		if (!content.ok) {
-			return err(content.error);
-		}
+		return this.transactions.run(async (): Promise<UpdateRecipeResult> => {
+			const recipe = await this.recipes.lock(householdId, id);
+			const role = await this.roles.execute(actor, householdId);
 
-		return this.transactions.run(async () => {
-			const recipe = await this.recipes.findInHousehold(params.householdId, params.id);
+			if (!role) {
+				return err({ type: 'household_not_found' });
+			}
 
 			if (!recipe) {
 				return err({ type: 'recipe_not_found' });
+			}
+
+			const content = createRecipeContent(written);
+
+			if (!content.ok) {
+				return content;
 			}
 
 			const updated = recipe.withContent(content.value, new Date());

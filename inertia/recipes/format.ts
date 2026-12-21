@@ -36,6 +36,13 @@ type StepPart =
 	| { kind: 'ingredient'; ingredient: RecipeIngredient };
 
 /**
+ * A step whose timer was removed no longer mentions it.
+ */
+export function withoutTimerMention(content: string) {
+	return content.replaceAll(/\s*\{timer\}/g, '');
+}
+
+/**
  * Steps mention ingredients as "{ref}" and their own timer as "{timer}".
  * The text is split around the mentions so each can be rendered.
  */
@@ -46,8 +53,8 @@ export function splitStep(
 ): StepPart[] {
 	const timerSeconds = step.timerSeconds || null;
 
-	const text =
-		options.appendTimer && timerSeconds && !step.content.includes('{timer}') ? `${step.content} {timer}` : step.content;
+	const content = timerSeconds ? step.content : withoutTimerMention(step.content);
+	const text = options.appendTimer && timerSeconds && !content.includes('{timer}') ? `${content} {timer}` : content;
 
 	return text
 		.split(/\{([^}]+)\}/)

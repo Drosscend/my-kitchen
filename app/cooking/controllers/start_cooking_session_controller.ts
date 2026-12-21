@@ -1,25 +1,19 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { cookingErrorMessages } from '#app/cooking/error_messages';
 import { StartCookingSession } from '#cooking/actions/start_cooking_session';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class StartCookingSessionController {
-	static readonly validator = vine.create({
-		device: vine.string().url().maxLength(2048).nullable().optional(),
-	});
+	static readonly validator = StartCookingSession.validator;
 
 	constructor(private readonly startCookingSession: StartCookingSession) {}
 
 	async execute({ request, response, auth, session, params, householdId }: HttpContext) {
-		const { device } = await request.validateUsing(StartCookingSessionController.validator);
-
-		const result = await this.startCookingSession.execute({
-			householdId,
-			user: auth.getUserOrFail(),
+		const result = await this.startCookingSession.execute(auth.getUserOrFail(), {
+			...request.only(['device']),
+			householdId: householdId.toString(),
 			recipeId: params.id,
-			device: device ?? null,
 		});
 
 		if (!result.ok) {

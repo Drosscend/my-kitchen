@@ -2,6 +2,8 @@ import { Entity } from '#core/domain/entity';
 import { err, ok, type Result } from '#core/result';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { RecipeIdentifier } from '#recipes/domain/recipe_identifier';
+import type { recipeSchema } from '#recipes/domain/recipe_schema';
+import type { Infer } from '@vinejs/vine/types';
 
 /**
  * `ref` is the key a step uses to mention the ingredient in its text
@@ -37,23 +39,9 @@ interface RecipeProperties extends RecipeContent {
 	updatedAt: Date;
 }
 
-export interface RecipeContentInput {
-	title: string;
-	description?: string | null;
-	baseServings?: number | null;
-	notes?: string | null;
-	ingredients: { ref: string; name: string; amount?: number | null; unit?: string | null }[];
-	steps: {
-		ref: string;
-		title?: string | null;
-		content: string;
-		timerSeconds?: number | null;
-	}[];
-}
-
 export interface InvalidRecipeError {
 	type: 'invalid_recipe';
-	reason: 'empty_title' | 'no_content' | 'empty_line' | 'duplicate_ref' | 'invalid_servings';
+	reason: 'no_content' | 'duplicate_ref';
 }
 
 export interface RecipeNotFoundError {
@@ -66,65 +54,36 @@ function hasDuplicates(values: string[]) {
 	return new Set(values).size !== values.length;
 }
 
-function blankToNull(value: string | null | undefined) {
-	const trimmed = value?.trim();
-
-	return trimmed ? trimmed : null;
-}
-
 /**
- * A recipe needs a title and something to cook: ingredients, steps, or
- * both. Refs must be unique on each side so mentions and timers resolve.
+ * A recipe needs something to cook: ingredients, steps, or both. Refs must be
+ * unique on each side so mentions and timers resolve.
  */
-export function validateRecipeContent(input: RecipeContentInput): Result<RecipeContent, InvalidRecipeError> {
-	const title = input.title.trim();
-
-	if (!title) {
-		return err({ type: 'invalid_recipe', reason: 'empty_title' });
-	}
-
+export function createRecipeContent(input: Infer<typeof recipeSchema>): Result<RecipeContent, InvalidRecipeError> {
 	if (input.ingredients.length === 0 && input.steps.length === 0) {
 		return err({ type: 'invalid_recipe', reason: 'no_content' });
 	}
 
-	const baseServings = input.baseServings ?? DEFAULT_SERVINGS;
-
-	if (!Number.isInteger(baseServings) || baseServings <= 0) {
-		return err({ type: 'invalid_recipe', reason: 'invalid_servings' });
-	}
-
-	const ingredients = input.ingredients.map((ingredient) => ({
-		ref: ingredient.ref.trim(),
-		name: ingredient.name.trim(),
-		amount: ingredient.amount ?? null,
-		unit: blankToNull(ingredient.unit),
-	}));
-
-	const steps = input.steps.map((step) => ({
-		ref: step.ref.trim(),
-		title: blankToNull(step.title),
-		content: step.content.trim(),
-		timerSeconds: step.timerSeconds ?? null,
-	}));
-
-	if (
-		ingredients.some((ingredient) => !ingredient.ref || !ingredient.name) ||
-		steps.some((step) => !step.ref || !step.content)
-	) {
-		return err({ type: 'invalid_recipe', reason: 'empty_line' });
-	}
-
-	if (hasDuplicates(ingredients.map((ingredient) => ingredient.ref)) || hasDuplicates(steps.map((step) => step.ref))) {
+	if (hasDuplicates(input.ingredients.map(({ ref }) => ref)) || hasDuplicates(input.steps.map(({ ref }) => ref))) {
 		return err({ type: 'invalid_recipe', reason: 'duplicate_ref' });
 	}
 
 	return ok({
-		title,
-		description: blankToNull(input.description),
-		baseServings,
-		notes: blankToNull(input.notes),
-		ingredients,
-		steps,
+		title: input.title,
+		description: input.description || null,
+		baseServings: input.baseServings ?? DEFAULT_SERVINGS,
+		notes: input.notes || null,
+		ingredients: input.ingredients.map(({ ref, name, amount, unit }) => ({
+			ref,
+			name,
+			amount: amount ?? null,
+			unit: unit || null,
+		})),
+		steps: input.steps.map(({ ref, title, content, timerSeconds }) => ({
+			ref,
+			title: title || null,
+			content,
+			timerSeconds: timerSeconds ?? null,
+		})),
 	});
 }
 

@@ -81,7 +81,7 @@ test.group('Recipes', (group) => {
 
 		const form = await client.get(`${adaPath}/recipes/new`).loginAs(ada).withInertia();
 
-		const response = await client.post(`${adaPath}/recipes`).loginAs(ada).json(SOUP);
+		const response = await client.post(`${adaPath}/recipes`).loginAs(ada).json({ recipe: SOUP });
 
 		form.assertInertiaComponent('recipes/create');
 		const [recipe] = await storedRecipes(ada);
@@ -107,7 +107,7 @@ test.group('Recipes', (group) => {
 			.post(`${adaPath}/recipes`)
 			.loginAs(ada)
 			.header('referer', `${adaPath}/recipes/new`)
-			.json({ ...SOUP, title: ' ' });
+			.json({ recipe: { ...SOUP, title: ' ' } });
 
 		assertRedirectedTo(response, `${adaPath}/recipes/new`);
 		const adaRecipes = await storedRecipes(ada);
@@ -127,9 +127,9 @@ test.group('Recipes', (group) => {
 
 		const foreignForm = await client.get(`${bobPath}/recipes/${recipe.id}/edit`).loginAs(bob).withInertia();
 
-		const foreign = await client.put(`${bobPath}/recipes/${recipe.id}`).loginAs(bob).json(SOUP);
+		const foreign = await client.put(`${bobPath}/recipes/${recipe.id}`).loginAs(bob).json({ recipe: SOUP });
 
-		const own = await client.put(`${adaPath}/recipes/${recipe.id}`).loginAs(ada).json(SOUP);
+		const own = await client.put(`${adaPath}/recipes/${recipe.id}`).loginAs(ada).json({ recipe: SOUP });
 
 		form.assertInertiaComponent('recipes/edit');
 		form.assertInertiaPropsContains({ recipe: { title: 'Pain maison' } });

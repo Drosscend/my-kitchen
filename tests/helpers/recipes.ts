@@ -1,5 +1,5 @@
 import app from '@adonisjs/core/services/app';
-import { toRecipeContent } from '#app/mcp/tools/recipe_tools';
+import { toRecipeInput } from '#app/mcp/tools/recipe_tools';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { db } from '#shared/services/db';
 import { ownHousehold } from '#tests/helpers/households';
@@ -27,12 +27,10 @@ export const BREAD = {
 type RecipeDocument = typeof BREAD;
 
 export async function addRecipe(user: User, document: RecipeDocument) {
+	const householdId = await ownHousehold(user);
 	const action = await app.container.make(AddRecipe);
 
-	const result = await action.execute({
-		householdId: await ownHousehold(user),
-		content: toRecipeContent(document),
-	});
+	const result = await action.execute(user, { householdId: householdId.toString(), recipe: toRecipeInput(document) });
 
 	return valueOf(result);
 }

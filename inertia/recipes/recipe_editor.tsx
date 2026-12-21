@@ -12,8 +12,9 @@ import { RecipeIngredientsContext, StepEditor } from '~/recipes/step_editor';
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/types';
 
 /**
- * Asks before leaving a recipe with unsaved changes, whether through a
- * link of the app or by closing the tab.
+ * Asks before leaving a recipe with unsaved changes: through a link of the
+ * app, the back button, which Inertia announces to nobody, or by closing
+ * the tab.
  */
 function useLeaveGuard(isDirty: boolean) {
 	useEffect(() => {
@@ -21,18 +22,28 @@ function useLeaveGuard(isDirty: boolean) {
 			return;
 		}
 
+		const canLeave = () => window.confirm('Quitter sans enregistrer les modifications ?');
 		const warnOnUnload = (event: BeforeUnloadEvent) => event.preventDefault();
 		window.addEventListener('beforeunload', warnOnUnload);
 
 		const removeVisitGuard = inertiaRouter.on('before', (event) => {
-			if (event.detail.visit.method === 'get' && !window.confirm('Quitter sans enregistrer les modifications ?')) {
+			if (event.detail.visit.method === 'get' && !canLeave()) {
 				event.preventDefault();
 			}
 		});
 
+		const guardTraversal = (event: NavigateEvent) => {
+			if (event.navigationType === 'traverse' && event.cancelable && !canLeave()) {
+				event.preventDefault();
+			}
+		};
+
+		window.navigation?.addEventListener('navigate', guardTraversal);
+
 		return () => {
 			window.removeEventListener('beforeunload', warnOnUnload);
 			removeVisitGuard();
+			window.navigation?.removeEventListener('navigate', guardTraversal);
 		};
 	}, [isDirty]);
 }
@@ -112,7 +123,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 				? { route: 'recipes.update', routeParams: { household: household.id, id: recipe.id } }
 				: { route: 'recipes.store', routeParams: { household: household.id } },
 			{
-				data: payload,
+				data: { recipe: payload },
 				preserveState: true,
 				onStart: () => {
 					setProcessing(true);
@@ -129,11 +140,11 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 
 	/**
 	 * Names the part of the recipe a refused field such as
-	 * `steps.1.content` belongs to. Blank steps are not sent, so a step
+	 * `recipe.steps.1.content` belongs to. Blank steps are not sent, so a step
 	 * is found back by its ref.
 	 */
 	function refusedPart(field: string) {
-		const [section, index] = field.split('.');
+		const [, section, index] = field.split('.');
 
 		if (section === 'steps') {
 			const ref = payload.steps[Number(index)]?.ref;
@@ -200,7 +211,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 						<input
 							aria-label="Description"
 							placeholder="Description"
-							maxLength={1000}
+							maxLength={20_000}
 							value={draft.description}
 							onChange={(event) => change({ description: event.target.value })}
 							className="mt-2 w-full border-b border-dashed border-input bg-transparent pb-1 text-lg text-muted-foreground outline-none placeholder:text-muted-foreground/70 focus:border-solid focus:border-primary"
