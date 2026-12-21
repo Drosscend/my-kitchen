@@ -91,7 +91,7 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'quantity' | 'unitLabel' | 
  * One side of the door: the freezer seam and the two handles under
  * whatever is pinned to it.
  */
-function Door({ children, className }: { children: ReactNode; className?: string }) {
+export function Door({ children, className }: { children?: ReactNode; className?: string }) {
 	return (
 		<div
 			aria-hidden

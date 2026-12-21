@@ -101,6 +101,13 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						<Point swatch="tomato">
 							<strong>Un article coché par erreur</strong> revient dans la liste depuis le panier.
 						</Point>
+						<Point swatch="cornflower">
+							<strong>Vous faites les courses à plusieurs&nbsp;?</strong>{' '}
+							<Link route="features.sharing" className="font-medium text-primary hover:underline">
+								Partage la liste en famille
+							</Link>
+							&nbsp;: chacun y ajoute ce qui manque.
+						</Point>
 					</ul>
 				</div>
 				<div className="flex justify-center gap-4 sm:gap-6">

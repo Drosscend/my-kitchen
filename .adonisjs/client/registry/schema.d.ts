@@ -60,6 +60,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
     }
   }
+  'features.sharing': {
+    methods: ["GET","HEAD"]
+    pattern: '/household-sharing'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/household_sharing_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/household_sharing_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/household_sharing_controller').default['render']>>>
+    }
+  }
   'features.assistant': {
     methods: ["GET","HEAD"]
     pattern: '/ai-assistant'

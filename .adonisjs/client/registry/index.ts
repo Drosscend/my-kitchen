@@ -32,6 +32,12 @@ const routes = {
     tokens: [[0,"shopping-list"]],
     types: placeholder as Registry['features.shopping']['types'],
   },
+  'features.sharing': {
+    methods: ["GET","HEAD"],
+    pattern: '/household-sharing',
+    tokens: [[0,"household-sharing"]],
+    types: placeholder as Registry['features.sharing']['types'],
+  },
   'features.assistant': {
     methods: ["GET","HEAD"],
     pattern: '/ai-assistant',

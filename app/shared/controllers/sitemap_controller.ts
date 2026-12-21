@@ -15,6 +15,7 @@ export default class SitemapController {
 <url><loc>${new URL(urlFor('features.recipes'), appUrl).href}</loc></url>
 <url><loc>${new URL(urlFor('features.expiry'), appUrl).href}</loc></url>
 <url><loc>${new URL(urlFor('features.shopping'), appUrl).href}</loc></url>
+<url><loc>${new URL(urlFor('features.sharing'), appUrl).href}</loc></url>
 <url><loc>${new URL(urlFor('features.assistant'), appUrl).href}</loc></url>
 <url><loc>${new URL(urlFor('legal.show'), appUrl).href}</loc></url>
 </urlset>

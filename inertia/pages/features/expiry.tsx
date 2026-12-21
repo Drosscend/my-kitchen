@@ -83,6 +83,13 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							<strong>Le point du matin se coupe</strong> depuis ton compte, par e-mail comme en notification.
 						</Point>
 						<Point swatch="sage">
+							<strong>Tout ton foyer est prévenu</strong> quand tu{' '}
+							<Link route="features.sharing" className="font-medium text-primary hover:underline">
+								partages ton garde-manger
+							</Link>
+							.
+						</Point>
+						<Point swatch="cornflower">
 							<strong>Sur iPhone</strong>, les notifications demandent d'ajouter l'application à l'écran d'accueil.
 						</Point>
 					</ul>

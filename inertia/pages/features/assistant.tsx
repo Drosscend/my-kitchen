@@ -61,12 +61,12 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 						</ul>
 					</div>
 					<div className="flex flex-col gap-5">
-						<h2 className="text-4xl sm:text-5xl">Dix-sept actions, sur ton compte seulement.</h2>
+						<h2 className="text-4xl sm:text-5xl">Dix-huit actions, dans tes foyers seulement.</h2>
 						<p className="text-lg text-muted-foreground">
-							L'assistant peut lire l'inventaire, la liste de courses et les recettes, ajouter, modifier ou retirer un
-							ingrédient et ses paquets, retirer du stock ce qu'un plat a utilisé, remplir la liste de courses et ranger
-							les achats, et enregistrer, modifier ou supprimer une recette. Il ne fait rien d'autre et ne voit que ton
-							compte.
+							L'assistant peut voir tes foyers, lire l'inventaire, la liste de courses et les recettes, ajouter,
+							modifier ou retirer un ingrédient et ses paquets, retirer du stock ce qu'un plat a utilisé, remplir la
+							liste de courses et ranger les achats, et enregistrer, modifier ou supprimer une recette. Il ne fait rien
+							d'autre et ne voit que les foyers dont tu fais partie.
 						</p>
 						<ul className="flex flex-col gap-3.5">
 							<Point swatch="tomato">
@@ -74,6 +74,15 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 							</Point>
 							<Point swatch="mustard">
 								<strong>Un e-mail te prévient</strong> chaque fois qu'un nouvel assistant est relié à ton compte.
+							</Point>
+							<Point swatch="sage">
+								<strong>
+									Avec plusieurs{' '}
+									<Link route="features.sharing" className="text-primary hover:underline">
+										foyers
+									</Link>
+								</strong>
+								, il te demande dans lequel agir quand tu ne le précises pas.
 							</Point>
 						</ul>
 					</div>

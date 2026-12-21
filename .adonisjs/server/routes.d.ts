@@ -8,6 +8,7 @@ export type ScannedRoutes = {
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
     'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.sharing': { paramsTuple?: []; params?: {} }
     'features.assistant': { paramsTuple?: []; params?: {} }
     'up': { paramsTuple?: []; params?: {} }
     'health': { paramsTuple?: []; params?: {} }
@@ -98,6 +99,7 @@ export type ScannedRoutes = {
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
     'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.sharing': { paramsTuple?: []; params?: {} }
     'features.assistant': { paramsTuple?: []; params?: {} }
     'up': { paramsTuple?: []; params?: {} }
     'health': { paramsTuple?: []; params?: {} }
@@ -139,6 +141,7 @@ export type ScannedRoutes = {
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
     'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.sharing': { paramsTuple?: []; params?: {} }
     'features.assistant': { paramsTuple?: []; params?: {} }
     'up': { paramsTuple?: []; params?: {} }
     'health': { paramsTuple?: []; params?: {} }

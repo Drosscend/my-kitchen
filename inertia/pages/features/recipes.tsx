@@ -45,6 +45,13 @@ export default function RecipeApp({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							<Point swatch="cornflower">
 								<strong>« Copier la recette »</strong> la met en texte pour l'envoyer à un proche.
 							</Point>
+							<Point swatch="tomato">
+								<strong>Une bibliothèque commune</strong>&nbsp;: avec le{' '}
+								<Link route="features.sharing" className="font-medium text-primary hover:underline">
+									partage en famille
+								</Link>
+								, chacun ajoute et corrige des recettes.
+							</Point>
 						</ul>
 					</div>
 					<div className="flex flex-col gap-5">
