@@ -26,6 +26,11 @@ export interface InvalidExpiryDateError {
 	type: 'invalid_expiry_date';
 }
 
+export interface MissingExpiryDateError {
+	type: 'missing_expiry_date';
+	name: string;
+}
+
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const URGENCY = { expired: 4, soon: 3, check: 2, ok: 1, none: 0 } satisfies Record<ExpiryStatus, number>;
 
@@ -37,6 +42,21 @@ export function validateExpiryDate(value: string): Result<string, InvalidExpiryD
 	const valid = ISO_DATE.test(value) && isValid(parseISO(value));
 
 	return valid ? ok(value) : err({ type: 'invalid_expiry_date' });
+}
+
+/**
+ * The date of a batch that reaches the pantry, null for none. A fresh
+ * product has to say it has none.
+ */
+export function validateNewExpiryDate(
+	{ name, state }: { name: string; state: IngredientState },
+	expiresOn?: string | null,
+): Result<string | null, InvalidExpiryDateError | MissingExpiryDateError> {
+	if (state === 'fresh' && expiresOn === undefined) {
+		return err({ type: 'missing_expiry_date', name });
+	}
+
+	return expiresOn ? validateExpiryDate(expiresOn) : ok(null);
 }
 
 /**

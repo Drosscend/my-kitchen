@@ -22,13 +22,15 @@ type UpdateExpiryWarningsResult = Result<void, NotCreatorError>;
 export class UpdateExpiryWarnings {
 	static readonly validator = vine.create({
 		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
-		warnings: vine.array(
-			vine.object({
-				category: vine.enum(INGREDIENT_CATEGORY_VALUES),
-				perishable: vine.number().withoutDecimals().min(0).max(365).nullable(),
-				shelfStable: vine.number().withoutDecimals().min(0).max(365).nullable(),
-			}),
-		),
+		warnings: vine
+			.array(
+				vine.object({
+					category: vine.enum(INGREDIENT_CATEGORY_VALUES),
+					perishable: vine.number().withoutDecimals().min(0).max(365).nullable(),
+					shelfStable: vine.number().withoutDecimals().min(0).max(365).nullable(),
+				}),
+			)
+			.distinct('category'),
 	});
 
 	constructor(

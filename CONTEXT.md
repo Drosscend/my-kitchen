@@ -36,7 +36,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **State**: how an ingredient is kept: fresh, frozen or dry ("Longue conservation"). Dry means kept long outside the fridge, a can or a bottle of oil as well as pasta.
 
-**Batch** ("Lot"): a part of the stock of an ingredient sharing one expiry date, or none.
+**Batch** ("Lot"): a part of the stock of an ingredient sharing one expiry date, or none. One that reaches the pantry for a fresh product needs its date, or the explicit choice of none.
 
 **Expiry date**: a use by date (DLC), a safety limit, or a best before date (DDM), a quality one. A calendar day in the Paris time zone.
 
@@ -66,7 +66,7 @@ Part of the inventory capability.
 
 **Basket** ("Panier"): the items ticked in the shop, still on the list.
 
-**Storing the purchases** ("Ranger les achats"): turning the basket into batches of the pantry. A fresh product needs an expiry date, or the explicit choice of none.
+**Storing the purchases** ("Ranger les achats"): turning the basket into batches of the pantry.
 
 ## Recipes
 

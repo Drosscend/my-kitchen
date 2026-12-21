@@ -4,7 +4,11 @@ import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { EXPIRY_KIND_VALUES } from '#inventory/domain/catalog';
-import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
+import {
+	validateNewExpiryDate,
+	type InvalidExpiryDateError,
+	type MissingExpiryDateError,
+} from '#inventory/domain/expiry';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -14,7 +18,7 @@ import type { InferInput } from '@vinejs/vine/types';
 
 type AddIngredientBatchResult = Result<
 	Ingredient,
-	HouseholdNotFoundError | IngredientNotFoundError | InvalidExpiryDateError
+	HouseholdNotFoundError | IngredientNotFoundError | InvalidExpiryDateError | MissingExpiryDateError
 >;
 
 @inject()
@@ -41,12 +45,7 @@ export class AddIngredientBatch {
 		actor: User,
 		input: InferInput<typeof AddIngredientBatch.validator>,
 	): Promise<AddIngredientBatchResult> {
-		const { householdId, id, quantity, expiryKind, ...details } = await AddIngredientBatch.validator.validate(input);
-		const expiresOn = details.expiresOn ? validateExpiryDate(details.expiresOn) : ok(null);
-
-		if (!expiresOn.ok) {
-			return expiresOn;
-		}
+		const { householdId, id, ...batch } = await AddIngredientBatch.validator.validate(input);
 
 		return this.transactions.run(async (): Promise<AddIngredientBatchResult> => {
 			const ingredient = await this.ingredients.lock(householdId, id);
@@ -60,7 +59,13 @@ export class AddIngredientBatch {
 				return err({ type: 'ingredient_not_found' });
 			}
 
-			const restocked = ingredient.withBatch({ quantity, expiresOn: expiresOn.value, expiryKind }, new Date());
+			const expiresOn = validateNewExpiryDate(ingredient, batch.expiresOn);
+
+			if (!expiresOn.ok) {
+				return expiresOn;
+			}
+
+			const restocked = ingredient.withBatch({ ...batch, expiresOn: expiresOn.value }, new Date());
 			await this.ingredients.update(restocked);
 
 			return ok(restocked);

@@ -180,7 +180,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'add_ingredient',
 		{
 			title: 'Ajouter un ingrédient',
-			description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité comme nouveau lot, sans doublon. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type par défaut de la catégorie.`,
+			description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité comme nouveau lot, sans doublon. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type par défaut de la catégorie. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.`,
 			inputSchema: operationInput(AddIngredient.validator, {
 				quantity: { exclusiveMinimum: 0 },
 				state: stateHint,
@@ -237,7 +237,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		{
 			title: 'Ajouter un lot',
 			description:
-				'Ajoute un lot à un ingrédient existant, avec sa propre date de péremption, par exemple après des courses. Pour un article de la liste de courses, préférer store_purchases. Un lot de même date rejoint celui qui existe.',
+				"Ajoute un lot à un ingrédient existant, avec sa propre date de péremption, par exemple après des courses. Pour un article de la liste de courses, préférer store_purchases. Un lot de même date rejoint celui qui existe. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.",
 			inputSchema: operationInput(AddIngredientBatch.validator, {
 				quantity: { exclusiveMinimum: 0, description: "Quantité du lot, dans l'unité de l'ingrédient" },
 				expiresOn: expiresOnHint,

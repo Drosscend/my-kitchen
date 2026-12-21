@@ -11,7 +11,11 @@ import {
 	INGREDIENT_STATE_VALUES,
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
-import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
+import {
+	validateNewExpiryDate,
+	type InvalidExpiryDateError,
+	type MissingExpiryDateError,
+} from '#inventory/domain/expiry';
 import { Ingredient } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { findProduct } from '#inventory/domain/pantry_product';
@@ -22,12 +26,13 @@ import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
-type AddIngredientResult = Result<Ingredient, HouseholdNotFoundError | InvalidExpiryDateError>;
+type AddIngredientResult = Result<Ingredient, HouseholdNotFoundError | InvalidExpiryDateError | MissingExpiryDateError>;
 
 /**
  * The quantity becomes a batch, with the expiry date if any. A product the
  * pantry already keeps in that state gets it, and only a new one, or one
- * counted in a unit that does not convert, becomes another ingredient.
+ * counted in a unit that does not convert, becomes another ingredient. A
+ * threshold given along replaces the one of the product already there.
  */
 @inject()
 export class AddIngredient {
@@ -57,7 +62,7 @@ export class AddIngredient {
 	async execute(actor: User, input: InferInput<typeof AddIngredient.validator>): Promise<AddIngredientResult> {
 		const { householdId, name, unit, category, expiryKind, ...details } = await AddIngredient.validator.validate(input);
 		const state = details.state ?? defaultState(category);
-		const expiresOn = details.expiresOn ? validateExpiryDate(details.expiresOn) : ok(null);
+		const expiresOn = validateNewExpiryDate({ name, state }, details.expiresOn);
 
 		if (!expiresOn.ok) {
 			return expiresOn;
@@ -89,7 +94,7 @@ export class AddIngredient {
 					unit,
 					category,
 					state,
-					lowStockThreshold: details.lowStockThreshold ?? 0,
+					lowStockThreshold: 0,
 					lastBatchQuantity: null,
 					batches: [],
 					createdAt: now,
@@ -98,9 +103,14 @@ export class AddIngredient {
 
 			const quantity = convertQuantity(details.quantity, unit, ingredient.unit);
 
-			const stocked = quantity
-				? ingredient.withBatch({ quantity, expiresOn: expiresOn.value, expiryKind }, now)
-				: ingredient;
+			const lowStockThreshold =
+				details.lowStockThreshold === undefined
+					? null
+					: convertQuantity(details.lowStockThreshold, unit, ingredient.unit);
+
+			const watched = lowStockThreshold === null ? ingredient : ingredient.with({ lowStockThreshold }, now);
+
+			const stocked = quantity ? watched.withBatch({ quantity, expiresOn: expiresOn.value, expiryKind }, now) : watched;
 
 			await (known ? this.ingredients.update(stocked) : this.ingredients.insert(stocked));
 

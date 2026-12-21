@@ -245,11 +245,16 @@ test.group('MCP', (group) => {
 
 		const milk = await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient',
-			arguments: { name: 'Lait', quantity: 1, unit: 'L', category: 'dairy' },
+			arguments: { name: 'Lait', quantity: 1, unit: 'L', category: 'dairy', expiresOn: null },
 		});
 
 		await rpc(client, token, 'tools/call', { name: 'add_ingredient', arguments: FLOUR });
 		const id = structured<{ ingredient: { id: string } }>(milk).ingredient.id;
+
+		const undated = await rpc(client, token, 'tools/call', {
+			name: 'add_ingredient_batch',
+			arguments: { id, quantity: 2 },
+		});
 
 		const restocked = await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient_batch',
@@ -261,6 +266,7 @@ test.group('MCP', (group) => {
 			arguments: { expiringWithinDays: 3 },
 		});
 
+		assert.equal(errorText(undated), 'Un produit frais demande une date de péremption, ou « Sans date » : Lait');
 		assert.containsSubset(structured(restocked), {
 			ingredient: {
 				quantity: 3,

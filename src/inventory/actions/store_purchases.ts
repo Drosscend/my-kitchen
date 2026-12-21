@@ -7,7 +7,11 @@ import { HouseholdLock } from '#households/services/household_lock';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
 import { EXPIRY_KIND_VALUES, INGREDIENT_CATEGORY_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
-import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
+import {
+	validateNewExpiryDate,
+	type InvalidExpiryDateError,
+	type MissingExpiryDateError,
+} from '#inventory/domain/expiry';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -20,11 +24,6 @@ import type {
 	ShoppingItemNotFoundError,
 } from '#inventory/domain/shopping_item';
 import type { InferInput } from '@vinejs/vine/types';
-
-interface MissingExpiryDateError {
-	type: 'missing_expiry_date';
-	name: string;
-}
 
 type StorePurchasesResult = Result<
 	Ingredient[],
@@ -103,11 +102,7 @@ export class StorePurchases {
 					return item;
 				}
 
-				if (item.value.state === 'fresh' && expiresOn === undefined) {
-					return err({ type: 'missing_expiry_date', name: item.value.name });
-				}
-
-				const date = expiresOn ? validateExpiryDate(expiresOn) : ok(null);
+				const date = validateNewExpiryDate(item.value, expiresOn);
 
 				if (!date.ok) {
 					return date;

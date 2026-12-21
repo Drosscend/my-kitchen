@@ -168,6 +168,49 @@ test.group('Inventory operations', (group) => {
 		}
 	});
 
+	test('asks a fresh product for its date, or that it has none', async ({ assert }) => {
+		const { ada, householdId, id } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const addBatch = await app.container.make(AddIngredientBatch);
+		const leeks = { householdId, name: 'Poireaux', quantity: 3, unit: 'piece', category: 'vegetables' } as const;
+
+		const undated = await addIngredient.execute(ada, leeks);
+		const undatedBatch = await addBatch.execute(ada, { householdId, id, quantity: 1 });
+		const impossible = await addIngredient.execute(ada, { ...leeks, expiresOn: '2026-02-30' });
+		const dateless = await addIngredient.execute(ada, { ...leeks, expiresOn: null });
+		const frozen = await addIngredient.execute(ada, { ...leeks, state: 'frozen' });
+
+		assert.deepEqual(undated, { ok: false, error: { type: 'missing_expiry_date', name: 'Poireaux' } });
+		assert.deepEqual(undatedBatch, { ok: false, error: { type: 'missing_expiry_date', name: 'Yaourts' } });
+		assert.deepEqual(impossible, { ok: false, error: { type: 'invalid_expiry_date' } });
+		assert.isNull(valueOf(dateless).batches[0].expiry);
+		assert.isTrue(frozen.ok);
+	});
+
+	test('sets the threshold given with a product already there', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const flour = { householdId, name: 'Farine', quantity: 1, unit: 'kg', category: 'starches' } as const;
+		await addIngredient.execute(ada, { ...flour, lowStockThreshold: 0.5 });
+
+		const kept = await addIngredient.execute(ada, flour);
+		const set = await addIngredient.execute(ada, { ...flour, quantity: 100, unit: 'g', lowStockThreshold: 800 });
+
+		assert.equal(valueOf(kept).lowStockThreshold, 0.5);
+		assert.equal(valueOf(set).lowStockThreshold, 0.8);
+	});
+
+	test('refuses two delays for one category', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const updateWarnings = await app.container.make(UpdateExpiryWarnings);
+		const dairy = { category: 'dairy', perishable: 5, shelfStable: null } as const;
+
+		await assert.rejects(
+			() => updateWarnings.execute(ada, { householdId, warnings: [dairy, { ...dairy, perishable: 7 }] }),
+			errors.E_VALIDATION_ERROR,
+		);
+	});
+
 	test('keeps both changes when two members change the same stock at once', async ({ assert }) => {
 		const { ada, bob, householdId, id } = await sharedKitchen();
 		const adjust = await app.container.make(AdjustIngredientQuantity);

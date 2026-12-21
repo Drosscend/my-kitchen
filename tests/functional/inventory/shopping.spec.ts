@@ -26,6 +26,7 @@ async function addMilk(user: User, quantity = 2) {
 		unit: 'L',
 		category: 'dairy',
 		state: 'fresh',
+		expiresOn: null,
 		lowStockThreshold: 1,
 	});
 
