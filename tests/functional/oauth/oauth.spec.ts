@@ -315,6 +315,19 @@ test.group('OAuth connections', (group) => {
 		tools.assertStatus(200);
 	});
 
+	test('refuses an access token issued while its connection was revoked', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+		const { clientId, tokens } = await authorize(client, user);
+
+		// A refresh under way at the revocation stores its tokens once the grant is gone.
+		await db.deleteFrom('oauth_models').where('kind', '=', 'Grant').execute();
+
+		const tools = await rpc(client, tokens.access_token, 'tools/list', {});
+		tools.assertStatus(401);
+		const refreshed = await refresh(client, clientId, tokens.refresh_token ?? '');
+		refreshed.assertStatus(400);
+	});
+
 	test('revokes every access with the account', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 		const { tokens } = await authorize(client, user);
