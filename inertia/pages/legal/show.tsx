@@ -45,7 +45,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 		<>
 			<Seo meta={seo} />
 			<Page>
-				<PageHeader title="Mentions légales" meta="Mise à jour le 19 décembre 2026" />
+				<PageHeader title="Mentions légales" meta="Mise à jour le 21 décembre 2026" />
 
 				<div className="max-w-3xl space-y-8 text-sm leading-relaxed">
 					<Section title="Éditeur du site">
@@ -160,8 +160,8 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 
 						<Subsection title="Inventaire, courses et recettes">
 							<p>
-								Les ingrédients, leurs lots et dates de péremption, ta liste de courses, ainsi que tes recettes, sont
-								rattachés à ton compte. Personne d'autre n'y a accès, sauf ce que tu partages toi-même en mode cuisine.
+								Les ingrédients, leurs lots et dates de péremption, la liste de courses et les recettes sont rattachés à
+								ton foyer. Seuls ses membres y ont accès, sauf ce que tu partages toi-même en mode cuisine.
 							</p>
 						</Subsection>
 
@@ -250,6 +250,9 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 									site ;
 								</li>
 								<li>
+									<code>household</code> retient pendant 400 jours le dernier foyer ouvert sur cet appareil ;
+								</li>
+								<li>
 									<code>pantry-welcome</code> retient pendant un an que tu as fermé la fenêtre d'accueil ;
 								</li>
 								<li>
@@ -261,8 +264,13 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						<Subsection title="Durées de conservation">
 							<ul className="list-disc space-y-1.5 pl-5">
 								<li>
-									Compte, inventaire, liste de courses et recettes : tant que le compte existe. Le supprimer depuis la
-									page compte efface tout immédiatement et définitivement.
+									Compte : tant que tu ne le supprimes pas depuis la page compte, ce qui l'efface immédiatement et
+									définitivement.
+								</li>
+								<li>
+									Inventaire, liste de courses et recettes : tant que leur foyer existe. Un foyer dont tu es le seul
+									membre est supprimé avec ton compte. Un foyer partagé reste à ses autres membres, avec tout ce qu'il
+									contient.
 								</li>
 								<li>
 									Liens de confirmation d'adresse : 24 heures. Liens de réinitialisation du mot de passe : 1 heure.

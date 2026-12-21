@@ -29,7 +29,7 @@ const questions = [
 	{
 		question: 'Comment suis-je prévenu avant qu’un produit périme ?',
 		answer:
-			'Ce qui périme en premier remonte en haut de l’inventaire. Le matin, tu reçois un e-mail lorsque des produits approchent de leur date ou l’ont dépassée, et la même alerte peut arriver en notification. Le nombre de jours d’avance se règle par catégorie depuis ton compte.',
+			'Ce qui périme en premier remonte en haut de l’inventaire. Le matin, tu reçois un e-mail lorsque des produits approchent de leur date ou l’ont dépassée, et la même alerte peut arriver en notification. Le nombre de jours d’avance se règle par catégorie sur la page de ton foyer.',
 	},
 	{
 		question: 'Mes proches doivent-ils créer un compte pour cuisiner avec moi ?',
