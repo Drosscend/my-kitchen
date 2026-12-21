@@ -1,14 +1,17 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { ChangePassword } from '#identity/actions/change_password';
 import { RequestPasswordReset } from '#identity/actions/request_password_reset';
 import { ResetPassword } from '#identity/actions/reset_password';
+import { VerifyUserCredentials } from '#identity/actions/verify_user_credentials';
 import PasswordChangedMail from '#identity/mails/password_changed_mail';
 import { db } from '#shared/services/db';
 import { queuedLink, queuedMessageOf } from '#tests/helpers/mail';
+import { overlap } from '#tests/helpers/overlap';
 import { addPushDevice, fakePushSender, restorePushSender } from '#tests/helpers/push';
 import { resetState } from '#tests/helpers/state';
-import { createUser } from '#tests/helpers/users';
+import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
 import type { FakeMailer } from '@adonisjs/mail';
 
 const NEW_PASSWORD = { password: 'a-new-password', passwordConfirmation: 'a-new-password' };
@@ -46,6 +49,39 @@ test.group('ResetPassword', (group) => {
 		assert.deepEqual(unknown, { ok: false, error: { type: 'invalid_token' } });
 		assert.deepEqual(expired, { ok: false, error: { type: 'invalid_token' } });
 		mailer.mails.assertQueuedCount(PasswordChangedMail, 0);
+	});
+
+	test('lets a link change the password once, even used twice at the same time', async ({ assert }) => {
+		const mailer = mail.fake();
+		await createUser('ada@example.com');
+		const resetPassword = await app.container.make(ResetPassword);
+		const verifyUserCredentials = await app.container.make(VerifyUserCredentials);
+		const token = await resetToken(mailer);
+
+		const second = await overlap(
+			() => resetPassword.execute({ token, ...NEW_PASSWORD }),
+			() => resetPassword.execute({ token, password: 'another-password', passwordConfirmation: 'another-password' }),
+		);
+
+		assert.deepEqual(second, { ok: false, error: { type: 'invalid_token' } });
+		const credentials = await verifyUserCredentials.execute({ email: 'ada@example.com', password: 'a-new-password' });
+		assert.isTrue(credentials.ok);
+		mailer.mails.assertQueuedCount(PasswordChangedMail, 1);
+	});
+
+	test('refuses a link used while the password is changed', async ({ assert }) => {
+		const mailer = mail.fake();
+		const ada = await createUser('ada@example.com');
+		const resetPassword = await app.container.make(ResetPassword);
+		const changePassword = await app.container.make(ChangePassword);
+		const token = await resetToken(mailer);
+
+		const reset = await overlap(
+			() => changePassword.execute(ada, { currentPassword: TEST_PASSWORD, ...NEW_PASSWORD }),
+			() => resetPassword.execute({ token, password: 'another-password', passwordConfirmation: 'another-password' }),
+		);
+
+		assert.deepEqual(reset, { ok: false, error: { type: 'invalid_token' } });
 	});
 
 	test('mails the account once the password is reset', async ({ assert }) => {

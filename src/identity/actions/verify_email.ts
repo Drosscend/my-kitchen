@@ -8,6 +8,7 @@ import { UserIdentifier } from '#identity/domain/user_identifier';
 import { AccountAlert } from '#identity/events/account_alert';
 import EmailChangedMail from '#identity/mails/email_changed_mail';
 import { EmailVerificationTokenRepository } from '#identity/repositories/email_verification_token_repository';
+import { PasswordResetTokenRepository } from '#identity/repositories/password_reset_token_repository';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
@@ -26,6 +27,7 @@ export class VerifyEmail {
 	constructor(
 		private readonly users: UserRepository,
 		private readonly tokens: EmailVerificationTokenRepository,
+		private readonly resetTokens: PasswordResetTokenRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -36,25 +38,38 @@ export class VerifyEmail {
 		const tokenHash = hashSecureToken(validated.token);
 
 		const outcome = await this.transactions.run(async () => {
-			const token = await this.tokens.findValid(tokenHash, new Date());
-			const email = token ? EmailAddress.create(token.email) : null;
+			const found = await this.tokens.findValid(tokenHash, new Date());
 
-			if (!token || !email?.ok) {
+			if (!found) {
 				return err({ type: 'invalid_token' as const });
 			}
 
-			const userId = UserIdentifier.fromString(token.userId);
+			const userId = UserIdentifier.fromString(found.userId);
+			const previous = await this.users.lockUserById(userId);
+
+			// Read again: the link may have ended while this waited for the lock.
+			const token = await this.tokens.findValid(tokenHash, new Date());
+			const email = token ? EmailAddress.create(token.email) : null;
+
+			if (!previous || !email?.ok) {
+				return err({ type: 'invalid_token' as const });
+			}
+
 			const owner = await this.users.findUserByEmail(email.value);
 
-			if (owner && owner.id !== token.userId) {
+			if (owner && owner.id !== previous.id) {
 				return err({ type: 'email_already_taken' as const });
 			}
 
-			const previous = await this.users.findUserById(userId);
 			const user = await this.users.markEmailVerified(userId, email.value, new Date());
 			await this.tokens.deleteForUser(userId);
 
-			return ok({ user, previousEmail: previous?.email ?? user.email });
+			// A reset link waits in the mailbox the account just left.
+			if (previous.email !== user.email) {
+				await this.resetTokens.deleteForUser(userId);
+			}
+
+			return ok({ user, previousEmail: previous.email });
 		});
 
 		if (!outcome.ok) {
