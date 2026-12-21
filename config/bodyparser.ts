@@ -7,6 +7,7 @@ const bodyParserConfig = defineConfig({
 		types: ['application/x-www-form-urlencoded'],
 	},
 	json: {
+		limit: '1mb',
 		convertEmptyStringsToNull: true,
 		types: ['application/json', 'application/json-patch+json', 'application/vnd.api+json', 'application/csp-report'],
 	},

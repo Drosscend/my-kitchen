@@ -27,7 +27,7 @@ An outcome worth counting is flashed under `event`, such as `{ name: 'signup-com
 
 ## MCP tools
 
-`McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`. A tool of `app/mcp/tools` is a thin adapter like a controller: it calls one Action or Query for a household of the token's owner (`inHousehold`) and answers with `result`, or with `refusal`, which turns a `Result` error into its French message. Its handler goes through `guard`: an unexpected failure is logged and the assistant only reads a generic message.
+The route of the endpoint checks the access token, counts the request against the limit of its account, and only then reads the body. `McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`. A tool of `app/mcp/tools` is a thin adapter like a controller: it calls one Action or Query for a household of the token's owner (`inHousehold`) and answers with `result`, or with `refusal`, which turns a `Result` error into its French message. Its handler goes through `guard`: an unexpected failure is logged and the assistant only reads a generic message.
 
 ## Actions
 

@@ -38,6 +38,29 @@ test.group('MCP', (group) => {
 		assert.include(wrong.header('www-authenticate'), 'error="invalid_token"');
 	});
 
+	test('reads no body from a stranger', async ({ client }) => {
+		const response = await client.post('/mcp').header('content-type', 'application/json').json('{ not json');
+
+		response.assertStatus(401);
+	});
+
+	test('limits the requests of an account', async ({ client }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		const adaToken = await issueToken(client, ada);
+		const bobToken = await issueToken(client, bob);
+
+		for (let request = 0; request < 300; request++) {
+			await client.get('/mcp').bearerToken(adaToken);
+		}
+
+		const refused = await rpc(client, adaToken, 'tools/list', {});
+		const served = await rpc(client, bobToken, 'tools/list', {});
+
+		refused.assertStatus(429);
+		served.assertStatus(200);
+	});
+
 	test('introduces itself with the site name and icon', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);
