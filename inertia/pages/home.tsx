@@ -6,6 +6,7 @@ import { CookingDevices } from '~/home/cooking_devices';
 import { Faq } from '~/home/faq';
 import { FridgeCompare } from '~/home/fridge_compare';
 import { InventoryScreens } from '~/home/inventory_screens';
+import { InvitationLetters } from '~/home/invitation_letters';
 import { Point } from '~/home/point';
 import { RecipeScreen } from '~/home/recipe_screen';
 import { SignupActions } from '~/home/signup_actions';
@@ -49,14 +50,15 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 					</h1>
 					<p className="max-w-xl text-lg text-pretty text-muted-foreground sm:text-xl">
 						Mon Garde-Manger est une application gratuite qui tient l'inventaire de ta cuisine avec les dates de
-						péremption et range tes recettes. Reliée à Claude ou à ChatGPT, elle se met à jour d'une photo de tes
-						courses et te propose des recettes avec ce qu'il te reste.
+						péremption et range tes recettes. Tu la partages avec les personnes de ton foyer. Reliée à Claude ou à
+						ChatGPT, elle se met à jour d'une photo de tes courses et te propose des recettes avec ce qu'il te reste.
 					</p>
 					<SignupActions location="hero" />
 					<ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
 						<Point swatch="mustard">Gratuit</Point>
 						<Point swatch="tomato">Sans publicité</Point>
 						<Point swatch="sage">Hébergé en Europe</Point>
+						<Point swatch="cornflower">Partagé en famille</Point>
 					</ul>
 				</div>
 				<FridgeCompare />
@@ -135,53 +137,81 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 				</div>
 			</section>
 
-			<section className="page-width flex flex-col gap-16 py-16 sm:gap-20 sm:py-24">
-				<div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
-					<AssistantChat />
-					<div className="flex flex-col gap-5 lg:sticky lg:top-8">
-						<h2 className="text-4xl sm:text-5xl">Ton assistant IA tient le stock avec toi.</h2>
-						<p className="text-lg text-muted-foreground">
-							Connecte Mon Garde-Manger à Claude ou à ChatGPT. L'assistant lit ton inventaire et tes recettes, et les
-							met à jour quand tu le lui demandes, jusqu'à retirer du stock ce que tu viens de cuisiner.
-						</p>
-						<ul className="flex flex-col gap-3.5">
-							<Point swatch="mustard">
-								<strong>Au retour des courses</strong>, envoie-lui une photo : il ajoute les produits à ton
-								garde-manger.
-							</Point>
-							<Point swatch="tomato">
-								<strong>Pour le repas du soir</strong>, il propose une recette avec ce qui périme et l'enregistre si
-								elle te plaît.
-							</Point>
-							<Point swatch="sage">
-								<strong>Avant de faire les courses</strong>, il prépare ta liste à partir du stock bas et des recettes
-								que tu veux faire.
-							</Point>
-							<Point swatch="cornflower">
-								Tu l'autorises une fois, tu le révoques quand tu veux depuis ton compte.
-							</Point>
-						</ul>
-						<Link route="features.assistant" className="w-fit font-semibold text-primary hover:underline">
-							L'assistant IA en détail
-						</Link>
-					</div>
+			<section className="page-width grid grid-cols-1 items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
+				<div className="flex flex-col gap-5">
+					<h2 className="text-4xl sm:text-5xl">Un garde-manger pour tout le foyer.</h2>
+					<p className="text-lg text-muted-foreground">
+						Invite les personnes avec qui tu vis. Vous partagez l'inventaire, la liste de courses et les recettes,
+						chacun avec son propre compte.
+					</p>
+					<ul className="flex flex-col gap-3.5">
+						<Point swatch="cornflower">
+							<strong>La liste de courses</strong> rassemble ce que chacun a ajouté.
+						</Point>
+						<Point swatch="mustard">
+							<strong>L'alerte du matin</strong> prévient tous les membres de ce qui périme.
+						</Point>
+						<Point swatch="sage">
+							<strong>Tu as ton propre foyer</strong>, et tu peux en rejoindre d'autres, celui de tes parents par
+							exemple.
+						</Point>
+					</ul>
+					<Link route="features.sharing" className="w-fit font-semibold text-primary hover:underline">
+						Le partage en famille en détail
+					</Link>
 				</div>
+				<InvitationLetters />
+			</section>
 
-				<div className="flex flex-col gap-8">
-					<h2 className="text-4xl sm:text-5xl">Le brancher prend deux minutes.</h2>
-					<ConnectorGuide mcpUrl={mcpUrl} />
+			<section className="border-y bg-card py-16 sm:py-24">
+				<div className="page-width flex flex-col gap-16 sm:gap-20">
+					<div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
+						<AssistantChat />
+						<div className="flex flex-col gap-5 lg:sticky lg:top-8">
+							<h2 className="text-4xl sm:text-5xl">Ton assistant IA tient le stock avec toi.</h2>
+							<p className="text-lg text-muted-foreground">
+								Connecte Mon Garde-Manger à Claude ou à ChatGPT. L'assistant lit ton inventaire et tes recettes, et les
+								met à jour quand tu le lui demandes, jusqu'à retirer du stock ce que tu viens de cuisiner.
+							</p>
+							<ul className="flex flex-col gap-3.5">
+								<Point swatch="mustard">
+									<strong>Au retour des courses</strong>, envoie-lui une photo : il ajoute les produits à ton
+									garde-manger.
+								</Point>
+								<Point swatch="tomato">
+									<strong>Pour le repas du soir</strong>, il propose une recette avec ce qui périme et l'enregistre si
+									elle te plaît.
+								</Point>
+								<Point swatch="sage">
+									<strong>Avant de faire les courses</strong>, il prépare ta liste à partir du stock bas et des recettes
+									que tu veux faire.
+								</Point>
+								<Point swatch="cornflower">
+									Tu l'autorises une fois, tu le révoques quand tu veux depuis ton compte.
+								</Point>
+							</ul>
+							<Link route="features.assistant" className="w-fit font-semibold text-primary hover:underline">
+								L'assistant IA en détail
+							</Link>
+						</div>
+					</div>
+
+					<div className="flex flex-col gap-8">
+						<h2 className="text-4xl sm:text-5xl">Le brancher prend deux minutes.</h2>
+						<ConnectorGuide mcpUrl={mcpUrl} />
+					</div>
 				</div>
 			</section>
 
-			<section className="border-y bg-card py-16 sm:py-20">
+			<section className="border-b py-16 sm:py-20">
 				<div className="page-width grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
 					<h2 className="text-4xl sm:text-5xl">Ce qui ne changera pas.</h2>
 					<dl className="divide-y border-y">
 						{[
-							['Prix', 'Gratuit'],
+							['Prix', 'Gratuit, partage compris'],
 							['Publicité et pistage', 'Aucun'],
 							['Hébergement', 'Allemagne, Union européenne'],
-							['Tes données', 'Supprimées depuis ton compte, en un clic'],
+							['Tes données', 'Supprimées quand tu veux depuis ton compte'],
 							['Invités en cuisine', 'Sans compte'],
 						].map(([term, value]) => (
 							<div key={term} className="flex justify-between gap-6 py-3.5">

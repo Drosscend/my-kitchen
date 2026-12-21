@@ -12,6 +12,7 @@ const publicRoutes = new Set([
 	'GET /recipe-app',
 	'GET /expiry-dates',
 	'GET /shopping-list',
+	'GET /household-sharing',
 	'GET /ai-assistant',
 	'GET /legal',
 	'GET /robots.txt',

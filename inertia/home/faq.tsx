@@ -19,7 +19,7 @@ const questions = [
 	{
 		question: 'Que peut faire l’assistant dans mon garde-manger ?',
 		answer:
-			'Il dispose de dix-sept actions : lire l’inventaire, la liste de courses et les recettes, ajouter, modifier ou retirer un ingrédient, retirer du stock ce qu’un plat a utilisé, remplir la liste de courses et ranger les achats, et enregistrer, modifier ou supprimer une recette. Il ne voit que ton compte, et tu lui retires l’accès quand tu veux.',
+			'Il dispose de dix-huit actions : voir tes foyers, lire l’inventaire, la liste de courses et les recettes, ajouter, modifier ou retirer un ingrédient, retirer du stock ce qu’un plat a utilisé, remplir la liste de courses et ranger les achats, et enregistrer, modifier ou supprimer une recette. Il ne voit que les foyers dont tu fais partie, et tu lui retires l’accès quand tu veux.',
 	},
 	{
 		question: 'Quelle différence entre une DLC et une DDM ?',
@@ -37,8 +37,19 @@ const questions = [
 			'Non. Ils scannent le QR code du mode cuisine, ou saisissent son code à six chiffres, et suivent la recette sur leur téléphone. Les étapes et les minuteurs avancent sur tous les écrans.',
 	},
 	{
+		question: 'Puis-je partager mon garde-manger avec ma famille ?',
+		answer:
+			'Oui. Tu invites les personnes de ton foyer par e-mail ou par lien, et vous partagez l’inventaire, la liste de courses et les recettes. Chacun a son propre compte, gratuit, et le nombre de personnes n’est pas limité.',
+	},
+	{
+		question: 'Que se passe-t-il quand quelqu’un quitte le foyer ?',
+		answer:
+			'Il n’y a plus accès, et ce qu’il y a ajouté reste au foyer. Son propre foyer ne change pas. Pour revenir, il lui faut une nouvelle invitation.',
+	},
+	{
 		question: 'Où sont stockées mes données ?',
-		answer: 'Sur un serveur en Allemagne, dans l’Union européenne. Tu les supprimes depuis ton compte, en un clic.',
+		answer:
+			'Sur un serveur en Allemagne, dans l’Union européenne. Tu les supprimes quand tu veux depuis ton compte. Un foyer partagé reste à ses autres membres.',
 	},
 ];
 

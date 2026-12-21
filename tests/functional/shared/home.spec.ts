@@ -36,6 +36,7 @@ test.group('Home page', (group) => {
 			['/recipe-app', 'Une application pour ranger tes recettes et les cuisiner.'],
 			['/expiry-dates', 'application qui suit les dates de péremption de ton frigo et de tes placards.'],
 			['/shopping-list', 'Une liste de courses reliée à ton garde-manger.'],
+			['/household-sharing', 'Ta liste de courses et ton garde-manger, partagés en famille.'],
 			['/ai-assistant', 'Ton garde-manger dans Claude et ChatGPT.'],
 		];
 
@@ -74,6 +75,7 @@ test.group('Home page', (group) => {
 		assert.include(sitemap.text(), '<loc>http://localhost:3333/recipe-app</loc>');
 		assert.include(sitemap.text(), '<loc>http://localhost:3333/expiry-dates</loc>');
 		assert.include(sitemap.text(), '<loc>http://localhost:3333/shopping-list</loc>');
+		assert.include(sitemap.text(), '<loc>http://localhost:3333/household-sharing</loc>');
 		assert.include(sitemap.text(), '<loc>http://localhost:3333/ai-assistant</loc>');
 	});
 

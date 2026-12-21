@@ -6,6 +6,7 @@ import {
 	type LucideIcon,
 	PlugIcon,
 	ShoppingBasketIcon,
+	UserPlusIcon,
 } from 'lucide-react';
 import { type ReactElement, useState } from 'react';
 import { client } from '~/client';
@@ -66,7 +67,7 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
 		setOpen(false);
 	}
 
-	function start(choice: 'ingredient' | 'shopping' | 'recipe' | 'assistant') {
+	function start(choice: 'ingredient' | 'shopping' | 'recipe' | 'sharing' | 'assistant') {
 		trackEvent('welcome-start', { choice });
 		close();
 	}
@@ -109,6 +110,16 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
 						link={<Link route="recipes.create" routeParams={{ household: household.id }} />}
 						onClick={() => start('recipe')}
 					/>
+					{household.isOwn && (
+						<Starter
+							icon={UserPlusIcon}
+							swatch="cinnamon"
+							title="Inviter ton foyer"
+							text="Un e-mail ou un lien suffit."
+							link={<Link route="households.show" routeParams={{ household: household.id }} />}
+							onClick={() => start('sharing')}
+						/>
+					)}
 					<Starter
 						icon={PlugIcon}
 						swatch="sage"
