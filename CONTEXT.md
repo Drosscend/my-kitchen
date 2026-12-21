@@ -26,7 +26,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Creator**: the member who created a household, who manages it and is never removed from it: its name, its invitations and its warning days. A household whose creator deleted their account has none, and nobody manages it.
 
-**Invitation**: a link its creator makes to join a household, open seven days to whoever holds it, mailed to an address or handed out. One mailed also waits on the account page of its address, signalled in the household menu of the header, until that address joins or declines it. Removing a member ends the links and the invitation of their address. Joining needs a confirmed address.
+**Invitation**: a link its creator makes to join a household, open seven days to whoever holds it, mailed to an address or handed out. One mailed also waits on the account page of its address, signalled in the household menu of the header, until that address joins or declines it. Once expired, it is deleted the next night, with the address it holds. Removing a member ends the links and the invitation of their address. Joining needs a confirmed address.
 
 ## Inventory
 

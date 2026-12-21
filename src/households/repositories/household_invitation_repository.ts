@@ -122,6 +122,14 @@ export class HouseholdInvitationRepository {
 		return result.numDeletedRows > 0n;
 	}
 
+	async deleteExpired(now: Date) {
+		await this.transactions
+			.currentDatabase()
+			.deleteFrom('household_invitations')
+			.where('expires_at', '<=', now)
+			.execute();
+	}
+
 	async delete(id: string) {
 		await this.transactions.currentDatabase().deleteFrom('household_invitations').where('id', '=', id).execute();
 	}
