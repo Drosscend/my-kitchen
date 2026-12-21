@@ -1,4 +1,4 @@
-import { Form, useRouter } from '@adonisjs/inertia/react';
+import { useRouter } from '@adonisjs/inertia/react';
 import {
 	Autocomplete,
 	AutocompleteContent,
@@ -60,8 +60,6 @@ function suggestionId({ name, state }: Suggestion) {
 	return `${name}:${state}`;
 }
 
-const VISIT_OPTIONS = { preserveScroll: true, preserveState: true, async: true };
-
 export function AddItemForm(props: AddItemFormProps) {
 	const household = useHousehold();
 	const router = useRouter();
@@ -72,30 +70,51 @@ export function AddItemForm(props: AddItemFormProps) {
 		? search(suggestionsFor(props), name, (suggestion) => [suggestion.name]).slice(0, 5)
 		: [];
 
+	/**
+	 * The field empties at once, ready for the next item, and gets back a name
+	 * the server did not take.
+	 */
+	function add(item: { name: string; state?: string }) {
+		let isAdded = false;
+		setName('');
+		router.visit(
+			{ route: 'shopping.store', routeParams: { household: household.id } },
+			{
+				preserveScroll: true,
+				preserveState: true,
+				async: true,
+				data: item,
+				onSuccess: (page) => {
+					isAdded = !page.flash.error;
+				},
+				onFinish: () => {
+					if (!isAdded) {
+						setName((current) => current || item.name);
+					}
+				},
+			},
+		);
+	}
+
 	function change(value: string, picked?: string) {
 		const suggestion = suggestions.find((candidate) => suggestionId(candidate) === picked);
 
-		if (!suggestion) {
+		if (suggestion) {
+			add({ name: suggestion.name, state: suggestion.state });
+		} else {
 			setName(value);
-
-			return;
 		}
-
-		router.visit(
-			{ route: 'shopping.store', routeParams: { household: household.id } },
-			{ ...VISIT_OPTIONS, data: { name: suggestion.name, state: suggestion.state } },
-		);
-		setName('');
 	}
 
 	return (
-		<Form
-			route="shopping.store"
-			routeParams={{ household: household.id }}
-			options={VISIT_OPTIONS}
-			transform={() => ({ name })}
-			onBefore={() => name.trim() !== ''}
-			onStart={() => setName('')}
+		<form
+			onSubmit={(event) => {
+				event.preventDefault();
+
+				if (name.trim()) {
+					add({ name });
+				}
+			}}
 			className="relative flex h-12 items-center rounded-xl border border-input bg-card shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 lg:w-md"
 		>
 			<Autocomplete
@@ -139,6 +158,6 @@ export function AddItemForm(props: AddItemFormProps) {
 					</AutocompleteContent>
 				)}
 			</Autocomplete>
-		</Form>
+		</form>
 	);
 }

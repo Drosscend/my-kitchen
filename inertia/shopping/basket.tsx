@@ -44,7 +44,11 @@ export function Basket({ items, catalog }: BasketProps) {
 				</div>
 			)}
 
-			<DialogSheet open={dialog === 'content' && picked.length > 0} onOpenChange={() => setDialog(null)}>
+			<DialogSheet
+				open={dialog === 'content' && picked.length > 0}
+				onOpenChange={() => setDialog(null)}
+				onOpenChangeComplete={(isOpen) => isOpen || setDialog((current) => (current === 'content' ? null : current))}
+			>
 				<DialogSheetContent className="sm:max-w-lg">
 					<DialogHeader>
 						<DialogTitle className="text-xl font-extrabold">Dans le panier</DialogTitle>
