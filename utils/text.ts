@@ -74,20 +74,26 @@ const FRACTIONS: [number, string][] = [
 	[7 / 8, '⅞'],
 ];
 
+/**
+ * Three significant digits, and every digit before the comma. A fraction stands for its value written with two
+ * decimals, 0.33 or 0.67, but not for its neighbours: 0.13 is not an eighth.
+ */
 export function formatAmount(value: number) {
 	if (Number.isInteger(value)) {
 		return String(value);
 	}
 
 	const whole = Math.floor(value);
-	const fraction = FRACTIONS.find(([ratio]) => Math.abs(value - whole - ratio) < 0.01);
+	const fraction = FRACTIONS.find(([ratio]) => Math.abs(value - whole - ratio) < 0.004);
 
 	if (fraction) {
 		return `${whole || ''}${fraction[1]}`;
 	}
 
 	return value.toLocaleString('fr-FR', {
-		maximumFractionDigits: value < 10 ? 1 : 0,
+		maximumSignificantDigits: 3,
+		maximumFractionDigits: 0,
+		roundingPriority: 'morePrecision',
 		useGrouping: false,
 	});
 }

@@ -1,9 +1,56 @@
 import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { householdPath } from '#tests/helpers/households';
+import { errorText, issueToken, rpc, structured } from '#tests/helpers/mcp';
+import { resetState } from '#tests/helpers/state';
+import { createUser } from '#tests/helpers/users';
 
-test.group('Request body', () => {
+const UNSTORABLE_NAME = 'Fa\0rine\uD83D';
+
+const FLOUR = {
+	name: UNSTORABLE_NAME,
+	quantity: 1,
+	unit: 'kg',
+	category: 'starches',
+	state: 'dry',
+	lowStockThreshold: 0,
+};
+
+test.group('Request body', (group) => {
+	group.each.setup(async () => {
+		await resetState();
+		mail.fake();
+
+		return () => mail.restore();
+	});
+
+	test('loses the characters Postgres cannot store', async ({ client }) => {
+		const ada = await createUser('ada@example.com');
+		const path = await householdPath(ada);
+
+		const added = await client.post(`${path}/inventory`).loginAs(ada).json(FLOUR);
+		const inventory = await client.get(`${path}/inventory`).loginAs(ada).withInertia();
+		const recipe = await client.get(`${path}/recipes/a%00b`).loginAs(ada);
+
+		added.assertStatus(302);
+		inventory.assertInertiaPropsContains({ ingredients: [{ name: 'Farine' }] });
+		recipe.assertStatus(404);
+	});
+
+	test('loses them in the call of an assistant too', async ({ client, assert }) => {
+		const ada = await createUser('ada@example.com');
+		const token = await issueToken(client, ada);
+
+		const added = await rpc(client, token, 'tools/call', { name: 'add_ingredient', arguments: FLOUR });
+		const unknown = await rpc(client, token, 'tools/call', { name: 'get_recipe', arguments: { id: 'a\0b' } });
+
+		assert.containsSubset(structured(added), { ingredient: { name: 'Farine' } });
+		assert.include(errorText(unknown), 'Recette introuvable');
+	});
+
 	test('writes no file of an anonymous multipart request to disk', async ({ client, assert, cleanup }) => {
 		const uploads = await mkdtemp(join(tmpdir(), 'my-kitchen-uploads-'));
 		const variables = ['TMPDIR', 'TMP', 'TEMP'] as const;

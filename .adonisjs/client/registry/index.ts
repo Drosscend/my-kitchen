@@ -230,6 +230,12 @@ const routes = {
     tokens: [[0,"oauth"],[0,"interaction"],[1,"uid"],[0,"deny"]],
     types: placeholder as Registry['oauth.authorization.deny']['types'],
   },
+  'oauth.error': {
+    methods: ["GET","HEAD"],
+    pattern: '/connection-error',
+    tokens: [[0,"connection-error"]],
+    types: placeholder as Registry['oauth.error']['types'],
+  },
   'new_account.create': {
     methods: ["GET","HEAD"],
     pattern: '/signup',

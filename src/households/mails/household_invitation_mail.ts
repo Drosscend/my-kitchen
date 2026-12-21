@@ -19,7 +19,7 @@ export default class HouseholdInvitationMail extends BaseMail {
 			.subject(subject)
 			.htmlView('emails/household_invitation', {
 				subject,
-				preheader: 'Partagez le garde-manger, la liste de courses et les recettes.',
+				preheader: 'Partage le garde-manger, la liste de courses et les recettes.',
 				logoUrl: `${appUrl}/email-logo.png`,
 				inviterName: this.inviterName,
 				householdName: this.householdName,

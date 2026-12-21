@@ -18,7 +18,18 @@
     @end
 
     @if(umamiScriptUrl && umamiWebsiteId && request.url() !== '/cook/demo')
-      <script defer src="{{ umamiScriptUrl }}" data-website-id="{{ umamiWebsiteId }}" data-performance="true"></script>
+      <script nonce="{{ cspNonce }}">
+        function withoutSecrets(type, payload) {
+          const redact = (address) =>
+            address
+              ?.replace(/\/(reset-password|verify-email|invitations|notifications\/unsubscribe)\/[^/?#]+/, '/$1/:token')
+              .replace(/\/cook\/\d+/, '/cook/:code')
+              .replace(/(\/auth\/google\/callback)\?[^#]*/, '$1');
+
+          return { ...payload, url: redact(payload.url), referrer: redact(payload.referrer) };
+        }
+      </script>
+      <script defer src="{{ umamiScriptUrl }}" data-website-id="{{ umamiWebsiteId }}" data-performance="true" data-before-send="withoutSecrets"></script>
     @end
 
     @viteReactRefresh()

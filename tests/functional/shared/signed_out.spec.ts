@@ -4,8 +4,8 @@ import { resetState } from '#tests/helpers/state';
 
 /**
  * Open to visitors: the presentation pages, the probes, the guest forms,
- * the links mailed to an address, and the cooking session a phone without
- * an account joins by its code.
+ * the links mailed to an address, the failed connection of an assistant,
+ * and the cooking session a phone without an account joins by its code.
  */
 const publicRoutes = new Set([
 	'GET /',
@@ -16,6 +16,7 @@ const publicRoutes = new Set([
 	'GET /legal',
 	'GET /robots.txt',
 	'GET /sitemap.xml',
+	'GET /connection-error',
 	'GET /up',
 	'GET /health',
 	'GET /signup',

@@ -20,6 +20,7 @@ paths:
 
 - A route on the content of a household lives under `/households/:household` and goes through `auth`, `verified` and `household`. Read the household from `ctx.householdId`, never from the body.
 - A route that sends a mail on demand or accepts a guessable code takes a throttle of `start/limiter.ts`.
+- A route whose address holds a secret, such as a token or a code, is hidden from Umami by `withoutSecrets` in `resources/views/inertia_layout.edge`.
 - A page search engines index is rendered on the server by `config/inertia.ts`, listed in the sitemap controller, and passes its `seo` props.
 
 ## Transformers

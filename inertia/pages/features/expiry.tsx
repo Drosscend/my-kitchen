@@ -42,7 +42,7 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								<strong>L'épicerie sèche</strong> te prévient deux semaines avant, un mois pour les épices.
 							</Point>
 							<Point swatch="sage">
-								<strong>Le délai se règle</strong> pour chaque catégorie depuis ton compte.
+								<strong>Le délai se règle</strong> pour chaque catégorie sur la page de ton foyer.
 							</Point>
 						</ul>
 					</div>

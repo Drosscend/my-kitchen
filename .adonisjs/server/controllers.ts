@@ -74,6 +74,7 @@ export const controllers = {
   },
   oauth: {
     AuthorizeClient: () => import('#app/oauth/controllers/authorize_client_controller'),
+    ConnectionError: () => import('#app/oauth/controllers/connection_error_controller'),
     DenyClient: () => import('#app/oauth/controllers/deny_client_controller'),
   },
   recipes: {

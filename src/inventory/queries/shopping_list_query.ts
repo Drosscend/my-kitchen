@@ -65,6 +65,7 @@ export class ShoppingListQuery {
 			])
 			.where('shopping_items.household_id', '=', householdId.toString())
 			.orderBy('shopping_items.created_at')
+			.orderBy('shopping_items.id')
 			.execute();
 
 		return records

@@ -111,6 +111,14 @@ test.group('Google sign-in', (group) => {
 		response.assertFlashMessage('error', 'Connexion avec Google annulée');
 	});
 
+	test('keeps the authorization code out of the address of a user already signed in', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+
+		const response = await client.get(`/auth/google/callback?state=${STATE}&code=a-code`).loginAs(user);
+
+		assertRedirectedTo(response, '/inventory');
+	});
+
 	test('never logs a Google account in with a password', async ({ client }) => {
 		await createGoogleUser('ada@example.com');
 

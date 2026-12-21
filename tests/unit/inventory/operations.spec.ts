@@ -146,6 +146,21 @@ test.group('Inventory operations', (group) => {
 		assert.deepEqual(after, before);
 	});
 
+	test('keeps the items listed at the same instant in one order', async ({ assert }) => {
+		const { ada, household, householdId } = await sharedKitchen();
+		const shoppingList = await app.container.make(ShoppingListQuery);
+		const bread = { household_id: householdId, quantity: 1, unit: 'piece', category: 'bakery', state: 'fresh' };
+
+		await db
+			.insertInto('shopping_items')
+			.values(['c', 'a', 'b'].map((id) => ({ ...bread, id, name: id, created_at: '2026-03-10T08:00:00Z' })))
+			.execute();
+
+		const items = await shoppingList.execute(ada, household);
+		const loaves = items?.filter(({ category }) => category === 'bakery').map(({ id }) => id);
+		assert.deepEqual(loaves, ['a', 'b', 'c']);
+	});
+
 	test('applies one rule to a name and a quantity, whichever door they come through', async ({ assert }) => {
 		const { ada, householdId, id } = await sharedKitchen();
 		const addIngredient = await app.container.make(AddIngredient);

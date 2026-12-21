@@ -1,6 +1,6 @@
 import { generateKeyPairSync } from 'node:crypto';
-import string from '@adonisjs/core/helpers/string';
 import logger from '@adonisjs/core/services/logger';
+import { urlFor } from '@adonisjs/core/services/url_builder';
 import Provider, { errors, interactionPolicy, type Configuration } from 'oidc-provider';
 import { OAuthAdapter } from '#app/oauth/adapter';
 import { appUrl } from '#config/app';
@@ -122,18 +122,14 @@ const configuration: Configuration = {
 		pushed_authorization_request: `${OAUTH_PREFIX}/request`,
 	},
 
+	/**
+	 * What went wrong is told in English, to the developer of the client: it
+	 * goes to the logs, and the person to a page of the application.
+	 */
 	renderError: (ctx, out) => {
-		const description = out.error_description ?? out.error;
-		ctx.type = 'html';
-		ctx.body = `<!doctype html>
-<html lang="fr">
-<head><meta charset="utf-8"><title>Connexion impossible</title></head>
-<body>
-<h1>Connexion impossible</h1>
-<p>L'assistant n'a pas pu être relié à Mon Garde-Manger. Relance la connexion depuis l'assistant.</p>
-<pre>${string.escapeHTML(String(description))}</pre>
-</body>
-</html>`;
+		logger.warn({ error: out.error, reason: out.error_description }, 'oauth request refused');
+		ctx.status = 303;
+		ctx.redirect(urlFor('oauth.error'));
 	},
 };
 
