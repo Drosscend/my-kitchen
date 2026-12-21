@@ -176,10 +176,12 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 
 						<Subsection title="Connexion avec Google">
 							<p>
-								Si tu choisis de te connecter avec Google, Google transmet ton nom, ton adresse e-mail, l'indication
-								qu'elle est vérifiée et ton identifiant Google. Seuls ton adresse, ton prénom et cet identifiant sont
-								conservés, pour te reconnaître aux connexions suivantes. L'application ne reçoit jamais ton mot de passe
-								Google et n'accède à aucune autre donnée de ton compte Google. Google traite ces informations selon sa{' '}
+								Si tu choisis de te connecter avec Google ou de lier ton compte Google, Google transmet ton nom, ton
+								adresse e-mail, l'indication qu'elle est vérifiée et ton identifiant Google. L'identifiant est conservé
+								pour te reconnaître aux connexions suivantes, jusqu'à ce que tu le délies ou supprimes ton compte, ainsi
+								que ton adresse et ton prénom si la connexion crée ton compte. L'application ne reçoit jamais ton mot de
+								passe Google et n'accède à aucune autre donnée de ton compte Google. Google traite ces informations
+								selon sa{' '}
 								<ExternalLink href="https://policies.google.com/privacy">politique de confidentialité</ExternalLink>.
 							</p>
 						</Subsection>

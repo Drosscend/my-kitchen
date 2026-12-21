@@ -4,6 +4,8 @@ import type { User } from '#identity/domain/user';
 export type AccountChange =
 	| { type: 'password_changed' }
 	| { type: 'email_changed' }
+	| { type: 'google_linked' }
+	| { type: 'google_unlinked' }
 	| { type: 'application_connected'; clientName: string };
 
 /**

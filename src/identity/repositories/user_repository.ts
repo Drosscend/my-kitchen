@@ -157,7 +157,7 @@ export class UserRepository {
 		return this.#toDomain(record);
 	}
 
-	async linkGoogleAccount(id: UserIdentifier, googleId: string) {
+	async updateGoogleId(id: UserIdentifier, googleId: string | null) {
 		const record = await this.transactions
 			.currentDatabase()
 			.updateTable('users')

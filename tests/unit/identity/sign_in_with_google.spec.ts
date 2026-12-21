@@ -1,6 +1,8 @@
 import app from '@adonisjs/core/services/app';
+import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
 import { SignInWithGoogle } from '#identity/actions/sign_in_with_google';
+import GoogleLinkMail from '#identity/mails/google_link_mail';
 import { resetState } from '#tests/helpers/state';
 import { createGoogleUser, createUser, storedUser } from '#tests/helpers/users';
 
@@ -12,7 +14,12 @@ const profile = {
 };
 
 test.group('SignInWithGoogle', (group) => {
-	group.each.setup(() => resetState());
+	group.each.setup(async () => {
+		await resetState();
+		mail.fake();
+
+		return () => mail.restore();
+	});
 
 	test('creates a confirmed account without a password for a new Google user', async ({ assert }) => {
 		const signInWithGoogle = await app.container.make(SignInWithGoogle);
@@ -49,6 +56,7 @@ test.group('SignInWithGoogle', (group) => {
 	});
 
 	test('links the confirmed account holding the same address and keeps its password', async ({ assert }) => {
+		const mailer = mail.fake();
 		const user = await createUser('ada@example.com');
 		const signInWithGoogle = await app.container.make(SignInWithGoogle);
 
@@ -59,6 +67,7 @@ test.group('SignInWithGoogle', (group) => {
 		const stored = await storedUser('ada@example.com');
 		assert.equal(stored?.google_id, 'google-ada');
 		assert.isNotNull(stored?.password);
+		mailer.mails.assertQueuedCount(GoogleLinkMail, 1);
 	});
 
 	test('refuses to link an account whose address was never confirmed', async ({ assert }) => {
