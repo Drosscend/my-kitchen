@@ -12,6 +12,7 @@ import {
 	INGREDIENT_STATES,
 	isPerishable,
 	parseCatalogValues,
+	roundQuantity,
 	unitLabel,
 	type ExpiryKind,
 	type IngredientCategory,
@@ -27,6 +28,7 @@ import {
 	warningDaysFor,
 	type ExpiryStatus,
 } from '#inventory/domain/expiry';
+import { isLowStock } from '#inventory/domain/ingredient';
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import { daysUntil, today } from '#utils/dates';
@@ -201,7 +203,7 @@ export class InventoryQuery {
 					};
 				});
 
-				const quantity = batches.reduce((total, batch) => total + batch.quantity, 0);
+				const quantity = roundQuantity(batches.reduce((total, batch) => total + batch.quantity, 0));
 				const urgent = mostUrgent(batches);
 
 				return {
@@ -215,7 +217,7 @@ export class InventoryQuery {
 					state,
 					stateLabel: INGREDIENT_STATES[state].label,
 					lowStockThreshold: record.low_stock_threshold,
-					isLowStock: quantity < record.low_stock_threshold,
+					isLowStock: isLowStock(quantity, record.low_stock_threshold),
 					lastBatchQuantity: record.last_batch_quantity,
 					isPerishable: isPerishable(state, category),
 					batches,

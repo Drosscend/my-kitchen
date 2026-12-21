@@ -75,8 +75,7 @@ type Product = Pick<
  */
 function usualQuantity(product: Product) {
 	return (
-		product.lastBatchQuantity ??
-		(product.lowStockThreshold || (product.unit === 'g' || product.unit === 'mL' ? 500 : 1))
+		product.lastBatchQuantity || product.lowStockThreshold || (product.unit === 'g' || product.unit === 'mL' ? 500 : 1)
 	);
 }
 
@@ -135,7 +134,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			householdId,
 			ingredientId: product.id,
 			name: product.name,
-			quantity: (amount && convertQuantity(amount.quantity, amount.unit, product.unit)) ?? usualQuantity(product),
+			quantity: (amount && convertQuantity(amount.quantity, amount.unit, product.unit)) || usualQuantity(product),
 			unit: product.unit,
 			category: product.category,
 			state: product.state,

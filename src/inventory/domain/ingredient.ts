@@ -3,6 +3,7 @@ import { Entity } from '#core/domain/entity';
 import { err, ok, type Result } from '#core/result';
 import {
 	defaultExpiryKind,
+	roundQuantity,
 	type ExpiryKind,
 	type IngredientCategory,
 	type IngredientState,
@@ -68,9 +69,17 @@ export interface BatchNotFoundError {
 }
 
 /**
- * Below this, what floating point subtraction leaves of a batch is dust.
+ * Below this, what is left of a batch is dust: three thirds, each rounded,
+ * leave a millionth.
  */
-const DUST_QUANTITY = 1e-9;
+const DUST_QUANTITY = 1e-5;
+
+/**
+ * A zero threshold never triggers.
+ */
+export function isLowStock(quantity: number, lowStockThreshold: number) {
+	return roundQuantity(quantity) < roundQuantity(lowStockThreshold);
+}
 
 /**
  * First expired, first out: dated batches by date, undated ones last, the
@@ -110,7 +119,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	get quantity() {
-		return this.props.batches.reduce((total, batch) => total + batch.quantity, 0);
+		return roundQuantity(this.props.batches.reduce((total, batch) => total + batch.quantity, 0));
 	}
 
 	get unit() {
@@ -157,11 +166,10 @@ export class Ingredient extends Entity<IngredientProperties> {
 	 * the low stock threshold. Staying low, or restocking, never counts.
 	 */
 	ranOutSince(before: Ingredient) {
-		const wasEnough = before.quantity > 0 && before.quantity >= this.lowStockThreshold;
+		const wasEnough = before.quantity > 0 && !isLowStock(before.quantity, this.lowStockThreshold);
+		const isLow = isLowStock(this.quantity, this.lowStockThreshold);
 
-		return (
-			this.quantity < before.quantity && (this.quantity === 0 || (wasEnough && this.quantity < this.lowStockThreshold))
-		);
+		return this.quantity < before.quantity && (this.quantity === 0 || (wasEnough && isLow));
 	}
 
 	/**
@@ -186,7 +194,8 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	/**
-	 * A batch with the same expiry as an existing one joins it.
+	 * A batch with the same expiry as an existing one joins it, and makes it
+	 * the latest.
 	 */
 	withBatch(input: BatchInput, at: Date) {
 		const expiry = this.#expiryOf(input, null);
@@ -194,16 +203,11 @@ export class Ingredient extends Entity<IngredientProperties> {
 
 		const batches = twin
 			? this.props.batches.map((batch) =>
-					batch === twin ? { ...batch, quantity: batch.quantity + input.quantity } : batch,
+					batch === twin ? { ...batch, quantity: batch.quantity + input.quantity, createdAt: at } : batch,
 				)
 			: [...this.props.batches, { id: createId(), quantity: input.quantity, expiry, createdAt: at }];
 
-		return new Ingredient({
-			...this.props,
-			batches,
-			lastBatchQuantity: input.quantity,
-			updatedAt: at,
-		});
+		return this.#withBatches(batches, at, { lastBatchQuantity: roundQuantity(input.quantity) });
 	}
 
 	withBatchChanges(batchId: string, changes: BatchChanges, at: Date): Result<Ingredient, BatchNotFoundError> {
@@ -290,7 +294,18 @@ export class Ingredient extends Entity<IngredientProperties> {
 		return current && { on: current.on, kind };
 	}
 
-	#withBatches(batches: IngredientBatchProperties[], at: Date) {
-		return new Ingredient({ ...this.props, batches, updatedAt: at });
+	/**
+	 * Every change of the stock goes through here, which rounds it: a batch
+	 * rounded to nothing is gone.
+	 */
+	#withBatches(batches: IngredientBatchProperties[], at: Date, changes: Partial<IngredientProperties> = {}) {
+		const rounded = batches.map((batch) => ({ ...batch, quantity: roundQuantity(batch.quantity) }));
+
+		return new Ingredient({
+			...this.props,
+			...changes,
+			batches: rounded.filter((batch) => batch.quantity > 0),
+			updatedAt: at,
+		});
 	}
 }

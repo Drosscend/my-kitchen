@@ -242,11 +242,18 @@ const UNIT_SCALES = {
 } satisfies Record<IngredientUnit, { measure: string; scale: number }>;
 
 /**
+ * To the milligram of a kilogram: 0.7 minus 0.4 is 0.3, not 0.29999999999999993.
+ */
+export function roundQuantity(quantity: number) {
+	return Math.round(quantity * 1e6) / 1e6;
+}
+
+/**
  * Null when the units do not measure the same thing.
  */
 export function convertQuantity(quantity: number, from: IngredientUnit, to: IngredientUnit) {
 	return UNIT_SCALES[from].measure === UNIT_SCALES[to].measure
-		? (quantity * UNIT_SCALES[from].scale) / UNIT_SCALES[to].scale
+		? roundQuantity((quantity * UNIT_SCALES[from].scale) / UNIT_SCALES[to].scale)
 		: null;
 }
 

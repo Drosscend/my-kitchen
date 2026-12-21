@@ -1,6 +1,6 @@
 import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { Ingredient, type IngredientBatchProperties } from '#inventory/domain/ingredient';
+import { Ingredient, isLowStock, type IngredientBatchProperties } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 
 const CREATED_AT = new Date('2026-01-01T00:00:00Z');
@@ -107,6 +107,33 @@ test.group('Ingredient', () => {
 
 		assert.deepEqual(quantities(same), [['a', 6]]);
 		assert.lengthOf(other.batches, 2);
+	});
+
+	test('counts tenths without a remainder', ({ assert }) => {
+		const at = new Date();
+		const flour = makeIngredient([batch('a', 0.7, null)]).with({ lowStockThreshold: 0.3 }, at);
+
+		const consumed = flour.adjustedBy(-0.4, at);
+		const emptied = [1, 2, 3].reduce((left) => left.adjustedBy(-1 / 3, at), makeIngredient([batch('a', 1, null)]));
+
+		assert.equal(consumed.quantity, 0.3);
+		assert.isFalse(consumed.ranOutSince(flour));
+		assert.lengthOf(emptied.batches, 0);
+		assert.isFalse(isLowStock(0.7 - 0.4, 0.3));
+	});
+
+	test('adds to the batch a purchase just joined', ({ assert }) => {
+		const ingredient = makeIngredient([
+			batch('joined', 2, '2026-03-12', new Date('2026-01-01T00:00:00Z')),
+			batch('other', 2, '2026-03-20', new Date('2026-01-05T00:00:00Z')),
+		]);
+
+		const bought = ingredient.withBatch({ quantity: 4, expiresOn: '2026-03-12' }, new Date('2026-01-10T00:00:00Z'));
+
+		assert.deepEqual(quantities(bought.adjustedBy(1, new Date())), [
+			['joined', 7],
+			['other', 2],
+		]);
 	});
 
 	test('gives a new date the default kind of the category', ({ assert }) => {
