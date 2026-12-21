@@ -180,7 +180,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'add_ingredient',
 		{
 			title: 'Ajouter un ingrédient',
-			description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité comme nouveau lot, sans doublon. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type habituel du produit. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.`,
+			description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité, dans son lot de même date ou dans un nouveau ; si les unités ne se convertissent pas, un autre ingrédient est créé. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type habituel du produit. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.`,
 			inputSchema: operationInput(AddIngredient.validator, {
 				quantity: { exclusiveMinimum: 0 },
 				state: stateHint,
@@ -205,7 +205,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		{
 			title: 'Modifier un ingrédient',
 			description:
-				"Modifie un ingrédient : quantité absolue, unité, catégorie, état, seuil de stock bas ou nom. Une baisse vide d'abord les lots qui périment le plus tôt, une hausse rejoint le dernier lot ajouté. Pour retirer ce qui a été consommé, préférer consume_ingredients. Un ingrédient qui tombe à zéro ou sous son seuil rejoint la liste de courses.",
+				"Modifie un ingrédient : quantité absolue, unité, catégorie, état, seuil de stock bas ou nom. Une nouvelle unité convertit le stock ; si elle ne mesure pas la même chose, des grammes aux pièces par exemple, donner aussi quantity, sinon le nombre reste tel quel. Une baisse vide d'abord les lots qui périment le plus tôt, une hausse rejoint le dernier lot ajouté. Pour retirer ce qui a été consommé, préférer consume_ingredients. Un ingrédient qui tombe à zéro ou sous son seuil rejoint la liste de courses.",
 			inputSchema: operationInput(UpdateIngredient.validator, {
 				state: stateHint,
 				lowStockThreshold: { description: "Stock bas sous cette quantité, dans l'unité de l'ingrédient ; 0 : jamais" },
@@ -260,7 +260,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		{
 			title: 'Modifier un lot',
 			description:
-				'Corrige la quantité, la date de péremption ou son type sur un lot. expiresOn à null retire la date.',
+				'Corrige la quantité, la date de péremption ou son type sur un lot. expiresOn à null retire la date. La quantité reste positive : pour ce qui a été consommé, utiliser consume_ingredients. Un ingrédient qui passe sous son seuil rejoint la liste de courses.',
 			inputSchema: operationInput(UpdateIngredientBatch.validator, {
 				quantity: { exclusiveMinimum: 0 },
 				expiresOn: expiresOnHint,
@@ -318,7 +318,8 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'remove_ingredient',
 		{
 			title: 'Retirer un ingrédient',
-			description: 'Supprime un ingrédient du garde-manger.',
+			description:
+				'Supprime définitivement un ingrédient du garde-manger, avec tous ses lots et son seuil. Son article éventuel reste sur la liste de courses. Pour un ingrédient consommé ou épuisé, utiliser consume_ingredients, qui le garde à zéro et le met sur la liste de courses.',
 			inputSchema: operationInput(RemoveIngredient.validator),
 			outputSchema: toolSchema(vine.create({ removed: vine.boolean({ strict: true }) })),
 			annotations: {

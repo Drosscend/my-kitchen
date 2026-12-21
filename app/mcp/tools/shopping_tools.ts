@@ -90,7 +90,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		'add_shopping_items',
 		{
 			title: 'Ajouter aux courses',
-			description: `Ajoute des articles à la liste de courses. Un nom connu du garde-manger prend son unité et sa catégorie, et sans amount la quantité du dernier achat. Un article déjà dans la liste n'est pas ajouté en double et garde sa quantité. Pour une recette, comparer d'abord avec list_ingredients et n'ajouter que ce qui manque. Catégories : ${categoryHelp}.`,
+			description: `Ajoute des articles à la liste de courses. Un nom connu du garde-manger prend son unité et sa catégorie ; sans amount, ou si son unité ne se convertit pas, il prend la quantité habituelle, celle du dernier achat si elle est connue. Un article déjà dans la liste n'est pas ajouté en double : il garde sa quantité et ressort du panier s'il y était. Pour une recette, comparer d'abord avec list_ingredients et n'ajouter que ce qui manque. Catégories : ${categoryHelp}.`,
 			inputSchema: operationInput(AddShoppingItems.validator, {
 				'items': { minItems: 1 },
 				'items.amount': { description: 'Quantité à acheter, pas celle de la recette quand elle est plus petite' },
@@ -119,7 +119,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		{
 			title: 'Modifier un article des courses',
 			description:
-				"Change la quantité d'un article ou le met dans le panier. L'unité, la catégorie et l'état d'un article lié à un ingrédient (ingredientId) viennent du garde-manger et ne changent pas ici : une quantité donnée dans une autre unité est convertie.",
+				"Change la quantité, l'unité, la catégorie ou l'état d'un article, ou le met dans le panier et l'en retire. L'unité, la catégorie et l'état d'un article lié à un ingrédient (ingredientId) viennent du garde-manger et ne changent pas ici : une quantité donnée dans une autre unité est convertie, ou refusée si l'unité ne se convertit pas.",
 			inputSchema: operationInput(
 				vine.create({
 					...UpdateShoppingItem.validator.schema.getProperties(),
