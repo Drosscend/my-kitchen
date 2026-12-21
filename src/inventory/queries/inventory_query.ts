@@ -4,7 +4,6 @@ import { sql } from 'kysely';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import {
-	defaultExpiryKind,
 	EXPIRY_KINDS,
 	INGREDIENT_CATEGORIES,
 	INGREDIENT_CATEGORY_VALUES,
@@ -19,6 +18,7 @@ import {
 	type IngredientState,
 	type IngredientUnit,
 } from '#inventory/domain/catalog';
+import { usualExpiryKind } from '#inventory/domain/common_products';
 import {
 	expiryStatus,
 	isMoreUrgent,
@@ -226,7 +226,7 @@ export class InventoryQuery {
 					urgency: urgencyOf(urgent?.expiryStatus ?? 'none'),
 					expiresOn: urgent?.expiresOn ?? null,
 					daysLeft: urgent?.daysLeft ?? null,
-					defaultExpiryKind: defaultExpiryKind(category, state),
+					defaultExpiryKind: usualExpiryKind({ name: record.name, category, state }),
 					updatedAt: record.updated_at,
 				};
 			})

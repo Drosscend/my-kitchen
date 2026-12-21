@@ -1,5 +1,10 @@
 import { test } from '@japa/runner';
-import { COMMON_PRODUCTS, findCommonProduct, isHouseholdProduct } from '#inventory/domain/common_products';
+import {
+	COMMON_PRODUCTS,
+	findCommonProduct,
+	isHouseholdProduct,
+	usualExpiryKind,
+} from '#inventory/domain/common_products';
 import { findProduct } from '#inventory/domain/pantry_product';
 import { productKey } from '#utils/text';
 
@@ -27,6 +32,12 @@ test.group('Pantry product', () => {
 		assert.equal(findCommonProduct('pâté')?.category, 'meat');
 		assert.equal(findCommonProduct('pâtes')?.category, 'starches');
 		assert.equal(findCommonProduct('beurre')?.name, 'Beurre doux');
+	});
+
+	test('dates eggs with a best before date, not the dishes that hold some', ({ assert }) => {
+		assert.equal(usualExpiryKind({ name: 'Œufs bio', category: 'dairy', state: 'fresh' }), 'best_before');
+		assert.equal(usualExpiryKind({ name: 'Yaourts', category: 'dairy', state: 'fresh' }), 'use_by');
+		assert.equal(usualExpiryKind({ name: 'Œufs mimosa', category: 'meals', state: 'fresh' }), 'use_by');
 	});
 
 	test('lists each common product once, household ones apart', ({ assert }) => {

@@ -3,13 +3,13 @@ import { Entity } from '#core/domain/entity';
 import { err, ok, type Result } from '#core/result';
 import {
 	convertQuantity,
-	defaultExpiryKind,
 	roundQuantity,
 	type ExpiryKind,
 	type IngredientCategory,
 	type IngredientState,
 	type IngredientUnit,
 } from '#inventory/domain/catalog';
+import { usualExpiryKind } from '#inventory/domain/common_products';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { Expiry } from '#inventory/domain/expiry';
 import type { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
@@ -54,7 +54,7 @@ type IngredientChanges = Partial<
 > & { quantity?: number };
 
 /**
- * Without a kind, a new date takes the default kind of the category.
+ * Without a kind, a new date takes the usual one of the product.
  */
 export interface BatchInput {
 	quantity: number;
@@ -305,7 +305,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 			return null;
 		}
 
-		const kind = changes.expiryKind ?? current?.kind ?? defaultExpiryKind(this.props.category, this.props.state);
+		const kind = changes.expiryKind ?? current?.kind ?? usualExpiryKind(this.props);
 
 		if (changes.expiresOn !== undefined) {
 			return { on: changes.expiresOn, kind };

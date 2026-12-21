@@ -225,6 +225,37 @@ test.group('Inventory operations', (group) => {
 		);
 	});
 
+	test('dates eggs with a best before date, however they reach the pantry', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const addBatch = await app.container.make(AddIngredientBatch);
+		const addItems = await app.container.make(AddShoppingItems);
+		const store = await app.container.make(StorePurchases);
+		const inventory = await app.container.make(InventoryQuery);
+
+		const listed = await addItems.execute(ada, { householdId, items: [{ name: 'Œufs' }] });
+		const [item] = valueOf(listed).added;
+		const stored = await store.execute(ada, { householdId, purchases: [{ id: item.id, expiresOn: inDays(10) }] });
+		const [{ id }] = valueOf(stored);
+		await addBatch.execute(ada, { householdId, id, quantity: 6, expiresOn: inDays(20) });
+		await addIngredient.execute(ada, {
+			householdId,
+			name: 'oeufs',
+			quantity: 6,
+			unit: 'piece',
+			category: 'dairy',
+			expiresOn: inDays(30),
+		});
+
+		const pantry = await inventory.execute(ada, { householdId, search: 'oeufs' });
+
+		assert.containsSubset(pantry, [{ id, quantity: 18, defaultExpiryKind: 'best_before' }]);
+		assert.deepEqual(
+			pantry?.[0].batches.map(({ expiryKind }) => expiryKind),
+			['best_before', 'best_before', 'best_before'],
+		);
+	});
+
 	test('makes one ingredient of a product two members add at once', async ({ assert }) => {
 		const { ada, bob, householdId } = await sharedKitchen();
 		const addIngredient = await app.container.make(AddIngredient);

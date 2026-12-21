@@ -1,4 +1,5 @@
 import {
+	defaultExpiryKind,
 	defaultState,
 	INGREDIENT_CATEGORY_VALUES,
 	type ExpiryKind,
@@ -432,6 +433,17 @@ export const COMMON_PRODUCTS = INGREDIENT_CATEGORY_VALUES.flatMap((category) =>
 
 export function findCommonProduct(name: string) {
 	return recognizeName(COMMON_PRODUCTS, name);
+}
+
+/**
+ * The kind of date a product carries when nobody says: the one of a common
+ * product, eggs being dated otherwise than the rest of the dairy, or else the
+ * one of its category.
+ */
+export function usualExpiryKind({ name, category, state }: Pick<CommonProduct, 'name' | 'category' | 'state'>) {
+	const common = findCommonProduct(name);
+
+	return (common?.category === category && common.expiryKind) || defaultExpiryKind(category, state);
 }
 
 /**
