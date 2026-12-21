@@ -1,7 +1,7 @@
 import { CheckIcon, CopyIcon } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useState } from 'react';
-import { toast } from 'sonner';
 import { Button } from '~/components/ui/button';
+import { toast } from '~/components/ui/toast';
 
 interface CopyButtonProps extends Omit<ComponentProps<typeof Button>, 'onClick' | 'children'> {
 	text: () => string | Promise<string>;
