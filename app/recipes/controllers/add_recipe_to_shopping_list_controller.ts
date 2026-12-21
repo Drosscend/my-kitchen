@@ -38,6 +38,8 @@ export default class AddRecipeToShoppingListController {
 
 		session.flash('error', recipeErrorMessages[result.error.type]);
 
-		return response.redirect().toRoute('recipes.index', { household: params.household });
+		return result.error.type === 'ingredients_changed'
+			? response.redirect().toRoute('recipes.show', { household: params.household, id: params.id })
+			: response.redirect().toRoute('recipes.index', { household: params.household });
 	}
 }

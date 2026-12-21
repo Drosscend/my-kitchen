@@ -153,6 +153,22 @@ test.group('Recipe operations', (group) => {
 		assert.isTrue(updated.ok);
 	});
 
+	test('lists nothing when an ingredient picked is no longer in the recipe', async ({ assert }) => {
+		const { ada, bob, householdId, id } = await sharedLibrary();
+		const updateRecipe = await app.container.make(UpdateRecipe);
+		const addToShoppingList = await app.container.make(AddRecipeToShoppingList);
+		const [leek] = SOUP.ingredients;
+		await updateRecipe.execute(bob, { householdId, id, recipe: { ...SOUP, ingredients: [leek] } });
+
+		const stale = await addToShoppingList.execute(ada, { householdId, recipeId: id, refs: ['leek', 'cream'] });
+		const listed = await db.selectFrom('shopping_items').select('name').execute();
+		const current = await addToShoppingList.execute(ada, { householdId, recipeId: id, refs: ['leek'] });
+
+		assert.deepEqual(stale, { ok: false, error: { type: 'ingredients_changed' } });
+		assert.lengthOf(listed, 0);
+		assert.lengthOf(valueOf(current).added, 1);
+	});
+
 	test('keeps the recipe of the last member who saves it', async ({ assert }) => {
 		const { ada, bob, household, householdId, id } = await sharedLibrary();
 		const updateRecipe = await app.container.make(UpdateRecipe);

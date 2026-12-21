@@ -9,7 +9,14 @@ import type { User } from '#identity/domain/user';
 import type { RecipeNotFoundError } from '#recipes/domain/recipe';
 import type { InferInput } from '@vinejs/vine/types';
 
-type AddRecipeToShoppingListResult = AddShoppingItemsResult | Err<RecipeNotFoundError>;
+/**
+ * The recipe no longer has one of the ingredients picked.
+ */
+interface IngredientsChangedError {
+	type: 'ingredients_changed';
+}
+
+type AddRecipeToShoppingListResult = AddShoppingItemsResult | Err<RecipeNotFoundError | IngredientsChangedError>;
 
 /**
  * Lists the ingredients of a recipe picked by their ref. RecipeQuery answers
@@ -37,6 +44,10 @@ export class AddRecipeToShoppingList {
 
 		if (!recipe) {
 			return err({ type: 'recipe_not_found' });
+		}
+
+		if (refs.some((ref) => !recipe.ingredients.some((ingredient) => ingredient.ref === ref))) {
+			return err({ type: 'ingredients_changed' });
 		}
 
 		return this.addShoppingItems.execute(actor, {

@@ -10,6 +10,7 @@ const reasons = {
 export const recipeErrorMessages = {
 	household_not_found: householdErrorMessages.household_not_found,
 	recipe_not_found: 'Recette introuvable',
+	ingredients_changed: 'Les ingrédients de la recette ont changé, choisis-les à nouveau',
 } as const;
 
 export function recipeRefusal(error: HouseholdNotFoundError | RecipeNotFoundError | InvalidRecipeError) {
