@@ -3,17 +3,15 @@ import { defineRule } from '@oxlint/plugins';
 const ARROWS = ['\u2190', '\u2192', '\u21d0', '\u21d2'];
 
 /**
- * Keeps navigation arrows inside the component that owns them. A raw
- * arrow in a page duplicates LinkArrow and drifts from its hover
- * animation and its aria-hidden attribute. The files that legitimately
- * print one turn the rule off in oxlint.config.ts.
+ * Keeps arrows to the icons: a raw character is read aloud and does not
+ * follow the size and the stroke of the others.
  */
 export const noUiArrowRule = defineRule({
 	meta: {
 		type: 'problem',
-		docs: { description: 'Disallow arrow characters outside the components that own them.' },
+		docs: { description: 'Disallow arrow characters.' },
 		messages: {
-			arrow: 'Render this arrow with LinkArrow instead of writing the character.',
+			arrow: 'Render this arrow with a Lucide icon instead of writing the character.',
 		},
 	},
 	createOnce(context) {

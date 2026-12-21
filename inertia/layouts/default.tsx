@@ -1,6 +1,5 @@
 import { Link, useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
-import { cn } from 'cn';
 import { BookOpenIcon, CircleUserRoundIcon, type LucideIcon, ShelvingUnitIcon, ShoppingBasketIcon } from 'lucide-react';
 import { type ReactElement, useEffect, useEffectEvent } from 'react';
 import { client } from '~/client';
@@ -56,11 +55,15 @@ function sectionUrl(section: (typeof SECTIONS)[number]['section'], household?: {
 		: client.urlFor('households.section', { section });
 }
 
+function isInSection(url: string, href: string) {
+	return `${url.split('?')[0]}/`.startsWith(`${href}/`);
+}
+
 export default function Layout({ children }: { children: ReactElement }) {
 	const { url, flash, props } = usePage();
 	const router = useRouter();
 	const { household } = props;
-	const isOnShoppingList = url.startsWith(sectionUrl('shopping', household));
+	const isOnShoppingList = isInSection(url, sectionUrl('shopping', household));
 
 	useEffect(() => {
 		toast.dismiss();
@@ -135,19 +138,14 @@ export default function Layout({ children }: { children: ReactElement }) {
 						<nav aria-label="Navigation" className="hidden gap-1 self-end md:flex">
 							{SECTIONS.map(({ section, label, swatch }) => {
 								const href = sectionUrl(section, household);
-								const isCurrent = url.startsWith(href);
 
 								return (
 									<Link
 										key={section}
 										href={href}
-										aria-current={isCurrent ? 'page' : undefined}
+										aria-current={isInSection(url, href) ? 'page' : undefined}
 										data-swatch={swatch}
-										className={cn(
-											'relative -mb-px flex h-10.5 items-center rounded-t-lg px-4.5 text-sm font-semibold text-muted-foreground transition-colors before:absolute before:inset-x-2 before:top-0 before:h-1 before:rounded-b-sm before:bg-(--swatch) hover:text-foreground',
-											isCurrent &&
-												'bg-(--swatch) text-foreground shadow-[inset_0_-1px_0_rgb(41_35_30/0.15)] before:hidden',
-										)}
+										className="relative -mb-px flex h-10.5 items-center rounded-t-lg px-4.5 text-sm font-semibold text-muted-foreground transition-colors before:absolute before:inset-x-2 before:top-0 before:h-1 before:rounded-b-sm before:bg-(--swatch) hover:text-foreground aria-[current=page]:bg-(--swatch) aria-[current=page]:text-foreground aria-[current=page]:shadow-[inset_0_-1px_0_rgb(41_35_30/0.15)] aria-[current=page]:before:hidden"
 									>
 										{label}
 									</Link>
@@ -225,7 +223,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 				>
 					{SECTIONS.map(({ section, label, icon: Icon, swatch }) => {
 						const href = sectionUrl(section, household);
-						const isCurrent = url.startsWith(href);
+						const isCurrent = isInSection(url, href);
 
 						return (
 							<Link
@@ -233,11 +231,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 								href={href}
 								aria-current={isCurrent ? 'page' : undefined}
 								data-swatch={swatch}
-								className={cn(
-									'relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch)',
-									isCurrent &&
-										'text-foreground before:hidden after:absolute after:inset-x-3 after:-top-2 after:bottom-1.5 after:-z-10 after:rounded-t-xl after:rounded-b-md after:bg-(--swatch) after:shadow-[0_-2px_6px_-3px_rgb(41_35_30/0.3)]',
-								)}
+								className="relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch) after:absolute after:inset-x-3 after:-top-2 after:bottom-1.5 after:-z-10 after:hidden after:rounded-t-xl after:rounded-b-md after:bg-(--swatch) after:shadow-[0_-2px_6px_-3px_rgb(41_35_30/0.3)] aria-[current=page]:text-foreground aria-[current=page]:before:hidden aria-[current=page]:after:block"
 							>
 								<Icon className="size-5" strokeWidth={isCurrent ? 2.25 : 1.75} />
 								{label}

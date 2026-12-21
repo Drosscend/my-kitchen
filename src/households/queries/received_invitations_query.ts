@@ -53,10 +53,9 @@ export class ReceivedInvitationsQuery {
 			invitations.map(({ invitedById }) => UserIdentifier.fromString(invitedById)),
 		);
 
-		return invitations.map(({ invitedById, expiresAt, ...invitation }) => ({
+		return invitations.map(({ invitedById, ...invitation }) => ({
 			...invitation,
 			inviterName: profiles.get(invitedById)?.name ?? '',
-			expiresAt: new Date(expiresAt),
 		}));
 	}
 }

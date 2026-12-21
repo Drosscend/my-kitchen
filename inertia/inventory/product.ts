@@ -16,7 +16,7 @@ export interface Product {
 	ingredient: Ingredient | null;
 }
 
-export function findIngredient(ingredients: Ingredient[], name: string, state: string) {
+function findIngredient(ingredients: Ingredient[], name: string, state: string) {
 	return findByName(
 		ingredients.filter((ingredient) => ingredient.state === state),
 		name,

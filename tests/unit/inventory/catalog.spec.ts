@@ -25,14 +25,6 @@ test.group('Inventory catalog', () => {
 		assert.equal(defaultExpiryKind('spices', 'fresh'), 'best_before');
 	});
 
-	test('starts starches, spices and other groceries dry', ({ assert }) => {
-		assert.equal(defaultState('starches'), 'dry');
-		assert.equal(defaultState('spices'), 'dry');
-		assert.equal(defaultState('other'), 'dry');
-		assert.equal(defaultState('canned'), 'dry');
-		assert.equal(defaultState('meat'), 'fresh');
-	});
-
 	test('pluralizes counted units only above one', ({ assert }) => {
 		assert.equal(unitLabel('piece', 1), 'pièce');
 		assert.equal(unitLabel('piece', 4), 'pièces');

@@ -180,7 +180,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'add_ingredient',
 		{
 			title: 'Ajouter un ingrédient',
-			description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité comme nouveau lot, sans doublon. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type par défaut de la catégorie. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.`,
+			description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité comme nouveau lot, sans doublon. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type habituel du produit. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.`,
 			inputSchema: operationInput(AddIngredient.validator, {
 				quantity: { exclusiveMinimum: 0 },
 				state: stateHint,

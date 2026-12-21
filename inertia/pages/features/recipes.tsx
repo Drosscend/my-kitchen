@@ -57,8 +57,8 @@ export default function RecipeApp({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 					<div className="flex flex-col gap-5">
 						<h2 className="text-4xl sm:text-5xl">Les quantités dans chaque étape.</h2>
 						<p className="text-lg text-muted-foreground">
-							En écrivant une étape, tu y glisses les ingrédients qu'elle utilise. En cuisinant, tu lis « ajoute 200 g
-							de farine » au lieu de remonter la liste les mains pleines de pâte.
+							En écrivant une étape, tu y glisses les ingrédients qu'elle utilise. En cuisinant, tu lis « 200 g farine »
+							dans l'étape au lieu de remonter la liste les mains pleines de pâte.
 						</p>
 						<ul className="flex flex-col gap-3.5">
 							<Point swatch="tomato">

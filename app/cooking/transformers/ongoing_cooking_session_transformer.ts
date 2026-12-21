@@ -3,6 +3,6 @@ import type { OngoingCookingSession } from '#cooking/queries/ongoing_cooking_ses
 
 export default class OngoingCookingSessionTransformer extends BaseTransformer<OngoingCookingSession> {
 	toObject() {
-		return this.pick(this.resource, ['code', 'recipeTitle', 'currentStepIndex', 'stepCount', 'updatedAt', 'startedBy']);
+		return this.pick(this.resource, ['code', 'recipeTitle', 'currentStepIndex', 'stepCount', 'startedBy']);
 	}
 }

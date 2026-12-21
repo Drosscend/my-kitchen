@@ -85,6 +85,15 @@ test.group('Registration', (group) => {
 		assert.isNotNull(adaAccount?.email_verified_at);
 	});
 
+	test('tells a confirmed account that a link has expired on its account page', async ({ client }) => {
+		const ada = await createUser('ada@example.com');
+
+		const response = await client.get('/verify-email/expired').loginAs(ada);
+
+		assertRedirectedTo(response, '/account');
+		response.assertFlashMessage('error', 'Ce lien est invalide ou a expiré');
+	});
+
 	test('an unverified account only reaches the confirmation notice', async ({ client }) => {
 		const user = await createUser('ada@example.com', false);
 

@@ -3,6 +3,7 @@ import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { HouseholdLock } from '#households/services/household_lock';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -25,6 +26,7 @@ export class RemoveIngredientBatch {
 	});
 
 	constructor(
+		private readonly household: HouseholdLock,
 		private readonly roles: HouseholdRoleQuery,
 		private readonly ingredients: IngredientRepository,
 		private readonly stock: StockWriter,
@@ -38,6 +40,7 @@ export class RemoveIngredientBatch {
 		const { householdId, id, batchId } = await RemoveIngredientBatch.validator.validate(input);
 
 		return this.transactions.run(async (): Promise<RemoveIngredientBatchResult> => {
+			await this.household.acquire(householdId);
 			const ingredient = await this.ingredients.lock(householdId, id);
 			const role = await this.roles.execute(actor, householdId);
 

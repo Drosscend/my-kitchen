@@ -356,6 +356,71 @@ test.group('Inventory operations', (group) => {
 		assert.isFalse(valueOf(restored).isRestored);
 	});
 
+	test('lists a product used up from its own sheet, and recounts it in its new unit', async ({ assert }) => {
+		const { ada, householdId, id } = await sharedKitchen();
+		const update = await app.container.make(UpdateIngredient);
+		const removeBatch = await app.container.make(RemoveIngredientBatch);
+		const addBatch = await app.container.make(AddIngredientBatch);
+
+		const listed = () =>
+			db.selectFrom('shopping_items').select(['quantity', 'unit']).where('ingredient_id', '=', id).execute();
+
+		await update.execute(ada, { householdId, id, quantity: 0 });
+		const emptied = await listed();
+		await db.deleteFrom('shopping_items').where('ingredient_id', '=', id).execute();
+
+		const restocked = await addBatch.execute(ada, { householdId, id, quantity: 4, expiresOn: null });
+		await removeBatch.execute(ada, { householdId, id, batchId: valueOf(restocked).batches[0].id });
+		const removed = await listed();
+
+		await addBatch.execute(ada, { householdId, id, quantity: 4, expiresOn: null });
+		await update.execute(ada, { householdId, id, unit: 'packet', quantity: 1 });
+		const recounted = await listed();
+
+		assert.deepEqual(emptied, [{ quantity: 4, unit: 'piece' }]);
+		assert.deepEqual(removed, emptied);
+		assert.deepEqual(recounted, [{ quantity: 1, unit: 'packet' }]);
+	});
+
+	test('searches a name as it is written, and leaves what is frozen out of what expires', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const inventory = await app.container.make(InventoryQuery);
+		const chocolate = { householdId, name: 'Chocolat 70 %', quantity: 1, unit: 'piece', category: 'sweets' } as const;
+		await addIngredient.execute(ada, { ...chocolate, state: 'dry' });
+		await addIngredient.execute(ada, {
+			householdId,
+			name: 'Petits pois',
+			quantity: 500,
+			unit: 'g',
+			category: 'vegetables',
+			state: 'frozen',
+			expiresOn: inDays(1),
+		});
+
+		const names = async (filters: Omit<Parameters<InventoryQuery['execute']>[1], 'householdId'>) => {
+			const ingredients = await inventory.execute(ada, { householdId, ...filters });
+
+			return ingredients?.map(({ name }) => name);
+		};
+
+		const found = {
+			percent: await names({ search: '%' }),
+			underscore: await names({ search: '_' }),
+			category: await names({ category: 'dairy' }),
+			state: await names({ state: 'frozen' }),
+			expiring: await names({ expiringWithinDays: 3 }),
+		};
+
+		assert.deepEqual(found, {
+			percent: ['Chocolat 70 %'],
+			underscore: [],
+			category: ['Yaourts'],
+			state: ['Petits pois'],
+			expiring: ['Yaourts'],
+		});
+	});
+
 	test('dates eggs with a best before date, however they reach the pantry', async ({ assert }) => {
 		const { ada, householdId } = await sharedKitchen();
 		const addIngredient = await app.container.make(AddIngredient);

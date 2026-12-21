@@ -153,14 +153,16 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						<Subsection title="Compte">
 							<p>
 								Ton compte conserve ton adresse e-mail, ton prénom et ton mot de passe, enregistré sous forme hachée et
-								jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte.
+								jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte. Les autres
+								membres de tes foyers voient ton prénom et ton adresse.
 							</p>
 						</Subsection>
 
 						<Subsection title="Inventaire, courses et recettes">
 							<p>
 								Les ingrédients, leurs lots et dates de péremption, la liste de courses et les recettes sont rattachés à
-								ton foyer. Seuls ses membres y ont accès, sauf ce que tu partages toi-même en mode cuisine.
+								ton foyer. Seuls ses membres et les assistants qu'ils autorisent y ont accès, sauf ce que tu partages
+								toi-même en mode cuisine.
 							</p>
 						</Subsection>
 
@@ -185,11 +187,11 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						<Subsection title="Assistants connectés">
 							<p>
 								Quand tu autorises un assistant (Claude, ChatGPT…) sur la page de consentement, il peut lire et modifier
-								ton inventaire, ta liste de courses et tes recettes en ton nom. L'application garde cette autorisation,
-								le nom de l'assistant, ses dates d'autorisation et de dernière utilisation, et ses jetons sous forme
-								hachée. Ce que l'assistant lit est ensuite traité par son éditeur, selon sa propre politique de
-								confidentialité, parfois hors de l'Union européenne. Tu peux révoquer cet accès à tout moment depuis ton
-								compte.
+								en ton nom l'inventaire, la liste de courses et les recettes de tous tes foyers. L'application garde
+								cette autorisation, le nom de l'assistant, ses dates d'autorisation et de dernière utilisation, et ses
+								jetons sous forme hachée. Ce que l'assistant lit est ensuite traité par son éditeur, selon sa propre
+								politique de confidentialité, parfois hors de l'Union européenne. Tu peux révoquer cet accès à tout
+								moment depuis ton compte.
 							</p>
 						</Subsection>
 
@@ -279,7 +281,10 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								<li>
 									Liens de confirmation d'adresse : 24 heures. Liens de réinitialisation du mot de passe : 1 heure.
 								</li>
-								<li>Sessions de cuisine partagées : 6 heures après leur dernière modification.</li>
+								<li>
+									Sessions de cuisine partagées : inaccessibles 6 heures après leur dernière modification, ou à la fin
+									du dernier minuteur s'il se termine plus tard, puis supprimées au lancement d'une autre session.
+								</li>
 								<li>Appareils notifiés : jusqu'à leur retrait, ou jusqu'à ce que le navigateur annule l'abonnement.</li>
 								<li>Rappels envoyés : jusqu'au lendemain du retrait du lot.</li>
 								<li>

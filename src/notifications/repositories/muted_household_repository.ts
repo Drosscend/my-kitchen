@@ -4,7 +4,7 @@ import type { HouseholdIdentifier } from '#households/domain/household_identifie
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
 /**
- * The households whose expiry alerts a member turned off. Leaving one
+ * The households whose alerts a member turned off. Leaving one
  * forgets it.
  */
 @inject()

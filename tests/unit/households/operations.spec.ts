@@ -11,6 +11,7 @@ import { LeaveHousehold } from '#households/actions/leave_household';
 import { RemoveMember } from '#households/actions/remove_member';
 import { RenameHousehold } from '#households/actions/rename_household';
 import { HouseholdDetailsQuery } from '#households/queries/household_details_query';
+import { ReceivedInvitationsQuery } from '#households/queries/received_invitations_query';
 import { DeleteAccount } from '#identity/actions/delete_account';
 import { db } from '#shared/services/db';
 import { joinHousehold, memberEmails, ownHousehold } from '#tests/helpers/households';
@@ -141,6 +142,42 @@ test.group('Household operations', (group) => {
 		await join.execute(bob, { token: newToken });
 		const members = await memberEmails(ada);
 		assert.deepEqual(members, ['ada@example.com', 'bob@example.com']);
+	});
+
+	test('keeps out an address nobody confirmed', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com', false);
+		const join = await app.container.make(JoinHousehold);
+		const token = await invitationToken(ada);
+
+		const joined = await join.execute(bob, { token });
+
+		assert.deepEqual(joined, { ok: false, error: { type: 'unverified_email' } });
+		const members = await memberEmails(ada);
+		assert.deepEqual(members, ['ada@example.com']);
+	});
+
+	test('replaces the invitation of an address invited again', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		const household = await ownHousehold(ada);
+		const householdId = household.toString();
+		const inviteByEmail = await app.container.make(InviteByEmail);
+		const join = await app.container.make(JoinHousehold);
+		const receivedInvitations = await app.container.make(ReceivedInvitationsQuery);
+		await inviteByEmail.execute(ada, { householdId, email: 'bob@example.com' });
+		const [first] = await receivedInvitations.execute(bob);
+
+		await inviteByEmail.execute(ada, { householdId, email: 'bob@example.com' });
+
+		const received = await receivedInvitations.execute(bob);
+		assert.lengthOf(received, 1);
+		const outdated = await join.execute(bob, { invitationId: first.id });
+		assert.deepEqual(outdated, { ok: false, error: { type: 'invitation_not_found' } });
+
+		await joinHousehold(bob, ada);
+		const afterJoining = await receivedInvitations.execute(bob);
+		assert.lengthOf(afterJoining, 0);
 	});
 
 	test('keeps out a member who uses their link while they are removed', async ({ assert }) => {

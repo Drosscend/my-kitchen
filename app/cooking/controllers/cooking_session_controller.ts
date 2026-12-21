@@ -8,7 +8,7 @@ export default class CookingSessionController {
 	constructor(private readonly cookingSessions: CookingSessionQuery) {}
 
 	async render({ inertia, params, response }: HttpContext) {
-		const session = await this.cookingSessions.execute(params.code);
+		const session = await this.cookingSessions.execute({ code: params.code });
 
 		if (!session) {
 			response.status(404);

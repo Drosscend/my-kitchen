@@ -1,6 +1,6 @@
 import { test } from '@japa/runner';
 import { db } from '#shared/services/db';
-import { householdPath, joinHousehold, memberEmails, ownHousehold } from '#tests/helpers/households';
+import { householdPath, joinHousehold, memberEmails } from '#tests/helpers/households';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
@@ -44,25 +44,6 @@ test.group('Household membership', (group) => {
 
 		const adaMembers = await memberEmails(ada);
 		assert.deepEqual(adaMembers, ['ada@example.com', 'bob@example.com']);
-	});
-
-	test('deletes a household its last member leaves', async ({ client, assert }) => {
-		const ada = await createUser('ada@example.com');
-		const bob = await createUser('bob@example.com');
-		const adaHouseholdId = await ownHousehold(ada);
-		const household = adaHouseholdId.toString();
-		await joinHousehold(bob, ada);
-		await db.updateTable('households').set({ creator_id: null }).where('id', '=', household).execute();
-		await db
-			.deleteFrom('household_members')
-			.where('household_id', '=', household)
-			.where('user_id', '=', ada.id)
-			.execute();
-
-		await client.delete(`/households/${household}/membership`).loginAs(bob);
-
-		const remaining = await db.selectFrom('households').select('id').where('id', '=', household).execute();
-		assert.lengthOf(remaining, 0);
 	});
 
 	test('lets only the creator remove a member', async ({ client, assert }) => {

@@ -119,7 +119,11 @@ test.group('Ingredient', () => {
 
 		assert.deepEqual([weighed.quantity, weighed.lowStockThreshold, weighed.lastBatchQuantity], [0.5, 0.3, 0.5]);
 		assert.deepEqual([changed.quantity, changed.lowStockThreshold], [0.5, 1]);
-		assert.deepEqual([counted.quantity, counted.lowStockThreshold, counted.lastBatchQuantity], [500, 300, 500]);
+		assert.deepEqual([counted.quantity, counted.lowStockThreshold, counted.lastBatchQuantity], [500, 300, null]);
+
+		const recounted = flour.with({ unit: 'packet', quantity: 2 }, at);
+		assert.deepEqual([recounted.quantity, recounted.lowStockThreshold, recounted.lastBatchQuantity], [2, 1.2, 2]);
+		assert.isFalse(recounted.ranOutSince(flour));
 	});
 
 	test('keeps every batch when the unit and the quantity change together', ({ assert }) => {

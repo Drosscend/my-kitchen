@@ -9,7 +9,7 @@ import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositor
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { InferInput } from '@vinejs/vine/types';
 
-export interface GoogleEmailUnverifiedError {
+interface GoogleEmailUnverifiedError {
 	type: 'google_email_unverified';
 }
 
@@ -17,7 +17,7 @@ export interface GoogleEmailUnverifiedError {
  * An unconfirmed account may have been opened by someone else with this
  * address: linking it would hand them a way into the Google user's account.
  */
-export interface AccountEmailUnverifiedError {
+interface AccountEmailUnverifiedError {
 	type: 'account_email_unverified';
 }
 
@@ -103,7 +103,7 @@ export class SignInWithGoogle {
 			 * The account already belongs to another Google account, one that
 			 * used to carry this address.
 			 */
-			if (existing.googleId !== null) {
+			if (existing.googleId !== null && existing.googleId !== profile.googleId) {
 				return err({ type: 'email_already_taken' });
 			}
 

@@ -1,15 +1,11 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { cookingErrorMessages } from '#app/cooking/error_messages';
-import { SESSION_CODE_PATTERN } from '#cooking/domain/cooking_session';
 import { CookingSessionQuery } from '#cooking/queries/cooking_session_query';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class JoinCookingSessionController {
-	static readonly validator = vine.create({
-		code: vine.string().trim().regex(SESSION_CODE_PATTERN),
-	});
+	static readonly validator = CookingSessionQuery.validator;
 
 	constructor(private readonly cookingSessions: CookingSessionQuery) {}
 
@@ -18,9 +14,7 @@ export default class JoinCookingSessionController {
 	}
 
 	async execute({ request, response, session }: HttpContext) {
-		const { code } = await request.validateUsing(JoinCookingSessionController.validator);
-
-		const cookingSession = await this.cookingSessions.execute(code);
+		const cookingSession = await this.cookingSessions.execute(request.only(['code']));
 
 		if (!cookingSession) {
 			session.flashInputErrors({ code: cookingErrorMessages.session_not_found });
@@ -30,6 +24,6 @@ export default class JoinCookingSessionController {
 
 		session.flash('event', { name: 'cooking-join' });
 
-		return response.redirect().toRoute('cooking.show', { code });
+		return response.redirect().toRoute('cooking.show', { code: cookingSession.code });
 	}
 }

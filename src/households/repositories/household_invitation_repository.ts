@@ -17,7 +17,7 @@ interface CreateInvitationPayload {
 	expiresAt: Date;
 }
 
-export interface InvitationRecord {
+interface InvitationRecord {
 	id: string;
 	householdId: string;
 	email: string | null;

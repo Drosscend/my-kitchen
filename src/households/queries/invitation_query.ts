@@ -64,7 +64,7 @@ export class InvitationQuery {
 			householdId: invitation.householdId,
 			householdName: invitation.householdName,
 			inviterName: inviter?.name ?? '',
-			expiresAt: new Date(invitation.expiresAt),
+			expiresAt: invitation.expiresAt,
 			isMember: invitation.isMember,
 		};
 	}

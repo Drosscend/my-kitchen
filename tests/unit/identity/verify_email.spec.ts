@@ -105,6 +105,23 @@ test.group('VerifyEmail', (group) => {
 		mailer.mails.assertQueuedCount(EmailChangedMail, 1);
 	});
 
+	test('refuses a link that has expired', async ({ assert }) => {
+		const mailer = mail.fake();
+		await createUser('ada@example.com', false);
+		const verifyEmail = await app.container.make(VerifyEmail);
+		const token = await queuedLink(mailer, /\/verify-email\/(\S+)/);
+		await db
+			.updateTable('email_verification_tokens')
+			.set({ expires_at: new Date(Date.now() - 1000) })
+			.execute();
+
+		const result = await verifyEmail.execute({ token });
+
+		assert.deepEqual(result, { ok: false, error: { type: 'invalid_token' } });
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isNull(adaAccount?.email_verified_at);
+	});
+
 	test('sends no security mail when a signup address is confirmed', async ({ assert }) => {
 		const mailer = mail.fake();
 		await createUser('ada@example.com', false);

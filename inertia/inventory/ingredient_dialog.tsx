@@ -1,6 +1,7 @@
 import { Form, useRouter } from '@adonisjs/inertia/react';
 import { PlusIcon, ShoppingBasketIcon, Trash2Icon } from 'lucide-react';
 import { type KeyboardEvent, useId, useState } from 'react';
+import { formatAmount } from '#utils/text';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { FormField, TextField } from '~/components/form_field';
@@ -27,6 +28,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 	const [errors, setErrors] = useState<Record<string, string>>({});
 	const errorId = useId();
 	const routeParams = { household: household.id, id: ingredient.id, batchId: batch.id };
+	const unit = catalog.units.find(({ value }) => value === ingredient.unit);
 
 	function update(changes: { quantity?: number; expiresOn?: string | null; expiryKind?: string }) {
 		router.visit(
@@ -89,7 +91,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 				)}
 				<ConfirmDeleteDialog
 					title="Supprimer ce lot ?"
-					description={`Ce lot de ${batch.quantity} ${ingredient.unitLabel} disparaît définitivement du garde-manger.`}
+					description={`Ce lot de ${formatAmount(batch.quantity)} ${batch.quantity > 1 ? unit?.plural : unit?.label} disparaît définitivement du garde-manger.`}
 					onConfirm={() => router.visit({ route: 'inventory.batches.destroy', routeParams }, VISIT_OPTIONS)}
 					trigger={
 						<Button variant="ghost" size="icon" aria-label="Supprimer le lot">
@@ -116,6 +118,11 @@ function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog
 			route="inventory.batches.store"
 			routeParams={{ household: household.id, id: ingredient.id }}
 			options={VISIT_OPTIONS}
+			transform={(batch) => ({
+				...batch,
+				// A fresh product left without a date is asked for one, unless told there is none.
+				expiresOn: batch.expiresOn || ('undated' in batch || ingredient.state !== 'fresh' ? null : undefined),
+			})}
 			resetOnSuccess
 			onSuccess={() => setChosenKind(null)}
 			className="grid grid-cols-(--batch-columns) items-end gap-2"
@@ -154,6 +161,18 @@ function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog
 						<FieldError id={errorId} className="col-span-full">
 							{errors.quantity ?? errors.expiresOn}
 						</FieldError>
+					)}
+					{errors.expiresOn && (
+						<Button
+							type="submit"
+							name="undated"
+							value="1"
+							variant="outline"
+							disabled={processing}
+							className="col-span-full justify-self-start"
+						>
+							Sans date
+						</Button>
 					)}
 				</>
 			)}

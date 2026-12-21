@@ -1,5 +1,5 @@
-import { setTimeout } from 'node:timers/promises';
-import { sendNotification, WebPushError } from 'web-push';
+import { request } from 'node:https';
+import { generateRequestDetails } from 'web-push';
 import { webPushConfig } from '#config/web_push';
 
 /**
@@ -19,6 +19,13 @@ export interface PushTarget {
 }
 
 const ONE_DAY_IN_SECONDS = 86_400;
+
+class PushRefusedError extends Error {
+	constructor(readonly status: number) {
+		super(`The push service answered ${status}`);
+		this.name = 'PushRefusedError';
+	}
+}
 
 /**
  * Delivers a message to one device through its push service, which drops
@@ -41,27 +48,38 @@ export class PushSender {
 			throw new Error('Web push is not configured');
 		}
 
-		try {
-			// The socket timeout of web-push restarts on every byte, and the endpoint
-			// comes from the browser: only a deadline bounds a service that trickles.
-			await Promise.race([
-				sendNotification(
-					{ endpoint: target.endpoint, keys: { p256dh: target.p256dh, auth: target.auth } },
-					JSON.stringify(message),
-					{ vapidDetails: this.config, TTL: ttlSeconds, timeout: this.timeoutMs },
-				),
-				setTimeout(this.timeoutMs, undefined, { ref: false }).then(() => {
-					throw new Error(`The push service did not answer within ${this.timeoutMs} ms`);
-				}),
-			]);
+		const status = await this.#post(
+			generateRequestDetails(
+				{ endpoint: target.endpoint, keys: { p256dh: target.p256dh, auth: target.auth } },
+				JSON.stringify(message),
+				{ vapidDetails: this.config, TTL: ttlSeconds },
+			),
+		);
 
-			return 'sent';
-		} catch (error) {
-			if (error instanceof WebPushError && (error.statusCode === 404 || error.statusCode === 410)) {
-				return 'gone';
-			}
-
-			throw error;
+		if (status === 404 || status === 410) {
+			return 'gone';
 		}
+
+		if (status < 200 || status > 299) {
+			throw new PushRefusedError(status);
+		}
+
+		return 'sent';
+	}
+
+	/**
+	 * The endpoint comes from the browser, so its answer may be of any size and any speed: only the status is read,
+	 * before a deadline. web-push would keep the whole answer in memory.
+	 */
+	#post({ endpoint, method, headers, body }: ReturnType<typeof generateRequestDetails>) {
+		return new Promise<number>((resolve, reject) => {
+			const post = request(endpoint, { method, headers, signal: AbortSignal.timeout(this.timeoutMs) }, (response) => {
+				resolve(response.statusCode ?? 0);
+				response.destroy();
+			});
+
+			post.on('error', reject);
+			post.end(body);
+		});
 	}
 }

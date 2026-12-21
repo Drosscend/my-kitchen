@@ -14,7 +14,7 @@ import { useHousehold } from '~/households/use_household';
 import { type Catalog, type CommonProduct } from '~/inventory/catalog';
 import { CategoryMark } from '~/inventory/category_mark';
 import { search } from '~/search';
-import { purchaseLabel } from '~/shopping/purchase_label';
+import { stockLabel } from '~/shopping/purchase_label';
 import { type PantryProduct, type ShoppingItem } from '~/shopping/types';
 
 interface AddItemFormProps {
@@ -44,7 +44,7 @@ function suggestionsFor({ items, pantry, commonProducts, catalog }: AddItemFormP
 			name,
 			category,
 			state,
-			note: quantity > 0 ? `Reste ${purchaseLabel(quantity, unit, catalog)}` : '',
+			note: quantity > 0 ? `Reste ${stockLabel(quantity, unit, catalog)}` : '',
 		}));
 
 	const known = new Set([...listed, ...stocked].map(({ name }) => normalizeText(name)));

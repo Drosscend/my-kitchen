@@ -1,3 +1,3 @@
 # Render the indexed pages on the server
 
-Link previews, Bing and the crawlers of assistants read the HTML as served, and the Inertia shell holds no text. The landing page, the feature pages and the legal notice are therefore rendered on the server and hydrated, each with its own `seo` props. Every other page stays client side and gets a noindex tag from the layout, so `robots.txt` blocks nothing. The list of indexed pages lives in `config/inertia.ts` and in the sitemap controller, and changes in both.
+Link previews, Bing and the crawlers of assistants read the HTML as served, and the Inertia shell holds no text. The landing page, the feature pages and the legal notice are therefore rendered on the server and hydrated, each with its own `seo` props. Every other page stays client side and gets a noindex tag from the layout, so `robots.txt` blocks no page. The list of indexed pages lives in `config/inertia.ts` and in the sitemap controller, and changes in both.

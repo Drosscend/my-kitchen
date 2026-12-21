@@ -57,7 +57,8 @@ export function draftFrom(recipe?: Recipe): RecipeDraft {
 }
 
 /**
- * What the server takes: blank steps are dropped rather than refused.
+ * What the server takes: blank steps are dropped rather than refused, unless
+ * they have a title or a timer, which would be lost without a word.
  */
 export function toPayload(draft: RecipeDraft) {
 	return {
@@ -67,7 +68,7 @@ export function toPayload(draft: RecipeDraft) {
 		notes: draft.notes.trim() || null,
 		ingredients: draft.ingredients,
 		steps: draft.steps
-			.filter((step) => step.content.trim())
+			.filter((step) => step.content.trim() || step.title?.trim() || step.timerSeconds !== null)
 			.map((step) => ({ ...step, title: step.title?.trim() || null })),
 	};
 }

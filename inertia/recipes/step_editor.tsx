@@ -255,18 +255,19 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 						<TimerIcon aria-hidden className="size-4 text-primary" />
 						<input
 							type="number"
-							min={1}
+							min={0}
 							max={525_600}
-							inputMode="numeric"
+							step="any"
+							inputMode="decimal"
 							aria-label={`Minuteur de l’étape ${index + 1}, en minutes`}
 							autoFocus={focused}
-							defaultValue={Math.round(step.timerSeconds / 60)}
+							defaultValue={Math.round((step.timerSeconds / 60) * 100) / 100}
 							onFocus={(event) => event.target.select()}
 							onChange={(event) => {
-								const minutes = Number(event.target.value);
+								const timerSeconds = Math.round(Number(event.target.value) * 60);
 
-								if (Number.isInteger(minutes) && minutes > 0) {
-									onChange({ timerSeconds: minutes * 60 });
+								if (timerSeconds > 0) {
+									onChange({ timerSeconds });
 								}
 							}}
 							className="w-14 rounded-md bg-muted px-2 py-0.5 text-center tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring/50"

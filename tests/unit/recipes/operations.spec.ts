@@ -1,6 +1,8 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { errors } from '@vinejs/vine';
+import { AddIngredient } from '#inventory/actions/add_ingredient';
+import { UpdateIngredient } from '#inventory/actions/update_ingredient';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { AddRecipeToShoppingList } from '#recipes/actions/add_recipe_to_shopping_list';
 import { DeleteRecipe } from '#recipes/actions/delete_recipe';
@@ -195,5 +197,30 @@ test.group('Recipe operations', (group) => {
 		);
 
 		assert.deepEqual(updated, { ok: false, error: { type: 'recipe_not_found' } });
+	});
+
+	test('tells what the kitchen has of a recipe, a product used up being on the list', async ({ assert }) => {
+		const { ada, household, householdId } = await sharedLibrary();
+		const addIngredient = await app.container.make(AddIngredient);
+		const update = await app.container.make(UpdateIngredient);
+		const recipeShopping = await app.container.make(RecipeShoppingQuery);
+		const product = { householdId, quantity: 3, unit: 'piece', category: 'vegetables', expiresOn: null } as const;
+		await addIngredient.execute(ada, { ...product, name: 'Poireau' });
+		const cream = await addIngredient.execute(ada, { ...product, name: 'Crème', category: 'dairy' });
+		await update.execute(ada, { householdId, id: valueOf(cream).id, quantity: 0 });
+
+		const needed = ['Poireaux', 'Crème', 'Sel'].map((name) => ({ ref: name, name, amount: null, unit: null }));
+		const listed = await recipeShopping.execute(ada, household, needed);
+		await db.deleteFrom('shopping_items').execute();
+		const unlisted = await recipeShopping.execute(ada, household, needed);
+
+		assert.deepEqual(
+			listed?.map(({ status }) => status),
+			['in_stock', 'listed', 'missing'],
+		);
+		assert.deepEqual(
+			unlisted?.map(({ status }) => status),
+			['in_stock', 'missing', 'missing'],
+		);
 	});
 });

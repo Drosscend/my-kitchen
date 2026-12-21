@@ -8,7 +8,7 @@ A modular monolith: one slice per capability, delivery in `app`, application cod
 app/<capability>/   routes, controllers, middleware, transformers, error messages, jobs
 src/<capability>/   actions, queries, domain, repositories, services, mails, events, listeners
 inertia/            pages, layouts, components, browser state
-utils/, types/      the only code the server and the browser share
+utils/              the only code the server and the browser share
 ```
 
 The capabilities are `identity`, `households` (the people sharing a kitchen), `inventory` (pantry and shopping list), `recipes`, `cooking` and `notifications`. The `capability-dependency-order` lint rule checks the direction of their dependencies ([ADR 0015](../adr/0015-one-way-dependencies-between-capabilities.md)).
@@ -25,7 +25,7 @@ A route on the content of a household lives under `/households/:household`. Afte
 
 The route of the MCP endpoint checks the access token, loads its owner as `ctx.tokenOwner`, counts the request against the limit of its account, and only then reads the body. `McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`: it finds the household among those of the owner, turns a `Result` error into its French message, and logs an unexpected failure, of which the assistant only reads a generic message.
 
-An operation validates its arguments itself, so its tool advertises the JSON Schema of the validator, with `household` in place of `householdId`, and passes them on untouched.
+An operation validates its arguments itself, so its tool advertises the JSON Schema of the validator, with `household` in place of `householdId`, and passes them on untouched. The tools that write a recipe are the exception: they name `id` what the document calls `ref`.
 
 ## Events and mails
 

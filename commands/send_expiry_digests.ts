@@ -4,7 +4,7 @@ import type { CommandOptions } from '@adonisjs/core/types/ace';
 
 export default class SendExpiryDigestsCommand extends BaseCommand {
 	static commandName = 'notifications:send-expiry';
-	static description = 'Mail every account the batches whose expiry status changed';
+	static description = 'Tell every account the batches whose expiry status changed';
 	static options: CommandOptions = { startApp: true };
 
 	async run() {

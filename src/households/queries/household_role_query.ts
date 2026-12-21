@@ -6,7 +6,7 @@ import type { User } from '#identity/domain/user';
 /**
  * The creator manages a household, every member manages its content.
  */
-export type HouseholdRole = 'creator' | 'member';
+type HouseholdRole = 'creator' | 'member';
 
 /**
  * The single check of what an actor may do in a household, for every

@@ -5,7 +5,7 @@ const MEMOIZATION_APIS = new Set(['memo', 'useCallback', 'useMemo']);
 /**
  * The React compiler memoizes the client build, so hand-written
  * memoization is dead weight. The exception is an identity an external
- * API requires, which turns the rule off on that line with the reason.
+ * API requires, whose file turns the rule off in oxlint.config.ts.
  */
 export const noReactCompilerHooksRule = defineRule({
 	meta: {

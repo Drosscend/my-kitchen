@@ -12,7 +12,7 @@ export default boringnodePreset({
 	plugins: ['unicorn'],
 	jsPlugins: [{ name: 'project-style', specifier: './tools/oxlint/project-style/index.ts' }],
 	settings: {
-		react: { version: '19.2.8' },
+		react: { version: '19.3.1' },
 	},
 	rules: {
 		'anti-slop/no-runtime-typeof': ['error', { allowInTypeGuards: true }],
@@ -26,8 +26,6 @@ export default boringnodePreset({
 		'project-style/no-em-dash': 'error',
 		'project-style/no-ui-arrow': 'error',
 		'project-style/require-lucide-icon-suffix': 'error',
-		// createInertiaApp takes its page component through a children prop.
-		'react/no-children-prop': 'off',
 		'react/rules-of-hooks': 'error',
 		'react/self-closing-comp': 'error',
 		'unicorn/filename-case': ['error', { case: 'snakeCase' }],
@@ -57,17 +55,10 @@ export default boringnodePreset({
 			},
 		},
 		{
-			// Starter kit files, kept diffable with upstream.
-			files: ['bin/**', 'ace.js'],
-			rules: { 'unicorn/no-useless-spread': 'off' },
-		},
-		{
-			// The status page table is keyed by the range type AdonisJS
-			// declares. handle() and report() take the raw throw value, as
-			// declared by the ExceptionHandler they override.
+			// handle() and report() take the raw throw value, as declared by
+			// the ExceptionHandler they override.
 			files: ['app/exceptions/handler.ts'],
 			rules: {
-				'anti-slop/no-known-value-widening': 'off',
 				'anti-slop/no-unknown-parameters': 'off',
 			},
 		},

@@ -266,7 +266,6 @@ export function catalogOptions() {
 			value,
 			label: INGREDIENT_CATEGORIES[value].label,
 			defaultState: INGREDIENT_CATEGORIES[value].defaultState,
-			defaultExpiryKind: INGREDIENT_CATEGORIES[value].defaultExpiryKind,
 		})),
 		units: INGREDIENT_UNIT_VALUES.map((value) => ({ value, ...INGREDIENT_UNITS[value] })),
 		states: INGREDIENT_STATE_VALUES.map((value) => ({

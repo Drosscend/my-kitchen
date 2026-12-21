@@ -19,8 +19,8 @@ function formatExpiryDate(expiresOn: string, daysLeft: number) {
 	return format(date, isSameYear(date, subDays(date, daysLeft)) ? 'd MMM' : 'd MMM yyyy');
 }
 
-export function dateIn(duration: Duration, now = new Date()) {
-	return formatISO(add(now, duration), { representation: 'date' });
+export function dateIn(duration: Duration, today: string) {
+	return formatISO(add(parseISO(today), duration), { representation: 'date' });
 }
 
 /**
