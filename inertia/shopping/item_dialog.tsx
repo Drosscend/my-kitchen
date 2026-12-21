@@ -9,7 +9,7 @@ import { useHousehold } from '~/households/use_household';
 import { type Catalog } from '~/inventory/catalog';
 import { CatalogSelect } from '~/inventory/catalog_select';
 import { categoryIcon } from '~/inventory/option_icons';
-import { purchaseLabel } from '~/shopping/purchase_label';
+import { stockLabel } from '~/shopping/purchase_label';
 import { type ShoppingItem } from '~/shopping/types';
 
 interface ItemDialogProps {
@@ -69,7 +69,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 						)}
 						{item.stock && (
 							<p className="col-span-2 text-muted-foreground">
-								Il t'en reste {purchaseLabel(item.stock, item.unit, catalog)}.
+								Il t'en reste {stockLabel(item.stock, item.unit, catalog)}.
 							</p>
 						)}
 					</div>

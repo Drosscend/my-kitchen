@@ -1,5 +1,6 @@
 import { cn } from 'cn';
 import { type ComponentProps } from 'react';
+import { formatAmount } from '#utils/text';
 import { CATEGORY_SWATCHES, type Ingredient } from '~/inventory/catalog';
 import { CategoryMark } from '~/inventory/category_mark';
 import { ExpiryStamp } from '~/inventory/expiry_stamp';
@@ -35,7 +36,7 @@ export function StickyNote({ ingredient, className, children, ...props }: Sticky
 			<span className="mt-auto flex items-center justify-between gap-2">
 				<ExpiryStamp {...ingredient} className="-rotate-4 bg-transparent sm:h-6.5 sm:text-sm" />
 				<span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums">
-					{ingredient.quantity} {ingredient.unitLabel}
+					{formatAmount(ingredient.quantity)} {ingredient.unitLabel}
 				</span>
 			</span>
 			{children}

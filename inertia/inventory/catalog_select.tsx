@@ -5,7 +5,6 @@ interface CatalogSelectProps<T extends string> {
 	options: { value: T; label: string }[];
 	value: T;
 	onValueChange: (value: T) => void;
-	id?: string;
 	ariaLabel?: string;
 	name?: string;
 	allLabel?: string;
@@ -23,7 +22,6 @@ export function CatalogSelect<T extends string>({
 	options,
 	value,
 	onValueChange,
-	id,
 	ariaLabel,
 	name,
 	allLabel,
@@ -43,7 +41,6 @@ export function CatalogSelect<T extends string>({
 		>
 			<SelectTrigger
 				ref={opensOnMount ? openList : undefined}
-				id={id}
 				aria-label={ariaLabel}
 				className={triggerClassName ?? 'w-full'}
 			>

@@ -34,10 +34,6 @@ export interface MissingExpiryDateError {
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const URGENCY = { expired: 4, soon: 3, check: 2, ok: 1, none: 0 } satisfies Record<ExpiryStatus, number>;
 
-/**
- * Dates are read in the kitchen's time zone: a batch expires at midnight
- * in Paris, whatever the server clock says.
- */
 export function validateExpiryDate(value: string): Result<string, InvalidExpiryDateError> {
 	const valid = ISO_DATE.test(value) && isValid(parseISO(value));
 
@@ -94,9 +90,8 @@ interface ExpiryContext {
 
 /**
  * Freezing suspends expiry the way it suspends perishability.
- * The state alone cannot tell a batch that truly spoils, since a new
- * ingredient starts fresh by default: a use by date, printed on the pack,
- * says it as well.
+ * The state alone cannot tell a batch that truly spoils: a use by date,
+ * printed on the pack, says it as well.
  */
 export function expiryStatus(expiry: Expiry | null, context: ExpiryContext): ExpiryStatus {
 	if (!expiry || context.state === 'frozen') {

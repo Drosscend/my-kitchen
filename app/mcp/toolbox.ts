@@ -115,14 +115,14 @@ export class McpToolbox {
 	) {}
 
 	/**
-	 * Runs a tool in the household it names, or in the only one. With several and none named, it asks the assistant to
-	 * ask the user.
+	 * Runs a tool in the household it names, or in the only one, an empty name being none. With several and none named,
+	 * it asks the assistant to ask the user.
 	 */
 	async inHousehold(
 		household: string | undefined,
 		work: (householdId: HouseholdIdentifier) => Promise<CallToolResult>,
 	): Promise<CallToolResult> {
-		if (household !== undefined) {
+		if (household) {
 			return this.households.some(({ id }) => id === household)
 				? work(HouseholdIdentifier.fromString(household))
 				: this.#error(`Foyer inconnu. ${this.#describeHouseholds()}`);

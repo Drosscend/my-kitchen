@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { CalendarIcon } from 'lucide-react';
 import { type ComponentProps, useRef, useState, useId } from 'react';
 import { flushSync } from 'react-dom';
@@ -6,27 +7,27 @@ import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { dateIn } from '~/inventory/expiry';
 
-function durations(state: string) {
+function durations(state: string, today: string) {
 	if (state === 'frozen') {
 		return [
-			{ label: '1 mois', value: dateIn({ months: 1 }) },
-			{ label: '3 mois', value: dateIn({ months: 3 }) },
-			{ label: '6 mois', value: dateIn({ months: 6 }) },
+			{ label: '1 mois', value: dateIn({ months: 1 }, today) },
+			{ label: '3 mois', value: dateIn({ months: 3 }, today) },
+			{ label: '6 mois', value: dateIn({ months: 6 }, today) },
 		];
 	}
 
 	if (state === 'dry') {
 		return [
-			{ label: '6 mois', value: dateIn({ months: 6 }) },
-			{ label: '1 an', value: dateIn({ years: 1 }) },
-			{ label: '2 ans', value: dateIn({ years: 2 }) },
+			{ label: '6 mois', value: dateIn({ months: 6 }, today) },
+			{ label: '1 an', value: dateIn({ years: 1 }, today) },
+			{ label: '2 ans', value: dateIn({ years: 2 }, today) },
 		];
 	}
 
 	return [
-		{ label: '3 jours', value: dateIn({ days: 3 }) },
-		{ label: '1 semaine', value: dateIn({ weeks: 1 }) },
-		{ label: '2 semaines', value: dateIn({ weeks: 2 }) },
+		{ label: '3 jours', value: dateIn({ days: 3 }, today) },
+		{ label: '1 semaine', value: dateIn({ weeks: 1 }, today) },
+		{ label: '2 semaines', value: dateIn({ weeks: 2 }, today) },
 	];
 }
 
@@ -56,7 +57,8 @@ export function ExpiryChoice({ label, state, error, expiresOn, onChange }: Expir
 	const [picking, setPicking] = useState(false);
 	const dateInput = useRef<HTMLInputElement>(null);
 	const errorId = useId();
-	const options = durations(state);
+	const { today } = usePage().props;
+	const options = durations(state, today);
 
 	function choose(value: string | null) {
 		setPicking(false);

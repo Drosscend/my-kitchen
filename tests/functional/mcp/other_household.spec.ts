@@ -55,7 +55,7 @@ test.group('MCP and another household', (group) => {
 			{ name: 'get_recipe', arguments: { id: recipeId } },
 			{ name: 'update_recipe', arguments: { id: recipeId, recipe: { ...BREAD, title: 'Pain volé' } } },
 			{ name: 'delete_recipe', arguments: { id: recipeId } },
-			{ name: 'add_ingredient_batch', arguments: { id, quantity: 1 } },
+			{ name: 'add_ingredient_batch', arguments: { id, quantity: 1, expiresOn: null } },
 			{ name: 'update_ingredient_batch', arguments: { id, batchId, quantity: 1 } },
 			{ name: 'update_ingredient_batch', arguments: { id: adaIngredient.id, batchId, quantity: 1 } },
 			{ name: 'update_ingredient', arguments: { id, quantity: 0 } },

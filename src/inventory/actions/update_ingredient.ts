@@ -5,6 +5,7 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { INGREDIENT_CATEGORY_VALUES, INGREDIENT_STATE_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
+import { ShoppingItem } from '#inventory/domain/shopping_item';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer';
@@ -57,7 +58,7 @@ export class UpdateIngredient {
 			const change = await this.stock.save(ingredient, ingredient.with(changes, new Date()));
 
 			if (change.ingredient.unit !== ingredient.unit && !change.listed) {
-				await this.#convertListed(ingredient);
+				await this.#convertListed(ingredient, change.ingredient);
 			}
 
 			return ok(change);
@@ -66,15 +67,23 @@ export class UpdateIngredient {
 
 	/**
 	 * What is left to buy of an ingredient is counted in its unit, so its
-	 * quantity follows a new one when it converts.
+	 * quantity follows a new one, or starts from the usual one when it does
+	 * not convert.
 	 */
-	async #convertListed(before: Ingredient) {
+	async #convertListed(before: Ingredient, after: Ingredient) {
 		const listed = await this.shoppingItems.listForHousehold(before.householdId);
 		const item = listed.find(({ ingredientId }) => ingredientId === before.id);
-		const converted = item?.with({ quantity: item.quantity, unit: before.unit });
 
-		if (converted?.ok) {
-			await this.shoppingItems.update(converted.value);
+		if (!item) {
+			return;
+		}
+
+		const converted = item.with({ quantity: item.quantity, unit: before.unit });
+		const usual = ShoppingItem.forProduct(after.householdId, after);
+		const recounted = converted.ok ? converted : item.with({ quantity: usual.quantity });
+
+		if (recounted.ok) {
+			await this.shoppingItems.update(recounted.value);
 		}
 	}
 }

@@ -48,7 +48,7 @@ export interface NewShoppingItem {
  */
 export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'householdId'>;
 
-export type ShoppingItemChanges = Partial<
+type ShoppingItemChanges = Partial<
 	Pick<ShoppingItemProperties, 'quantity' | 'unit' | 'category' | 'state' | 'isInBasket'>
 >;
 

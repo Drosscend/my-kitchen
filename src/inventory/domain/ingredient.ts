@@ -56,13 +56,13 @@ type IngredientChanges = Partial<
 /**
  * Without a kind, a new date takes the usual one of the product.
  */
-export interface BatchInput {
+interface BatchInput {
 	quantity: number;
 	expiresOn?: string | null;
 	expiryKind?: ExpiryKind;
 }
 
-export type BatchChanges = Partial<BatchInput>;
+type BatchChanges = Partial<BatchInput>;
 
 export interface IngredientNotFoundError {
 	type: 'ingredient_not_found';
@@ -182,21 +182,24 @@ export class Ingredient extends Entity<IngredientProperties> {
 	 * until the repository persists the result. A new unit converts what is
 	 * counted in the former one, and keeps the numbers when it measures
 	 * something else. Grams counted again in packets are shared out between
-	 * the batches, so each keeps its date.
+	 * the batches, so each keeps its date, and tell what the threshold and the
+	 * last purchase are worth; without a new count, that purchase is forgotten.
 	 */
 	with({ quantity, ...changes }: IngredientChanges, at: Date) {
 		const { unit, lowStockThreshold, lastBatchQuantity } = this.props;
 		const newUnit = changes.unit ?? unit;
 		const isComparable = convertQuantity(1, unit, newUnit) !== null;
-		const share = !isComparable && quantity && this.quantity > 0 ? quantity / this.quantity : 1;
-		const convert = (value: number) => convertQuantity(value, unit, newUnit) ?? value;
+		const isCountedAgain = !isComparable && Boolean(quantity) && this.quantity > 0;
+		const share = isCountedAgain && quantity ? quantity / this.quantity : 1;
+		const isKnown = isComparable || isCountedAgain;
+		const convert = (value: number) => convertQuantity(value, unit, newUnit) ?? value * share;
 
 		const changed = this.#withBatches(
-			this.props.batches.map((batch) => ({ ...batch, quantity: convert(batch.quantity) * share })),
+			this.props.batches.map((batch) => ({ ...batch, quantity: convert(batch.quantity) })),
 			at,
 			{
-				lowStockThreshold: convert(lowStockThreshold),
-				lastBatchQuantity: lastBatchQuantity && convert(lastBatchQuantity),
+				lowStockThreshold: roundQuantity(convert(lowStockThreshold)),
+				lastBatchQuantity: isKnown && lastBatchQuantity ? roundQuantity(convert(lastBatchQuantity)) : null,
 				...changes,
 			},
 		);

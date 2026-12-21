@@ -28,6 +28,7 @@ function note({ status, amount, unit }: RecipeShoppingIngredient) {
 function IngredientPicker({ recipeId, ingredients, onDone }: RecipeShoppingDialogProps & { onDone: () => void }) {
 	const household = useHousehold();
 	const router = useRouter();
+	const [processing, setProcessing] = useState(false);
 	const [refs, setRefs] = useState(ingredients.filter(({ status }) => status === 'missing').map(({ ref }) => ref));
 
 	return (
@@ -50,14 +51,21 @@ function IngredientPicker({ recipeId, ingredients, onDone }: RecipeShoppingDialo
 			</ul>
 			<Button
 				size="lg"
-				disabled={refs.length === 0}
+				disabled={processing || refs.length === 0}
 				onClick={() =>
 					router.visit(
 						{
 							route: 'recipes.shopping.store',
 							routeParams: { household: household.id, id: recipeId },
 						},
-						{ preserveScroll: true, preserveState: true, data: { refs }, onSuccess: onDone },
+						{
+							preserveScroll: true,
+							preserveState: true,
+							data: { refs },
+							onStart: () => setProcessing(true),
+							onSuccess: (page) => page.flash.error || onDone(),
+							onFinish: () => setProcessing(false),
+						},
 					)
 				}
 			>

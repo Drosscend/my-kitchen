@@ -29,7 +29,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 	const { errors, update, updateField, adjust } = useIngredientActions(ingredient);
 	const [isDialogOpen, setDialogOpen] = useState(false);
 	const [editedField, setEditing] = useState<EditableField>(null);
-	const [isNameLeft, setNameLeft] = useState(false);
+	const [leftField, setLeftField] = useState<EditableField>(null);
 	const quantityErrorId = useId();
 	const [draftName, setDraftName] = useState(ingredient.name);
 	const [draftQuantity, setDraftQuantity] = useState(String(ingredient.quantity));
@@ -38,7 +38,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 	function startEditing(field: EditableField) {
 		setDraftName(ingredient.name);
 		setDraftQuantity(String(ingredient.quantity));
-		setNameLeft(false);
+		setLeftField(null);
 		setEditing(field);
 	}
 
@@ -88,9 +88,10 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 		if (editedField !== field) {
 			return (
 				<button
+					ref={leftField === field ? focus : undefined}
 					type="button"
 					onClick={() => startEditing(field)}
-					aria-label={editLabel}
+					aria-label={`${editLabel} : ${ingredient.name}, ${options.find(({ value }) => value === ingredient[field])?.label}`}
 					className="flex h-9 cursor-pointer items-center gap-1.5 truncate text-left text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
 				>
 					{label}
@@ -102,14 +103,16 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 			<CatalogSelect
 				options={options}
 				value={ingredient[field]}
-				ariaLabel={editLabel}
+				ariaLabel={`${editLabel} : ${ingredient.name}`}
 				icon={icon}
 				opensOnMount
-				onOpenChange={(open) => !open && setEditing(null)}
-				onValueChange={(value) => {
-					updateField(field, value);
-					setEditing(null);
+				onOpenChange={(open) => {
+					if (!open) {
+						setEditing(null);
+						setLeftField(field);
+					}
 				}}
+				onValueChange={(value) => updateField(field, value)}
 			/>
 		);
 	}
@@ -165,12 +168,12 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 							maxLength={100}
 							onKeyDown={(event) => {
 								onKeyDown(event, commitName, () => setEditing(null));
-								setNameLeft(event.key === 'Enter' || event.key === 'Escape');
+								setLeftField(event.key === 'Enter' || event.key === 'Escape' ? 'name' : null);
 							}}
 						/>
 					) : (
 						<button
-							ref={isNameLeft ? focus : undefined}
+							ref={leftField === 'name' ? focus : undefined}
 							type="button"
 							onClick={() => startEditing('name')}
 							aria-label={`Modifier le nom : ${ingredient.name}`}
@@ -231,7 +234,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 				{selectCell({
 					field: 'unit',
 					options: catalog.units,
-					editLabel: `Modifier l'unité : ${ingredient.unitLabel}`,
+					editLabel: "Modifier l'unité",
 					label: ingredient.unitLabel,
 				})}
 			</div>
@@ -239,7 +242,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 				{selectCell({
 					field: 'category',
 					options: catalog.categories,
-					editLabel: `Modifier la catégorie : ${ingredient.categoryLabel}`,
+					editLabel: 'Modifier la catégorie',
 					label: ingredient.categoryLabel,
 					icon: categoryIcon,
 				})}
@@ -248,7 +251,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 				{selectCell({
 					field: 'state',
 					options: catalog.states,
-					editLabel: `Modifier l'état : ${ingredient.stateLabel}`,
+					editLabel: "Modifier l'état",
 					label: (
 						<>
 							<StateMark state={ingredient.state} className="size-4" />
