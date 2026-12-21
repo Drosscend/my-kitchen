@@ -80,6 +80,7 @@ export default defineConfig({
 		() => import('#start/view'),
 		() => import('#start/events'),
 		() => import('#start/mail'),
+		() => import('#start/oauth'),
 		{
 			file: () => import('#start/scheduler'),
 			environment: ['web'],

@@ -7,7 +7,7 @@ import {
 } from '@modelcontextprotocol/server';
 import { protectedResourceMetadataUrl } from '#app/mcp/protected_resource';
 import { mcpTokenVerifier } from '#app/mcp/token_verifier';
-import { MCP_SCOPE } from '#app/oauth/provider';
+import { MCP_SCOPE } from '#config/mcp';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { UserRepository } from '#identity/repositories/user_repository';
 import type { User } from '#identity/domain/user';

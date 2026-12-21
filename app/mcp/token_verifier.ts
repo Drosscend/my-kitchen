@@ -1,6 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import { OAuthError, OAuthErrorCode, type OAuthTokenVerifier } from '@modelcontextprotocol/server';
-import { mcpResourceUrl, oauthProvider } from '#app/oauth/provider';
+import { oauthProvider } from '#app/oauth/provider';
+import { mcpResourceUrl } from '#config/mcp';
 import { RecordOAuthConnectionUse } from '#identity/actions/record_oauth_connection_use';
 
 /**

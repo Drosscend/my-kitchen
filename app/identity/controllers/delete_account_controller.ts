@@ -1,21 +1,16 @@
 import { inject } from '@adonisjs/core';
-import vine from '@vinejs/vine';
 import { identityErrorMessages } from '#app/identity/error_messages';
 import { DeleteAccount } from '#identity/actions/delete_account';
 import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class DeleteAccountController {
-	static readonly validator = vine.create({
-		password: vine.string().optional(),
-		email: vine.string().optional(),
-	});
+	static readonly validator = DeleteAccount.validator;
 
 	constructor(private readonly deleteAccount: DeleteAccount) {}
 
 	async execute({ request, response, auth, session }: HttpContext) {
-		const params = await request.validateUsing(DeleteAccountController.validator);
-		const result = await this.deleteAccount.execute({ user: auth.getUserOrFail(), ...params });
+		const result = await this.deleteAccount.execute(auth.getUserOrFail(), request.only(['password', 'email']));
 
 		if (!result.ok) {
 			session.flashInputErrors({

@@ -31,7 +31,7 @@ The route of the endpoint checks the access token, loads its owner as `ctx.token
 
 ## Actions
 
-An Action is an operation that changes state, named as an imperative (`RegisterUser`), with an `execute` method, explicit input and result types, and its VineJS validator as `static readonly validator`. It is self-contained as [ADR 0018](../adr/0018-self-contained-operations.md) states and `RemoveMember` shows. Only `households` follows it so far: the Actions of the other capabilities take validated parameters from their controller.
+An Action is an operation that changes state, named as an imperative (`RegisterUser`), with an `execute` method, explicit input and result types, and its VineJS validator as `static readonly validator`. It is self-contained as [ADR 0018](../adr/0018-self-contained-operations.md) states and `RemoveMember` shows. `identity` and `households` follow it so far: the Actions of the other capabilities take validated parameters from their controller.
 
 - It builds Value Objects from its validated input and loads whole aggregates before asking them to decide.
 - It owns the transaction when its writes must be atomic, or when it reads before writing, with a lock on the row its decision depends on; nested work reuses it through `TransactionManager`. Controllers never open one.
@@ -48,7 +48,7 @@ A Query is a read with business meaning: joins, aggregates, filters, a screen. I
 
 ## Events
 
-An operation announces what a capability above its own reacts to with a class of its `events` folder, dispatched inside its transaction. The listener, in the `listeners` folder of the other capability, is registered in `start/events.ts` and calls one of its Actions; the emitter awaits it, so its writes join the transaction. `account:alert` and `cooking:started` are still named events, whose listeners live in `app/notifications`.
+An operation announces what a capability above its own reacts to with a class of its `events` folder, dispatched inside its transaction. The listener, in the `listeners` folder of the other capability, is registered in `start/events.ts` and calls one of its Actions; the emitter awaits it, so its writes join the transaction. `AccountAlert` is dispatched after the commit instead: its listener only calls the push services, which must not hold a transaction. `cooking:started` is still a named event. The listeners of these two live in `app/notifications`.
 
 ## Domain and persistence
 

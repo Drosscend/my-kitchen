@@ -5,14 +5,8 @@ import Provider, { errors, interactionPolicy, type Configuration } from 'oidc-pr
 import { OAuthAdapter } from '#app/oauth/adapter';
 import { resolvesToPublicAddresses } from '#app/oauth/public_host';
 import { appUrl } from '#config/app';
+import { MCP_SCOPE, mcpResourceUrl } from '#config/mcp';
 import env from '#start/env';
-
-/**
- * The MCP endpoint is the only resource this server issues tokens for,
- * under a single scope.
- */
-export const mcpResourceUrl = new URL('/mcp', appUrl).href;
-export const MCP_SCOPE = 'mcp';
 
 /**
  * Every route of the provider lives under this prefix, except the two

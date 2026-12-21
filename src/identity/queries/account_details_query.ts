@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
+import type { User } from '#identity/domain/user';
 
 export interface AccountDetails {
 	name: string;
@@ -16,7 +16,7 @@ export interface AccountDetails {
 export class AccountDetailsQuery {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	async execute(userId: UserIdentifier): Promise<AccountDetails> {
+	async execute(actor: User): Promise<AccountDetails> {
 		return this.transactions
 			.currentDatabase()
 			.selectFrom('users')
@@ -26,7 +26,7 @@ export class AccountDetailsQuery {
 				eb('password', 'is not', null).$castTo<boolean>().as('hasPassword'),
 				eb('google_id', 'is not', null).$castTo<boolean>().as('isGoogleLinked'),
 			])
-			.where('id', '=', userId.toString())
+			.where('id', '=', actor.id)
 			.executeTakeFirstOrThrow();
 	}
 }

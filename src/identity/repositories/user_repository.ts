@@ -88,6 +88,39 @@ export class UserRepository {
 	}
 
 	/**
+	 * Holds the account until the end of the transaction, so what is read of
+	 * it and of its links after this stays true until the commit. The lock
+	 * leaves another operation add a row that belongs to the account: one
+	 * that holds a household never waits for an account waiting for it.
+	 */
+	async lockUserById(id: UserIdentifier) {
+		const record = await this.transactions
+			.currentDatabase()
+			.selectFrom('users')
+			.selectAll()
+			.where('id', '=', id.toString())
+			.forNoKeyUpdate()
+			.executeTakeFirst();
+
+		return record ? this.#toDomain(record) : null;
+	}
+
+	/**
+	 * Null too when the account leaves this address while its lock is awaited.
+	 */
+	async lockUserByEmail(email: EmailAddress) {
+		const record = await this.transactions
+			.currentDatabase()
+			.selectFrom('users')
+			.selectAll()
+			.where('email', '=', email.toString())
+			.forNoKeyUpdate()
+			.executeTakeFirst();
+
+		return record ? this.#toDomain(record) : null;
+	}
+
+	/**
 	 * Also stores the verified address, so confirming a link issued for a
 	 * new address is what makes the change effective.
 	 */

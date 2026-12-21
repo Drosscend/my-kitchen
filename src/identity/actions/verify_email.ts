@@ -1,34 +1,39 @@
 import { inject } from '@adonisjs/core';
-import emitter from '@adonisjs/core/services/emitter';
 import mail from '@adonisjs/mail/services/main';
+import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress } from '#identity/domain/email_address';
 import { hashSecureToken, type InvalidTokenError } from '#identity/domain/secure_token';
 import { UserIdentifier } from '#identity/domain/user_identifier';
+import { AccountAlert } from '#identity/events/account_alert';
 import EmailChangedMail from '#identity/mails/email_changed_mail';
 import { EmailVerificationTokenRepository } from '#identity/repositories/email_verification_token_repository';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
+import type { InferInput } from '@vinejs/vine/types';
 
-export interface VerifyEmailParams {
-	token: string;
-}
-
-export type VerifyEmailError = InvalidTokenError | EmailAlreadyTakenError;
-
-export type VerifyEmailResult = Result<User, VerifyEmailError>;
-
+/**
+ * Confirms the address a link was mailed to. The link may be opened from a
+ * browser without a session.
+ */
 @inject()
 export class VerifyEmail {
+	static readonly validator = vine.create({
+		token: vine.string(),
+	});
+
 	constructor(
 		private readonly users: UserRepository,
 		private readonly tokens: EmailVerificationTokenRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(params: VerifyEmailParams): Promise<VerifyEmailResult> {
-		const tokenHash = hashSecureToken(params.token);
+	async execute(
+		input: InferInput<typeof VerifyEmail.validator>,
+	): Promise<Result<User, InvalidTokenError | EmailAlreadyTakenError>> {
+		const validated = await VerifyEmail.validator.validate(input);
+		const tokenHash = hashSecureToken(validated.token);
 
 		const outcome = await this.transactions.run(async () => {
 			const token = await this.tokens.findValid(tokenHash, new Date());
@@ -60,7 +65,7 @@ export class VerifyEmail {
 
 		if (previousEmail !== user.email) {
 			await mail.sendLater(new EmailChangedMail(previousEmail, user.email, new Date()));
-			await emitter.emit('account:alert', { type: 'email_changed', user });
+			await AccountAlert.dispatch(user, { type: 'email_changed' });
 		}
 
 		return ok(user);

@@ -1,51 +1,70 @@
-import emitter from '@adonisjs/core/services/emitter';
+import app from '@adonisjs/core/services/app';
+import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
-import { ok } from '#core/result';
+import { errors } from '@vinejs/vine';
 import { RegisterUser } from '#identity/actions/register_user';
-import { EmailAddress } from '#identity/domain/email_address';
-import { User } from '#identity/domain/user';
-import { AccountCreated } from '#identity/events/account_created';
-import { TransactionManager } from '#shared/services/transaction_manager';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
-import type { UserRepository } from '#identity/repositories/user_repository';
+import EmailVerificationMail from '#identity/mails/email_verification_mail';
+import { queuedMessage } from '#tests/helpers/mail';
+import { valueOf } from '#tests/helpers/results';
+import { resetState } from '#tests/helpers/state';
+import { storedUser } from '#tests/helpers/users';
 
-interface CreateUserPayload {
-	id: UserIdentifier;
-	name: string;
-	email: EmailAddress;
-	passwordHash: string | null;
-	googleId: string | null;
-	emailVerifiedAt: Date | null;
-}
+const ADA = {
+	name: '  Ada Lovelace  ',
+	email: '  ADA@EXAMPLE.COM  ',
+	password: 'a-secure-password',
+	passwordConfirmation: 'a-secure-password',
+};
 
-test.group('RegisterUser', () => {
-	test('normalizes user data before persistence and announces the account', async ({ assert, cleanup }) => {
-		const events = emitter.fake([AccountCreated]);
-		cleanup(() => emitter.restore());
-		let receivedPayload: CreateUserPayload | undefined;
+test.group('RegisterUser', (group) => {
+	group.each.setup(async () => {
+		await resetState();
 
-		// SAFETY: RegisterUser only calls `createUser` on its repository dependency.
-		const users = {
-			createUser(payload: CreateUserPayload) {
-				receivedPayload = payload;
+		return () => mail.restore();
+	});
 
-				return Promise.resolve(ok(User.create(payload)));
-			},
-		} as UserRepository;
+	test('opens an account to confirm and mails its link', async ({ assert }) => {
+		const mailer = mail.fake();
+		const registerUser = await app.container.make(RegisterUser);
 
-		const registerUser = new RegisterUser(users, new TransactionManager());
+		const registered = await registerUser.execute(ADA);
 
-		const result = await registerUser.execute({
-			name: '  Ada Lovelace  ',
-			email: '  ADA@EXAMPLE.COM  ',
-			password: 'a-secure-password',
-			isEmailVerified: false,
-		});
+		const stored = await storedUser('ada@example.com');
+		assert.equal(stored?.id, valueOf(registered).id);
+		assert.equal(stored?.name, 'Ada Lovelace');
+		assert.notEqual(stored?.password, 'a-secure-password');
+		assert.isNull(stored?.email_verified_at);
+		mailer.mails.assertQueuedCount(EmailVerificationMail, 1);
+		const message = await queuedMessage(mailer);
+		message.assertTo('ada@example.com');
+	});
 
-		assert.isTrue(result.ok);
-		assert.equal(receivedPayload?.name, 'Ada Lovelace');
-		assert.equal(receivedPayload?.email.toString(), 'ada@example.com');
-		assert.notEqual(receivedPayload?.passwordHash, 'a-secure-password');
-		events.assertEmitted(AccountCreated);
+	test('mails nothing to an account opened as confirmed', async ({ assert }) => {
+		const mailer = mail.fake();
+		const registerUser = await app.container.make(RegisterUser);
+
+		await registerUser.execute(ADA, { isEmailVerified: true });
+
+		const stored = await storedUser('ada@example.com');
+		assert.isNotNull(stored?.email_verified_at);
+		mailer.mails.assertNoneQueued();
+	});
+
+	test('refuses a password too short, too long or typed differently', async ({ assert }) => {
+		const registerUser = await app.container.make(RegisterUser);
+
+		for (const [password, passwordConfirmation] of [
+			['a'.repeat(7), 'a'.repeat(7)],
+			['a'.repeat(73), 'a'.repeat(73)],
+			['a-secure-password', 'another-password'],
+		]) {
+			await assert.rejects(
+				() => registerUser.execute({ ...ADA, password, passwordConfirmation }),
+				errors.E_VALIDATION_ERROR,
+			);
+		}
+
+		const stored = await storedUser('ada@example.com');
+		assert.isUndefined(stored);
 	});
 });

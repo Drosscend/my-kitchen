@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { EXPIRED_AUTHORIZATION_MESSAGE, findPendingAuthorization } from '#app/oauth/interaction';
-import { MCP_SCOPE, mcpResourceUrl, oauthProvider } from '#app/oauth/provider';
-import { RecordOAuthConnection } from '#identity/actions/record_oauth_connection';
+import { oauthProvider } from '#app/oauth/provider';
+import { AuthorizeClient } from '#identity/actions/authorize_client';
 import type { HttpContext } from '@adonisjs/core/http';
 
 /**
@@ -10,7 +10,7 @@ import type { HttpContext } from '@adonisjs/core/http';
  */
 @inject()
 export default class AuthorizeClientController {
-	constructor(private readonly recordOAuthConnection: RecordOAuthConnection) {}
+	constructor(private readonly authorizeClient: AuthorizeClient) {}
 
 	async render(ctx: HttpContext) {
 		const authorization = await findPendingAuthorization(ctx);
@@ -39,21 +39,16 @@ export default class AuthorizeClientController {
 		}
 
 		const user = ctx.auth.getUserOrFail();
-		const accountId = user.getIdentifier().toString();
-		const grant = new oauthProvider.Grant({ accountId, clientId: authorization.clientId });
-		grant.addOIDCScope('openid offline_access');
-		grant.addResourceScope(mcpResourceUrl, MCP_SCOPE);
-		const grantId = await grant.save();
-		await this.recordOAuthConnection.execute({
-			user,
-			grantId,
+
+		const grantId = await this.authorizeClient.execute(user, {
+			clientId: authorization.clientId,
 			clientName: authorization.clientName,
 		});
 
 		const redirectTo = await oauthProvider.interactionResult(
 			ctx.request.request,
 			ctx.response.response,
-			{ login: { accountId }, consent: { grantId } },
+			{ login: { accountId: user.id }, consent: { grantId } },
 			{ mergeWithLastSubmission: false },
 		);
 
