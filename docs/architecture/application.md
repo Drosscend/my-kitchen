@@ -25,6 +25,10 @@ A route on the content of a household (its pantry, shopping list, warning days, 
 
 An outcome worth counting is flashed under `event`, such as `{ name: 'signup-complete', data: { method: 'email' } }`, and the layout sends it to Umami. Event names are kebab-case and their data carries nothing personal.
 
+## MCP tools
+
+`McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`. A tool of `app/mcp/tools` is a thin adapter like a controller: it calls one Action or Query for a household of the token's owner (`inHousehold`) and answers with `result`, or with `refusal`, which turns a `Result` error into its French message. Its handler goes through `guard`: an unexpected failure is logged and the assistant only reads a generic message.
+
 ## Actions
 
 An Action is a use case that changes state, named as an imperative (`RegisterUser`), with an `execute` method and explicit parameter and result types.

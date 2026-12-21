@@ -1,16 +1,14 @@
 import app from '@adonisjs/core/services/app';
 import { z } from 'zod';
-import { householdField, type HouseholdScope } from '#app/mcp/household_scope';
-import { toolError, toolResult } from '#app/mcp/tool_result';
-import { invalidRecipeMessage, recipeErrorMessages } from '#app/recipes/error_messages';
+import { householdField } from '#app/mcp/tools/household_tools';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { DeleteRecipe } from '#recipes/actions/delete_recipe';
 import { UpdateRecipe } from '#recipes/actions/update_recipe';
 import { RecipeLibraryQuery } from '#recipes/queries/recipe_library_query';
 import { RecipeQuery } from '#recipes/queries/recipe_query';
+import type { McpToolbox } from '#app/mcp/toolbox';
 import type { Recipe, RecipeContentInput } from '#recipes/domain/recipe';
 import type { RecipeView } from '#recipes/queries/recipe_query';
-import type { McpServer } from '@modelcontextprotocol/server';
 
 /**
  * The document assistants send: `id` is the ref a step mentions as
@@ -108,7 +106,7 @@ function toOutput(recipe: Recipe | RecipeView) {
 	};
 }
 
-export async function registerRecipeTools(server: McpServer, households: HouseholdScope) {
+export async function registerRecipeTools(toolbox: McpToolbox) {
 	const [library, recipeQuery, addRecipe, updateRecipe, deleteRecipe] = await Promise.all([
 		app.container.make(RecipeLibraryQuery),
 		app.container.make(RecipeQuery),
@@ -117,7 +115,7 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 		app.container.make(DeleteRecipe),
 	]);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'list_recipes',
 		{
 			title: 'Lister les recettes',
@@ -136,11 +134,11 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 			}),
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
-		async ({ household }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const recipes = await library.execute(householdId);
 
-				return toolResult({
+				return toolbox.result({
 					recipes: recipes.map((recipe) => ({
 						id: recipe.id,
 						title: recipe.title,
@@ -150,9 +148,10 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 					})),
 				});
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'get_recipe',
 		{
 			title: 'Lire une recette',
@@ -164,15 +163,16 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 			outputSchema: z.object({ recipe: recipeOutput }),
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
-		async ({ household, id }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, id }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const recipe = await recipeQuery.execute(householdId, id);
 
-				return recipe ? toolResult({ recipe: toOutput(recipe) }) : toolError(recipeErrorMessages.recipe_not_found);
+				return recipe ? toolbox.result({ recipe: toOutput(recipe) }) : toolbox.refusal({ type: 'recipe_not_found' });
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'add_recipe',
 		{
 			title: 'Ajouter une recette',
@@ -184,17 +184,16 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 			outputSchema: z.object({ recipe: recipeOutput }),
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
 		},
-		async ({ household, recipe }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, recipe }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await addRecipe.execute({ householdId, content: toRecipeContent(recipe) });
 
-				return result.ok
-					? toolResult({ recipe: toOutput(result.value) })
-					: toolError(invalidRecipeMessage(result.error));
+				return result.ok ? toolbox.result({ recipe: toOutput(result.value) }) : toolbox.refusal(result.error);
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'update_recipe',
 		{
 			title: 'Remplacer une recette',
@@ -212,27 +211,20 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 				openWorldHint: false,
 			},
 		},
-		async ({ household, id, recipe }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, id, recipe }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await updateRecipe.execute({
 					householdId,
 					id,
 					content: toRecipeContent(recipe),
 				});
 
-				if (result.ok) {
-					return toolResult({ recipe: toOutput(result.value) });
-				}
-
-				return toolError(
-					result.error.type === 'recipe_not_found'
-						? recipeErrorMessages.recipe_not_found
-						: invalidRecipeMessage(result.error),
-				);
+				return result.ok ? toolbox.result({ recipe: toOutput(result.value) }) : toolbox.refusal(result.error);
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'delete_recipe',
 		{
 			title: 'Supprimer une recette',
@@ -249,11 +241,12 @@ export async function registerRecipeTools(server: McpServer, households: Househo
 				openWorldHint: false,
 			},
 		},
-		async ({ household, id }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, id }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await deleteRecipe.execute({ householdId, id });
 
-				return result.ok ? toolResult({ deleted: true }) : toolError(recipeErrorMessages[result.error.type]);
+				return result.ok ? toolbox.result({ deleted: true }) : toolbox.refusal(result.error);
 			}),
+		),
 	);
 }

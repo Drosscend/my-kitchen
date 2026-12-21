@@ -1,5 +1,7 @@
+import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { RecipeLibraryQuery } from '#recipes/queries/recipe_library_query';
 import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households';
 import { errorText, issueToken, rpc, rpcResult, structured } from '#tests/helpers/mcp';
 import { addRecipe, BREAD, storedRecipes } from '#tests/helpers/recipes';
@@ -8,6 +10,12 @@ import { createUser } from '#tests/helpers/users';
 import { addDays, formatISO, parseISO, today } from '#utils/dates';
 
 const FLOUR = { name: 'Farine', quantity: 500, unit: 'g', category: 'starches' };
+
+class UnavailableRecipeLibraryQuery extends RecipeLibraryQuery {
+	override async execute(): Promise<never> {
+		throw new Error('connect ECONNREFUSED 10.0.0.5:5432');
+	}
+}
 
 test.group('MCP', (group) => {
 	group.each.setup(async () => {
@@ -478,5 +486,16 @@ test.group('MCP', (group) => {
 		});
 
 		assert.include(errorText(response), 'Foyer inconnu');
+	});
+
+	test('keeps the cause of an unexpected failure from the assistant', async ({ client, assert, cleanup }) => {
+		const ada = await createUser('ada@example.com');
+		const token = await issueToken(client, ada);
+		app.container.swap(RecipeLibraryQuery, (resolver) => resolver.make(UnavailableRecipeLibraryQuery));
+		cleanup(() => app.container.restore(RecipeLibraryQuery));
+
+		const response = await rpc(client, token, 'tools/call', { name: 'list_recipes', arguments: {} });
+
+		assert.equal(errorText(response), 'Erreur interne du serveur');
 	});
 });

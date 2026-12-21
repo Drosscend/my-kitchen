@@ -1,8 +1,6 @@
 import app from '@adonisjs/core/services/app';
 import { z } from 'zod';
-import { ingredientErrorMessages } from '#app/inventory/error_messages';
-import { householdField, type HouseholdScope } from '#app/mcp/household_scope';
-import { toolError, toolResult } from '#app/mcp/tool_result';
+import { householdField } from '#app/mcp/tools/household_tools';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
 import { ConsumeIngredients } from '#inventory/actions/consume_ingredients';
@@ -17,9 +15,9 @@ import {
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
 import { InventoryQuery } from '#inventory/queries/inventory_query';
+import type { McpToolbox } from '#app/mcp/toolbox';
 import type { Ingredient } from '#inventory/domain/ingredient';
 import type { StockChange } from '#inventory/services/stock_writer';
-import type { McpServer } from '@modelcontextprotocol/server';
 
 export const category = z.enum(INGREDIENT_CATEGORY_VALUES);
 export const unit = z.enum(INGREDIENT_UNIT_VALUES);
@@ -101,9 +99,9 @@ export const categoryHelp = INGREDIENT_CATEGORY_VALUES.map(
 ).join(', ');
 
 /**
- * The pantry as tools, every one scoped to the token's owner.
+ * The pantry as tools, every one scoped to a household of the token's owner.
  */
-export async function registerInventoryTools(server: McpServer, households: HouseholdScope) {
+export async function registerInventoryTools(toolbox: McpToolbox) {
 	const [
 		inventory,
 		addIngredient,
@@ -122,7 +120,7 @@ export async function registerInventoryTools(server: McpServer, households: Hous
 		app.container.make(RemoveIngredient),
 	]);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'list_ingredients',
 		{
 			title: 'Lister le garde-manger',
@@ -138,16 +136,18 @@ export async function registerInventoryTools(server: McpServer, households: Hous
 					.int()
 					.min(0)
 					.optional()
-					.describe('Ne garder que les ingrédients frais dont un lot périme dans ce nombre de jours, périmés compris'),
+					.describe(
+						'Ne garder que les ingrédients non congelés dont un lot périme dans ce nombre de jours, périmés compris',
+					),
 			}),
 			outputSchema: ingredientListOutput,
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
-		async ({ household, ...input }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, ...input }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const ingredients = await inventory.execute(householdId, input);
 
-				return toolResult({
+				return toolbox.result({
 					ingredients: ingredients.map((item) => ({
 						id: item.id,
 						name: item.name,
@@ -173,9 +173,10 @@ export async function registerInventoryTools(server: McpServer, households: Hous
 					})),
 				});
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'add_ingredient',
 		{
 			title: 'Ajouter un ingrédient',
@@ -198,17 +199,16 @@ export async function registerInventoryTools(server: McpServer, households: Hous
 			outputSchema: z.object({ ingredient: ingredientOutput }),
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
 		},
-		async ({ household, ...input }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, ...input }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await addIngredient.execute({ householdId, ...input });
 
-				return result.ok
-					? toolResult({ ingredient: toOutput(result.value) })
-					: toolError(ingredientErrorMessages[result.error.type]);
+				return result.ok ? toolbox.result({ ingredient: toOutput(result.value) }) : toolbox.refusal(result.error);
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'update_ingredient',
 		{
 			title: 'Modifier un ingrédient',
@@ -236,20 +236,21 @@ export async function registerInventoryTools(server: McpServer, households: Hous
 				openWorldHint: false,
 			},
 		},
-		async ({ household, id, ...changes }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, id, ...changes }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await updateIngredient.execute({ householdId, id, changes });
 
 				return result.ok
-					? toolResult({
+					? toolbox.result({
 							ingredient: toOutput(result.value.ingredient),
 							addedToShoppingList: listedNames([result.value]),
 						})
-					: toolError(ingredientErrorMessages[result.error.type]);
+					: toolbox.refusal(result.error);
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'add_ingredient_batch',
 		{
 			title: 'Ajouter un lot',
@@ -265,17 +266,16 @@ export async function registerInventoryTools(server: McpServer, households: Hous
 			outputSchema: z.object({ ingredient: ingredientOutput }),
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
 		},
-		async ({ household, id, ...batch }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, id, ...batch }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await addIngredientBatch.execute({ householdId, id, batch });
 
-				return result.ok
-					? toolResult({ ingredient: toOutput(result.value) })
-					: toolError(ingredientErrorMessages[result.error.type]);
+				return result.ok ? toolbox.result({ ingredient: toOutput(result.value) }) : toolbox.refusal(result.error);
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'update_ingredient_batch',
 		{
 			title: 'Modifier un lot',
@@ -297,20 +297,21 @@ export async function registerInventoryTools(server: McpServer, households: Hous
 				openWorldHint: false,
 			},
 		},
-		async ({ household, id, batchId, ...changes }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, id, batchId, ...changes }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await updateIngredientBatch.execute({ householdId, id, batchId, changes });
 
 				return result.ok
-					? toolResult({
+					? toolbox.result({
 							ingredient: toOutput(result.value.ingredient),
 							addedToShoppingList: listedNames([result.value]),
 						})
-					: toolError(ingredientErrorMessages[result.error.type]);
+					: toolbox.refusal(result.error);
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'consume_ingredients',
 		{
 			title: 'Consommer des ingrédients',
@@ -330,20 +331,21 @@ export async function registerInventoryTools(server: McpServer, households: Hous
 			outputSchema: z.object({ ingredients: z.array(ingredientOutput), addedToShoppingList }),
 			annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
 		},
-		async ({ household, ...input }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, ...input }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await consumeIngredients.execute({ householdId, items: input.items });
 
 				return result.ok
-					? toolResult({
+					? toolbox.result({
 							ingredients: result.value.map(({ ingredient }) => toOutput(ingredient)),
 							addedToShoppingList: listedNames(result.value),
 						})
-					: toolError(`${ingredientErrorMessages[result.error.type]} : ${result.error.id}`);
+					: toolbox.refusal(result.error);
 			}),
+		),
 	);
 
-	server.registerTool(
+	toolbox.server.registerTool(
 		'remove_ingredient',
 		{
 			title: 'Retirer un ingrédient',
@@ -360,11 +362,12 @@ export async function registerInventoryTools(server: McpServer, households: Hous
 				openWorldHint: false,
 			},
 		},
-		async ({ household, id }) =>
-			households.run(household, async (householdId) => {
+		toolbox.guard(async ({ household, id }) =>
+			toolbox.inHousehold(household, async (householdId) => {
 				const result = await removeIngredient.execute({ householdId, id });
 
-				return result.ok ? toolResult({ removed: true }) : toolError(ingredientErrorMessages[result.error.type]);
+				return result.ok ? toolbox.result({ removed: true }) : toolbox.refusal(result.error);
 			}),
+		),
 	);
 }
