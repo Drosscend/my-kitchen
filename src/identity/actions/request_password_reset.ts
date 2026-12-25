@@ -2,6 +2,7 @@ import { inject } from '@adonisjs/core';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import { appUrl } from '#config/app';
+import { addHours } from '#core/dates';
 import { EmailAddress, MAX_EMAIL_LENGTH } from '#identity/domain/email_address';
 import { generateSecureToken } from '#identity/domain/secure_token';
 import { TokenIdentifier } from '#identity/domain/token_identifier';
@@ -9,7 +10,6 @@ import PasswordResetMail from '#identity/mails/password_reset_mail';
 import { PasswordResetTokenRepository } from '#identity/repositories/password_reset_token_repository';
 import { UserRepository } from '#identity/repositories/user_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import { addHours } from '#utils/dates';
 import type { InferInput } from '@vinejs/vine/types';
 
 /**

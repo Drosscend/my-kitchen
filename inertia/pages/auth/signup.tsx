@@ -6,7 +6,7 @@ import { TextField } from '~/components/form_field';
 import { GoogleSignIn } from '~/components/google_sign_in';
 import { Button } from '~/components/ui/button';
 import { FieldGroup } from '~/components/ui/field';
-import { trackEvent } from '~/track_event';
+import { trackEvent } from '~/lib/track_event';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{

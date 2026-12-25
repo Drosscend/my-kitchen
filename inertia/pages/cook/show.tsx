@@ -2,10 +2,10 @@ import { useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import { client } from '~/client';
-import { CookingMode } from '~/cooking/cooking_mode';
-import { ShareSessionDialog } from '~/cooking/share_session_dialog';
-import { type CookingSessionPayload } from '~/cooking/types';
-import { useCookingSession } from '~/cooking/use_cooking_session';
+import { CookingMode } from '~/components/cooking_mode';
+import { ShareSessionDialog } from '~/components/share_session_dialog';
+import { type CookingSessionPayload } from '~/lib/cooking_types';
+import { useCookingSession } from '~/lib/use_cooking_session';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ session: CookingSessionPayload }>;

@@ -11,13 +11,14 @@ import {
 	XIcon,
 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
-import { format } from '#utils/dates';
-import { plural } from '#utils/text';
+import { format } from '#core/dates';
+import { plural } from '#core/text';
 import { type Data } from '@generated/data';
 import { client } from '~/client';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { CopyButton } from '~/components/copy_button';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { ExpiryWarningSettings } from '~/components/expiry_warning_settings';
 import { TextField } from '~/components/form_field';
 import { Page, PageHeader } from '~/components/page';
 import { SettingsCard, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
@@ -25,7 +26,6 @@ import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
 import { Switch } from '~/components/ui/switch';
-import { ExpiryWarningSettings } from '~/inventory/expiry_warning_settings';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{

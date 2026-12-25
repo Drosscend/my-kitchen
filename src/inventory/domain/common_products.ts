@@ -1,3 +1,4 @@
+import { recognizeName } from '#core/text';
 import {
 	defaultExpiryKind,
 	defaultState,
@@ -7,7 +8,6 @@ import {
 	type IngredientState,
 	type IngredientUnit,
 } from '#inventory/domain/catalog';
-import { recognizeName } from '#utils/text';
 
 /**
  * The kind of date is null when the one of its category fits.

@@ -1,6 +1,6 @@
 import { Form, Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
-import { format } from '#utils/dates';
+import { format } from '#core/dates';
 import { type Data } from '@generated/data';
 import { AuthShell } from '~/components/auth_shell';
 import { Button } from '~/components/ui/button';

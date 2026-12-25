@@ -1,15 +1,15 @@
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
-import { plural } from '#utils/text';
+import { plural } from '#core/text';
+import { AddIngredientDialog } from '~/components/add_ingredient_dialog';
+import { CopyPantryButton } from '~/components/copy_pantry_button';
+import { InventoryList } from '~/components/inventory_list';
+import { InventoryToolbar } from '~/components/inventory_toolbar';
 import { Page, PageHeader } from '~/components/page';
-import { AddIngredientDialog } from '~/inventory/add_ingredient_dialog';
-import { type Catalog, type CommonProduct, type Ingredient } from '~/inventory/catalog';
-import { CopyPantryButton } from '~/inventory/copy_pantry_button';
-import { InventoryList } from '~/inventory/inventory_list';
-import { InventoryToolbar } from '~/inventory/inventory_toolbar';
-import { UrgentShelf } from '~/inventory/urgent_shelf';
-import { useInventoryFilter } from '~/inventory/use_inventory_filter';
-import { WelcomeDialog } from '~/inventory/welcome_dialog';
+import { UrgentShelf } from '~/components/urgent_shelf';
+import { WelcomeDialog } from '~/components/welcome_dialog';
+import { type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
+import { useInventoryFilter } from '~/lib/use_inventory_filter';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{

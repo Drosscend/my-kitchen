@@ -1,4 +1,5 @@
 import { test } from '@japa/runner';
+import { productKey } from '#core/text';
 import {
 	COMMON_PRODUCTS,
 	findCommonProduct,
@@ -6,7 +7,6 @@ import {
 	usualExpiryKind,
 } from '#inventory/domain/common_products';
 import { findProduct } from '#inventory/domain/pantry_product';
-import { productKey } from '#utils/text';
 
 test.group('Pantry product', () => {
 	test('recognizes a name whatever its case, accents and plural', ({ assert }) => {

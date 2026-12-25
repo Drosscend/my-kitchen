@@ -1,10 +1,10 @@
 import { inject } from '@adonisjs/core';
+import { errors, type HttpContext } from '@adonisjs/core/http';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { MemberHouseholdsQuery } from '#households/queries/member_households_query';
 import { ReceivedInvitationsQuery } from '#households/queries/received_invitations_query';
 import type { MemberHousehold } from '#households/queries/member_households_query';
 import type { ReceivedInvitation } from '#households/queries/received_invitations_query';
-import type { HttpContext } from '@adonisjs/core/http';
 import type { NextFn } from '@adonisjs/core/types/http';
 
 declare module '@adonisjs/core/http' {
@@ -25,7 +25,7 @@ export default class HouseholdMiddleware {
 	) {}
 
 	async handle(ctx: HttpContext, next: NextFn) {
-		const { auth, params, request, response, inertia } = ctx;
+		const { auth, params, request, response } = ctx;
 		const user = auth.getUserOrFail();
 
 		const [households, invitations] = await Promise.all([
@@ -41,9 +41,7 @@ export default class HouseholdMiddleware {
 				households.find(({ isOwn }) => isOwn));
 
 		if (!household) {
-			response.status(404);
-
-			return inertia.render('errors/not_found', {});
+			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
 		if (requested) {

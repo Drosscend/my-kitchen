@@ -1,8 +1,8 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
-import { CookingMode } from '~/cooking/cooking_mode';
-import { useCookingDemo } from '~/cooking/use_cooking_demo';
-import { type Recipe } from '~/recipes/types';
+import { CookingMode } from '~/components/cooking_mode';
+import { type Recipe } from '~/lib/recipe_types';
+import { useCookingDemo } from '~/lib/use_cooking_demo';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ recipe: Recipe }>;

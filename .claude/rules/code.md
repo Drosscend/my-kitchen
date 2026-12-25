@@ -13,5 +13,5 @@ paths:
 - Write a value or a piece of schema where it is used. A constant needs several uses and a rule of the domain to name, such as `INVITATION_VALIDITY_DAYS`; never spread shared fields into schemas, except those several MCP tools describe to the assistant.
 - Business logic lives in the Action, Query or domain object of its capability, never in a controller, a transformer or a React component. Move it into the existing file that owns it before creating one. The browser does not recompute a rule the server knows: the transformer sends the computed value.
 - Do not declare a type that only relays data between two pieces of code. Derive it from its source: `types/db.ts`, a VineJS validator, a transformer (`Data.*` on the client), the return type of a Query or an Action.
-- `utils/` holds the plain functions the server and the browser share, for dates and text. Dates go through `#utils/dates`: a calendar day is a `yyyy-MM-dd` text, and the current one is `today()`, in Paris.
+- `src/core` holds the plain functions the server and the browser share, for dates and text. Dates go through `#core/dates`: a calendar day is a `yyyy-MM-dd` text, and the current one is `today()`, in Paris.
 - No unused export, file, prop or dependency, and no commented out code.

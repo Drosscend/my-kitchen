@@ -1,9 +1,9 @@
 import { Link } from '@adonisjs/inertia/react';
+import { SharedFridge, TwoFridges } from '~/components/household_fridge';
+import { InvitationLetters } from '~/components/invitation_letters';
+import { Point } from '~/components/point';
 import { Seo, type SeoMeta } from '~/components/seo';
-import { SharedFridge, TwoFridges } from '~/home/household_fridge';
-import { InvitationLetters } from '~/home/invitation_letters';
-import { Point } from '~/home/point';
-import { SignupActions } from '~/home/signup_actions';
+import { SignupActions } from '~/components/signup_actions';
 import { type InertiaProps } from '~/types';
 
 export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>) {

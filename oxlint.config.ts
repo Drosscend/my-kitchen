@@ -6,7 +6,7 @@ const capabilities = ['identity', 'households', 'inventory', 'recipes', 'cooking
 
 const deliveryImports = { regex: '^(#app/|~/)', message: 'src never imports the delivery layer (ADR 0015).' };
 
-const dateLibrary = { name: 'date-fns', message: 'Import it from #utils/dates, which sets its defaults.' };
+const dateLibrary = { name: 'date-fns', message: 'Import it from #core/dates, which sets its defaults.' };
 
 function importsAbove(files: string[], above: string[], below: string[]): OxlintOverride {
 	return {
@@ -83,14 +83,14 @@ export default boringnodePreset({
 		'unicorn/prefer-ternary': 'error',
 	},
 	overrides: [
-		{
-			files: ['utils/dates.ts'],
-			rules: { 'no-restricted-imports': 'off' },
-		},
 		importsAbove(['src/core/**', 'src/shared/**'], capabilities, []),
 		...capabilities.map((capability, rank) =>
 			importsAbove([`src/${capability}/**`], capabilities.slice(rank + 1), capabilities.slice(0, rank)),
 		),
+		{
+			files: ['src/core/dates.ts'],
+			rules: { 'no-restricted-imports': 'off' },
+		},
 		{
 			files: ['inertia/**/*.{ts,tsx}'],
 			rules: {
@@ -113,7 +113,7 @@ export default boringnodePreset({
 								message: 'Import it from @adonisjs/inertia/react, whose routes are typed.',
 							},
 						],
-						patterns: [{ group: ['#*/**', '!#utils/**'], message: 'Only #utils/* crosses the server boundary.' }],
+						patterns: [{ group: ['#*/**', '!#core/**'], message: 'Only #core/* crosses the server boundary.' }],
 					},
 				],
 			},
@@ -121,7 +121,7 @@ export default boringnodePreset({
 		{
 			// handle() and report() take the raw throw value, as declared by
 			// the ExceptionHandler they override.
-			files: ['app/exceptions/handler.ts'],
+			files: ['app/shared/exceptions/handler.ts'],
 			rules: {
 				'anti-slop/no-unknown-parameters': 'off',
 			},
@@ -133,13 +133,13 @@ export default boringnodePreset({
 		},
 		{
 			// The focus follows what was just asked for: a new recipe, step, title or timer.
-			files: ['inertia/recipes/recipe_editor.tsx', 'inertia/recipes/step_editor.tsx'],
+			files: ['inertia/components/recipe_editor.tsx', 'inertia/components/step_editor.tsx'],
 			rules: { 'jsx-a11y/no-autofocus': 'off' },
 		},
 		{
 			// The ingredients suggested in a step: the focus stays in the editor,
 			// which no native list allows.
-			files: ['inertia/recipes/step_editor.tsx'],
+			files: ['inertia/components/step_editor.tsx'],
 			rules: {
 				'jsx-a11y/no-noninteractive-element-to-interactive-role': 'off',
 				'jsx-a11y/prefer-tag-over-role': 'off',

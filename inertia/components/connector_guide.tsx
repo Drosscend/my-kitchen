@@ -3,7 +3,7 @@ import { type ReactNode, useState } from 'react';
 import { CopyButton } from '~/components/copy_button';
 import { Button } from '~/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
-import { trackEvent } from '~/track_event';
+import { trackEvent } from '~/lib/track_event';
 
 function Label({ children }: { children: ReactNode }) {
 	return (

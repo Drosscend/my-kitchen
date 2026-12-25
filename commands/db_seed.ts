@@ -1,4 +1,5 @@
 import { BaseCommand, flags } from '@adonisjs/core/ace';
+import { addDays, formatISO, parseISO, subDays, today } from '#core/dates';
 import { SEED_INGREDIENTS, SEED_RECIPES, SEED_SHOPPING_ITEMS, type SeedBatch } from '#database/seed_data';
 import { OwnHouseholdQuery } from '#households/queries/own_household_query';
 import { EmailAddress } from '#identity/domain/email_address';
@@ -8,7 +9,6 @@ import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { db } from '#shared/services/db';
-import { addDays, formatISO, parseISO, subDays, today } from '#utils/dates';
 import type { CommandOptions } from '@adonisjs/core/types/ace';
 
 function expiresOn({ inDays }: SeedBatch, from: string) {

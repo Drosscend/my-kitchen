@@ -1,11 +1,11 @@
 import { inject } from '@adonisjs/core';
+import { errors, type HttpContext } from '@adonisjs/core/http';
 import CatalogTransformer from '#app/inventory/transformers/catalog_transformer';
 import CommonProductTransformer from '#app/inventory/transformers/common_product_transformer';
 import IngredientTransformer from '#app/inventory/transformers/ingredient_transformer';
 import { catalogOptions } from '#inventory/domain/catalog';
 import { COMMON_PRODUCTS } from '#inventory/domain/common_products';
 import { InventoryQuery } from '#inventory/queries/inventory_query';
-import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class InventoryController {
@@ -14,13 +14,11 @@ export default class InventoryController {
 	/**
 	 * The browser writes the `pantry-welcome` cookie, in plain text, once the welcome dialog is closed.
 	 */
-	async render({ auth, householdId, inertia, request, response }: HttpContext) {
+	async render({ auth, householdId, inertia, request }: HttpContext) {
 		const ingredients = await this.inventory.execute(auth.getUserOrFail(), { householdId: householdId.toString() });
 
 		if (!ingredients) {
-			response.status(404);
-
-			return inertia.render('errors/not_found', {});
+			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
 		return inertia.render('inventory/index', {

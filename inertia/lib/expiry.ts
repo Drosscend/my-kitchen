@@ -1,0 +1,44 @@
+import { add, format, formatISO, isSameYear, parseISO, subDays, type Duration } from '#core/dates';
+import { type Batch } from '~/lib/catalog';
+
+function soonLabel(daysLeft: number) {
+	if (daysLeft === 0) {
+		return "Aujourd'hui";
+	}
+
+	return daysLeft === 1 ? 'Demain' : `Dans ${daysLeft} j`;
+}
+
+/**
+ * The current year comes from the `daysLeft` of the server, not from the browser clock.
+ */
+function formatExpiryDate(expiresOn: string, daysLeft: number) {
+	const date = parseISO(expiresOn);
+
+	return format(date, isSameYear(date, subDays(date, daysLeft)) ? 'd MMM' : 'd MMM yyyy');
+}
+
+export function dateIn(duration: Duration, today: string) {
+	return formatISO(add(parseISO(today), duration), { representation: 'date' });
+}
+
+export function expiryLabel({
+	expiryStatus,
+	expiresOn,
+	daysLeft,
+}: Pick<Batch, 'expiryStatus' | 'expiresOn' | 'daysLeft'>) {
+	if (expiresOn === null || daysLeft === null) {
+		return 'Sans date';
+	}
+
+	switch (expiryStatus) {
+		case 'expired':
+			return 'Périmé';
+		case 'check':
+			return 'À vérifier';
+		case 'soon':
+			return soonLabel(daysLeft);
+		default:
+			return formatExpiryDate(expiresOn, daysLeft);
+	}
+}

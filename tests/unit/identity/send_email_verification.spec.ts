@@ -1,6 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { addDays } from '#core/dates';
 import { RequestEmailChange } from '#identity/actions/request_email_change';
 import { SendEmailVerification } from '#identity/actions/send_email_verification';
 import EmailChangeMail from '#identity/mails/email_change_mail';
@@ -9,7 +10,6 @@ import { db } from '#shared/services/db';
 import { queuedMessage } from '#tests/helpers/mail';
 import { resetState } from '#tests/helpers/state';
 import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
-import { addDays } from '#utils/dates';
 
 function storedTokens() {
 	return db.selectFrom('email_verification_tokens').select(['user_id', 'email', 'expires_at']).execute();

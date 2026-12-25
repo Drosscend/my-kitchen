@@ -1,5 +1,6 @@
 import { Entity } from '#core/domain/entity';
 import { err, ok, type Result } from '#core/result';
+import { capitalize } from '#core/text';
 import {
 	convertQuantity,
 	defaultState,
@@ -10,7 +11,6 @@ import {
 } from '#inventory/domain/catalog';
 import { findCommonProduct } from '#inventory/domain/common_products';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
-import { capitalize } from '#utils/text';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 

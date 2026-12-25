@@ -114,7 +114,6 @@ test.group('Cooking sessions', (group) => {
 		assertRedirectedTo(unknown, '/cook/join');
 		unknown.assertFlashMessage('inputErrorsBag', { code: ['Session introuvable ou expirée'] });
 		expired.assertStatus(404);
-		expired.assertInertiaComponent('errors/not_found');
 	});
 
 	test('stops an address guessing codes, never one polling its session', async ({ client }) => {
@@ -134,6 +133,16 @@ test.group('Cooking sessions', (group) => {
 		const blocked = await client.get(`/cook/${code}/state`).header('accept', 'application/json');
 
 		polling.assertStatus(200);
+		blocked.assertStatus(429);
+	});
+
+	test('stops an address guessing codes through the page', async ({ client }) => {
+		for (let guess = 0; guess < 20; guess++) {
+			await client.get('/cook/000000');
+		}
+
+		const blocked = await client.get('/cook/000000').header('accept', 'application/json');
+
 		blocked.assertStatus(429);
 	});
 

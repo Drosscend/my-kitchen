@@ -13,7 +13,7 @@ paths:
 - `execute` gives the Action the signed-in user, then the fields of its form with `request.only([...])` before the identifiers of the route, so the body never replaces them.
 - The controller of a form exposes the validator of its Action as `static readonly validator`, which only types the route.
 - It maps every `Result` error to its French text in `error_messages.ts`: under its field with `session.flashInputErrors()` when the user can fix it there, otherwise as an `error` flash. It then redirects.
-- A Query that returns null renders `errors/not_found` with a 404.
+- Throw `errors.E_HTTP_EXCEPTION.invoke('Not found', 404)` when a Query returns null: the exception handler renders the page.
 - An outcome worth counting is flashed under `event`, such as `{ name: 'signup-complete', data: { method: 'email' } }`: the name in kebab-case, nothing personal in the data.
 
 ## Routes
@@ -35,4 +35,5 @@ paths:
 
 ## Jobs
 
+- A task that runs at a fixed time is a job scheduled in `start/scheduler.ts`, which only calls an Action.
 - A job keeps its thrown errors for the retry policy and never logs what it carries.

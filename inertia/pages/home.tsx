@@ -1,15 +1,15 @@
 import { Link } from '@adonisjs/inertia/react';
+import { AssistantChat } from '~/components/assistant_chat';
 import { ConnectorGuide } from '~/components/connector_guide';
+import { CookingDevices } from '~/components/cooking_devices';
+import { Faq } from '~/components/faq';
+import { FridgeCompare } from '~/components/fridge_compare';
+import { InventoryScreens } from '~/components/inventory_screens';
+import { InvitationLetters } from '~/components/invitation_letters';
+import { Point } from '~/components/point';
+import { RecipeScreen } from '~/components/recipe_screen';
 import { JsonLd, Seo, type SeoMeta } from '~/components/seo';
-import { AssistantChat } from '~/home/assistant_chat';
-import { CookingDevices } from '~/home/cooking_devices';
-import { Faq } from '~/home/faq';
-import { FridgeCompare } from '~/home/fridge_compare';
-import { InventoryScreens } from '~/home/inventory_screens';
-import { InvitationLetters } from '~/home/invitation_letters';
-import { Point } from '~/home/point';
-import { RecipeScreen } from '~/home/recipe_screen';
-import { SignupActions } from '~/home/signup_actions';
+import { SignupActions } from '~/components/signup_actions';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ mcpUrl: string; seo: SeoMeta }>;

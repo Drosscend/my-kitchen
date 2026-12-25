@@ -1,6 +1,6 @@
 import { client } from '~/client';
 import { Button } from '~/components/ui/button';
-import { trackEvent } from '~/track_event';
+import { trackEvent } from '~/lib/track_event';
 
 /**
  * The branding rules of Google ask for this logo on a sign-in button.

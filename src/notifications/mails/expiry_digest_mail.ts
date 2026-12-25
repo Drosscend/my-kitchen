@@ -1,5 +1,7 @@
 import { BaseMail } from '@adonisjs/mail';
 import { appUrl } from '#config/app';
+import { format, inParis } from '#core/dates';
+import { capitalize } from '#core/text';
 import { EXPIRY_KINDS, unitLabel } from '#inventory/domain/catalog';
 import {
 	expiryAlertTitle,
@@ -10,8 +12,6 @@ import {
 	type HouseholdExpiryAlerts,
 	type ExpiryAlertStatus,
 } from '#notifications/domain/expiry_alert';
-import { format, inParis } from '#utils/dates';
-import { capitalize } from '#utils/text';
 
 const swatches = {
 	expired: { dot: '#e2684a', stampBackground: '#fde6dd', stampColor: '#8a2a15' },

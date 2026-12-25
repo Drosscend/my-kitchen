@@ -1,7 +1,7 @@
 import { Link } from '@adonisjs/inertia/react';
+import { Point } from '~/components/point';
 import { Seo, type SeoMeta } from '~/components/seo';
-import { Point } from '~/home/point';
-import { SignupActions } from '~/home/signup_actions';
+import { SignupActions } from '~/components/signup_actions';
 import { type InertiaProps } from '~/types';
 
 export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {

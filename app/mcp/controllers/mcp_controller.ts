@@ -6,8 +6,8 @@ import { registerHouseholdTools } from '#app/mcp/tools/household_tools';
 import { registerInventoryTools } from '#app/mcp/tools/inventory_tools';
 import { registerRecipeTools } from '#app/mcp/tools/recipe_tools';
 import { registerShoppingTools } from '#app/mcp/tools/shopping_tools';
-import { withStorableTexts } from '#app/shared/storable_texts';
 import { appUrl } from '#config/app';
+import { withStorableTexts } from '#core/storable_texts';
 import { MemberHouseholdsQuery } from '#households/queries/member_households_query';
 import type { HttpContext } from '@adonisjs/core/http';
 

@@ -1,9 +1,9 @@
 import { Link } from '@adonisjs/inertia/react';
+import { CookingDevices } from '~/components/cooking_devices';
+import { Point } from '~/components/point';
+import { RecipeScreen } from '~/components/recipe_screen';
 import { Seo, type SeoMeta } from '~/components/seo';
-import { CookingDevices } from '~/home/cooking_devices';
-import { Point } from '~/home/point';
-import { RecipeScreen } from '~/home/recipe_screen';
-import { SignupActions } from '~/home/signup_actions';
+import { SignupActions } from '~/components/signup_actions';
 import { type InertiaProps } from '~/types';
 
 export default function RecipeApp({ seo }: InertiaProps<{ seo: SeoMeta }>) {

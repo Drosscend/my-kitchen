@@ -1,9 +1,9 @@
 import { Link } from '@adonisjs/inertia/react';
+import { FridgeCompare } from '~/components/fridge_compare';
+import { InventoryScreens } from '~/components/inventory_screens';
+import { Point } from '~/components/point';
 import { Seo, type SeoMeta } from '~/components/seo';
-import { FridgeCompare } from '~/home/fridge_compare';
-import { InventoryScreens } from '~/home/inventory_screens';
-import { Point } from '~/home/point';
-import { SignupActions } from '~/home/signup_actions';
+import { SignupActions } from '~/components/signup_actions';
 import { type InertiaProps } from '~/types';
 
 export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {

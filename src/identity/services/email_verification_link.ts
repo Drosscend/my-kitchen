@@ -1,11 +1,11 @@
 import { inject } from '@adonisjs/core';
 import { appUrl } from '#config/app';
+import { addDays } from '#core/dates';
 import { generateSecureToken } from '#identity/domain/secure_token';
 import { TokenIdentifier } from '#identity/domain/token_identifier';
 import EmailChangeMail from '#identity/mails/email_change_mail';
 import EmailVerificationMail from '#identity/mails/email_verification_mail';
 import { EmailVerificationTokenRepository } from '#identity/repositories/email_verification_token_repository';
-import { addDays } from '#utils/dates';
 import type { EmailAddress } from '#identity/domain/email_address';
 import type { User } from '#identity/domain/user';
 

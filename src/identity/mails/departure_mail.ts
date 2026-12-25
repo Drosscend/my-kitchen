@@ -1,8 +1,8 @@
 import { BaseMail } from '@adonisjs/mail';
 import { appUrl } from '#config/app';
+import { formatDistance } from '#core/dates';
 import { DEPARTURE_REASONS, type DepartureReason } from '#identity/domain/departure_reason';
 import env from '#start/env';
-import { formatDistance } from '#utils/dates';
 
 /**
  * It never says whose account it was: that person has just asked to be forgotten.

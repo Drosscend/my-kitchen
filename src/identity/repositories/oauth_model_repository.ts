@@ -1,8 +1,8 @@
 import { inject } from '@adonisjs/core';
 import { sql } from 'kysely';
+import { addSeconds } from '#core/dates';
 import { hashSecureToken } from '#identity/domain/secure_token';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import { addSeconds } from '#utils/dates';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 import type { Json } from '#types/db';
 import type { AdapterPayload } from 'oidc-provider';

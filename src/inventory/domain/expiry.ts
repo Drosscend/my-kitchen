@@ -1,3 +1,4 @@
+import { daysUntil, isValid, parseISO } from '#core/dates';
 import { err, ok, type Result } from '#core/result';
 import {
 	INGREDIENT_CATEGORIES,
@@ -7,7 +8,6 @@ import {
 	type IngredientCategory,
 	type IngredientState,
 } from '#inventory/domain/catalog';
-import { daysUntil, isValid, parseISO } from '#utils/dates';
 
 export interface Expiry {
 	on: string;

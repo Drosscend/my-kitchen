@@ -3,7 +3,7 @@ import { Head } from '@inertiajs/react';
 import { TriangleAlertIcon } from 'lucide-react';
 import { AuthShell } from '~/components/auth_shell';
 import { Button } from '~/components/ui/button';
-import { trackEvent } from '~/track_event';
+import { trackEvent } from '~/lib/track_event';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{

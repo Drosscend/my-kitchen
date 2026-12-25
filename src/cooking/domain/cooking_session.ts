@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { addHours } from '#utils/dates';
+import { addHours } from '#core/dates';
 import type { RecipeView } from '#recipes/queries/recipe_query';
 
 export const SESSION_CODE_PATTERN = /^\d{6}$/;

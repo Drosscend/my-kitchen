@@ -14,7 +14,7 @@ import {
 	Trash2Icon,
 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
-import { format } from '#utils/dates';
+import { format } from '#core/dates';
 import { type Data } from '@generated/data';
 import { client } from '~/client';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
@@ -27,7 +27,7 @@ import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { Switch } from '~/components/ui/switch';
 import { Textarea } from '~/components/ui/textarea';
-import { usePushSubscription } from '~/notifications/use_push_subscription';
+import { usePushSubscription } from '~/lib/use_push_subscription';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{

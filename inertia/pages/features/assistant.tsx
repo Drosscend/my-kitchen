@@ -1,9 +1,9 @@
 import { Link } from '@adonisjs/inertia/react';
+import { AssistantChat } from '~/components/assistant_chat';
 import { ConnectorGuide } from '~/components/connector_guide';
+import { Point } from '~/components/point';
 import { Seo, type SeoMeta } from '~/components/seo';
-import { AssistantChat } from '~/home/assistant_chat';
-import { Point } from '~/home/point';
-import { SignupActions } from '~/home/signup_actions';
+import { SignupActions } from '~/components/signup_actions';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ mcpUrl: string; seo: SeoMeta }>;

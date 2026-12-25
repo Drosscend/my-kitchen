@@ -3,11 +3,11 @@ import { usePage } from '@inertiajs/react';
 import { BookOpenIcon, CircleUserRoundIcon, type LucideIcon, ShelvingUnitIcon, ShoppingBasketIcon } from 'lucide-react';
 import { type ReactElement, useEffect, useEffectEvent } from 'react';
 import { client } from '~/client';
+import { HouseholdMenu } from '~/components/household_menu';
 import { Button } from '~/components/ui/button';
 import { Toaster, toast } from '~/components/ui/toast';
-import { HouseholdMenu } from '~/households/household_menu';
-import { type Swatch } from '~/swatch';
-import { trackEvent } from '~/track_event';
+import { type Swatch } from '~/lib/swatch';
+import { trackEvent } from '~/lib/track_event';
 
 const SECTIONS: {
 	section: 'inventory' | 'shopping' | 'recipes' | 'account';

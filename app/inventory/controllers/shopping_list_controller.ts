@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { errors, type HttpContext } from '@adonisjs/core/http';
 import CatalogTransformer from '#app/inventory/transformers/catalog_transformer';
 import CommonProductTransformer from '#app/inventory/transformers/common_product_transformer';
 import PantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer';
@@ -7,7 +8,6 @@ import { catalogOptions } from '#inventory/domain/catalog';
 import { COMMON_PRODUCTS } from '#inventory/domain/common_products';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
-import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class ShoppingListController {
@@ -16,15 +16,13 @@ export default class ShoppingListController {
 		private readonly pantryProducts: PantryProductsQuery,
 	) {}
 
-	async render({ auth, householdId, inertia, response }: HttpContext) {
+	async render({ auth, householdId, inertia }: HttpContext) {
 		const user = auth.getUserOrFail();
 		const items = await this.shoppingList.execute(user, householdId);
 		const pantry = await this.pantryProducts.execute(user, householdId);
 
 		if (!items || !pantry) {
-			response.status(404);
-
-			return inertia.render('errors/not_found', {});
+			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
 		return inertia.render('shopping/index', {

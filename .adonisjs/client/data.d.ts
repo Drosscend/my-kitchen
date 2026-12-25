@@ -25,7 +25,7 @@ import type NotificationsPushDeviceTransformer from '#app/notifications/transfor
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
 import type RecipesRecipeTransformer from '#app/recipes/transformers/recipe_transformer'
 import type RecipesShoppingIngredientTransformer from '#app/recipes/transformers/shopping_ingredient_transformer'
-import type InertiaMiddleware from '#app/middleware/inertia_middleware'
+import type InertiaMiddleware from '#app/shared/middleware/inertia_middleware'
 
 export namespace Data {
   export namespace Cooking {

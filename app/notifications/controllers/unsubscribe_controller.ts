@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
+import { errors, type HttpContext } from '@adonisjs/core/http';
 import { UnsubscribeFromExpiryMail } from '#notifications/actions/unsubscribe_from_expiry_mail';
 import { ExpiryMailSubscriptionQuery } from '#notifications/queries/expiry_mail_subscription_query';
-import type { HttpContext } from '@adonisjs/core/http';
 
 /**
  * Mailboxes visit the link to scan it, so opening it changes nothing.
@@ -13,14 +13,12 @@ export default class UnsubscribeController {
 		private readonly unsubscribe: UnsubscribeFromExpiryMail,
 	) {}
 
-	async render({ params, inertia, response }: HttpContext) {
+	async render({ params, inertia }: HttpContext) {
 		const token: string = params.token;
 		const subscription = await this.expiryMailSubscription.execute(token);
 
 		if (!subscription) {
-			response.status(404);
-
-			return inertia.render('errors/not_found', {});
+			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
 		return inertia.render('notifications/unsubscribe', { token, isSubscribed: subscription.isSubscribed });

@@ -1,7 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { Page } from '~/components/page';
-import { useEditingLock } from '~/notifications/use_editing_lock';
-import { RecipeEditor } from '~/recipes/recipe_editor';
+import { RecipeEditor } from '~/components/recipe_editor';
+import { useEditingLock } from '~/lib/use_editing_lock';
 
 export default function CreateRecipe() {
 	useEditingLock();

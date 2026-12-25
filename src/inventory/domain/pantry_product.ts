@@ -1,4 +1,4 @@
-import { findByName } from '#utils/text';
+import { findByName } from '#core/text';
 import type { IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog';
 
 export interface PantryProduct {

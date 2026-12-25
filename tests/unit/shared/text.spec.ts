@@ -1,5 +1,5 @@
 import { test } from '@japa/runner';
-import { formatAmount } from '#utils/text';
+import { formatAmount } from '#core/text';
 
 test.group('Amounts', () => {
 	test('keep the value of small and precise quantities', ({ assert }) => {

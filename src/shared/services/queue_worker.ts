@@ -7,6 +7,8 @@ import { db } from '#shared/services/db';
 export const queueWorker = new Worker({
 	default: 'postgres',
 	adapters: { postgres: kysely(db, { dialect: 'postgres' }) },
+	// The morning digest holds one place while it runs: the account mails go through the other.
+	worker: { concurrency: 2 },
 	autoLoadJobs: false,
 	jobFactory: (job) => app.container.make(job),
 	logger,

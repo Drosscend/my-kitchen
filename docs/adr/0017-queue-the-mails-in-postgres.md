@@ -1,6 +1,6 @@
 # Queue the mails in Postgres
 
-A mail sent with `sendLater` waits in the `queue_jobs` table of `@adonisjs/queue`, through its Kysely driver, so it survives a restart. The worker runs inside the web process, like the digest of [ADR 0011](0011-schedule-the-expiry-digest-inside-the-web-process.md): one replica needs no second service. The digest itself is sent directly, as its next run catches a failure up.
+A mail sent with `sendLater` waits in the `queue_jobs` table of `@adonisjs/queue`, through its Kysely driver, so it survives a restart. The worker runs inside the web process: one replica needs no second service. It takes two jobs at a time, so the morning digest of [ADR 0011](0011-schedule-the-expiry-digest-inside-the-web-process.md) never holds the account mails back. The mails of the digest are sent directly, as its next run catches a failure up.
 
 These mails carry the links that reset a password, confirm an address or join a household, while the database only keeps the hash of their tokens. The whole mail is therefore encrypted with `APP_KEY`, so a copy of the database opens no link. Its row goes as soon as the mail is sent or given up. Keeping the mails in clear and deleting them quickly was left out: a backup taken in between would hold live links.
 

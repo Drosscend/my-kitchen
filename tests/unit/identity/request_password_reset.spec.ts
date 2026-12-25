@@ -1,13 +1,13 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { addHours } from '#core/dates';
 import { RequestPasswordReset } from '#identity/actions/request_password_reset';
 import PasswordResetMail from '#identity/mails/password_reset_mail';
 import { db } from '#shared/services/db';
 import { queuedMessage } from '#tests/helpers/mail';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
-import { addHours } from '#utils/dates';
 
 function storedTokens() {
 	return db.selectFrom('password_reset_tokens').select(['user_id', 'expires_at']).execute();

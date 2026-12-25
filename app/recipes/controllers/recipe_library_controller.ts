@@ -1,9 +1,9 @@
 import { inject } from '@adonisjs/core';
+import { errors, type HttpContext } from '@adonisjs/core/http';
 import OngoingCookingSessionTransformer from '#app/cooking/transformers/ongoing_cooking_session_transformer';
 import RecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer';
 import { OngoingCookingSessionsQuery } from '#cooking/queries/ongoing_cooking_sessions_query';
 import { RecipeLibraryQuery } from '#recipes/queries/recipe_library_query';
-import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class RecipeLibraryController {
@@ -12,7 +12,7 @@ export default class RecipeLibraryController {
 		private readonly ongoingSessions: OngoingCookingSessionsQuery,
 	) {}
 
-	async render({ inertia, response, auth, householdId }: HttpContext) {
+	async render({ inertia, auth, householdId }: HttpContext) {
 		const user = auth.getUserOrFail();
 
 		const [recipes, sessions] = await Promise.all([
@@ -21,9 +21,7 @@ export default class RecipeLibraryController {
 		]);
 
 		if (!recipes || !sessions) {
-			response.status(404);
-
-			return inertia.render('errors/not_found', {});
+			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
 		return inertia.render('recipes/index', {

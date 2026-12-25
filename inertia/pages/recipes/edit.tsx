@@ -1,8 +1,8 @@
 import { Head } from '@inertiajs/react';
 import { Page } from '~/components/page';
-import { useEditingLock } from '~/notifications/use_editing_lock';
-import { RecipeEditor } from '~/recipes/recipe_editor';
-import { type Recipe } from '~/recipes/types';
+import { RecipeEditor } from '~/components/recipe_editor';
+import { type Recipe } from '~/lib/recipe_types';
+import { useEditingLock } from '~/lib/use_editing_lock';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ recipe: Recipe }>;

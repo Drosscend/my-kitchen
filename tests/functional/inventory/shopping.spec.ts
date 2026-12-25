@@ -1,6 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { sql } from 'kysely';
+import { today } from '#core/dates';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { db } from '#shared/services/db';
@@ -10,7 +11,6 @@ import { addRecipe, BREAD } from '#tests/helpers/recipes';
 import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
-import { today } from '#utils/dates';
 import type { User } from '#identity/domain/user';
 import type { NewShoppingItem } from '#inventory/domain/shopping_item';
 

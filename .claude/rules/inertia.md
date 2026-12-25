@@ -5,7 +5,7 @@ paths:
 
 # Interface
 
-`inertia/pages` holds the pages, `inertia/components` what several of them share, and the other folders the components, hooks and helpers of one part of the application, such as `inertia/recipes`.
+`inertia/pages` holds the pages, `inertia/components/ui` the components of the shadcn registry, `inertia/components` every other component, unclassified, and `inertia/lib` the hooks and helpers, one file per subject.
 
 ## Components
 
@@ -15,7 +15,7 @@ paths:
 - A page of the kitchen or of the settings goes in `Page`, and a settings page is made of the parts of `components/settings.tsx`.
 - A control with its label is a `FormField`, or a `TextField` for an input: it ties the label and the error to the control.
 - A dialog is a `DialogSheet`, docked to the bottom on phones; a confirmation without a form is a `ConfirmDeleteDialog`. A dialog with a form closes only once its submission succeeds.
-- A search box filters with `search` of `inertia/search.ts`.
+- A search box filters with `search` of `inertia/lib/search.ts`.
 - Recipe steps and notes are edited with TipTap.
 - React Compiler is on: no `useMemo`, `useCallback` or `memo`.
 

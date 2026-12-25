@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { isIPv6 } from 'node:net';
+import { Exception } from '@adonisjs/core/exceptions';
 import { errors } from '@adonisjs/limiter';
 import limiter from '@adonisjs/limiter/services/main';
 import vine from '@vinejs/vine';
@@ -93,7 +94,15 @@ export async function sessionGuessThrottle({ request, response }: HttpContext, n
 		throw new errors.E_TOO_MANY_REQUESTS(usage);
 	}
 
-	await next();
+	try {
+		await next();
+	} catch (error) {
+		if (error instanceof Exception && error.status === 404) {
+			await misses.increment(key);
+		}
+
+		throw error;
+	}
 
 	if (response.getStatus() === 404) {
 		await misses.increment(key);

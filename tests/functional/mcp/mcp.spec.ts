@@ -1,6 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { today } from '#core/dates';
 import { RecipeLibraryQuery } from '#recipes/queries/recipe_library_query';
 import { inDays } from '#tests/helpers/dates';
 import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households';
@@ -8,7 +9,6 @@ import { errorText, issueToken, rpc, rpcResult, structured } from '#tests/helper
 import { addRecipe, BREAD, storedRecipes } from '#tests/helpers/recipes';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
-import { today } from '#utils/dates';
 
 const FLOUR = { name: 'Farine', quantity: 500, unit: 'g', category: 'starches' };
 

@@ -1,10 +1,10 @@
 import { inject } from '@adonisjs/core';
+import { errors, type HttpContext } from '@adonisjs/core/http';
 import HouseholdDetailsTransformer from '#app/households/transformers/household_details_transformer';
 import ExpiryWarningTransformer from '#app/inventory/transformers/expiry_warning_transformer';
 import { HouseholdDetailsQuery } from '#households/queries/household_details_query';
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
 import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query';
-import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class HouseholdController {
@@ -14,7 +14,7 @@ export default class HouseholdController {
 		private readonly householdAlerts: HouseholdAlertsQuery,
 	) {}
 
-	async render({ auth, inertia, response, householdId, session }: HttpContext) {
+	async render({ auth, inertia, householdId, session }: HttpContext) {
 		const user = auth.getUserOrFail();
 
 		const [household, warnings, alerts] = await Promise.all([
@@ -24,9 +24,7 @@ export default class HouseholdController {
 		]);
 
 		if (!household || !warnings) {
-			response.status(404);
-
-			return inertia.render('errors/not_found', {});
+			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
 		return inertia.render('households/show', {

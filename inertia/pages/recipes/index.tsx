@@ -1,15 +1,15 @@
 import { Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { PlusIcon } from 'lucide-react';
-import { plural } from '#utils/text';
+import { plural } from '#core/text';
+import { OngoingCookingSessions } from '~/components/ongoing_cooking_sessions';
 import { Page, PageHeader } from '~/components/page';
+import { RecipeLibrary } from '~/components/recipe_library';
 import { Button } from '~/components/ui/button';
-import { OngoingCookingSessions } from '~/cooking/ongoing_cooking_sessions';
-import { type OngoingCookingSession } from '~/cooking/types';
-import { useHousehold } from '~/households/use_household';
-import { RecipeLibrary } from '~/recipes/recipe_library';
-import { type RecipeSummary } from '~/recipes/types';
-import { UnitConverter } from '~/recipes/unit_converter';
+import { UnitConverter } from '~/components/unit_converter';
+import { type OngoingCookingSession } from '~/lib/cooking_types';
+import { type RecipeSummary } from '~/lib/recipe_types';
+import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{

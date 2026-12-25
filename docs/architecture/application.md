@@ -8,12 +8,11 @@ A modular monolith: one slice per capability, delivery in `app`, application cod
 app/<capability>/   routes, controllers, middleware, transformers, error messages, jobs
 src/<capability>/   actions, queries, domain, repositories, services, mails, events, listeners
 inertia/            pages, layouts, components, browser state
-utils/              the only code the server and the browser share
 ```
 
 The capabilities are `identity`, `households` (the people sharing a kitchen), `inventory` (pantry and shopping list), `recipes`, `cooking` and `notifications`. `oxlint.config.ts` checks the direction of their dependencies ([ADR 0015](../adr/0015-one-way-dependencies-between-capabilities.md)).
 
-`app/shared` and `src/shared` hold what several capabilities need, `src/core` the domain building blocks. `app/mcp` adapts the MCP SDK to the same Actions and Queries as the pages, and `app/oauth` mounts the authorization server that issues its tokens. `config`, `start`, `commands` and `database` keep their AdonisJS roles.
+`app/shared` and `src/shared` hold what several capabilities need, `src/core` the domain building blocks and the plain functions the server and the browser share, the only code of `src` a page imports. `app/mcp` adapts the MCP SDK to the same Actions and Queries as the pages, and `app/oauth` mounts the authorization server that issues its tokens. `config`, `start`, `commands` and `database` keep their AdonisJS roles.
 
 ## A page
 

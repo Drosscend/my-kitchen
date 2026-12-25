@@ -3,11 +3,11 @@ import { Head } from '@inertiajs/react';
 import { ArrowLeftIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { Page } from '~/components/page';
+import { RecipeDetail } from '~/components/recipe_detail';
 import { Button } from '~/components/ui/button';
-import { useHousehold } from '~/households/use_household';
-import { RecipeDetail } from '~/recipes/recipe_detail';
-import { type Recipe } from '~/recipes/types';
-import { type RecipeShoppingIngredient } from '~/shopping/types';
+import { type Recipe } from '~/lib/recipe_types';
+import { type RecipeShoppingIngredient } from '~/lib/shopping_types';
+import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ recipe: Recipe; shopping: RecipeShoppingIngredient[] }>;
