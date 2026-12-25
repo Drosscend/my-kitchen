@@ -1,5 +1,6 @@
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import DepartureMail from '#identity/mails/departure_mail';
 import PasswordChangedMail from '#identity/mails/password_changed_mail';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { queuedLink, queuedMessage, queuedMessageOf } from '#tests/helpers/mail';
@@ -203,6 +204,51 @@ test.group('Account', (group) => {
 		deleted.assertFlashMessage('success', 'Compte supprimé');
 		const adaAccount = await storedUser('ada@example.com');
 		assert.isUndefined(adaAccount);
+	});
+
+	test('mails why an account goes without saying whose it was', async ({ client, assert }) => {
+		const mailer = mail.fake();
+		const user = await createUser('ada@example.com');
+
+		const deleted = await client
+			.delete('/account')
+			.loginAs(user)
+			.form({ password: TEST_PASSWORD, reason: 'other', comment: ' Trop de <b>saisie</b> ' });
+
+		deleted.assertFlashMessage('event', { name: 'account-delete', data: { reason: 'other' } });
+		const message = await queuedMessageOf(mailer, DepartureMail);
+		message.assertTo('my-kitchen@kevin-dev.com');
+		message.assertTextIncludes('Raison : Autre');
+		message.assertTextIncludes('Âge du compte : moins d’une minute');
+		message.assertTextIncludes('Trop de <b>saisie</b>');
+		const content = JSON.stringify(message.nodeMailerMessage);
+		assert.notInclude(content, 'ada@example.com');
+		assert.notInclude(content, 'Lovelace');
+	});
+
+	test('mails nothing when the account stays or gives no reason', async ({ client }) => {
+		const mailer = mail.fake();
+		const user = await createUser('ada@example.com');
+
+		const refused = await client
+			.delete('/account')
+			.loginAs(user)
+			.form({ password: 'wrong-password', reason: 'curious' });
+
+		const skipped = await client.delete('/account').loginAs(user).form({ password: TEST_PASSWORD });
+
+		refused.assertFlashMissing('event');
+		skipped.assertFlashMessage('event', { name: 'account-delete', data: { reason: 'none' } });
+		mailer.mails.assertNoneQueued();
+	});
+
+	test('keeps an account whose reason is not one of the list', async ({ client, assert }) => {
+		const user = await createUser('ada@example.com');
+
+		await client.delete('/account').loginAs(user).form({ password: TEST_PASSWORD, reason: 'ada@example.com' });
+
+		const adaAccount = await storedUser('ada@example.com');
+		assert.equal(adaAccount?.id, user.id);
 	});
 
 	test('lets a Google account set its first password without a current one', async ({ client }) => {

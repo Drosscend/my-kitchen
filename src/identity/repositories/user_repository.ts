@@ -169,8 +169,18 @@ export class UserRepository {
 		return this.#toDomain(record);
 	}
 
+	/**
+	 * Gives back when the deleted account was opened.
+	 */
 	async deleteUser(id: UserIdentifier) {
-		await this.transactions.currentDatabase().deleteFrom('users').where('id', '=', id.toString()).execute();
+		const record = await this.transactions
+			.currentDatabase()
+			.deleteFrom('users')
+			.where('id', '=', id.toString())
+			.returning('created_at')
+			.executeTakeFirstOrThrow();
+
+		return record.created_at;
 	}
 
 	#toDomain(record: Selectable<Users>) {

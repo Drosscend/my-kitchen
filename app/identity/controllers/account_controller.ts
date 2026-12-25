@@ -6,6 +6,7 @@ import PushDeviceTransformer from '#app/notifications/transformers/push_device_t
 import { isGoogleSignInEnabled } from '#config/ally';
 import { mcpResourceUrl } from '#config/mcp';
 import { webPushConfig } from '#config/web_push';
+import { DEPARTURE_REASONS } from '#identity/domain/departure_reason';
 import { AccountDetailsQuery } from '#identity/queries/account_details_query';
 import { OAuthConnectionsQuery } from '#identity/queries/oauth_connections_query';
 import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query';
@@ -43,6 +44,7 @@ export default class AccountController {
 			vapidPublicKey: webPushConfig?.publicKey ?? null,
 			mcpUrl: mcpResourceUrl,
 			canSignInWithGoogle: isGoogleSignInEnabled,
+			departureReasons: DEPARTURE_REASONS,
 		});
 	}
 }

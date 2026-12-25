@@ -10,7 +10,10 @@ export default class DeleteAccountController {
 	constructor(private readonly deleteAccount: DeleteAccount) {}
 
 	async execute({ request, response, auth, session }: HttpContext) {
-		const result = await this.deleteAccount.execute(auth.getUserOrFail(), request.only(['password', 'email']));
+		const result = await this.deleteAccount.execute(
+			auth.getUserOrFail(),
+			request.only(['password', 'email', 'reason', 'comment']),
+		);
 
 		if (!result.ok) {
 			session.flashInputErrors({
@@ -22,6 +25,7 @@ export default class DeleteAccountController {
 
 		await auth.use('web').logout();
 		session.flash('success', 'Compte supprimé');
+		session.flash('event', { name: 'account-delete', data: { reason: request.input('reason') ?? 'none' } });
 
 		return response.redirect().toRoute('session.create');
 	}

@@ -45,7 +45,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 		<>
 			<Seo meta={seo} />
 			<Page>
-				<PageHeader title="Mentions légales" meta="Mise à jour le 21 décembre 2026" />
+				<PageHeader title="Mentions légales" meta="Mise à jour le 25 décembre 2026" />
 
 				<div className="max-w-3xl space-y-8 text-sm leading-relaxed">
 					<Section title="Éditeur du site">
@@ -155,6 +155,14 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								Ton compte conserve ton adresse e-mail, ton prénom et ton mot de passe, enregistré sous forme hachée et
 								jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte. Les autres
 								membres de tes foyers voient ton prénom et ton adresse.
+							</p>
+						</Subsection>
+
+						<Subsection title="Suppression du compte">
+							<p>
+								Quand tu supprimes ton compte, tu peux dire pourquoi. Ta réponse est envoyée par e-mail à l'éditeur avec
+								l'âge du compte, sans ton nom ni ton adresse, et la raison choisie est comptée dans la mesure
+								d'audience. Elle ne sert qu'à améliorer l'application.
 							</p>
 						</Subsection>
 
