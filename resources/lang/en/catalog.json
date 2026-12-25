@@ -1,0 +1,45 @@
+{
+	"categories": {
+		"vegetables": "Vegetables",
+		"fruits": "Fruit",
+		"meat": "Meat",
+		"fish": "Fish",
+		"dairy": "Dairy and eggs",
+		"bakery": "Bakery",
+		"meals": "Ready meals",
+		"starches": "Pasta, rice and grains",
+		"canned": "Tins and jars",
+		"condiments": "Sauces and condiments",
+		"spices": "Herbs and spices",
+		"sweets": "Sweets and snacks",
+		"drinks": "Drinks",
+		"other": "Other"
+	},
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"L": "L",
+		"unit": "{count, plural, one {unit} other {units}}",
+		"piece": "{count, plural, one {piece} other {pieces}}",
+		"packet": "{count, plural, one {packet} other {packets}}",
+		"box": "{count, plural, one {tin} other {tins}}"
+	},
+	"states": {
+		"fresh": "Fresh",
+		"frozen": "Frozen",
+		"dry": "Long-life"
+	},
+	"expiry_kinds": {
+		"use_by": "Use by",
+		"best_before": "Best before"
+	},
+	"aisles": {
+		"produce": "Fruit and vegetables",
+		"chilled": "Chilled",
+		"grocery": "Groceries",
+		"frozen": "Frozen",
+		"other": "Other"
+	},
+	"perishable": "perishable"
+}

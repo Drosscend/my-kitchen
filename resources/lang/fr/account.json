@@ -87,5 +87,7 @@
 	"title": "Compte",
 	"profile": "Profil",
 	"sign_in": "Connexion",
-	"on_household_page": "Sur la page du foyer"
+	"on_household_page": "Sur la page du foyer",
+	"language": "Langue",
+	"time_zone": "Fuseau horaire"
 }

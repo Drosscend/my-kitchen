@@ -1,0 +1,20 @@
+{
+	"list_ingredients": "List the pantry",
+	"add_ingredient": "Add an ingredient",
+	"update_ingredient": "Edit an ingredient",
+	"add_ingredient_batch": "Add a pack",
+	"update_ingredient_batch": "Edit a pack",
+	"consume_ingredients": "Use up ingredients",
+	"remove_ingredient": "Remove an ingredient",
+	"list_recipes": "List the recipes",
+	"get_recipe": "Read a recipe",
+	"add_recipe": "Add a recipe",
+	"update_recipe": "Replace a recipe",
+	"delete_recipe": "Delete a recipe",
+	"list_shopping_items": "List the shopping",
+	"add_shopping_items": "Add to the shopping list",
+	"update_shopping_item": "Edit a shopping item",
+	"remove_shopping_items": "Remove from the shopping list",
+	"store_purchases": "Put the shopping away",
+	"list_households": "List the households"
+}

@@ -1,6 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { DateTime } from 'luxon';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { FollowHouseholdAlerts } from '#notifications/actions/follow_household_alerts';
 import { NotifyDevices, type NotifyDevicesParams } from '#notifications/actions/notify_devices';
@@ -46,10 +47,12 @@ async function shareBobsHousehold(ada: User) {
 	return bob;
 }
 
-async function sendDigests() {
+const MORNING_IN_PARIS = DateTime.fromObject({ hour: 8 }, { zone: 'Europe/Paris' }).toJSDate();
+
+async function sendDigests(at = MORNING_IN_PARIS) {
 	const sendExpiryDigests = await app.container.make(SendExpiryDigests);
 
-	return sendExpiryDigests.execute();
+	return sendExpiryDigests.execute(at);
 }
 
 async function sentDigest(mailer: ReturnType<typeof mail.fake>, recipient = 'ada@example.com') {
@@ -100,6 +103,24 @@ test.group('SendExpiryDigests', (group) => {
 		assert.notInclude(message.nodeMailerMessage.html, 'Beurre');
 		assert.notInclude(message.nodeMailerMessage.html, 'Épinards');
 		assert.include(JSON.stringify(message.nodeMailerMessage.list), '/notifications/unsubscribe/');
+	});
+
+	test('writes to each person at eight by their clock, in their language', async ({ assert }) => {
+		const mailer = mail.fake();
+		const grace = await createUser('grace@example.com', true, { locale: 'en', timeZone: 'America/New_York' });
+		await addIngredient(grace, { name: 'Yoghurts', expiresOn: inDays(-2) });
+
+		const inParis = await sendDigests();
+
+		const inNewYork = await sendDigests(
+			DateTime.fromObject({ hour: 8, minute: 30 }, { zone: 'America/New_York' }).toJSDate(),
+		);
+
+		assert.deepEqual(inParis, { sent: 0, failed: 0 });
+		assert.deepEqual(inNewYork, { sent: 1, failed: 0 });
+		const message = await sentDigest(mailer, 'grace@example.com');
+		message.assertSubject('Yoghurts to keep an eye on');
+		message.assertHtmlIncludes('Use by');
 	});
 
 	test('mails a batch again only once its date changes', async ({ assert }) => {

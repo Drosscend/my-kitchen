@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { sql, type Selectable } from 'kysely';
+import { localeOf, type Locale } from '#core/domain/locale';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress } from '#identity/domain/email_address';
 import { User } from '#identity/domain/user';
@@ -14,6 +15,8 @@ interface CreateUserPayload {
 	passwordHash: string | null;
 	googleId: string | null;
 	emailVerifiedAt: Date | null;
+	locale: Locale;
+	timeZone: string;
 }
 
 export interface EmailAlreadyTakenError {
@@ -45,6 +48,8 @@ export class UserRepository {
 				password: payload.passwordHash,
 				google_id: payload.googleId,
 				email_verified_at: payload.emailVerifiedAt,
+				locale: payload.locale,
+				time_zone: payload.timeZone,
 			})
 			.onConflict((conflict) => conflict.expression(sql`lower(email)`).doNothing())
 			.returningAll()
@@ -132,11 +137,16 @@ export class UserRepository {
 		return this.#toDomain(record);
 	}
 
-	async updateName(id: UserIdentifier, name: string) {
+	async updateProfile(id: UserIdentifier, profile: { name: string; locale: Locale; timeZone: string }) {
 		await this.transactions
 			.currentDatabase()
 			.updateTable('users')
-			.set({ name, updated_at: new Date() })
+			.set({
+				name: profile.name,
+				locale: profile.locale,
+				time_zone: profile.timeZone,
+				updated_at: new Date(),
+			})
 			.where('id', '=', id.toString())
 			.execute();
 	}
@@ -190,6 +200,8 @@ export class UserRepository {
 			passwordHash: record.password,
 			googleId: record.google_id,
 			emailVerifiedAt: record.email_verified_at,
+			locale: localeOf(record.locale),
+			timeZone: record.time_zone,
 		});
 	}
 }

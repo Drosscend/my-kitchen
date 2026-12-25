@@ -2,9 +2,10 @@ import BaseInertiaMiddleware from '@adonisjs/inertia/inertia_middleware';
 import ReceivedInvitationTransformer from '#app/households/transformers/received_invitation_transformer';
 import UserTransformer from '#app/identity/transformers/user_transformer';
 import { applicationTexts, publicPageTexts } from '#app/shared/page_texts';
-import { isPublicPage } from '#app/shared/public_pages';
+import { publicPageOf } from '#app/shared/public_pages';
 import { today } from '#core/dates';
 import { localeOf } from '#core/domain/locale';
+import { defaultTimeZone } from '#core/domain/time_zone';
 import type { RemovedShoppingItem } from '#inventory/domain/shopping_item';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { NextFn } from '@adonisjs/core/types/http';
@@ -16,7 +17,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 		const { auth, householdId, memberHouseholds, receivedInvitations } = ctx as Partial<HttpContext>;
 		const households = memberHouseholds?.map(({ id, name, isOwn }) => ({ id, name, isOwn }));
 
-		const page = ctx.route?.name;
+		const page = publicPageOf(ctx.route?.name);
 
 		return {
 			errors: ctx.inertia.always(this.getValidationErrors(ctx)),
@@ -26,9 +27,9 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 			invitations: ctx.inertia.always(
 				receivedInvitations && ReceivedInvitationTransformer.transform(receivedInvitations),
 			),
-			today: today(),
-			locale: localeOf(ctx.i18n),
-			translations: isPublicPage(page)
+			today: today(auth?.user?.timeZone ?? defaultTimeZone),
+			locale: localeOf(ctx.i18n.locale),
+			translations: page
 				? publicPageTexts(ctx.i18n, page)
 				: ctx.inertia.once(() => applicationTexts(ctx.i18n), { key: `translations.${ctx.i18n.locale}` }),
 		};

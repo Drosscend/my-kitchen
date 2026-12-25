@@ -23,8 +23,10 @@ export function StickyNote({ ingredient, amount, className, children, ...props }
 			)}
 		>
 			<span aria-hidden className="absolute -top-2.25 left-1/2 size-5 -translate-x-1/2 magnet" />
-			<span className="flex items-start justify-between gap-2">
-				<span className="line-clamp-2 leading-tight font-bold sm:text-[17px]">{ingredient.name}</span>
+			<span className="flex items-start justify-between gap-1">
+				<span className="line-clamp-2 min-w-0 text-[15px] leading-tight font-bold wrap-break-word hyphens-auto font-stretch-88% sm:text-[17px] sm:font-stretch-100%">
+					{ingredient.name}
+				</span>
 				<CategoryMark category={ingredient.category} className="-mt-1 size-9" />
 			</span>
 			<span className="mt-auto flex items-center justify-between gap-2">

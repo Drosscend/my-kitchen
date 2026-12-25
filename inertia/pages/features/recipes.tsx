@@ -1,6 +1,6 @@
-import { Link } from '@adonisjs/inertia/react';
 import { CookingDevices } from '~/components/cooking_devices';
 import { Point } from '~/components/point';
+import { PublicLink } from '~/components/public_link';
 import { RecipeScreen } from '~/components/recipe_screen';
 import { RichText } from '~/components/rich_text';
 import { Seo, type SeoMeta } from '~/components/seo';
@@ -44,9 +44,9 @@ export default function RecipeApp({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 									id="feature_recipes.library.shared"
 									values={{
 										sharing: (chunks) => (
-											<Link route="features.sharing" className="font-medium text-primary hover:underline">
+											<PublicLink page="features.sharing" className="font-medium text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>
@@ -86,16 +86,16 @@ export default function RecipeApp({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							id="feature_recipes.assistant.text"
 							values={{
 								expiry: (chunks) => (
-									<Link route="features.expiry" className="font-medium text-primary hover:underline">
+									<PublicLink page="features.expiry" className="font-medium text-primary hover:underline">
 										{chunks}
-									</Link>
+									</PublicLink>
 								),
 							}}
 						/>
 					</p>
-					<Link route="features.assistant" className="w-fit font-semibold text-primary hover:underline">
+					<PublicLink page="features.assistant" className="w-fit font-semibold text-primary hover:underline">
 						{t('marketing.connect_link')}
-					</Link>
+					</PublicLink>
 				</div>
 			</section>
 

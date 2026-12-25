@@ -3,6 +3,7 @@ import * as ToastPrimitive from "@ui-sdk/react/toast"
 import { cn } from "cn"
 
 import { CircleCheckIcon, OctagonXIcon } from "lucide-react"
+import { useTranslate } from "~/lib/translate"
 
 const toast = ToastPrimitive.toast
 
@@ -38,11 +39,13 @@ function ToastIcon({ type }: { type: string | undefined }) {
 }
 
 function Toaster() {
+  const t = useTranslate()
+
   return (
     <ToastPrimitive.ToastRegion
       side="top"
       align="center"
-      pendingAnnouncement="Chargement"
+      pendingAnnouncement={t('common.loading')}
       className="pointer-events-none fixed inset-x-4 top-4 bottom-auto mx-auto h-(--toast-front-height) translate-none overflow-visible outline-none data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.875rem)] min-[601px]:top-6 min-[601px]:w-89"
     >
       {({ type }) => (

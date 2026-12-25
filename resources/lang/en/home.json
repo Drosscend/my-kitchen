@@ -1,0 +1,58 @@
+{
+	"title": "Your pantry and your recipes, in a single app.",
+	"lead": "Mon Garde-Manger is a free app that keeps the inventory of your kitchen with its expiry dates, and your recipes. You share it with the people in your household. Connected to Claude or ChatGPT, it updates itself from a photo of your shopping and suggests recipes with what you have left.",
+	"free": "Free",
+	"no_ads": "No ads",
+	"europe": "Hosted in Europe",
+	"shared": "Shared with your family",
+	"expiry": {
+		"title": "What expires first, at the top of the list.",
+		"text": "You note each ingredient with its quantity and its date. When you have several packs, each keeps its own. What is about to expire moves to the top of the inventory.",
+		"use_by": "<strong>A use-by date gone past raises an alert.</strong> A “best before” date only suggests you check.",
+		"freeze": "<strong>Freezing pauses the date.</strong> The pack comes back into the alerts when you take it out.",
+		"oldest": "<strong>The oldest packs go first.</strong> When you take out 200 g, the stock empties in the order of the dates.",
+		"finished": "<strong>A finished product</strong> joins your <shopping>shopping list</shopping>.",
+		"more": "Expiry date tracking in detail"
+	},
+	"recipes": {
+		"title": "Recipes that are easy to follow while you cook.",
+		"text": "Each step shows the ingredients it uses, with their quantity: no more scrolling back to the list with flour on your hands. Timers start from the step.",
+		"assistant": "<strong>Your assistant writes the recipe for you</strong>, from an idea, a link or a photo of a cookbook, and saves it in your library.",
+		"copy": "<strong>“Copy the recipe”</strong> turns it into text to send to a friend.",
+		"more": "The recipe app in detail"
+	},
+	"cooking": {
+		"title": "Cook together, on all your screens.",
+		"text": "The cooking mode shows the recipe full screen, one step at a time. Your friends join from their phone by scanning a QR code, without an account. When someone changes step or starts a timer, every screen follows."
+	},
+	"household": {
+		"title": "One pantry for the whole household.",
+		"text": "Invite the people you live with. You share the inventory, the shopping list and the recipes, each with your own account.",
+		"shopping": "<strong>The shopping list</strong> gathers what everyone added.",
+		"alert": "<strong>The morning alert</strong> tells every member what is about to expire.",
+		"own": "<strong>You have your own household</strong>, and you can join others, your parents’ for instance.",
+		"more": "Family sharing in detail"
+	},
+	"assistant": {
+		"title": "Your AI assistant keeps the stock with you.",
+		"text": "Connect Mon Garde-Manger to Claude or ChatGPT. The assistant reads your inventory and your recipes, and updates them when you ask, down to taking out of stock what you have just cooked.",
+		"groceries": "<strong>Back from the shops</strong>, send it a photo: it adds the products to your pantry.",
+		"dinner": "<strong>For dinner</strong>, it suggests a recipe with what is about to expire and saves it if you like it.",
+		"before": "<strong>Before you go shopping</strong>, it prepares your list from what is running low and the recipes you want to make.",
+		"revoke": "You allow it once, and revoke it whenever you like from your account.",
+		"more": "The AI assistant in detail"
+	},
+	"promises": {
+		"title": "What will not change.",
+		"price": "Price",
+		"price_value": "Free, sharing included",
+		"ads": "Ads and tracking",
+		"ads_value": "None",
+		"hosting": "Hosting",
+		"hosting_value": "Germany, European Union",
+		"data": "Your data",
+		"data_value": "Deleted whenever you like from your account",
+		"guests": "Kitchen guests",
+		"guests_value": "No account needed"
+	}
+}

@@ -21,7 +21,7 @@ test.group('Home page', (group) => {
 			'<title data-inertia>Application d’inventaire garde-manger et recettes, avec Claude · Mon Garde-Manger</title>',
 		);
 		assert.include(html, '<link rel="canonical" href="http://localhost:3333/"');
-		assert.include(html, '<meta property="og:image" content="http://localhost:3333/og.png"');
+		assert.include(html, '<meta property="og:image" content="http://localhost:3333/og/fr.png"');
 		assert.include(html, '"@type":"WebSite"');
 		assert.include(html, '"@type":"FAQPage"');
 		assert.include(html, 'Ton garde-manger et tes recettes, dans une seule application.');

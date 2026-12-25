@@ -1,0 +1,28 @@
+{
+	"title": "The app that keeps track of the expiry dates in your fridge and cupboards.",
+	"lead": "You note each product with its quantity and the date printed on the pack. Mon Garde-Manger puts what expires first at the top and warns you in the morning when a product gets close to its date.",
+	"kinds": {
+		"title": "Use by or best before, each date counts in its own way.",
+		"text": "A use-by date is a safety limit: once it has passed, the product is marked as expired. A best-before date is only about quality: once it has passed, the app simply suggests you check the product.",
+		"fresh": "<strong>Fresh products</strong> raise an alert a few days before their date.",
+		"dry": "<strong>Dry goods</strong> warn you two weeks ahead, a month for spices.",
+		"days": "<strong>You set the notice</strong> for each category on the page of your household."
+	},
+	"lots": {
+		"title": "One date per pack.",
+		"text": "When you have two pots of cream bought a week apart, each keeps its own date. When you take some out, the stock empties starting with the pack that expires first.",
+		"freeze": "<strong>Freezing pauses the date.</strong> The pack comes back into the alerts when you take it out of the freezer.",
+		"threshold": "<strong>A low stock threshold</strong> adds the product to your <shopping>shopping list</shopping>."
+	},
+	"digest": {
+		"title": "The morning update.",
+		"text": "At 8 am, you get an email listing the products that have come close to their date, or gone past it, since the last update. The same alert can arrive as a notification on your phone or computer. On a day with nothing new, you get nothing.",
+		"off": "<strong>You can turn the morning update off</strong> from your account, by email as well as by notification.",
+		"household": "<strong>Your whole household is told</strong> when you <sharing>share your pantry</sharing>.",
+		"iphone": "<strong>On iPhone</strong>, notifications require adding the app to the home screen."
+	},
+	"recipe": {
+		"title": "A recipe with what is about to expire.",
+		"text": "Connected to Claude or ChatGPT, your assistant reads what is about to expire and suggests a dish to finish it. It saves the dish in <recipes>your recipes</recipes> if you like it, then takes out of stock what you cooked."
+	}
+}

@@ -1,20 +1,31 @@
+/**
+ * The letters Unicode does not take apart into a base and an accent.
+ */
+const PLAIN_LETTERS = new Map([
+	['œ', 'oe'],
+	['æ', 'ae'],
+	['ß', 'ss'],
+	['ł', 'l'],
+	['ø', 'o'],
+]);
+
 export function normalizeText(text: string) {
 	return text
 		.toLowerCase()
-		.replaceAll('œ', 'oe')
+		.replace(/[œæßłø]/g, (letter) => PLAIN_LETTERS.get(letter) ?? letter)
 		.normalize('NFD')
 		.replace(/\p{Diacritic}/gu, '')
-		.replace(/[^a-z0-9]+/g, ' ')
+		.replace(/[^\p{L}\p{N}]+/gu, ' ')
 		.trim();
 }
 
 /**
- * Plurals do not count: "Œufs" is "oeuf".
+ * Plurals do not count: "Œufs" is "oeuf", and "Tomatoes" is "tomato".
  */
 export function productKey(name: string) {
 	return normalizeText(name)
 		.split(' ')
-		.map((word) => (word.length > 3 ? word.replace(/[sx]$/, '') : word))
+		.map((word) => (word.length > 3 ? word.replace(/(?<=o)es$|[sx]$/, '') : word))
 		.join(' ');
 }
 

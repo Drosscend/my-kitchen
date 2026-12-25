@@ -1,0 +1,9 @@
+{
+	"done": {
+		"title": "Unsubscribed",
+		"text": "You will no longer receive the morning expiry alerts by email."
+	},
+	"page_title": "Unsubscribe",
+	"title": "Stop receiving the morning expiry alerts by email?",
+	"submit": "Unsubscribe"
+}

@@ -6,8 +6,8 @@ const TODAY = '2026-03-10';
 
 test.group('Expiry', () => {
 	test('reads today in the Paris time zone', ({ assert }) => {
-		assert.equal(today(new Date('2026-03-10T23:30:00Z')), '2026-03-11');
-		assert.equal(today(new Date('2026-07-10T21:59:00Z')), '2026-07-10');
+		assert.equal(today('Europe/Paris', new Date('2026-03-10T23:30:00Z')), '2026-03-11');
+		assert.equal(today('Europe/Paris', new Date('2026-07-10T21:59:00Z')), '2026-07-10');
 	});
 
 	test('accepts calendar dates only', ({ assert }) => {

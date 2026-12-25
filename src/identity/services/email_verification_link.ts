@@ -1,5 +1,4 @@
 import { inject } from '@adonisjs/core';
-import { I18n } from '@adonisjs/i18n';
 import { DateTime } from 'luxon';
 import { appUrl } from '#config/app';
 import { generateSecureToken } from '#identity/domain/secure_token';
@@ -12,10 +11,7 @@ import type { User } from '#identity/domain/user';
 
 @inject()
 export class EmailVerificationLink {
-	constructor(
-		private readonly tokens: EmailVerificationTokenRepository,
-		private readonly i18n: I18n,
-	) {}
+	constructor(private readonly tokens: EmailVerificationTokenRepository) {}
 
 	/**
 	 * The caller sends the mail once its transaction is committed.
@@ -32,10 +28,11 @@ export class EmailVerificationLink {
 			expiresAt: DateTime.now().plus({ days: 1 }).toJSDate(),
 		});
 
+		const recipient = { email: email.toString(), locale: user.locale, timeZone: user.timeZone };
 		const url = `${appUrl}/verify-email/${token.value}`;
 
 		return newEmail
-			? new EmailChangeMail(email.toString(), url, user.email, this.i18n)
-			: new EmailVerificationMail(email.toString(), user.name, url, this.i18n);
+			? new EmailChangeMail(recipient, url, user.email)
+			: new EmailVerificationMail(recipient, user.name, url);
 	}
 }

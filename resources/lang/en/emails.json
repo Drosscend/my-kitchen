@@ -1,0 +1,102 @@
+{
+	"tagline": "Mon Garde-Manger · inventory, shopping list, recipes and cooking mode",
+	"security_footer": "A security email, sent at every sensitive change to your account.",
+	"link_fallback": "Is the button not opening? Copy this link into your browser:",
+	"not_you": "Wasn’t it you?",
+	"fact": "{label}: {value}",
+	"link": "{label}:",
+	"date": "Date",
+	"account": "Account",
+	"open_account": "Open my account page",
+	"connected_application": {
+		"subject": "New app connected: {client}",
+		"preheader": "It can read and change your pantry, your shopping list and your recipes.",
+		"title": "{client} has access to your pantry",
+		"lead": "You have just allowed an app to use your account.",
+		"application": "App",
+		"authorized_on": "Allowed on",
+		"access": "Access",
+		"access_detail": "Read and change your pantry, your shopping list and your recipes",
+		"advice": "Remove its access from your account page, then change your password.",
+		"action": "Manage connected apps"
+	},
+	"departure": {
+		"subject": "An account has just been deleted",
+		"reason": "Reason",
+		"opened": "Account opened"
+	},
+	"email_change": {
+		"subject": "Confirm your new email address",
+		"preheader": "It will replace the current one once confirmed.",
+		"title": "A {highlight} to confirm",
+		"highlight": "new address",
+		"lead": "You asked to use {newEmail} for your account. It will replace {currentEmail} as soon as you confirm it.",
+		"action": "Confirm this address",
+		"note": "The link is valid for 24 hours. If you did not ask for this, ignore this message: your current address does not change."
+	},
+	"email_changed": {
+		"subject": "The address of your account has changed",
+		"preheader": "It is now {newEmail}.",
+		"title": "Your {highlight} has changed",
+		"highlight": "email address",
+		"lead": "This email goes to your former address, in case the change did not come from you.",
+		"previous": "Former",
+		"new": "New",
+		"advice": "Reply to this email and we will block the account."
+	},
+	"email_verification": {
+		"subject": "Confirm your email address",
+		"preheader": "One click and your pantry is ready.",
+		"title": "{highlight}, {name}",
+		"highlight": "Welcome",
+		"lead": "One step left before you fill your pantry: confirming that this address is yours.",
+		"action": "Confirm my address",
+		"note": "The link is valid for 24 hours. If you did not create an account, ignore this message.",
+		"signature": "See you in the kitchen"
+	},
+	"google_linked": {
+		"subject": "A Google account is linked to your account",
+		"consequence": "It can now be used to sign in to Mon Garde-Manger.",
+		"advice": "Unlink it from your account page, then change your password."
+	},
+	"google_unlinked": {
+		"subject": "Your Google account is unlinked",
+		"consequence": "You now sign in with your address and password.",
+		"advice": "Change your password straight away from your account page."
+	},
+	"household_invitation": {
+		"subject": "{inviter} invites you to {household}",
+		"preheader": "Share the pantry, the shopping list and the recipes.",
+		"title": "{inviter} invites you to {household}",
+		"lead": "Join this household on Mon Garde-Manger to share its pantry, its shopping list and its recipes. You keep your own household, and nothing in it gets mixed up.",
+		"action": "See the invitation",
+		"note": "The invitation is valid for 7 days. If you have no account, you can create one from the link. If you do not know {inviter}, ignore this message."
+	},
+	"password_changed": {
+		"subject": "Your password has been changed",
+		"preheader": "If it wasn’t you, reset it straight away.",
+		"title": "Your {highlight} has been changed",
+		"highlight": "password",
+		"advice": "Reset your password straight away: the link comes to this address.",
+		"action": "Reset my password"
+	},
+	"password_reset": {
+		"subject": "Reset your password",
+		"preheader": "The link is valid for 1 hour.",
+		"title": "A {highlight}?",
+		"highlight": "new password",
+		"lead": "Someone, most likely you, asked to reset the password of your account.",
+		"action": "Choose a new password",
+		"note": "The link is valid for 1 hour and works only once. If you did not ask for this, ignore this message: your current password still works."
+	},
+	"expiry_digest": {
+		"title": "This morning in your {highlight}",
+		"highlight": "pantry",
+		"action": "Open my pantry",
+		"note": "Only the packs whose status has changed since the last update appear here.",
+		"reason": "You receive this email because expiry alerts are on.",
+		"unsubscribe": "Unsubscribe",
+		"relative_day": "{daysLeft, plural, =0 {today} =1 {tomorrow} one {in # day} other {in # days}}",
+		"relative_past_day": "{daysPast, plural, =1 {since yesterday} one {for # day} other {for # days}}"
+	}
+}

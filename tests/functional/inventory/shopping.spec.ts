@@ -1,10 +1,10 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { sql } from 'kysely';
-import { today } from '#core/dates';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { db } from '#shared/services/db';
+import { inDays } from '#tests/helpers/dates';
 import { householdPath, ownHousehold } from '#tests/helpers/households';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { addRecipe, BREAD } from '#tests/helpers/recipes';
@@ -308,7 +308,7 @@ test.group('Shopping list', (group) => {
 			.loginAs(user)
 			.json({
 				purchases: [
-					{ id: milk.id, quantity: 4, unit: 'L', category: 'dairy', expiresOn: today() },
+					{ id: milk.id, quantity: 4, unit: 'L', category: 'dairy', expiresOn: inDays(0) },
 					{ id: rice.id, quantity: 1, unit: 'kg', category: 'starches' },
 				],
 				discarded: [sponges.id],
@@ -321,7 +321,7 @@ test.group('Shopping list', (group) => {
 		assert.lengthOf(items, 0);
 		const stock = await storedStock(user);
 		assert.deepEqual(stock, [
-			{ name: 'Lait', unit: 'L', quantity: 4, expiresOn: today() },
+			{ name: 'Lait', unit: 'L', quantity: 4, expiresOn: inDays(0) },
 			{ name: 'Lait', unit: 'L', quantity: 2, expiresOn: null },
 			{ name: 'Riz', unit: 'kg', quantity: 1, expiresOn: null },
 		]);

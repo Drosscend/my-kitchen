@@ -4,7 +4,7 @@ import type { I18n } from '@adonisjs/i18n';
 
 const LAYOUT_TEXTS = ['common', 'layout'];
 
-const SERVER_TEXTS = ['defaults', 'emails', 'notices', 'push', 'refusals', 'seo', 'tools', 'validator'];
+const SERVER_TEXTS = ['defaults', 'demo_recipe', 'emails', 'notices', 'push', 'refusals', 'seo', 'tools', 'validator'];
 
 /**
  * The texts no page behind a session shows.

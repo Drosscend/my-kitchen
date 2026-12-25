@@ -1,0 +1,18 @@
+{
+	"choose_date": "Pick a date",
+	"no_date": "No date",
+	"exact_date": "Exact date",
+	"label": "Expiry",
+	"missing": "Pick a date, or “No date”",
+	"durations": {
+		"days": "{count, plural, one {# day} other {# days}}",
+		"weeks": "{count, plural, one {# week} other {# weeks}}",
+		"months": "{count, plural, one {# month} other {# months}}",
+		"years": "{count, plural, one {# year} other {# years}}"
+	},
+	"today": "Today",
+	"tomorrow": "Tomorrow",
+	"in_days": "In {count} days",
+	"expired": "Expired",
+	"check": "To check"
+}

@@ -1,8 +1,9 @@
 import { DateTime } from 'luxon';
+import { defaultLocale } from '#core/domain/locale';
+import { defaultTimeZone } from '#core/domain/time_zone';
 import { ApplicationMail, markedText, type MailContent } from '#shared/mails/application_mail';
 import env from '#start/env';
 import type { DepartureReason } from '#identity/domain/departure_reason';
-import type { I18n } from '@adonisjs/i18n';
 
 interface Departure {
 	reason: DepartureReason;
@@ -15,11 +16,8 @@ interface Departure {
  * It never says whose account it was: that person has just asked to be forgotten.
  */
 export default class DepartureMail extends ApplicationMail {
-	constructor(
-		private readonly departure: Departure,
-		i18n: I18n,
-	) {
-		super(env.get('MAIL_FROM_ADDRESS'), i18n);
+	constructor(private readonly departure: Departure) {
+		super({ email: env.get('MAIL_FROM_ADDRESS'), locale: defaultLocale, timeZone: defaultTimeZone });
 	}
 
 	protected content(): MailContent {

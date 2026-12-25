@@ -1,0 +1,44 @@
+{
+	"guide": {
+		"title": "How it works",
+		"ingredients": "Type “200 g flour” in the ingredients field, then Enter: quantity, unit and name are recognised. Tap an ingredient to edit it.",
+		"mentions": "In a step, tap an ingredient to mention it, or type @ on a computer. Its quantity shows and follows your changes.",
+		"timer": "Timer adds a countdown to the step, to start while cooking.",
+		"notes": "In the notes, the B button or **text** makes it bold."
+	},
+	"servings": "Servings",
+	"fewer_servings": "One serving fewer",
+	"more_servings": "One serving more",
+	"add_ingredient": "Add an ingredient",
+	"ingredient_example": "200 g flour",
+	"move_up": "Move up",
+	"move_down": "Move down",
+	"remove_ingredient": "Remove the ingredient",
+	"bold": "Bold",
+	"title": "Recipe title",
+	"title_missing": "Give the recipe a title",
+	"description": "Description",
+	"add_step": "Add a step",
+	"step": {
+		"placeholder": "Describe the step",
+		"title_of": "Title of step {number}",
+		"title": "Title",
+		"timer_of": "Timer of step {number}, in minutes",
+		"minutes": "min",
+		"remove_timer": "Remove the timer",
+		"mention": "Mention an ingredient",
+		"timer": "Timer",
+		"move_up": "Move the step up",
+		"move_down": "Move the step down",
+		"delete": "Delete the step",
+		"timer_mention": "timer"
+	},
+	"leave": "Leave without saving your changes?",
+	"parts": {
+		"ingredient": "Ingredient",
+		"title": "Title",
+		"description": "Description",
+		"notes": "Notes",
+		"baseServings": "Servings"
+	}
+}

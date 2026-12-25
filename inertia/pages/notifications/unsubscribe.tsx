@@ -1,6 +1,7 @@
-import { Form, Link } from '@adonisjs/inertia/react';
+import { Form } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { AuthShell } from '~/components/auth_shell';
+import { PublicLink } from '~/components/public_link';
 import { Button } from '~/components/ui/button';
 import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
@@ -16,7 +17,7 @@ export default function Unsubscribe({ token, isSubscribed }: PageProps) {
 				<Head title={t('unsubscribe.done.title')} />
 				<AuthShell title={t('unsubscribe.done.title')}>
 					<p className="text-sm">{t('unsubscribe.done.text')}</p>
-					<Button size="lg" className="mt-6 w-full" render={<Link route="home" />}>
+					<Button size="lg" className="mt-6 w-full" render={<PublicLink page="home" />}>
 						{t('common.back_home')}
 					</Button>
 				</AuthShell>

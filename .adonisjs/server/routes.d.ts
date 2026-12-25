@@ -4,17 +4,6 @@ type ParamValue = string | number | bigint | boolean
 
 export type ScannedRoutes = {
   ALL: {
-    'home': { paramsTuple?: []; params?: {} }
-    'features.recipes': { paramsTuple?: []; params?: {} }
-    'features.expiry': { paramsTuple?: []; params?: {} }
-    'features.shopping': { paramsTuple?: []; params?: {} }
-    'features.sharing': { paramsTuple?: []; params?: {} }
-    'features.assistant': { paramsTuple?: []; params?: {} }
-    'up': { paramsTuple?: []; params?: {} }
-    'health': { paramsTuple?: []; params?: {} }
-    'legal.show': { paramsTuple?: []; params?: {} }
-    'robots': { paramsTuple?: []; params?: {} }
-    'sitemap': { paramsTuple?: []; params?: {} }
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -43,6 +32,24 @@ export type ScannedRoutes = {
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.error': { paramsTuple?: []; params?: {} }
+    'home': { paramsTuple?: []; params?: {} }
+    'features.recipes': { paramsTuple?: []; params?: {} }
+    'features.expiry': { paramsTuple?: []; params?: {} }
+    'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.sharing': { paramsTuple?: []; params?: {} }
+    'features.assistant': { paramsTuple?: []; params?: {} }
+    'legal.show': { paramsTuple?: []; params?: {} }
+    'localized.home': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.recipes': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.expiry': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.shopping': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.sharing': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.assistant': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.legal.show': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'up': { paramsTuple?: []; params?: {} }
+    'health': { paramsTuple?: []; params?: {} }
+    'robots': { paramsTuple?: []; params?: {} }
+    'sitemap': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
@@ -97,17 +104,6 @@ export type ScannedRoutes = {
     'mcp.protected_resource.root': { paramsTuple?: []; params?: {} }
   }
   GET: {
-    'home': { paramsTuple?: []; params?: {} }
-    'features.recipes': { paramsTuple?: []; params?: {} }
-    'features.expiry': { paramsTuple?: []; params?: {} }
-    'features.shopping': { paramsTuple?: []; params?: {} }
-    'features.sharing': { paramsTuple?: []; params?: {} }
-    'features.assistant': { paramsTuple?: []; params?: {} }
-    'up': { paramsTuple?: []; params?: {} }
-    'health': { paramsTuple?: []; params?: {} }
-    'legal.show': { paramsTuple?: []; params?: {} }
-    'robots': { paramsTuple?: []; params?: {} }
-    'sitemap': { paramsTuple?: []; params?: {} }
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -117,6 +113,24 @@ export type ScannedRoutes = {
     'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.error': { paramsTuple?: []; params?: {} }
+    'home': { paramsTuple?: []; params?: {} }
+    'features.recipes': { paramsTuple?: []; params?: {} }
+    'features.expiry': { paramsTuple?: []; params?: {} }
+    'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.sharing': { paramsTuple?: []; params?: {} }
+    'features.assistant': { paramsTuple?: []; params?: {} }
+    'legal.show': { paramsTuple?: []; params?: {} }
+    'localized.home': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.recipes': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.expiry': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.shopping': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.sharing': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.assistant': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.legal.show': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'up': { paramsTuple?: []; params?: {} }
+    'health': { paramsTuple?: []; params?: {} }
+    'robots': { paramsTuple?: []; params?: {} }
+    'sitemap': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'password.forgot': { paramsTuple?: []; params?: {} }
@@ -139,17 +153,6 @@ export type ScannedRoutes = {
     'mcp.protected_resource.root': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
-    'home': { paramsTuple?: []; params?: {} }
-    'features.recipes': { paramsTuple?: []; params?: {} }
-    'features.expiry': { paramsTuple?: []; params?: {} }
-    'features.shopping': { paramsTuple?: []; params?: {} }
-    'features.sharing': { paramsTuple?: []; params?: {} }
-    'features.assistant': { paramsTuple?: []; params?: {} }
-    'up': { paramsTuple?: []; params?: {} }
-    'health': { paramsTuple?: []; params?: {} }
-    'legal.show': { paramsTuple?: []; params?: {} }
-    'robots': { paramsTuple?: []; params?: {} }
-    'sitemap': { paramsTuple?: []; params?: {} }
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -159,6 +162,24 @@ export type ScannedRoutes = {
     'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.error': { paramsTuple?: []; params?: {} }
+    'home': { paramsTuple?: []; params?: {} }
+    'features.recipes': { paramsTuple?: []; params?: {} }
+    'features.expiry': { paramsTuple?: []; params?: {} }
+    'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.sharing': { paramsTuple?: []; params?: {} }
+    'features.assistant': { paramsTuple?: []; params?: {} }
+    'legal.show': { paramsTuple?: []; params?: {} }
+    'localized.home': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.recipes': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.expiry': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.shopping': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.sharing': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.assistant': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.legal.show': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'up': { paramsTuple?: []; params?: {} }
+    'health': { paramsTuple?: []; params?: {} }
+    'robots': { paramsTuple?: []; params?: {} }
+    'sitemap': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'password.forgot': { paramsTuple?: []; params?: {} }

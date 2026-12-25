@@ -1,14 +1,12 @@
-import { ApplicationMail, markedText, type MailContent } from '#shared/mails/application_mail';
-import type { I18n } from '@adonisjs/i18n';
+import { ApplicationMail, markedText, type MailContent, type MailRecipient } from '#shared/mails/application_mail';
 
 export default class EmailVerificationMail extends ApplicationMail {
 	constructor(
-		recipient: string,
+		recipient: MailRecipient,
 		private readonly name: string,
 		private readonly url: string,
-		i18n: I18n,
 	) {
-		super(recipient, i18n);
+		super(recipient);
 	}
 
 	protected content(): MailContent {

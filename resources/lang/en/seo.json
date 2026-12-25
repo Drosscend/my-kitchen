@@ -1,0 +1,30 @@
+{
+	"assistant": {
+		"title": "Claude and ChatGPT connector for your fridge and recipes",
+		"description": "Connect your pantry to Claude or ChatGPT: add your shopping from a photo, ask for a recipe with what is about to expire and let the assistant update the stock."
+	},
+	"sharing": {
+		"title": "Shopping list and pantry shared with your family",
+		"description": "Free app to share the shopping list, the pantry inventory and the recipes with your family, your partner or your flatmates. Invite by email or with a link."
+	},
+	"legal": {
+		"title": "Legal notice",
+		"description": "Publisher, hosting, terms of use and personal data of Mon Garde-Manger."
+	},
+	"recipes": {
+		"title": "Free recipe keeper app to organise and cook your recipes",
+		"description": "Keep your recipes in a free app: search by ingredient, steps with their quantities, timers and a cooking mode across several screens."
+	},
+	"shopping": {
+		"title": "Shopping list app tied to your pantry",
+		"description": "Free app: finished products and the ingredients of a recipe join your shopping list, sorted by aisle, then your shopping goes into the inventory."
+	},
+	"home": {
+		"title": "Pantry inventory and recipe app, with Claude",
+		"description": "Free app to keep the inventory of your pantry with its expiry dates and organise your recipes. Connects to Claude or ChatGPT."
+	},
+	"expiry": {
+		"title": "Expiry date tracker app for your fridge and pantry",
+		"description": "Note the use-by or best-before date of each product: what expires first moves to the top, and an email or a notification warns you in the morning. Free app."
+	}
+}

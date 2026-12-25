@@ -1,7 +1,10 @@
 import { type JSONDataTypes } from '@adonisjs/core/types/transformers';
 import { Head } from '@inertiajs/react';
 
-export type SeoMeta = Record<'title' | 'description' | 'canonical' | 'image', string>;
+export type SeoMeta = Record<
+	'title' | 'description' | 'canonical' | 'image' | 'openGraphLocale' | 'fallback',
+	string
+> & { alternates: Record<'locale' | 'name' | 'url', string>[] };
 
 export function Seo({ meta }: { meta: SeoMeta }) {
 	return (
@@ -9,10 +12,14 @@ export function Seo({ meta }: { meta: SeoMeta }) {
 			<title>{meta.title}</title>
 			<meta name="description" content={meta.description} />
 			<link rel="canonical" href={meta.canonical} />
+			{meta.alternates.map(({ locale, url }) => (
+				<link key={locale} rel="alternate" hrefLang={locale} href={url} />
+			))}
+			<link rel="alternate" hrefLang="x-default" href={meta.fallback} />
 
 			<meta property="og:site_name" content="Mon Garde-Manger" />
 			<meta property="og:type" content="website" />
-			<meta property="og:locale" content="fr_FR" />
+			<meta property="og:locale" content={meta.openGraphLocale} />
 			<meta property="og:title" content={`${meta.title} · Mon Garde-Manger`} />
 			<meta property="og:description" content={meta.description} />
 			<meta property="og:url" content={meta.canonical} />

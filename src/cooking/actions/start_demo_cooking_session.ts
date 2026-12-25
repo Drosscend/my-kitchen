@@ -1,8 +1,10 @@
 import { inject } from '@adonisjs/core';
+import i18nManager from '@adonisjs/i18n/services/main';
 import vine from '@vinejs/vine';
 import { applyUpdate, INITIAL_STATE, sessionExpiry, type CodeExhaustedError } from '#cooking/domain/cooking_session';
-import { DEMO_RECIPE } from '#cooking/domain/demo_recipe';
+import { demoRecipe } from '#cooking/domain/demo_recipe';
 import { CookingSessionRepository } from '#cooking/repositories/cooking_session_repository';
+import { locales } from '#core/domain/locale';
 import { err, ok, type Result } from '#core/result';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { InferInput } from '@vinejs/vine/types';
@@ -13,6 +15,7 @@ import type { InferInput } from '@vinejs/vine/types';
 @inject()
 export class StartDemoCookingSession {
 	static readonly validator = vine.create({
+		locale: vine.enum(locales),
 		currentStepIndex: vine.number().withoutDecimals(),
 		activeTimers: vine.record(
 			vine.object({
@@ -31,17 +34,18 @@ export class StartDemoCookingSession {
 	async execute(
 		input: InferInput<typeof StartDemoCookingSession.validator>,
 	): Promise<Result<string, CodeExhaustedError>> {
-		const update = await StartDemoCookingSession.validator.validate(input);
+		const { locale, ...update } = await StartDemoCookingSession.validator.validate(input);
+		const recipe = demoRecipe(i18nManager.locale(locale));
 
 		return this.transactions.run(async (): Promise<Result<string, CodeExhaustedError>> => {
 			const now = new Date();
 			await this.sessions.deleteExpired(now);
-			const state = applyUpdate(INITIAL_STATE, update, DEMO_RECIPE.steps, now);
+			const state = applyUpdate(INITIAL_STATE, update, recipe.steps, now);
 
 			const code = await this.sessions.create({
 				householdId: null,
 				startedById: null,
-				recipe: DEMO_RECIPE,
+				recipe,
 				state,
 				expiresAt: sessionExpiry(state, now),
 			});

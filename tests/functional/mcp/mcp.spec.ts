@@ -1,7 +1,6 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
-import { today } from '#core/dates';
 import { RecipeLibraryQuery } from '#recipes/queries/recipe_library_query';
 import { inDays } from '#tests/helpers/dates';
 import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households';
@@ -348,7 +347,7 @@ test.group('MCP', (group) => {
 
 		const stored = await rpc(client, token, 'tools/call', {
 			name: 'store_purchases',
-			arguments: { purchases: [{ id: flour.id }, { id: leeks.id, expiresOn: today() }] },
+			arguments: { purchases: [{ id: flour.id }, { id: leeks.id, expiresOn: inDays(0) }] },
 		});
 
 		await rpc(client, token, 'tools/call', {
@@ -372,7 +371,7 @@ test.group('MCP', (group) => {
 		assert.containsSubset(structured(stored), {
 			ingredients: [
 				{ name: 'Farine', quantity: 1500 },
-				{ name: 'Poireaux', quantity: 4, batches: [{ expiresOn: today() }] },
+				{ name: 'Poireaux', quantity: 4, batches: [{ expiresOn: inDays(0) }] },
 			],
 		});
 		assert.deepEqual(structured(emptied), { items: [] });

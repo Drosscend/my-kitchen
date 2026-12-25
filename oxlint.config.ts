@@ -118,8 +118,12 @@ export default boringnodePreset({
 			},
 		},
 		{
-			// The Button that renders these links gives them their text.
-			files: ['inertia/components/connector_guide.tsx', 'inertia/components/google_sign_in.tsx'],
+			// The Button or the menu item that renders these links gives them their text.
+			files: [
+				'inertia/components/connector_guide.tsx',
+				'inertia/components/google_sign_in.tsx',
+				'inertia/components/language_menu.tsx',
+			],
 			rules: { 'jsx-a11y/control-has-associated-label': 'off' },
 		},
 		{

@@ -1,0 +1,14 @@
+{
+	"title": "Where to start?",
+	"ingredient": "Add an ingredient",
+	"ingredient_why": "What expires first comes first.",
+	"shopping": "Make your shopping list",
+	"shopping_why": "What you buy fills the inventory.",
+	"recipe": "Add a recipe",
+	"recipe_why": "Each step shows its quantities.",
+	"household": "Invite your household",
+	"household_why": "An email or a link is all it takes.",
+	"assistant": "Connect Claude or ChatGPT",
+	"assistant_why": "One photo of the shopping, and it takes note.",
+	"later": "Later"
+}

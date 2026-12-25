@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import logger from '@adonisjs/core/services/logger';
-import { I18n } from '@adonisjs/i18n';
+import i18nManager from '@adonisjs/i18n/services/main';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository';
@@ -28,7 +28,6 @@ export class SendTestPush {
 	constructor(
 		private readonly subscriptions: PushSubscriptionRepository,
 		private readonly sender: PushSender,
-		private readonly i18n: I18n,
 	) {}
 
 	async execute(
@@ -42,10 +41,12 @@ export class SendTestPush {
 			return err({ type: 'push_device_not_found' });
 		}
 
+		const i18n = i18nManager.locale(actor.locale);
+
 		try {
 			const outcome = await this.sender.send(subscription, {
-				title: this.i18n.t('push.test.title'),
-				body: this.i18n.t('push.test.body'),
+				title: i18n.t('push.test.title'),
+				body: i18n.t('push.test.body'),
 				url: '/account#notifications',
 			});
 

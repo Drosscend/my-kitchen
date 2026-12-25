@@ -28,7 +28,9 @@ export default class ShoppingListController {
 		return inertia.render('shopping/index', {
 			items: ShoppingItemTransformer.transform(items),
 			pantry: PantryProductTransformer.transform(pantry),
-			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS)),
+			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS[user.locale]), {
+				key: `commonProducts.${user.locale}`,
+			}),
 			catalog: CatalogTransformer.transform(catalogOptions()),
 		});
 	}

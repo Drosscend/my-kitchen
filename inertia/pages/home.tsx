@@ -1,4 +1,4 @@
-import { Link } from '@adonisjs/inertia/react';
+import { usePage } from '@inertiajs/react';
 import { AssistantChat } from '~/components/assistant_chat';
 import { ConnectorGuide } from '~/components/connector_guide';
 import { CookingDevices } from '~/components/cooking_devices';
@@ -7,6 +7,7 @@ import { FridgeCompare } from '~/components/fridge_compare';
 import { InventoryScreens } from '~/components/inventory_screens';
 import { InvitationLetters } from '~/components/invitation_letters';
 import { Point } from '~/components/point';
+import { PublicLink } from '~/components/public_link';
 import { RecipeScreen } from '~/components/recipe_screen';
 import { RichText } from '~/components/rich_text';
 import { JsonLd, Seo, type SeoMeta } from '~/components/seo';
@@ -18,6 +19,7 @@ type PageProps = InertiaProps<{ mcpUrl: string; seo: SeoMeta }>;
 
 export default function Home({ mcpUrl, seo }: PageProps) {
 	const t = useTranslate();
+	const { locale } = usePage().props;
 
 	return (
 		<main className="flex-1">
@@ -40,7 +42,7 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 					'image': seo.image,
 					'applicationCategory': 'LifestyleApplication',
 					'operatingSystem': 'Web',
-					'inLanguage': 'fr',
+					'inLanguage': locale,
 					'isAccessibleForFree': true,
 					'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR' },
 					'author': { '@type': 'Person', 'name': 'Kévin Véronési', 'url': 'https://kevin-dev.com' },
@@ -82,17 +84,17 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 									id="home.expiry.finished"
 									values={{
 										shopping: (chunks) => (
-											<Link route="features.shopping" className="font-medium text-primary hover:underline">
+											<PublicLink page="features.shopping" className="font-medium text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>
 							</Point>
 						</ul>
-						<Link route="features.expiry" className="w-fit font-semibold text-primary hover:underline">
+						<PublicLink page="features.expiry" className="w-fit font-semibold text-primary hover:underline">
 							{t('home.expiry.more')}
-						</Link>
+						</PublicLink>
 					</div>
 					<InventoryScreens />
 				</div>
@@ -111,9 +113,9 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 							<RichText id="home.recipes.copy" />
 						</Point>
 					</ul>
-					<Link route="features.recipes" className="w-fit font-semibold text-primary hover:underline">
+					<PublicLink page="features.recipes" className="w-fit font-semibold text-primary hover:underline">
 						{t('home.recipes.more')}
-					</Link>
+					</PublicLink>
 				</div>
 			</section>
 
@@ -142,9 +144,9 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 							<RichText id="home.household.own" />
 						</Point>
 					</ul>
-					<Link route="features.sharing" className="w-fit font-semibold text-primary hover:underline">
+					<PublicLink page="features.sharing" className="w-fit font-semibold text-primary hover:underline">
 						{t('home.household.more')}
-					</Link>
+					</PublicLink>
 				</div>
 				<InvitationLetters />
 			</section>
@@ -168,9 +170,9 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 								</Point>
 								<Point swatch="cornflower">{t('home.assistant.revoke')}</Point>
 							</ul>
-							<Link route="features.assistant" className="w-fit font-semibold text-primary hover:underline">
+							<PublicLink page="features.assistant" className="w-fit font-semibold text-primary hover:underline">
 								{t('home.assistant.more')}
-							</Link>
+							</PublicLink>
 						</div>
 					</div>
 

@@ -1,4 +1,5 @@
 {
+	"translation": "Cette page est une traduction : seule la version française fait foi.",
 	"title": "Mentions légales",
 	"updated": "Mise à jour le 25 décembre 2026",
 	"publisher": {
@@ -41,7 +42,7 @@
 	"privacy": {
 		"title": "Données personnelles",
 		"text": "Le responsable du traitement est Kévin Véronési. Les données ne servent qu’à faire fonctionner l’application : elles ne sont ni vendues, ni utilisées à des fins publicitaires, ni transférées hors de l’Union européenne, sauf vers les services que tu choisis toi-même d’utiliser (Google, assistants connectés, notifications).",
-		"account": "Ton compte conserve ton adresse e-mail, ton prénom et ton mot de passe, enregistré sous forme hachée et jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte. Les autres membres de tes foyers voient ton prénom et ton adresse.",
+		"account": "Ton compte conserve ton adresse e-mail, ton prénom, ta langue, ton fuseau horaire et ton mot de passe, enregistré sous forme hachée et jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte. Les autres membres de tes foyers voient ton prénom et ton adresse.",
 		"deletion_title": "Suppression du compte",
 		"deletion": "Quand tu supprimes ton compte, tu peux dire pourquoi. Ta réponse est envoyée par e-mail à l’éditeur avec l’âge du compte, sans ton nom ni ton adresse, et la raison choisie est comptée dans la mesure d’audience. Elle ne sert qu’à améliorer l’application.",
 		"content_title": "Inventaire, courses et recettes",
@@ -69,6 +70,7 @@
 		"cookie_google": "<name>google_oauth_state</name> sécurise la connexion avec Google et disparaît à ton retour sur le site ;",
 		"cookie_household": "<name>household</name> retient pendant 400 jours le dernier foyer ouvert sur cet appareil ;",
 		"cookie_welcome": "<name>pantry-welcome</name> retient pendant un an que tu as fermé la fenêtre d’accueil ;",
+		"cookie_locale": "<name>locale</name> retient pendant un an la langue de la dernière page publique ouverte ;",
 		"cookie_oauth": "les cookies du serveur d’autorisation, sous <name>/oauth</name>, le temps d’autoriser un assistant."
 	},
 	"retention": {

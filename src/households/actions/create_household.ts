@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { I18n } from '@adonisjs/i18n';
+import i18nManager from '@adonisjs/i18n/services/main';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRepository } from '#households/repositories/household_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -10,7 +10,6 @@ export class CreateHousehold {
 	constructor(
 		private readonly households: HouseholdRepository,
 		private readonly transactions: TransactionManager,
-		private readonly i18n: I18n,
 	) {}
 
 	async execute(actor: User) {
@@ -19,7 +18,7 @@ export class CreateHousehold {
 		await this.transactions.run(() =>
 			this.households.create({
 				id,
-				name: this.i18n.t('defaults.household_name', { name: actor.name }),
+				name: i18nManager.locale(actor.locale).t('defaults.household_name', { name: actor.name }),
 				creatorId: actor.getIdentifier(),
 			}),
 		);

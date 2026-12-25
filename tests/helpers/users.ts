@@ -6,6 +6,7 @@ import { User } from '#identity/domain/user';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { db } from '#shared/services/db';
 import { valueOf } from '#tests/helpers/results';
+import type { Locale } from '#core/domain/locale';
 
 export const TEST_PASSWORD = 'a-secure-password';
 
@@ -19,14 +20,20 @@ export function makeUser() {
 		passwordHash: 'hashed',
 		googleId: null,
 		emailVerifiedAt: new Date('2026-01-01T00:00:00Z'),
+		locale: 'fr',
+		timeZone: 'Europe/Paris',
 	});
 }
 
-export async function createUser(email: string, isEmailVerified = true) {
+export async function createUser(
+	email: string,
+	isEmailVerified = true,
+	settings: { locale?: Locale; timeZone?: string } = {},
+) {
 	const registerUser = await app.container.make(RegisterUser);
 
 	const result = await registerUser.execute(
-		{ name: 'Ada Lovelace', email, password: TEST_PASSWORD, passwordConfirmation: TEST_PASSWORD },
+		{ name: 'Ada Lovelace', email, password: TEST_PASSWORD, passwordConfirmation: TEST_PASSWORD, ...settings },
 		{ isEmailVerified },
 	);
 
@@ -49,7 +56,7 @@ export async function createGoogleUser(email: string, googleId = 'google-ada') {
 export function storedUser(email: string) {
 	return db
 		.selectFrom('users')
-		.select(['id', 'name', 'email', 'email_verified_at', 'password', 'google_id'])
+		.select(['id', 'name', 'email', 'email_verified_at', 'password', 'google_id', 'locale', 'time_zone'])
 		.where('email', '=', email)
 		.executeTakeFirst();
 }

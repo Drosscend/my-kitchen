@@ -1,7 +1,8 @@
-import { Link } from '@adonisjs/inertia/react';
+import { usePage } from '@inertiajs/react';
 import { SharedFridge, TwoFridges } from '~/components/household_fridge';
 import { InvitationLetters } from '~/components/invitation_letters';
 import { Point } from '~/components/point';
+import { PublicLink } from '~/components/public_link';
 import { RichText } from '~/components/rich_text';
 import { Seo, type SeoMeta } from '~/components/seo';
 import { SignupActions } from '~/components/signup_actions';
@@ -10,6 +11,7 @@ import { type InertiaProps } from '~/types';
 
 export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 	const t = useTranslate();
+	const { locale } = usePage().props;
 
 	return (
 		<main className="flex-1">
@@ -28,7 +30,7 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 				<div className="page-width grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
 					<div className="flex justify-center gap-4 max-lg:order-last sm:gap-6">
 						<img
-							src="/landing/shopping-pantry.webp"
+							src={`/landing/${locale}/shopping-pantry.webp`}
 							width={780}
 							height={1560}
 							loading="lazy"
@@ -36,7 +38,7 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 							className="h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
 						/>
 						<img
-							src="/landing/shopping-mobile.webp"
+							src={`/landing/${locale}/shopping-mobile.webp`}
 							width={780}
 							height={1560}
 							loading="lazy"
@@ -56,9 +58,9 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 									id="feature_sharing.kitchen.shopping"
 									values={{
 										link: (chunks) => (
-											<Link route="features.shopping" className="text-primary hover:underline">
+											<PublicLink page="features.shopping" className="text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>
@@ -68,9 +70,9 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 									id="feature_sharing.kitchen.recipes"
 									values={{
 										link: (chunks) => (
-											<Link route="features.recipes" className="text-primary hover:underline">
+											<PublicLink page="features.recipes" className="text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>
@@ -83,9 +85,9 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 									id="feature_sharing.kitchen.morning"
 									values={{
 										expiry: (chunks) => (
-											<Link route="features.expiry" className="font-medium text-primary hover:underline">
+											<PublicLink page="features.expiry" className="font-medium text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>
@@ -140,9 +142,9 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 									id="feature_sharing.households.assistant"
 									values={{
 										link: (chunks) => (
-											<Link route="features.assistant" className="text-primary hover:underline">
+											<PublicLink page="features.assistant" className="text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>

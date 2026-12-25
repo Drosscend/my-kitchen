@@ -62,7 +62,7 @@ export default class DbSeed extends BaseCommand {
 		const addBatch = await this.app.container.make(AddIngredientBatch);
 		const addShoppingItems = await this.app.container.make(AddShoppingItems);
 		const addRecipe = await this.app.container.make(AddRecipe);
-		const from = today();
+		const from = today(user.timeZone);
 
 		for (const { batches, ...ingredient } of SEED_INGREDIENTS) {
 			const [first, ...others] = batches;

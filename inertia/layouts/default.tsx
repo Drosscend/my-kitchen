@@ -4,6 +4,9 @@ import { BookOpenIcon, CircleUserRoundIcon, type LucideIcon, ShelvingUnitIcon, S
 import { type ReactElement, useEffect, useEffectEvent } from 'react';
 import { client } from '~/client';
 import { HouseholdMenu } from '~/components/household_menu';
+import { LanguageMenu } from '~/components/language_menu';
+import { PublicLink } from '~/components/public_link';
+import { type SeoMeta } from '~/components/seo';
 import { Button } from '~/components/ui/button';
 import { Toaster, toast } from '~/components/ui/toast';
 import { type Swatch } from '~/lib/swatch';
@@ -53,7 +56,7 @@ function isInSection(url: string, href: string) {
 
 export default function Layout({ children }: { children: ReactElement }) {
 	const t = useTranslate();
-	const { url, flash, props } = usePage();
+	const { url, flash, props } = usePage<{ seo?: SeoMeta }>();
 	const router = useRouter();
 	const { household } = props;
 	const isOnShoppingList = isInSection(url, sectionUrl('shopping', household));
@@ -61,6 +64,10 @@ export default function Layout({ children }: { children: ReactElement }) {
 	useEffect(() => {
 		toast.dismiss();
 	}, [url]);
+
+	useEffect(() => {
+		document.documentElement.lang = props.locale;
+	}, [props.locale]);
 
 	const announce = useEffectEvent(() => {
 		if (flash.error) {
@@ -115,15 +122,15 @@ export default function Layout({ children }: { children: ReactElement }) {
 			<header className="border-b bg-card pt-[env(safe-area-inset-top)]">
 				<div className="page-width flex h-14 items-center justify-between gap-3 sm:gap-6 md:h-15">
 					<div className="flex min-w-0 items-center gap-3">
-						<Link
-							route="home"
+						<PublicLink
+							page="home"
 							className="flex shrink-0 items-center gap-2.5 text-lg font-extrabold tracking-tight font-stretch-[88%]"
 						>
 							<img src="/logo.svg" alt="" className="size-8" />
 							<span className="max-sm:data-switcher:sr-only" data-switcher={household ? '' : undefined}>
 								Mon Garde-Manger
 							</span>
-						</Link>
+						</PublicLink>
 						<HouseholdMenu />
 					</div>
 
@@ -147,6 +154,11 @@ export default function Layout({ children }: { children: ReactElement }) {
 						</nav>
 					) : (
 						<div className="flex items-center gap-2">
+							{props.seo && (
+								<div className="max-sm:hidden">
+									<LanguageMenu current={props.locale} alternates={props.seo.alternates} />
+								</div>
+							)}
 							<Button variant="ghost" className="max-sm:hidden" render={<Link route="session.create" />}>
 								{t('common.sign_in')}
 							</Button>
@@ -174,38 +186,54 @@ export default function Layout({ children }: { children: ReactElement }) {
 							Kévin Véronési
 						</a>
 					</span>
-					<Link route="legal.show" className="hover:text-foreground hover:underline">
+					<PublicLink page="legal.show" className="hover:text-foreground hover:underline">
 						{t('layout.legal')}
-					</Link>
-					<Link href={`${client.urlFor('legal.show')}#conditions`} className="hover:text-foreground hover:underline">
+					</PublicLink>
+					<PublicLink page="legal.show" hash="#conditions" className="hover:text-foreground hover:underline">
 						{t('layout.terms')}
-					</Link>
-					<Link
-						href={`${client.urlFor('legal.show')}#confidentialite`}
-						className="hover:text-foreground hover:underline"
-					>
+					</PublicLink>
+					<PublicLink page="legal.show" hash="#confidentialite" className="hover:text-foreground hover:underline">
 						{t('layout.privacy')}
-					</Link>
+					</PublicLink>
 					{!props.user && (
 						<>
-							<Link route="features.recipes" className="hover:text-foreground hover:underline">
+							<PublicLink page="features.recipes" className="hover:text-foreground hover:underline">
 								{t('layout.recipes')}
-							</Link>
-							<Link route="features.expiry" className="hover:text-foreground hover:underline">
+							</PublicLink>
+							<PublicLink page="features.expiry" className="hover:text-foreground hover:underline">
 								{t('layout.expiry')}
-							</Link>
-							<Link route="features.shopping" className="hover:text-foreground hover:underline">
+							</PublicLink>
+							<PublicLink page="features.shopping" className="hover:text-foreground hover:underline">
 								{t('layout.shopping')}
-							</Link>
-							<Link route="features.sharing" className="hover:text-foreground hover:underline">
+							</PublicLink>
+							<PublicLink page="features.sharing" className="hover:text-foreground hover:underline">
 								{t('layout.sharing')}
-							</Link>
-							<Link route="features.assistant" className="hover:text-foreground hover:underline">
+							</PublicLink>
+							<PublicLink page="features.assistant" className="hover:text-foreground hover:underline">
 								{t('layout.assistant')}
-							</Link>
+							</PublicLink>
 						</>
 					)}
 				</div>
+				{props.seo && (
+					<nav
+						aria-label={t('layout.language')}
+						className="page-width mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground"
+					>
+						{props.seo.alternates.map(({ locale, name, url: address }) => (
+							<a
+								key={locale}
+								href={new URL(address).pathname}
+								hrefLang={locale}
+								lang={locale}
+								aria-current={locale === props.locale ? 'page' : undefined}
+								className="hover:text-foreground hover:underline aria-[current=page]:text-foreground"
+							>
+								{name}
+							</a>
+						))}
+					</nav>
+				)}
 			</footer>
 
 			{props.user && (

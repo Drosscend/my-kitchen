@@ -1,0 +1,45 @@
+{
+	"expiry": {
+		"headline": "{others, plural, =0 {{name} to keep an eye on} one {{name} and # other product to keep an eye on} other {{name} and # other products to keep an eye on}}",
+		"status": {
+			"expired": "Expired",
+			"soon": "Soon",
+			"check": "To check"
+		},
+		"count": {
+			"expired": "{count} expired",
+			"soon": "{count} soon",
+			"check": "{count} to check"
+		}
+	},
+	"cooking": {
+		"other_device": "Recipe started on another device. Tap to follow it here.",
+		"other_member": "{name} has just started this recipe. Tap to follow it."
+	},
+	"test": {
+		"title": "Notifications on",
+		"body": "This device will receive the alerts of Mon Garde-Manger."
+	},
+	"security": {
+		"password_changed": {
+			"title": "Your password has been changed",
+			"body": "If it wasn’t you, reset it straight away."
+		},
+		"email_changed": {
+			"title": "The address of your account has changed",
+			"body": "New address: {email}"
+		},
+		"google_linked": {
+			"title": "A Google account is linked to your account",
+			"body": "If it wasn’t you, unlink it, then change your password."
+		},
+		"google_unlinked": {
+			"title": "Your Google account is unlinked",
+			"body": "If it wasn’t you, change your password straight away."
+		},
+		"application_connected": {
+			"title": "New app connected: {client}",
+			"body": "If it wasn’t you, revoke it from your account."
+		}
+	}
+}

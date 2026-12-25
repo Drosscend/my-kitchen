@@ -2,21 +2,6 @@
 import type { routes } from './index.ts'
 
 export interface ApiDefinition {
-  home: typeof routes['home']
-  features: {
-    recipes: typeof routes['features.recipes']
-    expiry: typeof routes['features.expiry']
-    shopping: typeof routes['features.shopping']
-    sharing: typeof routes['features.sharing']
-    assistant: typeof routes['features.assistant']
-  }
-  up: typeof routes['up']
-  health: typeof routes['health']
-  legal: {
-    show: typeof routes['legal.show']
-  }
-  robots: typeof routes['robots']
-  sitemap: typeof routes['sitemap']
   inventory: {
     index: typeof routes['inventory.index']
     store: typeof routes['inventory.store']
@@ -63,6 +48,34 @@ export interface ApiDefinition {
     }
     error: typeof routes['oauth.error']
   }
+  home: typeof routes['home']
+  features: {
+    recipes: typeof routes['features.recipes']
+    expiry: typeof routes['features.expiry']
+    shopping: typeof routes['features.shopping']
+    sharing: typeof routes['features.sharing']
+    assistant: typeof routes['features.assistant']
+  }
+  legal: {
+    show: typeof routes['legal.show']
+  }
+  localized: {
+    home: typeof routes['localized.home']
+    features: {
+      recipes: typeof routes['localized.features.recipes']
+      expiry: typeof routes['localized.features.expiry']
+      shopping: typeof routes['localized.features.shopping']
+      sharing: typeof routes['localized.features.sharing']
+      assistant: typeof routes['localized.features.assistant']
+    }
+    legal: {
+      show: typeof routes['localized.legal.show']
+    }
+  }
+  up: typeof routes['up']
+  health: typeof routes['health']
+  robots: typeof routes['robots']
+  sitemap: typeof routes['sitemap']
   newAccount: {
     create: typeof routes['new_account.create']
     store: typeof routes['new_account.store']

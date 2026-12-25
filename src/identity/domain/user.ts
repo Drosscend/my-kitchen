@@ -1,5 +1,6 @@
 import { Entity } from '#core/domain/entity';
 import { err, ok, type Result } from '#core/result';
+import type { Locale } from '#core/domain/locale';
 import type { EmailAddress } from '#identity/domain/email_address';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
@@ -15,6 +16,8 @@ interface UserProperties {
 	passwordHash: string | null;
 	googleId: string | null;
 	emailVerifiedAt: Date | null;
+	locale: Locale;
+	timeZone: string;
 }
 
 export interface InvalidFirstNameError {
@@ -70,6 +73,14 @@ export class User extends Entity<UserProperties> {
 
 	get isEmailVerified() {
 		return this.props.emailVerifiedAt !== null;
+	}
+
+	get locale() {
+		return this.props.locale;
+	}
+
+	get timeZone() {
+		return this.props.timeZone;
 	}
 
 	static create(properties: UserProperties) {

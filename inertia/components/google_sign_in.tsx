@@ -1,5 +1,6 @@
 import { client } from '~/client';
 import { Button } from '~/components/ui/button';
+import { browserTimeZone } from '~/lib/dates';
 import { trackEvent } from '~/lib/track_event';
 import { useTranslate } from '~/lib/translate';
 
@@ -41,7 +42,7 @@ export function GoogleSignIn() {
 				variant="outline"
 				size="lg"
 				className="w-full"
-				render={<a href={client.urlFor('google.redirect')} />}
+				render={<a href={client.urlFor('google.redirect', [], { qs: { timeZone: browserTimeZone() } })} />}
 				onClick={() => trackEvent('google-click')}
 			>
 				<GoogleLogo />

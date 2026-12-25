@@ -1,0 +1,16 @@
+{
+	"request": "Request",
+	"response": "Response",
+	"title": "Dinner with what’s about to expire",
+	"question": "What can I cook tonight with what’s about to expire?",
+	"answer": "Your mushrooms need eating today and the aubergine within two days. Two recipes in your library use them:",
+	"first_recipe": "<strong>Mushroom risotto</strong>, you have everything you need;",
+	"second_recipe": "<strong>Oven-baked ratatouille</strong>, you’re missing peppers.",
+	"follow_up": "Risotto it is, for two. All cooked, can you update the pantry?",
+	"done": "Done: I took out 160 g of rice, 125 g of mushrooms and 30 g of parmesan, starting with the oldest packs. There are 125 g of mushrooms left to finish today.",
+	"reply": "Reply…",
+	"mushrooms": "Mushrooms",
+	"aubergine": "Aubergine",
+	"risotto": "Mushroom risotto",
+	"ratatouille": "Oven-baked ratatouille"
+}

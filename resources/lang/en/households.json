@@ -1,0 +1,65 @@
+{
+	"warnings": {
+		"title": "Notice before the date",
+		"caption": "Days before the date, by category",
+		"perishable": "Spoils quickly",
+		"shelf_stable": "Keeps well",
+		"perishable_of": "{category}, spoils quickly, days before the date",
+		"shelf_stable_of": "{category}, keeps well, days before the date",
+		"invalid": "The notice is a whole number of days, between 0 and 365.",
+		"reset": "Back to default",
+		"customized": "{count, plural, one {Customised for # category} other {Customised for # categories}}",
+		"default": "{count, plural, one {Default for # category} other {Default for all # categories}}"
+	},
+	"members": {
+		"you": "(you)",
+		"manages": "Manages the household",
+		"remove_title": "Remove {name} from the household?",
+		"remove_description": "{name} will lose access to the pantry, the shopping list and the recipes of {household}. What {name} added stays with the household.",
+		"remove": "Remove {name}",
+		"invited_until": "Invitation until {day}",
+		"pending": "Pending",
+		"title": "Members",
+		"cancel_invitation": "Cancel the invitation to {email}",
+		"cancel_link": "Cancel the invitation link",
+		"count": "{count, plural, one {# member} other {# members}}"
+	},
+	"invite": {
+		"link": "Invitation link",
+		"copy_now": "Copy this link now: it will not be shown again.",
+		"copy_link": "Copy the link",
+		"share_title": "Join my household on Mon Garde-Manger",
+		"share": "Share",
+		"link_open": "Anyone who opens it within 7 days can join the household.",
+		"action": "Invite someone",
+		"title": "Invite to {household}",
+		"send": "Send the invitation",
+		"create_link": "Create a link to share",
+		"link_description": "The link opens {household} to anyone who receives it, for 7 days."
+	},
+	"menu": {
+		"manage": "Manage {household}",
+		"current": "Household: {household}",
+		"current_invited": "Household: {household}, invitation received",
+		"invitations": "{count, plural, one {Invitation} other {Invitations}}"
+	},
+	"leave": {
+		"action": "Leave the household",
+		"last_member": "You are the last member: the household will be deleted.",
+		"consequence": "You will lose access to its pantry, its shopping list and its recipes.",
+		"title": "Leave {household}?",
+		"last_member_confirm": "You are the last member: the household is deleted with its pantry, its shopping list and its recipes.",
+		"confirm": "You will lose access to its pantry, its shopping list and its recipes. What you added stays with the household. To come back, you will need a new invitation."
+	},
+	"rename": "Rename the household",
+	"name": "Name of the household",
+	"alerts_switch": "Alerts from this household",
+	"nobody": {
+		"title": "Nobody manages this household any more",
+		"text": "Its creator deleted their account: nobody can invite or change the notice."
+	},
+	"alerts": "Alerts",
+	"for_me": "For me",
+	"mail_and_devices": "Email and devices",
+	"in_account": "In Account"
+}

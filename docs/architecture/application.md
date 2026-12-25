@@ -34,7 +34,7 @@ An operation announces what a capability above its own reacts to with an event d
 
 ## Texts
 
-`resources/lang` holds every text a person reads, except the content of the kitchens. `LocaleMiddleware` gives the request its language, as `ctx.i18n` and as the `I18n` the container injects into Actions; the messages of the validators follow it.
+`resources/lang` holds every text a person reads, except the content of the kitchens. `ctx.i18n` speaks the language of the request, which the messages of the validators follow: that of the address on a public page, that of the account behind a session or an access token, else the best one for the browser ([ADR 0019](../adr/0019-one-address-per-language.md)). A mail or a push speaks the one of whoever receives it.
 
 `InertiaMiddleware` shares the texts with the pages: a public page carries in its HTML the only files it needs, listed in `app/shared/public_pages.ts`, and the other pages receive those of the application once per visit.
 

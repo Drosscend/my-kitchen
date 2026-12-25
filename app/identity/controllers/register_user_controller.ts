@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { refusalText } from '#app/shared/refusals';
 import { isGoogleSignInEnabled } from '#config/ally';
+import { localeOf } from '#core/domain/locale';
 import { RegisterUser } from '#identity/actions/register_user';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -15,7 +16,10 @@ export default class RegisterUserController {
 	}
 
 	async execute({ request, response, auth, session, i18n }: HttpContext) {
-		const result = await this.registerUser.execute(request.only(['name', 'email', 'password', 'passwordConfirmation']));
+		const result = await this.registerUser.execute({
+			...request.only(['name', 'email', 'password', 'passwordConfirmation', 'timeZone']),
+			locale: localeOf(i18n.locale),
+		});
 
 		if (!result.ok) {
 			session.flashInputErrors({

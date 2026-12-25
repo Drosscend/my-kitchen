@@ -85,7 +85,7 @@ export class AddShoppingItems {
 
 				const item = product
 					? ShoppingItem.forProduct(householdId, product, request.amount)
-					: ShoppingItem.unlinked(householdId, request);
+					: ShoppingItem.unlinked(householdId, request, actor.locale);
 
 				const onList = await this.shoppingItems.insertUnlessListed(item);
 				listed.push(onList);

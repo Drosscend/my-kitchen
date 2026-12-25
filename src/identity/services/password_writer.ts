@@ -1,5 +1,4 @@
 import { inject } from '@adonisjs/core';
-import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import { AccountAlert } from '#identity/events/account_alert';
 import PasswordChangedMail from '#identity/mails/password_changed_mail';
@@ -18,7 +17,6 @@ export class PasswordWriter {
 		private readonly users: UserRepository,
 		private readonly resetTokens: PasswordResetTokenRepository,
 		private readonly verificationTokens: EmailVerificationTokenRepository,
-		private readonly i18n: I18n,
 	) {}
 
 	async replace(userId: UserIdentifier, passwordHash: string) {
@@ -30,7 +28,7 @@ export class PasswordWriter {
 	}
 
 	async announce(user: User) {
-		await mail.sendLater(new PasswordChangedMail(user.email, new Date(), this.i18n));
+		await mail.sendLater(new PasswordChangedMail(user, new Date()));
 		await AccountAlert.dispatch(user, { type: 'password_changed' });
 	}
 }

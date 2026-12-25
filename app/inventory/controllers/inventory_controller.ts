@@ -15,7 +15,8 @@ export default class InventoryController {
 	 * The browser writes the `pantry-welcome` cookie, in plain text, once the welcome dialog is closed.
 	 */
 	async render({ auth, householdId, inertia, request }: HttpContext) {
-		const ingredients = await this.inventory.execute(auth.getUserOrFail(), { householdId: householdId.toString() });
+		const user = auth.getUserOrFail();
+		const ingredients = await this.inventory.execute(user, { householdId: householdId.toString() });
 
 		if (!ingredients) {
 			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
@@ -24,7 +25,9 @@ export default class InventoryController {
 		return inertia.render('inventory/index', {
 			ingredients: IngredientTransformer.transform(ingredients),
 			catalog: CatalogTransformer.transform(catalogOptions()),
-			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS)),
+			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS[user.locale]), {
+				key: `commonProducts.${user.locale}`,
+			}),
 			showWelcome: ingredients.length === 0 && !request.plainCookie('pantry-welcome', { encoded: false }),
 		});
 	}

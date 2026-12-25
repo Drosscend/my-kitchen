@@ -1,13 +1,11 @@
-import { ApplicationMail, markedText, type MailContent } from '#shared/mails/application_mail';
-import type { I18n } from '@adonisjs/i18n';
+import { ApplicationMail, markedText, type MailContent, type MailRecipient } from '#shared/mails/application_mail';
 
 export default class HouseholdInvitationMail extends ApplicationMail {
 	constructor(
-		recipient: string,
+		recipient: MailRecipient,
 		private readonly invitation: { inviterName: string; householdName: string; url: string },
-		i18n: I18n,
 	) {
-		super(recipient, i18n);
+		super(recipient);
 	}
 
 	protected content(): MailContent {

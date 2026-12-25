@@ -1,0 +1,14 @@
+{
+	"expired": {
+		"title": "Invitation expired",
+		"text": "This invitation link is no longer valid: it expired or was cancelled. Ask the person who invited you for a new one."
+	},
+	"join_household": "Join {household}",
+	"valid_until": "Invitation valid until {day}",
+	"text": "{inviter} invites you to share the pantry, the shopping list and the recipes of this household. You keep your own household: nothing in it gets mixed up.",
+	"verify": "First confirm your email address with the link you received when signing up, then come back here.",
+	"verify_action": "Confirm my address",
+	"already_member": "You already belong to this household.",
+	"open": "Open the household",
+	"join": "Join the household"
+}

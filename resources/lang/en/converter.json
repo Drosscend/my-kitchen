@@ -1,0 +1,33 @@
+{
+	"title": "Converter",
+	"value": "Value to convert",
+	"from": "Convert from",
+	"swap": "Swap the units",
+	"to": "Convert to",
+	"ingredient": "Ingredient",
+	"enter_value": "Enter a value",
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"cL": "cl",
+		"L": "L",
+		"cac": "tsp",
+		"cas": "tbsp"
+	},
+	"ingredients": {
+		"water": "Water",
+		"flour": "Flour",
+		"sugar": "Sugar",
+		"icing_sugar": "Icing sugar",
+		"melted_butter": "Melted butter",
+		"oil": "Oil",
+		"milk": "Milk",
+		"cream": "Cream",
+		"honey": "Honey",
+		"cocoa_powder": "Cocoa powder",
+		"fine_salt": "Fine salt",
+		"raw_rice": "Rice (uncooked)",
+		"rolled_oats": "Rolled oats"
+	}
+}

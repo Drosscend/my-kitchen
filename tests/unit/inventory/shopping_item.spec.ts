@@ -38,9 +38,14 @@ test.group('Shopping item', () => {
 	test('keeps the state of a common product in its own category only', ({ assert }) => {
 		const householdId = HouseholdIdentifier.generate();
 
-		const canned = ShoppingItem.unlinked(householdId, { name: 'Haricots verts', category: 'canned' });
-		const frozen = ShoppingItem.unlinked(householdId, { name: 'Épinards surgelés', category: 'vegetables' });
-		const asked = ShoppingItem.unlinked(householdId, { name: 'Haricots verts', category: 'canned', state: 'fresh' });
+		const canned = ShoppingItem.unlinked(householdId, { name: 'Haricots verts', category: 'canned' }, 'fr');
+		const frozen = ShoppingItem.unlinked(householdId, { name: 'Épinards surgelés', category: 'vegetables' }, 'fr');
+
+		const asked = ShoppingItem.unlinked(
+			householdId,
+			{ name: 'Haricots verts', category: 'canned', state: 'fresh' },
+			'fr',
+		);
 
 		assert.equal(canned.state, 'dry');
 		assert.equal(frozen.state, 'frozen');
@@ -57,7 +62,7 @@ test.group('Shopping item', () => {
 	});
 
 	test('brings the default state along with a new category only', ({ assert }) => {
-		const basil = ShoppingItem.unlinked(HouseholdIdentifier.generate(), { name: 'basilic' });
+		const basil = ShoppingItem.unlinked(HouseholdIdentifier.generate(), { name: 'basilic' }, 'fr');
 
 		assert.equal(basil.state, 'fresh');
 		assert.containsSubset(basil.with({ category: 'spices' }), { value: { state: 'fresh' } });

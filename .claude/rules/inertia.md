@@ -29,6 +29,7 @@ paths:
 ## Navigation and forms
 
 - Navigate and submit with `Link`, `Form` and `useRouter` of `@adonisjs/inertia/react` and a route name. A URL text comes from `client.urlFor`, never from a string built by hand.
+- A link to a public page is a `PublicLink`, which leads to the current language.
 - A link or a form on the content of a household carries the one of `useHousehold`.
 - Each form of a settings page has its own `errorBag`.
 - `onSuccess` also runs for a refusal flashed as `error`: check `page.flash.error` before emptying or closing a form.

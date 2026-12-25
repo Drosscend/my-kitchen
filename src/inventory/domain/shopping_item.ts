@@ -11,6 +11,7 @@ import {
 } from '#inventory/domain/catalog';
 import { findCommonProduct } from '#inventory/domain/common_products';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
+import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 
@@ -149,9 +150,9 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	/**
 	 * The state of a common product goes with its category: green beans asked for in a can are no longer fresh.
 	 */
-	static unlinked(householdId: HouseholdIdentifier, input: NewShoppingItem) {
+	static unlinked(householdId: HouseholdIdentifier, input: NewShoppingItem, locale: Locale) {
 		const name = input.name.trim();
-		const common = findCommonProduct(name);
+		const common = findCommonProduct(name, locale);
 		const category = input.category ?? common?.category ?? 'other';
 
 		return new ShoppingItem({

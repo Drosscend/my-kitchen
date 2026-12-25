@@ -1,0 +1,63 @@
+{
+	"title": "Ratatouille au four",
+	"description": "Les légumes du soleil confits lentement au four.",
+	"ingredients": {
+		"aubergine": "Aubergine",
+		"courgettes": "Courgettes",
+		"peppers": "Poivrons rouges",
+		"tomatoes": "Tomates",
+		"onion": "Oignons jaunes",
+		"garlic": "Ail",
+		"oil": "Huile d’olive",
+		"herbs": "Herbes de Provence",
+		"basil": "Basilic"
+	},
+	"units": {
+		"garlic": "gousses",
+		"oil": "c. à s.",
+		"herbs": "c. à c.",
+		"basil": "feuilles"
+	},
+	"steps": {
+		"oven": {
+			"title": "Four",
+			"content": "Préchauffer le four à 200 °C, chaleur tournante."
+		},
+		"aubergine": {
+			"title": "Aubergine",
+			"content": "Couper {aubergine} en cubes de 2 cm, saler et laisser dégorger dans une passoire."
+		},
+		"vegetables": {
+			"title": "Légumes",
+			"content": "Couper {courgettes} et {peppers} en cubes de la même taille."
+		},
+		"tomatoes": {
+			"title": "Tomates",
+			"content": "Inciser {tomatoes} en croix, les plonger 30 secondes dans l’eau bouillante, puis les peler et les concasser."
+		},
+		"aromatics": {
+			"title": "Aromates",
+			"content": "Émincer {onion} et hacher {garlic}."
+		},
+		"fry": {
+			"title": "À la poêle",
+			"content": "Faire revenir l’oignon et l’ail dans un filet d’huile, à feu moyen, jusqu’à ce qu’ils soient translucides."
+		},
+		"dish": {
+			"title": "Dans le plat",
+			"content": "Rincer et sécher l’aubergine, puis réunir tous les légumes dans un plat. Arroser de {oil} et parsemer d’{herbs}."
+		},
+		"bake": {
+			"title": "Cuisson",
+			"content": "Enfourner et remuer à mi-cuisson."
+		},
+		"rest": {
+			"title": "Repos",
+			"content": "Laisser reposer hors du four : les jus épaississent."
+		},
+		"serve": {
+			"title": "Service",
+			"content": "Parsemer de {basil} ciselé et servir chaud, ou froid le lendemain."
+		}
+	}
+}

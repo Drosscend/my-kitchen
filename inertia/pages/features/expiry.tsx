@@ -1,7 +1,7 @@
-import { Link } from '@adonisjs/inertia/react';
 import { FridgeCompare } from '~/components/fridge_compare';
 import { InventoryScreens } from '~/components/inventory_screens';
 import { Point } from '~/components/point';
+import { PublicLink } from '~/components/public_link';
 import { RichText } from '~/components/rich_text';
 import { Seo, type SeoMeta } from '~/components/seo';
 import { SignupActions } from '~/components/signup_actions';
@@ -58,9 +58,9 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								id="feature_expiry.lots.threshold"
 								values={{
 									shopping: (chunks) => (
-										<Link route="features.shopping" className="font-medium text-primary hover:underline">
+										<PublicLink page="features.shopping" className="font-medium text-primary hover:underline">
 											{chunks}
-										</Link>
+										</PublicLink>
 									),
 								}}
 							/>
@@ -79,9 +79,9 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								id="feature_expiry.digest.household"
 								values={{
 									sharing: (chunks) => (
-										<Link route="features.sharing" className="font-medium text-primary hover:underline">
+										<PublicLink page="features.sharing" className="font-medium text-primary hover:underline">
 											{chunks}
-										</Link>
+										</PublicLink>
 									),
 								}}
 							/>
@@ -101,16 +101,16 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							id="feature_expiry.recipe.text"
 							values={{
 								recipes: (chunks) => (
-									<Link route="features.recipes" className="font-medium text-primary hover:underline">
+									<PublicLink page="features.recipes" className="font-medium text-primary hover:underline">
 										{chunks}
-									</Link>
+									</PublicLink>
 								),
 							}}
 						/>
 					</p>
-					<Link route="features.assistant" className="w-fit font-semibold text-primary hover:underline">
+					<PublicLink page="features.assistant" className="w-fit font-semibold text-primary hover:underline">
 						{t('marketing.connect_link')}
-					</Link>
+					</PublicLink>
 				</div>
 			</section>
 

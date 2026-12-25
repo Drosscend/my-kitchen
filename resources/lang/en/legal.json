@@ -1,0 +1,91 @@
+{
+	"translation": "This page is a translation: only the French version is binding.",
+	"title": "Legal notice",
+	"updated": "Updated on 25 December 2026",
+	"publisher": {
+		"title": "Publisher",
+		"text": "Mon Garde-Manger is published on a personal basis by Kévin Véronési, who is also its publication director.",
+		"contact": "Contact: <contact></contact>"
+	},
+	"hosting": {
+		"title": "Hosting",
+		"host": "Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany. Telephone: +49 (0)9831 505-0.",
+		"europe": "The data is hosted in the European Union."
+	},
+	"property": {
+		"title": "Intellectual property",
+		"site": "The code, texts and visuals of the site belong to Kévin Véronési, unless stated otherwise. Any reproduction requires prior consent.",
+		"yours": "The inventory, shopping list and recipes you enter remain yours: they are only used to provide you with the service."
+	},
+	"terms": {
+		"title": "Terms of use",
+		"text": "Mon Garde-Manger is a free service. Creating an account, including with Google, means accepting the terms below.",
+		"service_title": "Service",
+		"service": "The service is provided as is, with no guarantee of availability or freedom from errors. The publisher may change it, interrupt it for maintenance or end it. If it closes for good, the publisher will give notice by email as far as possible, so that you have time to retrieve your data.",
+		"account": "An account requires a valid email address that belongs to you. You are responsible for keeping your password confidential and for what is done with your account, including by the assistants you allow to access it.",
+		"use_title": "Acceptable use",
+		"use": "The service is intended for personal use. It is forbidden:",
+		"use_data": "to try to access the data of another account;",
+		"use_abuse": "to disrupt the service, bypass its protections or query it in an automated and abusive way;",
+		"use_illegal": "to store unlawful content in it.",
+		"use_cooking": "A shared cooking session is visible to anyone who knows its code: put nothing confidential in it.",
+		"food_title": "Expiry dates and recipes",
+		"food": "Expiry alerts, stock thresholds and unit conversions are for guidance only: they are worked out from what you enter and replace neither the packaging nor your own judgement. The same goes for recipes, including those written by an assistant. Always check the condition of food before eating it.",
+		"liability_title": "Liability",
+		"liability": "The publisher cannot be held liable for the service being unavailable, for a loss of data or for the consequences of incorrect information. Remember to copy your inventory if it matters to you.",
+		"suspension_title": "Suspension and deletion",
+		"suspension": "The publisher may suspend or delete an account that does not respect these terms. You can delete yours at any time from the account page.",
+		"changes_title": "Changes and applicable law",
+		"changes": "These terms may change: the date of the last update is at the top of the page. They are governed by French law."
+	},
+	"account_title": "Account",
+	"privacy": {
+		"title": "Personal data",
+		"text": "The data controller is Kévin Véronési. The data is only used to run the application: it is neither sold, nor used for advertising, nor transferred outside the European Union, except to the services you choose to use yourself (Google, connected assistants, notifications).",
+		"account": "Your account keeps your email address, your first name, your language, your time zone and your password, stored as a hash and never in clear. This data is needed for the service you ask for when you create an account. The other members of your households see your first name and your address.",
+		"deletion_title": "Deleting the account",
+		"deletion": "When you delete your account, you can say why. Your answer is sent by email to the publisher with the age of the account, without your name or address, and the reason you chose is counted in the audience measurement. It is only used to improve the application.",
+		"content_title": "Inventory, shopping and recipes",
+		"content": "Ingredients, their packs and expiry dates, the shopping list and the recipes belong to your household. Only its members and the assistants they allow have access to them, apart from what you share yourself in cooking mode.",
+		"cooking_title": "Shared cooking mode",
+		"cooking": "Starting a cooking session creates a copy of the recipe, which anyone who knows its six-digit code can read without an account. It stops being accessible six hours after its last change, or after the end of the last timer if that comes later, and is then deleted.",
+		"google_title": "Signing in with Google",
+		"google": "If you choose to sign in with Google or to link your Google account, Google passes on your name, your email address, the fact that it is verified and your Google identifier. The identifier is kept to recognise you the next times you sign in, until you unlink it or delete your account, along with your address and first name if signing in creates your account. The application never receives your Google password and accesses no other data of your Google account. Google handles this information according to its <policy>privacy policy</policy>.",
+		"assistants_title": "Connected assistants",
+		"assistants": "When you allow an assistant (Claude, ChatGPT…) on the consent page, it can read and change, on your behalf, the inventory, the shopping list and the recipes of all your households. The application keeps this authorisation, the name of the assistant, the dates it was allowed and last used, and its tokens as hashes. What the assistant reads is then processed by its publisher, according to its own privacy policy, sometimes outside the European Union. You can revoke this access at any time from your account.",
+		"mails_title": "Emails",
+		"mails": "Your address is only used for emails about your account: address confirmation, password reset, security alerts, household invitations and expiry reminders. These reminders are on by default and can be turned off from your account or with the one-click unsubscribe of your mailbox. You are sent no newsletter and no commercial message.",
+		"mails_memory": "So as not to send you the same reminder twice, the application remembers the packs already mentioned and the date of sending.",
+		"mails_invited": "When a member invites someone by email, the invited address is kept until they answer, and at the latest until the night after the invitation expires, seven days later.",
+		"push_title": "Notifications",
+		"push": "If you turn notifications on for a device, the application keeps its name, such as Chrome on Windows, the notification address given by your browser and its encryption keys. They are used for expiry reminders, security alerts and to tell you when a recipe is started. The messages are encrypted and go through the notification service of your browser (Google, Apple, Mozilla or Microsoft), sometimes outside the European Union. You can remove a device at any time from your account.",
+		"security_title": "Security",
+		"security": "To limit abuse, your IP address is used to count attempts to sign in, sign up and send emails. This count stays in memory, is never stored in the database and is cleared after an hour at most.",
+		"audience_title": "Audience measurement",
+		"audience": "The site measures its audience with <umami>Umami</umami>, hosted by the publisher. Umami sets no cookie and collects no personal data: the statistics are anonymous and aggregated, so no consent is needed.",
+		"cookies_title": "Cookies",
+		"cookies": "The site uses no advertising or tracking cookie. It only sets technical cookies, essential to its operation and exempt from consent:",
+		"cookie_session": "<name>adonis-session</name> keeps your session open, for 30 days;",
+		"cookie_csrf": "<name>XSRF-TOKEN</name> protects forms against request forgery;",
+		"cookie_google": "<name>google_oauth_state</name> secures signing in with Google and disappears when you come back to the site;",
+		"cookie_household": "<name>household</name> remembers for 400 days the last household opened on this device;",
+		"cookie_welcome": "<name>pantry-welcome</name> remembers for a year that you closed the welcome window;",
+		"cookie_locale": "<name>locale</name> remembers for a year the language of the last public page you opened;",
+		"cookie_oauth": "the cookies of the authorisation server, under <name>/oauth</name>, while you allow an assistant."
+	},
+	"retention": {
+		"title": "How long data is kept",
+		"account": "Account: as long as you do not delete it from the account page, which erases it immediately and for good.",
+		"content": "Inventory, shopping list and recipes: as long as their household exists. A household you are the only member of is deleted with your account. A shared household stays with its other members, with everything in it.",
+		"links": "Address confirmation links: 24 hours. Password reset links: 1 hour.",
+		"cooking": "Shared cooking sessions: out of reach 6 hours after their last change, or at the end of the last timer if that comes later, then deleted when another session starts.",
+		"devices": "Notified devices: until they are removed, or until the browser cancels the subscription.",
+		"reminders": "Reminders sent: until the day after the pack is removed.",
+		"assistants": "Access of assistants: until it is revoked, one year at most. An access left unused for 30 days expires on its own."
+	},
+	"rights": {
+		"title": "Your rights",
+		"text": "You have the right to access, correct, erase, port, object to and restrict the processing of your data. Most of these are exercised directly in the application: change your first name or address and delete your account from the <account>My account</account> page, copy your inventory as Markdown from the inventory, on a computer. For the rest, write to <contact></contact>.",
+		"complaint": "You can also lodge a complaint with the <cnil>CNIL</cnil>, the French data protection authority."
+	}
+}

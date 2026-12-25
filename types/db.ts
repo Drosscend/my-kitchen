@@ -236,8 +236,10 @@ export interface Users {
   email_verified_at: Timestamp | null;
   google_id: string | null;
   id: string;
+  locale: string;
   name: string;
   password: string | null;
+  time_zone: string;
   updated_at: Timestamp | null;
 }
 

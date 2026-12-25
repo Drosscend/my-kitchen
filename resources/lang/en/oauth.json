@@ -1,0 +1,15 @@
+{
+	"authorize": {
+		"page_title": "Allow an assistant",
+		"title": "Allow {client}?",
+		"text": "<strong>{client}</strong> will be able to read and change the pantry, the shopping list and the recipes of all your households until you revoke its access from your account.",
+		"redirect": "You will be sent back to <strong>{host}</strong>.",
+		"local": "This application runs on your computer. Allow it only if you have just started the connection yourself.",
+		"deny": "Refuse",
+		"approve": "Allow"
+	},
+	"error": {
+		"title": "Connection failed",
+		"text": "The assistant could not be connected to Mon Garde-Manger. Start the connection again from the assistant."
+	}
+}

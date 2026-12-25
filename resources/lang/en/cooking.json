@@ -1,0 +1,25 @@
+{
+	"step": "Step {number}",
+	"timer_done": "Timer finished: {name}",
+	"leave": "Leave",
+	"step_of": "Step {number} / {total}",
+	"share": "Share the session",
+	"previous": "Previous",
+	"finish": "Finish",
+	"next": "Next",
+	"ongoing": "In progress",
+	"started_by": " · started by {name}",
+	"resume": "Resume",
+	"scan": "Scan to join",
+	"share_failed": "The demo could not be shared, try again later",
+	"sync_failed": "Synchronisation error",
+	"demo_title": "Cooking mode demo",
+	"join": {
+		"title": "Join a session",
+		"code": "Session code",
+		"submit": "Join"
+	},
+	"expired": "Session not found or expired",
+	"closed": "Session over",
+	"step_out_of": "Step {number} of {total}"
+}

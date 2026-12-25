@@ -1,0 +1,31 @@
+{
+	"title": "Your shopping list and pantry, shared with your family.",
+	"lead": "Invite the people you live with: you have the same inventory, the same shopping list and the same recipes, each with your own account. It is free, however many of you there are.",
+	"inventory_alt": "Inventory on a phone: each product with its quantity and its expiry date.",
+	"shopping_alt": "Shopping list on a phone: 15 items still to buy, aisle by aisle, and 8 in the basket.",
+	"kitchen": {
+		"title": "One kitchen, on everyone’s phone.",
+		"text": "A household brings together the people who share a kitchen. Each member sees and changes everything in it, from their phone or computer.",
+		"inventory": "<strong>The inventory</strong> says what is left at home, even when someone else put the shopping away.",
+		"shopping": "<strong>The <link>shopping list</link></strong> gathers what everyone added. A product that runs out joins it on its own.",
+		"recipes": "<strong>The <link>recipes</link></strong> sit in a shared library, which everyone adds to and corrects.",
+		"cooking": "<strong>A recipe started in cooking mode</strong> shows up for the other members, who open it without a code.",
+		"morning": "<strong>In the morning, each member</strong> gets an email when a product <expiry>gets close to its date</expiry>."
+	},
+	"invite": {
+		"title": "An invitation by <email>email</email> or with a link.",
+		"text": "From the page of your household, you send an invitation to an address, or you create a link to paste into a conversation. The person opens the invitation, creates an account if they have none, and joins the household.",
+		"seven_days": "<strong>An invitation lasts seven days.</strong> One link can serve several people, and you cancel it whenever you like.",
+		"manage": "<strong>You manage your household</strong>: you are the one who invites, removes a member and sets how early the alerts come.",
+		"guest": "<strong>A friend who cooks with you one evening</strong> needs neither an invitation nor an account: they scan the QR code of the cooking mode."
+	},
+	"households": {
+		"title": "Your household, and those you join.",
+		"text": "Your household is created when you sign up. You can join others, your parents’ or your flatshare’s for instance, and switch between them from the top of the screen.",
+		"apart": "<strong>Nothing gets mixed up.</strong> Each household keeps its inventory, its list and its recipes.",
+		"leave": "<strong>You can leave a household you joined.</strong> What you added stays there, and yours does not change.",
+		"alerts": "<strong>Alerts can be turned off household by household</strong>, if you only want to follow your own.",
+		"assistant": "<strong>Your <link>AI assistant</link></strong> works in all your households, and asks which one when you do not say."
+	},
+	"start": "Create your household, then invite your people."
+}

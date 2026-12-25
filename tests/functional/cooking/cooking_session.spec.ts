@@ -314,7 +314,7 @@ test.group('Cooking demo sessions', (group) => {
 
 		const response = await client
 			.post('/cook/demo')
-			.json({ currentStepIndex: 7, activeTimers: { cuisson: timer, unknown: timer } });
+			.json({ currentStepIndex: 7, activeTimers: { bake: timer, unknown: timer } });
 
 		const { code } = response.body();
 		const state = await client.get(`/cook/${code}/state`);
@@ -330,7 +330,7 @@ test.group('Cooking demo sessions', (group) => {
 		assert.deepEqual(stored, { household_id: null, started_by_id: null });
 		assert.equal(state.body().recipe.title, 'Ratatouille au four');
 		assert.deepEqual(state.body().state.currentStepIndex, 7);
-		assert.deepEqual(state.body().state.activeTimers, { cuisson: timer });
+		assert.deepEqual(state.body().state.activeTimers, { bake: timer });
 	});
 
 	test('refuses a state it cannot read', async ({ client }) => {

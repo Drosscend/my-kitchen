@@ -12,6 +12,50 @@ import {
 } from '#inventory/domain/catalog';
 import { URGENT_STATUSES } from '#inventory/domain/expiry';
 
+/**
+ * What the parser of ICU messages calls a plain value, between braces.
+ */
+const ARGUMENT = 1;
+
+type MessagePart = ReturnType<IntlMessageFormat['getAst']>[number];
+
+function readMessage(message: string, locale: string) {
+	const names = new Set<string>();
+	const plurals: string[][] = [];
+
+	function read(parts: MessagePart[]) {
+		for (const part of parts) {
+			if ('children' in part) {
+				names.add(`<${part.value}>`);
+				read(part.children);
+			} else if ('options' in part) {
+				names.add(part.value);
+
+				for (const option of Object.values(part.options)) {
+					read(option.value);
+				}
+
+				if ('pluralType' in part) {
+					plurals.push(Object.keys(part.options));
+				}
+			} else if (part.type === ARGUMENT) {
+				names.add(part.value);
+			}
+		}
+	}
+
+	read(new IntlMessageFormat(message, locale).getAst());
+
+	return { names: [...names], plurals };
+}
+
+/**
+ * French, Spanish, Italian and Portuguese only say "many" of whole millions, Polish from five on.
+ */
+function isEveryday(category: string, locale: string) {
+	return category !== 'many' || new Intl.PluralRules(locale).select(5) === 'many';
+}
+
 test.group('Translations', () => {
 	test('puts into words every name of the domain a person reads', ({ assert }) => {
 		const texts = Object.keys(i18nManager.getTranslationsFor(defaultLocale));
@@ -35,10 +79,24 @@ test.group('Translations', () => {
 		}
 	});
 
-	test('writes messages the browser can format', ({ assert }) => {
+	test('names the same values and tags in every language, and every plural of its own', ({ assert }) => {
+		const known = i18nManager.getTranslationsFor(defaultLocale);
+
 		for (const locale of locales) {
-			for (const message of Object.values(i18nManager.getTranslationsFor(locale))) {
-				assert.doesNotThrow(() => new IntlMessageFormat(message, locale));
+			const plurals = new Intl.PluralRules(locale).resolvedOptions().pluralCategories;
+
+			for (const [identifier, message] of Object.entries(i18nManager.getTranslationsFor(locale))) {
+				const found = readMessage(message, locale);
+
+				assert.sameMembers(found.names, readMessage(known[identifier], defaultLocale).names, `${locale} ${identifier}`);
+
+				for (const forms of found.plurals) {
+					assert.includeMembers(
+						forms,
+						plurals.filter((category) => isEveryday(category, locale)),
+						`${locale} ${identifier}`,
+					);
+				}
 			}
 		}
 	});

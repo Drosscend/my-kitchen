@@ -19,6 +19,7 @@ router.use([
 	() => import('@adonisjs/shield/shield_middleware'),
 	() => import('@adonisjs/auth/initialize_auth_middleware'),
 	() => import('#app/identity/middleware/silent_auth_middleware'),
+	() => import('#app/identity/middleware/user_locale_middleware'),
 ]);
 
 export const middleware = router.named({
@@ -27,5 +28,6 @@ export const middleware = router.named({
 	verified: () => import('#app/identity/middleware/verified_email_middleware'),
 	household: () => import('#app/households/middleware/household_middleware'),
 	mcpAuth: () => import('#app/mcp/middleware/mcp_auth_middleware'),
+	pageLocale: () => import('#app/shared/middleware/page_locale_middleware'),
 	body: () => import('@adonisjs/core/bodyparser_middleware'),
 });

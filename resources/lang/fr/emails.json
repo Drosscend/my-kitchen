@@ -96,7 +96,7 @@
 		"note": "Seuls les lots qui ont changé de statut depuis le dernier point apparaissent ici.",
 		"reason": "Tu reçois ce mail car les alertes de péremption sont activées.",
 		"unsubscribe": "Se désabonner",
-		"relative_day": "{daysLeft, plural, =0 {aujourd'hui} =1 {demain} other {dans # jours}}",
-		"relative_past_day": "{daysPast, plural, =1 {depuis hier} other {depuis # jours}}"
+		"relative_day": "{daysLeft, plural, =0 {aujourd'hui} =1 {demain} one {dans # jour} other {dans # jours}}",
+		"relative_past_day": "{daysPast, plural, =1 {depuis hier} one {depuis # jour} other {depuis # jours}}"
 	}
 }

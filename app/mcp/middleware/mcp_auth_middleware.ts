@@ -7,6 +7,7 @@ import {
 } from '@modelcontextprotocol/server';
 import { protectedResourceMetadataUrl } from '#app/mcp/protected_resource';
 import { mcpTokenVerifier } from '#app/mcp/token_verifier';
+import { setRequestLocale } from '#app/shared/request_locale';
 import { MCP_SCOPE } from '#config/mcp';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { UserRepository } from '#identity/repositories/user_repository';
@@ -45,6 +46,7 @@ export default class McpAuthMiddleware {
 			}
 
 			ctx.tokenOwner = owner;
+			setRequestLocale(ctx, owner.locale);
 		} catch (error) {
 			const challenge = bearerAuthChallengeResponse(error, bearerAuth);
 

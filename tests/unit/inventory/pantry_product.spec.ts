@@ -29,9 +29,11 @@ test.group('Pantry product', () => {
 	});
 
 	test('prefers the very spelling over a close one', ({ assert }) => {
-		assert.equal(findCommonProduct('pâté')?.category, 'meat');
-		assert.equal(findCommonProduct('pâtes')?.category, 'starches');
-		assert.equal(findCommonProduct('beurre')?.name, 'Beurre doux');
+		assert.equal(findCommonProduct('pâté', 'fr')?.category, 'meat');
+		assert.equal(findCommonProduct('pâtes', 'fr')?.category, 'starches');
+		assert.equal(findCommonProduct('beurre', 'fr')?.name, 'Beurre doux');
+		assert.equal(findCommonProduct('tomatoes', 'en')?.name, 'Tomatoes');
+		assert.equal(findCommonProduct('zucchini', 'en')?.name, 'Courgettes');
 	});
 
 	test('dates eggs with a best before date, not the dishes that hold some', ({ assert }) => {
@@ -41,14 +43,17 @@ test.group('Pantry product', () => {
 	});
 
 	test('lists each common product once, household ones apart', ({ assert }) => {
-		for (const [index, product] of COMMON_PRODUCTS.entries()) {
-			assert.isUndefined(
-				COMMON_PRODUCTS.find(
-					(other, position) =>
-						position > index && product.state === other.state && productKey(product.name) === productKey(other.name),
-				),
-				product.name,
-			);
+		for (const products of Object.values(COMMON_PRODUCTS)) {
+			for (const [index, product] of products.entries()) {
+				assert.isUndefined(
+					products.find(
+						(other, position) =>
+							position > index && product.state === other.state && productKey(product.name) === productKey(other.name),
+					),
+					product.name,
+				);
+				assert.equal(isHouseholdProduct(product.name), product.category === 'other', product.name);
+			}
 		}
 
 		assert.isTrue(isHouseholdProduct('éponge'));

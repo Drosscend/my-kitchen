@@ -104,7 +104,7 @@ export class InventoryQuery {
 	) {}
 
 	async execute(
-		actor: Pick<User, 'id'>,
+		actor: Pick<User, 'id' | 'timeZone'>,
 		input: InferInput<typeof InventoryQuery.validator>,
 	): Promise<IngredientView[] | null> {
 		const { householdId, search, expiringWithinDays, ...filters } = await InventoryQuery.validator.validate(input);
@@ -152,7 +152,7 @@ export class InventoryQuery {
 			this.expiryWarnings.execute(actor, householdId),
 		]);
 
-		const currentDay = today();
+		const currentDay = today(actor.timeZone);
 		const warningDays = new Map(warnings?.map((warning) => [warning.category, warning.warningDays]));
 		const batchesByIngredient = Map.groupBy(batchRecords, (batch) => batch.ingredient_id);
 

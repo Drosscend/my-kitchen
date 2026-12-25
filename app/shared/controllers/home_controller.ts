@@ -10,7 +10,7 @@ export default class HomeController {
 
 		return inertia.render('home', {
 			mcpUrl: mcpResourceUrl,
-			seo: seo(i18n, 'home', 'home'),
+			seo: seo(i18n, 'home'),
 		});
 	}
 }

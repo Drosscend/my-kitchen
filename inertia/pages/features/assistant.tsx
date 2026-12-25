@@ -1,7 +1,7 @@
-import { Link } from '@adonisjs/inertia/react';
 import { AssistantChat } from '~/components/assistant_chat';
 import { ConnectorGuide } from '~/components/connector_guide';
 import { Point } from '~/components/point';
+import { PublicLink } from '~/components/public_link';
 import { RichText } from '~/components/rich_text';
 import { Seo, type SeoMeta } from '~/components/seo';
 import { SignupActions } from '~/components/signup_actions';
@@ -39,9 +39,9 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 									id="feature_assistant.ask.dinner"
 									values={{
 										expiry: (chunks) => (
-											<Link route="features.expiry" className="font-medium text-primary hover:underline">
+											<PublicLink page="features.expiry" className="font-medium text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>
@@ -54,9 +54,9 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 									id="feature_assistant.ask.before"
 									values={{
 										shopping: (chunks) => (
-											<Link route="features.shopping" className="font-medium text-primary hover:underline">
+											<PublicLink page="features.shopping" className="font-medium text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>
@@ -66,9 +66,9 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 									id="feature_assistant.ask.link"
 									values={{
 										recipes: (chunks) => (
-											<Link route="features.recipes" className="font-medium text-primary hover:underline">
+											<PublicLink page="features.recipes" className="font-medium text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>
@@ -90,9 +90,9 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 									id="feature_assistant.actions.households"
 									values={{
 										sharing: (chunks) => (
-											<Link route="features.sharing" className="text-primary hover:underline">
+											<PublicLink page="features.sharing" className="text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>

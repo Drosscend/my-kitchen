@@ -1,15 +1,19 @@
 import { appUrl } from '#config/app';
-import { ApplicationMail, formatMailDate, markedText, type MailContent } from '#shared/mails/application_mail';
-import type { I18n } from '@adonisjs/i18n';
+import {
+	ApplicationMail,
+	formatMailDate,
+	markedText,
+	type MailContent,
+	type MailRecipient,
+} from '#shared/mails/application_mail';
 
 export default class ConnectedApplicationMail extends ApplicationMail {
 	constructor(
-		recipient: string,
+		recipient: MailRecipient,
 		private readonly clientName: string,
 		private readonly authorizedAt: Date,
-		i18n: I18n,
 	) {
-		super(recipient, i18n);
+		super(recipient);
 	}
 
 	protected content(): MailContent {
@@ -24,7 +28,7 @@ export default class ConnectedApplicationMail extends ApplicationMail {
 				{ label: i18n.t('emails.connected_application.application'), value: clientName },
 				{
 					label: i18n.t('emails.connected_application.authorized_on'),
-					value: formatMailDate(i18n, this.authorizedAt),
+					value: formatMailDate(i18n, this.authorizedAt, this.recipient.timeZone),
 				},
 				{
 					label: i18n.t('emails.connected_application.access'),

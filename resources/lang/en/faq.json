@@ -1,0 +1,43 @@
+{
+	"title": "Frequently asked questions.",
+	"free": {
+		"question": "Is Mon Garde-Manger really free?",
+		"answer": "Yes. The app is free, with no ads and no tracking, and there is no paid plan."
+	},
+	"install": {
+		"question": "Do I need to install an app?",
+		"answer": "No. Mon Garde-Manger opens in the browser, on a computer or a phone. You can also add it to the home screen of your phone and open it like an app."
+	},
+	"assistants": {
+		"question": "Which AI assistants can I connect?",
+		"answer": "Claude and ChatGPT. You add the address of the connector in the assistant, you sign in and you allow access. Their free plans are enough."
+	},
+	"actions": {
+		"question": "What can the assistant do in my pantry?",
+		"answer": "It has eighteen actions: see your households, read the inventory, the shopping list and the recipes, add, change or remove an ingredient, take out of stock what a dish used, fill the shopping list and put the shopping away, and save, change or delete a recipe. It only sees the households you belong to, and you remove its access whenever you like."
+	},
+	"dates": {
+		"question": "What is the difference between a use-by date and a best-before date?",
+		"answer": "A use-by date is about safety: once it has passed, the product is marked as expired. A best-before date is about quality: once it has passed, the app only suggests you check the product."
+	},
+	"alerts": {
+		"question": "How am I warned before a product expires?",
+		"answer": "What expires first moves to the top of the inventory. In the morning, you get an email when products are close to their date or past it, and the same alert can arrive as a notification. You choose how many days ahead for each category on the page of your household."
+	},
+	"guests": {
+		"question": "Do my friends need an account to cook with me?",
+		"answer": "No. They scan the QR code of the cooking mode, or type its six-digit code, and follow the recipe on their phone. Steps and timers move along on every screen."
+	},
+	"family": {
+		"question": "Can I share my pantry with my family?",
+		"answer": "Yes. You invite the people in your household by email or with a link, and you share the inventory, the shopping list and the recipes. Everyone has their own free account, and there is no limit on the number of people."
+	},
+	"leaving": {
+		"question": "What happens when someone leaves the household?",
+		"answer": "They no longer have access, and what they added stays with the household. Their own household does not change. To come back, they need a new invitation."
+	},
+	"data": {
+		"question": "Where is my data stored?",
+		"answer": "On a server in Germany, in the European Union. You delete it whenever you like from your account. A shared household stays with its other members."
+	}
+}

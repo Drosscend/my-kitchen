@@ -1,7 +1,8 @@
 import { inject } from '@adonisjs/core';
-import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
+import { defaultLocale, locales } from '#core/domain/locale';
+import { defaultTimeZone, knownTimeZone } from '#core/domain/time_zone';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress, type InvalidEmailAddressError } from '#identity/domain/email_address';
 import { guessFirstName, validateFirstName, type User } from '#identity/domain/user';
@@ -40,12 +41,13 @@ export class SignInWithGoogle {
 		email: vine.string(),
 		isEmailVerified: vine.boolean({ strict: true }),
 		name: vine.string().nullable(),
+		locale: vine.enum(locales).optional(),
+		timeZone: vine.string().transform(knownTimeZone).optional(),
 	});
 
 	constructor(
 		private readonly users: UserRepository,
 		private readonly transactions: TransactionManager,
-		private readonly i18n: I18n,
 	) {}
 
 	async execute(input: InferInput<typeof SignInWithGoogle.validator>): Promise<SignInWithGoogleResult> {
@@ -80,6 +82,8 @@ export class SignInWithGoogle {
 					passwordHash: null,
 					googleId: profile.googleId,
 					emailVerifiedAt: new Date(),
+					locale: profile.locale ?? defaultLocale,
+					timeZone: profile.timeZone ?? defaultTimeZone,
 				});
 
 				if (!created.ok) {
@@ -110,7 +114,7 @@ export class SignInWithGoogle {
 		});
 
 		if (signedIn.ok && signedIn.value.isNewLink) {
-			await mail.sendLater(new GoogleLinkMail(signedIn.value.user.email, 'linked', new Date(), this.i18n));
+			await mail.sendLater(new GoogleLinkMail(signedIn.value.user, 'linked', new Date()));
 			await AccountAlert.dispatch(signedIn.value.user, { type: 'google_linked' });
 		}
 

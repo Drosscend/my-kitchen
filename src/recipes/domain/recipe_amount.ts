@@ -1,6 +1,38 @@
 import type { Amount } from '#inventory/domain/shopping_item';
 
 /**
+ * A recipe keeps the words of whoever wrote it, in any language.
+ */
+const PIECE_WORDS = new Set([
+	'pièce',
+	'pièces',
+	'unité',
+	'unités',
+	'piece',
+	'pieces',
+	'unit',
+	'units',
+	'stück',
+	'stücke',
+	'pieza',
+	'piezas',
+	'unidad',
+	'unidades',
+	'peça',
+	'peças',
+	'unidade',
+	'pezzo',
+	'pezzi',
+	'unità',
+	'sztuka',
+	'sztuki',
+	'sztuk',
+	'szt.',
+	'stuk',
+	'stuks',
+]);
+
+/**
  * Null when the amount says nothing of what to buy: two spoons of oil, a pinch of salt.
  */
 export function purchaseAmount(amount: number | null, unit: string | null): Amount | null {
@@ -8,9 +40,13 @@ export function purchaseAmount(amount: number | null, unit: string | null): Amou
 		return null;
 	}
 
-	switch (unit?.toLowerCase() ?? '') {
+	const word = unit?.toLowerCase() ?? '';
+
+	switch (word) {
 		case 'g':
 			return { quantity: amount, unit: 'g' };
+		case 'dag':
+			return { quantity: amount * 10, unit: 'g' };
 		case 'kg':
 			return { quantity: amount, unit: 'kg' };
 		case 'ml':
@@ -22,12 +58,8 @@ export function purchaseAmount(amount: number | null, unit: string | null): Amou
 		case 'l':
 			return { quantity: amount, unit: 'L' };
 		case '':
-		case 'pièce':
-		case 'pièces':
-		case 'unité':
-		case 'unités':
 			return { quantity: Math.ceil(amount), unit: 'piece' };
 		default:
-			return null;
+			return PIECE_WORDS.has(word) ? { quantity: Math.ceil(amount), unit: 'piece' } : null;
 	}
 }

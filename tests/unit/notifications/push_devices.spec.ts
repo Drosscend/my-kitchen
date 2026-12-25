@@ -30,7 +30,7 @@ async function notify(user: User, alert: 'expiry' | 'security') {
 	return notifyDevices.execute({
 		userId: user.getIdentifier(),
 		alert,
-		message: { title: 'Titre', body: 'Texte', url: '/account' },
+		message: () => ({ title: 'Titre', body: 'Texte', url: '/account' }),
 	});
 }
 

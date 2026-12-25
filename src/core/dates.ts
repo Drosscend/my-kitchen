@@ -1,12 +1,10 @@
 import { DateTime } from 'luxon';
 
 /**
- * Days start at midnight in France, whatever the clock of the machine.
+ * Days start at midnight where the person lives, whatever the clock of the machine.
  */
-export const kitchenTimeZone = 'Europe/Paris';
-
-export function today(at = new Date()) {
-	return DateTime.fromJSDate(at, { zone: kitchenTimeZone }).toFormat('yyyy-MM-dd');
+export function today(timeZone: string, at = new Date()) {
+	return DateTime.fromJSDate(at, { zone: timeZone }).toFormat('yyyy-MM-dd');
 }
 
 export function daysUntil(on: string, from: string) {

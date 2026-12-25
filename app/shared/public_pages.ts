@@ -37,6 +37,11 @@ export const PUBLIC_PAGES = {
 
 export type PublicPage = keyof typeof PUBLIC_PAGES;
 
-export function isPublicPage(route: string | undefined): route is PublicPage {
-	return route !== undefined && route in PUBLIC_PAGES;
+// SAFETY: The registry is an object literal, so its runtime keys are exactly its key type.
+export const PUBLIC_PAGE_NAMES = Object.keys(PUBLIC_PAGES) as PublicPage[];
+
+export function publicPageOf(route: string | undefined) {
+	const name = route?.replace(/^localized\./, '');
+
+	return PUBLIC_PAGE_NAMES.find((page) => page === name);
 }

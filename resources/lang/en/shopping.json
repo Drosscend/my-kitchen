@@ -1,0 +1,28 @@
+{
+	"add_item": "Add an item",
+	"basket": {
+		"title": "Basket",
+		"store": "Put the shopping away"
+	},
+	"in_basket": "In the basket",
+	"quantity_in": "Quantity, in {unit}",
+	"stock_left": "You have {amount} left.",
+	"listed": "On the list",
+	"stocked": "In stock",
+	"remove_item": "Remove {name} from the list",
+	"store": {
+		"expiry_of": "Expiry: {name}",
+		"to_date": "Needs a date",
+		"discard": "Remove from the list",
+		"count": "{count, plural, one {Put # product away} other {Put # products away}}"
+	},
+	"title": "Shopping",
+	"all_in_basket": "Everything is in the basket",
+	"empty": "Nothing to buy",
+	"left": "{amount} left",
+	"added_to_list": "{name}: added to the shopping list",
+	"already_listed": "{name}: already on the shopping list",
+	"removed_from_list": "{name}: removed from the shopping list",
+	"to_buy_count": "{count} to buy",
+	"add_count": "{count, plural, one {Add # item} other {Add # items}}"
+}

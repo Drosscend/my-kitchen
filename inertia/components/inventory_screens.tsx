@@ -1,12 +1,14 @@
+import { usePage } from '@inertiajs/react';
 import { useTranslate } from '~/lib/translate';
 
 export function InventoryScreens() {
 	const t = useTranslate();
+	const { locale } = usePage().props;
 
 	return (
 		<div className="relative pb-10">
 			<img
-				src="/landing/inventory-desktop.webp"
+				src={`/landing/${locale}/inventory-desktop.webp`}
 				width={2560}
 				height={1640}
 				loading="lazy"
@@ -14,7 +16,7 @@ export function InventoryScreens() {
 				className="w-full rounded-xl paper-stack"
 			/>
 			<img
-				src="/landing/inventory-mobile.webp"
+				src={`/landing/${locale}/inventory-mobile.webp`}
 				width={780}
 				height={1688}
 				loading="lazy"

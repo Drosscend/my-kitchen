@@ -1,10 +1,12 @@
 import { inject } from '@adonisjs/core';
+import { localeOf, type Locale } from '#core/domain/locale';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
 interface UserProfile {
 	name: string;
 	email: string;
+	locale: Locale;
 }
 
 @inject()
@@ -19,7 +21,7 @@ export class UserProfilesQuery {
 		const records = await this.transactions
 			.currentDatabase()
 			.selectFrom('users')
-			.select(['id', 'name', 'email'])
+			.select(['id', 'name', 'email', 'locale'])
 			.where(
 				'id',
 				'in',
@@ -27,6 +29,6 @@ export class UserProfilesQuery {
 			)
 			.execute();
 
-		return new Map(records.map(({ id, name, email }) => [id, { name, email }]));
+		return new Map(records.map(({ id, name, email, locale }) => [id, { name, email, locale: localeOf(locale) }]));
 	}
 }

@@ -1,6 +1,5 @@
 import { inject } from '@adonisjs/core';
 import logger from '@adonisjs/core/services/logger';
-import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import { InventoryQuery, type IngredientView } from '#inventory/queries/inventory_query';
 import { NotifyDevices } from '#notifications/actions/notify_devices';
@@ -19,6 +18,7 @@ import {
 } from '#notifications/queries/expiry_digest_recipients_query';
 import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query';
 import { ExpiryNoticeRepository } from '#notifications/repositories/expiry_notice_repository';
+import type { User } from '#identity/domain/user';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
 function expiryAlerts(item: IngredientView): ExpiryAlert[] {
@@ -68,15 +68,14 @@ export class SendExpiryDigests {
 		private readonly inventory: InventoryQuery,
 		private readonly notices: ExpiryNoticeRepository,
 		private readonly devices: NotifyDevices,
-		private readonly i18n: I18n,
 	) {}
 
-	async execute() {
+	async execute(at = new Date()) {
 		await this.notices.deleteOrphans();
 		let sent = 0;
 		let failed = 0;
 
-		for (const recipient of await this.recipients.execute()) {
+		for (const recipient of await this.recipients.execute(at)) {
 			try {
 				const isTold = await this.#tell(recipient);
 				sent += isTold ? 1 : 0;
@@ -89,9 +88,9 @@ export class SendExpiryDigests {
 		return { sent, failed };
 	}
 
-	async #tell({ userId, email, expiryMail }: ExpiryDigestRecipient) {
+	async #tell({ userId, expiryMail, ...recipient }: ExpiryDigestRecipient) {
 		const notices = await this.notices.findForUser(userId);
-		const pantries = await this.#pantriesOf(userId);
+		const pantries = await this.#pantriesOf({ id: userId.toString(), timeZone: recipient.timeZone });
 		const untold = keepAlerts(pantries, (alert) => notices.get(alert.batchId)?.key !== noticeKey(alert));
 		const isPushed = untold.length > 0 && (await this.#push(userId, untold));
 
@@ -114,15 +113,11 @@ export class SendExpiryDigests {
 		}
 
 		await mail.send(
-			new ExpiryDigestMail(
-				email,
-				{
-					households: unmailed,
-					inventoryPath: inventoryPath(unmailed),
-					unsubscribeToken: signUnsubscribeToken(userId),
-				},
-				this.i18n,
-			),
+			new ExpiryDigestMail(recipient, {
+				households: unmailed,
+				inventoryPath: inventoryPath(unmailed),
+				unsubscribeToken: signUnsubscribeToken(userId),
+			}),
 		);
 		await this.#remember(userId, unmailed, { isMailPending: false });
 
@@ -135,11 +130,11 @@ export class SendExpiryDigests {
 		const reached = await this.devices.execute({
 			userId,
 			alert: 'expiry',
-			message: {
-				title: expiryDigestHeadline(this.i18n, alerts),
-				body: expiryDigestSummary(this.i18n, alerts),
+			message: (i18n) => ({
+				title: expiryDigestHeadline(i18n, alerts),
+				body: expiryDigestSummary(i18n, alerts),
 				url: inventoryPath(pantries),
-			},
+			}),
 		});
 
 		return reached > 0;
@@ -153,8 +148,7 @@ export class SendExpiryDigests {
 		);
 	}
 
-	async #pantriesOf(userId: UserIdentifier) {
-		const actor = { id: userId.toString() };
+	async #pantriesOf(actor: Pick<User, 'id' | 'timeZone'>) {
 		const households = await this.households.execute(actor);
 		const pantries: HouseholdExpiryAlerts[] = [];
 

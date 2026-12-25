@@ -1,5 +1,6 @@
-import { Link } from '@adonisjs/inertia/react';
+import { usePage } from '@inertiajs/react';
 import { Point } from '~/components/point';
+import { PublicLink } from '~/components/public_link';
 import { RichText } from '~/components/rich_text';
 import { Seo, type SeoMeta } from '~/components/seo';
 import { SignupActions } from '~/components/signup_actions';
@@ -8,6 +9,7 @@ import { type InertiaProps } from '~/types';
 
 export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 	const t = useTranslate();
+	const { locale } = usePage().props;
 
 	return (
 		<main className="flex-1">
@@ -20,7 +22,7 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 					<SignupActions location="hero" />
 				</div>
 				<img
-					src="/landing/shopping-desktop.webp"
+					src={`/landing/${locale}/shopping-desktop.webp`}
 					width={2560}
 					height={1800}
 					alt={t('feature_shopping.list_alt')}
@@ -37,7 +39,7 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 					<div className="grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-2">
 						<div className="grid items-center gap-8 sm:grid-cols-[15rem_minmax(0,1fr)]">
 							<img
-								src="/landing/shopping-ran-out.webp"
+								src={`/landing/${locale}/shopping-ran-out.webp`}
 								width={780}
 								height={1560}
 								loading="lazy"
@@ -52,7 +54,7 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						</div>
 						<div className="grid items-center gap-8 sm:grid-cols-[15rem_minmax(0,1fr)]">
 							<img
-								src="/landing/shopping-recipe.webp"
+								src={`/landing/${locale}/shopping-recipe.webp`}
 								width={780}
 								height={1560}
 								loading="lazy"
@@ -66,9 +68,9 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 										id="feature_shopping.fills.recipe"
 										values={{
 											recipes: (chunks) => (
-												<Link route="features.recipes" className="font-medium text-primary hover:underline">
+												<PublicLink page="features.recipes" className="font-medium text-primary hover:underline">
 													{chunks}
-												</Link>
+												</PublicLink>
 											),
 										}}
 									/>
@@ -96,9 +98,9 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								id="feature_shopping.store.together"
 								values={{
 									sharing: (chunks) => (
-										<Link route="features.sharing" className="font-medium text-primary hover:underline">
+										<PublicLink page="features.sharing" className="font-medium text-primary hover:underline">
 											{chunks}
-										</Link>
+										</PublicLink>
 									),
 								}}
 							/>
@@ -107,7 +109,7 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 				</div>
 				<div className="flex justify-center gap-4 sm:gap-6">
 					<img
-						src="/landing/shopping-mobile.webp"
+						src={`/landing/${locale}/shopping-mobile.webp`}
 						width={780}
 						height={1560}
 						loading="lazy"
@@ -115,7 +117,7 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						className="h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
 					/>
 					<img
-						src="/landing/shopping-basket.webp"
+						src={`/landing/${locale}/shopping-basket.webp`}
 						width={780}
 						height={1560}
 						loading="lazy"
@@ -129,7 +131,7 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 				<div className="page-width grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
 					<div className="flex justify-center gap-4 max-lg:order-last sm:gap-6">
 						<img
-							src="/landing/shopping-store.webp"
+							src={`/landing/${locale}/shopping-store.webp`}
 							width={780}
 							height={1560}
 							loading="lazy"
@@ -137,7 +139,7 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							className="h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
 						/>
 						<img
-							src="/landing/shopping-pantry.webp"
+							src={`/landing/${locale}/shopping-pantry.webp`}
 							width={780}
 							height={1560}
 							loading="lazy"
@@ -157,9 +159,9 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 									id="feature_shopping.back.first"
 									values={{
 										expiry: (chunks) => (
-											<Link route="features.expiry" className="font-medium text-primary hover:underline">
+											<PublicLink page="features.expiry" className="font-medium text-primary hover:underline">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>
@@ -175,9 +177,9 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 			<section className="page-width flex flex-col gap-5 py-16 sm:py-20">
 				<h2 className="max-w-3xl text-4xl sm:text-5xl">{t('feature_shopping.assistant.title')}</h2>
 				<p className="max-w-3xl text-lg text-muted-foreground">{t('feature_shopping.assistant.text')}</p>
-				<Link route="features.assistant" className="w-fit font-semibold text-primary hover:underline">
+				<PublicLink page="features.assistant" className="w-fit font-semibold text-primary hover:underline">
 					{t('marketing.connect_link')}
-				</Link>
+				</PublicLink>
 			</section>
 
 			<section className="border-t bg-card py-20 sm:py-28">

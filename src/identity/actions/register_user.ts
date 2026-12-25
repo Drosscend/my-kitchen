@@ -2,6 +2,8 @@ import { inject } from '@adonisjs/core';
 import hash from '@adonisjs/core/services/hash';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
+import { defaultLocale, locales } from '#core/domain/locale';
+import { defaultTimeZone, knownTimeZone } from '#core/domain/time_zone';
 import { ok, type Result } from '#core/result';
 import { EmailAddress, MAX_EMAIL_LENGTH, type InvalidEmailAddressError } from '#identity/domain/email_address';
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '#identity/domain/password';
@@ -26,6 +28,8 @@ export class RegisterUser {
 			.maxLength(PASSWORD_MAX_LENGTH)
 			.confirmed({ confirmationField: 'passwordConfirmation' }),
 		passwordConfirmation: vine.string(),
+		locale: vine.enum(locales).optional(),
+		timeZone: vine.string().transform(knownTimeZone).optional(),
 	});
 
 	constructor(
@@ -61,6 +65,8 @@ export class RegisterUser {
 				passwordHash,
 				googleId: null,
 				emailVerifiedAt: isEmailVerified ? new Date() : null,
+				locale: validated.locale ?? defaultLocale,
+				timeZone: validated.timeZone ?? defaultTimeZone,
 			});
 
 			if (!created.ok) {

@@ -1,0 +1,63 @@
+{
+	"title": "Oven-baked ratatouille",
+	"description": "Sunny vegetables, slowly softened in the oven.",
+	"ingredients": {
+		"aubergine": "Aubergine",
+		"courgettes": "Courgettes",
+		"peppers": "Red peppers",
+		"tomatoes": "Tomatoes",
+		"onion": "Onions",
+		"garlic": "Garlic",
+		"oil": "Olive oil",
+		"herbs": "Herbes de Provence",
+		"basil": "Basil"
+	},
+	"units": {
+		"garlic": "cloves",
+		"oil": "tbsp",
+		"herbs": "tsp",
+		"basil": "leaves"
+	},
+	"steps": {
+		"oven": {
+			"title": "Oven",
+			"content": "Preheat the oven to 200 °C, fan on."
+		},
+		"aubergine": {
+			"title": "Aubergine",
+			"content": "Cut {aubergine} into 2 cm cubes, salt them and leave to drain in a colander."
+		},
+		"vegetables": {
+			"title": "Vegetables",
+			"content": "Cut {courgettes} and {peppers} into cubes of the same size."
+		},
+		"tomatoes": {
+			"title": "Tomatoes",
+			"content": "Score a cross in {tomatoes}, dip them in boiling water for 30 seconds, then peel and chop them."
+		},
+		"aromatics": {
+			"title": "Aromatics",
+			"content": "Slice {onion} and chop {garlic}."
+		},
+		"fry": {
+			"title": "In the pan",
+			"content": "Soften the onion and garlic in a drizzle of oil over a medium heat, until translucent."
+		},
+		"dish": {
+			"title": "In the dish",
+			"content": "Rinse and dry the aubergine, then put all the vegetables in an oven dish. Drizzle with {oil} and sprinkle with {herbs}."
+		},
+		"bake": {
+			"title": "Baking",
+			"content": "Put in the oven and stir halfway through."
+		},
+		"rest": {
+			"title": "Resting",
+			"content": "Leave to rest out of the oven: the juices thicken."
+		},
+		"serve": {
+			"title": "Serving",
+			"content": "Scatter with {basil}, chopped, and serve hot, or cold the next day."
+		}
+	}
+}

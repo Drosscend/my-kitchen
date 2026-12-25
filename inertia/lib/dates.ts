@@ -11,3 +11,7 @@ export function useDateFormat() {
 		longDay: (value: string) => read(value).toLocaleString({ day: 'numeric', month: 'long', year: 'numeric' }),
 	};
 }
+
+export function browserTimeZone() {
+	return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}

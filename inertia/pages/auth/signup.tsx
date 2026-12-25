@@ -1,12 +1,13 @@
 import { Form, Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
-import { client } from '~/client';
 import { AuthShell } from '~/components/auth_shell';
 import { TextField } from '~/components/form_field';
 import { GoogleSignIn } from '~/components/google_sign_in';
+import { PublicLink } from '~/components/public_link';
 import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { FieldGroup } from '~/components/ui/field';
+import { browserTimeZone } from '~/lib/dates';
 import { trackEvent } from '~/lib/track_event';
 import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
@@ -36,6 +37,7 @@ export default function Signup({ canSignInWithGoogle }: PageProps) {
 				<Form route="new_account.store" onStart={() => trackEvent('signup-submit')}>
 					{({ errors, processing }) => (
 						<FieldGroup>
+							<input type="hidden" name="timeZone" value={browserTimeZone()} />
 							<TextField
 								label={t('common.first_name')}
 								type="text"
@@ -81,17 +83,14 @@ export default function Signup({ canSignInWithGoogle }: PageProps) {
 									id="auth.sign_up.agreement"
 									values={{
 										terms: (chunks) => (
-											<Link href={`${client.urlFor('legal.show')}#conditions`} className="underline hover:text-primary">
+											<PublicLink page="legal.show" hash="#conditions" className="underline hover:text-primary">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 										privacy: (chunks) => (
-											<Link
-												href={`${client.urlFor('legal.show')}#confidentialite`}
-												className="underline hover:text-primary"
-											>
+											<PublicLink page="legal.show" hash="#confidentialite" className="underline hover:text-primary">
 												{chunks}
-											</Link>
+											</PublicLink>
 										),
 									}}
 								/>

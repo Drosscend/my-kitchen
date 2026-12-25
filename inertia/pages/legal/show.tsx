@@ -1,5 +1,7 @@
 import { Link } from '@adonisjs/inertia/react';
+import { usePage } from '@inertiajs/react';
 import { type ReactNode } from 'react';
+import { defaultLocale } from '#core/domain/locale';
 import { Page, PageHeader } from '~/components/page';
 import { RichText } from '~/components/rich_text';
 import { Seo, type SeoMeta } from '~/components/seo';
@@ -44,6 +46,7 @@ function Contact() {
 
 export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 	const t = useTranslate();
+	const { locale } = usePage().props;
 
 	return (
 		<>
@@ -52,6 +55,8 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 				<PageHeader title={t('legal.title')} meta={t('legal.updated')} />
 
 				<div className="max-w-3xl space-y-8 text-sm leading-relaxed">
+					{locale !== defaultLocale && <p className="text-muted-foreground">{t('legal.translation')}</p>}
+
 					<Section title={t('legal.publisher.title')}>
 						<p>{t('legal.publisher.text')}</p>
 						<p>
@@ -183,6 +188,9 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								</li>
 								<li>
 									<RichText id="legal.privacy.cookie_welcome" values={{ name: (chunks) => <code>{chunks}</code> }} />
+								</li>
+								<li>
+									<RichText id="legal.privacy.cookie_locale" values={{ name: (chunks) => <code>{chunks}</code> }} />
 								</li>
 								<li>
 									<RichText id="legal.privacy.cookie_oauth" values={{ name: (chunks) => <code>{chunks}</code> }} />

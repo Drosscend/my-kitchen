@@ -1,0 +1,18 @@
+{
+	"navigation": "Navigation",
+	"legal": "Legal notice",
+	"terms": "Terms of use",
+	"privacy": "Personal data",
+	"recipes": "Recipe app",
+	"expiry": "Expiry dates",
+	"shopping": "Shopping list",
+	"sharing": "Family sharing",
+	"assistant": "AI assistant",
+	"sections": {
+		"inventory": "Inventory",
+		"shopping": "Shopping",
+		"recipes": "Recipes",
+		"account": "Account"
+	},
+	"language": "Language"
+}

@@ -1,6 +1,7 @@
+import i18nManager from '@adonisjs/i18n/services/main';
 import { BaseMail } from '@adonisjs/mail';
 import { appUrl } from '#config/app';
-import { kitchenTimeZone } from '#core/dates';
+import type { Locale } from '#core/domain/locale';
 import type { I18n } from '@adonisjs/i18n';
 
 interface MarkedText {
@@ -49,7 +50,16 @@ export function markedText(
 		.filter(({ text }) => text);
 }
 
-export function formatMailDate(i18n: I18n, date: Date) {
+/**
+ * A mail is written in the language of who receives it, not of the request that sends it.
+ */
+export interface MailRecipient {
+	email: string;
+	locale: Locale;
+	timeZone: string;
+}
+
+export function formatMailDate(i18n: I18n, date: Date, timeZone: string) {
 	return i18n.formatDate(date, {
 		weekday: 'long',
 		day: 'numeric',
@@ -57,16 +67,16 @@ export function formatMailDate(i18n: I18n, date: Date) {
 		year: 'numeric',
 		hour: '2-digit',
 		minute: '2-digit',
-		timeZone: kitchenTimeZone,
+		timeZone,
 	});
 }
 
 export abstract class ApplicationMail extends BaseMail {
-	constructor(
-		protected readonly recipient: string,
-		protected readonly i18n: I18n,
-	) {
+	protected readonly i18n: I18n;
+
+	constructor(protected readonly recipient: MailRecipient) {
 		super();
+		this.i18n = i18nManager.locale(recipient.locale);
 	}
 
 	protected abstract content(): MailContent;
@@ -88,7 +98,7 @@ export abstract class ApplicationMail extends BaseMail {
 		};
 
 		this.message
-			.to(this.recipient)
+			.to(this.recipient.email)
 			.subject(content.subject)
 			.htmlView('emails/message', mail)
 			.textView('emails/message_text', mail);

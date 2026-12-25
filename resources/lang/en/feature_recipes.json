@@ -1,0 +1,27 @@
+{
+	"title": "An app to keep your recipes and cook them.",
+	"lead": "Mon Garde-Manger keeps your recipes in the same place as your inventory. Each step shows the ingredients it uses, timers start from the recipe and your friends follow it on their phone while you cook.",
+	"library": {
+		"title": "All your recipes, one search away.",
+		"text": "The library shows your recipes as cards. You find them by name or by one of their ingredients, and you sort them by date, from A to Z or from quickest to longest.",
+		"search": "<strong>A search by ingredient</strong> finds every recipe that uses the courgette you have left.",
+		"notes": "<strong>Notes</strong> keep your tweaks for next time.",
+		"copy": "<strong>“Copy the recipe”</strong> turns it into text to send to a friend.",
+		"shared": "<strong>A shared library</strong>: with <sharing>family sharing</sharing>, everyone adds and corrects recipes."
+	},
+	"steps": {
+		"title": "Quantities in every step.",
+		"text": "When you write a step, you drop in the ingredients it uses. When you cook, you read “200 g flour” in the step instead of scrolling back to the list with dough on your hands.",
+		"timer": "<strong>One timer per step</strong>, started with a tap.",
+		"converter": "<strong>A converter</strong> goes from grams to millilitres or spoons, taking into account how dense flour, sugar or melted butter is."
+	},
+	"cooking": {
+		"title": "A cooking mode to follow together.",
+		"text": "The cooking mode shows the recipe full screen, one step at a time. Your friends join by scanning a QR code or typing a six-digit code, without an account. When someone changes step or starts a timer, every screen follows."
+	},
+	"assistant": {
+		"title": "Your assistant writes the recipe for you.",
+		"text": "Connected to Claude or ChatGPT, Mon Garde-Manger receives the recipes the assistant writes from an idea, a link or a photo of a cookbook. It can also suggest a dish with <expiry>what is about to expire</expiry> in your pantry."
+	},
+	"start": "Start with your favourite recipe."
+}

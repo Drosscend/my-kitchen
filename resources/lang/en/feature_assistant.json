@@ -1,0 +1,19 @@
+{
+	"title": "Your pantry in Claude and ChatGPT.",
+	"lead": "Mon Garde-Manger plugs into Claude or ChatGPT as a connector. The assistant reads your inventory and your recipes, and updates them when you ask. Their free plans are enough.",
+	"ask": {
+		"title": "What you can ask it.",
+		"groceries": "<strong>Back from the shops</strong>, send it a photo of your shopping: it adds the products to your pantry.",
+		"dinner": "<strong>For dinner</strong>, it suggests a recipe with <expiry>what is about to expire</expiry> and saves it if you like it.",
+		"after": "<strong>After the meal</strong>, it takes out of stock what the dish used.",
+		"before": "<strong>Before you go shopping</strong>, it fills <shopping>your shopping list</shopping> from what is running low and the recipes you want to make.",
+		"link": "<strong>From a link or a photo of a cookbook</strong>, it writes the recipe and files it in <recipes>your library</recipes>."
+	},
+	"actions": {
+		"title": "Eighteen actions, in your households only.",
+		"list": "The assistant can see your households, read the inventory, the shopping list and the recipes, add, change or remove an ingredient and its packs, take out of stock what a dish used, fill the shopping list and put the shopping away, and save, change or delete a recipe. It does nothing else and only sees the households you belong to.",
+		"revoke": "<strong>You allow it once</strong>, and you remove its access whenever you like from your account.",
+		"email": "<strong>An email tells you</strong> each time a new assistant is connected to your account.",
+		"households": "<strong>With several <sharing>households</sharing></strong>, it asks in which one to act when you do not say."
+	}
+}

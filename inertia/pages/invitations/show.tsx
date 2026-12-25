@@ -2,6 +2,7 @@ import { Form, Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { type Data } from '@generated/data';
 import { AuthShell } from '~/components/auth_shell';
+import { PublicLink } from '~/components/public_link';
 import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { useDateFormat } from '~/lib/dates';
@@ -24,7 +25,7 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 				<Head title={t('invitations.expired.title')} />
 				<AuthShell title={t('invitations.expired.title')}>
 					<p className="text-sm">{t('invitations.expired.text')}</p>
-					<Button size="lg" className="mt-6 w-full" render={<Link route="home" />}>
+					<Button size="lg" className="mt-6 w-full" render={<PublicLink page="home" />}>
 						{t('common.back_home')}
 					</Button>
 				</AuthShell>
@@ -85,7 +86,7 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 									</Button>
 								)}
 							</Form>
-							<Button variant="outline" size="lg" render={<Link route="home" />}>
+							<Button variant="outline" size="lg" render={<PublicLink page="home" />}>
 								{t('welcome.later')}
 							</Button>
 						</>

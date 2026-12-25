@@ -38,7 +38,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Batch** ("Lot"): a part of the stock of an ingredient sharing one expiry date, or none. One that reaches the pantry for a fresh product needs its date, or the explicit choice of none.
 
-**Expiry date**: a use by date (DLC), a safety limit, or a best before date (DDM), a quality one. A calendar day in the Paris time zone.
+**Expiry date**: a use by date (DLC), a safety limit, or a best before date (DDM), a quality one. A calendar day, reached by the clock of each member.
 
 **Expiring soon**: a batch whose date is past or falls within the warning days of its category. A past best before date reads "to check". An ingredient takes the status of its most urgent batch; freezing suspends expiry.
 

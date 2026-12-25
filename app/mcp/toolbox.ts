@@ -5,7 +5,6 @@ import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog';
 import type { MemberHousehold } from '#households/queries/member_households_query';
 import type { InvalidRecipeError } from '#recipes/domain/recipe';
 import type { HttpContext } from '@adonisjs/core/http';
-import type { I18n } from '@adonisjs/i18n';
 import type { CallToolResult, McpServer, StandardSchemaWithJSON } from '@modelcontextprotocol/server';
 import type { Infer, InferInput, SchemaTypes } from '@vinejs/vine/types';
 
@@ -107,8 +106,11 @@ export class McpToolbox {
 		readonly server: McpServer,
 		readonly ctx: HttpContext,
 		readonly households: MemberHousehold[],
-		readonly i18n: I18n,
 	) {}
+
+	get i18n() {
+		return this.ctx.i18n;
+	}
 
 	get categoryHelp() {
 		return INGREDIENT_CATEGORY_VALUES.map((value) => `${value} (${this.i18n.t(`catalog.categories.${value}`)})`).join(

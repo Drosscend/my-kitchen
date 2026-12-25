@@ -1,0 +1,40 @@
+{
+	"title": "A shopping list tied to your pantry.",
+	"lead": "When you finish a product, Mon Garde-Manger adds it to your list. Back from the shop, what you ticked goes into your inventory: nothing to type twice.",
+	"list_alt": "List of 23 items sorted by aisle: fruit and vegetables, chilled, groceries, frozen and other.",
+	"fills": {
+		"title": "A list that fills up before you shop.",
+		"text": "Part of the list comes from your stock and your recipes. You complete it by typing a few letters: for an everyday product, the quantity and the aisle are already filled in.",
+		"ran_out_alt": "Inventory on a phone: the basmati rice is at zero and a message says it has been added to the shopping list, with a “Cancel” button.",
+		"ran_out_title": "What you have just finished",
+		"ran_out": "The rice drops to zero in the inventory: it joins the list, with the quantity you last bought. If you do not plan to buy more, you cancel.",
+		"threshold": "For what must never run out, set a low stock threshold. The product is added as soon as you fall below it.",
+		"recipe_alt": "Ingredients of a tabbouleh: the couscous, tomatoes and cucumber are ticked, the others are in stock.",
+		"recipe_title": "What a recipe needs",
+		"recipe": "Planning a tabbouleh? From <recipes>the recipe</recipes>, “Add to the shopping list” ticks the couscous, tomatoes and cucumber missing from your inventory.",
+		"in_stock": "The ingredients you have are marked “In stock”. You can tick them too, if there is not enough left."
+	},
+	"store": {
+		"title": "In the shop, one aisle after the other.",
+		"text": "Fruit and vegetables, chilled, groceries and frozen each have their own card. You tick an item, it leaves the list and joins the basket: the screen only shows what you still have to pick up.",
+		"hesitate": "<strong>Not sure whether to buy more?</strong> The card of an item says how much you have left at home.",
+		"mistake": "<strong>An item ticked by mistake</strong> goes back to the list from the basket.",
+		"together": "<strong>Shopping together?</strong> <sharing>Share the list with your family</sharing>: everyone adds what is missing.",
+		"phone_alt": "Shopping list on a phone: 15 items still to buy, aisle by aisle, and 8 in the basket.",
+		"basket_alt": "Contents of the basket: tomatoes, cucumber, avocados, yoghurts, smoked salmon, basmati rice, couscous and sponges."
+	},
+	"back": {
+		"store_alt": "“Put the shopping away” screen: the tomatoes and the cucumber have their date, the avocados are waiting for theirs.",
+		"pantry_alt": "Inventory once the shopping is put away: the same products, with their quantity and their expiry date.",
+		"title": "Back home, your shopping goes into the inventory.",
+		"text": "“Put the shopping away” takes your basket, quantities included. The app only asks for a date for fresh products: three days, a week, two weeks or the one on the pack.",
+		"known": "<strong>A product you already have</strong> gets a new pack, with its own date.",
+		"first": "<strong>What expires first</strong> then moves to the top of the inventory, thanks to the <expiry>expiry date tracking</expiry>.",
+		"household": "<strong>Household products</strong> leave the list without going into the inventory, unless you tick them."
+	},
+	"assistant": {
+		"title": "Your AI assistant prepares the list.",
+		"text": "Connect Mon Garde-Manger to Claude or ChatGPT, then say what you want to cook this week. It looks at your recipes and your stock, and adds what is missing to your list."
+	},
+	"start": "Start with your next shop."
+}

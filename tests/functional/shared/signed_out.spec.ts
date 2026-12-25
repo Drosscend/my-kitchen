@@ -46,7 +46,7 @@ test.group('Signed out', (group) => {
 			.flat()
 			.flatMap(({ pattern, methods }) => methods.map((method) => ({ pattern, method })))
 			.filter(({ pattern, method }) => method !== 'HEAD' && !pattern.startsWith('/.well-known/'))
-			.filter(({ pattern, method }) => !publicRoutes.has(`${method} ${pattern}`));
+			.filter(({ pattern, method }) => !publicRoutes.has(`${method} ${pattern.replace('/:locale', '') || '/'}`));
 
 		const openRoutes = [];
 

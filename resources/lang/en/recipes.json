@@ -1,0 +1,41 @@
+{
+	"cook": "Cook",
+	"copy": "Copy the recipe",
+	"steps": "Steps",
+	"title": "Recipes",
+	"empty": "No recipes",
+	"create": "Create a recipe",
+	"search": "Search for a recipe or an ingredient",
+	"search_placeholder": "Search",
+	"no_match": "No recipe matches the search",
+	"step_done": "Step {number} done",
+	"timer": {
+		"reset": "Reset the timer",
+		"done": "Done!",
+		"pause": "Pause",
+		"resume": "Resume",
+		"start": "Start"
+	},
+	"new": "New recipe",
+	"create_short": "Create",
+	"delete": {
+		"title": "Delete the recipe?",
+		"description": "“{title}” leaves the library for good.",
+		"action": "Delete {title}"
+	},
+	"count": "{count, plural, one {# recipe} other {# recipes}}",
+	"serving_count": "{count, plural, one {# serving} other {# servings}}",
+	"added": "Added {since}",
+	"sort": {
+		"createdAt": "Newest",
+		"updatedAt": "Recently edited",
+		"title": "From A to Z",
+		"duration": "Quickest"
+	},
+	"text": {
+		"ingredients": "INGREDIENTS",
+		"steps": "STEPS",
+		"notes": "NOTES",
+		"titled_step": "{title}: {content}"
+	}
+}

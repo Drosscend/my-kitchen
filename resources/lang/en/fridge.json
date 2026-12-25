@@ -1,0 +1,38 @@
+{
+	"note_yogurt": "yoghurts: which one first?",
+	"note_mozzarella": "mozza opened <s>yesterday</s> two days ago?",
+	"note_cream": "cream opened <span>when</span> ??",
+	"note_strawberries": "strawberries <struck>Tue</struck> <struck>Wed</struck> still good?",
+	"note_spinach": "spinach before… Saturday?",
+	"note_aubergine": "aubergine bought Monday (?)",
+	"most_urgent": "↑ most urgent at the top",
+	"compare": "Compare the fridge without and with Mon Garde-Manger",
+	"without": "Without the app",
+	"with": "With Mon Garde-Manger",
+	"products": {
+		"strawberries": {
+			"name": "Strawberries",
+			"amount": "250 g"
+		},
+		"spinach": {
+			"name": "Spinach",
+			"amount": "250 g"
+		},
+		"cream": {
+			"name": "Crème fraîche",
+			"amount": "200 ml"
+		},
+		"aubergine": {
+			"name": "Aubergine",
+			"amount": "350 g"
+		},
+		"yogurts": {
+			"name": "Yoghurts",
+			"amount": "4 pots"
+		},
+		"mozzarella": {
+			"name": "Mozzarella",
+			"amount": "125 g"
+		}
+	}
+}

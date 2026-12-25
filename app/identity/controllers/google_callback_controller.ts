@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { refusalText } from '#app/shared/refusals';
 import { isGoogleSignInEnabled } from '#config/ally';
+import { localeOf } from '#core/domain/locale';
 import { LinkGoogleAccount } from '#identity/actions/link_google_account';
 import { SignInWithGoogle } from '#identity/actions/sign_in_with_google';
 import type { User } from '#identity/domain/user';
@@ -72,6 +73,8 @@ export default class GoogleCallbackController {
 			email: String(profile.email ?? ''),
 			isEmailVerified: profile.emailVerificationState === 'verified',
 			name: profile.original?.given_name ?? profile.name ?? null,
+			locale: localeOf(i18n.locale),
+			timeZone: session.pull('time_zone'),
 		});
 
 		if (!result.ok) {

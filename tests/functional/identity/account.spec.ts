@@ -56,20 +56,37 @@ test.group('Account', (group) => {
 		});
 	});
 
-	test('updates the display name', async ({ client, assert }) => {
+	test('updates the name, the language and the time zone', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 
-		const response = await client.post('/account/profile').loginAs(user).form({ name: '  Ada  ' });
+		const response = await client
+			.post('/account/profile')
+			.loginAs(user)
+			.form({ name: '  Ada  ', locale: 'en', timeZone: 'America/New_York' });
 
 		assertRedirectedTo(response, '/account');
+		response.assertFlashMessage('success', 'Profile saved');
 		const adaAccount = await storedUser('ada@example.com');
-		assert.equal(adaAccount?.name, 'Ada');
+		assert.containsSubset(adaAccount, { name: 'Ada', locale: 'en', time_zone: 'America/New_York' });
+	});
+
+	test('refuses a language the application does not speak', async ({ client, assert }) => {
+		const user = await createUser('ada@example.com');
+
+		await client.post('/account/profile').loginAs(user).form({ name: 'Ada', locale: 'tlh', timeZone: 'Europe/Paris' });
+
+		const adaAccount = await storedUser('ada@example.com');
+		assert.equal(adaAccount?.locale, 'fr');
 	});
 
 	test('keeps the first name when the new one is blank', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 
-		await client.post('/account/profile').loginAs(user).header('referer', '/account').form({ name: '   ' });
+		await client
+			.post('/account/profile')
+			.loginAs(user)
+			.header('referer', '/account')
+			.form({ name: '   ', locale: 'en', timeZone: 'Europe/Paris' });
 
 		const adaAccount = await storedUser('ada@example.com');
 		assert.equal(adaAccount?.name, 'Ada Lovelace');

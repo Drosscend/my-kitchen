@@ -1,6 +1,6 @@
+import i18nManager from '@adonisjs/i18n/services/main';
 import { BaseMail } from '@adonisjs/mail';
 import { appUrl } from '#config/app';
-import { kitchenTimeZone } from '#core/dates';
 import { capitalize } from '#core/text';
 import {
 	groupExpiryAlerts,
@@ -9,7 +9,7 @@ import {
 	type ExpiryAlertStatus,
 } from '#notifications/domain/expiry_alert';
 import { expiryDigestHeadline, expiryDigestSummary } from '#notifications/mails/expiry_digest_texts';
-import { markedText } from '#shared/mails/application_mail';
+import { markedText, type MailRecipient } from '#shared/mails/application_mail';
 import type { I18n } from '@adonisjs/i18n';
 
 const swatches = {
@@ -25,14 +25,13 @@ function relativeDay(i18n: I18n, daysLeft: number) {
 }
 
 function describe(i18n: I18n, alert: ExpiryAlert) {
-	const [, month, day] = alert.expiresOn.split('-');
 	const quantity = i18n.formatNumber(alert.quantity, { maximumFractionDigits: 2 });
 	const unit = i18n.t(`catalog.units.${alert.unit}`, { count: alert.quantity });
 
 	return {
 		name: alert.ingredientName,
 		detail: `${quantity} ${unit} · ${relativeDay(i18n, alert.daysLeft)}`,
-		stamp: `${i18n.t(`catalog.expiry_kinds.${alert.expiryKind}`)} ${day}/${month}`,
+		stamp: `${i18n.t(`catalog.expiry_kinds.${alert.expiryKind}`)} ${i18n.formatDate(alert.expiresOn, { day: '2-digit', month: '2-digit', timeZone: 'utc' })}`,
 	};
 }
 
@@ -46,15 +45,14 @@ function sectionsOf(i18n: I18n, alerts: ExpiryAlert[]) {
 
 export default class ExpiryDigestMail extends BaseMail {
 	constructor(
-		private readonly recipient: string,
+		private readonly recipient: MailRecipient,
 		private readonly digest: { households: HouseholdExpiryAlerts[]; inventoryPath: string; unsubscribeToken: string },
-		private readonly i18n: I18n,
 	) {
 		super();
 	}
 
 	prepare() {
-		const { i18n } = this;
+		const i18n = i18nManager.locale(this.recipient.locale);
 		const alerts = this.digest.households.flatMap((household) => household.alerts);
 
 		const households = this.digest.households.map((household) => ({
@@ -78,7 +76,7 @@ export default class ExpiryDigestMail extends BaseMail {
 			weekday: 'long',
 			day: 'numeric',
 			month: 'long',
-			timeZone: kitchenTimeZone,
+			timeZone: this.recipient.timeZone,
 		});
 
 		const title = markedText(i18n, 'emails.expiry_digest.title', {
@@ -89,7 +87,7 @@ export default class ExpiryDigestMail extends BaseMail {
 		const unsubscribeUrl = `${appUrl}/notifications/unsubscribe/${this.digest.unsubscribeToken}`;
 
 		this.message
-			.to(this.recipient)
+			.to(this.recipient.email)
 			.subject(subject)
 			.listUnsubscribe(unsubscribeUrl, { oneClick: true })
 			.htmlView('emails/expiry_digest', {

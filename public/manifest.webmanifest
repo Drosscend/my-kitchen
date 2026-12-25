@@ -1,8 +1,6 @@
 {
 	"name": "Mon Garde-Manger",
 	"short_name": "Garde-Manger",
-	"description": "Inventaire de cuisine, recettes et mode cuisine",
-	"lang": "fr",
 	"dir": "ltr",
 	"start_url": "/inventory",
 	"scope": "/",

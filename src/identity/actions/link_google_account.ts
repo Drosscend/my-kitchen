@@ -1,5 +1,4 @@
 import { inject } from '@adonisjs/core';
-import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
@@ -32,7 +31,6 @@ export class LinkGoogleAccount {
 	constructor(
 		private readonly users: UserRepository,
 		private readonly transactions: TransactionManager,
-		private readonly i18n: I18n,
 	) {}
 
 	async execute(actor: User, input: InferInput<typeof LinkGoogleAccount.validator>): Promise<LinkGoogleAccountResult> {
@@ -56,7 +54,7 @@ export class LinkGoogleAccount {
 		});
 
 		if (linked.ok) {
-			await mail.sendLater(new GoogleLinkMail(linked.value.email, 'linked', new Date(), this.i18n));
+			await mail.sendLater(new GoogleLinkMail(linked.value, 'linked', new Date()));
 			await AccountAlert.dispatch(linked.value, { type: 'google_linked' });
 		}
 
