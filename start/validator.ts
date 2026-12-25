@@ -1,4 +1,9 @@
+import app from '@adonisjs/core/services/app';
+import { I18n } from '@adonisjs/i18n';
+import i18nManager from '@adonisjs/i18n/services/main';
 import vine, { SimpleMessagesProvider } from '@vinejs/vine';
+
+app.container.bind(I18n, () => i18nManager.locale(i18nManager.defaultLocale));
 
 vine.messagesProvider = new SimpleMessagesProvider({
 	'required': 'Ce champ est obligatoire',

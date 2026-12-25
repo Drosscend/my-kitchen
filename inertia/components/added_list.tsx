@@ -3,7 +3,7 @@ import { CategoryMark } from '~/components/category_mark';
 import { ExpiryStamp } from '~/components/expiry_stamp';
 import { IngredientDialog } from '~/components/ingredient_dialog';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
-import { purchaseLabel } from '~/lib/purchase_label';
+import { useQuantityFormat } from '~/lib/quantities';
 
 export interface Addition {
 	ingredientId: string;
@@ -13,6 +13,7 @@ export interface Addition {
 }
 
 function AddedRow({ addition, ingredient, catalog }: { addition: Addition; ingredient: Ingredient; catalog: Catalog }) {
+	const format = useQuantityFormat();
 	const [isDialogOpen, setDialogOpen] = useState(false);
 	const batch = ingredient.batches.find(({ expiresOn }) => expiresOn === addition.expiresOn);
 
@@ -26,9 +27,7 @@ function AddedRow({ addition, ingredient, catalog }: { addition: Addition; ingre
 			>
 				<CategoryMark category={ingredient.category} className="size-6" />
 				<span className="min-w-0 flex-1 truncate text-base font-semibold">{ingredient.name}</span>
-				<span className="text-muted-foreground tabular-nums">
-					{purchaseLabel(addition.quantity, addition.unit, catalog)}
-				</span>
+				<span className="text-muted-foreground tabular-nums">{format.toBuy(addition.quantity, addition.unit)}</span>
 				{batch && <ExpiryStamp {...batch} />}
 			</button>
 			<IngredientDialog ingredient={ingredient} catalog={catalog} open={isDialogOpen} onOpenChange={setDialogOpen} />

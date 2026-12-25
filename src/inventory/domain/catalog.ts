@@ -3,7 +3,6 @@
  */
 export const INGREDIENT_CATEGORIES = {
 	vegetables: {
-		label: 'Légumes',
 		isPerishable: true,
 		defaultState: 'fresh',
 		perishableWarningDays: 2,
@@ -11,7 +10,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'use_by',
 	},
 	fruits: {
-		label: 'Fruits',
 		isPerishable: true,
 		defaultState: 'fresh',
 		perishableWarningDays: 2,
@@ -19,7 +17,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'use_by',
 	},
 	meat: {
-		label: 'Viandes',
 		isPerishable: true,
 		defaultState: 'fresh',
 		perishableWarningDays: 2,
@@ -27,7 +24,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'use_by',
 	},
 	fish: {
-		label: 'Poissons',
 		isPerishable: true,
 		defaultState: 'fresh',
 		perishableWarningDays: 1,
@@ -35,7 +31,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'use_by',
 	},
 	dairy: {
-		label: 'Produits laitiers et œufs',
 		isPerishable: true,
 		defaultState: 'fresh',
 		perishableWarningDays: 3,
@@ -43,7 +38,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'use_by',
 	},
 	bakery: {
-		label: 'Boulangerie',
 		isPerishable: true,
 		defaultState: 'fresh',
 		perishableWarningDays: 2,
@@ -51,7 +45,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'best_before',
 	},
 	meals: {
-		label: 'Plats cuisinés',
 		isPerishable: true,
 		defaultState: 'fresh',
 		perishableWarningDays: 2,
@@ -59,7 +52,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'use_by',
 	},
 	starches: {
-		label: 'Féculents',
 		isPerishable: false,
 		defaultState: 'dry',
 		perishableWarningDays: 2,
@@ -67,7 +59,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'best_before',
 	},
 	canned: {
-		label: 'Conserves',
 		isPerishable: false,
 		defaultState: 'dry',
 		perishableWarningDays: 3,
@@ -75,7 +66,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'best_before',
 	},
 	condiments: {
-		label: 'Sauces et condiments',
 		isPerishable: false,
 		defaultState: 'dry',
 		perishableWarningDays: 3,
@@ -83,7 +73,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'best_before',
 	},
 	spices: {
-		label: 'Épices',
 		isPerishable: false,
 		defaultState: 'dry',
 		perishableWarningDays: 2,
@@ -91,7 +80,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'best_before',
 	},
 	sweets: {
-		label: 'Produits sucrés',
 		isPerishable: false,
 		defaultState: 'dry',
 		perishableWarningDays: 3,
@@ -99,7 +87,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'best_before',
 	},
 	drinks: {
-		label: 'Boissons',
 		isPerishable: false,
 		defaultState: 'dry',
 		perishableWarningDays: 3,
@@ -107,7 +94,6 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'best_before',
 	},
 	other: {
-		label: 'Autres',
 		isPerishable: false,
 		defaultState: 'dry',
 		perishableWarningDays: 3,
@@ -116,38 +102,22 @@ export const INGREDIENT_CATEGORIES = {
 	},
 } as const;
 
-const INGREDIENT_UNITS = {
-	g: { label: 'g', plural: 'g' },
-	kg: { label: 'kg', plural: 'kg' },
-	mL: { label: 'mL', plural: 'mL' },
-	L: { label: 'L', plural: 'L' },
-	unit: { label: 'unité', plural: 'unités' },
-	piece: { label: 'pièce', plural: 'pièces' },
-	packet: { label: 'sachet', plural: 'sachets' },
-	box: { label: 'boîte', plural: 'boîtes' },
-} as const;
+export const INGREDIENT_UNIT_VALUES = ['g', 'kg', 'mL', 'L', 'unit', 'piece', 'packet', 'box'] as const;
 
-export const INGREDIENT_STATES = {
-	fresh: { label: 'Frais' },
-	frozen: { label: 'Congelé' },
-	dry: { label: 'Longue conservation' },
-} as const;
+export const INGREDIENT_STATE_VALUES = ['fresh', 'frozen', 'dry'] as const;
 
 /**
  * A use by date (DLC) is a safety limit, a best before date (DDM) only a quality one.
  */
-export const EXPIRY_KINDS = {
-	use_by: { label: 'DLC' },
-	best_before: { label: 'DDM' },
-} as const;
+export const EXPIRY_KIND_VALUES = ['use_by', 'best_before'] as const;
 
 export type IngredientCategory = keyof typeof INGREDIENT_CATEGORIES;
 
-export type IngredientUnit = keyof typeof INGREDIENT_UNITS;
+export type IngredientUnit = (typeof INGREDIENT_UNIT_VALUES)[number];
 
-export type IngredientState = keyof typeof INGREDIENT_STATES;
+export type IngredientState = (typeof INGREDIENT_STATE_VALUES)[number];
 
-export type ExpiryKind = keyof typeof EXPIRY_KINDS;
+export type ExpiryKind = (typeof EXPIRY_KIND_VALUES)[number];
 
 export function keysOf<TCatalog extends object>(catalog: TCatalog) {
 	// SAFETY: The catalogs are object literals, so their runtime keys are exactly their key type.
@@ -155,24 +125,21 @@ export function keysOf<TCatalog extends object>(catalog: TCatalog) {
 }
 
 export const INGREDIENT_CATEGORY_VALUES = keysOf(INGREDIENT_CATEGORIES);
-export const INGREDIENT_UNIT_VALUES = keysOf(INGREDIENT_UNITS);
-export const INGREDIENT_STATE_VALUES = keysOf(INGREDIENT_STATES);
-export const EXPIRY_KIND_VALUES = keysOf(EXPIRY_KINDS);
 
 function isIngredientCategory(value: string): value is IngredientCategory {
 	return Object.hasOwn(INGREDIENT_CATEGORIES, value);
 }
 
 function isIngredientUnit(value: string): value is IngredientUnit {
-	return Object.hasOwn(INGREDIENT_UNITS, value);
+	return INGREDIENT_UNIT_VALUES.some((unit) => unit === value);
 }
 
 function isIngredientState(value: string): value is IngredientState {
-	return Object.hasOwn(INGREDIENT_STATES, value);
+	return INGREDIENT_STATE_VALUES.some((state) => state === value);
 }
 
 export function isExpiryKind(value: string): value is ExpiryKind {
-	return Object.hasOwn(EXPIRY_KINDS, value);
+	return EXPIRY_KIND_VALUES.some((kind) => kind === value);
 }
 
 interface CatalogRecord {
@@ -213,10 +180,6 @@ export function defaultState(category: IngredientCategory): IngredientState {
 	return INGREDIENT_CATEGORIES[category].defaultState;
 }
 
-export function unitLabel(unit: IngredientUnit, quantity: number) {
-	return quantity > 1 ? INGREDIENT_UNITS[unit].plural : INGREDIENT_UNITS[unit].label;
-}
-
 const UNIT_SCALES = {
 	g: { measure: 'weight', scale: 1 },
 	kg: { measure: 'weight', scale: 1000 },
@@ -248,14 +211,10 @@ export function catalogOptions() {
 	return {
 		categories: INGREDIENT_CATEGORY_VALUES.map((value) => ({
 			value,
-			label: INGREDIENT_CATEGORIES[value].label,
 			defaultState: INGREDIENT_CATEGORIES[value].defaultState,
 		})),
-		units: INGREDIENT_UNIT_VALUES.map((value) => ({ value, ...INGREDIENT_UNITS[value] })),
-		states: INGREDIENT_STATE_VALUES.map((value) => ({
-			value,
-			label: INGREDIENT_STATES[value].label,
-		})),
-		expiryKinds: EXPIRY_KIND_VALUES.map((value) => ({ value, label: EXPIRY_KINDS[value].label })),
+		units: [...INGREDIENT_UNIT_VALUES],
+		states: [...INGREDIENT_STATE_VALUES],
+		expiryKinds: [...EXPIRY_KIND_VALUES],
 	};
 }

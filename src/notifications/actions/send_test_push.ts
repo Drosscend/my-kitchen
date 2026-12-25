@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
 import logger from '@adonisjs/core/services/logger';
+import { I18n } from '@adonisjs/i18n';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository';
@@ -27,6 +28,7 @@ export class SendTestPush {
 	constructor(
 		private readonly subscriptions: PushSubscriptionRepository,
 		private readonly sender: PushSender,
+		private readonly i18n: I18n,
 	) {}
 
 	async execute(
@@ -42,8 +44,8 @@ export class SendTestPush {
 
 		try {
 			const outcome = await this.sender.send(subscription, {
-				title: 'Notifications activées',
-				body: 'Cet appareil recevra les alertes de Mon Garde-Manger.',
+				title: this.i18n.t('push.test.title'),
+				body: this.i18n.t('push.test.body'),
 				url: '/account#notifications',
 			});
 

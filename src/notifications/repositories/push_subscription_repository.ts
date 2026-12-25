@@ -3,6 +3,15 @@ import { PushSubscriptionIdentifier } from '#notifications/domain/push_subscript
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
+interface SavedSubscription {
+	userId: UserIdentifier;
+	endpoint: string;
+	p256dh: string;
+	auth: string;
+	browser: string | null;
+	system: string | null;
+}
+
 @inject()
 export class PushSubscriptionRepository {
 	constructor(private readonly transactions: TransactionManager) {}
@@ -10,7 +19,7 @@ export class PushSubscriptionRepository {
 	/**
 	 * A browser keeps its endpoint across accounts: adding it again moves the device to the account that added it last.
 	 */
-	async save(subscription: { userId: UserIdentifier; endpoint: string; p256dh: string; auth: string; label: string }) {
+	async save(subscription: SavedSubscription) {
 		await this.transactions
 			.currentDatabase()
 			.insertInto('push_subscriptions')
@@ -20,14 +29,16 @@ export class PushSubscriptionRepository {
 				endpoint: subscription.endpoint,
 				p256dh: subscription.p256dh,
 				auth: subscription.auth,
-				label: subscription.label,
+				browser: subscription.browser,
+				system: subscription.system,
 			})
 			.onConflict((conflict) =>
 				conflict.column('endpoint').doUpdateSet({
 					user_id: subscription.userId.toString(),
 					p256dh: subscription.p256dh,
 					auth: subscription.auth,
-					label: subscription.label,
+					browser: subscription.browser,
+					system: subscription.system,
 					created_at: new Date(),
 				}),
 			)

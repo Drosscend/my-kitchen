@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import Provider from 'oidc-provider';
@@ -24,6 +25,7 @@ export class AuthorizeClient {
 		private readonly provider: Provider,
 		private readonly models: OAuthModelRepository,
 		private readonly transactions: TransactionManager,
+		private readonly i18n: I18n,
 	) {}
 
 	async execute(actor: User, input: InferInput<typeof AuthorizeClient.validator>) {
@@ -39,7 +41,7 @@ export class AuthorizeClient {
 			return id;
 		});
 
-		await mail.sendLater(new ConnectedApplicationMail(actor.email, clientName, new Date()));
+		await mail.sendLater(new ConnectedApplicationMail(actor.email, clientName, new Date(), this.i18n));
 		await AccountAlert.dispatch(actor, { type: 'application_connected', clientName });
 
 		return grantId;

@@ -8,6 +8,7 @@ import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { FieldError } from '~/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 export function ExpiryWarningSettings({
@@ -19,6 +20,7 @@ export function ExpiryWarningSettings({
 }) {
 	const household = useHousehold();
 	const router = useRouter();
+	const t = useTranslate();
 	const [isOpen, setOpen] = useState(false);
 
 	const customizedCount = warnings.filter(
@@ -76,7 +78,7 @@ export function ExpiryWarningSettings({
 													className="grid min-h-12 break-inside-avoid grid-cols-(--warning-columns) items-center gap-3 border-t border-dashed"
 												>
 													<input type="hidden" name={`warnings[${index}][category]`} value={warning.category} />
-													<span className="text-sm font-medium">{warning.categoryLabel}</span>
+													<span className="text-sm font-medium">{t(`catalog.categories.${warning.category}`)}</span>
 													<InputGroup
 														data-custom={warning.custom.perishable === null ? undefined : ''}
 														className="data-custom:bg-note-soon"
@@ -89,7 +91,7 @@ export function ExpiryWarningSettings({
 															name={`warnings[${index}][perishable]`}
 															defaultValue={warning.custom.perishable?.toString() ?? ''}
 															placeholder={String(warning.defaults.perishable)}
-															aria-label={`${warning.categoryLabel}, se gâte vite, jours avant la date`}
+															aria-label={`${t(`catalog.categories.${warning.category}`)}, se gâte vite, jours avant la date`}
 															aria-invalid={Boolean(perishableError)}
 															aria-describedby={perishableError ? 'expiry-warnings-error' : undefined}
 															className="text-right tabular-nums"
@@ -108,7 +110,7 @@ export function ExpiryWarningSettings({
 															name={`warnings[${index}][shelfStable]`}
 															defaultValue={warning.custom.shelfStable?.toString() ?? ''}
 															placeholder={String(warning.defaults.shelfStable)}
-															aria-label={`${warning.categoryLabel}, se garde, jours avant la date`}
+															aria-label={`${t(`catalog.categories.${warning.category}`)}, se garde, jours avant la date`}
 															aria-invalid={Boolean(shelfStableError)}
 															aria-describedby={shelfStableError ? 'expiry-warnings-error' : undefined}
 															className="text-right tabular-nums"

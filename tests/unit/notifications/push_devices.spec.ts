@@ -8,7 +8,7 @@ import { NotifyDevices } from '#notifications/actions/notify_devices';
 import { RemovePushDevice } from '#notifications/actions/remove_push_device';
 import { SendTestPush } from '#notifications/actions/send_test_push';
 import { UpdateNotificationSettings } from '#notifications/actions/update_notification_settings';
-import { deviceLabel } from '#notifications/domain/device_label';
+import { deviceOf } from '#notifications/domain/device';
 import { PushSender } from '#notifications/services/push_sender';
 import { db } from '#shared/services/db';
 import { addPushDevice, CHROME_ON_WINDOWS, fakePushSender, restorePushSender } from '#tests/helpers/push';
@@ -17,7 +17,11 @@ import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
 
 function storedDevices() {
-	return db.selectFrom('push_subscriptions').select(['user_id', 'endpoint', 'label']).orderBy('endpoint').execute();
+	return db
+		.selectFrom('push_subscriptions')
+		.select(['user_id', 'endpoint', 'browser', 'system'])
+		.orderBy('endpoint')
+		.execute();
 }
 
 async function notify(user: User, alert: 'expiry' | 'security') {
@@ -38,20 +42,20 @@ test.group('Push devices', (group) => {
 	});
 
 	test('names a device from its user agent', ({ assert }) => {
-		assert.equal(deviceLabel(CHROME_ON_WINDOWS), 'Chrome sur Windows');
-		assert.equal(
-			deviceLabel(
+		assert.deepEqual(deviceOf(CHROME_ON_WINDOWS), { browser: 'Chrome', system: 'Windows' });
+		assert.deepEqual(
+			deviceOf(
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
 			),
-			'Safari sur iPhone',
+			{ browser: 'Safari', system: 'iPhone' },
 		);
-		assert.equal(
-			deviceLabel(
+		assert.deepEqual(
+			deviceOf(
 				'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0',
 			),
-			'Edge sur Windows',
+			{ browser: 'Edge', system: 'Windows' },
 		);
-		assert.equal(deviceLabel(''), 'Navigateur');
+		assert.deepEqual(deviceOf(''), { browser: null, system: null });
 	});
 
 	test('moves a browser to the account that adds it last', async ({ assert }) => {
@@ -63,7 +67,7 @@ test.group('Push devices', (group) => {
 
 		const devices = await storedDevices();
 		assert.deepEqual(devices, [
-			{ user_id: grace.id, endpoint: 'https://push.example/one', label: 'Chrome sur Windows' },
+			{ user_id: grace.id, endpoint: 'https://push.example/one', browser: 'Chrome', system: 'Windows' },
 		]);
 	});
 

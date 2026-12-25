@@ -1,8 +1,9 @@
 import { inject } from '@adonisjs/core';
+import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
-import { DEPARTURE_REASONS, type DepartureReason } from '#identity/domain/departure_reason';
+import { DEPARTURE_REASONS } from '#identity/domain/departure_reason';
 import { EmailAddress } from '#identity/domain/email_address';
 import { verifyPassword, type InvalidCredentialsError } from '#identity/domain/password';
 import { AccountDeleted } from '#identity/events/account_deleted';
@@ -29,14 +30,14 @@ export class DeleteAccount {
 	static readonly validator = vine.create({
 		password: vine.string().optional(),
 		email: vine.string().optional(),
-		// SAFETY: DEPARTURE_REASONS is an object literal, so its runtime keys are exactly its key type.
-		reason: vine.enum(Object.keys(DEPARTURE_REASONS) as DepartureReason[]).optional(),
+		reason: vine.enum(DEPARTURE_REASONS).optional(),
 		comment: vine.string().trim().maxLength(1000).optional(),
 	});
 
 	constructor(
 		private readonly users: UserRepository,
 		private readonly transactions: TransactionManager,
+		private readonly i18n: I18n,
 	) {}
 
 	async execute(
@@ -72,7 +73,7 @@ export class DeleteAccount {
 		const { reason, comment } = validated;
 
 		if (createdAt && reason) {
-			await mail.sendLater(new DepartureMail({ reason, comment, createdAt, deletedAt: new Date() }));
+			await mail.sendLater(new DepartureMail({ reason, comment, createdAt, deletedAt: new Date() }, this.i18n));
 		}
 
 		return ok(undefined);

@@ -32,6 +32,10 @@ An operation announces what a capability above its own reacts to with an event d
 
 `mail.sendLater` stores the mail in the queue, where the worker of the web process sends it ([ADR 0017](../adr/0017-queue-the-mails-in-postgres.md)).
 
+## Texts
+
+`resources/lang/fr` holds the texts `src` needs: the mails, the pushes, the default names, and a message for each name of the domain a person reads. `InertiaMiddleware` shares them with the pages, except those only the server writes. The texts of a page are still in its components, those of a refusal in `error_messages.ts` and those of the MCP tools in `app/mcp`.
+
 ## Database
 
 `TransactionManager` keeps the open transaction in an `AsyncLocalStorage`, so repositories and Queries join it without receiving it. In the web process, a statement waits at most 20 seconds for a lock and PostgreSQL ends a transaction left idle for 5 minutes. Ace commands, the migrations among them, have neither limit.

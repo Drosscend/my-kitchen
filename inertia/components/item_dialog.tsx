@@ -8,8 +8,10 @@ import { categoryIcon } from '~/components/option_icons';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { type Catalog } from '~/lib/catalog';
-import { stockLabel } from '~/lib/purchase_label';
+import { useCatalogOptions } from '~/lib/catalog_options';
+import { useQuantityFormat } from '~/lib/quantities';
 import { type ShoppingItem } from '~/lib/shopping_types';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 interface ItemDialogProps {
@@ -26,6 +28,10 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 	const [category, setCategory] = useState<string>(item.category);
 	const isLinked = item.ingredientId !== null;
 
+	const options = useCatalogOptions(catalog);
+	const format = useQuantityFormat();
+	const t = useTranslate();
+
 	return (
 		<Form
 			route="shopping.update"
@@ -38,9 +44,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 				<>
 					<div className="grid grid-cols-2 gap-4">
 						<TextField
-							label={
-								isLinked ? `Quantité, en ${catalog.units.find(({ value }) => value === item.unit)?.plural}` : 'Quantité'
-							}
+							label={isLinked ? `Quantité, en ${t(`catalog.units.${item.unit}`, { count: 2 })}` : 'Quantité'}
 							error={errors.quantity}
 							className={isLinked ? 'col-span-2' : undefined}
 							name="quantity"
@@ -54,12 +58,12 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 						{!isLinked && (
 							<>
 								<FormField label="Unité" error={errors.unit}>
-									<CatalogSelect name="unit" options={catalog.units} value={unit} onValueChange={setUnit} />
+									<CatalogSelect name="unit" options={options.units} value={unit} onValueChange={setUnit} />
 								</FormField>
 								<FormField label="Catégorie" error={errors.category} className="col-span-2">
 									<CatalogSelect
 										name="category"
-										options={catalog.categories}
+										options={options.categories}
 										value={category}
 										icon={categoryIcon}
 										onValueChange={setCategory}
@@ -68,9 +72,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 							</>
 						)}
 						{item.stock && (
-							<p className="col-span-2 text-muted-foreground">
-								Il t'en reste {stockLabel(item.stock, item.unit, catalog)}.
-							</p>
+							<p className="col-span-2 text-muted-foreground">Il t'en reste {format.inStock(item.stock, item.unit)}.</p>
 						)}
 					</div>
 					<div className="flex justify-between gap-2">

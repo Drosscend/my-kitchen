@@ -12,7 +12,8 @@ import { Button } from '~/components/ui/button';
 import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { defaultState, type Catalog } from '~/lib/catalog';
-import { purchaseLabel } from '~/lib/purchase_label';
+import { useCatalogOptions } from '~/lib/catalog_options';
+import { useQuantityFormat } from '~/lib/quantities';
 import { type ShoppingItem } from '~/lib/shopping_types';
 import { useHousehold } from '~/lib/use_household';
 
@@ -53,6 +54,8 @@ function PurchaseRow({
 }: PurchaseRowProps) {
 	const { item, kept, quantity, unit, category, expiresOn } = purchase;
 	const { today } = usePage().props;
+	const options = useCatalogOptions(catalog);
+	const format = useQuantityFormat();
 	const [isEditing, setEditing] = useState(false);
 	const quantityErrorId = useId();
 
@@ -93,7 +96,7 @@ function PurchaseRow({
 							onClick={() => setEditing(!isEditing)}
 							className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
 						>
-							{purchaseLabel(Number(quantity), unit, catalog)}
+							{format.toBuy(Number(quantity), unit)}
 						</Button>
 					</>
 				)}
@@ -116,13 +119,13 @@ function PurchaseRow({
 						<>
 							<CatalogSelect
 								ariaLabel="Unité"
-								options={catalog.units}
+								options={options.units}
 								value={unit}
 								onValueChange={(value) => onChange({ unit: value })}
 							/>
 							<CatalogSelect
 								ariaLabel="Catégorie"
-								options={catalog.categories}
+								options={options.categories}
 								value={category}
 								icon={categoryIcon}
 								onValueChange={(value) => onChange({ category: value })}

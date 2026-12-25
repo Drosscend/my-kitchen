@@ -1,18 +1,14 @@
-@email.layout({ title: subject, preheader, logoUrl })
+@email.layout({ title: subject, preheader, logoUrl, locale })
   @slot('footer')
-    Tu reçois ce mail car les alertes de péremption sont activées.<br />
-    <a href="{{ unsubscribeUrl }}" style="color: #2a4290">Se désabonner</a>
+    {{ texts.reason }}<br />
+    <a href="{{ unsubscribeUrl }}" style="color: #2a4290">{{ texts.unsubscribe }}</a>
   @end
   <p
     style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b6155"
   >
     {{ date }}
   </p>
-  <h1
-    style="margin: 0 0 20px; font-size: 27px; line-height: 1.15; font-weight: 800; font-stretch: 80%; letter-spacing: -0.01em"
-  >
-    Ce matin dans ton <span style="background-color: #fbecb8; background-image: linear-gradient(#fffefb 40%, #f6d877 40%); padding: 0 2px">garde-manger</span>
-  </h1>
+  @!email.title({ parts: title, spacing: '20px' })
   @each(household in households)
     @if(isNamed)
       <h2
@@ -62,9 +58,9 @@
     @end
   @end
   @email.button({ href: inventoryUrl })
-    Ouvrir mon garde-manger
+    {{ texts.action }}
   @end
   <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6b6155">
-    Seuls les lots qui ont changé de statut depuis le dernier point apparaissent ici.
+    {{ texts.note }}
   </p>
 @end

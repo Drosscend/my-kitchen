@@ -1,37 +1,26 @@
-import { BaseMail } from '@adonisjs/mail';
-import { appUrl } from '#config/app';
+import { ApplicationMail, markedText, type MailContent } from '#shared/mails/application_mail';
+import type { I18n } from '@adonisjs/i18n';
 
-export default class PasswordResetMail extends BaseMail {
+export default class PasswordResetMail extends ApplicationMail {
 	constructor(
-		private readonly recipient: string,
-		private readonly name: string,
+		recipient: string,
 		private readonly url: string,
+		i18n: I18n,
 	) {
-		super();
+		super(recipient, i18n);
 	}
 
-	prepare() {
-		const subject = 'Réinitialise ton mot de passe';
+	protected content(): MailContent {
+		const { i18n } = this;
 
-		this.message
-			.to(this.recipient)
-			.subject(subject)
-			.htmlView('emails/password_reset', {
-				subject,
-				preheader: 'Le lien est valable 1 heure.',
-				logoUrl: `${appUrl}/email-logo.png`,
-				url: this.url,
-			})
-			.text(
-				[
-					`Bonjour ${this.name},`,
-					'',
-					'Pour choisir un nouveau mot de passe sur Mon Garde-Manger, ouvre ce lien :',
-					this.url,
-					'',
-					'Le lien est valable 1 heure et ne sert qu’une fois.',
-					"Si tu n'es pas à l'origine de cette demande, ignore ce message : ton mot de passe actuel reste valable.",
-				].join('\n'),
-			);
+		return {
+			subject: i18n.t('emails.password_reset.subject'),
+			preheader: i18n.t('emails.password_reset.preheader'),
+			title: markedText(i18n, 'emails.password_reset.title', { highlight: i18n.t('emails.password_reset.highlight') }),
+			lead: markedText(i18n, 'emails.password_reset.lead'),
+			action: { label: i18n.t('emails.password_reset.action'), url: this.url },
+			note: i18n.t('emails.password_reset.note'),
+			showsLink: true,
+		};
 	}
 }

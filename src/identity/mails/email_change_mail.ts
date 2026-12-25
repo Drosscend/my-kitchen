@@ -1,40 +1,30 @@
-import { BaseMail } from '@adonisjs/mail';
-import { appUrl } from '#config/app';
+import { ApplicationMail, markedText, type MailContent } from '#shared/mails/application_mail';
+import type { I18n } from '@adonisjs/i18n';
 
-export default class EmailChangeMail extends BaseMail {
+export default class EmailChangeMail extends ApplicationMail {
 	constructor(
-		private readonly recipient: string,
-		private readonly name: string,
+		recipient: string,
 		private readonly url: string,
 		private readonly currentEmail: string,
+		i18n: I18n,
 	) {
-		super();
+		super(recipient, i18n);
 	}
 
-	prepare() {
-		const subject = 'Confirme ta nouvelle adresse e-mail';
+	protected content(): MailContent {
+		const { i18n } = this;
 
-		this.message
-			.to(this.recipient)
-			.subject(subject)
-			.htmlView('emails/email_change', {
-				subject,
-				preheader: "Elle remplacera l'actuelle après confirmation.",
-				logoUrl: `${appUrl}/email-logo.png`,
-				email: this.recipient,
+		return {
+			subject: i18n.t('emails.email_change.subject'),
+			preheader: i18n.t('emails.email_change.preheader'),
+			title: markedText(i18n, 'emails.email_change.title', { highlight: i18n.t('emails.email_change.highlight') }),
+			lead: markedText(i18n, 'emails.email_change.lead', {
+				newEmail: this.recipient,
 				currentEmail: this.currentEmail,
-				url: this.url,
-			})
-			.text(
-				[
-					`Bonjour ${this.name},`,
-					'',
-					`Tu as demandé à utiliser ${this.recipient} pour ton compte Mon Garde-Manger. Elle remplacera ${this.currentEmail} dès que tu l'auras confirmée :`,
-					this.url,
-					'',
-					'Le lien est valable 24 heures.',
-					"Si tu n'es pas à l'origine de cette demande, ignore ce message : ton adresse actuelle ne change pas.",
-				].join('\n'),
-			);
+			}),
+			action: { label: i18n.t('emails.email_change.action'), url: this.url },
+			note: i18n.t('emails.email_change.note'),
+			showsLink: true,
+		};
 	}
 }

@@ -1,7 +1,6 @@
 import { Form, useRouter } from '@adonisjs/inertia/react';
 import { PlusIcon, ShoppingBasketIcon, Trash2Icon } from 'lucide-react';
 import { type KeyboardEvent, useId, useState } from 'react';
-import { formatAmount } from '#core/text';
 import { CatalogSelect } from '~/components/catalog_select';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
@@ -13,6 +12,9 @@ import { DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog'
 import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { type Batch, type Catalog, type Ingredient } from '~/lib/catalog';
+import { useCatalogOptions } from '~/lib/catalog_options';
+import { useQuantityFormat } from '~/lib/quantities';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useIngredientActions, VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
 
@@ -28,7 +30,9 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 	const [errors, setErrors] = useState<Record<string, string>>({});
 	const errorId = useId();
 	const routeParams = { household: household.id, id: ingredient.id, batchId: batch.id };
-	const unit = catalog.units.find(({ value }) => value === ingredient.unit);
+	const options = useCatalogOptions(catalog);
+	const format = useQuantityFormat();
+	const t = useTranslate();
 
 	function update(changes: { quantity?: number; expiresOn?: string | null; expiryKind?: string }) {
 		router.visit(
@@ -44,7 +48,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 					type="number"
 					min={0}
 					step="any"
-					aria-label={`Quantité du lot, en ${ingredient.unitLabel}`}
+					aria-label={`Quantité du lot, en ${t(`catalog.units.${ingredient.unit}`, { count: ingredient.quantity })}`}
 					defaultValue={String(batch.quantity)}
 					onKeyDown={commitOnEnter}
 					aria-invalid={Boolean(errors.quantity)}
@@ -81,7 +85,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 				/>
 				{batch.expiryKind ? (
 					<CatalogSelect
-						options={catalog.expiryKinds}
+						options={options.expiryKinds}
 						value={batch.expiryKind}
 						ariaLabel="Type de date"
 						onValueChange={(expiryKind) => expiryKind !== batch.expiryKind && update({ expiryKind })}
@@ -91,7 +95,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 				)}
 				<ConfirmDeleteDialog
 					title="Supprimer ce lot ?"
-					description={`Ce lot de ${formatAmount(batch.quantity)} ${batch.quantity > 1 ? unit?.plural : unit?.label} disparaît définitivement du garde-manger.`}
+					description={`Ce lot de ${format.withUnit(batch.quantity, ingredient.unit)} disparaît définitivement du garde-manger.`}
 					onConfirm={() => router.visit({ route: 'inventory.batches.destroy', routeParams }, VISIT_OPTIONS)}
 					trigger={
 						<Button variant="ghost" size="icon" aria-label="Supprimer le lot">
@@ -110,6 +114,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 
 function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
 	const household = useHousehold();
+	const options = useCatalogOptions(catalog);
 	const [chosenKind, setChosenKind] = useState<string | null>(null);
 	const errorId = useId();
 
@@ -149,7 +154,7 @@ function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog
 					<FormField label="Type">
 						<CatalogSelect
 							name="expiryKind"
-							options={catalog.expiryKinds}
+							options={options.expiryKinds}
 							value={chosenKind ?? ingredient.defaultExpiryKind}
 							onValueChange={setChosenKind}
 						/>
@@ -189,6 +194,8 @@ interface IngredientDialogProps {
 
 export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: IngredientDialogProps) {
 	const { errors, update, updateField, addToShoppingList, destroy } = useIngredientActions(ingredient);
+	const options = useCatalogOptions(catalog);
+	const t = useTranslate();
 
 	return (
 		<DialogSheet open={open} onOpenChange={onOpenChange}>
@@ -218,14 +225,14 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 					/>
 					<FormField label="Unité">
 						<CatalogSelect
-							options={catalog.units}
+							options={options.units}
 							value={ingredient.unit}
 							onValueChange={(unit) => updateField('unit', unit)}
 						/>
 					</FormField>
 					<FormField label="État">
 						<CatalogSelect
-							options={catalog.states}
+							options={options.states}
 							value={ingredient.state}
 							icon={stateIcon}
 							onValueChange={(state) => updateField('state', state)}
@@ -233,14 +240,14 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 					</FormField>
 					<FormField label="Catégorie" className="col-span-2">
 						<CatalogSelect
-							options={catalog.categories}
+							options={options.categories}
 							value={ingredient.category}
 							icon={categoryIcon}
 							onValueChange={(category) => updateField('category', category)}
 						/>
 					</FormField>
 					<TextField
-						label={`Seuil de stock bas, en ${ingredient.unitLabel}`}
+						label={`Seuil de stock bas, en ${t(`catalog.units.${ingredient.unit}`, { count: ingredient.quantity })}`}
 						error={errors.lowStockThreshold}
 						className="col-span-2"
 						key={ingredient.lowStockThreshold}

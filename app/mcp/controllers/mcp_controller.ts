@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { I18n } from '@adonisjs/i18n';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { McpToolbox } from '#app/mcp/toolbox';
@@ -13,7 +14,10 @@ import type { HttpContext } from '@adonisjs/core/http';
 
 @inject()
 export default class McpController {
-	constructor(private readonly memberHouseholds: MemberHouseholdsQuery) {}
+	constructor(
+		private readonly memberHouseholds: MemberHouseholdsQuery,
+		private readonly i18n: I18n,
+	) {}
 
 	/**
 	 * The SDK adapter writes the response on the Node objects itself, so the controller returns nothing.
@@ -45,7 +49,7 @@ export default class McpController {
 					},
 				);
 
-				const toolbox = new McpToolbox(server, ctx, households);
+				const toolbox = new McpToolbox(server, ctx, households, this.i18n);
 
 				registerHouseholdTools(toolbox);
 				await registerInventoryTools(toolbox);

@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
@@ -28,6 +29,7 @@ export class VerifyEmail {
 		private readonly tokens: EmailVerificationTokenRepository,
 		private readonly resetTokens: PasswordResetTokenRepository,
 		private readonly transactions: TransactionManager,
+		private readonly i18n: I18n,
 	) {}
 
 	async execute(
@@ -78,7 +80,7 @@ export class VerifyEmail {
 		const { user, previousEmail } = outcome.value;
 
 		if (previousEmail !== user.email) {
-			await mail.sendLater(new EmailChangedMail(previousEmail, user.email, new Date()));
+			await mail.sendLater(new EmailChangedMail(previousEmail, user.email, new Date(), this.i18n));
 			await AccountAlert.dispatch(user, { type: 'email_changed' });
 		}
 

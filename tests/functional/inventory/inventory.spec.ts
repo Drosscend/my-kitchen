@@ -169,8 +169,8 @@ test.group('Inventory', (group) => {
 		page.assertInertiaComponent('inventory/index');
 		page.assertInertiaPropsContains({
 			ingredients: [
-				{ name: 'Boulettes', unitLabel: 'pièces', isLowStock: false, isPerishable: false },
-				{ name: 'Tomates cerises', unitLabel: 'g', isLowStock: false, isPerishable: true },
+				{ name: 'Boulettes', unit: 'piece', isLowStock: false, isPerishable: false },
+				{ name: 'Tomates cerises', unit: 'g', isLowStock: false, isPerishable: true },
 			],
 		});
 	});
@@ -219,8 +219,6 @@ test.group('Inventory', (group) => {
 			ingredients: [
 				{
 					name: 'Thon au naturel',
-					unitLabel: 'boîtes',
-					stateLabel: 'Longue conservation',
 					isPerishable: false,
 					expiryStatus: 'ok',
 				},

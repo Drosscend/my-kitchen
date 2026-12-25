@@ -1,14 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import vine from '@vinejs/vine';
 import { operationInput, toolSchema, type McpToolbox } from '#app/mcp/toolbox';
-import {
-	categoryHelp,
-	expiresOnHint,
-	expiryKindHint,
-	ingredientOutput,
-	stateHint,
-	toOutput,
-} from '#app/mcp/tools/inventory_tools';
+import { expiresOnHint, expiryKindHint, ingredientOutput, stateHint, toOutput } from '#app/mcp/tools/inventory_tools';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items';
 import { StorePurchases } from '#inventory/actions/store_purchases';
@@ -77,7 +70,10 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 				}
 
 				return toolbox.result({
-					items: items.map((item) => ({ ...toItemOutput(item), aisle: item.aisleLabel })),
+					items: items.map((item) => ({
+						...toItemOutput(item),
+						aisle: toolbox.i18n.t(`catalog.aisles.${item.aisle}`),
+					})),
 				});
 			}),
 		),
@@ -87,7 +83,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		'add_shopping_items',
 		{
 			title: 'Ajouter aux courses',
-			description: `Ajoute des articles à la liste de courses. Un nom connu du garde-manger prend son unité et sa catégorie ; sans amount, ou si son unité ne se convertit pas, il prend la quantité habituelle, celle du dernier achat si elle est connue. Un article déjà dans la liste n'est pas ajouté en double : il garde sa quantité et ressort du panier s'il y était. Pour une recette, comparer d'abord avec list_ingredients et n'ajouter que ce qui manque. Catégories : ${categoryHelp}.`,
+			description: `Ajoute des articles à la liste de courses. Un nom connu du garde-manger prend son unité et sa catégorie ; sans amount, ou si son unité ne se convertit pas, il prend la quantité habituelle, celle du dernier achat si elle est connue. Un article déjà dans la liste n'est pas ajouté en double : il garde sa quantité et ressort du panier s'il y était. Pour une recette, comparer d'abord avec list_ingredients et n'ajouter que ce qui manque. Catégories : ${toolbox.categoryHelp}.`,
 			inputSchema: operationInput(AddShoppingItems.validator, {
 				'items': { minItems: 1 },
 				'items.amount': { description: 'Quantité à acheter, pas celle de la recette quand elle est plus petite' },

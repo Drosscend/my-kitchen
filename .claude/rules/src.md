@@ -15,7 +15,8 @@ Every operation you add or change takes the form of [ADR 0018](../../docs/adr/00
 - An Action changes state. It is named as an imperative (`RenameHousehold`) and has one method, `execute(actor, input)`, where the input is `InferInput<typeof RenameHousehold.validator>` and the result an explicit `Result` type.
 - It builds Value Objects from its validated input and loads whole aggregates before asking them to decide.
 - Only Actions and services open a transaction, with `TransactionManager.run`; nested work joins it.
-- It knows nothing of HTTP. The text of a mail lives in its class of `mails`.
+- It knows nothing of HTTP, and `src` writes no text a person reads: a mail, a push or a default name takes its messages from the `I18n` injected with `@inject()`, in `resources/lang`. A name of the domain, such as a category or a departure reason, has no label: its reader translates it.
+- A mail extends `ApplicationMail` and only gives its `content`. The queue renders its views later, out of JSON: hand them texts, never an object with methods such as `I18n`.
 - It sends its mails with `mail.sendLater`, after its transaction.
 - It may call another Action that is an operation on its own. Shared implementation details go in a private method or in `src/<capability>/services`.
 - An Ace command that changes the data of the application calls an Action, as `create:user` calls `RegisterUser`. `db:seed`, a development tool, also writes directly.

@@ -19,6 +19,8 @@ paths:
 - Recipe steps and notes are edited with TipTap.
 - React Compiler is on: no `useMemo`, `useCallback` or `memo`.
 
+- A name of the domain, such as a unit or a category, is written with `useTranslate`, from `resources/lang`; a quantity with its unit with `useQuantityFormat`.
+
 ## Styles
 
 - The theme lives in `inertia/css/app.css`, light only: no `dark:` class. Use its colours and its utilities, such as `magnet`, `highlight`, `paper-stack`, `ruled` and `page-width`.

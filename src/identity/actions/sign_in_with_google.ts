@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
@@ -44,6 +45,7 @@ export class SignInWithGoogle {
 	constructor(
 		private readonly users: UserRepository,
 		private readonly transactions: TransactionManager,
+		private readonly i18n: I18n,
 	) {}
 
 	async execute(input: InferInput<typeof SignInWithGoogle.validator>): Promise<SignInWithGoogleResult> {
@@ -108,7 +110,7 @@ export class SignInWithGoogle {
 		});
 
 		if (signedIn.ok && signedIn.value.isNewLink) {
-			await mail.sendLater(new GoogleLinkMail(signedIn.value.user.email, 'linked', new Date()));
+			await mail.sendLater(new GoogleLinkMail(signedIn.value.user.email, 'linked', new Date(), this.i18n));
 			await AccountAlert.dispatch(signedIn.value.user, { type: 'google_linked' });
 		}
 

@@ -9,7 +9,6 @@ import { UpdateIngredient } from '#inventory/actions/update_ingredient';
 import { UpdateIngredientBatch } from '#inventory/actions/update_ingredient_batch';
 import {
 	EXPIRY_KIND_VALUES,
-	INGREDIENT_CATEGORIES,
 	INGREDIENT_CATEGORY_VALUES,
 	INGREDIENT_STATE_VALUES,
 	INGREDIENT_UNIT_VALUES,
@@ -94,10 +93,6 @@ export function toOutput(ingredient: Ingredient) {
 	};
 }
 
-export const categoryHelp = INGREDIENT_CATEGORY_VALUES.map(
-	(value) => `${value} (${INGREDIENT_CATEGORIES[value].label})`,
-).join(', ');
-
 export async function registerInventoryTools(toolbox: McpToolbox) {
 	const [
 		inventory,
@@ -123,7 +118,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'list_ingredients',
 		{
 			title: 'Lister le garde-manger',
-			description: `Liste les ingrédients du garde-manger avec leur quantité, leur état (frais, congelé ou longue conservation), les alertes de stock bas et leurs lots, dans l'ordre de consommation. expiryStatus, expiresOn et daysLeft résument le lot le plus urgent. Catégories : ${categoryHelp}.`,
+			description: `Liste les ingrédients du garde-manger avec leur quantité, leur état (frais, congelé ou longue conservation), les alertes de stock bas et leurs lots, dans l'ordre de consommation. expiryStatus, expiresOn et daysLeft résument le lot le plus urgent. Catégories : ${toolbox.categoryHelp}.`,
 			inputSchema: operationInput(InventoryQuery.validator, {
 				search: { description: 'Filtre sur le nom, insensible à la casse et aux accents' },
 				state: stateHint,
@@ -177,7 +172,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'add_ingredient',
 		{
 			title: 'Ajouter un ingrédient',
-			description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité, dans son lot de même date ou dans un nouveau ; si les unités ne se convertissent pas, un autre ingrédient est créé. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type habituel du produit. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.`,
+			description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité, dans son lot de même date ou dans un nouveau ; si les unités ne se convertissent pas, un autre ingrédient est créé. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${toolbox.categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type habituel du produit. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.`,
 			inputSchema: operationInput(AddIngredient.validator, {
 				quantity: { exclusiveMinimum: 0 },
 				state: stateHint,

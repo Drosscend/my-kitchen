@@ -1,0 +1,42 @@
+@email.layout({ title: subject, preheader, logoUrl, locale })
+  @slot('footer')
+    {{ footer }}
+  @end
+  @!email.title({ parts: title })
+  @if(lead)
+    <p style="margin: 0">
+      {{{ lead.map(({ text, isMarked }) => isMarked ? `<strong>${html.escape(text)}</strong>` : html.escape(text)).join('') }}}
+    </p>
+  @end
+  @if(facts)
+    @!email.facts({ rows: facts })
+  @end
+  @if(comment)
+    <p style="margin: 0; white-space: pre-line">{{ comment }}</p>
+  @end
+  @if(advice)
+    @email.alert({ title: adviceTitle })
+      {{ advice }}
+    @end
+  @end
+  @if(action)
+    @email.button({ href: action.url })
+      {{ action.label }}
+    @end
+  @end
+  @if(note)
+    <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6b6155">
+      {{ note }}
+    </p>
+  @end
+  @if(showsLink)
+    @!email.fallback({ text: linkNotice, href: action.url })
+  @end
+  @if(signature)
+    <p
+      style="margin: 20px 0 0; font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive; font-size: 24px; font-weight: 600; line-height: 1; color: #2a4290"
+    >
+      {{ signature }}
+    </p>
+  @end
+@end

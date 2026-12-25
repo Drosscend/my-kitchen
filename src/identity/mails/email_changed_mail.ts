@@ -1,37 +1,31 @@
-import { BaseMail } from '@adonisjs/mail';
-import { appUrl } from '#config/app';
-import { formatSecurityMailDate } from '#identity/mails/security_mail_date';
+import { ApplicationMail, formatMailDate, markedText, type MailContent } from '#shared/mails/application_mail';
+import type { I18n } from '@adonisjs/i18n';
 
-export default class EmailChangedMail extends BaseMail {
+export default class EmailChangedMail extends ApplicationMail {
 	constructor(
-		private readonly recipient: string,
+		recipient: string,
 		private readonly newEmail: string,
 		private readonly changedAt: Date,
+		i18n: I18n,
 	) {
-		super();
+		super(recipient, i18n);
 	}
 
-	prepare() {
-		const subject = "L'adresse de ton compte a changé";
-		const date = formatSecurityMailDate(this.changedAt);
+	protected content(): MailContent {
+		const { i18n, newEmail } = this;
 
-		this.message
-			.to(this.recipient)
-			.subject(subject)
-			.htmlView('emails/email_changed', {
-				subject,
-				preheader: `Elle est désormais ${this.newEmail}.`,
-				logoUrl: `${appUrl}/email-logo.png`,
-				previousEmail: this.recipient,
-				newEmail: this.newEmail,
-				date,
-			})
-			.text(
-				[
-					`L'adresse de ton compte Mon Garde-Manger est passée de ${this.recipient} à ${this.newEmail} le ${date}.`,
-					'',
-					"Ce mail part à ton ancienne adresse, au cas où ce changement ne viendrait pas de toi. Si ce n'est pas toi, réponds à ce mail pour qu'on bloque le compte.",
-				].join('\n'),
-			);
+		return {
+			subject: i18n.t('emails.email_changed.subject'),
+			preheader: i18n.t('emails.email_changed.preheader', { newEmail }),
+			title: markedText(i18n, 'emails.email_changed.title', { highlight: i18n.t('emails.email_changed.highlight') }),
+			lead: markedText(i18n, 'emails.email_changed.lead'),
+			facts: [
+				{ label: i18n.t('emails.email_changed.previous'), value: this.recipient },
+				{ label: i18n.t('emails.email_changed.new'), value: newEmail },
+				{ label: i18n.t('emails.date'), value: formatMailDate(i18n, this.changedAt) },
+			],
+			advice: i18n.t('emails.email_changed.advice'),
+			isAboutSecurity: true,
+		};
 	}
 }

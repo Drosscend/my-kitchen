@@ -24,10 +24,6 @@ export function isExpiryAlertStatus(status: string): status is ExpiryAlertStatus
 	return URGENT_STATUSES.some((alertStatus) => alertStatus === status);
 }
 
-export function expiryAlertTitle(status: ExpiryAlertStatus) {
-	return { expired: 'Périmé', soon: 'Bientôt', check: 'À vérifier' }[status];
-}
-
 export function groupExpiryAlerts(alerts: ExpiryAlert[]) {
 	return URGENT_STATUSES.map((status) => ({
 		status,
@@ -35,23 +31,6 @@ export function groupExpiryAlerts(alerts: ExpiryAlert[]) {
 			.filter((alert) => alert.status === status)
 			.toSorted((a, b) => a.expiresOn.localeCompare(b.expiresOn)),
 	})).filter((group) => group.alerts.length > 0);
-}
-
-export function expiryDigestHeadline(alerts: ExpiryAlert[]) {
-	const [first] = groupExpiryAlerts(alerts)[0].alerts;
-	const others = alerts.length - 1;
-
-	if (others === 0) {
-		return `${first.ingredientName} à surveiller`;
-	}
-
-	return `${first.ingredientName} et ${others} ${others > 1 ? 'autres produits' : 'autre produit'} à surveiller`;
-}
-
-export function expiryDigestSummary(alerts: ExpiryAlert[]) {
-	return groupExpiryAlerts(alerts)
-		.map((group) => `${group.alerts.length} ${expiryAlertTitle(group.status).toLowerCase()}`)
-		.join(', ');
 }
 
 /**

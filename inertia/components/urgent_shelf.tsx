@@ -4,13 +4,16 @@ import { IngredientDialog } from '~/components/ingredient_dialog';
 import { StickyNote } from '~/components/sticky_note';
 import { Button } from '~/components/ui/button';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
+import { useQuantityFormat } from '~/lib/quantities';
 
 function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
+	const format = useQuantityFormat();
 	const [isDialogOpen, setDialogOpen] = useState(false);
 
 	return (
 		<StickyNote
 			ingredient={ingredient}
+			amount={format.withUnit(ingredient.quantity, ingredient.unit)}
 			className="w-40 shrink-0 snap-start transition-transform has-[button:active]:scale-[0.97] nth-[4n]:rotate-2 nth-[4n+1]:-rotate-2 nth-[4n+2]:rotate-[1.5deg] nth-[4n+3]:-rotate-1 sm:w-53"
 		>
 			<button

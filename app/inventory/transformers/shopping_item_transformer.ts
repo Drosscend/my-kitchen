@@ -12,7 +12,6 @@ export default class ShoppingItemTransformer extends BaseTransformer<ShoppingIte
 			'category',
 			'state',
 			'aisle',
-			'aisleLabel',
 			'isInBasket',
 			'isHousehold',
 			'stock',

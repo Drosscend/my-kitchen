@@ -1,0 +1,32 @@
+Mon Garde-Manger
+
+{{{ title.map(({ text }) => text).join('') }}}
+@if(lead)
+
+{{{ lead.map(({ text }) => text).join('') }}}
+@end
+@if(facts)
+
+@each(fact in facts)
+{{{ fact.line }}}
+@end
+@end
+@if(comment)
+
+{{{ comment }}}
+@end
+@if(advice)
+
+{{{ adviceTitle }}} {{{ advice }}}
+@end
+@if(action)
+
+{{{ action.line }}}
+{{{ action.url }}}
+@end
+@if(note)
+
+{{{ note }}}
+@end
+
+{{{ footer }}}

@@ -7,6 +7,7 @@ import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
+import { useCatalogOptions } from '~/lib/catalog_options';
 import { type InventoryFilters, type SortField } from '~/lib/use_inventory_filter';
 
 type Flag = 'expiringOnly' | 'perishableOnly' | 'lowStockOnly';
@@ -40,6 +41,8 @@ export function InventoryToolbar({
 	onSort,
 	onResetFilters,
 }: InventoryToolbarProps) {
+	const options = useCatalogOptions(catalog);
+
 	const flags: { value: Flag; label: string; count: number }[] = [
 		{
 			value: 'expiringOnly',
@@ -61,7 +64,7 @@ export function InventoryToolbar({
 	const selects = (
 		<>
 			<CatalogSelect
-				options={catalog.categories.filter(
+				options={options.categories.filter(
 					({ value }) => value === filters.category || ingredients.some((ingredient) => ingredient.category === value),
 				)}
 				value={filters.category}
@@ -72,7 +75,7 @@ export function InventoryToolbar({
 				onValueChange={(category) => onUpdateFilters({ category })}
 			/>
 			<CatalogSelect
-				options={catalog.states}
+				options={options.states}
 				value={filters.state}
 				icon={stateIcon}
 				allLabel="Tous états"

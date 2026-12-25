@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import { err, ok, type Result } from '#core/result';
 import { AccountAlert } from '#identity/events/account_alert';
@@ -25,6 +26,7 @@ export class UnlinkGoogleAccount {
 	constructor(
 		private readonly users: UserRepository,
 		private readonly transactions: TransactionManager,
+		private readonly i18n: I18n,
 	) {}
 
 	async execute(actor: User): Promise<UnlinkGoogleAccountResult> {
@@ -45,7 +47,7 @@ export class UnlinkGoogleAccount {
 		});
 
 		if (unlinked.ok) {
-			await mail.sendLater(new GoogleLinkMail(unlinked.value.email, 'unlinked', new Date()));
+			await mail.sendLater(new GoogleLinkMail(unlinked.value.email, 'unlinked', new Date(), this.i18n));
 			await AccountAlert.dispatch(unlinked.value, { type: 'google_unlinked' });
 		}
 

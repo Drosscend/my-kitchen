@@ -25,7 +25,7 @@ paths:
 
 ## Transformers
 
-- Transformers define what the browser sees: named fields, never a whole domain object, an exception or a secret.
+- Transformers define what the browser sees: stable names for enums, never their label, and named fields, never a whole domain object, an exception or a secret.
 
 ## MCP tools
 

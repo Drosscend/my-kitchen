@@ -12,6 +12,8 @@ import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '~/components/ui/input-group';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
+import { useCatalogOptions } from '~/lib/catalog_options';
+import { useTranslate } from '~/lib/translate';
 import { useIngredientActions } from '~/lib/use_ingredient_actions';
 
 interface InventoryRowProps {
@@ -27,6 +29,9 @@ function focus(button: HTMLButtonElement | null) {
 
 export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 	const { errors, update, updateField, adjust } = useIngredientActions(ingredient);
+	const catalogOptions = useCatalogOptions(catalog);
+	const t = useTranslate();
+	const unitLabel = t(`catalog.units.${ingredient.unit}`, { count: ingredient.quantity });
 	const [isDialogOpen, setDialogOpen] = useState(false);
 	const [editedField, setEditing] = useState<EditableField>(null);
 	const [leftField, setLeftField] = useState<EditableField>(null);
@@ -203,7 +208,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 						type="number"
 						min={0}
 						step="any"
-						aria-label={`Quantité de ${ingredient.name}, en ${ingredient.unitLabel}`}
+						aria-label={`Quantité de ${ingredient.name}, en ${unitLabel}`}
 						aria-invalid={Boolean(errors.quantity)}
 						aria-describedby={errors.quantity && quantityErrorId}
 						value={editedField === 'quantity' ? draftQuantity : String(ingredient.quantity)}
@@ -227,35 +232,35 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 						</InputGroupButton>
 					</InputGroupAddon>
 				</InputGroup>
-				<span className="-mt-0.5 text-[11px] leading-none text-muted-foreground lg:hidden">{ingredient.unitLabel}</span>
+				<span className="-mt-0.5 text-[11px] leading-none text-muted-foreground lg:hidden">{unitLabel}</span>
 			</div>
 
 			<div className="hidden lg:block">
 				{selectCell({
 					field: 'unit',
-					options: catalog.units,
+					options: catalogOptions.units,
 					editLabel: "Modifier l'unité",
-					label: ingredient.unitLabel,
+					label: unitLabel,
 				})}
 			</div>
 			<div className="hidden min-w-0 lg:block">
 				{selectCell({
 					field: 'category',
-					options: catalog.categories,
+					options: catalogOptions.categories,
 					editLabel: 'Modifier la catégorie',
-					label: ingredient.categoryLabel,
+					label: t(`catalog.categories.${ingredient.category}`),
 					icon: categoryIcon,
 				})}
 			</div>
 			<div className="hidden min-w-0 lg:block">
 				{selectCell({
 					field: 'state',
-					options: catalog.states,
+					options: catalogOptions.states,
 					editLabel: "Modifier l'état",
 					label: (
 						<>
 							<StateMark state={ingredient.state} className="size-4" />
-							{ingredient.stateLabel}
+							{t(`catalog.states.${ingredient.state}`)}
 						</>
 					),
 					icon: stateIcon,

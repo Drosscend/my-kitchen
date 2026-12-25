@@ -28,7 +28,7 @@ export default function Shopping({ items, pantry, commonProducts, catalog }: Pag
 						<h1 className="text-4xl leading-none sm:text-[44px]">Courses</h1>
 						{toBuy > 0 && <span className="text-sm text-muted-foreground tabular-nums">{toBuy} à acheter</span>}
 					</div>
-					<AddItemForm items={items} pantry={pantry} commonProducts={commonProducts} catalog={catalog} />
+					<AddItemForm items={items} pantry={pantry} commonProducts={commonProducts} />
 				</div>
 
 				{toBuy === 0 && (

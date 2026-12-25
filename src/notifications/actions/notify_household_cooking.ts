@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { I18n } from '@adonisjs/i18n';
 import vine from '@vinejs/vine';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdDetailsQuery } from '#households/queries/household_details_query';
@@ -20,6 +21,7 @@ export class NotifyHouseholdCooking {
 		private readonly households: HouseholdDetailsQuery,
 		private readonly mutedMembers: MutedMembersQuery,
 		private readonly devices: NotifyDevices,
+		private readonly i18n: I18n,
 	) {}
 
 	async execute(actor: User, input: InferInput<typeof NotifyHouseholdCooking.validator>) {
@@ -43,7 +45,7 @@ export class NotifyHouseholdCooking {
 						alert: 'householdCooking',
 						message: {
 							title: recipeTitle,
-							body: `${actor.name} vient de lancer cette recette. Touche pour la suivre.`,
+							body: this.i18n.t('push.cooking.other_member', { name: actor.name }),
 							url: `/cook/${code}`,
 						},
 					}),

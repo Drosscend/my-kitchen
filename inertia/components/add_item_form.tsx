@@ -11,8 +11,8 @@ import { useState } from 'react';
 import { normalizeText, plural } from '#core/text';
 import { CategoryMark } from '~/components/category_mark';
 import { Button } from '~/components/ui/button';
-import { type Catalog, type CommonProduct } from '~/lib/catalog';
-import { stockLabel } from '~/lib/purchase_label';
+import { type CommonProduct } from '~/lib/catalog';
+import { useQuantityFormat } from '~/lib/quantities';
 import { search } from '~/lib/search';
 import { type PantryProduct, type ShoppingItem } from '~/lib/shopping_types';
 import { useHousehold } from '~/lib/use_household';
@@ -21,7 +21,6 @@ interface AddItemFormProps {
 	items: ShoppingItem[];
 	pantry: PantryProduct[];
 	commonProducts: CommonProduct[];
-	catalog: Catalog;
 }
 
 type Suggestion = Pick<CommonProduct, 'name' | 'category' | 'state'> & { note: string };
@@ -29,7 +28,10 @@ type Suggestion = Pick<CommonProduct, 'name' | 'category' | 'state'> & { note: s
 /**
  * Frozen peas of the pantry are not the fresh ones of the list.
  */
-function suggestionsFor({ items, pantry, commonProducts, catalog }: AddItemFormProps): Suggestion[] {
+function suggestionsFor(
+	{ items, pantry, commonProducts }: AddItemFormProps,
+	format: ReturnType<typeof useQuantityFormat>,
+): Suggestion[] {
 	const listed = items.map(({ name, category, state, isInBasket }) => ({
 		name,
 		category,
@@ -43,7 +45,7 @@ function suggestionsFor({ items, pantry, commonProducts, catalog }: AddItemFormP
 			name,
 			category,
 			state,
-			note: quantity > 0 ? `Reste ${stockLabel(quantity, unit, catalog)}` : '',
+			note: quantity > 0 ? `Reste ${format.inStock(quantity, unit)}` : '',
 		}));
 
 	const known = new Set([...listed, ...stocked].map(({ name }) => normalizeText(name)));
@@ -62,11 +64,12 @@ function suggestionId({ name, state }: Suggestion) {
 export function AddItemForm(props: AddItemFormProps) {
 	const household = useHousehold();
 	const router = useRouter();
+	const format = useQuantityFormat();
 	const [name, setName] = useState('');
 	const [field, setField] = useState<HTMLDivElement | null>(null);
 
 	const suggestions = name.trim()
-		? search(suggestionsFor(props), name, (suggestion) => [suggestion.name]).slice(0, 5)
+		? search(suggestionsFor(props, format), name, (suggestion) => [suggestion.name]).slice(0, 5)
 		: [];
 
 	/**

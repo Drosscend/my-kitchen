@@ -1,16 +1,8 @@
-import { keysOf, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
+import type { IngredientCategory, IngredientState } from '#inventory/domain/catalog';
 
-export const AISLES = {
-	produce: { label: 'Fruits et légumes' },
-	chilled: { label: 'Frais' },
-	grocery: { label: 'Épicerie' },
-	frozen: { label: 'Surgelés' },
-	other: { label: 'Autres' },
-} as const;
+export const AISLE_VALUES = ['produce', 'chilled', 'grocery', 'frozen', 'other'] as const;
 
-export type Aisle = keyof typeof AISLES;
-
-export const AISLE_VALUES = keysOf(AISLES);
+export type Aisle = (typeof AISLE_VALUES)[number];
 
 const CATEGORY_AISLES = {
 	vegetables: 'produce',

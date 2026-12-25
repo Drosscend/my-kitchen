@@ -1,0 +1,5 @@
+<h1
+  style="margin: 0 0 {{ spacing ?? '16px' }}; font-size: 27px; line-height: 1.15; font-weight: 800; font-stretch: 80%; letter-spacing: -0.01em"
+>
+  {{{ parts.map(({ text, isMarked }) => isMarked ? `<span style="background-color: #fbecb8; background-image: linear-gradient(#fffefb 40%, #f6d877 40%); padding: 0 2px">${html.escape(text)}</span>` : html.escape(text)).join('') }}}
+</h1>

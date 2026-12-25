@@ -1,43 +1,41 @@
-import { BaseMail } from '@adonisjs/mail';
-import { appUrl } from '#config/app';
 import { formatDistance } from '#core/dates';
-import { DEPARTURE_REASONS, type DepartureReason } from '#identity/domain/departure_reason';
+import { ApplicationMail, markedText, type MailContent } from '#shared/mails/application_mail';
 import env from '#start/env';
+import type { DepartureReason } from '#identity/domain/departure_reason';
+import type { I18n } from '@adonisjs/i18n';
+
+interface Departure {
+	reason: DepartureReason;
+	comment?: string;
+	createdAt: Date;
+	deletedAt: Date;
+}
 
 /**
  * It never says whose account it was: that person has just asked to be forgotten.
  */
-export default class DepartureMail extends BaseMail {
+export default class DepartureMail extends ApplicationMail {
 	constructor(
-		private readonly departure: {
-			reason: DepartureReason;
-			comment?: string;
-			createdAt: Date;
-			deletedAt: Date;
-		},
+		private readonly departure: Departure,
+		i18n: I18n,
 	) {
-		super();
+		super(env.get('MAIL_FROM_ADDRESS'), i18n);
 	}
 
-	prepare() {
+	protected content(): MailContent {
+		const { i18n } = this;
 		const { comment, createdAt, deletedAt } = this.departure;
-		const subject = "Un compte vient d'être supprimé";
-		const reason = DEPARTURE_REASONS[this.departure.reason];
-		const age = formatDistance(createdAt, deletedAt);
+		const reason = i18n.t(`account.departure_reasons.${this.departure.reason}`);
 
-		this.message
-			.to(env.get('MAIL_FROM_ADDRESS'))
-			.subject(subject)
-			.htmlView('emails/departure', {
-				subject,
-				preheader: reason,
-				logoUrl: `${appUrl}/email-logo.png`,
-				facts: [
-					{ label: 'Raison', value: reason },
-					{ label: 'Âge du compte', value: age },
-				],
-				comment,
-			})
-			.text([`Raison : ${reason}`, `Âge du compte : ${age}`, ...(comment ? ['', comment] : [])].join('\n'));
+		return {
+			subject: i18n.t('emails.departure.subject'),
+			preheader: reason,
+			title: markedText(i18n, 'emails.departure.subject'),
+			facts: [
+				{ label: i18n.t('emails.departure.reason'), value: reason },
+				{ label: i18n.t('emails.departure.age'), value: formatDistance(createdAt, deletedAt) },
+			],
+			comment,
+		};
 	}
 }

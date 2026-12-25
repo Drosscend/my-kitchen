@@ -1,0 +1,102 @@
+{
+	"tagline": "Mon Garde-Manger · inventaire, liste de courses, recettes et mode cuisine",
+	"security_footer": "Mail de sécurité, envoyé à chaque changement sensible sur ton compte.",
+	"link_fallback": "Le bouton ne s'ouvre pas ? Copie ce lien dans ton navigateur :",
+	"not_you": "Ce n'est pas toi ?",
+	"fact": "{label} : {value}",
+	"link": "{label} :",
+	"date": "Le",
+	"account": "Compte",
+	"open_account": "Ouvrir ma page compte",
+	"connected_application": {
+		"subject": "Nouvelle application connectée : {client}",
+		"preheader": "Elle peut lire et modifier ton garde-manger, ta liste de courses et tes recettes.",
+		"title": "{client} a accès à ton garde-manger",
+		"lead": "Tu viens d'autoriser une application à utiliser ton compte.",
+		"application": "Application",
+		"authorized_on": "Autorisée le",
+		"access": "Accès",
+		"access_detail": "Lire et modifier ton garde-manger, ta liste de courses et tes recettes",
+		"advice": "Retire l'accès depuis ta page compte, puis change ton mot de passe.",
+		"action": "Gérer les applications connectées"
+	},
+	"departure": {
+		"subject": "Un compte vient d'être supprimé",
+		"reason": "Raison",
+		"age": "Âge du compte"
+	},
+	"email_change": {
+		"subject": "Confirme ta nouvelle adresse e-mail",
+		"preheader": "Elle remplacera l'actuelle après confirmation.",
+		"title": "Une {highlight} à confirmer",
+		"highlight": "nouvelle adresse",
+		"lead": "Tu as demandé à utiliser {newEmail} pour ton compte. Elle remplacera {currentEmail} dès que tu l'auras confirmée.",
+		"action": "Confirmer cette adresse",
+		"note": "Le lien est valable 24 heures. Si tu n'es pas à l'origine de cette demande, ignore ce message : ton adresse actuelle ne change pas."
+	},
+	"email_changed": {
+		"subject": "L'adresse de ton compte a changé",
+		"preheader": "Elle est désormais {newEmail}.",
+		"title": "Ton {highlight} a changé",
+		"highlight": "adresse e-mail",
+		"lead": "Ce mail part à ton ancienne adresse, au cas où ce changement ne viendrait pas de toi.",
+		"previous": "Ancienne",
+		"new": "Nouvelle",
+		"advice": "Réponds à ce mail pour qu'on bloque le compte."
+	},
+	"email_verification": {
+		"subject": "Confirme ton adresse e-mail",
+		"preheader": "Un clic et ton garde-manger est prêt.",
+		"title": "{highlight}, {name}",
+		"highlight": "Bienvenue",
+		"lead": "Il reste une étape avant de remplir ton garde-manger : confirmer que cette adresse est bien la tienne.",
+		"action": "Confirmer mon adresse",
+		"note": "Le lien est valable 24 heures. Si tu n'as pas créé de compte, ignore ce message.",
+		"signature": "À bientôt en cuisine"
+	},
+	"google_linked": {
+		"subject": "Un compte Google est lié à ton compte",
+		"consequence": "Il permet maintenant de se connecter à Mon Garde-Manger.",
+		"advice": "Délie-le depuis ta page compte, puis change ton mot de passe."
+	},
+	"google_unlinked": {
+		"subject": "Ton compte Google est délié",
+		"consequence": "Tu te connectes maintenant avec ton adresse et ton mot de passe.",
+		"advice": "Change ton mot de passe tout de suite depuis ta page compte."
+	},
+	"household_invitation": {
+		"subject": "{inviter} t'invite dans {household}",
+		"preheader": "Partage le garde-manger, la liste de courses et les recettes.",
+		"title": "{inviter} t'invite dans {household}",
+		"lead": "Rejoins ce foyer sur Mon Garde-Manger pour partager son garde-manger, sa liste de courses et ses recettes. Tu gardes ton propre foyer, rien de ce qu'il contient n'est mélangé.",
+		"action": "Voir l'invitation",
+		"note": "L'invitation est valable 7 jours. Sans compte, tu pourras en créer un depuis le lien. Si tu ne connais pas {inviter}, ignore ce message."
+	},
+	"password_changed": {
+		"subject": "Ton mot de passe a été modifié",
+		"preheader": "Si ce n'est pas toi, réinitialise-le tout de suite.",
+		"title": "Ton {highlight} a été modifié",
+		"highlight": "mot de passe",
+		"advice": "Réinitialise ton mot de passe tout de suite : le lien arrive sur cette adresse.",
+		"action": "Réinitialiser mon mot de passe"
+	},
+	"password_reset": {
+		"subject": "Réinitialise ton mot de passe",
+		"preheader": "Le lien est valable 1 heure.",
+		"title": "Un {highlight} ?",
+		"highlight": "nouveau mot de passe",
+		"lead": "Quelqu'un, sans doute toi, a demandé à réinitialiser le mot de passe de ton compte.",
+		"action": "Choisir un nouveau mot de passe",
+		"note": "Le lien est valable 1 heure et ne sert qu'une fois. Si tu n'es pas à l'origine de cette demande, ignore ce message : ton mot de passe actuel reste valable."
+	},
+	"expiry_digest": {
+		"title": "Ce matin dans ton {highlight}",
+		"highlight": "garde-manger",
+		"action": "Ouvrir mon garde-manger",
+		"note": "Seuls les lots qui ont changé de statut depuis le dernier point apparaissent ici.",
+		"reason": "Tu reçois ce mail car les alertes de péremption sont activées.",
+		"unsubscribe": "Se désabonner",
+		"relative_day": "{daysLeft, plural, =0 {aujourd'hui} =1 {demain} other {dans # jours}}",
+		"relative_past_day": "{daysPast, plural, =1 {depuis hier} other {depuis # jours}}"
+	}
+}

@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
-import { AISLE_VALUES, AISLES, aisleOf, type Aisle } from '#inventory/domain/aisle';
+import { AISLE_VALUES, aisleOf, type Aisle } from '#inventory/domain/aisle';
 import { parseCatalogValues } from '#inventory/domain/catalog';
 import { isHouseholdProduct } from '#inventory/domain/common_products';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -17,7 +17,6 @@ export interface ShoppingItemView {
 	category: IngredientCategory;
 	state: IngredientState;
 	aisle: Aisle;
-	aisleLabel: string;
 	isInBasket: boolean;
 	isHousehold: boolean;
 	stock: number | null;
@@ -75,7 +74,6 @@ export class ShoppingListQuery {
 					category,
 					state,
 					aisle,
-					aisleLabel: AISLES[aisle].label,
 					isInBasket: record.in_basket,
 					isHousehold: record.ingredient_id === null && isHouseholdProduct(record.name),
 					stock: record.stock,

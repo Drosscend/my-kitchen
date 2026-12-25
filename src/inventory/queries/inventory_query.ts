@@ -5,15 +5,11 @@ import { daysUntil, today } from '#core/dates';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import {
-	EXPIRY_KINDS,
-	INGREDIENT_CATEGORIES,
 	INGREDIENT_CATEGORY_VALUES,
 	INGREDIENT_STATE_VALUES,
-	INGREDIENT_STATES,
 	isPerishable,
 	parseCatalogValues,
 	roundQuantity,
-	unitLabel,
 	type ExpiryKind,
 	type IngredientCategory,
 	type IngredientState,
@@ -40,7 +36,6 @@ interface BatchView {
 	quantity: number;
 	expiresOn: string | null;
 	expiryKind: ExpiryKind | null;
-	expiryKindLabel: string | null;
 	expiryStatus: ExpiryStatus;
 	daysLeft: number | null;
 }
@@ -53,11 +48,8 @@ export interface IngredientView {
 	name: string;
 	quantity: number;
 	unit: IngredientUnit;
-	unitLabel: string;
 	category: IngredientCategory;
-	categoryLabel: string;
 	state: IngredientState;
-	stateLabel: string;
 	lowStockThreshold: number;
 	isLowStock: boolean;
 	lastBatchQuantity: number | null;
@@ -176,7 +168,6 @@ export class InventoryQuery {
 						quantity: batch.quantity,
 						expiresOn: expiry?.on ?? null,
 						expiryKind: expiry?.kind ?? null,
-						expiryKindLabel: expiry ? EXPIRY_KINDS[expiry.kind].label : null,
 						expiryStatus: expiryStatus(expiry, {
 							category,
 							state,
@@ -195,11 +186,8 @@ export class InventoryQuery {
 					name: record.name,
 					quantity,
 					unit,
-					unitLabel: unitLabel(unit, quantity),
 					category,
-					categoryLabel: INGREDIENT_CATEGORIES[category].label,
 					state,
-					stateLabel: INGREDIENT_STATES[state].label,
 					lowStockThreshold: record.low_stock_threshold,
 					isLowStock: isLowStock(quantity, record.low_stock_threshold),
 					lastBatchQuantity: record.last_batch_quantity,

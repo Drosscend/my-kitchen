@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ locale }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -98,11 +98,7 @@
                 align="center"
                 style="padding: 18px 12px 0; font-size: 12px; line-height: 1.5; color: #6b6155"
               >
-                @if($slots.footer)
-                  {{{ await $slots.footer() }}}
-                @else
-                  Mon Garde-Manger · inventaire, liste de courses, recettes et mode cuisine
-                @end
+                {{{ await $slots.footer() }}}
               </td>
             </tr>
           </table>

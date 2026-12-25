@@ -1,4 +1,5 @@
 import app from '@adonisjs/core/services/app';
+import { I18n } from '@adonisjs/i18n';
 import { test } from '@japa/runner';
 import { StartCookingSession } from '#cooking/actions/start_cooking_session';
 import { CreateHousehold } from '#households/actions/create_household';
@@ -88,7 +89,9 @@ test.group('Households', (group) => {
 			const households = await resolver.make(HouseholdRepository);
 			const transactions = await resolver.make(TransactionManager);
 
-			return new UnavailableCreateHousehold(households, transactions);
+			const i18n = await resolver.make(I18n);
+
+			return new UnavailableCreateHousehold(households, transactions, i18n);
 		});
 		cleanup(() => app.container.restore(CreateHousehold));
 

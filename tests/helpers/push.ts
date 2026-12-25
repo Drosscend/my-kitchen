@@ -1,5 +1,5 @@
 import app from '@adonisjs/core/services/app';
-import { deviceLabel } from '#notifications/domain/device_label';
+import { deviceOf } from '#notifications/domain/device';
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository';
 import { PushSender, type PushMessage, type PushTarget } from '#notifications/services/push_sender';
 import type { User } from '#identity/domain/user';
@@ -17,7 +17,7 @@ export async function addPushDevice(user: User, endpoint: string) {
 		endpoint,
 		p256dh: 'p256dh-key',
 		auth: 'auth-secret',
-		label: deviceLabel(CHROME_ON_WINDOWS),
+		...deviceOf(CHROME_ON_WINDOWS),
 	});
 }
 

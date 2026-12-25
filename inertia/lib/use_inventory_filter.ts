@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { type Ingredient } from '~/lib/catalog';
 import { search } from '~/lib/search';
+import { useTranslate } from '~/lib/translate';
 
 export interface InventoryFilters {
 	search: string;
@@ -36,14 +37,14 @@ function expiryRank(ingredient: Ingredient) {
 	return ingredient.expiryStatus === 'none' ? 1 : 0;
 }
 
-function compare(a: Ingredient, b: Ingredient, field: SortField) {
+function compare(a: Ingredient, b: Ingredient, field: SortField, categoryOf: (ingredient: Ingredient) => string) {
 	switch (field) {
 		case 'name':
 			return a.name.localeCompare(b.name, 'fr');
 		case 'quantity':
 			return a.quantity - b.quantity;
 		case 'category':
-			return a.categoryLabel.localeCompare(b.categoryLabel, 'fr');
+			return categoryOf(a).localeCompare(categoryOf(b), 'fr');
 		case 'expiry':
 			return expiryRank(a) - expiryRank(b) || (a.expiresOn ?? '').localeCompare(b.expiresOn ?? '');
 		case 'updatedAt':
@@ -52,6 +53,8 @@ function compare(a: Ingredient, b: Ingredient, field: SortField) {
 }
 
 export function useInventoryFilter(ingredients: Ingredient[]) {
+	const t = useTranslate();
+	const categoryOf = ({ category }: Ingredient) => t(`catalog.categories.${category}`);
 	const [filters, setFilters] = useState(DEFAULT_FILTERS);
 	const [sort, setSort] = useState<SortField>('name');
 
@@ -61,7 +64,7 @@ export function useInventoryFilter(ingredients: Ingredient[]) {
 		.filter((ingredient) => !filters.lowStockOnly || ingredient.isLowStock)
 		.filter((ingredient) => !filters.perishableOnly || ingredient.isPerishable)
 		.filter((ingredient) => !filters.expiringOnly || ingredient.isUrgent)
-		.sort((a, b) => (DESCENDING.includes(sort) ? -1 : 1) * compare(a, b, sort));
+		.sort((a, b) => (DESCENDING.includes(sort) ? -1 : 1) * compare(a, b, sort, categoryOf));
 
 	function updateFilters(changes: Partial<InventoryFilters>) {
 		setFilters((current) => ({ ...current, ...changes }));

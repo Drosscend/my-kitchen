@@ -1,42 +1,27 @@
-import { BaseMail } from '@adonisjs/mail';
-import { appUrl } from '#config/app';
+import { ApplicationMail, markedText, type MailContent } from '#shared/mails/application_mail';
+import type { I18n } from '@adonisjs/i18n';
 
-export default class HouseholdInvitationMail extends BaseMail {
+export default class HouseholdInvitationMail extends ApplicationMail {
 	constructor(
-		private readonly recipient: string,
-		private readonly inviterName: string,
-		private readonly householdName: string,
-		private readonly url: string,
+		recipient: string,
+		private readonly invitation: { inviterName: string; householdName: string; url: string },
+		i18n: I18n,
 	) {
-		super();
+		super(recipient, i18n);
 	}
 
-	prepare() {
-		const subject = `${this.inviterName} t'invite dans ${this.householdName}`;
+	protected content(): MailContent {
+		const { i18n } = this;
+		const { inviterName: inviter, householdName: household, url } = this.invitation;
 
-		this.message
-			.to(this.recipient)
-			.subject(subject)
-			.htmlView('emails/household_invitation', {
-				subject,
-				preheader: 'Partage le garde-manger, la liste de courses et les recettes.',
-				logoUrl: `${appUrl}/email-logo.png`,
-				inviterName: this.inviterName,
-				householdName: this.householdName,
-				url: this.url,
-			})
-			.text(
-				[
-					'Bonjour,',
-					'',
-					`${this.inviterName} t'invite à rejoindre ${this.householdName} sur Mon Garde-Manger, pour partager son garde-manger, sa liste de courses et ses recettes.`,
-					'',
-					"Pour voir l'invitation, ouvre ce lien :",
-					this.url,
-					'',
-					"L'invitation est valable 7 jours. Sans compte, tu pourras en créer un depuis le lien.",
-					`Si tu ne connais pas ${this.inviterName}, ignore ce message.`,
-				].join('\n'),
-			);
+		return {
+			subject: i18n.t('emails.household_invitation.subject', { inviter, household }),
+			preheader: i18n.t('emails.household_invitation.preheader'),
+			title: markedText(i18n, 'emails.household_invitation.title', { household }, { inviter }),
+			lead: markedText(i18n, 'emails.household_invitation.lead'),
+			action: { label: i18n.t('emails.household_invitation.action'), url },
+			note: i18n.t('emails.household_invitation.note', { inviter }),
+			showsLink: true,
+		};
 	}
 }

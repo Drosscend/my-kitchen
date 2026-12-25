@@ -19,7 +19,3 @@ export interface CreatorStaysError {
 export interface MemberNotFoundError {
 	type: 'member_not_found';
 }
-
-export function defaultHouseholdName(firstName: string) {
-	return `Foyer de ${firstName}`;
-}

@@ -1,11 +1,12 @@
 import { inject } from '@adonisjs/core';
-import { isMobileDevice } from '#notifications/domain/device_label';
+import { isMobileSystem } from '#notifications/domain/device';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
 
 export interface PushDevice {
 	id: string;
-	label: string;
+	browser: string | null;
+	system: string | null;
 	isMobile: boolean;
 	/**
 	 * It lets the browser recognise itself in the list.
@@ -22,15 +23,16 @@ export class PushDevicesQuery {
 		const records = await this.transactions
 			.currentDatabase()
 			.selectFrom('push_subscriptions')
-			.select(['id', 'label', 'endpoint', 'created_at'])
+			.select(['id', 'browser', 'system', 'endpoint', 'created_at'])
 			.where('user_id', '=', actor.id)
 			.orderBy('created_at', 'desc')
 			.execute();
 
 		return records.map((record) => ({
 			id: record.id,
-			label: record.label,
-			isMobile: isMobileDevice(record.label),
+			browser: record.browser,
+			system: record.system,
+			isMobile: isMobileSystem(record.system),
 			endpoint: record.endpoint,
 			createdAt: record.created_at,
 		}));

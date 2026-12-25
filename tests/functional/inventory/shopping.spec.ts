@@ -98,7 +98,7 @@ test.group('Shopping list', (group) => {
 		assert.include(items[0], { ingredient_id: milk.id, quantity: 2, unit: 'L', category: 'dairy' });
 		page.assertInertiaComponent('shopping/index');
 		page.assertInertiaPropsContains({
-			items: [{ name: 'Lait', aisle: 'chilled', aisleLabel: 'Frais', isInBasket: false }],
+			items: [{ name: 'Lait', aisle: 'chilled', isInBasket: false }],
 			pantry: [{ name: 'Lait', quantity: 2 }],
 		});
 	});

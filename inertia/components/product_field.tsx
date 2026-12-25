@@ -6,12 +6,13 @@ import {
 	AutocompleteList,
 } from '@ui-sdk/react/autocomplete';
 import { type RefObject } from 'react';
-import { formatAmount, plural } from '#core/text';
+import { plural } from '#core/text';
 import { FormField } from '~/components/form_field';
 import { categoryIcon } from '~/components/option_icons';
 import { StateMark } from '~/components/state_mark';
 import { Input } from '~/components/ui/input';
 import { type Product } from '~/lib/product';
+import { useQuantityFormat } from '~/lib/quantities';
 
 interface ProductFieldProps {
 	name: string;
@@ -28,6 +29,8 @@ function suggestionId({ name, state }: Product) {
 }
 
 export function ProductField({ name, suggestions, error, inputRef, onNameChange, onPick, onBlur }: ProductFieldProps) {
+	const format = useQuantityFormat();
+
 	function change(value: string, picked?: string) {
 		const product = suggestions.find((suggestion) => suggestionId(suggestion) === picked);
 
@@ -78,7 +81,7 @@ export function ProductField({ name, suggestions, error, inputRef, onNameChange,
 												</>
 											)}
 											{product.ingredient.quantity > 0
-												? `${formatAmount(product.ingredient.quantity)} ${product.ingredient.unitLabel}`
+												? format.withUnit(product.ingredient.quantity, product.ingredient.unit)
 												: 'Épuisé'}
 										</span>
 									)}

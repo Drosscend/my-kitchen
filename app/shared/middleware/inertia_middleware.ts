@@ -1,3 +1,4 @@
+import i18nManager from '@adonisjs/i18n/services/main';
 import BaseInertiaMiddleware from '@adonisjs/inertia/inertia_middleware';
 import ReceivedInvitationTransformer from '#app/households/transformers/received_invitation_transformer';
 import UserTransformer from '#app/identity/transformers/user_transformer';
@@ -5,12 +6,23 @@ import { today } from '#core/dates';
 import type { RemovedShoppingItem } from '#inventory/domain/shopping_item';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { NextFn } from '@adonisjs/core/types/http';
+import type { I18n } from '@adonisjs/i18n';
+
+/**
+ * The pages search engines read carry these texts in their HTML: those only the server writes stay out of it.
+ */
+function pageTexts(i18n: I18n) {
+	return Object.fromEntries(
+		Object.entries(i18n.localeTranslations).filter(([identifier]) => !/^(defaults|emails|push)\./.test(identifier)),
+	);
+}
 
 export default class InertiaMiddleware extends BaseInertiaMiddleware {
 	share(ctx: HttpContext) {
 		// SAFETY: Adonis may invoke this hook before auth middleware hydrates the context,
 		// and the household middleware only runs on the pages of a household.
 		const { auth, householdId, memberHouseholds, receivedInvitations } = ctx as Partial<HttpContext>;
+		const i18n = i18nManager.locale(i18nManager.defaultLocale);
 		const households = memberHouseholds?.map(({ id, name, isOwn }) => ({ id, name, isOwn }));
 
 		return {
@@ -22,6 +34,8 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 				receivedInvitations && ReceivedInvitationTransformer.transform(receivedInvitations),
 			),
 			today: today(),
+			locale: i18n.locale,
+			translations: ctx.inertia.once(() => pageTexts(i18n), { key: `translations.${i18n.locale}` }),
 		};
 	}
 

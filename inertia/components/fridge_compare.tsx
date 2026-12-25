@@ -13,7 +13,8 @@ declare module 'react' {
 	}
 }
 
-const notes: (Pick<Ingredient, 'name' | 'category' | 'quantity' | 'unitLabel' | 'expiryStatus' | 'daysLeft'> & {
+const notes: (Pick<Ingredient, 'name' | 'category' | 'expiryStatus' | 'daysLeft'> & {
+	amount: string;
 	left: string;
 	top: string;
 	rotate: string;
@@ -21,8 +22,7 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'quantity' | 'unitLabel' | 
 	{
 		name: 'Fraises',
 		category: 'fruits',
-		quantity: 250,
-		unitLabel: 'g',
+		amount: '250 g',
 		expiryStatus: 'expired',
 		daysLeft: -1,
 		left: '5%',
@@ -32,8 +32,7 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'quantity' | 'unitLabel' | 
 	{
 		name: 'Épinards',
 		category: 'vegetables',
-		quantity: 250,
-		unitLabel: 'g',
+		amount: '250 g',
 		expiryStatus: 'soon',
 		daysLeft: 0,
 		left: '51%',
@@ -43,8 +42,7 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'quantity' | 'unitLabel' | 
 	{
 		name: 'Crème fraîche',
 		category: 'dairy',
-		quantity: 20,
-		unitLabel: 'cl',
+		amount: '20 cl',
 		expiryStatus: 'soon',
 		daysLeft: 1,
 		left: '5%',
@@ -54,8 +52,7 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'quantity' | 'unitLabel' | 
 	{
 		name: 'Aubergine',
 		category: 'vegetables',
-		quantity: 350,
-		unitLabel: 'g',
+		amount: '350 g',
 		expiryStatus: 'soon',
 		daysLeft: 2,
 		left: '51%',
@@ -65,8 +62,7 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'quantity' | 'unitLabel' | 
 	{
 		name: 'Yaourts',
 		category: 'dairy',
-		quantity: 4,
-		unitLabel: 'pots',
+		amount: '4 pots',
 		expiryStatus: 'soon',
 		daysLeft: 3,
 		left: '5%',
@@ -76,8 +72,7 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'quantity' | 'unitLabel' | 
 	{
 		name: 'Mozzarella',
 		category: 'dairy',
-		quantity: 125,
-		unitLabel: 'g',
+		amount: '125 g',
 		expiryStatus: 'none',
 		daysLeft: 5,
 		left: '51%',
@@ -184,13 +179,14 @@ export function FridgeCompare() {
 
 				<Door className="[clip-path:inset(0_0_0_var(--cut))]">
 					<ul>
-						{notes.map(({ left, top, rotate, ...note }) => (
+						{notes.map(({ left, top, rotate, amount, ...note }) => (
 							<StickyNote
 								key={note.name}
 								ingredient={{
 									...note,
 									expiresOn: dateIn({ days: note.daysLeft ?? 0 }, today),
 								}}
+								amount={amount}
 								style={{ left, top, rotate }}
 								className="absolute min-h-0 w-[44%] gap-1.5 px-2 pt-3.5 pb-2 text-[15px] sm:px-2.5 sm:pt-3.5"
 							/>

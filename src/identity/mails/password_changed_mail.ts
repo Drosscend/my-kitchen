@@ -1,38 +1,31 @@
-import { BaseMail } from '@adonisjs/mail';
 import { appUrl } from '#config/app';
-import { formatSecurityMailDate } from '#identity/mails/security_mail_date';
+import { ApplicationMail, formatMailDate, markedText, type MailContent } from '#shared/mails/application_mail';
+import type { I18n } from '@adonisjs/i18n';
 
-export default class PasswordChangedMail extends BaseMail {
+export default class PasswordChangedMail extends ApplicationMail {
 	constructor(
-		private readonly recipient: string,
+		recipient: string,
 		private readonly changedAt: Date,
+		i18n: I18n,
 	) {
-		super();
+		super(recipient, i18n);
 	}
 
-	prepare() {
-		const subject = 'Ton mot de passe a été modifié';
-		const date = formatSecurityMailDate(this.changedAt);
-		const resetUrl = `${appUrl}/forgot-password`;
+	protected content(): MailContent {
+		const { i18n } = this;
+		const highlight = i18n.t('emails.password_changed.highlight');
 
-		this.message
-			.to(this.recipient)
-			.subject(subject)
-			.htmlView('emails/password_changed', {
-				subject,
-				preheader: "Si ce n'est pas toi, réinitialise-le tout de suite.",
-				logoUrl: `${appUrl}/email-logo.png`,
-				date,
-				email: this.recipient,
-				resetUrl,
-			})
-			.text(
-				[
-					`Le mot de passe de ton compte Mon Garde-Manger (${this.recipient}) a été modifié le ${date}.`,
-					'',
-					"Si ce n'est pas toi, réinitialise-le tout de suite, le lien arrivera sur cette adresse :",
-					resetUrl,
-				].join('\n'),
-			);
+		return {
+			subject: i18n.t('emails.password_changed.subject'),
+			preheader: i18n.t('emails.password_changed.preheader'),
+			title: markedText(i18n, 'emails.password_changed.title', { highlight }),
+			facts: [
+				{ label: i18n.t('emails.date'), value: formatMailDate(i18n, this.changedAt) },
+				{ label: i18n.t('emails.account'), value: this.recipient },
+			],
+			advice: i18n.t('emails.password_changed.advice'),
+			action: { label: i18n.t('emails.password_changed.action'), url: `${appUrl}/forgot-password` },
+			isAboutSecurity: true,
+		};
 	}
 }

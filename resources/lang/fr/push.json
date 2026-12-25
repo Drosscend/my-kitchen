@@ -1,0 +1,45 @@
+{
+	"expiry": {
+		"headline": "{others, plural, =0 {{name} à surveiller} one {{name} et # autre produit à surveiller} other {{name} et # autres produits à surveiller}}",
+		"status": {
+			"expired": "Périmé",
+			"soon": "Bientôt",
+			"check": "À vérifier"
+		},
+		"count": {
+			"expired": "{count} périmé",
+			"soon": "{count} bientôt",
+			"check": "{count} à vérifier"
+		}
+	},
+	"cooking": {
+		"other_device": "Recette lancée sur un autre appareil. Touche pour la suivre ici.",
+		"other_member": "{name} vient de lancer cette recette. Touche pour la suivre."
+	},
+	"test": {
+		"title": "Notifications activées",
+		"body": "Cet appareil recevra les alertes de Mon Garde-Manger."
+	},
+	"security": {
+		"password_changed": {
+			"title": "Ton mot de passe a été modifié",
+			"body": "Si ce n'est pas toi, réinitialise-le tout de suite."
+		},
+		"email_changed": {
+			"title": "L'adresse de ton compte a changé",
+			"body": "Nouvelle adresse : {email}"
+		},
+		"google_linked": {
+			"title": "Un compte Google est lié à ton compte",
+			"body": "Si ce n'est pas toi, délie-le, puis change ton mot de passe."
+		},
+		"google_unlinked": {
+			"title": "Ton compte Google est délié",
+			"body": "Si ce n'est pas toi, change ton mot de passe tout de suite."
+		},
+		"application_connected": {
+			"title": "Nouvelle application connectée : {client}",
+			"body": "Si ce n'est pas toi, révoque-la depuis ton compte."
+		}
+	}
+}

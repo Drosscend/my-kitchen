@@ -119,7 +119,7 @@ test.group('Notification settings', (group) => {
 
 		const page = await client.get('/account').loginAs(user).withInertia();
 		page.assertInertiaPropsContains({
-			pushDevices: [{ label: 'Chrome sur Android', endpoint: 'https://1.1.1.1/one' }],
+			pushDevices: [{ browser: 'Chrome', system: 'Android', isMobile: true, endpoint: 'https://1.1.1.1/one' }],
 			notifications: { expiryPush: true, securityPush: true },
 		});
 		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();

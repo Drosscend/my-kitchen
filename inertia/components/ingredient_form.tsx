@@ -5,7 +5,6 @@ import { CheckIcon, MinusIcon, PlusIcon } from 'lucide-react';
 import { type KeyboardEvent, type MouseEvent, type RefObject, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { daysUntil } from '#core/dates';
-import { formatAmount } from '#core/text';
 import { AddedList, type Addition } from '~/components/added_list';
 import { CatalogSelect } from '~/components/catalog_select';
 import { ExpiryChoice } from '~/components/expiry_choice';
@@ -13,13 +12,16 @@ import { ExpiryStamp } from '~/components/expiry_stamp';
 import { FormField } from '~/components/form_field';
 import { categoryIcon, stateIcon } from '~/components/option_icons';
 import { ProductField } from '~/components/product_field';
+import { ProductSummary } from '~/components/product_summary';
 import { Button } from '~/components/ui/button';
 import { Field, FieldTitle } from '~/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '~/components/ui/input-group';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { defaultState, type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
+import { useCatalogOptions } from '~/lib/catalog_options';
 import { inState, recognizeProduct, suggestProducts, type Product } from '~/lib/product';
 import { usesTouch } from '~/lib/touch';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
 
@@ -68,39 +70,6 @@ function draftOf(product: Product): Draft {
 	};
 }
 
-interface ProductSummaryProps {
-	product: Product;
-	state: string;
-	catalog: Catalog;
-	isEditing: boolean;
-	onToggleEditing: () => void;
-}
-
-function ProductSummary({ product, state, catalog, isEditing, onToggleEditing }: ProductSummaryProps) {
-	const { ingredient } = product;
-
-	return (
-		<div className="flex items-center gap-2.5">
-			{categoryIcon(product.category)}
-			<p className="min-w-0 flex-1">
-				<span className="font-semibold">
-					{catalog.categories.find(({ value }) => value === product.category)?.label}
-				</span>
-				<span className="block text-muted-foreground">
-					{catalog.states.find(({ value }) => value === state)?.label}
-					{ingredient &&
-						(ingredient.quantity > 0
-							? `, ${formatAmount(ingredient.quantity)} ${ingredient.unitLabel} en stock`
-							: ', épuisé')}
-				</span>
-			</p>
-			<Button variant="link" aria-expanded={isEditing} onClick={onToggleEditing}>
-				Modifier
-			</Button>
-		</div>
-	);
-}
-
 interface IngredientFormProps {
 	ingredients: Ingredient[];
 	catalog: Catalog;
@@ -111,6 +80,8 @@ interface IngredientFormProps {
 export function IngredientForm({ ingredients, catalog, commonProducts, nameInput }: IngredientFormProps) {
 	const household = useHousehold();
 	const { today } = usePage().props;
+	const options = useCatalogOptions(catalog);
+	const t = useTranslate();
 	const [draft, setDraft] = useState(EMPTY_DRAFT);
 	const [additions, setAdditions] = useState<Addition[]>([]);
 	const [addedName, setAddedName] = useState<string | null>(null);
@@ -274,7 +245,6 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 								<ProductSummary
 									product={product}
 									state={state}
-									catalog={catalog}
 									isEditing={isEditing}
 									onToggleEditing={() => change({ isEditing: !isEditing })}
 								/>
@@ -283,7 +253,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							{isEditingProduct && !ingredient && (
 								<FormField label="Catégorie" error={missing === 'category' ? 'Choisis une catégorie' : errors.category}>
 									<CatalogSelect
-										options={catalog.categories}
+										options={options.categories}
 										value={product.category}
 										icon={categoryIcon}
 										onValueChange={(category) =>
@@ -308,7 +278,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 										value={[state]}
 										onValueChange={(pressed) => pressed[0] && changeState(pressed[0])}
 									>
-										{catalog.states.map(({ value, label }) => (
+										{options.states.map(({ value, label }) => (
 											<ToggleGroupItem
 												key={value}
 												value={value}
@@ -341,11 +311,11 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 								/>
 								<InputGroupAddon align="inline-end" className="gap-1">
 									{ingredient ? (
-										<span className="px-2">{catalog.units.find(({ value }) => value === ingredient.unit)?.plural}</span>
+										<span className="px-2">{t(`catalog.units.${ingredient.unit}`, { count: 2 })}</span>
 									) : (
 										<CatalogSelect
 											ariaLabel="Unité"
-											options={catalog.units}
+											options={options.units}
 											value={product?.unit ?? 'piece'}
 											onValueChange={(unit) => product && change({ product: { ...product, unit, quantity: null } })}
 											triggerClassName="border-0 px-2 shadow-none"

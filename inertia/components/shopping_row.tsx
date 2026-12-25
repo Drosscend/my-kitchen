@@ -5,7 +5,7 @@ import { ItemDialog } from '~/components/item_dialog';
 import { Button } from '~/components/ui/button';
 import { Checkbox } from '~/components/ui/checkbox';
 import { type Catalog } from '~/lib/catalog';
-import { purchaseLabel } from '~/lib/purchase_label';
+import { useQuantityFormat } from '~/lib/quantities';
 import { type ShoppingItem } from '~/lib/shopping_types';
 import { useBasketToggle } from '~/lib/use_basket_toggle';
 import { useHousehold } from '~/lib/use_household';
@@ -25,6 +25,7 @@ export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: Sho
 	const household = useHousehold();
 	const router = useRouter();
 	const toggle = useBasketToggle(item);
+	const format = useQuantityFormat();
 	const [isEditing, setEditing] = useState(false);
 
 	return (
@@ -53,7 +54,7 @@ export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: Sho
 						onClick={() => setEditing(true)}
 						className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
 					>
-						{purchaseLabel(item.quantity, item.unit, catalog)}
+						{format.toBuy(item.quantity, item.unit)}
 					</Button>
 					<Button
 						variant="ghost"

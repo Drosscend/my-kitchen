@@ -1,18 +1,18 @@
 import { inject } from '@adonisjs/core';
 import logger from '@adonisjs/core/services/logger';
+import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import { InventoryQuery, type IngredientView } from '#inventory/queries/inventory_query';
 import { NotifyDevices } from '#notifications/actions/notify_devices';
 import {
 	type HouseholdExpiryAlerts,
-	expiryDigestHeadline,
-	expiryDigestSummary,
 	isExpiryAlertStatus,
 	noticeKey,
 	type ExpiryAlert,
 } from '#notifications/domain/expiry_alert';
 import { signUnsubscribeToken } from '#notifications/domain/unsubscribe_token';
 import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail';
+import { expiryDigestHeadline, expiryDigestSummary } from '#notifications/mails/expiry_digest_texts';
 import {
 	ExpiryDigestRecipientsQuery,
 	type ExpiryDigestRecipient,
@@ -68,6 +68,7 @@ export class SendExpiryDigests {
 		private readonly inventory: InventoryQuery,
 		private readonly notices: ExpiryNoticeRepository,
 		private readonly devices: NotifyDevices,
+		private readonly i18n: I18n,
 	) {}
 
 	async execute() {
@@ -112,7 +113,17 @@ export class SendExpiryDigests {
 			return false;
 		}
 
-		await mail.send(new ExpiryDigestMail(email, signUnsubscribeToken(userId), unmailed, inventoryPath(unmailed)));
+		await mail.send(
+			new ExpiryDigestMail(
+				email,
+				{
+					households: unmailed,
+					inventoryPath: inventoryPath(unmailed),
+					unsubscribeToken: signUnsubscribeToken(userId),
+				},
+				this.i18n,
+			),
+		);
 		await this.#remember(userId, unmailed, { isMailPending: false });
 
 		return true;
@@ -125,8 +136,8 @@ export class SendExpiryDigests {
 			userId,
 			alert: 'expiry',
 			message: {
-				title: expiryDigestHeadline(alerts),
-				body: expiryDigestSummary(alerts),
+				title: expiryDigestHeadline(this.i18n, alerts),
+				body: expiryDigestSummary(this.i18n, alerts),
 				url: inventoryPath(pantries),
 			},
 		});

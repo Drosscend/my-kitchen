@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import { appUrl } from '#config/app';
@@ -25,6 +26,7 @@ export class RequestPasswordReset {
 		private readonly users: UserRepository,
 		private readonly tokens: PasswordResetTokenRepository,
 		private readonly transactions: TransactionManager,
+		private readonly i18n: I18n,
 	) {}
 
 	async execute(input: InferInput<typeof RequestPasswordReset.validator>): Promise<void> {
@@ -51,7 +53,7 @@ export class RequestPasswordReset {
 				expiresAt: addHours(new Date(), 1),
 			});
 
-			return new PasswordResetMail(user.email, user.name, `${appUrl}/reset-password/${token.value}`);
+			return new PasswordResetMail(user.email, `${appUrl}/reset-password/${token.value}`, this.i18n);
 		});
 
 		if (resetMail) {

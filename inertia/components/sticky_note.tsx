@@ -1,20 +1,17 @@
 import { cn } from 'cn';
 import { type ComponentProps } from 'react';
-import { formatAmount } from '#core/text';
 import { CategoryMark } from '~/components/category_mark';
 import { ExpiryStamp } from '~/components/expiry_stamp';
 import { CATEGORY_SWATCHES, type Ingredient } from '~/lib/catalog';
 
-type NoteIngredient = Pick<
-	Ingredient,
-	'name' | 'category' | 'quantity' | 'unitLabel' | 'expiryStatus' | 'expiresOn' | 'daysLeft'
->;
+type NoteIngredient = Pick<Ingredient, 'name' | 'category' | 'expiryStatus' | 'expiresOn' | 'daysLeft'>;
 
 interface StickyNoteProps extends ComponentProps<'li'> {
 	ingredient: NoteIngredient;
+	amount: string;
 }
 
-export function StickyNote({ ingredient, className, children, ...props }: StickyNoteProps) {
+export function StickyNote({ ingredient, amount, className, children, ...props }: StickyNoteProps) {
 	return (
 		<li
 			{...props}
@@ -32,9 +29,7 @@ export function StickyNote({ ingredient, className, children, ...props }: Sticky
 			</span>
 			<span className="mt-auto flex items-center justify-between gap-2">
 				<ExpiryStamp {...ingredient} className="-rotate-4 bg-transparent sm:h-6.5 sm:text-sm" />
-				<span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums">
-					{formatAmount(ingredient.quantity)} {ingredient.unitLabel}
-				</span>
+				<span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums">{amount}</span>
 			</span>
 			{children}
 		</li>

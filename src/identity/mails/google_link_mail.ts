@@ -1,55 +1,32 @@
-import { BaseMail } from '@adonisjs/mail';
 import { appUrl } from '#config/app';
-import { formatSecurityMailDate } from '#identity/mails/security_mail_date';
+import { ApplicationMail, formatMailDate, markedText, type MailContent } from '#shared/mails/application_mail';
+import type { I18n } from '@adonisjs/i18n';
 
-const texts = {
-	linked: {
-		subject: 'Un compte Google est lié à ton compte',
-		consequence: 'Il permet maintenant de se connecter à Mon Garde-Manger.',
-		advice: 'Délie-le depuis ta page compte, puis change ton mot de passe.',
-	},
-	unlinked: {
-		subject: 'Ton compte Google est délié',
-		consequence: 'Tu te connectes maintenant avec ton adresse et ton mot de passe.',
-		advice: 'Change ton mot de passe tout de suite depuis ta page compte.',
-	},
-};
-
-export default class GoogleLinkMail extends BaseMail {
+export default class GoogleLinkMail extends ApplicationMail {
 	constructor(
-		private readonly recipient: string,
-		private readonly change: keyof typeof texts,
+		recipient: string,
+		private readonly change: 'linked' | 'unlinked',
 		private readonly changedAt: Date,
+		i18n: I18n,
 	) {
-		super();
+		super(recipient, i18n);
 	}
 
-	prepare() {
-		const { subject, consequence, advice } = texts[this.change];
-		const date = formatSecurityMailDate(this.changedAt);
-		const accountUrl = `${appUrl}/account`;
+	protected content(): MailContent {
+		const { i18n, change } = this;
 
-		this.message
-			.to(this.recipient)
-			.subject(subject)
-			.htmlView('emails/google_link', {
-				subject,
-				preheader: consequence,
-				logoUrl: `${appUrl}/email-logo.png`,
-				consequence,
-				advice,
-				date,
-				email: this.recipient,
-				accountUrl,
-			})
-			.text(
-				[
-					`${subject}. ${consequence}`,
-					`Compte ${this.recipient}, le ${date}.`,
-					'',
-					`Ce n'est pas toi ? ${advice}`,
-					accountUrl,
-				].join('\n'),
-			);
+		return {
+			subject: i18n.t(`emails.google_${change}.subject`),
+			preheader: i18n.t(`emails.google_${change}.consequence`),
+			title: markedText(i18n, `emails.google_${change}.subject`),
+			lead: markedText(i18n, `emails.google_${change}.consequence`),
+			facts: [
+				{ label: i18n.t('emails.date'), value: formatMailDate(i18n, this.changedAt) },
+				{ label: i18n.t('emails.account'), value: this.recipient },
+			],
+			advice: i18n.t(`emails.google_${change}.advice`),
+			action: { label: i18n.t('emails.open_account'), url: `${appUrl}/account` },
+			isAboutSecurity: true,
+		};
 	}
 }

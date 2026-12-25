@@ -44,7 +44,7 @@ export default class AccountController {
 			vapidPublicKey: webPushConfig?.publicKey ?? null,
 			mcpUrl: mcpResourceUrl,
 			canSignInWithGoogle: isGoogleSignInEnabled,
-			departureReasons: DEPARTURE_REASONS,
+			departureReasons: [...DEPARTURE_REASONS],
 		});
 	}
 }
