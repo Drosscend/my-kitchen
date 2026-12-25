@@ -1,14 +1,11 @@
 import { Form, useRouter } from '@adonisjs/inertia/react';
-import { format } from '#core/dates';
 import { type Data } from '@generated/data';
 import { Button } from '~/components/ui/button';
-
-function formatDate(value: string) {
-	return format(value, 'd MMM yyyy');
-}
+import { useDateFormat } from '~/lib/dates';
 
 export function ReceivedInvitations({ invitations }: { invitations: Data.Households.ReceivedInvitation[] }) {
 	const router = useRouter();
+	const date = useDateFormat();
 
 	return (
 		<ul id="invitations" aria-label="Invitations reçues" className="flex scroll-mt-6 flex-col gap-6">
@@ -23,7 +20,7 @@ export function ReceivedInvitations({ invitations }: { invitations: Data.Househo
 						<p className="text-[15px] leading-snug font-semibold">
 							{invitation.inviterName} t'invite dans {invitation.householdName}
 						</p>
-						<p className="mt-0.5 text-sm text-muted-foreground">Jusqu'au {formatDate(invitation.expiresAt)}</p>
+						<p className="mt-0.5 text-sm text-muted-foreground">Jusqu'au {date.day(invitation.expiresAt)}</p>
 					</div>
 					<div className="flex gap-2">
 						<Button

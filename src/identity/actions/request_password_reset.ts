@@ -2,8 +2,8 @@ import { inject } from '@adonisjs/core';
 import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
+import { DateTime } from 'luxon';
 import { appUrl } from '#config/app';
-import { addHours } from '#core/dates';
 import { EmailAddress, MAX_EMAIL_LENGTH } from '#identity/domain/email_address';
 import { generateSecureToken } from '#identity/domain/secure_token';
 import { TokenIdentifier } from '#identity/domain/token_identifier';
@@ -50,7 +50,7 @@ export class RequestPasswordReset {
 				id: TokenIdentifier.generate(),
 				userId: user.getIdentifier(),
 				tokenHash: token.hash,
-				expiresAt: addHours(new Date(), 1),
+				expiresAt: DateTime.now().plus({ hours: 1 }).toJSDate(),
 			});
 
 			return new PasswordResetMail(user.email, `${appUrl}/reset-password/${token.value}`, this.i18n);

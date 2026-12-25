@@ -1,4 +1,5 @@
-import { daysUntil, isValid, parseISO } from '#core/dates';
+import { DateTime } from 'luxon';
+import { daysUntil } from '#core/dates';
 import { err, ok, type Result } from '#core/result';
 import {
 	INGREDIENT_CATEGORIES,
@@ -32,7 +33,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const URGENCY = { expired: 4, soon: 3, check: 2, ok: 1, none: 0 } satisfies Record<ExpiryStatus, number>;
 
 export function validateExpiryDate(value: string): Result<string, InvalidExpiryDateError> {
-	const valid = ISO_DATE.test(value) && isValid(parseISO(value));
+	const valid = ISO_DATE.test(value) && DateTime.fromISO(value).isValid;
 
 	return valid ? ok(value) : err({ type: 'invalid_expiry_date' });
 }

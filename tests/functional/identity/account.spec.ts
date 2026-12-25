@@ -219,7 +219,7 @@ test.group('Account', (group) => {
 		const message = await queuedMessageOf(mailer, DepartureMail);
 		message.assertTo('my-kitchen@kevin-dev.com');
 		message.assertTextIncludes('Raison : Autre');
-		message.assertTextIncludes('Âge du compte : moins d’une minute');
+		message.assertTextIncludes('Compte ouvert : il y a');
 		message.assertTextIncludes('Trop de <b>saisie</b>');
 		const content = JSON.stringify(message.nodeMailerMessage);
 		assert.notInclude(content, 'ada@example.com');

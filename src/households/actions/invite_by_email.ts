@@ -2,8 +2,8 @@ import { inject } from '@adonisjs/core';
 import { I18n } from '@adonisjs/i18n';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
+import { DateTime } from 'luxon';
 import { appUrl } from '#config/app';
-import { addDays } from '#core/dates';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import {
@@ -66,7 +66,7 @@ export class InviteByEmail {
 				invitedById: actor.getIdentifier(),
 				email: email.value,
 				tokenHash: token.hash,
-				expiresAt: addDays(new Date(), INVITATION_VALIDITY_DAYS),
+				expiresAt: DateTime.now().plus({ days: INVITATION_VALIDITY_DAYS }).toJSDate(),
 			});
 
 			return ok(household);

@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { I18n } from '@adonisjs/i18n';
+import { DateTime } from 'luxon';
 import { appUrl } from '#config/app';
-import { addDays } from '#core/dates';
 import { generateSecureToken } from '#identity/domain/secure_token';
 import { TokenIdentifier } from '#identity/domain/token_identifier';
 import EmailChangeMail from '#identity/mails/email_change_mail';
@@ -29,7 +29,7 @@ export class EmailVerificationLink {
 			userId: user.getIdentifier(),
 			email,
 			tokenHash: token.hash,
-			expiresAt: addDays(new Date(), 1),
+			expiresAt: DateTime.now().plus({ days: 1 }).toJSDate(),
 		});
 
 		const url = `${appUrl}/verify-email/${token.value}`;

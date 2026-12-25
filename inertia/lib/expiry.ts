@@ -1,4 +1,4 @@
-import { add, format, formatISO, isSameYear, parseISO, subDays, type Duration } from '#core/dates';
+import { DateTime, type DurationLikeObject } from 'luxon';
 import { type Batch } from '~/lib/catalog';
 
 function soonLabel(daysLeft: number) {
@@ -12,21 +12,21 @@ function soonLabel(daysLeft: number) {
 /**
  * The current year comes from the `daysLeft` of the server, not from the browser clock.
  */
-function formatExpiryDate(expiresOn: string, daysLeft: number) {
-	const date = parseISO(expiresOn);
+function formatExpiryDate(expiresOn: string, daysLeft: number, locale: string) {
+	const date = DateTime.fromISO(expiresOn, { locale });
+	const isCurrentYear = date.hasSame(date.minus({ days: daysLeft }), 'year');
 
-	return format(date, isSameYear(date, subDays(date, daysLeft)) ? 'd MMM' : 'd MMM yyyy');
+	return date.toLocaleString({ day: 'numeric', month: 'short', year: isCurrentYear ? undefined : 'numeric' });
 }
 
-export function dateIn(duration: Duration, today: string) {
-	return formatISO(add(parseISO(today), duration), { representation: 'date' });
+export function dateIn(duration: DurationLikeObject, today: string) {
+	return DateTime.fromISO(today).plus(duration).toFormat('yyyy-MM-dd');
 }
 
-export function expiryLabel({
-	expiryStatus,
-	expiresOn,
-	daysLeft,
-}: Pick<Batch, 'expiryStatus' | 'expiresOn' | 'daysLeft'>) {
+export function expiryLabel(
+	{ expiryStatus, expiresOn, daysLeft }: Pick<Batch, 'expiryStatus' | 'expiresOn' | 'daysLeft'>,
+	locale: string,
+) {
 	if (expiresOn === null || daysLeft === null) {
 		return 'Sans date';
 	}
@@ -39,6 +39,6 @@ export function expiryLabel({
 		case 'soon':
 			return soonLabel(daysLeft);
 		default:
-			return formatExpiryDate(expiresOn, daysLeft);
+			return formatExpiryDate(expiresOn, daysLeft, locale);
 	}
 }

@@ -119,7 +119,7 @@ export type IngredientState = (typeof INGREDIENT_STATE_VALUES)[number];
 
 export type ExpiryKind = (typeof EXPIRY_KIND_VALUES)[number];
 
-export function keysOf<TCatalog extends object>(catalog: TCatalog) {
+function keysOf<TCatalog extends object>(catalog: TCatalog) {
 	// SAFETY: The catalogs are object literals, so their runtime keys are exactly their key type.
 	return Object.keys(catalog) as (keyof TCatalog)[];
 }

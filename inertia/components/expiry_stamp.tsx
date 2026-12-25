@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { cn } from 'cn';
 import { type Batch } from '~/lib/catalog';
 import { expiryLabel } from '~/lib/expiry';
@@ -15,6 +16,8 @@ type ExpiryStampProps = Pick<Batch, 'expiryStatus' | 'expiresOn' | 'daysLeft'> &
 };
 
 export function ExpiryStamp({ className, ...expiry }: ExpiryStampProps) {
+	const { locale } = usePage().props;
+
 	return (
 		<span
 			data-tone={tone(expiry)}
@@ -28,7 +31,7 @@ export function ExpiryStamp({ className, ...expiry }: ExpiryStampProps) {
 				className,
 			)}
 		>
-			{expiryLabel(expiry)}
+			{expiryLabel(expiry, locale)}
 		</span>
 	);
 }

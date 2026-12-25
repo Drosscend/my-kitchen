@@ -1,7 +1,7 @@
 import { BaseEvent } from '@adonisjs/core/events';
 import type { User } from '#identity/domain/user';
 
-export type AccountChange =
+type AccountChange =
 	| { type: 'password_changed' }
 	| { type: 'email_changed' }
 	| { type: 'google_linked' }

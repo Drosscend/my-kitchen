@@ -44,9 +44,6 @@ export class CookingSessionRepository {
 		return null;
 	}
 
-	/**
-	 * Objects go to the driver as they are: a serialized string would be stored as a JSON string, not as the document.
-	 */
 	async #insert(code: string, payload: CreateSessionPayload) {
 		const inserted = await this.transactions
 			.currentDatabase()

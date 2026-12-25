@@ -1,7 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
-import { addHours } from '#core/dates';
+import { DateTime } from 'luxon';
 import { RequestPasswordReset } from '#identity/actions/request_password_reset';
 import PasswordResetMail from '#identity/mails/password_reset_mail';
 import { db } from '#shared/services/db';
@@ -30,7 +30,7 @@ test.group('RequestPasswordReset', (group) => {
 
 		const [token] = await storedTokens();
 		assert.equal(token.user_id, user.id);
-		assert.isAtLeast(token.expires_at.getTime(), addHours(before, 1).getTime());
+		assert.isAtLeast(token.expires_at.getTime(), DateTime.fromJSDate(before).plus({ hours: 1 }).toMillis());
 		mailer.mails.assertQueuedCount(PasswordResetMail, 1);
 		const message = await queuedMessage(mailer);
 		message.assertTo('ada@example.com');

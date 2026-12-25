@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { addHours } from '#core/dates';
+import { DateTime } from 'luxon';
 import type { RecipeView } from '#recipes/queries/recipe_query';
 
 export const SESSION_CODE_PATTERN = /^\d{6}$/;
@@ -89,7 +89,9 @@ export function sessionExpiry(state: CookingSessionState, now: Date) {
 		.filter((timer) => timer.pausedRemaining === undefined)
 		.map((timer) => timer.startedAt + timer.total * 1000);
 
-	return addHours(Math.max(now.getTime(), ...timerEnds), 6);
+	return DateTime.fromMillis(Math.max(now.getTime(), ...timerEnds))
+		.plus({ hours: 6 })
+		.toJSDate();
 }
 
 export function generateSessionCode() {

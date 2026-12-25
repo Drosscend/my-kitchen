@@ -1,5 +1,6 @@
-import { addDays, formatISO, parseISO, today } from '#core/dates';
+import { DateTime } from 'luxon';
+import { today } from '#core/dates';
 
 export function inDays(days: number) {
-	return formatISO(addDays(parseISO(today()), days), { representation: 'date' });
+	return DateTime.fromISO(today()).plus({ days }).toFormat('yyyy-MM-dd');
 }

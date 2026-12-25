@@ -1,5 +1,6 @@
 import { BaseMail } from '@adonisjs/mail';
 import { appUrl } from '#config/app';
+import { kitchenTimeZone } from '#core/dates';
 import type { I18n } from '@adonisjs/i18n';
 
 interface MarkedText {
@@ -56,7 +57,7 @@ export function formatMailDate(i18n: I18n, date: Date) {
 		year: 'numeric',
 		hour: '2-digit',
 		minute: '2-digit',
-		timeZone: 'Europe/Paris',
+		timeZone: kitchenTimeZone,
 	});
 }
 

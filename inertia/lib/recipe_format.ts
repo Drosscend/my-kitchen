@@ -1,4 +1,4 @@
-import { differenceInCalendarDays, intlFormatDistance } from '#core/dates';
+import { DateTime } from 'luxon';
 import { formatAmount } from '#core/text';
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/lib/recipe_types';
 
@@ -123,21 +123,19 @@ export function formatRecipeText(recipe: Recipe) {
 
 function distanceUnit(days: number) {
 	if (days < 7) {
-		return 'day';
+		return 'days';
 	}
 
 	if (days < 31) {
-		return 'week';
+		return 'weeks';
 	}
 
-	return days < 366 ? 'month' : 'year';
+	return days < 366 ? 'months' : 'years';
 }
 
-/**
- * Left to choose the unit, date-fns would also count hours and quarters.
- */
-export function formatSince(date: string, now = new Date()) {
-	const days = differenceInCalendarDays(now, date);
+export function formatSince(date: string, locale: string, now: DateTime = DateTime.now()) {
+	const since = DateTime.fromISO(date);
+	const { days } = now.startOf('day').diff(since.startOf('day'), 'days');
 
-	return intlFormatDistance(date, now, { locale: 'fr', unit: distanceUnit(days) });
+	return since.toRelativeCalendar({ base: now, locale, unit: distanceUnit(days) });
 }

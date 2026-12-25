@@ -23,7 +23,7 @@
 	"departure": {
 		"subject": "Un compte vient d'être supprimé",
 		"reason": "Raison",
-		"age": "Âge du compte"
+		"opened": "Compte ouvert"
 	},
 	"email_change": {
 		"subject": "Confirme ta nouvelle adresse e-mail",

@@ -1,5 +1,6 @@
 import '@japa/assert';
 import { test } from '@japa/runner';
+import { DateTime } from 'luxon';
 import { formatSince, resolveStep } from './recipe_format.js';
 
 test.group('Recipe age', () => {
@@ -16,15 +17,15 @@ test.group('Recipe age', () => {
 			{ date: new Date(2024, 5, 1), expected: 'il y a 2 ans' },
 		])
 		.run(({ assert }, { date, expected }) => {
-			assert.equal(formatSince(date.toISOString(), new Date(2026, 11, 12, 9)), expected);
+			assert.equal(formatSince(date.toISOString(), 'fr', DateTime.local(2026, 12, 12, 9)), expected);
 		});
 
 	test('starts weeks on Monday', ({ assert }) => {
-		const sunday = new Date(2026, 11, 13, 9);
+		const sunday = DateTime.local(2026, 12, 13, 9);
 
-		assert.equal(formatSince(new Date(2026, 11, 5).toISOString(), sunday), 'la semaine dernière');
-		assert.equal(formatSince(new Date(2026, 10, 30).toISOString(), sunday), 'la semaine dernière');
-		assert.equal(formatSince(new Date(2026, 10, 29).toISOString(), sunday), 'il y a 2 semaines');
+		assert.equal(formatSince(new Date(2026, 11, 5).toISOString(), 'fr', sunday), 'la semaine dernière');
+		assert.equal(formatSince(new Date(2026, 10, 30).toISOString(), 'fr', sunday), 'la semaine dernière');
+		assert.equal(formatSince(new Date(2026, 10, 29).toISOString(), 'fr', sunday), 'il y a 2 semaines');
 	});
 });
 

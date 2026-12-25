@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
+import { DateTime } from 'luxon';
 import { appUrl } from '#config/app';
-import { addDays } from '#core/dates';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import {
@@ -54,7 +54,7 @@ export class CreateInvitationLink {
 				invitedById: actor.getIdentifier(),
 				email: null,
 				tokenHash: token.hash,
-				expiresAt: addDays(new Date(), INVITATION_VALIDITY_DAYS),
+				expiresAt: DateTime.now().plus({ days: INVITATION_VALIDITY_DAYS }).toJSDate(),
 			});
 
 			return ok(`${appUrl}${invitationPath(token.value)}`);

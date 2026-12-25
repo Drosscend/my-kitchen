@@ -1,5 +1,6 @@
 import { BaseMail } from '@adonisjs/mail';
 import { appUrl } from '#config/app';
+import { kitchenTimeZone } from '#core/dates';
 import { capitalize } from '#core/text';
 import {
 	groupExpiryAlerts,
@@ -77,7 +78,7 @@ export default class ExpiryDigestMail extends BaseMail {
 			weekday: 'long',
 			day: 'numeric',
 			month: 'long',
-			timeZone: 'Europe/Paris',
+			timeZone: kitchenTimeZone,
 		});
 
 		const title = markedText(i18n, 'emails.expiry_digest.title', {

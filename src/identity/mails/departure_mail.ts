@@ -1,4 +1,4 @@
-import { formatDistance } from '#core/dates';
+import { DateTime } from 'luxon';
 import { ApplicationMail, markedText, type MailContent } from '#shared/mails/application_mail';
 import env from '#start/env';
 import type { DepartureReason } from '#identity/domain/departure_reason';
@@ -25,6 +25,12 @@ export default class DepartureMail extends ApplicationMail {
 	protected content(): MailContent {
 		const { i18n } = this;
 		const { comment, createdAt, deletedAt } = this.departure;
+
+		const opened = DateTime.fromJSDate(createdAt).toRelative({
+			base: DateTime.fromJSDate(deletedAt),
+			locale: i18n.locale,
+		});
+
 		const reason = i18n.t(`account.departure_reasons.${this.departure.reason}`);
 
 		return {
@@ -33,7 +39,7 @@ export default class DepartureMail extends ApplicationMail {
 			title: markedText(i18n, 'emails.departure.subject'),
 			facts: [
 				{ label: i18n.t('emails.departure.reason'), value: reason },
-				{ label: i18n.t('emails.departure.age'), value: formatDistance(createdAt, deletedAt) },
+				{ label: i18n.t('emails.departure.opened'), value: opened ?? '' },
 			],
 			comment,
 		};

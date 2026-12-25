@@ -1,16 +1,12 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { BellPlusIcon, LockIcon, MailIcon, MonitorIcon, SendIcon, SmartphoneIcon, Trash2Icon } from 'lucide-react';
-import { format } from '#core/dates';
 import { type Data } from '@generated/data';
 import { SettingsCard } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { Switch } from '~/components/ui/switch';
+import { useDateFormat } from '~/lib/dates';
 import { useTranslate } from '~/lib/translate';
 import { type usePushSubscription } from '~/lib/use_push_subscription';
-
-function formatDate(value: string) {
-	return format(value, 'd MMM yyyy');
-}
 
 function AccountNotificationsSwitch({
 	label,
@@ -47,6 +43,7 @@ interface AccountNotificationsDeviceProps {
 function AccountNotificationsDevice({ device, isThisDevice, onRemove }: AccountNotificationsDeviceProps) {
 	const router = useRouter();
 	const t = useTranslate();
+	const date = useDateFormat();
 	const browser = device.browser ?? t('account.unknown_browser');
 	const name = device.system ? t('account.device', { browser, system: device.system }) : browser;
 
@@ -60,7 +57,7 @@ function AccountNotificationsDevice({ device, isThisDevice, onRemove }: AccountN
 			<div className="min-w-0 flex-1">
 				<p className="text-[15px] leading-snug font-semibold">{name}</p>
 				<p className="text-sm text-muted-foreground">
-					{isThisDevice ? 'Cet appareil, ajouté' : 'Ajouté'} le {formatDate(device.createdAt)}
+					{isThisDevice ? 'Cet appareil, ajouté' : 'Ajouté'} le {date.day(device.createdAt)}
 				</p>
 			</div>
 			<Button

@@ -1,4 +1,5 @@
 import { Link } from '@adonisjs/inertia/react';
+import { usePage } from '@inertiajs/react';
 import { BookOpenIcon, CarrotIcon, PlusIcon, SearchIcon, SearchXIcon, TimerIcon, UsersIcon } from 'lucide-react';
 import { plural } from '#core/text';
 import { CatalogSelect } from '~/components/catalog_select';
@@ -32,6 +33,7 @@ function magnetFor(id: string) {
 
 function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch }) {
 	const household = useHousehold();
+	const { locale } = usePage().props;
 
 	return (
 		<li
@@ -68,7 +70,7 @@ function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch 
 						</span>
 					)}
 				</p>
-				<p className="text-muted-foreground">Ajoutée {formatSince(recipe.createdAt)}</p>
+				<p className="text-muted-foreground">Ajoutée {formatSince(recipe.createdAt, locale)}</p>
 			</div>
 		</li>
 	);

@@ -5,7 +5,7 @@ import { UserIdentifier } from '#identity/domain/user_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
 
-export interface HouseholdAlerts {
+interface HouseholdAlerts {
 	id: HouseholdIdentifier;
 	name: string;
 	isFollowed: boolean;

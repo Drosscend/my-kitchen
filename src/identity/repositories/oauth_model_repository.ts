@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { sql } from 'kysely';
-import { addSeconds } from '#core/dates';
+import { DateTime } from 'luxon';
 import { hashSecureToken } from '#identity/domain/secure_token';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
@@ -37,7 +37,7 @@ export class OAuthModelRepository {
 	async upsert(kind: string, id: string, payload: AdapterPayload, expiresIn?: number) {
 		const database = this.transactions.currentDatabase();
 		const grantId = kind === 'Grant' ? id : (payload.grantId ?? null);
-		const expiresAt = expiresIn ? addSeconds(new Date(), expiresIn) : null;
+		const expiresAt = expiresIn ? DateTime.now().plus({ seconds: expiresIn }).toJSDate() : null;
 
 		const row = {
 			payload: sql<Json>`${storedPayload(kind, payload)}::jsonb`,

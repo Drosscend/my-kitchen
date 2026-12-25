@@ -6,8 +6,6 @@ const capabilities = ['identity', 'households', 'inventory', 'recipes', 'cooking
 
 const deliveryImports = { regex: '^(#app/|~/)', message: 'src never imports the delivery layer (ADR 0015).' };
 
-const dateLibrary = { name: 'date-fns', message: 'Import it from #core/dates, which sets its defaults.' };
-
 function importsAbove(files: string[], above: string[], below: string[]): OxlintOverride {
 	return {
 		files,
@@ -15,7 +13,6 @@ function importsAbove(files: string[], above: string[], below: string[]): Oxlint
 			'no-restricted-imports': [
 				'error',
 				{
-					paths: [dateLibrary],
 					patterns: [
 						deliveryImports,
 						...(above.length > 0
@@ -67,7 +64,6 @@ export default boringnodePreset({
 		'import/no-cycle': 'error',
 		'no-inline-comments': 'error',
 		'no-negated-condition': 'error',
-		'no-restricted-imports': ['error', { paths: [dateLibrary] }],
 		'no-shadow': 'error',
 		'project-style/no-em-dash': 'error',
 		'project-style/no-ui-arrow': 'error',
@@ -88,10 +84,6 @@ export default boringnodePreset({
 			importsAbove([`src/${capability}/**`], capabilities.slice(rank + 1), capabilities.slice(0, rank)),
 		),
 		{
-			files: ['src/core/dates.ts'],
-			rules: { 'no-restricted-imports': 'off' },
-		},
-		{
 			files: ['inertia/**/*.{ts,tsx}'],
 			rules: {
 				// Only on the client: a constructor-injected type is also a runtime
@@ -101,7 +93,6 @@ export default boringnodePreset({
 					'error',
 					{
 						paths: [
-							dateLibrary,
 							{
 								name: 'react',
 								importNames: ['memo', 'useCallback', 'useMemo'],

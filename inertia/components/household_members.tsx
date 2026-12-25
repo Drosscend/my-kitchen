@@ -2,11 +2,11 @@ import { useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
 import { LinkIcon, MailIcon, UserMinusIcon, XIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
-import { format } from '#core/dates';
 import { type Data } from '@generated/data';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { InviteMemberDialog } from '~/components/invite_member_dialog';
 import { Button } from '~/components/ui/button';
+import { useDateFormat } from '~/lib/dates';
 
 function HouseholdMembersCard({
 	avatar,
@@ -59,6 +59,7 @@ export function HouseholdMembers({
 }) {
 	const { user } = usePage().props;
 	const router = useRouter();
+	const date = useDateFormat();
 
 	return (
 		<ul className="grid grid-cols-[repeat(auto-fill,minmax(15.5rem,1fr))] gap-x-5 gap-y-6 max-sm:gap-4">
@@ -120,7 +121,7 @@ export function HouseholdMembers({
 							</span>
 						}
 						label={invitation.email ?? "Lien d'invitation"}
-						value={`Invitation jusqu'au ${format(invitation.expiresAt, 'd MMM')}`}
+						value={`Invitation jusqu'au ${date.dayOfYear(invitation.expiresAt)}`}
 					>
 						<HouseholdMembersBadge>En attente</HouseholdMembersBadge>
 						<Button

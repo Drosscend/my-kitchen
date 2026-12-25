@@ -1,9 +1,9 @@
 import { Form, Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
-import { format } from '#core/dates';
 import { type Data } from '@generated/data';
 import { AuthShell } from '~/components/auth_shell';
 import { Button } from '~/components/ui/button';
+import { useDateFormat } from '~/lib/dates';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
@@ -13,6 +13,8 @@ type PageProps = InertiaProps<{
 }>;
 
 export default function ShowInvitation({ token, status, invitation }: PageProps) {
+	const date = useDateFormat();
+
 	if (!invitation) {
 		return (
 			<>
@@ -35,7 +37,7 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 			<Head title={`Rejoindre ${invitation.householdName}`} />
 			<AuthShell
 				title={`Rejoindre ${invitation.householdName}`}
-				footer={`Invitation valable jusqu'au ${format(invitation.expiresAt, 'd MMMM yyyy')}`}
+				footer={`Invitation valable jusqu'au ${date.longDay(invitation.expiresAt)}`}
 			>
 				<p className="text-sm">
 					{invitation.inviterName} t'invite à partager le garde-manger, la liste de courses et les recettes de ce foyer.

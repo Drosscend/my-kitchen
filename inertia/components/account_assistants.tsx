@@ -1,6 +1,5 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { PlugIcon, PlusIcon } from 'lucide-react';
-import { format } from '#core/dates';
 import { type Data } from '@generated/data';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { ConnectorGuide } from '~/components/connector_guide';
@@ -8,10 +7,7 @@ import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { SettingsCard } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
-
-function formatDate(value: string) {
-	return format(value, 'd MMM yyyy');
-}
+import { useDateFormat } from '~/lib/dates';
 
 export function AccountAssistants({
 	oauthConnections,
@@ -21,6 +17,7 @@ export function AccountAssistants({
 	mcpUrl: string;
 }) {
 	const router = useRouter();
+	const date = useDateFormat();
 
 	return (
 		<SettingsCard>
@@ -39,7 +36,7 @@ export function AccountAssistants({
 									<div className="min-w-0 flex-1">
 										<p className="text-[15px] leading-snug font-semibold">{name}</p>
 										<p className="text-sm text-muted-foreground">
-											{connection.lastUsedAt ? `Utilisé le ${formatDate(connection.lastUsedAt)}` : 'Jamais utilisé'}
+											{connection.lastUsedAt ? `Utilisé le ${date.day(connection.lastUsedAt)}` : 'Jamais utilisé'}
 										</p>
 									</div>
 									<ConfirmDeleteDialog

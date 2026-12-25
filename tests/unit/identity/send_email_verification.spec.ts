@@ -1,7 +1,7 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
-import { addDays } from '#core/dates';
+import { DateTime } from 'luxon';
 import { RequestEmailChange } from '#identity/actions/request_email_change';
 import { SendEmailVerification } from '#identity/actions/send_email_verification';
 import EmailChangeMail from '#identity/mails/email_change_mail';
@@ -37,7 +37,7 @@ test.group('E-mail verification links', (group) => {
 		const [token] = tokens;
 		assert.equal(token.user_id, user.id);
 		assert.equal(token.email, 'ada@example.com');
-		assert.isAtLeast(token.expires_at.getTime(), addDays(before, 1).getTime());
+		assert.isAtLeast(token.expires_at.getTime(), DateTime.fromJSDate(before).plus({ days: 1 }).toMillis());
 		mailer.mails.assertQueuedCount(EmailVerificationMail, 1);
 		const message = await queuedMessage(mailer);
 		message.assertTo('ada@example.com');

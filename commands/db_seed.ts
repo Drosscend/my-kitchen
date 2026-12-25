@@ -1,5 +1,6 @@
 import { BaseCommand, flags } from '@adonisjs/core/ace';
-import { addDays, formatISO, parseISO, subDays, today } from '#core/dates';
+import { DateTime } from 'luxon';
+import { today } from '#core/dates';
 import { SEED_INGREDIENTS, SEED_RECIPES, SEED_SHOPPING_ITEMS, type SeedBatch } from '#database/seed_data';
 import { OwnHouseholdQuery } from '#households/queries/own_household_query';
 import { EmailAddress } from '#identity/domain/email_address';
@@ -12,7 +13,7 @@ import { db } from '#shared/services/db';
 import type { CommandOptions } from '@adonisjs/core/types/ace';
 
 function expiresOn({ inDays }: SeedBatch, from: string) {
-	return inDays === null ? null : formatISO(addDays(parseISO(from), inDays), { representation: 'date' });
+	return inDays === null ? null : DateTime.fromISO(from).plus({ days: inDays }).toISODate();
 }
 
 export default class DbSeed extends BaseCommand {
@@ -111,12 +112,12 @@ export default class DbSeed extends BaseCommand {
 				throw new Error(`Invalid seed recipe ${recipe.title}`);
 			}
 
-			const createdAt = subDays(new Date(), index * 5);
+			const createdAt = DateTime.now().minus({ days: index * 5 });
 			await db
 				.updateTable('recipes')
 				.set({
-					created_at: createdAt,
-					updated_at: addDays(createdAt, index % 3),
+					created_at: createdAt.toJSDate(),
+					updated_at: createdAt.plus({ days: index % 3 }).toJSDate(),
 				})
 				.where('id', '=', added.value.id)
 				.execute();

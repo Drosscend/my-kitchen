@@ -1,20 +1,14 @@
-import { tz } from '@date-fns/tz';
-import { differenceInCalendarDays, format, parseISO, setDefaultOptions } from 'date-fns';
-import { fr } from 'date-fns/locale/fr';
-
-setDefaultOptions({ locale: fr });
-
-export * from 'date-fns';
+import { DateTime } from 'luxon';
 
 /**
  * Days start at midnight in France, whatever the clock of the machine.
  */
-export const inParis = tz('Europe/Paris');
+export const kitchenTimeZone = 'Europe/Paris';
 
 export function today(at = new Date()) {
-	return format(at, 'yyyy-MM-dd', { in: inParis });
+	return DateTime.fromJSDate(at, { zone: kitchenTimeZone }).toFormat('yyyy-MM-dd');
 }
 
 export function daysUntil(on: string, from: string) {
-	return differenceInCalendarDays(parseISO(on), parseISO(from));
+	return DateTime.fromISO(on, { zone: 'utc' }).diff(DateTime.fromISO(from, { zone: 'utc' }), 'days').days;
 }
