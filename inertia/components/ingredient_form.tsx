@@ -251,7 +251,10 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							)}
 
 							{isEditingProduct && !ingredient && (
-								<FormField label="Catégorie" error={missing === 'category' ? 'Choisis une catégorie' : errors.category}>
+								<FormField
+									label={t('common.category')}
+									error={missing === 'category' ? t('inventory.choose_category') : errors.category}
+								>
 									<CatalogSelect
 										options={options.categories}
 										value={product.category}
@@ -270,7 +273,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 
 							{isEditingProduct && (
 								<Field>
-									<FieldTitle id="new-state">État</FieldTitle>
+									<FieldTitle id="new-state">{t('common.state')}</FieldTitle>
 									<ToggleGroup
 										variant="outline"
 										spacing={1}
@@ -293,7 +296,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							)}
 						</div>
 
-						<FormField label="Quantité" error={errors.quantity}>
+						<FormField label={t('common.quantity')} error={errors.quantity}>
 							<InputGroup>
 								<InputGroupInput
 									ref={quantityInput}
@@ -314,7 +317,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 										<span className="px-2">{t(`catalog.units.${ingredient.unit}`, { count: 2 })}</span>
 									) : (
 										<CatalogSelect
-											ariaLabel="Unité"
+											ariaLabel={t('common.unit')}
 											options={options.units}
 											value={product?.unit ?? 'piece'}
 											onValueChange={(unit) => product && change({ product: { ...product, unit, quantity: null } })}
@@ -323,7 +326,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 									)}
 									<InputGroupButton
 										size="icon-sm"
-										aria-label="Diminuer la quantité"
+										aria-label={t('inventory.decrease')}
 										disabled={Number(quantity) <= quantityStep}
 										onMouseDown={keepQuantityFocus}
 										onClick={() => changeQuantity(-quantityStep)}
@@ -333,7 +336,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 									</InputGroupButton>
 									<InputGroupButton
 										size="icon-sm"
-										aria-label="Augmenter la quantité"
+										aria-label={t('inventory.increase')}
 										onMouseDown={keepQuantityFocus}
 										onClick={() => changeQuantity(quantityStep)}
 										className="rounded-full bg-muted"
@@ -346,16 +349,16 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 
 						<Field data-invalid={missing === 'date' || Boolean(errors.expiresOn)}>
 							<div className="flex h-6 items-center justify-between">
-								<FieldTitle>Péremption</FieldTitle>
+								<FieldTitle>{t('expiry.label')}</FieldTitle>
 								{expiresOn && (
 									<ExpiryStamp expiryStatus="ok" expiresOn={expiresOn} daysLeft={daysUntil(expiresOn, today)} />
 								)}
 							</div>
 							<ExpiryChoice
 								key={additions.length}
-								label="Péremption"
+								label={t('expiry.label')}
 								state={state}
-								error={missing === 'date' ? 'Choisis une date, ou « Sans date »' : errors.expiresOn}
+								error={missing === 'date' ? t('expiry.missing') : errors.expiresOn}
 								expiresOn={expiresOn}
 								onChange={(date) => change({ expiresOn: date, missing: null })}
 							/>
@@ -371,16 +374,16 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							{isJustAdded ? (
 								<>
 									<CheckIcon data-icon="inline-start" />
-									<span className="truncate">{addedName} : ajouté</span>
+									<span className="truncate">{t('inventory.added', { name: addedName })}</span>
 								</>
 							) : (
 								<>
 									<PlusIcon data-icon="inline-start" />
-									Ajouter
+									{t('common.add')}
 								</>
 							)}
 						</Button>
-						<output className="sr-only">{addedName && `${addedName} : ajouté`}</output>
+						<output className="sr-only">{addedName && t('inventory.added', { name: addedName })}</output>
 					</>
 				)}
 			</Form>

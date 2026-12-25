@@ -1,14 +1,17 @@
 import { Form, useRouter } from '@adonisjs/inertia/react';
 import { type Data } from '@generated/data';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { useDateFormat } from '~/lib/dates';
+import { useTranslate } from '~/lib/translate';
 
 export function ReceivedInvitations({ invitations }: { invitations: Data.Households.ReceivedInvitation[] }) {
+	const t = useTranslate();
 	const router = useRouter();
 	const date = useDateFormat();
 
 	return (
-		<ul id="invitations" aria-label="Invitations reçues" className="flex scroll-mt-6 flex-col gap-6">
+		<ul id="invitations" aria-label={t('account.invitations.title')} className="flex scroll-mt-6 flex-col gap-6">
 			{invitations.map((invitation) => (
 				<li
 					key={invitation.id}
@@ -18,9 +21,14 @@ export function ReceivedInvitations({ invitations }: { invitations: Data.Househo
 					<span aria-hidden className="absolute -top-2.25 left-1/2 size-5 -translate-x-1/2 magnet" />
 					<div className="min-w-0 flex-[1_1_15rem]">
 						<p className="text-[15px] leading-snug font-semibold">
-							{invitation.inviterName} t'invite dans {invitation.householdName}
+							<RichText
+								id="account.invitations.invited_by"
+								values={{ inviter: invitation.inviterName, household: invitation.householdName }}
+							/>
 						</p>
-						<p className="mt-0.5 text-sm text-muted-foreground">Jusqu'au {date.day(invitation.expiresAt)}</p>
+						<p className="mt-0.5 text-sm text-muted-foreground">
+							<RichText id="account.invitations.until" values={{ day: date.day(invitation.expiresAt) }} />
+						</p>
 					</div>
 					<div className="flex gap-2">
 						<Button
@@ -32,12 +40,12 @@ export function ReceivedInvitations({ invitations }: { invitations: Data.Househo
 								)
 							}
 						>
-							Refuser
+							{t('account.invitations.decline')}
 						</Button>
 						<Form route="account.invitations.accept" routeParams={{ id: invitation.id }}>
 							{({ processing }) => (
 								<Button type="submit" disabled={processing}>
-									Rejoindre
+									{t('account.invitations.join')}
 								</Button>
 							)}
 						</Form>

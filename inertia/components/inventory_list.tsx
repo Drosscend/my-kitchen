@@ -3,6 +3,7 @@ import { InventoryRow } from '~/components/inventory_row';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
+import { useTranslate } from '~/lib/translate';
 
 interface InventoryListProps {
 	ingredients: Ingredient[];
@@ -11,9 +12,11 @@ interface InventoryListProps {
 	onAdd: () => void;
 }
 
-const COLUMNS = ['Nom', 'Quantité', 'Unité', 'Catégorie', 'État', 'Péremption'];
+const COLUMNS = ['common.name', 'common.quantity', 'common.unit', 'common.category', 'common.state', 'expiry.label'];
 
 export function InventoryList({ ingredients, total, catalog, onAdd }: InventoryListProps) {
+	const t = useTranslate();
+
 	if (ingredients.length === 0) {
 		return (
 			<Empty className="rounded-xl border bg-card">
@@ -21,15 +24,13 @@ export function InventoryList({ ingredients, total, catalog, onAdd }: InventoryL
 					<EmptyMedia variant="icon">
 						<PackageOpenIcon />
 					</EmptyMedia>
-					<EmptyTitle>
-						{total === 0 ? 'Le garde-manger est vide' : 'Aucun ingrédient ne correspond aux filtres'}
-					</EmptyTitle>
+					<EmptyTitle>{total === 0 ? t('inventory.empty') : t('inventory.no_match')}</EmptyTitle>
 				</EmptyHeader>
 				{total === 0 && (
 					<EmptyContent>
 						<Button onClick={onAdd}>
 							<PlusIcon data-icon="inline-start" />
-							Ajouter un ingrédient
+							{t('inventory.add')}
 						</Button>
 					</EmptyContent>
 				)}
@@ -44,7 +45,7 @@ export function InventoryList({ ingredients, total, catalog, onAdd }: InventoryL
 				className="hidden border-b-[1.5px] px-5 py-2.75 text-xs font-semibold text-muted-foreground lg:grid lg:grid-cols-(--row-columns) lg:items-center lg:gap-x-2 xl:gap-x-4"
 			>
 				{COLUMNS.map((column) => (
-					<span key={column}>{column}</span>
+					<span key={column}>{t(column)}</span>
 				))}
 			</div>
 			<ul className="divide-y divide-dashed">

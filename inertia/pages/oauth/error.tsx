@@ -1,14 +1,15 @@
 import { Head } from '@inertiajs/react';
 import { AuthShell } from '~/components/auth_shell';
+import { useTranslate } from '~/lib/translate';
 
 export default function ConnectionError() {
+	const t = useTranslate();
+
 	return (
 		<>
-			<Head title="Connexion impossible" />
-			<AuthShell title="Connexion impossible">
-				<p className="text-sm">
-					L'assistant n'a pas pu être relié à Mon Garde-Manger. Relance la connexion depuis l'assistant.
-				</p>
+			<Head title={t('oauth.error.title')} />
+			<AuthShell title={t('oauth.error.title')}>
+				<p className="text-sm">{t('oauth.error.text')}</p>
 			</AuthShell>
 		</>
 	);

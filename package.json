@@ -37,7 +37,8 @@
     "#tests/*": "./tests/*.js",
     "#start/*": "./start/*.js",
     "#config/*": "./config/*.js",
-    "#database/*": "./database/*.js"
+    "#database/*": "./database/*.js",
+    "#resources/*": "./resources/*"
   },
   "dependencies": {
     "@adonisjs/ally": "^6.3.2",

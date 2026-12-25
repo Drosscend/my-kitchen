@@ -9,18 +9,22 @@ import { RecipeIngredientsContext, StepEditor } from '~/components/step_editor';
 import { Button } from '~/components/ui/button';
 import { draftFrom, forgetIngredient, move, newStep, toPayload, type RecipeDraft } from '~/lib/recipe_document';
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/lib/recipe_types';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 /**
  * Inertia announces the back button to nobody, hence its own listener.
  */
 function useLeaveGuard(isDirty: boolean) {
+	const t = useTranslate();
+	const question = t('recipe_editor.leave');
+
 	useEffect(() => {
 		if (!isDirty) {
 			return;
 		}
 
-		const canLeave = () => window.confirm('Quitter sans enregistrer les modifications ?');
+		const canLeave = () => window.confirm(question);
 		const warnOnUnload = (event: BeforeUnloadEvent) => event.preventDefault();
 		window.addEventListener('beforeunload', warnOnUnload);
 
@@ -43,10 +47,11 @@ function useLeaveGuard(isDirty: boolean) {
 			removeVisitGuard();
 			window.navigation?.removeEventListener('navigate', guardTraversal);
 		};
-	}, [isDirty]);
+	}, [isDirty, question]);
 }
 
 export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
+	const t = useTranslate();
 	const household = useHousehold();
 	const router = useRouter();
 	const [draft, setDraft] = useState(() => draftFrom(recipe));
@@ -146,14 +151,14 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 		if (section === 'steps') {
 			const ref = payload.steps[Number(index)]?.ref;
 
-			return `Étape ${draft.steps.findIndex((step) => step.ref === ref) + 1}`;
+			return t('cooking.step', { number: draft.steps.findIndex((step) => step.ref === ref) + 1 });
 		}
 
 		if (section === 'ingredients') {
-			return draft.ingredients[Number(index)]?.name || 'Ingrédient';
+			return draft.ingredients[Number(index)]?.name || t('recipe_editor.parts.ingredient');
 		}
 
-		return { title: 'Titre', description: 'Description', notes: 'Notes' }[section] ?? 'Portions';
+		return t(`recipe_editor.parts.${section}`);
 	}
 
 	const backLink = recipe ? (
@@ -165,11 +170,11 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 	const actions = (
 		<>
 			<Button variant="outline" size="lg" render={backLink}>
-				Annuler
+				{t('common.cancel')}
 			</Button>
 			<Button size="lg" className="flex-1" disabled={isEmpty || processing} onClick={save}>
 				<CheckIcon data-icon="inline-start" />
-				Enregistrer
+				{t('common.save')}
 			</Button>
 		</>
 	);
@@ -180,7 +185,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 				<div className="-mt-2 mb-4 sm:mb-6">
 					<Button variant="ghost" className="-ml-2.5 text-muted-foreground" render={backLink}>
 						<ArrowLeftIcon data-icon="inline-start" />
-						{recipe ? recipe.title : 'Recettes'}
+						{recipe ? recipe.title : t('recipes.title')}
 					</Button>
 				</div>
 
@@ -188,10 +193,10 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 					<div className="flex w-full max-w-3xl flex-col gap-1">
 						<input
 							id="recipe-title"
-							aria-label="Titre de la recette"
+							aria-label={t('recipe_editor.title')}
 							aria-invalid={titleMissing}
 							aria-describedby={titleMissing ? 'recipe-title-error' : undefined}
-							placeholder="Titre de la recette"
+							placeholder={t('recipe_editor.title')}
 							maxLength={200}
 							autoFocus={!recipe}
 							value={draft.title}
@@ -203,12 +208,12 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 						/>
 						{titleMissing && (
 							<p id="recipe-title-error" role="alert" className="text-sm text-destructive">
-								Donne un titre à la recette
+								{t('recipe_editor.title_missing')}
 							</p>
 						)}
 						<input
-							aria-label="Description"
-							placeholder="Description"
+							aria-label={t('recipe_editor.description')}
+							placeholder={t('recipe_editor.description')}
 							maxLength={20_000}
 							value={draft.description}
 							onChange={(event) => change({ description: event.target.value })}
@@ -253,7 +258,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 
 					<div className="flex min-w-0 flex-col gap-10">
 						<section>
-							<h2 className="mb-5 text-xl">Étapes</h2>
+							<h2 className="mb-5 text-xl">{t('recipes.steps')}</h2>
 							<ol className="flex flex-col gap-4">
 								{draft.steps.map((step, index) => (
 									<StepEditor
@@ -280,7 +285,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 							</ol>
 							<Button variant="outline" size="lg" className="mt-4 w-full border-dashed text-primary" onClick={addStep}>
 								<PlusIcon data-icon="inline-start" />
-								Ajouter une étape
+								{t('recipe_editor.add_step')}
 							</Button>
 						</section>
 

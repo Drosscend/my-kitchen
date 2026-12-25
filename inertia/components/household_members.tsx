@@ -5,8 +5,10 @@ import { type ReactNode } from 'react';
 import { type Data } from '@generated/data';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { InviteMemberDialog } from '~/components/invite_member_dialog';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { useDateFormat } from '~/lib/dates';
+import { useTranslate } from '~/lib/translate';
 
 function HouseholdMembersCard({
 	avatar,
@@ -57,6 +59,7 @@ export function HouseholdMembers({
 	canManage: boolean;
 	invitationLink?: string;
 }) {
+	const t = useTranslate();
 	const { user } = usePage().props;
 	const router = useRouter();
 	const date = useDateFormat();
@@ -78,17 +81,21 @@ export function HouseholdMembers({
 					label={
 						<>
 							{member.name}
-							{member.email === user?.email && <span className="font-normal text-muted-foreground"> (toi)</span>}
+							{member.email === user?.email && (
+								<span className="font-normal text-muted-foreground">
+									<RichText id="households.members.you" />
+								</span>
+							)}
 						</>
 					}
 					value={member.email}
 				>
-					{member.isCreator && <HouseholdMembersBadge>Gère le foyer</HouseholdMembersBadge>}
+					{member.isCreator && <HouseholdMembersBadge>{t('households.members.manages')}</HouseholdMembersBadge>}
 					{canManage && !member.isCreator && (
 						<ConfirmDeleteDialog
-							title={`Retirer ${member.name} du foyer ?`}
-							description={`${member.name} n'aura plus accès au garde-manger, à la liste de courses ni aux recettes de ${details.name}. Ce que ${member.name} y a ajouté reste au foyer.`}
-							confirmLabel={`Retirer ${member.name}`}
+							title={t('households.members.remove_title', { name: member.name })}
+							description={t('households.members.remove_description', { name: member.name, household: details.name })}
+							confirmLabel={t('households.members.remove', { name: member.name })}
 							onConfirm={() =>
 								router.delete(
 									{
@@ -99,7 +106,12 @@ export function HouseholdMembers({
 								)
 							}
 							trigger={
-								<Button variant="ghost" size="icon" aria-label={`Retirer ${member.name}`} className="ml-auto">
+								<Button
+									variant="ghost"
+									size="icon"
+									aria-label={t('households.members.remove', { name: member.name })}
+									className="ml-auto"
+								>
 									<UserMinusIcon className="text-muted-foreground" />
 								</Button>
 							}
@@ -120,14 +132,18 @@ export function HouseholdMembers({
 								{invitation.email ? <MailIcon className="size-5" /> : <LinkIcon className="size-5" />}
 							</span>
 						}
-						label={invitation.email ?? "Lien d'invitation"}
-						value={`Invitation jusqu'au ${date.dayOfYear(invitation.expiresAt)}`}
+						label={invitation.email ?? t('households.invite.link')}
+						value={t('households.members.invited_until', { day: date.dayOfYear(invitation.expiresAt) })}
 					>
-						<HouseholdMembersBadge>En attente</HouseholdMembersBadge>
+						<HouseholdMembersBadge>{t('households.members.pending')}</HouseholdMembersBadge>
 						<Button
 							variant="ghost"
 							size="icon"
-							aria-label={`Annuler l'invitation ${invitation.email ?? 'par lien'}`}
+							aria-label={
+								invitation.email
+									? t('households.members.cancel_invitation', { email: invitation.email })
+									: t('households.members.cancel_link')
+							}
 							onClick={() =>
 								router.delete(
 									{

@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { type Ingredient } from '~/lib/catalog';
 import { search } from '~/lib/search';
@@ -37,14 +38,18 @@ function expiryRank(ingredient: Ingredient) {
 	return ingredient.expiryStatus === 'none' ? 1 : 0;
 }
 
-function compare(a: Ingredient, b: Ingredient, field: SortField, categoryOf: (ingredient: Ingredient) => string) {
+function compare(
+	a: Ingredient,
+	b: Ingredient,
+	{ field, locale, categoryOf }: { field: SortField; locale: string; categoryOf: (ingredient: Ingredient) => string },
+) {
 	switch (field) {
 		case 'name':
-			return a.name.localeCompare(b.name, 'fr');
+			return a.name.localeCompare(b.name, locale);
 		case 'quantity':
 			return a.quantity - b.quantity;
 		case 'category':
-			return categoryOf(a).localeCompare(categoryOf(b), 'fr');
+			return categoryOf(a).localeCompare(categoryOf(b), locale);
 		case 'expiry':
 			return expiryRank(a) - expiryRank(b) || (a.expiresOn ?? '').localeCompare(b.expiresOn ?? '');
 		case 'updatedAt':
@@ -54,6 +59,7 @@ function compare(a: Ingredient, b: Ingredient, field: SortField, categoryOf: (in
 
 export function useInventoryFilter(ingredients: Ingredient[]) {
 	const t = useTranslate();
+	const { locale } = usePage().props;
 	const categoryOf = ({ category }: Ingredient) => t(`catalog.categories.${category}`);
 	const [filters, setFilters] = useState(DEFAULT_FILTERS);
 	const [sort, setSort] = useState<SortField>('name');
@@ -64,7 +70,7 @@ export function useInventoryFilter(ingredients: Ingredient[]) {
 		.filter((ingredient) => !filters.lowStockOnly || ingredient.isLowStock)
 		.filter((ingredient) => !filters.perishableOnly || ingredient.isPerishable)
 		.filter((ingredient) => !filters.expiringOnly || ingredient.isUrgent)
-		.sort((a, b) => (DESCENDING.includes(sort) ? -1 : 1) * compare(a, b, sort, categoryOf));
+		.sort((a, b) => (DESCENDING.includes(sort) ? -1 : 1) * compare(a, b, { field: sort, locale, categoryOf }));
 
 	function updateFilters(changes: Partial<InventoryFilters>) {
 		setFilters((current) => ({ ...current, ...changes }));

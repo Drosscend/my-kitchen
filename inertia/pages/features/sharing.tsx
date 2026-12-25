@@ -2,24 +2,23 @@ import { Link } from '@adonisjs/inertia/react';
 import { SharedFridge, TwoFridges } from '~/components/household_fridge';
 import { InvitationLetters } from '~/components/invitation_letters';
 import { Point } from '~/components/point';
+import { RichText } from '~/components/rich_text';
 import { Seo, type SeoMeta } from '~/components/seo';
 import { SignupActions } from '~/components/signup_actions';
+import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>) {
+	const t = useTranslate();
+
 	return (
 		<main className="flex-1">
 			<Seo meta={seo} />
 
 			<section className="page-width grid grid-cols-1 items-center gap-10 pt-8 pb-16 sm:pt-12 lg:grid-cols-2 lg:gap-16 lg:pb-24">
 				<div className="flex flex-col gap-6">
-					<h1 className="text-5xl leading-[0.98] sm:text-6xl">
-						Ta liste de courses et ton garde-manger, partagés en famille.
-					</h1>
-					<p className="max-w-xl text-lg text-pretty text-muted-foreground sm:text-xl">
-						Invite les personnes avec qui tu vis&nbsp;: vous avez le même inventaire, la même liste de courses et les
-						mêmes recettes, chacun avec son propre compte. C'est gratuit, quel que soit le nombre de personnes.
-					</p>
+					<h1 className="text-5xl leading-[0.98] sm:text-6xl">{t('feature_sharing.title')}</h1>
+					<p className="max-w-xl text-lg text-pretty text-muted-foreground sm:text-xl">{t('feature_sharing.lead')}</p>
 					<SignupActions location="hero" />
 				</div>
 				<SharedFridge />
@@ -33,7 +32,7 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 							width={780}
 							height={1560}
 							loading="lazy"
-							alt="Inventaire sur téléphone : chaque produit avec sa quantité et sa date de péremption."
+							alt={t('feature_sharing.inventory_alt')}
 							className="h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
 						/>
 						<img
@@ -41,49 +40,55 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 							width={780}
 							height={1560}
 							loading="lazy"
-							alt="Liste de courses sur téléphone : 15 articles encore à acheter, rayon par rayon, et 8 dans le panier."
+							alt={t('feature_sharing.shopping_alt')}
 							className="mt-10 h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
 						/>
 					</div>
 					<div className="flex flex-col gap-5">
-						<h2 className="text-4xl sm:text-5xl">Une seule cuisine, sur le téléphone de chacun.</h2>
-						<p className="text-lg text-muted-foreground">
-							Un foyer réunit les personnes qui partagent une cuisine. Chaque membre consulte et modifie tout ce qu'il
-							contient, depuis son téléphone ou son ordinateur.
-						</p>
+						<h2 className="text-4xl sm:text-5xl">{t('feature_sharing.kitchen.title')}</h2>
+						<p className="text-lg text-muted-foreground">{t('feature_sharing.kitchen.text')}</p>
 						<ul className="flex flex-col gap-3.5">
 							<Point swatch="sage">
-								<strong>L'inventaire</strong> indique ce qu'il reste à la maison, même quand quelqu'un d'autre a rangé
-								les courses.
+								<RichText id="feature_sharing.kitchen.inventory" />
 							</Point>
 							<Point swatch="cornflower">
-								<strong>
-									La{' '}
-									<Link route="features.shopping" className="text-primary hover:underline">
-										liste de courses
-									</Link>
-								</strong>{' '}
-								rassemble ce que chacun a ajouté. Un produit terminé s'y met tout seul.
+								<RichText
+									id="feature_sharing.kitchen.shopping"
+									values={{
+										link: (chunks) => (
+											<Link route="features.shopping" className="text-primary hover:underline">
+												{chunks}
+											</Link>
+										),
+									}}
+								/>
 							</Point>
 							<Point swatch="tomato">
-								<strong>
-									Les{' '}
-									<Link route="features.recipes" className="text-primary hover:underline">
-										recettes
-									</Link>
-								</strong>{' '}
-								sont dans une bibliothèque commune, que chacun complète et corrige.
+								<RichText
+									id="feature_sharing.kitchen.recipes"
+									values={{
+										link: (chunks) => (
+											<Link route="features.recipes" className="text-primary hover:underline">
+												{chunks}
+											</Link>
+										),
+									}}
+								/>
 							</Point>
 							<Point swatch="cinnamon">
-								<strong>Une recette lancée en mode cuisine</strong> apparaît chez les autres membres, qui l'ouvrent sans
-								code.
+								<RichText id="feature_sharing.kitchen.cooking" />
 							</Point>
 							<Point swatch="mustard">
-								<strong>Le matin, chaque membre</strong> reçoit un e-mail quand un produit{' '}
-								<Link route="features.expiry" className="font-medium text-primary hover:underline">
-									approche de sa date
-								</Link>
-								.
+								<RichText
+									id="feature_sharing.kitchen.morning"
+									values={{
+										expiry: (chunks) => (
+											<Link route="features.expiry" className="font-medium text-primary hover:underline">
+												{chunks}
+											</Link>
+										),
+									}}
+								/>
 							</Point>
 						</ul>
 					</div>
@@ -93,24 +98,21 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 			<section className="page-width grid grid-cols-1 items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
 				<div className="flex flex-col gap-5">
 					<h2 className="text-4xl sm:text-5xl">
-						Une invitation par <span className="whitespace-nowrap">e-mail</span> ou par lien.
+						<RichText
+							id="feature_sharing.invite.title"
+							values={{ email: (chunks) => <span className="whitespace-nowrap">{chunks}</span> }}
+						/>
 					</h2>
-					<p className="text-lg text-muted-foreground">
-						Depuis la page de ton foyer, tu envoies une invitation à une adresse, ou tu crées un lien à coller dans une
-						conversation. La personne ouvre l'invitation, crée son compte si elle n'en a pas, et rejoint le foyer.
-					</p>
+					<p className="text-lg text-muted-foreground">{t('feature_sharing.invite.text')}</p>
 					<ul className="flex flex-col gap-3.5">
 						<Point swatch="mustard">
-							<strong>Une invitation dure sept jours.</strong> Un même lien peut servir à plusieurs personnes, et tu
-							l'annules quand tu veux.
+							<RichText id="feature_sharing.invite.seven_days" />
 						</Point>
 						<Point swatch="sage">
-							<strong>Tu gères ton foyer</strong>&nbsp;: c'est toi qui invites, qui retires un membre et qui règles les
-							délais des alertes.
+							<RichText id="feature_sharing.invite.manage" />
 						</Point>
 						<Point swatch="tomato">
-							<strong>Un ami qui cuisine avec toi un soir</strong> n'a besoin ni d'invitation ni de compte&nbsp;: il
-							scanne le QR code du mode cuisine.
+							<RichText id="feature_sharing.invite.guest" />
 						</Point>
 					</ul>
 				</div>
@@ -121,30 +123,29 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 				<div className="page-width grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
 					<TwoFridges />
 					<div className="flex flex-col gap-5 max-lg:order-first">
-						<h2 className="text-4xl sm:text-5xl">Ton foyer, et ceux que tu rejoins.</h2>
-						<p className="text-lg text-muted-foreground">
-							Ton foyer est créé à ton inscription. Tu peux en rejoindre d'autres, celui de tes parents ou de ta
-							colocation par exemple, et passer de l'un à l'autre depuis le haut de l'écran.
-						</p>
+						<h2 className="text-4xl sm:text-5xl">{t('feature_sharing.households.title')}</h2>
+						<p className="text-lg text-muted-foreground">{t('feature_sharing.households.text')}</p>
 						<ul className="flex flex-col gap-3.5">
 							<Point swatch="cornflower">
-								<strong>Rien ne se mélange.</strong> Chaque foyer garde son inventaire, sa liste et ses recettes.
+								<RichText id="feature_sharing.households.apart" />
 							</Point>
 							<Point swatch="cinnamon">
-								<strong>Tu peux quitter un foyer que tu as rejoint.</strong> Ce que tu y as ajouté y reste, et le tien
-								ne change pas.
+								<RichText id="feature_sharing.households.leave" />
 							</Point>
 							<Point swatch="mustard">
-								<strong>Les alertes se coupent foyer par foyer</strong>, si tu ne veux suivre que le tien.
+								<RichText id="feature_sharing.households.alerts" />
 							</Point>
 							<Point swatch="sage">
-								<strong>
-									Ton{' '}
-									<Link route="features.assistant" className="text-primary hover:underline">
-										assistant IA
-									</Link>
-								</strong>{' '}
-								travaille dans tous tes foyers, et te demande lequel quand tu ne le précises pas.
+								<RichText
+									id="feature_sharing.households.assistant"
+									values={{
+										link: (chunks) => (
+											<Link route="features.assistant" className="text-primary hover:underline">
+												{chunks}
+											</Link>
+										),
+									}}
+								/>
 							</Point>
 						</ul>
 					</div>
@@ -152,7 +153,7 @@ export default function HouseholdSharing({ seo }: InertiaProps<{ seo: SeoMeta }>
 			</section>
 
 			<section className="page-width flex flex-col items-start gap-6 py-20 sm:py-28">
-				<h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-7xl">Crée ton foyer, puis invite les tiens.</h2>
+				<h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-7xl">{t('feature_sharing.start')}</h2>
 				<SignupActions location="footer" />
 			</section>
 		</main>

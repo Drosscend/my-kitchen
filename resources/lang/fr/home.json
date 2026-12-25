@@ -1,0 +1,58 @@
+{
+	"title": "Ton garde-manger et tes recettes, dans une seule application.",
+	"lead": "Mon Garde-Manger est une application gratuite qui tient l’inventaire de ta cuisine avec les dates de péremption et range tes recettes. Tu la partages avec les personnes de ton foyer. Reliée à Claude ou à ChatGPT, elle se met à jour d’une photo de tes courses et te propose des recettes avec ce qu’il te reste.",
+	"free": "Gratuit",
+	"no_ads": "Sans publicité",
+	"europe": "Hébergé en Europe",
+	"shared": "Partagé en famille",
+	"expiry": {
+		"title": "Ce qui périme d’abord, en haut de la liste.",
+		"text": "Tu notes chaque ingrédient avec sa quantité et sa date. Quand tu en as plusieurs paquets, chacun garde la sienne. Ce qui arrive à péremption remonte en haut de l’inventaire.",
+		"use_by": "<strong>Une DLC dépassée déclenche une alerte.</strong> Une date « à consommer de préférence » invite seulement à vérifier.",
+		"freeze": "<strong>Congeler met la date en pause.</strong> Le paquet revient dans les alertes quand tu le sors.",
+		"oldest": "<strong>Les paquets les plus anciens partent d’abord.</strong> Quand tu retires 200 g, le stock se vide dans l’ordre des dates.",
+		"finished": "<strong>Un produit terminé</strong> s’ajoute à ta <shopping>liste de courses</shopping>.",
+		"more": "Le suivi des dates de péremption en détail"
+	},
+	"recipes": {
+		"title": "Des recettes faciles à suivre en cuisinant.",
+		"text": "Chaque étape affiche les ingrédients qu’elle utilise, avec leur quantité : tu n’as plus à remonter la liste les mains pleines de farine. Les minuteurs se lancent depuis l’étape.",
+		"assistant": "<strong>Ton assistant écrit la recette pour toi</strong>, à partir d’une idée, d’un lien ou de la photo d’un livre, et l’enregistre dans ta bibliothèque.",
+		"copy": "<strong>« Copier la recette »</strong> la met en texte pour l’envoyer à un proche.",
+		"more": "L’application de recettes en détail"
+	},
+	"cooking": {
+		"title": "Cuisiner à plusieurs, sur tous tes écrans.",
+		"text": "Le mode cuisine affiche la recette en plein écran, une étape à la fois. Tes proches le rejoignent depuis leur téléphone en scannant un QR code, sans créer de compte. Quand quelqu’un change d’étape ou lance un minuteur, tous les écrans suivent."
+	},
+	"household": {
+		"title": "Un garde-manger pour tout le foyer.",
+		"text": "Invite les personnes avec qui tu vis. Vous partagez l’inventaire, la liste de courses et les recettes, chacun avec son propre compte.",
+		"shopping": "<strong>La liste de courses</strong> rassemble ce que chacun a ajouté.",
+		"alert": "<strong>L’alerte du matin</strong> prévient tous les membres de ce qui périme.",
+		"own": "<strong>Tu as ton propre foyer</strong>, et tu peux en rejoindre d’autres, celui de tes parents par exemple.",
+		"more": "Le partage en famille en détail"
+	},
+	"assistant": {
+		"title": "Ton assistant IA tient le stock avec toi.",
+		"text": "Connecte Mon Garde-Manger à Claude ou à ChatGPT. L’assistant lit ton inventaire et tes recettes, et les met à jour quand tu le lui demandes, jusqu’à retirer du stock ce que tu viens de cuisiner.",
+		"groceries": "<strong>Au retour des courses</strong>, envoie-lui une photo : il ajoute les produits à ton garde-manger.",
+		"dinner": "<strong>Pour le repas du soir</strong>, il propose une recette avec ce qui périme et l’enregistre si elle te plaît.",
+		"before": "<strong>Avant de faire les courses</strong>, il prépare ta liste à partir du stock bas et des recettes que tu veux faire.",
+		"revoke": "Tu l’autorises une fois, tu le révoques quand tu veux depuis ton compte.",
+		"more": "L’assistant IA en détail"
+	},
+	"promises": {
+		"title": "Ce qui ne changera pas.",
+		"price": "Prix",
+		"price_value": "Gratuit, partage compris",
+		"ads": "Publicité et pistage",
+		"ads_value": "Aucun",
+		"hosting": "Hébergement",
+		"hosting_value": "Allemagne, Union européenne",
+		"data": "Tes données",
+		"data_value": "Supprimées quand tu veux depuis ton compte",
+		"guests": "Invités en cuisine",
+		"guests_value": "Sans compte"
+	}
+}

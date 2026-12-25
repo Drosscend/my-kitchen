@@ -22,10 +22,6 @@ export function capitalize(text: string) {
 	return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-export function plural(count: number, singular: string) {
-	return `${count} ${singular}${count > 1 ? 's' : ''}`;
-}
-
 /**
  * The very spelling wins over a close one: "Pâté" is not "Pâtes".
  */
@@ -71,7 +67,7 @@ const FRACTIONS: [number, string][] = [
  * A fraction stands for its value written with two decimals, 0.33 or 0.67, but not for its neighbours: 0.13 is not an
  * eighth.
  */
-export function formatAmount(value: number) {
+export function formatAmount(value: number, locale: string) {
 	if (Number.isInteger(value)) {
 		return String(value);
 	}
@@ -83,7 +79,7 @@ export function formatAmount(value: number) {
 		return `${whole || ''}${fraction[1]}`;
 	}
 
-	return value.toLocaleString('fr-FR', {
+	return value.toLocaleString(locale, {
 		maximumSignificantDigits: 3,
 		maximumFractionDigits: 0,
 		roundingPriority: 'morePrecision',

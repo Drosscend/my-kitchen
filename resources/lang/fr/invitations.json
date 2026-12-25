@@ -1,0 +1,14 @@
+{
+	"expired": {
+		"title": "Invitation expirée",
+		"text": "Ce lien d’invitation n’est plus valable : il a expiré ou a été annulé. Demande un nouveau lien à la personne qui t’a invité."
+	},
+	"join_household": "Rejoindre {household}",
+	"valid_until": "Invitation valable jusqu’au {day}",
+	"text": "{inviter} t’invite à partager le garde-manger, la liste de courses et les recettes de ce foyer. Tu gardes ton propre foyer : rien de ce qu’il contient n’est mélangé.",
+	"verify": "Confirme d’abord ton adresse e-mail avec le lien reçu à l’inscription, puis reviens ici.",
+	"verify_action": "Confirmer mon adresse",
+	"already_member": "Tu fais déjà partie de ce foyer.",
+	"open": "Ouvrir le foyer",
+	"join": "Rejoindre le foyer"
+}

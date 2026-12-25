@@ -1,5 +1,7 @@
+import { type Locale } from '#core/domain/locale';
 import { capitalize, normalizeText } from '#core/text';
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/lib/recipe_types';
+import { recipeUnits } from './recipe_units.js';
 
 export interface RecipeDraft {
 	title: string;
@@ -10,39 +12,11 @@ export interface RecipeDraft {
 	steps: RecipeStep[];
 }
 
-export const UNIT_SUGGESTIONS = [
-	'g',
-	'kg',
-	'mL',
-	'cL',
-	'L',
-	'c. à s.',
-	'c. à c.',
-	'pincée',
-	'gousse',
-	'tranche',
-	'sachet',
-	'boîte',
-	'verre',
-	'brin',
-	'feuille',
-];
-
-const UNIT_SHORTHANDS = new Map([
-	['gr', 'g'],
-	['cs', 'c. à s.'],
-	['cc', 'c. à c.'],
-]);
-
-function unitFrom(text: string) {
+function unitFrom(text: string, locale: Locale) {
+	const { units, shorthands } = recipeUnits[locale];
 	const lower = text.toLowerCase();
-	const unit = UNIT_SUGGESTIONS.find((candidate) => candidate.toLowerCase() === lower || `${candidate}s` === lower);
 
-	if (unit) {
-		return unit.toLowerCase() === lower ? unit : lower;
-	}
-
-	return UNIT_SHORTHANDS.get(lower) ?? null;
+	return units.flat().find((form) => form?.toLowerCase() === lower) ?? shorthands[lower] ?? null;
 }
 
 export function draftFrom(recipe?: Recipe): RecipeDraft {
@@ -103,7 +77,7 @@ function parseAmount(fraction: RegExpExecArray | null, decimal: RegExpExecArray 
 /**
  * It reads "200 g farine", "1/2 citron", "1 1/2 kg de farine", "2 gousses d'ail" or "sel".
  */
-export function parseIngredient(text: string, taken: string[]): RecipeIngredient | null {
+export function parseIngredient(text: string, taken: string[], locale: Locale): RecipeIngredient | null {
 	const fraction = /^(?:(\d+)\s+)?(\d+)\s*\/\s*([1-9]\d*)\s*(.*)$/.exec(text.trim());
 	const decimal = /^(\d+(?:[.,]\d+)?)?\s*(.*)$/.exec(text.trim());
 
@@ -116,14 +90,11 @@ export function parseIngredient(text: string, taken: string[]): RecipeIngredient
 		const words = rest.split(/\s+/);
 
 		for (let length = Math.min(3, words.length); length > 0; length--) {
-			const candidate = unitFrom(words.slice(0, length).join(' '));
+			const candidate = unitFrom(words.slice(0, length).join(' '), locale);
 
 			if (candidate) {
 				unit = candidate;
-				rest = words
-					.slice(length)
-					.join(' ')
-					.replace(/^(de( |$)|d’|d')/i, '');
+				rest = words.slice(length).join(' ').replace(recipeUnits[locale].linkingWords, '');
 				break;
 			}
 		}

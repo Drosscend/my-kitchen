@@ -1,0 +1,89 @@
+{
+	"title": "Mentions légales",
+	"updated": "Mise à jour le 25 décembre 2026",
+	"publisher": {
+		"title": "Éditeur du site",
+		"text": "Mon Garde-Manger est édité à titre personnel par Kévin Véronési, également directeur de la publication.",
+		"contact": "Contact : <contact></contact>"
+	},
+	"hosting": {
+		"title": "Hébergement",
+		"host": "Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne. Téléphone : +49 (0)9831 505-0.",
+		"europe": "Les données sont hébergées dans l’Union européenne."
+	},
+	"property": {
+		"title": "Propriété intellectuelle",
+		"site": "Le code, les textes et les visuels du site appartiennent à Kévin Véronési, sauf mention contraire. Toute reproduction demande son accord préalable.",
+		"yours": "L’inventaire, la liste de courses et les recettes que tu saisis restent les tiens : ils ne servent qu’à te rendre le service."
+	},
+	"terms": {
+		"title": "Conditions d’utilisation",
+		"text": "Mon Garde-Manger est un service gratuit. Créer un compte, y compris avec Google, vaut acceptation des conditions ci-dessous.",
+		"service_title": "Service",
+		"service": "Le service est fourni tel quel, sans garantie de disponibilité ni d’absence d’erreur. L’éditeur peut le faire évoluer, l’interrompre pour maintenance ou y mettre fin. En cas d’arrêt définitif, il préviendra par e-mail dans la mesure du possible, pour te laisser le temps de récupérer tes données.",
+		"account": "Un compte demande une adresse e-mail valide dont tu es titulaire. Tu es responsable de la confidentialité de ton mot de passe et de ce qui est fait avec ton compte, y compris par les assistants que tu autorises à y accéder.",
+		"use_title": "Usage acceptable",
+		"use": "Le service est destiné à un usage personnel. Il est interdit :",
+		"use_data": "de tenter d’accéder aux données d’un autre compte ;",
+		"use_abuse": "de perturber le service, de contourner ses protections ou de l’interroger de manière automatisée et abusive ;",
+		"use_illegal": "d’y enregistrer des contenus illicites.",
+		"use_cooking": "Une session de cuisine partagée est visible par toute personne qui connaît son code : n’y mets rien de confidentiel.",
+		"food_title": "Dates de péremption et recettes",
+		"food": "Les alertes de péremption, les seuils de stock et les conversions d’unités sont indicatifs : ils sont calculés à partir de ce que tu saisis et ne remplacent ni l’emballage ni ton propre jugement. Il en va de même des recettes, y compris celles écrites par un assistant. Vérifie toujours l’état d’un aliment avant de le consommer.",
+		"liability_title": "Responsabilité",
+		"liability": "L’éditeur ne saurait être tenu responsable d’une indisponibilité du service, d’une perte de données ou des conséquences d’une information erronée. Pense à copier ton inventaire si tu y tiens.",
+		"suspension_title": "Suspension et suppression",
+		"suspension": "L’éditeur peut suspendre ou supprimer un compte qui ne respecte pas ces conditions. Tu peux supprimer le tien à tout moment depuis la page compte.",
+		"changes_title": "Modifications et droit applicable",
+		"changes": "Ces conditions peuvent évoluer : la date de mise à jour figure en haut de la page. Elles sont soumises au droit français."
+	},
+	"account_title": "Compte",
+	"privacy": {
+		"title": "Données personnelles",
+		"text": "Le responsable du traitement est Kévin Véronési. Les données ne servent qu’à faire fonctionner l’application : elles ne sont ni vendues, ni utilisées à des fins publicitaires, ni transférées hors de l’Union européenne, sauf vers les services que tu choisis toi-même d’utiliser (Google, assistants connectés, notifications).",
+		"account": "Ton compte conserve ton adresse e-mail, ton prénom et ton mot de passe, enregistré sous forme hachée et jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte. Les autres membres de tes foyers voient ton prénom et ton adresse.",
+		"deletion_title": "Suppression du compte",
+		"deletion": "Quand tu supprimes ton compte, tu peux dire pourquoi. Ta réponse est envoyée par e-mail à l’éditeur avec l’âge du compte, sans ton nom ni ton adresse, et la raison choisie est comptée dans la mesure d’audience. Elle ne sert qu’à améliorer l’application.",
+		"content_title": "Inventaire, courses et recettes",
+		"content": "Les ingrédients, leurs lots et dates de péremption, la liste de courses et les recettes sont rattachés à ton foyer. Seuls ses membres et les assistants qu’ils autorisent y ont accès, sauf ce que tu partages toi-même en mode cuisine.",
+		"cooking_title": "Mode cuisine partagé",
+		"cooking": "Lancer une session de cuisine crée une copie de la recette, consultable sans compte par toute personne qui connaît son code à six chiffres. Elle cesse d’être accessible six heures après sa dernière modification, ou après la fin du dernier minuteur s’il se termine plus tard, puis est supprimée.",
+		"google_title": "Connexion avec Google",
+		"google": "Si tu choisis de te connecter avec Google ou de lier ton compte Google, Google transmet ton nom, ton adresse e-mail, l’indication qu’elle est vérifiée et ton identifiant Google. L’identifiant est conservé pour te reconnaître aux connexions suivantes, jusqu’à ce que tu le délies ou supprimes ton compte, ainsi que ton adresse et ton prénom si la connexion crée ton compte. L’application ne reçoit jamais ton mot de passe Google et n’accède à aucune autre donnée de ton compte Google. Google traite ces informations selon sa <policy>politique de confidentialité</policy>.",
+		"assistants_title": "Assistants connectés",
+		"assistants": "Quand tu autorises un assistant (Claude, ChatGPT…) sur la page de consentement, il peut lire et modifier en ton nom l’inventaire, la liste de courses et les recettes de tous tes foyers. L’application garde cette autorisation, le nom de l’assistant, ses dates d’autorisation et de dernière utilisation, et ses jetons sous forme hachée. Ce que l’assistant lit est ensuite traité par son éditeur, selon sa propre politique de confidentialité, parfois hors de l’Union européenne. Tu peux révoquer cet accès à tout moment depuis ton compte.",
+		"mails_title": "E-mails",
+		"mails": "Ton adresse ne sert qu’aux e-mails liés à ton compte : confirmation d’adresse, réinitialisation du mot de passe, alertes de sécurité, invitations dans un foyer et rappels de péremption. Ces rappels sont activés par défaut et se désactivent depuis ton compte ou par la désinscription en un clic de ta messagerie. Aucune lettre d’information ni aucun message commercial ne t’est envoyé.",
+		"mails_memory": "Pour ne pas t’envoyer deux fois le même rappel, l’application retient les lots déjà signalés et la date d’envoi.",
+		"mails_invited": "Quand un membre invite quelqu’un par e-mail, l’adresse invitée est conservée jusqu’à la réponse, et au plus tard jusqu’à la nuit qui suit l’expiration de l’invitation, au bout de sept jours.",
+		"push_title": "Notifications",
+		"push": "Si tu actives les notifications sur un appareil, l’application conserve son nom, comme Chrome sur Windows, l’adresse de notification fournie par ton navigateur et ses clés de chiffrement. Elles servent aux rappels de péremption, aux alertes de sécurité et à prévenir quand une recette est lancée. Les messages sont chiffrés et passent par le service de notification de ton navigateur (Google, Apple, Mozilla ou Microsoft), parfois hors de l’Union européenne. Tu peux retirer un appareil à tout moment depuis ton compte.",
+		"security_title": "Sécurité",
+		"security": "Pour limiter les abus, ton adresse IP sert à compter les tentatives de connexion, d’inscription et d’envoi d’e-mails. Ce compte reste en mémoire, n’est jamais enregistré en base et s’efface au bout d’une heure au plus.",
+		"audience_title": "Mesure d’audience",
+		"audience": "Le site mesure son audience avec <umami>Umami</umami>, hébergé par l’éditeur. Umami ne dépose aucun cookie et ne collecte aucune donnée personnelle : les statistiques sont anonymes et agrégées, aucun consentement n’est donc nécessaire.",
+		"cookies_title": "Cookies",
+		"cookies": "Le site n’utilise aucun cookie publicitaire ou de suivi. Il ne dépose que des cookies techniques, indispensables à son fonctionnement et exemptés de consentement :",
+		"cookie_session": "<name>adonis-session</name> garde ta session ouverte, pendant 30 jours ;",
+		"cookie_csrf": "<name>XSRF-TOKEN</name> protège les formulaires contre la falsification de requêtes ;",
+		"cookie_google": "<name>google_oauth_state</name> sécurise la connexion avec Google et disparaît à ton retour sur le site ;",
+		"cookie_household": "<name>household</name> retient pendant 400 jours le dernier foyer ouvert sur cet appareil ;",
+		"cookie_welcome": "<name>pantry-welcome</name> retient pendant un an que tu as fermé la fenêtre d’accueil ;",
+		"cookie_oauth": "les cookies du serveur d’autorisation, sous <name>/oauth</name>, le temps d’autoriser un assistant."
+	},
+	"retention": {
+		"title": "Durées de conservation",
+		"account": "Compte : tant que tu ne le supprimes pas depuis la page compte, ce qui l’efface immédiatement et définitivement.",
+		"content": "Inventaire, liste de courses et recettes : tant que leur foyer existe. Un foyer dont tu es le seul membre est supprimé avec ton compte. Un foyer partagé reste à ses autres membres, avec tout ce qu’il contient.",
+		"links": "Liens de confirmation d’adresse : 24 heures. Liens de réinitialisation du mot de passe : 1 heure.",
+		"cooking": "Sessions de cuisine partagées : inaccessibles 6 heures après leur dernière modification, ou à la fin du dernier minuteur s’il se termine plus tard, puis supprimées au lancement d’une autre session.",
+		"devices": "Appareils notifiés : jusqu’à leur retrait, ou jusqu’à ce que le navigateur annule l’abonnement.",
+		"reminders": "Rappels envoyés : jusqu’au lendemain du retrait du lot.",
+		"assistants": "Accès des assistants : jusqu’à leur révocation, un an au plus. Un accès inutilisé pendant 30 jours expire de lui-même."
+	},
+	"rights": {
+		"title": "Tes droits",
+		"text": "Tu disposes d’un droit d’accès, de rectification, d’effacement, de portabilité, d’opposition et de limitation sur tes données. La plupart s’exercent directement dans l’application : modifier ton prénom ou ton adresse et supprimer ton compte depuis la page <account>Mon compte</account>, copier ton inventaire au format Markdown depuis l’inventaire, sur ordinateur. Pour le reste, écris à <contact></contact>.",
+		"complaint": "Tu peux aussi adresser une réclamation à la <cnil>CNIL</cnil>."
+	}
+}

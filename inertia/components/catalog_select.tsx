@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '~/components/ui/select';
+import { useTranslate } from '~/lib/translate';
 
 interface CatalogSelectProps<T extends string> {
 	options: { value: T; label: string }[];
@@ -30,7 +31,10 @@ export function CatalogSelect<T extends string>({
 	opensOnMount,
 	onOpenChange,
 }: CatalogSelectProps<T>) {
-	const label = value === 'all' ? allLabel : (options.find((option) => option.value === value)?.label ?? 'Choisir');
+	const t = useTranslate();
+
+	const label =
+		value === 'all' ? allLabel : (options.find((option) => option.value === value)?.label ?? t('common.choose'));
 
 	return (
 		<Select

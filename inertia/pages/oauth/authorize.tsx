@@ -2,8 +2,10 @@ import { Form } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { TriangleAlertIcon } from 'lucide-react';
 import { AuthShell } from '~/components/auth_shell';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { trackEvent } from '~/lib/track_event';
+import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
@@ -14,30 +16,36 @@ type PageProps = InertiaProps<{
 }>;
 
 export default function Authorize({ uid, clientName, redirectHost, isLocal }: PageProps) {
+	const t = useTranslate();
+
 	return (
 		<>
-			<Head title="Autoriser un assistant" />
-			<AuthShell title={`Autoriser ${clientName} ?`}>
+			<Head title={t('oauth.authorize.page_title')} />
+			<AuthShell title={t('oauth.authorize.title', { client: clientName })}>
 				<div className="flex flex-col gap-5">
 					<p className="text-sm">
-						<strong>{clientName}</strong> pourra lire et modifier le garde-manger, la liste de courses et les recettes
-						de tous tes foyers tant que tu ne révoques pas son accès depuis ton compte.
+						<RichText id="oauth.authorize.text" values={{ client: clientName }} />
 					</p>
 					<p className="text-sm text-muted-foreground">
-						Tu seras renvoyé vers <strong className="break-all text-foreground">{redirectHost}</strong>.
+						<RichText
+							id="oauth.authorize.redirect"
+							values={{
+								host: redirectHost,
+								strong: (chunks) => <strong className="break-all text-foreground">{chunks}</strong>,
+							}}
+						/>
 					</p>
 					{isLocal && (
 						<p className="flex gap-2 rounded-md border border-warning bg-warning/15 p-3 text-sm text-warning-foreground">
 							<TriangleAlertIcon className="mt-0.5 size-4 shrink-0" />
-							Cette application tourne sur ton ordinateur. Autorise-la seulement si tu viens de lancer la connexion
-							toi-même.
+							{t('oauth.authorize.local')}
 						</p>
 					)}
 					<div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
 						<Form route="oauth.authorization.deny" routeParams={{ uid }}>
 							{({ processing }) => (
 								<Button type="submit" variant="ghost" disabled={processing} className="w-full">
-									Refuser
+									{t('oauth.authorize.deny')}
 								</Button>
 							)}
 						</Form>
@@ -48,7 +56,7 @@ export default function Authorize({ uid, clientName, redirectHost, isLocal }: Pa
 						>
 							{({ processing }) => (
 								<Button type="submit" disabled={processing} className="w-full">
-									Autoriser
+									{t('oauth.authorize.approve')}
 								</Button>
 							)}
 						</Form>

@@ -1,7 +1,8 @@
 import { Form } from '@adonisjs/inertia/react';
+import { usePage } from '@inertiajs/react';
 import { CookingPotIcon } from 'lucide-react';
 import { useState } from 'react';
-import { formatAmount, plural } from '#core/text';
+import { formatAmount } from '#core/text';
 import { CopyButton } from '~/components/copy_button';
 import { NotesRenderer } from '~/components/notes_renderer';
 import { RecipeShoppingDialog } from '~/components/recipe_shopping_dialog';
@@ -10,6 +11,7 @@ import { Button } from '~/components/ui/button';
 import { formatRecipeText, ingredientsByRef } from '~/lib/recipe_format';
 import { type Recipe } from '~/lib/recipe_types';
 import { type RecipeShoppingIngredient } from '~/lib/shopping_types';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { usePushSubscription } from '~/lib/use_push_subscription';
 
@@ -19,6 +21,8 @@ interface RecipeDetailProps {
 }
 
 export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
+	const t = useTranslate();
+	const { locale } = usePage().props;
 	const household = useHousehold();
 	const [completedSteps, setCompleted] = useState<string[]>([]);
 	const push = usePushSubscription();
@@ -43,13 +47,13 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 									{push.endpoint && <input type="hidden" name="device" value={push.endpoint} />}
 									<Button type="submit" size="lg" disabled={processing}>
 										<CookingPotIcon data-icon="inline-start" />
-										Cuisiner
+										{t('recipes.cook')}
 									</Button>
 								</>
 							)}
 						</Form>
 					)}
-					<CopyButton text={() => formatRecipeText(recipe)} label="Copier la recette" size="lg" />
+					<CopyButton text={() => formatRecipeText(recipe, t, locale)} label={t('recipes.copy')} size="lg" />
 				</div>
 			</header>
 
@@ -57,8 +61,10 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 				<aside className="lg:sticky lg:top-8 lg:self-start">
 					<section className="mb-2.5 rounded-xl bg-card px-5 pt-5 pb-2 paper-stack">
 						<div className="mb-4 flex items-center justify-between gap-4">
-							<h2 className="text-xl">Ingrédients</h2>
-							<span className="text-muted-foreground tabular-nums">{plural(recipe.baseServings, 'portion')}</span>
+							<h2 className="text-xl">{t('common.ingredients')}</h2>
+							<span className="text-muted-foreground tabular-nums">
+								{t('recipes.serving_count', { count: recipe.baseServings })}
+							</span>
 						</div>
 						{recipe.ingredients.length > 0 && (
 							<>
@@ -68,7 +74,7 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 											<span>{ingredient.name}</span>
 											{ingredient.amount !== null && (
 												<span className="shrink-0 text-muted-foreground tabular-nums">
-													{formatAmount(ingredient.amount)} {ingredient.unit}
+													{formatAmount(ingredient.amount, locale)} {ingredient.unit}
 												</span>
 											)}
 										</li>
@@ -83,7 +89,7 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 				<div className="flex min-w-0 flex-col gap-10">
 					{recipe.steps.length > 0 && (
 						<section>
-							<h2 className="mb-5 text-xl">Étapes</h2>
+							<h2 className="mb-5 text-xl">{t('recipes.steps')}</h2>
 							<ol className="flex flex-col gap-6">
 								{recipe.steps.map((step, index) => (
 									<RecipeStepDisplay
@@ -101,7 +107,7 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 
 					{recipe.notes && (
 						<section className="rounded-xl bg-accent/60 p-5 sm:p-6">
-							<h2 className="mb-3 text-xl">Notes</h2>
+							<h2 className="mb-3 text-xl">{t('common.notes')}</h2>
 							<div className="leading-relaxed">
 								<NotesRenderer notes={recipe.notes} />
 							</div>

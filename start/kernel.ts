@@ -5,6 +5,7 @@ server.errorHandler(() => import('#app/shared/exceptions/handler'));
 
 server.use([
 	() => import('#app/shared/middleware/container_bindings_middleware'),
+	() => import('#app/shared/middleware/locale_middleware'),
 	() => import('#app/oauth/middleware/oauth_provider_middleware'),
 	() => import('@adonisjs/static/static_middleware'),
 	() => import('@adonisjs/cors/cors_middleware'),

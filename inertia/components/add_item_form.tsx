@@ -8,13 +8,14 @@ import {
 } from '@ui-sdk/react/autocomplete';
 import { PlusIcon } from 'lucide-react';
 import { useState } from 'react';
-import { normalizeText, plural } from '#core/text';
+import { normalizeText } from '#core/text';
 import { CategoryMark } from '~/components/category_mark';
 import { Button } from '~/components/ui/button';
 import { type CommonProduct } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
 import { search } from '~/lib/search';
 import { type PantryProduct, type ShoppingItem } from '~/lib/shopping_types';
+import { type Translate, useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 interface AddItemFormProps {
@@ -31,12 +32,13 @@ type Suggestion = Pick<CommonProduct, 'name' | 'category' | 'state'> & { note: s
 function suggestionsFor(
 	{ items, pantry, commonProducts }: AddItemFormProps,
 	format: ReturnType<typeof useQuantityFormat>,
+	t: Translate,
 ): Suggestion[] {
 	const listed = items.map(({ name, category, state, isInBasket }) => ({
 		name,
 		category,
 		state,
-		note: isInBasket ? 'Dans le panier' : 'Dans la liste',
+		note: t(isInBasket ? 'shopping.in_basket' : 'shopping.listed'),
 	}));
 
 	const stocked = pantry
@@ -45,7 +47,7 @@ function suggestionsFor(
 			name,
 			category,
 			state,
-			note: quantity > 0 ? `Reste ${format.inStock(quantity, unit)}` : '',
+			note: quantity > 0 ? t('shopping.left', { amount: format.inStock(quantity, unit) }) : '',
 		}));
 
 	const known = new Set([...listed, ...stocked].map(({ name }) => normalizeText(name)));
@@ -62,6 +64,7 @@ function suggestionId({ name, state }: Suggestion) {
 }
 
 export function AddItemForm(props: AddItemFormProps) {
+	const t = useTranslate();
 	const household = useHousehold();
 	const router = useRouter();
 	const format = useQuantityFormat();
@@ -69,7 +72,7 @@ export function AddItemForm(props: AddItemFormProps) {
 	const [field, setField] = useState<HTMLDivElement | null>(null);
 
 	const suggestions = name.trim()
-		? search(suggestionsFor(props, format), name, (suggestion) => [suggestion.name]).slice(0, 5)
+		? search(suggestionsFor(props, format, t), name, (suggestion) => [suggestion.name]).slice(0, 5)
 		: [];
 
 	/**
@@ -122,17 +125,17 @@ export function AddItemForm(props: AddItemFormProps) {
 				filter={false}
 				value={name}
 				onValueChange={(value, { item }) => change(value, item?.value)}
-				announcement={() => plural(suggestions.length, 'suggestion')}
+				announcement={() => t('common.suggestion_count', { count: suggestions.length })}
 			>
 				<div ref={setField} className="flex h-full min-w-0 flex-1 items-center">
 					<AutocompleteInput
-						aria-label="Ajouter un article"
-						placeholder="Ajouter un article"
+						aria-label={t('shopping.add_item')}
+						placeholder={t('shopping.add_item')}
 						enterKeyHint="done"
 						maxLength={100}
 						className="h-full min-w-0 flex-1 rounded-xl bg-transparent pl-4 text-[17px] outline-none placeholder:text-muted-foreground"
 					/>
-					<Button type="submit" size="icon" aria-label="Ajouter" className="mr-1.5 rounded-lg">
+					<Button type="submit" size="icon" aria-label={t('common.add')} className="mr-1.5 rounded-lg">
 						<PlusIcon className="size-5" />
 					</Button>
 				</div>

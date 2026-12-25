@@ -12,7 +12,7 @@ paths:
 - A page with several forms gets one `execute` controller per form. Both methods share a controller only when the page exists for that one command, such as `LoginController`.
 - `execute` gives the Action the signed-in user, then the fields of its form with `request.only([...])` before the identifiers of the route, so the body never replaces them.
 - The controller of a form exposes the validator of its Action as `static readonly validator`, which only types the route.
-- It maps every `Result` error to its French text in `error_messages.ts`: under its field with `session.flashInputErrors()` when the user can fix it there, otherwise as an `error` flash. It then redirects.
+- It puts every `Result` error into words with `refusalText`, whose message in `refusals.json` bears the type of the error: under its field with `session.flashInputErrors()` when the user can fix it there, otherwise as an `error` flash. It then redirects.
 - Throw `errors.E_HTTP_EXCEPTION.invoke('Not found', 404)` when a Query returns null: the exception handler renders the page.
 - An outcome worth counting is flashed under `event`, such as `{ name: 'signup-complete', data: { method: 'email' } }`: the name in kebab-case, nothing personal in the data.
 
@@ -31,6 +31,7 @@ paths:
 
 - A tool is a thin adapter like a controller: one Action or Query, called in `inHousehold`, answered with `result` or `refusal`, its handler wrapped in `guard`.
 - Its schemas are written with VineJS, never zod: `operationInput` advertises the validator of an operation, with `household` in place of `householdId` and what the assistant should know of each field, `toolSchema` serves the input of a tool that is no operation and the output of any.
+- What the assistant reads about a tool is in English; its title and its refusals, which the user may see, come from `resources/lang`.
 - A boolean is `vine.boolean({ strict: true })`, or its JSON Schema lists every text a form may send.
 
 ## Jobs

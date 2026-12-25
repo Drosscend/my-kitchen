@@ -2,6 +2,7 @@ import { CheckIcon, CopyIcon } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { toast } from '~/components/ui/toast';
+import { useTranslate } from '~/lib/translate';
 
 interface CopyButtonProps extends Omit<ComponentProps<typeof Button>, 'onClick' | 'children'> {
 	text: () => string | Promise<string>;
@@ -10,10 +11,10 @@ interface CopyButtonProps extends Omit<ComponentProps<typeof Button>, 'onClick' 
 	children?: ReactNode;
 }
 
-const COPIED_LABEL = 'Copié !';
-
 export function CopyButton({ text, onCopy, label, children, variant = 'outline', ...props }: CopyButtonProps) {
+	const t = useTranslate();
 	const [isCopied, setCopied] = useState(false);
+	const shownLabel = isCopied ? t('common.copied') : label;
 
 	async function copy() {
 		try {
@@ -25,18 +26,18 @@ export function CopyButton({ text, onCopy, label, children, variant = 'outline',
 			onCopy?.();
 			setTimeout(() => setCopied(false), 2000);
 		} catch {
-			toast.error('Impossible de copier');
+			toast.error(t('common.copy_failed'));
 		}
 	}
 
 	return (
-		<Button variant={variant} onClick={copy} aria-label={isCopied ? COPIED_LABEL : label} {...props}>
+		<Button variant={variant} onClick={copy} aria-label={shownLabel} {...props}>
 			{isCopied ? (
 				<CheckIcon data-icon="inline-start" className="text-primary" />
 			) : (
 				<CopyIcon data-icon="inline-start" />
 			)}
-			{children ?? (isCopied ? COPIED_LABEL : label)}
+			{children ?? shownLabel}
 		</Button>
 	);
 }

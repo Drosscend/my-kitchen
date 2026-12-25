@@ -8,6 +8,7 @@ import { SettingsCard } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { useDateFormat } from '~/lib/dates';
+import { useTranslate } from '~/lib/translate';
 
 export function AccountAssistants({
 	oauthConnections,
@@ -16,6 +17,7 @@ export function AccountAssistants({
 	oauthConnections: Data.Identity.OauthConnection[];
 	mcpUrl: string;
 }) {
+	const t = useTranslate();
 	const router = useRouter();
 	const date = useDateFormat();
 
@@ -25,7 +27,7 @@ export function AccountAssistants({
 				{oauthConnections.length > 0 && (
 					<ul className="flex flex-col gap-2">
 						{oauthConnections.map((connection) => {
-							const name = connection.clientName ?? 'Application inconnue';
+							const name = connection.clientName ?? t('account.assistants.unknown');
 
 							return (
 								<li
@@ -36,13 +38,15 @@ export function AccountAssistants({
 									<div className="min-w-0 flex-1">
 										<p className="text-[15px] leading-snug font-semibold">{name}</p>
 										<p className="text-sm text-muted-foreground">
-											{connection.lastUsedAt ? `Utilisé le ${date.day(connection.lastUsedAt)}` : 'Jamais utilisé'}
+											{connection.lastUsedAt
+												? t('account.assistants.used_on', { day: date.day(connection.lastUsedAt) })
+												: t('account.assistants.never_used')}
 										</p>
 									</div>
 									<ConfirmDeleteDialog
-										title={`Révoquer l'accès de ${name} ?`}
-										description={`${name} ne pourra plus lire ni modifier ton garde-manger sans une nouvelle autorisation.`}
-										confirmLabel="Révoquer"
+										title={t('account.assistants.revoke_title', { name })}
+										description={t('account.assistants.revoke_description', { name })}
+										confirmLabel={t('account.assistants.revoke')}
 										onConfirm={() =>
 											router.delete(
 												{
@@ -54,7 +58,7 @@ export function AccountAssistants({
 										}
 										trigger={
 											<Button variant="ghost" className="text-muted-foreground">
-												Révoquer
+												{t('account.assistants.revoke')}
 											</Button>
 										}
 									/>
@@ -66,11 +70,11 @@ export function AccountAssistants({
 				<DialogSheet>
 					<DialogTrigger render={<Button variant="outline" className="w-full" />}>
 						<PlusIcon data-icon="inline-start" />
-						Relier un assistant
+						{t('account.assistants.connect')}
 					</DialogTrigger>
 					<DialogSheetContent className="sm:max-w-lg">
 						<DialogHeader>
-							<DialogTitle className="text-xl font-extrabold">Relier un assistant</DialogTitle>
+							<DialogTitle className="text-xl font-extrabold">{t('account.assistants.connect')}</DialogTitle>
 						</DialogHeader>
 						<ConnectorGuide mcpUrl={mcpUrl} embedded />
 					</DialogSheetContent>

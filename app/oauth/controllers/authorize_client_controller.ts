@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { EXPIRED_AUTHORIZATION_MESSAGE, findPendingAuthorization } from '#app/oauth/interaction';
+import { findPendingAuthorization } from '#app/oauth/interaction';
 import { oauthProvider } from '#app/oauth/provider';
 import { AuthorizeClient } from '#identity/actions/authorize_client';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -12,7 +12,7 @@ export default class AuthorizeClientController {
 		const authorization = await findPendingAuthorization(ctx);
 
 		if (!authorization) {
-			ctx.session.flash('error', EXPIRED_AUTHORIZATION_MESSAGE);
+			ctx.session.flash('error', ctx.i18n.t('refusals.authorization_expired'));
 
 			return ctx.response.redirect().toRoute('account.show');
 		}
@@ -29,7 +29,7 @@ export default class AuthorizeClientController {
 		const authorization = await findPendingAuthorization(ctx);
 
 		if (!authorization) {
-			ctx.session.flash('error', EXPIRED_AUTHORIZATION_MESSAGE);
+			ctx.session.flash('error', ctx.i18n.t('refusals.authorization_expired'));
 
 			return ctx.response.redirect().toRoute('account.show');
 		}

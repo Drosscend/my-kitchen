@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { mergeAttributes, Node, type JSONContent } from '@tiptap/core';
 import Document from '@tiptap/extension-document';
 import Mention from '@tiptap/extension-mention';
@@ -29,6 +30,7 @@ import { Button } from '~/components/ui/button';
 import { formatIngredient, withoutTimerMention } from '~/lib/recipe_format';
 import { type RecipeIngredient, type RecipeStep } from '~/lib/recipe_types';
 import { search } from '~/lib/search';
+import { useTranslate } from '~/lib/translate';
 
 /**
  * Read from here, a renamed ingredient shows up in every step at once.
@@ -36,11 +38,12 @@ import { search } from '~/lib/search';
 export const RecipeIngredientsContext = createContext<RecipeIngredient[]>([]);
 
 function IngredientMention({ node }: NodeViewProps) {
+	const { locale } = usePage().props;
 	const ingredient = use(RecipeIngredientsContext).find((candidate) => candidate.ref === node.attrs.id);
 
 	return (
 		<NodeViewWrapper as="span" className="px-0.5 font-semibold highlight">
-			{ingredient ? formatIngredient(ingredient) : node.attrs.id}
+			{ingredient ? formatIngredient(ingredient, locale) : node.attrs.id}
 		</NodeViewWrapper>
 	);
 }
@@ -54,6 +57,8 @@ function MentionMenu({
 	command,
 	ref,
 }: SuggestionProps<RecipeIngredient, { id: string }> & { ref?: Ref<MentionMenuHandle> }) {
+	const t = useTranslate();
+	const { locale } = usePage().props;
 	const items = search(use(RecipeIngredientsContext), query, (ingredient) => [ingredient.name]);
 	const [selected, setSelected] = useState(0);
 	const activeIndex = Math.min(selected, items.length - 1);
@@ -84,7 +89,7 @@ function MentionMenu({
 	return (
 		<ul
 			role="listbox"
-			aria-label="Ingrédients"
+			aria-label={t('common.ingredients')}
 			className="z-50 flex max-h-64 min-w-48 flex-col overflow-y-auto rounded-lg border bg-popover p-1 text-sm shadow-md"
 		>
 			{items.map((ingredient, index) => (
@@ -95,7 +100,7 @@ function MentionMenu({
 						onClick={() => command({ id: ingredient.ref })}
 						className="w-full cursor-pointer rounded-md px-2.5 py-1.5 text-left in-aria-selected:bg-accent"
 					>
-						{formatIngredient(ingredient)}
+						{formatIngredient(ingredient, locale)}
 					</button>
 				</li>
 			))}
@@ -103,13 +108,16 @@ function MentionMenu({
 	);
 }
 
-const StepTimer = Node.create({
+const StepTimer = Node.create<{ label: string }>({
 	name: 'stepTimer',
+	addOptions: () => ({ label: '' }),
 	group: 'inline',
 	inline: true,
 	atom: true,
 	parseHTML: () => [{ tag: 'span[data-step-timer]' }],
-	renderHTML: ({ HTMLAttributes }) => ['span', mergeAttributes(HTMLAttributes, { 'data-step-timer': '' }), 'minuteur'],
+	renderHTML({ HTMLAttributes }) {
+		return ['span', mergeAttributes(HTMLAttributes, { 'data-step-timer': '' }), this.options.label];
+	},
 	renderText: () => '{timer}',
 });
 
@@ -118,8 +126,6 @@ const STEP_EXTENSIONS = [
 	Paragraph,
 	Text,
 	UndoRedo,
-	StepTimer,
-	Placeholder.configure({ placeholder: 'Décris l’étape' }),
 	Mention.extend({
 		addNodeView: () => ReactNodeViewRenderer(IngredientMention),
 	}).configure({
@@ -198,14 +204,21 @@ interface StepEditorProps {
 }
 
 export function StepEditor({ step, index, count, autoFocus, onChange, onMove, onRemove }: StepEditorProps) {
+	const t = useTranslate();
 	const ingredients = use(RecipeIngredientsContext);
 	const [focused, setFocused] = useState(autoFocus);
 
+	const [extensions] = useState(() => [
+		...STEP_EXTENSIONS,
+		StepTimer.configure({ label: t('recipe_editor.step.timer_mention') }),
+		Placeholder.configure({ placeholder: t('recipe_editor.step.placeholder') }),
+	]);
+
 	const editor = useEditor({
-		extensions: STEP_EXTENSIONS,
+		extensions,
 		content: toDocument(step.content, ingredients),
 		autofocus: autoFocus ? 'end' : false,
-		editorProps: { attributes: { 'aria-label': `Étape ${index + 1}` } },
+		editorProps: { attributes: { 'aria-label': t('cooking.step', { number: index + 1 }) } },
 		onUpdate: ({ editor: current }) => onChange({ content: current.getText() }),
 	});
 
@@ -235,8 +248,8 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 			>
 				{step.title !== null && (
 					<input
-						aria-label={`Titre de l’étape ${index + 1}`}
-						placeholder="Titre"
+						aria-label={t('recipe_editor.step.title_of', { number: index + 1 })}
+						placeholder={t('recipe_editor.step.title')}
 						maxLength={200}
 						autoFocus={focused}
 						value={step.title}
@@ -257,7 +270,7 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 							max={525_600}
 							step="any"
 							inputMode="decimal"
-							aria-label={`Minuteur de l’étape ${index + 1}, en minutes`}
+							aria-label={t('recipe_editor.step.timer_of', { number: index + 1 })}
 							autoFocus={focused}
 							defaultValue={Math.round((step.timerSeconds / 60) * 100) / 100}
 							onFocus={(event) => event.target.select()}
@@ -270,8 +283,13 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 							}}
 							className="w-14 rounded-md bg-muted px-2 py-0.5 text-center tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
 						/>
-						min
-						<Button variant="ghost" size="icon-xs" aria-label="Retirer le minuteur" onClick={removeTimer}>
+						{t('recipe_editor.step.minutes')}
+						<Button
+							variant="ghost"
+							size="icon-xs"
+							aria-label={t('recipe_editor.step.remove_timer')}
+							onClick={removeTimer}
+						>
 							<XIcon />
 						</Button>
 					</div>
@@ -280,7 +298,7 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 					<div className="flex flex-col gap-2 border-t bg-muted/50 px-3 py-2.5">
 						{ingredients.length > 0 && (
 							<ul
-								aria-label="Mentionner un ingrédient"
+								aria-label={t('recipe_editor.step.mention')}
 								className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 sm:mx-0 sm:flex-wrap sm:px-0"
 							>
 								{ingredients.map((ingredient) => {
@@ -312,7 +330,7 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 								onClick={() => (step.timerSeconds === null ? onChange({ timerSeconds: 600 }) : removeTimer())}
 							>
 								<TimerIcon data-icon="inline-start" />
-								Minuteur
+								{t('recipe_editor.step.timer')}
 							</Button>
 							<Button
 								variant="ghost"
@@ -321,13 +339,13 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 								onClick={() => onChange({ title: step.title === null ? '' : null })}
 							>
 								<HeadingIcon data-icon="inline-start" />
-								Titre
+								{t('recipe_editor.step.title')}
 							</Button>
 							<span className="flex-1" />
 							<Button
 								variant="ghost"
 								size="icon-sm"
-								aria-label="Monter l’étape"
+								aria-label={t('recipe_editor.step.move_up')}
 								disabled={index === 0}
 								onClick={() => onMove(-1)}
 							>
@@ -336,13 +354,13 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 							<Button
 								variant="ghost"
 								size="icon-sm"
-								aria-label="Descendre l’étape"
+								aria-label={t('recipe_editor.step.move_down')}
 								disabled={index === count - 1}
 								onClick={() => onMove(1)}
 							>
 								<ChevronDownIcon />
 							</Button>
-							<Button variant="ghost" size="icon-sm" aria-label="Supprimer l’étape" onClick={onRemove}>
+							<Button variant="ghost" size="icon-sm" aria-label={t('recipe_editor.step.delete')} onClick={onRemove}>
 								<Trash2Icon className="text-muted-foreground" />
 							</Button>
 						</div>

@@ -14,11 +14,11 @@ export default class EmailVerificationController {
 		return inertia.render('auth/verify_email', {});
 	}
 
-	async execute({ auth, response, session }: HttpContext) {
+	async execute({ auth, response, session, i18n }: HttpContext) {
 		const result = await this.sendEmailVerification.execute(auth.getUserOrFail());
 
 		if (result.ok) {
-			session.flash('success', "Un nouvel e-mail de confirmation vient de t'être envoyé");
+			session.flash('success', i18n.t('notices.verification_resent'));
 		}
 
 		return response.redirect().toRoute('verification.notice');

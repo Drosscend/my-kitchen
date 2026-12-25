@@ -4,16 +4,19 @@ import { AuthShell } from '~/components/auth_shell';
 import { TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
 import { FieldGroup } from '~/components/ui/field';
+import { useTranslate } from '~/lib/translate';
 
 export default function ForgotPassword() {
+	const t = useTranslate();
+
 	return (
 		<>
-			<Head title="Mot de passe oublié" />
+			<Head title={t('auth.forgot.title')} />
 			<AuthShell
-				title="Mot de passe oublié"
+				title={t('auth.forgot.title')}
 				footer={
 					<Link route="session.create" className="font-medium text-primary hover:underline">
-						Retour à la connexion
+						{t('auth.back_to_sign_in')}
 					</Link>
 				}
 			>
@@ -21,7 +24,7 @@ export default function ForgotPassword() {
 					{({ errors, processing }) => (
 						<FieldGroup>
 							<TextField
-								label="Adresse e-mail du compte"
+								label={t('auth.forgot.email')}
 								type="email"
 								name="email"
 								autoComplete="email"
@@ -30,7 +33,7 @@ export default function ForgotPassword() {
 							/>
 
 							<Button type="submit" size="lg" disabled={processing} className="w-full">
-								Envoyer le lien de réinitialisation
+								{t('auth.forgot.submit')}
 							</Button>
 						</FieldGroup>
 					)}

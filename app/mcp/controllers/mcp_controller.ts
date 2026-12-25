@@ -45,7 +45,7 @@ export default class McpController {
 					},
 					{
 						instructions:
-							"Mon Garde-Manger tient le garde-manger, la liste de courses et les recettes de chaque foyer de l'utilisateur. Quand list_households en donne plusieurs et que la demande ne dit pas lequel, lui demander dans quel foyer agir, puis passer son id dans household.",
+							'Mon Garde-Manger keeps the pantry, the shopping list and the recipes of each household of the user. When list_households gives several and the request does not say which, ask in which household to act, then pass its id in household. Write names, recipes and notes in the language of the user.',
 					},
 				);
 

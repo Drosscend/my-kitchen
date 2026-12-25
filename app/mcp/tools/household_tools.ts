@@ -5,9 +5,9 @@ export function registerHouseholdTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'list_households',
 		{
-			title: 'Lister les foyers',
+			title: toolbox.i18n.t('tools.list_households'),
 			description:
-				"Liste les foyers de l'utilisateur : le sien, ouvert à l'inscription, et ceux qu'il a rejoints. Chaque foyer a son garde-manger, sa liste de courses et ses recettes. Quand il en a plusieurs et que la demande ne dit pas lequel, lui demander avant d'agir.",
+				'Lists the households of the user: their own, opened at sign-up, and those they joined. Each household has its pantry, its shopping list and its recipes. When there are several and the request does not say which, ask before acting.',
 			inputSchema: toolSchema(vine.create({})),
 			outputSchema: toolSchema(
 				vine.create({
@@ -17,7 +17,7 @@ export function registerHouseholdTools(toolbox: McpToolbox) {
 							name: vine.string(),
 							isOwn: vine
 								.boolean({ strict: true })
-								.meta({ description: "Le foyer ouvert à l'inscription de l'utilisateur" }),
+								.meta({ description: 'The household opened when the user signed up' }),
 						}),
 					),
 				}),

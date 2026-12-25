@@ -1,7 +1,11 @@
 import { ArrowUpIcon, ChevronRightIcon, PlusIcon, SlidersHorizontalIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
+import { RichText } from '~/components/rich_text';
+import { useTranslate } from '~/lib/translate';
 
 function ToolCall({ tool, request, response }: { tool: string; request: string; response: string }) {
+	const t = useTranslate();
+
 	return (
 		<details className="group w-fit max-w-full rounded-lg border border-[#e5e2da] bg-white text-[13px] text-[#5e5a54] open:w-full">
 			<summary className="flex cursor-pointer list-none items-center gap-2 px-2.5 py-1.5 [&::-webkit-details-marker]:hidden">
@@ -13,9 +17,9 @@ function ToolCall({ tool, request, response }: { tool: string; request: string; 
 				<ChevronRightIcon className="size-3.5 transition-transform group-open:rotate-90" />
 			</summary>
 			<div className="grid gap-2 border-t border-[#e5e2da] p-2.5">
-				<p className="text-xs font-medium text-[#6f6a62]">Requête</p>
+				<p className="text-xs font-medium text-[#6f6a62]">{t('assistant_chat.request')}</p>
 				<pre className="overflow-x-auto rounded-md bg-[#f5f4ef] p-2 font-mono text-xs">{request}</pre>
-				<p className="text-xs font-medium text-[#6f6a62]">Réponse</p>
+				<p className="text-xs font-medium text-[#6f6a62]">{t('assistant_chat.response')}</p>
 				<pre className="overflow-x-auto rounded-md bg-[#f5f4ef] p-2 font-mono text-xs">{response}</pre>
 			</div>
 		</details>
@@ -29,24 +33,26 @@ function UserMessage({ children }: { children: ReactNode }) {
 }
 
 export function AssistantChat() {
+	const t = useTranslate();
+
 	return (
 		<div className="flex flex-col overflow-hidden rounded-2xl border border-[#e5e2da] bg-[#faf9f5] font-[system-ui,sans-serif] text-[#2b2925] shadow-[0_40px_60px_-40px_rgb(41_35_30/0.5)]">
 			<div className="flex items-center justify-between border-b border-[#ebe8e0] px-4 py-3 text-sm">
-				<span className="font-medium">Repas avec ce qui périme</span>
+				<span className="font-medium">{t('assistant_chat.title')}</span>
 				<span className="text-[#6f6a62]">Claude</span>
 			</div>
 
 			<div className="flex flex-col gap-4 px-4 py-5 text-[15px] leading-relaxed sm:px-6">
-				<UserMessage>Qu'est-ce que je peux cuisiner ce soir avec ce qui va périmer ?</UserMessage>
+				<UserMessage>{t('assistant_chat.question')}</UserMessage>
 
 				<div className="flex flex-col gap-2">
 					<ToolCall
 						tool="list_ingredients"
 						request="{}"
 						response={`{ "ingredients": [
-  { "name": "Champignons de Paris", "quantity": 250,
+  { "name": "${t('assistant_chat.mushrooms')}", "quantity": 250,
     "unit": "g", "expiryStatus": "soon", "daysLeft": 0 },
-  { "name": "Aubergine", "quantity": 350,
+  { "name": "${t('assistant_chat.aubergine')}", "quantity": 350,
     "unit": "g", "expiryStatus": "soon", "daysLeft": 2 },
   … ] }`}
 					/>
@@ -54,25 +60,28 @@ export function AssistantChat() {
 						tool="list_recipes"
 						request="{}"
 						response={`{ "recipes": [
-  { "title": "Risotto aux champignons", … },
-  { "title": "Ratatouille au four", … },
+  { "title": "${t('assistant_chat.risotto')}", … },
+  { "title": "${t('assistant_chat.ratatouille')}", … },
   … ] }`}
 					/>
-					<p>
-						Tes champignons de Paris sont à manger aujourd'hui et l'aubergine d'ici deux jours. Deux recettes de ta
-						bibliothèque les utilisent :
-					</p>
+					<p>{t('assistant_chat.answer')}</p>
 					<ul className="list-disc space-y-1 pl-5">
 						<li>
-							<strong className="font-semibold">Risotto aux champignons</strong>, tu as tout ce qu'il faut ;
+							<RichText
+								id="assistant_chat.first_recipe"
+								values={{ strong: (chunks) => <strong className="font-semibold">{chunks}</strong> }}
+							/>
 						</li>
 						<li>
-							<strong className="font-semibold">Ratatouille au four</strong>, il te manque des poivrons.
+							<RichText
+								id="assistant_chat.second_recipe"
+								values={{ strong: (chunks) => <strong className="font-semibold">{chunks}</strong> }}
+							/>
 						</li>
 					</ul>
 				</div>
 
-				<UserMessage>Va pour le risotto, pour deux. C'est fait, tu peux mettre à jour ?</UserMessage>
+				<UserMessage>{t('assistant_chat.follow_up')}</UserMessage>
 
 				<div className="flex flex-col gap-2">
 					<ToolCall
@@ -82,18 +91,15 @@ export function AssistantChat() {
   { "id": "b7ts0kq3xe6p9w2lc4vm8dnr", "quantity": 125 },
   { "id": "h4zc1n8wq0ry5v3kt7m2lepu", "quantity": 30 } ] }`}
 						response={`{ "ingredients": [
-  { "name": "Champignons de Paris", "quantity": 125, … },
+  { "name": "${t('assistant_chat.mushrooms')}", "quantity": 125, … },
   … ] }`}
 					/>
-					<p>
-						C'est noté : j'ai retiré 160 g de riz, 125 g de champignons et 30 g de parmesan, en commençant par les lots
-						les plus anciens. Il reste 125 g de champignons à finir aujourd'hui.
-					</p>
+					<p>{t('assistant_chat.done')}</p>
 				</div>
 			</div>
 
 			<div className="mx-3 mb-3 rounded-2xl border border-[#e0ddd4] bg-white p-3 shadow-[0_2px_6px_-4px_rgb(0_0_0/0.2)]">
-				<p className="px-1 pb-3 text-[15px] text-[#6f6a62]">Répondre…</p>
+				<p className="px-1 pb-3 text-[15px] text-[#6f6a62]">{t('assistant_chat.reply')}</p>
 				<div className="flex items-center gap-2 text-[#5e5a54]">
 					<span className="grid size-8 place-items-center rounded-lg border border-[#e0ddd4]">
 						<PlusIcon className="size-4" />

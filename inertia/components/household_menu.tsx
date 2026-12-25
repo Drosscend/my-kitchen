@@ -2,6 +2,7 @@ import { Link, useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
 import { CheckIcon, ChevronDownIcon, HouseIcon, SettingsIcon } from 'lucide-react';
 import { client } from '~/client';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import {
 	DropdownMenu,
@@ -12,8 +13,10 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
+import { useTranslate } from '~/lib/translate';
 
 export function HouseholdMenu() {
+	const t = useTranslate();
 	const { url, props } = usePage();
 	const router = useRouter();
 	const { household, households = [], invitations = [] } = props;
@@ -34,7 +37,9 @@ export function HouseholdMenu() {
 				render={
 					<Button
 						variant="outline"
-						aria-label={`Foyer : ${household.name}${invitations.length > 0 ? ', invitation reçue' : ''}`}
+						aria-label={t(invitations.length > 0 ? 'households.menu.current_invited' : 'households.menu.current', {
+							household: household.name,
+						})}
 						className="max-w-56 min-w-0 gap-1.5 pr-2 pl-2.5 font-normal"
 					/>
 				}
@@ -72,7 +77,7 @@ export function HouseholdMenu() {
 					<>
 						<DropdownMenuGroup>
 							<DropdownMenuLabel className="px-2.5">
-								{invitations.length > 1 ? 'Invitations' : 'Invitation'}
+								{t('households.menu.invitations', { count: invitations.length })}
 							</DropdownMenuLabel>
 							{invitations.map((invitation) => (
 								<DropdownMenuItem
@@ -82,7 +87,7 @@ export function HouseholdMenu() {
 								>
 									<span className="size-2 shrink-0 rounded-full bg-tomato" />
 									<span className="min-w-0 flex-1 truncate">{invitation.householdName}</span>
-									<span className="font-semibold text-primary">Voir</span>
+									<span className="font-semibold text-primary">{t('common.see')}</span>
 								</DropdownMenuItem>
 							))}
 						</DropdownMenuGroup>
@@ -94,7 +99,9 @@ export function HouseholdMenu() {
 					render={<Link route="households.show" routeParams={{ household: household.id }} />}
 				>
 					<SettingsIcon />
-					<span className="min-w-0 flex-1 truncate">Gérer {household.name}</span>
+					<span className="min-w-0 flex-1 truncate">
+						<RichText id="households.menu.manage" values={{ household: household.name }} />
+					</span>
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

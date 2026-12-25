@@ -6,20 +6,24 @@ import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
+import { useTranslate } from '~/lib/translate';
 
 export function RenameHouseholdDialog({ details }: { details: Data.Households.HouseholdDetails }) {
+	const t = useTranslate();
 	const [isOpen, setOpen] = useState(false);
 
 	return (
 		<DialogSheet open={isOpen} onOpenChange={setOpen}>
 			<DialogTrigger
-				render={<Button variant="ghost" size="icon" aria-label="Renommer le foyer" className="text-muted-foreground" />}
+				render={
+					<Button variant="ghost" size="icon" aria-label={t('households.rename')} className="text-muted-foreground" />
+				}
 			>
 				<PencilIcon />
 			</DialogTrigger>
 			<DialogSheetContent>
 				<DialogHeader>
-					<DialogTitle className="text-xl font-extrabold">Renommer le foyer</DialogTitle>
+					<DialogTitle className="text-xl font-extrabold">{t('households.rename')}</DialogTitle>
 				</DialogHeader>
 				<Form
 					route="households.update"
@@ -31,11 +35,17 @@ export function RenameHouseholdDialog({ details }: { details: Data.Households.Ho
 				>
 					{({ errors, processing }) => (
 						<>
-							<TextField name="name" label="Nom du foyer" defaultValue={details.name} required error={errors.name} />
+							<TextField
+								name="name"
+								label={t('households.name')}
+								defaultValue={details.name}
+								required
+								error={errors.name}
+							/>
 							<div className="flex flex-wrap justify-end gap-2">
-								<DialogClose render={<Button variant="outline" />}>Annuler</DialogClose>
+								<DialogClose render={<Button variant="outline" />}>{t('common.cancel')}</DialogClose>
 								<Button type="submit" disabled={processing}>
-									Enregistrer
+									{t('common.save')}
 								</Button>
 							</div>
 						</>

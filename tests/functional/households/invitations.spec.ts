@@ -95,7 +95,7 @@ test.group('Household invitations', (group) => {
 
 		expired.assertStatus(404);
 		expired.assertInertiaPropsContains({ status: 'expired', invitation: null });
-		late.assertFlashMessage('error', "Cette invitation n'est plus valable");
+		late.assertFlashMessage('error', 'Cette invitation n’est plus valable');
 		const membersAfterExpiry = await memberEmails(ada);
 		assert.deepEqual(membersAfterExpiry, ['ada@example.com', 'bob@example.com', 'eve@example.com']);
 	});
@@ -153,7 +153,7 @@ test.group('Household invitations', (group) => {
 
 		const declined = await client.delete(`/account/invitations/${invitation.id}`).loginAs(bob);
 
-		stranger.assertFlashMessage('error', "Cette invitation n'est plus valable");
+		stranger.assertFlashMessage('error', 'Cette invitation n’est plus valable');
 		declined.assertFlashMessage('success', 'Invitation refusée');
 		const householdInvitations = await db.selectFrom('household_invitations').selectAll().execute();
 		assert.lengthOf(householdInvitations, 0);
@@ -172,7 +172,7 @@ test.group('Household invitations', (group) => {
 		for (const { id } of invitations) {
 			const response = await client.post(`/account/invitations/${id}`).loginAs(eve);
 
-			response.assertFlashMessage('error', "Cette invitation n'est plus valable");
+			response.assertFlashMessage('error', 'Cette invitation n’est plus valable');
 		}
 
 		const adaMembers = await memberEmails(ada);
@@ -195,7 +195,7 @@ test.group('Household invitations', (group) => {
 		await client.delete(`${adaPath}/invitations/${invitation.id}`).loginAs(ada);
 		const joined = await client.post(link).loginAs(bob);
 
-		joined.assertFlashMessage('error', "Cette invitation n'est plus valable");
+		joined.assertFlashMessage('error', 'Cette invitation n’est plus valable');
 		const adaMembers = await memberEmails(ada);
 		assert.deepEqual(adaMembers, ['ada@example.com']);
 	});
@@ -217,7 +217,7 @@ test.group('Household invitations', (group) => {
 		const byOtherCreator = await client.delete(`${evePath}/invitations/${invitation.id}`).loginAs(eve);
 
 		byMember.assertFlashMessage('error', 'Seul le créateur du foyer peut le gérer');
-		byOtherCreator.assertFlashMessage('error', "Cette invitation n'est plus valable");
+		byOtherCreator.assertFlashMessage('error', 'Cette invitation n’est plus valable');
 		const remaining = await db.selectFrom('household_invitations').select('id').execute();
 		assert.deepEqual(remaining, [{ id: invitation.id }]);
 	});

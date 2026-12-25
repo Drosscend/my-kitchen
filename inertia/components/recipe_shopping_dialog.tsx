@@ -1,12 +1,14 @@
 import { useRouter } from '@adonisjs/inertia/react';
+import { usePage } from '@inertiajs/react';
 import { ShoppingBasketIcon } from 'lucide-react';
 import { useState } from 'react';
-import { formatAmount, plural } from '#core/text';
+import { formatAmount } from '#core/text';
 import { CheckRow } from '~/components/check_row';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { type RecipeShoppingIngredient } from '~/lib/shopping_types';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 interface RecipeShoppingDialogProps {
@@ -14,22 +16,24 @@ interface RecipeShoppingDialogProps {
 	ingredients: RecipeShoppingIngredient[];
 }
 
-function note({ status, amount, unit }: RecipeShoppingIngredient) {
-	switch (status) {
-		case 'listed':
-			return 'Dans la liste';
-		case 'in_stock':
-			return 'En stock';
-		case 'missing':
-			return amount === null ? '' : `${formatAmount(amount)} ${unit ?? ''}`;
-	}
-}
-
 function IngredientPicker({ recipeId, ingredients, onDone }: RecipeShoppingDialogProps & { onDone: () => void }) {
+	const t = useTranslate();
+	const { locale } = usePage().props;
 	const household = useHousehold();
 	const router = useRouter();
 	const [processing, setProcessing] = useState(false);
 	const [refs, setRefs] = useState(ingredients.filter(({ status }) => status === 'missing').map(({ ref }) => ref));
+
+	function note({ status, amount, unit }: RecipeShoppingIngredient) {
+		switch (status) {
+			case 'listed':
+				return t('shopping.listed');
+			case 'in_stock':
+				return t('shopping.stocked');
+			case 'missing':
+				return amount === null ? '' : `${formatAmount(amount, locale)} ${unit ?? ''}`;
+		}
+	}
 
 	return (
 		<>
@@ -69,13 +73,14 @@ function IngredientPicker({ recipeId, ingredients, onDone }: RecipeShoppingDialo
 					)
 				}
 			>
-				Ajouter {refs.length > 0 && plural(refs.length, 'article')}
+				{refs.length > 0 ? t('shopping.add_count', { count: refs.length }) : t('common.add')}
 			</Button>
 		</>
 	);
 }
 
 export function RecipeShoppingDialog(props: RecipeShoppingDialogProps) {
+	const t = useTranslate();
 	const [open, setOpen] = useState(false);
 
 	return (
@@ -84,13 +89,13 @@ export function RecipeShoppingDialog(props: RecipeShoppingDialogProps) {
 				render={
 					<Button variant="outline" size="lg" className="mt-2 mb-3 w-full bg-card">
 						<ShoppingBasketIcon data-icon="inline-start" />
-						Ajouter aux courses
+						{t('inventory.add_to_shopping')}
 					</Button>
 				}
 			/>
 			<DialogSheetContent>
 				<DialogHeader>
-					<DialogTitle className="text-xl font-extrabold">Ajouter aux courses</DialogTitle>
+					<DialogTitle className="text-xl font-extrabold">{t('inventory.add_to_shopping')}</DialogTitle>
 				</DialogHeader>
 				<IngredientPicker {...props} onDone={() => setOpen(false)} />
 			</DialogSheetContent>

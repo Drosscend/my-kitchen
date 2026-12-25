@@ -10,6 +10,7 @@ import {
 	AlertDialogTitle,
 	AlertDialogTrigger,
 } from '~/components/ui/alert-dialog';
+import { useTranslate } from '~/lib/translate';
 
 interface ConfirmDeleteDialogProps {
 	title: string;
@@ -24,8 +25,10 @@ export function ConfirmDeleteDialog({
 	description,
 	trigger,
 	onConfirm,
-	confirmLabel = 'Supprimer',
+	confirmLabel,
 }: ConfirmDeleteDialogProps) {
+	const t = useTranslate();
+
 	return (
 		<AlertDialog>
 			<AlertDialogTrigger render={trigger} />
@@ -39,9 +42,9 @@ export function ConfirmDeleteDialog({
 					<AlertDialogDescription>{description}</AlertDialogDescription>
 				</AlertDialogHeader>
 				<AlertDialogFooter>
-					<AlertDialogCancel>Annuler</AlertDialogCancel>
+					<AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
 					<AlertDialogAction variant="destructive" onClick={onConfirm}>
-						{confirmLabel}
+						{confirmLabel ?? t('common.delete')}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

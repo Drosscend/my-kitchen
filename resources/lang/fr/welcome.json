@@ -1,0 +1,14 @@
+{
+	"title": "Par quoi commencer ?",
+	"ingredient": "Ajouter un ingrédient",
+	"ingredient_why": "Ce qui périme passe en premier.",
+	"shopping": "Faire ta liste de courses",
+	"shopping_why": "Tes achats remplissent l’inventaire.",
+	"recipe": "Ajouter une recette",
+	"recipe_why": "Chaque étape affiche ses quantités.",
+	"household": "Inviter ton foyer",
+	"household_why": "Un e-mail ou un lien suffit.",
+	"assistant": "Brancher Claude ou ChatGPT",
+	"assistant_why": "Une photo des courses, et il les note.",
+	"later": "Plus tard"
+}

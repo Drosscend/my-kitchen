@@ -255,7 +255,7 @@ test.group('OAuth authorization', (group) => {
 		const response = await client.get('/oauth/interaction/unknown').loginAs(user);
 
 		assertRedirectedTo(response, '/account');
-		response.assertFlashMessage('error', "La demande de connexion a expiré : relance-la depuis l'assistant");
+		response.assertFlashMessage('error', 'La demande de connexion a expiré : relance-la depuis l’assistant');
 	});
 });
 

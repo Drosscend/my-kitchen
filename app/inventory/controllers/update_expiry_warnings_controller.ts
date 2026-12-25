@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { householdErrorMessages } from '#app/households/error_messages';
+import { refusalText } from '#app/shared/refusals';
 import { UpdateExpiryWarnings } from '#inventory/actions/update_expiry_warnings';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,19 +9,19 @@ export default class UpdateExpiryWarningsController {
 
 	constructor(private readonly updateExpiryWarnings: UpdateExpiryWarnings) {}
 
-	async execute({ request, response, auth, householdId, session }: HttpContext) {
+	async execute({ request, response, auth, householdId, session, i18n }: HttpContext) {
 		const result = await this.updateExpiryWarnings.execute(auth.getUserOrFail(), {
 			...request.only(['warnings']),
 			householdId: householdId.toString(),
 		});
 
 		if (!result.ok) {
-			session.flash('error', householdErrorMessages[result.error.type]);
+			session.flash('error', refusalText(i18n, result.error));
 
 			return response.redirect().back();
 		}
 
-		session.flash('success', "Délais d'alerte enregistrés");
+		session.flash('success', i18n.t('notices.warnings_saved'));
 
 		return response.redirect().toRoute('households.show', { household: householdId.toString() });
 	}

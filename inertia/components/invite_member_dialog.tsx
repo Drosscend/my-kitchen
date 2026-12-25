@@ -5,30 +5,34 @@ import { type Data } from '@generated/data';
 import { CopyButton } from '~/components/copy_button';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { TextField } from '~/components/form_field';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
+import { useTranslate } from '~/lib/translate';
 
 function InviteMemberDialogLink({ url }: { url: string }) {
+	const t = useTranslate();
+
 	return (
 		<div className="flex flex-col gap-5">
-			<p className="font-semibold">Copie ce lien maintenant : il ne sera plus affiché.</p>
-			<Input readOnly value={url} aria-label="Lien d'invitation" onFocus={(event) => event.target.select()} />
+			<p className="font-semibold">{t('households.invite.copy_now')}</p>
+			<Input readOnly value={url} aria-label={t('households.invite.link')} onFocus={(event) => event.target.select()} />
 			<div className="flex flex-wrap gap-2">
-				<CopyButton text={() => url} label="Copier le lien" variant="default" />
+				<CopyButton text={() => url} label={t('households.invite.copy_link')} variant="default" />
 				{'share' in navigator && (
 					<Button
 						variant="outline"
 						onClick={() => {
-							navigator.share({ title: 'Rejoins mon foyer sur Mon Garde-Manger', url }).catch(() => {});
+							navigator.share({ title: t('households.invite.share_title'), url }).catch(() => {});
 						}}
 					>
 						<ShareIcon data-icon="inline-start" />
-						Partager
+						{t('households.invite.share')}
 					</Button>
 				)}
 			</div>
-			<p className="text-muted-foreground">Toute personne qui l'ouvre pendant 7 jours peut rejoindre le foyer.</p>
+			<p className="text-muted-foreground">{t('households.invite.link_open')}</p>
 		</div>
 	);
 }
@@ -40,6 +44,7 @@ export function InviteMemberDialog({
 	details: Data.Households.HouseholdDetails;
 	invitationLink?: string;
 }) {
+	const t = useTranslate();
 	const router = useRouter();
 	const [isOpen, setOpen] = useState(false);
 	const routeParams = { household: details.id };
@@ -58,13 +63,13 @@ export function InviteMemberDialog({
 			<li className="flex">
 				<DialogTrigger className="flex min-h-35 flex-1 items-center justify-center gap-2.5 rounded-[4px_4px_12px_4px] border-[1.5px] border-dashed border-input text-[15px] font-bold text-primary hover:bg-card/60 max-sm:min-h-18">
 					<UserPlusIcon aria-hidden className="size-5" />
-					Inviter quelqu'un
+					{t('households.invite.action')}
 				</DialogTrigger>
 			</li>
 			<DialogSheetContent>
 				<DialogHeader>
 					<DialogTitle className="text-xl font-extrabold">
-						{invitationLink ? "Lien d'invitation" : `Inviter dans ${details.name}`}
+						{invitationLink ? t('households.invite.link') : t('households.invite.title', { household: details.name })}
 					</DialogTitle>
 				</DialogHeader>
 				{invitationLink ? (
@@ -84,20 +89,20 @@ export function InviteMemberDialog({
 									<TextField
 										type="email"
 										name="email"
-										label="Adresse e-mail"
+										label={t('common.email')}
 										autoComplete="off"
 										required
 										error={errors.email}
 									/>
 									<Button type="submit" disabled={processing} className="w-full">
 										<MailIcon data-icon="inline-start" />
-										Envoyer l'invitation
+										{t('households.invite.send')}
 									</Button>
 								</>
 							)}
 						</Form>
 						<div className="flex items-center gap-3 text-[13px] font-semibold text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
-							ou
+							{t('common.or')}
 						</div>
 						<Form
 							route="households.invitation_links.store"
@@ -107,12 +112,12 @@ export function InviteMemberDialog({
 							{({ processing }) => (
 								<Button type="submit" variant="outline" disabled={processing} className="w-full">
 									<LinkIcon data-icon="inline-start" />
-									Créer un lien à partager
+									{t('households.invite.create_link')}
 								</Button>
 							)}
 						</Form>
 						<p className="text-muted-foreground">
-							Le lien ouvre {details.name} à toute personne qui le reçoit, pendant 7 jours.
+							<RichText id="households.invite.link_description" values={{ household: details.name }} />
 						</p>
 					</div>
 				)}

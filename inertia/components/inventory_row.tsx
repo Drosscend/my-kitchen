@@ -1,6 +1,5 @@
 import { MinusIcon, PlusIcon, SlidersHorizontalIcon } from 'lucide-react';
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { plural } from '#core/text';
 import { CatalogSelect } from '~/components/catalog_select';
 import { CategoryMark } from '~/components/category_mark';
 import { ExpiryStamp } from '~/components/expiry_stamp';
@@ -126,14 +125,16 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 		<>
 			<ExpiryStamp {...ingredient} />
 			{ingredient.batches.length > 1 && (
-				<span className="text-xs text-muted-foreground">{plural(ingredient.batches.length, 'lot')}</span>
+				<span className="text-xs text-muted-foreground">
+					{t('inventory.lot.count', { count: ingredient.batches.length })}
+				</span>
 			)}
 		</>
 	);
 
 	const lowStockBadge = ingredient.isLowStock && (
 		<span className="shrink-0 px-0.75 text-[13px] font-bold text-destructive [--highlight-color:var(--color-tomato)] highlight">
-			Stock bas
+			{t('inventory.low_stock')}
 		</span>
 	);
 
@@ -154,7 +155,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 							{isFrozen && (
 								<>
 									<StateMark state="frozen" className="size-3.5" />
-									<span className="sr-only">Congelé</span>
+									<span className="sr-only">{t('catalog.states.frozen')}</span>
 								</>
 							)}
 						</span>
@@ -167,7 +168,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 						<Input
 							ref={(input) => input?.focus()}
 							value={draftName}
-							aria-label="Nom"
+							aria-label={t('common.name')}
 							onChange={(event) => setDraftName(event.target.value)}
 							onBlur={commitName}
 							maxLength={100}
@@ -181,7 +182,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 							ref={leftField === 'name' ? focus : undefined}
 							type="button"
 							onClick={() => startEditing('name')}
-							aria-label={`Modifier le nom : ${ingredient.name}`}
+							aria-label={t('inventory.edit_name', { name: ingredient.name })}
 							className="h-9 cursor-text truncate text-left text-[15px] font-semibold underline-offset-4 hover:underline"
 						>
 							{ingredient.name}
@@ -197,7 +198,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 						<InputGroupButton
 							size="icon-sm"
 							className="rounded-full text-muted-foreground max-lg:size-7"
-							aria-label={`Retirer une unité : ${ingredient.name}`}
+							aria-label={t('inventory.remove_one', { name: ingredient.name })}
 							onClick={() => adjust(-1)}
 							disabled={ingredient.quantity <= 0}
 						>
@@ -208,7 +209,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 						type="number"
 						min={0}
 						step="any"
-						aria-label={`Quantité de ${ingredient.name}, en ${unitLabel}`}
+						aria-label={t('inventory.quantity_of', { name: ingredient.name, unit: unitLabel })}
 						aria-invalid={Boolean(errors.quantity)}
 						aria-describedby={errors.quantity && quantityErrorId}
 						value={editedField === 'quantity' ? draftQuantity : String(ingredient.quantity)}
@@ -225,7 +226,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 						<InputGroupButton
 							size="icon-sm"
 							className="rounded-full bg-muted max-lg:size-7"
-							aria-label={`Ajouter une unité : ${ingredient.name}`}
+							aria-label={t('inventory.add_one', { name: ingredient.name })}
 							onClick={() => adjust(1)}
 						>
 							<PlusIcon />
@@ -239,7 +240,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 				{selectCell({
 					field: 'unit',
 					options: catalogOptions.units,
-					editLabel: "Modifier l'unité",
+					editLabel: t('inventory.edit_unit'),
 					label: unitLabel,
 				})}
 			</div>
@@ -247,7 +248,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 				{selectCell({
 					field: 'category',
 					options: catalogOptions.categories,
-					editLabel: 'Modifier la catégorie',
+					editLabel: t('inventory.edit_category'),
 					label: t(`catalog.categories.${ingredient.category}`),
 					icon: categoryIcon,
 				})}
@@ -256,7 +257,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 				{selectCell({
 					field: 'state',
 					options: catalogOptions.states,
-					editLabel: "Modifier l'état",
+					editLabel: t('inventory.edit_state'),
 					label: (
 						<>
 							<StateMark state={ingredient.state} className="size-4" />
@@ -269,7 +270,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 			<button
 				type="button"
 				onClick={() => setDialogOpen(true)}
-				aria-label={`Gérer les lots : ${ingredient.name}`}
+				aria-label={t('inventory.manage_lots', { name: ingredient.name })}
 				className="hidden h-9 cursor-pointer items-center gap-2 lg:flex"
 			>
 				{expiry}
@@ -277,7 +278,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 			<Button
 				variant="ghost"
 				size="icon"
-				aria-label={`Modifier ${ingredient.name}`}
+				aria-label={t('common.edit_name', { name: ingredient.name })}
 				onClick={() => setDialogOpen(true)}
 				className="hidden lg:inline-flex"
 			>

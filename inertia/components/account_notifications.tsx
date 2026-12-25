@@ -57,13 +57,15 @@ function AccountNotificationsDevice({ device, isThisDevice, onRemove }: AccountN
 			<div className="min-w-0 flex-1">
 				<p className="text-[15px] leading-snug font-semibold">{name}</p>
 				<p className="text-sm text-muted-foreground">
-					{isThisDevice ? 'Cet appareil, ajouté' : 'Ajouté'} le {date.day(device.createdAt)}
+					{t(isThisDevice ? 'account.notifications.this_device_added' : 'account.notifications.device_added', {
+						day: date.day(device.createdAt),
+					})}
 				</p>
 			</div>
 			<Button
 				variant="ghost"
 				className="text-muted-foreground max-sm:size-9 max-sm:px-0"
-				aria-label={`Tester ${name}`}
+				aria-label={t('account.notifications.test_device', { name })}
 				onClick={() =>
 					router.visit(
 						{ route: 'account.push_devices.test', routeParams: { id: device.id } },
@@ -72,9 +74,14 @@ function AccountNotificationsDevice({ device, isThisDevice, onRemove }: AccountN
 				}
 			>
 				<SendIcon />
-				<span className="max-sm:hidden">Tester</span>
+				<span className="max-sm:hidden">{t('account.notifications.test')}</span>
 			</Button>
-			<Button variant="ghost" size="icon" aria-label={`Retirer ${name}`} onClick={onRemove}>
+			<Button
+				variant="ghost"
+				size="icon"
+				aria-label={t('account.notifications.remove_device', { name })}
+				onClick={onRemove}
+			>
 				<Trash2Icon className="text-muted-foreground" />
 			</Button>
 		</li>
@@ -94,6 +101,7 @@ export function AccountNotifications({
 	vapidPublicKey: string | null;
 	isSharingKitchen: boolean;
 }) {
+	const t = useTranslate();
 	const router = useRouter();
 	const hasDevice = pushDevices.length > 0;
 	const isThisDeviceAdded = pushDevices.some((device) => device.endpoint === push.endpoint);
@@ -134,19 +142,19 @@ export function AccountNotifications({
 					<div>
 						<h3 className="mb-1.5 flex items-center gap-2 text-base">
 							<MailIcon aria-hidden className="size-4 text-muted-foreground" />
-							Par e-mail
+							{t('account.notifications.by_email')}
 						</h3>
 						<AccountNotificationsSwitch
-							label="Péremptions du matin"
-							channel="par e-mail"
+							label={t('account.notifications.expiry')}
+							channel={t('account.notifications.channel_email')}
 							checked={notifications.expiryMail}
 							onCheckedChange={(expiryMail) => update({ expiryMail })}
 						/>
 						<div className="flex min-h-12 items-center gap-3 border-t border-dashed text-[15px] font-medium">
-							<span className="flex-1">Sécurité du compte</span>
+							<span className="flex-1">{t('account.notifications.security')}</span>
 							<span className="flex items-center gap-1 text-[13px] font-semibold text-muted-foreground">
 								<LockIcon aria-hidden className="size-3.5" />
-								Toujours
+								{t('account.notifications.always')}
 							</span>
 						</div>
 					</div>
@@ -154,34 +162,34 @@ export function AccountNotifications({
 						<div>
 							<h3 className="mb-1.5 flex items-center gap-2 text-base">
 								<SmartphoneIcon aria-hidden className="size-4 text-muted-foreground" />
-								Sur mes appareils
+								{t('account.notifications.on_devices')}
 							</h3>
 							<AccountNotificationsSwitch
-								label="Péremptions du matin"
-								channel="sur mes appareils"
+								label={t('account.notifications.expiry')}
+								channel={t('account.notifications.channel_devices')}
 								checked={hasDevice && notifications.expiryPush}
 								disabled={!hasDevice}
 								onCheckedChange={(expiryPush) => update({ expiryPush })}
 							/>
 							<AccountNotificationsSwitch
-								label="Mes recettes lancées"
-								channel="sur mes appareils"
+								label={t('account.notifications.cooking')}
+								channel={t('account.notifications.channel_devices')}
 								checked={hasDevice && notifications.cookingPush}
 								disabled={!hasDevice}
 								onCheckedChange={(cookingPush) => update({ cookingPush })}
 							/>
 							{isSharingKitchen && (
 								<AccountNotificationsSwitch
-									label="Recettes lancées par le foyer"
-									channel="sur mes appareils"
+									label={t('account.notifications.household_cooking')}
+									channel={t('account.notifications.channel_devices')}
 									checked={hasDevice && notifications.householdCookingPush}
 									disabled={!hasDevice}
 									onCheckedChange={(householdCookingPush) => update({ householdCookingPush })}
 								/>
 							)}
 							<AccountNotificationsSwitch
-								label="Sécurité du compte"
-								channel="sur mes appareils"
+								label={t('account.notifications.security')}
+								channel={t('account.notifications.channel_devices')}
 								checked={hasDevice && notifications.securityPush}
 								disabled={!hasDevice}
 								onCheckedChange={(securityPush) => update({ securityPush })}
@@ -192,7 +200,7 @@ export function AccountNotifications({
 
 				{vapidPublicKey && (
 					<div className="flex flex-col gap-2.5">
-						<h3 className="text-base">Appareils</h3>
+						<h3 className="text-base">{t('account.notifications.devices')}</h3>
 						{hasDevice && (
 							<ul className="flex flex-col gap-2">
 								{pushDevices.map((device) => (
@@ -208,24 +216,20 @@ export function AccountNotifications({
 
 						{push.support === 'blocked' && (
 							<div className="rounded-lg bg-note-soon px-3.5 py-3">
-								<p className="text-[15px] leading-snug font-semibold">Notifications bloquées dans ce navigateur</p>
-								<p className="text-sm text-muted-foreground">
-									Autorise-les dans les réglages du site, puis recharge la page.
-								</p>
+								<p className="text-[15px] leading-snug font-semibold">{t('account.notifications.blocked_title')}</p>
+								<p className="text-sm text-muted-foreground">{t('account.notifications.blocked_description')}</p>
 							</div>
 						)}
 						{push.support === 'install_app' && (
 							<div className="rounded-lg bg-note-soon px-3.5 py-3">
-								<p className="text-[15px] leading-snug font-semibold">Sur iPhone, installe d'abord l'app</p>
-								<p className="text-sm text-muted-foreground">
-									Partager, puis « Sur l'écran d'accueil ». Ouvre-la depuis son icône pour ajouter cet appareil.
-								</p>
+								<p className="text-[15px] leading-snug font-semibold">{t('account.notifications.install_title')}</p>
+								<p className="text-sm text-muted-foreground">{t('account.notifications.install_description')}</p>
 							</div>
 						)}
 						{push.support === 'available' && !isThisDeviceAdded && (
 							<Button variant="outline" className="w-full" onClick={() => addThisDevice(vapidPublicKey)}>
 								<BellPlusIcon data-icon="inline-start" />
-								Ajouter cet appareil
+								{t('account.notifications.add_device')}
 							</Button>
 						)}
 					</div>

@@ -1,0 +1,44 @@
+{
+	"guide": {
+		"title": "Comment ça marche",
+		"ingredients": "Écris « 200 g farine » dans le champ des ingrédients puis Entrée : quantité, unité et nom sont reconnus. Touche un ingrédient pour le modifier.",
+		"mentions": "Dans une étape, touche une pastille d’ingrédient pour le citer, ou tape @ sur ordinateur. Sa quantité s’affiche et suit tes changements.",
+		"timer": "Minuteur ajoute un compte à rebours à l’étape, à lancer pendant la cuisine.",
+		"notes": "Dans les notes, le bouton B ou **texte** met en gras."
+	},
+	"servings": "Portions",
+	"fewer_servings": "Une portion de moins",
+	"more_servings": "Une portion de plus",
+	"add_ingredient": "Ajouter un ingrédient",
+	"ingredient_example": "200 g farine",
+	"move_up": "Monter",
+	"move_down": "Descendre",
+	"remove_ingredient": "Retirer l’ingrédient",
+	"bold": "Gras",
+	"title": "Titre de la recette",
+	"title_missing": "Donne un titre à la recette",
+	"description": "Description",
+	"add_step": "Ajouter une étape",
+	"step": {
+		"placeholder": "Décris l’étape",
+		"title_of": "Titre de l’étape {number}",
+		"title": "Titre",
+		"timer_of": "Minuteur de l’étape {number}, en minutes",
+		"minutes": "min",
+		"remove_timer": "Retirer le minuteur",
+		"mention": "Mentionner un ingrédient",
+		"timer": "Minuteur",
+		"move_up": "Monter l’étape",
+		"move_down": "Descendre l’étape",
+		"delete": "Supprimer l’étape",
+		"timer_mention": "minuteur"
+	},
+	"leave": "Quitter sans enregistrer les modifications ?",
+	"parts": {
+		"ingredient": "Ingrédient",
+		"title": "Titre",
+		"description": "Description",
+		"notes": "Notes",
+		"baseServings": "Portions"
+	}
+}

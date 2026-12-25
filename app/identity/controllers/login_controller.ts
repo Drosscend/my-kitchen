@@ -13,11 +13,11 @@ export default class LoginController {
 		return inertia.render('auth/login', { canSignInWithGoogle: isGoogleSignInEnabled });
 	}
 
-	async execute({ request, response, auth, session }: HttpContext) {
+	async execute({ request, response, auth, session, i18n }: HttpContext) {
 		const result = await this.verifyUserCredentials.execute(request.only(['email', 'password']));
 
 		if (!result.ok) {
-			session.flashInputErrors({ password: 'Identifiants incorrects' });
+			session.flashInputErrors({ password: i18n.t('refusals.wrong_sign_in') });
 
 			return response.redirect().back();
 		}

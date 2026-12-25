@@ -26,7 +26,7 @@ export function DeleteAccount({
 	const [isConfirming, setConfirming] = useState(false);
 	const [reason, setReason] = useState<string | null>(null);
 	const [comment, setComment] = useState('');
-	const consequence = 'Ton compte est effacé tout de suite. Les foyers que tu partages restent à leurs autres membres.';
+	const consequence = t('account.delete.consequence');
 
 	function restart() {
 		setConfirming(false);
@@ -41,23 +41,23 @@ export function DeleteAccount({
 
 	return (
 		<SettingsCard destructive>
-			<SettingsRow label="Supprimer le compte" value={consequence}>
+			<SettingsRow label={t('account.delete.label')} value={consequence}>
 				<DialogSheet onOpenChange={(isOpen) => isOpen && restart()}>
 					<DialogTrigger render={<Button variant="destructive" />}>
 						<Trash2Icon data-icon="inline-start" />
-						Supprimer mon compte
+						{t('account.delete.action')}
 					</DialogTrigger>
 					<DialogSheetContent>
 						<DialogHeader>
 							<DialogTitle className="text-xl font-extrabold">
-								{isConfirming ? 'Supprimer ton compte ?' : 'Pourquoi tu pars ?'}
+								{isConfirming ? t('account.delete.confirm_title') : t('account.delete.reason_title')}
 							</DialogTitle>
 						</DialogHeader>
 						{!isConfirming && (
 							<>
 								<div className="flex flex-col gap-2">
 									<RadioGroup
-										aria-label="Pourquoi tu pars ?"
+										aria-label={t('account.delete.reason_title')}
 										value={reason}
 										onValueChange={setReason}
 										className="flex flex-col gap-2"
@@ -80,8 +80,8 @@ export function DeleteAccount({
 									</RadioGroup>
 									{reason === 'other' && (
 										<Textarea
-											aria-label="Ton avis"
-											placeholder="Je serais vraiment reconnaissant d'avoir ton avis et tes retours pour améliorer mon produit."
+											aria-label={t('account.delete.comment')}
+											placeholder={t('account.delete.comment_placeholder')}
 											maxLength={1000}
 											value={comment}
 											onChange={(event) => setComment(event.target.value)}
@@ -91,10 +91,10 @@ export function DeleteAccount({
 								</div>
 								<div className="flex justify-end gap-2 max-sm:*:h-11 max-sm:*:flex-1">
 									<Button variant="outline" onClick={skip}>
-										Passer
+										{t('account.delete.skip')}
 									</Button>
 									<Button disabled={!reason} onClick={() => setConfirming(true)}>
-										Continuer
+										{t('account.delete.continue')}
 									</Button>
 								</div>
 							</>
@@ -117,7 +117,7 @@ export function DeleteAccount({
 											<TextField
 												type="password"
 												name="password"
-												label="Mot de passe"
+												label={t('common.password')}
 												autoComplete="current-password"
 												required
 												error={errors.password}
@@ -126,16 +126,16 @@ export function DeleteAccount({
 											<TextField
 												type="email"
 												name="email"
-												label="Adresse e-mail du compte"
+												label={t('account.delete.account_email')}
 												autoComplete="off"
 												required
 												error={errors.email}
 											/>
 										)}
 										<div className="flex flex-wrap justify-end gap-2">
-											<DialogClose render={<Button variant="outline" />}>Annuler</DialogClose>
+											<DialogClose render={<Button variant="outline" />}>{t('common.cancel')}</DialogClose>
 											<Button type="submit" variant="destructive" disabled={processing}>
-												Supprimer mon compte
+												{t('account.delete.action')}
 											</Button>
 										</div>
 									</>

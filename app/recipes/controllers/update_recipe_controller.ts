@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { recipeRefusal } from '#app/recipes/error_messages';
+import { refusalText } from '#app/shared/refusals';
 import { UpdateRecipe } from '#recipes/actions/update_recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,7 +9,7 @@ export default class UpdateRecipeController {
 
 	constructor(private readonly updateRecipe: UpdateRecipe) {}
 
-	async execute({ request, response, session, params, auth, householdId }: HttpContext) {
+	async execute({ request, response, session, params, auth, householdId, i18n }: HttpContext) {
 		const result = await this.updateRecipe.execute(auth.getUserOrFail(), {
 			...request.only(['recipe']),
 			householdId: householdId.toString(),
@@ -17,12 +17,12 @@ export default class UpdateRecipeController {
 		});
 
 		if (result.ok) {
-			session.flash('success', 'Recette enregistrée');
+			session.flash('success', i18n.t('notices.recipe_saved'));
 
 			return response.redirect().toRoute('recipes.show', { household: params.household, id: params.id });
 		}
 
-		session.flash('error', recipeRefusal(result.error));
+		session.flash('error', refusalText(i18n, result.error));
 
 		return result.error.type === 'invalid_recipe'
 			? response.redirect().back()

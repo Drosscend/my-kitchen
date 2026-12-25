@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { shoppingErrorMessages } from '#app/inventory/error_messages';
+import { refusalText } from '#app/shared/refusals';
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,7 +9,7 @@ export default class UpdateShoppingItemController {
 
 	constructor(private readonly updateShoppingItem: UpdateShoppingItem) {}
 
-	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
+	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
 		const result = await this.updateShoppingItem.execute(auth.getUserOrFail(), {
 			...request.only(['quantity', 'unit', 'category', 'state', 'isInBasket']),
 			householdId: householdId.toString(),
@@ -18,11 +18,11 @@ export default class UpdateShoppingItemController {
 
 		if (!result.ok) {
 			if (result.error.type === 'incompatible_unit') {
-				session.flashInputErrors({ unit: shoppingErrorMessages[result.error.type] });
+				session.flashInputErrors({ unit: refusalText(i18n, result.error) });
 			} else if (result.error.type === 'invalid_purchase_quantity') {
-				session.flashInputErrors({ quantity: shoppingErrorMessages[result.error.type] });
+				session.flashInputErrors({ quantity: refusalText(i18n, result.error) });
 			} else {
-				session.flash('error', shoppingErrorMessages[result.error.type]);
+				session.flash('error', refusalText(i18n, result.error));
 			}
 		}
 

@@ -1,0 +1,31 @@
+{
+	"title": "Ta liste de courses et ton garde-manger, partagés en famille.",
+	"lead": "Invite les personnes avec qui tu vis : vous avez le même inventaire, la même liste de courses et les mêmes recettes, chacun avec son propre compte. C’est gratuit, quel que soit le nombre de personnes.",
+	"inventory_alt": "Inventaire sur téléphone : chaque produit avec sa quantité et sa date de péremption.",
+	"shopping_alt": "Liste de courses sur téléphone : 15 articles encore à acheter, rayon par rayon, et 8 dans le panier.",
+	"kitchen": {
+		"title": "Une seule cuisine, sur le téléphone de chacun.",
+		"text": "Un foyer réunit les personnes qui partagent une cuisine. Chaque membre consulte et modifie tout ce qu’il contient, depuis son téléphone ou son ordinateur.",
+		"inventory": "<strong>L’inventaire</strong> indique ce qu’il reste à la maison, même quand quelqu’un d’autre a rangé les courses.",
+		"shopping": "<strong>La <link>liste de courses</link></strong> rassemble ce que chacun a ajouté. Un produit terminé s’y met tout seul.",
+		"recipes": "<strong>Les <link>recettes</link></strong> sont dans une bibliothèque commune, que chacun complète et corrige.",
+		"cooking": "<strong>Une recette lancée en mode cuisine</strong> apparaît chez les autres membres, qui l’ouvrent sans code.",
+		"morning": "<strong>Le matin, chaque membre</strong> reçoit un e-mail quand un produit <expiry>approche de sa date</expiry>."
+	},
+	"invite": {
+		"title": "Une invitation par <email>e-mail</email> ou par lien.",
+		"text": "Depuis la page de ton foyer, tu envoies une invitation à une adresse, ou tu crées un lien à coller dans une conversation. La personne ouvre l’invitation, crée son compte si elle n’en a pas, et rejoint le foyer.",
+		"seven_days": "<strong>Une invitation dure sept jours.</strong> Un même lien peut servir à plusieurs personnes, et tu l’annules quand tu veux.",
+		"manage": "<strong>Tu gères ton foyer</strong> : c’est toi qui invites, qui retires un membre et qui règles les délais des alertes.",
+		"guest": "<strong>Un ami qui cuisine avec toi un soir</strong> n’a besoin ni d’invitation ni de compte : il scanne le QR code du mode cuisine."
+	},
+	"households": {
+		"title": "Ton foyer, et ceux que tu rejoins.",
+		"text": "Ton foyer est créé à ton inscription. Tu peux en rejoindre d’autres, celui de tes parents ou de ta colocation par exemple, et passer de l’un à l’autre depuis le haut de l’écran.",
+		"apart": "<strong>Rien ne se mélange.</strong> Chaque foyer garde son inventaire, sa liste et ses recettes.",
+		"leave": "<strong>Tu peux quitter un foyer que tu as rejoint.</strong> Ce que tu y as ajouté y reste, et le tien ne change pas.",
+		"alerts": "<strong>Les alertes se coupent foyer par foyer</strong>, si tu ne veux suivre que le tien.",
+		"assistant": "<strong>Ton <link>assistant IA</link></strong> travaille dans tous tes foyers, et te demande lequel quand tu ne le précises pas."
+	},
+	"start": "Crée ton foyer, puis invite les tiens."
+}

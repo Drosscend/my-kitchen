@@ -3,6 +3,11 @@ import { assertRedirectedTo } from '#tests/helpers/http';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 
+/**
+ * What a page shows for a text missing from the files it asks for.
+ */
+const RAW_IDENTIFIER = /[>"][a-z_]+(\.[a-z_]+)+[<"](?!:)/;
+
 test.group('Home page', (group) => {
 	group.each.setup(() => resetState());
 
@@ -20,6 +25,7 @@ test.group('Home page', (group) => {
 		assert.include(html, '"@type":"WebSite"');
 		assert.include(html, '"@type":"FAQPage"');
 		assert.include(html, 'Ton garde-manger et tes recettes, dans une seule application.');
+		assert.notMatch(html, RAW_IDENTIFIER);
 		assert.notInclude(html, 'noindex');
 	});
 
@@ -40,6 +46,7 @@ test.group('Home page', (group) => {
 			assert.include(html, `<link rel="canonical" href="http://localhost:3333${path}"`);
 			assert.include(html, heading);
 			assert.notInclude(html, 'noindex');
+			assert.notMatch(html, RAW_IDENTIFIER);
 		}
 	});
 

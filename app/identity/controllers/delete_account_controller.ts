@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { identityErrorMessages } from '#app/identity/error_messages';
+import { refusalText } from '#app/shared/refusals';
 import { DeleteAccount } from '#identity/actions/delete_account';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,7 +9,7 @@ export default class DeleteAccountController {
 
 	constructor(private readonly deleteAccount: DeleteAccount) {}
 
-	async execute({ request, response, auth, session }: HttpContext) {
+	async execute({ request, response, auth, session, i18n }: HttpContext) {
 		const result = await this.deleteAccount.execute(
 			auth.getUserOrFail(),
 			request.only(['password', 'email', 'reason', 'comment']),
@@ -17,14 +17,14 @@ export default class DeleteAccountController {
 
 		if (!result.ok) {
 			session.flashInputErrors({
-				[result.error.type === 'invalid_credentials' ? 'password' : 'email']: identityErrorMessages[result.error.type],
+				[result.error.type === 'invalid_credentials' ? 'password' : 'email']: refusalText(i18n, result.error),
 			});
 
 			return response.redirect().back();
 		}
 
 		await auth.use('web').logout();
-		session.flash('success', 'Compte supprimé');
+		session.flash('success', i18n.t('notices.account_deleted'));
 		session.flash('event', { name: 'account-delete', data: { reason: request.input('reason') ?? 'none' } });
 
 		return response.redirect().toRoute('session.create');

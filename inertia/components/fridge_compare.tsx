@@ -2,10 +2,12 @@ import { usePage } from '@inertiajs/react';
 import { cn } from 'cn';
 import { ChevronsLeftRightIcon } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useState } from 'react';
+import { RichText } from '~/components/rich_text';
 import { StickyNote } from '~/components/sticky_note';
 import { type Ingredient } from '~/lib/catalog';
 import { dateIn } from '~/lib/expiry';
 import { type Swatch } from '~/lib/swatch';
+import { useTranslate } from '~/lib/translate';
 
 declare module 'react' {
 	interface CSSProperties {
@@ -13,16 +15,15 @@ declare module 'react' {
 	}
 }
 
-const notes: (Pick<Ingredient, 'name' | 'category' | 'expiryStatus' | 'daysLeft'> & {
-	amount: string;
+const notes: (Pick<Ingredient, 'category' | 'expiryStatus' | 'daysLeft'> & {
+	product: string;
 	left: string;
 	top: string;
 	rotate: string;
 })[] = [
 	{
-		name: 'Fraises',
+		product: 'strawberries',
 		category: 'fruits',
-		amount: '250 g',
 		expiryStatus: 'expired',
 		daysLeft: -1,
 		left: '5%',
@@ -30,9 +31,8 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'expiryStatus' | 'daysLeft'
 		rotate: '-1.5deg',
 	},
 	{
-		name: 'Épinards',
+		product: 'spinach',
 		category: 'vegetables',
-		amount: '250 g',
 		expiryStatus: 'soon',
 		daysLeft: 0,
 		left: '51%',
@@ -40,9 +40,8 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'expiryStatus' | 'daysLeft'
 		rotate: '1deg',
 	},
 	{
-		name: 'Crème fraîche',
+		product: 'cream',
 		category: 'dairy',
-		amount: '20 cl',
 		expiryStatus: 'soon',
 		daysLeft: 1,
 		left: '5%',
@@ -50,9 +49,8 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'expiryStatus' | 'daysLeft'
 		rotate: '1deg',
 	},
 	{
-		name: 'Aubergine',
+		product: 'aubergine',
 		category: 'vegetables',
-		amount: '350 g',
 		expiryStatus: 'soon',
 		daysLeft: 2,
 		left: '51%',
@@ -60,9 +58,8 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'expiryStatus' | 'daysLeft'
 		rotate: '-1deg',
 	},
 	{
-		name: 'Yaourts',
+		product: 'yogurts',
 		category: 'dairy',
-		amount: '4 pots',
 		expiryStatus: 'soon',
 		daysLeft: 3,
 		left: '5%',
@@ -70,9 +67,8 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'expiryStatus' | 'daysLeft'
 		rotate: '-0.5deg',
 	},
 	{
-		name: 'Mozzarella',
+		product: 'mozzarella',
 		category: 'dairy',
-		amount: '125 g',
 		expiryStatus: 'none',
 		daysLeft: 5,
 		left: '51%',
@@ -129,6 +125,7 @@ function PostIt({
 }
 
 export function FridgeCompare() {
+	const t = useTranslate();
 	const { today } = usePage().props;
 	const [cut, setCut] = useState(50);
 	const [moved, setMoved] = useState(false);
@@ -158,42 +155,46 @@ export function FridgeCompare() {
 						tint="blue"
 						className="before:absolute before:-top-2.25 before:left-1/2 before:h-4.5 before:w-[46%] before:-translate-x-1/2 before:rotate-4 before:bg-mustard/55"
 					>
-						yaourts : lequel d'abord ?
+						{t('fridge.note_yogurt')}
 					</PostIt>
 					<PostIt style={{ left: '53%', top: '5%', rotate: '2.5deg' }} tint="pink" swatch="sage">
-						mozza ouverte <s>hier</s> avant-hier ?
+						<RichText id="fridge.note_mozzarella" values={{ s: (chunks) => <s>{chunks}</s> }} />
 					</PostIt>
 					<PostIt style={{ left: '8%', top: '34%', rotate: '-4deg' }} swatch="tomato">
-						crème ouverte <span className="text-tomato">quand</span> ??
+						<RichText
+							id="fridge.note_cream"
+							values={{ span: (chunks) => <span className="text-tomato">{chunks}</span> }}
+						/>
 					</PostIt>
 					<PostIt style={{ left: '53%', top: '37%', rotate: '3deg' }} tint="pink" swatch="mustard">
-						fraises <s>mardi</s> <s>mer.</s> encore bonnes ?
+						<RichText id="fridge.note_strawberries" values={{ struck: (chunks) => <s>{chunks}</s> }} />
 					</PostIt>
 					<PostIt style={{ left: '11%', top: '64%', rotate: '2deg' }} tint="green" swatch="sage">
-						épinards avant… samedi ?
+						{t('fridge.note_spinach')}
 					</PostIt>
 					<PostIt style={{ left: '54%', top: '67%', rotate: '-2deg' }} swatch="cornflower">
-						aubergine achetée lundi (?)
+						{t('fridge.note_aubergine')}
 					</PostIt>
 				</Door>
 
 				<Door className="[clip-path:inset(0_0_0_var(--cut))]">
 					<ul>
-						{notes.map(({ left, top, rotate, amount, ...note }) => (
+						{notes.map(({ left, top, rotate, product, ...note }) => (
 							<StickyNote
-								key={note.name}
+								key={product}
 								ingredient={{
 									...note,
+									name: t(`fridge.products.${product}.name`),
 									expiresOn: dateIn({ days: note.daysLeft ?? 0 }, today),
 								}}
-								amount={amount}
+								amount={t(`fridge.products.${product}.amount`)}
 								style={{ left, top, rotate }}
 								className="absolute min-h-0 w-[44%] gap-1.5 px-2 pt-3.5 pb-2 text-[15px] sm:px-2.5 sm:pt-3.5"
 							/>
 						))}
 					</ul>
 					<p className="absolute right-[9%] bottom-[17%] -rotate-3 font-hand text-xl font-bold text-primary/80">
-						↑ le plus pressé en haut
+						{t('fridge.most_urgent')}
 					</p>
 				</Door>
 
@@ -215,7 +216,7 @@ export function FridgeCompare() {
 					max={100}
 					value={cut}
 					onChange={(event) => show(Number(event.target.value), false)}
-					aria-label="Comparer le frigo sans et avec Mon Garde-Manger"
+					aria-label={t('fridge.compare')}
 					className="absolute -inset-y-2 left-0 z-30 h-[calc(100%+1rem)] w-full cursor-ew-resize touch-pan-y opacity-0"
 				/>
 			</div>
@@ -227,7 +228,7 @@ export function FridgeCompare() {
 					onClick={() => toggleSide(100)}
 					className="border-b-2 border-transparent py-1.5 font-bold text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-primary aria-pressed:text-foreground"
 				>
-					Sans l'app
+					{t('fridge.without')}
 				</button>
 				<button
 					type="button"
@@ -235,7 +236,7 @@ export function FridgeCompare() {
 					onClick={() => toggleSide(0)}
 					className="border-b-2 border-transparent py-1.5 font-bold text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-primary aria-pressed:text-foreground"
 				>
-					Avec Mon Garde-Manger
+					{t('fridge.with')}
 				</button>
 			</figcaption>
 		</figure>

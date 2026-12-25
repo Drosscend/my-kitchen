@@ -6,7 +6,7 @@ Mon Garde-Manger: a kitchen inventory, a shopping list, recipes and a shared coo
 - Use npm and keep `package-lock.json` in sync.
 - Oxlint and Oxfmt are the only lint and format tools. `oxlint.config.ts` and `oxfmt.config.ts` extend the `@boringnode/tooling` presets; `tools/oxlint/project-style` holds only what no built-in rule can check. A rule is turned off in a config override with its reason, never by a directive in the code.
 - Never edit generated code: `node ace codegen` writes `.adonisjs/`, `npm run db:codegen` writes `types/db.ts`, and the `cn` Vite plugin writes `inertia/cn_tables.ts`.
-- Identifiers, file names, URL segments and comments are in English. Every text a user sees is in French and says "tu".
+- Identifiers, file names, URL segments and comments are in English. Every text a user sees comes from `resources/lang`, never from the code.
 - `app` receives and translates, `src` decides. `src` never imports `app` or `inertia`, and capabilities depend on each other one way ([ADR 0015](docs/adr/0015-one-way-dependencies-between-capabilities.md)).
 </critical>
 

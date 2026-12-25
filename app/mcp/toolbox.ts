@@ -1,6 +1,5 @@
 import { errors as vineErrors, type VineValidator } from '@vinejs/vine';
-import { shoppingErrorMessages } from '#app/inventory/error_messages';
-import { recipeErrorMessages, recipeRefusal } from '#app/recipes/error_messages';
+import { refusalText, type Refusal } from '#app/shared/refusals';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog';
 import type { MemberHousehold } from '#households/queries/member_households_query';
@@ -43,7 +42,7 @@ export function operationInput<Schema extends SchemaTypes>(
 		properties: {
 			household: {
 				type: 'string',
-				description: "L'id du foyer, donné par list_households. Facultatif quand l'utilisateur n'a qu'un foyer.",
+				description: 'The id of the household, given by list_households. Optional when the user has only one.',
 			},
 			...fields,
 		},
@@ -124,7 +123,7 @@ export class McpToolbox {
 		if (household) {
 			return this.households.some(({ id }) => id === household)
 				? work(HouseholdIdentifier.fromString(household))
-				: this.#error(`Foyer inconnu. ${this.#describeHouseholds()}`);
+				: this.#error(`Unknown household. ${this.#describeHouseholds()}`);
 		}
 
 		if (this.households.length === 1) {
@@ -132,7 +131,7 @@ export class McpToolbox {
 		}
 
 		return this.#error(
-			`L'utilisateur a plusieurs foyers : demande-lui dans lequel agir, puis passe son id dans household. ${this.#describeHouseholds()}`,
+			`The user has several households: ask in which one to act, then pass its id in household. ${this.#describeHouseholds()}`,
 		);
 	}
 
@@ -143,19 +142,11 @@ export class McpToolbox {
 		return { content: [{ type: 'text', text: JSON.stringify(output) }], structuredContent: output };
 	}
 
-	refusal(
-		error:
-			| { type: keyof typeof shoppingErrorMessages | keyof typeof recipeErrorMessages; id?: string; name?: string }
-			| InvalidRecipeError,
-	): CallToolResult {
-		if (error.type === 'invalid_recipe') {
-			return this.#error(recipeRefusal(error));
-		}
+	refusal(error: { type: Refusal; id?: string; name?: string } | InvalidRecipeError): CallToolResult {
+		const message = refusalText(this.i18n, error);
+		const subject = error.type === 'invalid_recipe' ? null : (error.id ?? error.name);
 
-		const message = { ...shoppingErrorMessages, ...recipeErrorMessages }[error.type];
-		const subject = error.id ?? error.name;
-
-		return this.#error(subject ? `${message} : ${subject}` : message);
+		return this.#error(subject ? `${message} (${subject})` : message);
 	}
 
 	/**
@@ -169,12 +160,12 @@ export class McpToolbox {
 				if (!(error instanceof vineErrors.E_VALIDATION_ERROR)) {
 					this.ctx.logger.error({ err: error }, 'MCP tool failed');
 
-					return this.#error('Erreur interne du serveur');
+					return this.#error('Internal server error');
 				}
 
 				const messages: { field: string; message: string }[] = error.messages;
 
-				return this.#error(messages.map(({ field, message }) => `${field} : ${message}`).join('\n'));
+				return this.#error(messages.map(({ field, message }) => `${field}: ${message}`).join('\n'));
 			}
 		};
 	}
@@ -185,9 +176,9 @@ export class McpToolbox {
 
 	#describeHouseholds() {
 		const households = this.households
-			.map(({ id, name, isOwn }) => `${name} (id ${id}${isOwn ? ', le sien' : ''})`)
+			.map(({ id, name, isOwn }) => `${name} (id ${id}${isOwn ? ', their own' : ''})`)
 			.join(', ');
 
-		return `Foyers : ${households}.`;
+		return `Households: ${households}.`;
 	}
 }

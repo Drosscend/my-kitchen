@@ -12,10 +12,10 @@ export default class ForgotPasswordController {
 		return inertia.render('auth/forgot_password', {});
 	}
 
-	async execute({ request, response, session }: HttpContext) {
+	async execute({ request, response, session, i18n }: HttpContext) {
 		await this.requestPasswordReset.execute(request.only(['email']));
 
-		session.flash('success', "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé");
+		session.flash('success', i18n.t('notices.password_reset_sent'));
 
 		return response.redirect().toRoute('session.create');
 	}

@@ -48,7 +48,9 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 					type="number"
 					min={0}
 					step="any"
-					aria-label={`Quantité du lot, en ${t(`catalog.units.${ingredient.unit}`, { count: ingredient.quantity })}`}
+					aria-label={t('inventory.lot.quantity_in', {
+						unit: t(`catalog.units.${ingredient.unit}`, { count: ingredient.quantity }),
+					})}
 					defaultValue={String(batch.quantity)}
 					onKeyDown={commitOnEnter}
 					aria-invalid={Boolean(errors.quantity)}
@@ -67,7 +69,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 				/>
 				<Input
 					type="date"
-					aria-label="Date de péremption"
+					aria-label={t('inventory.lot.date')}
 					defaultValue={batch.expiresOn ?? ''}
 					onKeyDown={commitOnEnter}
 					aria-invalid={Boolean(errors.expiresOn)}
@@ -87,18 +89,20 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 					<CatalogSelect
 						options={options.expiryKinds}
 						value={batch.expiryKind}
-						ariaLabel="Type de date"
+						ariaLabel={t('inventory.lot.date_kind')}
 						onValueChange={(expiryKind) => expiryKind !== batch.expiryKind && update({ expiryKind })}
 					/>
 				) : (
 					<span />
 				)}
 				<ConfirmDeleteDialog
-					title="Supprimer ce lot ?"
-					description={`Ce lot de ${format.withUnit(batch.quantity, ingredient.unit)} disparaît définitivement du garde-manger.`}
+					title={t('inventory.lot.delete_title')}
+					description={t('inventory.lot.delete_description', {
+						amount: format.withUnit(batch.quantity, ingredient.unit),
+					})}
 					onConfirm={() => router.visit({ route: 'inventory.batches.destroy', routeParams }, VISIT_OPTIONS)}
 					trigger={
-						<Button variant="ghost" size="icon" aria-label="Supprimer le lot">
+						<Button variant="ghost" size="icon" aria-label={t('inventory.lot.delete')}>
 							<Trash2Icon className="text-muted-foreground" />
 						</Button>
 					}
@@ -113,6 +117,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 }
 
 function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
+	const t = useTranslate();
 	const household = useHousehold();
 	const options = useCatalogOptions(catalog);
 	const [chosenKind, setChosenKind] = useState<string | null>(null);
@@ -135,7 +140,7 @@ function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog
 			{({ errors, processing }) => (
 				<>
 					<TextField
-						label="Quantité"
+						label={t('common.quantity')}
 						name="quantity"
 						type="number"
 						min={0}
@@ -145,13 +150,13 @@ function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog
 						aria-describedby={errors.quantity && errorId}
 					/>
 					<TextField
-						label="Péremption"
+						label={t('expiry.label')}
 						name="expiresOn"
 						type="date"
 						aria-invalid={Boolean(errors.expiresOn)}
 						aria-describedby={errors.expiresOn && errorId}
 					/>
-					<FormField label="Type">
+					<FormField label={t('inventory.lot.kind')}>
 						<CatalogSelect
 							name="expiryKind"
 							options={options.expiryKinds}
@@ -159,7 +164,7 @@ function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog
 							onValueChange={setChosenKind}
 						/>
 					</FormField>
-					<Button type="submit" size="icon" aria-label="Ajouter le lot" disabled={processing}>
+					<Button type="submit" size="icon" aria-label={t('inventory.lot.add')} disabled={processing}>
 						<PlusIcon />
 					</Button>
 					{(errors.quantity || errors.expiresOn) && (
@@ -176,7 +181,7 @@ function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog
 							disabled={processing}
 							className="col-span-full justify-self-start"
 						>
-							Sans date
+							{t('expiry.no_date')}
 						</Button>
 					)}
 				</>
@@ -206,7 +211,7 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 
 				<div className="grid grid-cols-2 gap-4">
 					<TextField
-						label="Nom"
+						label={t('common.name')}
 						error={errors.name}
 						className="col-span-2"
 						key={ingredient.name}
@@ -223,14 +228,14 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 							}
 						}}
 					/>
-					<FormField label="Unité">
+					<FormField label={t('common.unit')}>
 						<CatalogSelect
 							options={options.units}
 							value={ingredient.unit}
 							onValueChange={(unit) => updateField('unit', unit)}
 						/>
 					</FormField>
-					<FormField label="État">
+					<FormField label={t('common.state')}>
 						<CatalogSelect
 							options={options.states}
 							value={ingredient.state}
@@ -238,7 +243,7 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 							onValueChange={(state) => updateField('state', state)}
 						/>
 					</FormField>
-					<FormField label="Catégorie" className="col-span-2">
+					<FormField label={t('common.category')} className="col-span-2">
 						<CatalogSelect
 							options={options.categories}
 							value={ingredient.category}
@@ -247,7 +252,9 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 						/>
 					</FormField>
 					<TextField
-						label={`Seuil de stock bas, en ${t(`catalog.units.${ingredient.unit}`, { count: ingredient.quantity })}`}
+						label={t('inventory.low_stock_threshold', {
+							unit: t(`catalog.units.${ingredient.unit}`, { count: ingredient.quantity }),
+						})}
 						error={errors.lowStockThreshold}
 						className="col-span-2"
 						key={ingredient.lowStockThreshold}
@@ -267,9 +274,9 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 				</div>
 
 				<section className="flex flex-col gap-4 border-t pt-5 [--batch-columns:4.5rem_minmax(0,1fr)_5rem_auto]">
-					<h3 className="text-base">Lots</h3>
+					<h3 className="text-base">{t('inventory.lot.title')}</h3>
 					{ingredient.batches.length === 0 ? (
-						<p className="text-sm text-muted-foreground">Aucun lot</p>
+						<p className="text-sm text-muted-foreground">{t('inventory.lot.none')}</p>
 					) : (
 						<ul className="flex flex-col gap-4">
 							{ingredient.batches.map((batch) => (
@@ -287,13 +294,13 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 
 				<DialogFooter className="border-t pt-5 sm:justify-between">
 					<ConfirmDeleteDialog
-						title="Supprimer cet ingrédient ?"
-						description={`${ingredient.name} disparaît définitivement du garde-manger.`}
+						title={t('inventory.delete_title')}
+						description={t('inventory.delete_description', { name: ingredient.name })}
 						onConfirm={destroy}
 						trigger={
 							<Button variant="destructive">
 								<Trash2Icon data-icon="inline-start" />
-								Supprimer l'ingrédient
+								{t('inventory.delete')}
 							</Button>
 						}
 					/>
@@ -305,7 +312,7 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 						}}
 					>
 						<ShoppingBasketIcon data-icon="inline-start" />
-						Ajouter aux courses
+						{t('inventory.add_to_shopping')}
 					</Button>
 				</DialogFooter>
 			</DialogSheetContent>

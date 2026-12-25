@@ -8,13 +8,13 @@ export default class UpdateNotificationSettingsController {
 
 	constructor(private readonly updateNotificationSettings: UpdateNotificationSettings) {}
 
-	async execute({ request, response, auth, session }: HttpContext) {
+	async execute({ request, response, auth, session, i18n }: HttpContext) {
 		await this.updateNotificationSettings.execute(
 			auth.getUserOrFail(),
 			request.only(['expiryMail', 'expiryPush', 'securityPush', 'cookingPush', 'householdCookingPush']),
 		);
 
-		session.flash('success', 'Notifications mises à jour');
+		session.flash('success', i18n.t('notices.notifications_saved'));
 
 		return response.redirect().toRoute('account.show');
 	}

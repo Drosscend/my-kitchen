@@ -4,19 +4,22 @@ import { AuthShell } from '~/components/auth_shell';
 import { TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
 import { FieldGroup } from '~/components/ui/field';
+import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ token: string }>;
 
 export default function ResetPassword({ token }: PageProps) {
+	const t = useTranslate();
+
 	return (
 		<>
-			<Head title="Nouveau mot de passe" />
+			<Head title={t('auth.reset.title')} />
 			<AuthShell
-				title="Nouveau mot de passe"
+				title={t('auth.reset.title')}
 				footer={
 					<Link route="session.create" className="font-medium text-primary hover:underline">
-						Retour à la connexion
+						{t('auth.back_to_sign_in')}
 					</Link>
 				}
 			>
@@ -26,7 +29,7 @@ export default function ResetPassword({ token }: PageProps) {
 							<input type="hidden" name="token" value={token} />
 
 							<TextField
-								label="Nouveau mot de passe, 8 caractères ou plus"
+								label={t('auth.new_password')}
 								type="password"
 								name="password"
 								autoComplete="new-password"
@@ -35,7 +38,7 @@ export default function ResetPassword({ token }: PageProps) {
 							/>
 
 							<TextField
-								label="Confirmer le mot de passe"
+								label={t('auth.confirm_password')}
 								type="password"
 								name="passwordConfirmation"
 								autoComplete="new-password"
@@ -44,7 +47,7 @@ export default function ResetPassword({ token }: PageProps) {
 							/>
 
 							<Button type="submit" size="lg" disabled={processing} className="w-full">
-								Enregistrer le mot de passe
+								{t('auth.reset.submit')}
 							</Button>
 						</FieldGroup>
 					)}

@@ -1,0 +1,28 @@
+{
+	"title": "L’application qui suit les dates de péremption de ton frigo et de tes placards.",
+	"lead": "Tu notes chaque produit avec sa quantité et la date imprimée sur le paquet. Mon Garde-Manger place en haut ce qui périme d’abord et te prévient le matin lorsqu’un produit approche de sa date.",
+	"kinds": {
+		"title": "DLC ou DDM, chaque date compte à sa façon.",
+		"text": "Une date limite de consommation (DLC) est une limite de sécurité : une fois passée, le produit est signalé comme périmé. Une date de durabilité minimale (DDM), « à consommer de préférence avant », ne parle que de qualité : une fois passée, l’application t’invite seulement à vérifier le produit.",
+		"fresh": "<strong>Les produits frais</strong> passent en alerte quelques jours avant leur date.",
+		"dry": "<strong>L’épicerie sèche</strong> te prévient deux semaines avant, un mois pour les épices.",
+		"days": "<strong>Le délai se règle</strong> pour chaque catégorie sur la page de ton foyer."
+	},
+	"lots": {
+		"title": "Une date par paquet.",
+		"text": "Quand tu as deux paquets de crème achetés à une semaine d’écart, chacun garde sa date. Lorsque tu retires une quantité, le stock se vide en commençant par le paquet qui périme le plus tôt.",
+		"freeze": "<strong>Congeler met la date en pause.</strong> Le paquet revient dans les alertes quand tu le sors du congélateur.",
+		"threshold": "<strong>Un seuil de stock bas</strong> ajoute le produit à ta <shopping>liste de courses</shopping>."
+	},
+	"digest": {
+		"title": "Le point du matin.",
+		"text": "À 8 h, tu reçois un e-mail qui liste les produits arrivés près de leur date, ou au-delà, depuis le point précédent. La même alerte peut arriver en notification sur ton téléphone ou ton ordinateur. Un jour sans nouveauté, tu ne reçois rien.",
+		"off": "<strong>Le point du matin se coupe</strong> depuis ton compte, par e-mail comme en notification.",
+		"household": "<strong>Tout ton foyer est prévenu</strong> quand tu <sharing>partages ton garde-manger</sharing>.",
+		"iphone": "<strong>Sur iPhone</strong>, les notifications demandent d’ajouter l’application à l’écran d’accueil."
+	},
+	"recipe": {
+		"title": "Une recette avec ce qui périme.",
+		"text": "Relié à Claude ou à ChatGPT, ton assistant lit ce qui arrive à péremption et te propose un plat pour le finir. Il l’enregistre dans <recipes>tes recettes</recipes> s’il te plaît, puis retire du stock ce que tu as cuisiné."
+	}
+}

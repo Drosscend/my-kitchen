@@ -344,7 +344,7 @@ test.group('Inventory', (group) => {
 
 		const missing = await client.delete(`${adaPath}/inventory/${ingredient.id}/batches/nope`).loginAs(ada);
 
-		invalid.assertFlashMessage('inputErrorsBag', { expiresOn: ["La date de péremption n'est pas valide"] });
+		invalid.assertFlashMessage('inputErrorsBag', { expiresOn: ['La date de péremption n’est pas valide'] });
 		stolen.assertFlashMessage('error', 'Ingrédient introuvable');
 		missing.assertFlashMessage('error', 'Lot introuvable');
 		const batches = await storedBatches(ingredient.id);

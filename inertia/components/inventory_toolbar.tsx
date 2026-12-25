@@ -8,17 +8,12 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/in
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
+import { useTranslate } from '~/lib/translate';
 import { type InventoryFilters, type SortField } from '~/lib/use_inventory_filter';
 
 type Flag = 'expiringOnly' | 'perishableOnly' | 'lowStockOnly';
 
-const SORT_OPTIONS: { value: SortField; label: string }[] = [
-	{ value: 'name', label: 'Par nom' },
-	{ value: 'expiry', label: 'Par péremption' },
-	{ value: 'quantity', label: 'Par quantité' },
-	{ value: 'category', label: 'Par catégorie' },
-	{ value: 'updatedAt', label: 'Récents' },
-];
+const SORT_FIELDS: SortField[] = ['name', 'expiry', 'quantity', 'category', 'updatedAt'];
 
 interface InventoryToolbarProps {
 	ingredients: Ingredient[];
@@ -41,22 +36,23 @@ export function InventoryToolbar({
 	onSort,
 	onResetFilters,
 }: InventoryToolbarProps) {
+	const t = useTranslate();
 	const options = useCatalogOptions(catalog);
 
 	const flags: { value: Flag; label: string; count: number }[] = [
 		{
 			value: 'expiringOnly',
-			label: 'À consommer vite',
+			label: t('inventory.expiring'),
 			count: ingredients.filter((ingredient) => ingredient.isUrgent).length,
 		},
 		{
 			value: 'perishableOnly',
-			label: 'Périssables',
+			label: t('inventory.perishable'),
 			count: ingredients.filter((ingredient) => ingredient.isPerishable).length,
 		},
 		{
 			value: 'lowStockOnly',
-			label: 'Stock bas',
+			label: t('inventory.low_stock'),
 			count: ingredients.filter((ingredient) => ingredient.isLowStock).length,
 		},
 	];
@@ -69,8 +65,8 @@ export function InventoryToolbar({
 				)}
 				value={filters.category}
 				icon={categoryIcon}
-				allLabel="Toutes catégories"
-				ariaLabel="Catégorie"
+				allLabel={t('inventory.all_categories')}
+				ariaLabel={t('common.category')}
 				triggerClassName="w-full bg-card"
 				onValueChange={(category) => onUpdateFilters({ category })}
 			/>
@@ -78,15 +74,15 @@ export function InventoryToolbar({
 				options={options.states}
 				value={filters.state}
 				icon={stateIcon}
-				allLabel="Tous états"
-				ariaLabel="État"
+				allLabel={t('inventory.all_states')}
+				ariaLabel={t('common.state')}
 				triggerClassName="w-full bg-card"
 				onValueChange={(state) => onUpdateFilters({ state })}
 			/>
 			<CatalogSelect
-				options={SORT_OPTIONS}
+				options={SORT_FIELDS.map((value) => ({ value, label: t(`inventory.sort.${value}`) }))}
 				value={sort}
-				ariaLabel="Tri"
+				ariaLabel={t('common.sort')}
 				triggerClassName="w-full bg-card"
 				onValueChange={onSort}
 			/>
@@ -102,8 +98,8 @@ export function InventoryToolbar({
 					</InputGroupAddon>
 					<InputGroupInput
 						type="search"
-						aria-label="Rechercher un ingrédient"
-						placeholder="Rechercher un ingrédient"
+						aria-label={t('inventory.search')}
+						placeholder={t('inventory.search')}
 						value={filters.search}
 						onChange={(event) => onUpdateFilters({ search: event.target.value })}
 					/>
@@ -112,14 +108,14 @@ export function InventoryToolbar({
 				<DialogSheet>
 					<DialogTrigger
 						render={
-							<Button variant="outline" size="icon" aria-label="Filtres et tri" className="bg-card sm:hidden">
+							<Button variant="outline" size="icon" aria-label={t('inventory.filters')} className="bg-card sm:hidden">
 								<SlidersHorizontalIcon />
 							</Button>
 						}
 					/>
 					<DialogSheetContent>
 						<DialogHeader>
-							<DialogTitle className="text-xl font-extrabold">Filtres et tri</DialogTitle>
+							<DialogTitle className="text-xl font-extrabold">{t('inventory.filters')}</DialogTitle>
 						</DialogHeader>
 						<div className="flex flex-col gap-3">{selects}</div>
 					</DialogSheetContent>
@@ -130,7 +126,7 @@ export function InventoryToolbar({
 				<ToggleGroup
 					multiple
 					variant="outline"
-					aria-label="Filtres rapides"
+					aria-label={t('inventory.quick_filters')}
 					value={flags.flatMap((flag) => (filters[flag.value] ? [flag.value] : []))}
 					onValueChange={(pressed) =>
 						onUpdateFilters(Object.fromEntries(flags.map((flag) => [flag.value, pressed.includes(flag.value)])))
@@ -152,7 +148,7 @@ export function InventoryToolbar({
 				{hasActiveFilters && (
 					<Button variant="ghost" onClick={onResetFilters} className="shrink-0">
 						<XIcon data-icon="inline-start" />
-						Réinitialiser
+						{t('inventory.reset')}
 					</Button>
 				)}
 			</div>

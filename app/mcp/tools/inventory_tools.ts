@@ -18,18 +18,18 @@ import type { Ingredient } from '#inventory/domain/ingredient';
 import type { StockChange } from '#inventory/services/stock_writer';
 
 export const stateHint = {
-	description: 'fresh : frais ; frozen : congelé ; dry : longue conservation, hors du réfrigérateur',
+	description: 'fresh; frozen; dry: long-life, kept out of the fridge',
 };
 
 export const expiryKindHint = {
-	description: "use_by : DLC, à consommer jusqu'au ; best_before : DDM, de préférence avant",
+	description: 'use_by: a safety date; best_before: a quality date, still edible after it',
 };
 
-export const expiresOnHint = { format: 'date', description: 'Date de péremption au format AAAA-MM-JJ' };
+export const expiresOnHint = { format: 'date', description: 'Expiry date as YYYY-MM-DD' };
 
 const expiryStatus = vine.enum(['expired', 'soon', 'check', 'ok', 'none']).meta({
 	description:
-		'expired : DLC dépassée ; soon : bientôt périmé ; check : DDM dépassée ; ok ; none : sans date ou congelé',
+		'expired: past its use-by date; soon: expires soon; check: past its best-before date; ok; none: no date, or frozen',
 });
 
 const batchOutput = vine.object({
@@ -52,7 +52,7 @@ export const ingredientOutput = vine.object({
 
 const addedToShoppingList = vine
 	.array(vine.string())
-	.meta({ description: 'Noms des ingrédients que ce changement a mis sur la liste de courses' });
+	.meta({ description: 'Names of the ingredients this change put on the shopping list' });
 
 function listedNames(changes: StockChange[]) {
 	return changes.flatMap(({ listed }) => (listed ? [listed.name] : []));
@@ -117,15 +117,15 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'list_ingredients',
 		{
-			title: 'Lister le garde-manger',
-			description: `Liste les ingrédients du garde-manger avec leur quantité, leur état (frais, congelé ou longue conservation), les alertes de stock bas et leurs lots, dans l'ordre de consommation. expiryStatus, expiresOn et daysLeft résument le lot le plus urgent. Catégories : ${toolbox.categoryHelp}.`,
+			title: toolbox.i18n.t('tools.list_ingredients'),
+			description: `Lists the ingredients of the pantry with their quantity, their state (fresh, frozen or long-life), the low stock alerts and their batches, in the order to eat them. expiryStatus, expiresOn and daysLeft sum up the most urgent batch. Categories: ${toolbox.categoryHelp}.`,
 			inputSchema: operationInput(InventoryQuery.validator, {
-				search: { description: 'Filtre sur le nom, insensible à la casse et aux accents' },
+				search: { description: 'Filters on the name, whatever its case and accents' },
 				state: stateHint,
-				lowStockOnly: { description: 'Ne garder que les ingrédients en stock bas' },
+				lowStockOnly: { description: 'Keep only the ingredients low in stock' },
 				expiringWithinDays: {
 					description:
-						'Ne garder que les ingrédients non congelés dont un lot périme dans ce nombre de jours, périmés compris',
+						'Keep only the ingredients, frozen ones aside, with a batch that expires within this number of days, expired ones included',
 				},
 			}),
 			outputSchema: toolSchema(ingredientListOutput),
@@ -171,12 +171,12 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'add_ingredient',
 		{
-			title: 'Ajouter un ingrédient',
-			description: `Ajoute un ingrédient au garde-manger. Un ingrédient du même nom et du même état reçoit la quantité, dans son lot de même date ou dans un nouveau ; si les unités ne se convertissent pas, un autre ingrédient est créé. Pour un article de la liste de courses, préférer store_purchases. Catégories : ${toolbox.categoryHelp}. Un produit en boîte de conserve va dans canned, même un légume ou un poisson ; frais ou surgelé, il garde sa famille. Sans state, l'ingrédient prend l'état par défaut de sa catégorie. Sans expiryKind, une date prend le type habituel du produit. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.`,
+			title: toolbox.i18n.t('tools.add_ingredient'),
+			description: `Adds an ingredient to the pantry. An ingredient of the same name and state receives the quantity, in its batch of the same date or in a new one; if the units do not convert, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp}. A tinned product goes in canned, even a vegetable or a fish; fresh or frozen, it keeps its own family. Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none.`,
 			inputSchema: operationInput(AddIngredient.validator, {
 				quantity: { exclusiveMinimum: 0 },
 				state: stateHint,
-				lowStockThreshold: { description: "Stock bas sous cette quantité, dans l'unité de l'ingrédient ; 0 : jamais" },
+				lowStockThreshold: { description: 'Low stock below this quantity, in the unit of the ingredient; 0: never' },
 				expiresOn: expiresOnHint,
 				expiryKind: expiryKindHint,
 			}),
@@ -195,12 +195,12 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'update_ingredient',
 		{
-			title: 'Modifier un ingrédient',
+			title: toolbox.i18n.t('tools.update_ingredient'),
 			description:
-				"Modifie un ingrédient : quantité absolue, unité, catégorie, état, seuil de stock bas ou nom. Une nouvelle unité convertit le stock ; si elle ne mesure pas la même chose, des grammes aux pièces par exemple, donner aussi quantity, sinon le nombre reste tel quel. Une baisse vide d'abord les lots qui périment le plus tôt, une hausse rejoint le dernier lot ajouté. Pour retirer ce qui a été consommé, préférer consume_ingredients. Un ingrédient qui tombe à zéro ou sous son seuil rejoint la liste de courses.",
+				'Changes an ingredient: absolute quantity, unit, category, state, low stock threshold or name. A new unit converts the stock; if it does not measure the same thing, from grams to pieces for instance, give quantity too, otherwise the number stays as it is. A decrease empties the batches that expire first, an increase joins the batch added last. To take out what was eaten, prefer consume_ingredients. An ingredient that falls to zero or below its threshold joins the shopping list.',
 			inputSchema: operationInput(UpdateIngredient.validator, {
 				state: stateHint,
-				lowStockThreshold: { description: "Stock bas sous cette quantité, dans l'unité de l'ingrédient ; 0 : jamais" },
+				lowStockThreshold: { description: 'Low stock below this quantity, in the unit of the ingredient; 0: never' },
 			}),
 			outputSchema: toolSchema(vine.create({ ingredient: ingredientOutput, addedToShoppingList })),
 			annotations: {
@@ -227,11 +227,11 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'add_ingredient_batch',
 		{
-			title: 'Ajouter un lot',
+			title: toolbox.i18n.t('tools.add_ingredient_batch'),
 			description:
-				"Ajoute un lot à un ingrédient existant, avec sa propre date de péremption, par exemple après des courses. Pour un article de la liste de courses, préférer store_purchases. Un lot de même date rejoint celui qui existe. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.",
+				'Adds a batch to an existing ingredient, with its own expiry date, after shopping for instance. For an item of the shopping list, prefer store_purchases. A batch of the same date joins the existing one. A fresh product requires expiresOn: ask for the date, or pass null if it has none.',
 			inputSchema: operationInput(AddIngredientBatch.validator, {
-				quantity: { exclusiveMinimum: 0, description: "Quantité du lot, dans l'unité de l'ingrédient" },
+				quantity: { exclusiveMinimum: 0, description: 'Quantity of the batch, in the unit of the ingredient' },
 				expiresOn: expiresOnHint,
 				expiryKind: expiryKindHint,
 			}),
@@ -250,9 +250,9 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'update_ingredient_batch',
 		{
-			title: 'Modifier un lot',
+			title: toolbox.i18n.t('tools.update_ingredient_batch'),
 			description:
-				'Corrige la quantité, la date de péremption ou son type sur un lot. expiresOn à null retire la date. La quantité reste positive : pour ce qui a été consommé, utiliser consume_ingredients. Un ingrédient qui passe sous son seuil rejoint la liste de courses.',
+				'Corrects the quantity, the expiry date or its kind on a batch. expiresOn set to null removes the date. The quantity stays positive: for what was eaten, use consume_ingredients. An ingredient that falls below its threshold joins the shopping list.',
 			inputSchema: operationInput(UpdateIngredientBatch.validator, {
 				quantity: { exclusiveMinimum: 0 },
 				expiresOn: expiresOnHint,
@@ -283,11 +283,11 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'consume_ingredients',
 		{
-			title: 'Consommer des ingrédients',
+			title: toolbox.i18n.t('tools.consume_ingredients'),
 			description:
-				"Retire les quantités utilisées d'un ou plusieurs ingrédients, par exemple après une recette, en vidant d'abord les lots qui périment le plus tôt. Les quantités ne descendent jamais sous zéro. Un ingrédient qui tombe à zéro ou sous son seuil rejoint la liste de courses.",
+				'Takes out the quantities used of one or several ingredients, after a recipe for instance, emptying first the batches that expire first. Quantities never fall below zero. An ingredient that falls to zero or below its threshold joins the shopping list.',
 			inputSchema: operationInput(ConsumeIngredients.validator, {
-				'items.quantity': { description: "Quantité consommée, dans l'unité de l'ingrédient" },
+				'items.quantity': { description: 'Quantity eaten, in the unit of the ingredient' },
 			}),
 			outputSchema: toolSchema(vine.create({ ingredients: vine.array(ingredientOutput), addedToShoppingList })),
 			annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
@@ -309,9 +309,9 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'remove_ingredient',
 		{
-			title: 'Retirer un ingrédient',
+			title: toolbox.i18n.t('tools.remove_ingredient'),
 			description:
-				'Supprime définitivement un ingrédient du garde-manger, avec tous ses lots et son seuil. Son article éventuel reste sur la liste de courses. Pour un ingrédient consommé ou épuisé, utiliser consume_ingredients, qui le garde à zéro et le met sur la liste de courses.',
+				'Deletes an ingredient from the pantry for good, with all its batches and its threshold. Its item, if any, stays on the shopping list. For an ingredient eaten or used up, use consume_ingredients, which keeps it at zero and puts it on the shopping list.',
 			inputSchema: operationInput(RemoveIngredient.validator),
 			outputSchema: toolSchema(vine.create({ removed: vine.boolean({ strict: true }) })),
 			annotations: {

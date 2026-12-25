@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { cookingErrorMessages } from '#app/cooking/error_messages';
+import { refusalText } from '#app/shared/refusals';
 import { StartCookingSession } from '#cooking/actions/start_cooking_session';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,7 +9,7 @@ export default class StartCookingSessionController {
 
 	constructor(private readonly startCookingSession: StartCookingSession) {}
 
-	async execute({ request, response, auth, session, params, householdId }: HttpContext) {
+	async execute({ request, response, auth, session, params, householdId, i18n }: HttpContext) {
 		const result = await this.startCookingSession.execute(auth.getUserOrFail(), {
 			...request.only(['device']),
 			householdId: householdId.toString(),
@@ -17,7 +17,7 @@ export default class StartCookingSessionController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', cookingErrorMessages[result.error.type]);
+			session.flash('error', refusalText(i18n, result.error));
 
 			return response.redirect().toRoute('recipes.index', { household: params.household });
 		}

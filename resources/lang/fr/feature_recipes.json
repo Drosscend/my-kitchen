@@ -1,0 +1,27 @@
+{
+	"title": "Une application pour ranger tes recettes et les cuisiner.",
+	"lead": "Mon Garde-Manger garde tes recettes au même endroit que ton inventaire. Chaque étape affiche les ingrédients qu’elle utilise, les minuteurs se lancent depuis la recette et tes proches la suivent sur leur téléphone pendant que tu cuisines.",
+	"library": {
+		"title": "Toutes tes recettes, en une recherche.",
+		"text": "La bibliothèque présente tes recettes en fiches. Tu les retrouves par leur nom ou par un de leurs ingrédients, et tu les tries par date, de A à Z ou des plus rapides aux plus longues.",
+		"search": "<strong>Une recherche par ingrédient</strong> retrouve toutes les recettes qui utilisent la courgette qu’il te reste.",
+		"notes": "<strong>Des notes</strong> gardent tes ajustements pour la prochaine fois.",
+		"copy": "<strong>« Copier la recette »</strong> la met en texte pour l’envoyer à un proche.",
+		"shared": "<strong>Une bibliothèque commune</strong> : avec le <sharing>partage en famille</sharing>, chacun ajoute et corrige des recettes."
+	},
+	"steps": {
+		"title": "Les quantités dans chaque étape.",
+		"text": "En écrivant une étape, tu y glisses les ingrédients qu’elle utilise. En cuisinant, tu lis « 200 g farine » dans l’étape au lieu de remonter la liste les mains pleines de pâte.",
+		"timer": "<strong>Un minuteur par étape</strong>, qui se lance d’un geste.",
+		"converter": "<strong>Un convertisseur</strong> passe des grammes aux millilitres ou aux cuillères, en tenant compte de la densité de la farine, du sucre ou du beurre fondu."
+	},
+	"cooking": {
+		"title": "Un mode cuisine à suivre à plusieurs.",
+		"text": "Le mode cuisine affiche la recette en plein écran, une étape à la fois. Tes proches le rejoignent en scannant un QR code ou en saisissant un code à six chiffres, sans créer de compte. Quand quelqu’un change d’étape ou lance un minuteur, tous les écrans suivent."
+	},
+	"assistant": {
+		"title": "Ton assistant écrit la recette pour toi.",
+		"text": "Relié à Claude ou à ChatGPT, Mon Garde-Manger reçoit les recettes que l’assistant écrit à partir d’une idée, d’un lien ou de la photo d’un livre. Il peut aussi te proposer un plat avec <expiry>ce qui arrive à péremption</expiry> dans ton garde-manger."
+	},
+	"start": "Commence par ta recette préférée."
+}

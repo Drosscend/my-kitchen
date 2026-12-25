@@ -19,7 +19,7 @@ paths:
 - Recipe steps and notes are edited with TipTap.
 - React Compiler is on: no `useMemo`, `useCallback` or `memo`.
 
-- A name of the domain, such as a unit or a category, is written with `useTranslate`, from `resources/lang`; a quantity with its unit with `useQuantityFormat`, a date with `useDateFormat`.
+- A text is written with `useTranslate`, or `RichText` when it holds a link or a bold part, from `resources/lang` ([texts](translations.md)); a quantity with its unit with `useQuantityFormat`, a date with `useDateFormat`.
 
 ## Styles
 

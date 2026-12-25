@@ -24,7 +24,7 @@ test.group('Password reset', (group) => {
 
 		for (const response of [unknown, known]) {
 			assertRedirectedTo(response, '/login');
-			response.assertFlashMessage('success', "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé");
+			response.assertFlashMessage('success', 'Si un compte existe pour cette adresse, un e-mail vient d’être envoyé');
 		}
 
 		mailer.mails.assertQueuedCount(PasswordResetMail, 1);

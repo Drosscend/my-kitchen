@@ -8,34 +8,30 @@ import { Button } from '~/components/ui/button';
 import { Toaster, toast } from '~/components/ui/toast';
 import { type Swatch } from '~/lib/swatch';
 import { trackEvent } from '~/lib/track_event';
+import { useTranslate } from '~/lib/translate';
 
 const SECTIONS: {
 	section: 'inventory' | 'shopping' | 'recipes' | 'account';
-	label: string;
 	icon: LucideIcon;
 	swatch: Swatch;
 }[] = [
 	{
 		section: 'inventory',
-		label: 'Inventaire',
 		icon: ShelvingUnitIcon,
 		swatch: 'mustard',
 	},
 	{
 		section: 'shopping',
-		label: 'Courses',
 		icon: ShoppingBasketIcon,
 		swatch: 'cornflower',
 	},
 	{
 		section: 'recipes',
-		label: 'Recettes',
 		icon: BookOpenIcon,
 		swatch: 'tomato',
 	},
 	{
 		section: 'account',
-		label: 'Compte',
 		icon: CircleUserRoundIcon,
 		swatch: 'sage',
 	},
@@ -56,6 +52,7 @@ function isInSection(url: string, href: string) {
 }
 
 export default function Layout({ children }: { children: ReactElement }) {
+	const t = useTranslate();
 	const { url, flash, props } = usePage();
 	const router = useRouter();
 	const { household } = props;
@@ -76,11 +73,11 @@ export default function Layout({ children }: { children: ReactElement }) {
 
 		if (flash.listed && household && !isOnShoppingList) {
 			const { id, name, isAdded } = flash.listed;
-			toast.success(`${name} : ${isAdded ? 'ajouté aux courses' : 'déjà dans les courses'}`, {
+			toast.success(t(isAdded ? 'shopping.added_to_list' : 'shopping.already_listed', { name }), {
 				duration: 6000,
 				action: isAdded
 					? {
-							label: 'Annuler',
+							label: t('common.cancel'),
 							onAction: () =>
 								router.delete(
 									{ route: 'shopping.destroy', routeParams: { household: household.id, id } },
@@ -93,10 +90,10 @@ export default function Layout({ children }: { children: ReactElement }) {
 
 		if (flash.unlisted && household && isOnShoppingList) {
 			const removed = flash.unlisted;
-			toast(`${removed.name} : retiré des courses`, {
+			toast(t('shopping.removed_from_list', { name: removed.name }), {
 				duration: 6000,
 				action: {
-					label: 'Annuler',
+					label: t('common.cancel'),
 					onAction: () =>
 						router.visit(
 							{ route: 'shopping.restore', routeParams: { household: household.id } },
@@ -131,8 +128,8 @@ export default function Layout({ children }: { children: ReactElement }) {
 					</div>
 
 					{props.user ? (
-						<nav aria-label="Navigation" className="hidden gap-1 self-end md:flex">
-							{SECTIONS.map(({ section, label, swatch }) => {
+						<nav aria-label={t('layout.navigation')} className="hidden gap-1 self-end md:flex">
+							{SECTIONS.map(({ section, swatch }) => {
 								const href = sectionUrl(section, household);
 
 								return (
@@ -143,7 +140,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 										data-swatch={swatch}
 										className="relative -mb-px flex h-10.5 items-center rounded-t-lg px-4.5 text-sm font-semibold text-muted-foreground transition-colors before:absolute before:inset-x-2 before:top-0 before:h-1 before:rounded-b-sm before:bg-(--swatch) hover:text-foreground aria-[current=page]:bg-(--swatch) aria-[current=page]:text-foreground aria-[current=page]:shadow-[inset_0_-1px_0_rgb(41_35_30/0.15)] aria-[current=page]:before:hidden"
 									>
-										{label}
+										{t(`layout.sections.${section}`)}
 									</Link>
 								);
 							})}
@@ -151,13 +148,13 @@ export default function Layout({ children }: { children: ReactElement }) {
 					) : (
 						<div className="flex items-center gap-2">
 							<Button variant="ghost" className="max-sm:hidden" render={<Link route="session.create" />}>
-								Se connecter
+								{t('common.sign_in')}
 							</Button>
 							<Button
 								render={<Link route="new_account.create" />}
 								onClick={() => trackEvent('signup-click', { location: 'header' })}
 							>
-								Créer un compte
+								{t('common.sign_up')}
 							</Button>
 						</div>
 					)}
@@ -178,33 +175,33 @@ export default function Layout({ children }: { children: ReactElement }) {
 						</a>
 					</span>
 					<Link route="legal.show" className="hover:text-foreground hover:underline">
-						Mentions légales
+						{t('layout.legal')}
 					</Link>
 					<Link href={`${client.urlFor('legal.show')}#conditions`} className="hover:text-foreground hover:underline">
-						Conditions d'utilisation
+						{t('layout.terms')}
 					</Link>
 					<Link
 						href={`${client.urlFor('legal.show')}#confidentialite`}
 						className="hover:text-foreground hover:underline"
 					>
-						Données personnelles
+						{t('layout.privacy')}
 					</Link>
 					{!props.user && (
 						<>
 							<Link route="features.recipes" className="hover:text-foreground hover:underline">
-								Application de recettes
+								{t('layout.recipes')}
 							</Link>
 							<Link route="features.expiry" className="hover:text-foreground hover:underline">
-								Dates de péremption
+								{t('layout.expiry')}
 							</Link>
 							<Link route="features.shopping" className="hover:text-foreground hover:underline">
-								Liste de courses
+								{t('layout.shopping')}
 							</Link>
 							<Link route="features.sharing" className="hover:text-foreground hover:underline">
-								Partage en famille
+								{t('layout.sharing')}
 							</Link>
 							<Link route="features.assistant" className="hover:text-foreground hover:underline">
-								Assistant IA
+								{t('layout.assistant')}
 							</Link>
 						</>
 					)}
@@ -213,10 +210,10 @@ export default function Layout({ children }: { children: ReactElement }) {
 
 			{props.user && (
 				<nav
-					aria-label="Navigation"
+					aria-label={t('layout.navigation')}
 					className="fixed inset-x-0 bottom-0 isolate z-40 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
 				>
-					{SECTIONS.map(({ section, label, icon: Icon, swatch }) => {
+					{SECTIONS.map(({ section, icon: Icon, swatch }) => {
 						const href = sectionUrl(section, household);
 						const isCurrent = isInSection(url, href);
 
@@ -229,7 +226,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 								className="relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch) after:absolute after:inset-x-3 after:-top-2 after:bottom-1.5 after:-z-10 after:hidden after:rounded-t-xl after:rounded-b-md after:bg-(--swatch) after:shadow-[0_-2px_6px_-3px_rgb(41_35_30/0.3)] aria-[current=page]:text-foreground aria-[current=page]:before:hidden aria-[current=page]:after:block"
 							>
 								<Icon className="size-5" strokeWidth={isCurrent ? 2.25 : 1.75} />
-								{label}
+								{t(`layout.sections.${section}`)}
 							</Link>
 						);
 					})}

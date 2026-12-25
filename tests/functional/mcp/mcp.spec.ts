@@ -208,7 +208,7 @@ test.group('MCP', (group) => {
 			arguments: {},
 		});
 
-		assert.equal(errorText(consumed), 'Ingrédient introuvable : nope');
+		assert.equal(errorText(consumed), 'Ingrédient introuvable (nope)');
 		assert.containsSubset(structured(listed), { ingredients: [{ id, quantity: 500 }] });
 	});
 
@@ -267,7 +267,7 @@ test.group('MCP', (group) => {
 			arguments: { expiringWithinDays: 3 },
 		});
 
-		assert.equal(errorText(undated), 'Un produit frais demande une date de péremption, ou « Sans date » : Lait');
+		assert.equal(errorText(undated), 'Un produit frais demande une date de péremption, ou « Sans date » (Lait)');
 		assert.containsSubset(structured(restocked), {
 			ingredient: {
 				quantity: 3,
@@ -368,7 +368,7 @@ test.group('MCP', (group) => {
 		assert.containsSubset(structured(listed), {
 			items: [{ name: 'Poireaux', quantity: 4, aisle: 'Fruits et légumes', isInBasket: true }],
 		});
-		assert.equal(errorText(undated), 'Un produit frais demande une date de péremption, ou « Sans date » : Poireaux');
+		assert.equal(errorText(undated), 'Un produit frais demande une date de péremption, ou « Sans date » (Poireaux)');
 		assert.containsSubset(structured(stored), {
 			ingredients: [
 				{ name: 'Farine', quantity: 1500 },
@@ -438,8 +438,8 @@ test.group('MCP', (group) => {
 		});
 
 		assert.equal(errorText(duplicate), 'Recette invalide : deux ingrédients ou deux étapes portent le même id');
-		assert.include(errorText(incomplete), 'recipe.ingredients : ');
-		assert.include(errorText(incomplete), 'recipe.steps.0.id : ');
+		assert.include(errorText(incomplete), 'recipe.ingredients: ');
+		assert.include(errorText(incomplete), 'recipe.steps.0.id: ');
 		assert.equal(errorText(unknown), 'Recette introuvable');
 		const adaRecipes = await storedRecipes(ada);
 		assert.lengthOf(adaRecipes, 0);
@@ -501,7 +501,7 @@ test.group('MCP', (group) => {
 				{ id: bobHousehold, isOwn: false },
 			],
 		);
-		assert.include(errorText(ambiguous), 'demande-lui dans lequel agir');
+		assert.include(errorText(ambiguous), 'ask in which one to act');
 		assert.include(errorText(ambiguous), bobHousehold);
 		assert.deepEqual(
 			structured<{ ingredients: { name: string }[] }>(bobPantry).ingredients.map((item) => item.name),
@@ -522,7 +522,7 @@ test.group('MCP', (group) => {
 			arguments: { household: bobHouseholdId.toString() },
 		});
 
-		assert.include(errorText(response), 'Foyer inconnu');
+		assert.include(errorText(response), 'Unknown household');
 	});
 
 	test('keeps the cause of an unexpected failure from the assistant', async ({ client, assert, cleanup }) => {
@@ -533,6 +533,6 @@ test.group('MCP', (group) => {
 
 		const response = await rpc(client, token, 'tools/call', { name: 'list_recipes', arguments: {} });
 
-		assert.equal(errorText(response), 'Erreur interne du serveur');
+		assert.equal(errorText(response), 'Internal server error');
 	});
 });

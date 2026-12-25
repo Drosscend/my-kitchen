@@ -2,6 +2,7 @@ import { PlayIcon, RotateCcwIcon, SquareIcon } from 'lucide-react';
 import { Button } from '~/components/ui/button';
 import { type TimerState } from '~/lib/cooking_types';
 import { formatTimer } from '~/lib/recipe_format';
+import { useTranslate } from '~/lib/translate';
 
 interface RecipeTimerProps {
 	id: string;
@@ -13,6 +14,7 @@ interface RecipeTimerProps {
 }
 
 export function RecipeTimer({ id, duration, timer, onStart, onStop, onReset }: RecipeTimerProps) {
+	const t = useTranslate();
 	const isRunning = timer?.isRunning ?? false;
 	const isPaused = timer !== undefined && !timer.isRunning && timer.remaining > 0;
 	const isDone = timer !== undefined && timer.remaining === 0;
@@ -20,14 +22,18 @@ export function RecipeTimer({ id, duration, timer, onStart, onStop, onReset }: R
 
 	function mainControl() {
 		if (isDone) {
-			return { label: 'Terminé !', icon: RotateCcwIcon, action: () => onReset(id) };
+			return { label: t('recipes.timer.done'), icon: RotateCcwIcon, action: () => onReset(id) };
 		}
 
 		if (isRunning) {
-			return { label: 'Pause', icon: SquareIcon, action: () => onStop(id) };
+			return { label: t('recipes.timer.pause'), icon: SquareIcon, action: () => onStop(id) };
 		}
 
-		return { label: isPaused ? 'Reprendre' : 'Démarrer', icon: PlayIcon, action: () => onStart(id, duration) };
+		return {
+			label: t(isPaused ? 'recipes.timer.resume' : 'recipes.timer.start'),
+			icon: PlayIcon,
+			action: () => onStart(id, duration),
+		};
 	}
 
 	const main = mainControl();
@@ -53,7 +59,7 @@ export function RecipeTimer({ id, duration, timer, onStart, onStop, onReset }: R
 					size="icon-lg"
 					variant="ghost"
 					className="size-14 shrink-0 rounded-xl text-muted-foreground [&_svg]:size-6"
-					aria-label="Réinitialiser le chrono"
+					aria-label={t('recipes.timer.reset')}
 					onClick={() => onReset(id)}
 				>
 					<RotateCcwIcon />

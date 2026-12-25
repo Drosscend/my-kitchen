@@ -5,6 +5,7 @@ import { CatalogSelect } from '~/components/catalog_select';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { FormField, TextField } from '~/components/form_field';
 import { categoryIcon } from '~/components/option_icons';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { type Catalog } from '~/lib/catalog';
@@ -44,7 +45,11 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 				<>
 					<div className="grid grid-cols-2 gap-4">
 						<TextField
-							label={isLinked ? `Quantité, en ${t(`catalog.units.${item.unit}`, { count: 2 })}` : 'Quantité'}
+							label={
+								isLinked
+									? t('shopping.quantity_in', { unit: t(`catalog.units.${item.unit}`, { count: 2 }) })
+									: t('common.quantity')
+							}
 							error={errors.quantity}
 							className={isLinked ? 'col-span-2' : undefined}
 							name="quantity"
@@ -57,10 +62,10 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 						/>
 						{!isLinked && (
 							<>
-								<FormField label="Unité" error={errors.unit}>
+								<FormField label={t('common.unit')} error={errors.unit}>
 									<CatalogSelect name="unit" options={options.units} value={unit} onValueChange={setUnit} />
 								</FormField>
-								<FormField label="Catégorie" error={errors.category} className="col-span-2">
+								<FormField label={t('common.category')} error={errors.category} className="col-span-2">
 									<CatalogSelect
 										name="category"
 										options={options.categories}
@@ -72,7 +77,9 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 							</>
 						)}
 						{item.stock && (
-							<p className="col-span-2 text-muted-foreground">Il t'en reste {format.inStock(item.stock, item.unit)}.</p>
+							<p className="col-span-2 text-muted-foreground">
+								<RichText id="shopping.stock_left" values={{ amount: format.inStock(item.stock, item.unit) }} />
+							</p>
 						)}
 					</div>
 					<div className="flex justify-between gap-2">
@@ -90,7 +97,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 							}
 						>
 							<Trash2Icon data-icon="inline-start" />
-							Retirer
+							{t('common.remove')}
 						</Button>
 						<Button type="submit" size="lg" disabled={processing} className="px-5">
 							OK

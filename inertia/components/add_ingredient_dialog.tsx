@@ -6,6 +6,7 @@ import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
 import { usesTouch } from '~/lib/touch';
+import { useTranslate } from '~/lib/translate';
 
 interface AddIngredientDialogProps {
 	ingredients: Ingredient[];
@@ -22,6 +23,7 @@ export function AddIngredientDialog({
 	open,
 	onOpenChange,
 }: AddIngredientDialogProps) {
+	const t = useTranslate();
 	const nameInput = useRef<HTMLInputElement>(null);
 
 	return (
@@ -33,13 +35,13 @@ export function AddIngredientDialog({
 						className="max-md:fixed max-md:right-4 max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:z-30 max-md:size-14 max-md:rounded-full max-md:px-0! max-md:shadow-[0_12px_28px_-10px_rgb(41_35_30/0.5)]"
 					>
 						<PlusIcon data-icon="inline-start" className="max-md:size-6" />
-						<span className="max-md:sr-only">Ajouter</span>
+						<span className="max-md:sr-only">{t('common.add')}</span>
 					</Button>
 				}
 			/>
 			<DialogSheetContent initialFocus={usesTouch() ? 'content' : 'auto'} className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle className="text-xl font-extrabold">Ajouter au garde-manger</DialogTitle>
+					<DialogTitle className="text-xl font-extrabold">{t('inventory.add_title')}</DialogTitle>
 				</DialogHeader>
 				<IngredientForm
 					ingredients={ingredients}

@@ -3,14 +3,10 @@ import { mcpResourceUrl } from '#config/mcp';
 import type { HttpContext } from '@adonisjs/core/http';
 
 export default class AiAssistantController {
-	render({ inertia }: HttpContext) {
+	render({ i18n, inertia }: HttpContext) {
 		return inertia.render('features/assistant', {
 			mcpUrl: mcpResourceUrl,
-			seo: seo(
-				'features.assistant',
-				'Connecteur Claude et ChatGPT pour ton frigo et tes recettes',
-				'Relie ton garde-manger à Claude ou à ChatGPT : ajoute tes courses d’une photo, demande une recette avec ce qui périme et laisse l’assistant mettre le stock à jour.',
-			),
+			seo: seo(i18n, 'features.assistant', 'assistant'),
 		});
 	}
 }

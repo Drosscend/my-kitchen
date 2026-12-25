@@ -1,0 +1,33 @@
+{
+	"title": "Convertisseur",
+	"value": "Valeur à convertir",
+	"from": "Unité de départ",
+	"swap": "Inverser les unités",
+	"to": "Unité d’arrivée",
+	"ingredient": "Ingrédient",
+	"enter_value": "Entre une valeur",
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "mL",
+		"cL": "cL",
+		"L": "L",
+		"cac": "c. à c.",
+		"cas": "c. à s."
+	},
+	"ingredients": {
+		"water": "Eau",
+		"flour": "Farine",
+		"sugar": "Sucre",
+		"icing_sugar": "Sucre glace",
+		"melted_butter": "Beurre fondu",
+		"oil": "Huile",
+		"milk": "Lait",
+		"cream": "Crème",
+		"honey": "Miel",
+		"cocoa_powder": "Cacao en poudre",
+		"fine_salt": "Sel fin",
+		"raw_rice": "Riz (cru)",
+		"rolled_oats": "Flocons d’avoine"
+	}
+}

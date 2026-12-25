@@ -125,7 +125,7 @@ test.group('MCP and another household', (group) => {
 		assert.deepEqual(listedBefore, [[id], [id]]);
 
 		for (const refusal of refusals) {
-			assert.include(refusal, 'Foyer inconnu');
+			assert.include(refusal, 'Unknown household');
 		}
 
 		const ingredients = await db.selectFrom('ingredients').select('id').execute();

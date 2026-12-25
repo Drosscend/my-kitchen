@@ -3,6 +3,7 @@ import { type ReactNode } from 'react';
 import { CategoryMark } from '~/components/category_mark';
 import { Door } from '~/components/fridge_compare';
 import { type Swatch } from '~/lib/swatch';
+import { useTranslate } from '~/lib/translate';
 
 interface HouseholdFridgeProps {
 	name: string;
@@ -57,6 +58,8 @@ function Sheet({ title, className, children }: { title: string; className: strin
 }
 
 export function SharedFridge() {
+	const t = useTranslate();
+
 	return (
 		<HouseholdFridge
 			name="Foyer de Camille"
@@ -67,17 +70,17 @@ export function SharedFridge() {
 			]}
 			className="mx-auto aspect-5/7 max-w-105"
 		>
-			<Sheet title="Courses" className="top-[56%] left-[13%] w-[35%] -rotate-2">
+			<Sheet title={t('fridges.shopping')} className="top-[56%] left-[13%] w-[35%] -rotate-2">
 				<ul className="font-hand text-[6cqw] leading-[1.15] font-bold">
-					<li>lait</li>
-					<li>riz basmati</li>
+					<li>{t('fridges.milk')}</li>
+					<li>{t('fridges.rice')}</li>
 					<li>
-						<s className="text-muted-foreground decoration-2">citrons</s>
+						<s className="text-muted-foreground decoration-2">{t('fridges.lemons')}</s>
 					</li>
-					<li>éponges</li>
+					<li>{t('fridges.sponges')}</li>
 				</ul>
 			</Sheet>
-			<Sheet title="À finir" className="top-[54.5%] left-[54%] w-[36%] rotate-2 bg-note-soon">
+			<Sheet title={t('fridges.to_finish')} className="top-[54.5%] left-[54%] w-[36%] rotate-2 bg-note-soon">
 				<ul className="flex justify-between">
 					{(['vegetables', 'dairy', 'fruits'] as const).map((category) => (
 						<li key={category}>
@@ -86,10 +89,10 @@ export function SharedFridge() {
 					))}
 				</ul>
 			</Sheet>
-			<Sheet title="Recettes" className="top-[73.5%] left-[53%] w-[38%] -rotate-1">
+			<Sheet title={t('fridges.recipes')} className="top-[73.5%] left-[53%] w-[38%] -rotate-1">
 				<ul className="font-hand text-[6cqw] leading-[1.15] font-bold">
-					<li>ratatouille</li>
-					<li>crêpes</li>
+					<li>{t('fridges.ratatouille')}</li>
+					<li>{t('fridges.pancakes')}</li>
 				</ul>
 			</Sheet>
 		</HouseholdFridge>
@@ -97,6 +100,8 @@ export function SharedFridge() {
 }
 
 export function TwoFridges() {
+	const t = useTranslate();
+
 	return (
 		<div className="grid grid-cols-2 items-end gap-4 sm:gap-8">
 			<HouseholdFridge
@@ -107,11 +112,11 @@ export function TwoFridges() {
 				]}
 				className="aspect-3/4"
 			>
-				<Sheet title="Courses" className="top-[60%] left-[14%] w-[36%] -rotate-2">
+				<Sheet title={t('fridges.shopping')} className="top-[60%] left-[14%] w-[36%] -rotate-2">
 					<p className="font-hand text-[6cqw] leading-[1.15] font-bold">
-						lait
+						{t('fridges.milk')}
 						<br />
-						riz basmati
+						{t('fridges.rice')}
 					</p>
 				</Sheet>
 			</HouseholdFridge>
@@ -123,11 +128,11 @@ export function TwoFridges() {
 				]}
 				className="aspect-3/4"
 			>
-				<Sheet title="Courses" className="top-[62%] left-[50%] w-[38%] rotate-2">
+				<Sheet title={t('fridges.shopping')} className="top-[62%] left-[50%] w-[38%] rotate-2">
 					<p className="font-hand text-[6cqw] leading-[1.15] font-bold">
-						beurre
+						{t('fridges.butter')}
 						<br />
-						tomates
+						{t('fridges.tomatoes')}
 					</p>
 				</Sheet>
 			</HouseholdFridge>

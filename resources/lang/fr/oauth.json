@@ -1,0 +1,15 @@
+{
+	"authorize": {
+		"page_title": "Autoriser un assistant",
+		"title": "Autoriser {client} ?",
+		"text": "<strong>{client}</strong> pourra lire et modifier le garde-manger, la liste de courses et les recettes de tous tes foyers tant que tu ne révoques pas son accès depuis ton compte.",
+		"redirect": "Tu seras renvoyé vers <strong>{host}</strong>.",
+		"local": "Cette application tourne sur ton ordinateur. Autorise-la seulement si tu viens de lancer la connexion toi-même.",
+		"deny": "Refuser",
+		"approve": "Autoriser"
+	},
+	"error": {
+		"title": "Connexion impossible",
+		"text": "L’assistant n’a pas pu être relié à Mon Garde-Manger. Relance la connexion depuis l’assistant."
+	}
+}

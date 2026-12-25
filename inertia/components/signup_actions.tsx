@@ -1,8 +1,11 @@
 import { Link } from '@adonisjs/inertia/react';
 import { Button } from '~/components/ui/button';
 import { trackEvent } from '~/lib/track_event';
+import { useTranslate } from '~/lib/translate';
 
 export function SignupActions({ location }: { location: 'hero' | 'footer' }) {
+	const t = useTranslate();
+
 	return (
 		<div className="flex flex-wrap gap-3">
 			<Button
@@ -11,7 +14,7 @@ export function SignupActions({ location }: { location: 'hero' | 'footer' }) {
 				render={<Link route="new_account.create" />}
 				onClick={() => trackEvent('signup-click', { location })}
 			>
-				Créer mon garde-manger
+				{t('signup.create')}
 			</Button>
 			<Button
 				variant="outline"
@@ -19,7 +22,7 @@ export function SignupActions({ location }: { location: 'hero' | 'footer' }) {
 				className="h-13 bg-card px-6 text-base"
 				render={<Link route="session.create" />}
 			>
-				J'ai déjà un compte
+				{t('signup.sign_in')}
 			</Button>
 		</div>
 	);

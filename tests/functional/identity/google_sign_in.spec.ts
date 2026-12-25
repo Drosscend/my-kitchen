@@ -91,7 +91,7 @@ test.group('Google sign-in', (group) => {
 		response.assertSessionMissing('auth_web');
 		response.assertFlashMessage(
 			'error',
-			"Un compte existe déjà pour cette adresse sans être confirmé : connecte-toi avec ton mot de passe pour la confirmer d'abord",
+			'Un compte existe déjà pour cette adresse sans être confirmé : connecte-toi avec ton mot de passe pour la confirmer d’abord',
 		);
 	});
 

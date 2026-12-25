@@ -108,6 +108,6 @@ test.group('Household pages', (group) => {
 		const invited = await client.post(`${path}/invitations`).loginAs(ada).form({ email: 'bob' });
 
 		renamed.assertFlashMessage('inputErrorsBag', { name: ['Ce champ est obligatoire'] });
-		invited.assertFlashMessage('inputErrorsBag', { email: ["L'adresse e-mail n'est pas valide"] });
+		invited.assertFlashMessage('inputErrorsBag', { email: ['L’adresse e-mail n’est pas valide'] });
 	});
 });

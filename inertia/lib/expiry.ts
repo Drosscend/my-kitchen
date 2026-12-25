@@ -1,12 +1,13 @@
 import { DateTime, type DurationLikeObject } from 'luxon';
 import { type Batch } from '~/lib/catalog';
+import { type Translate } from '~/lib/translate';
 
-function soonLabel(daysLeft: number) {
+function soonLabel(daysLeft: number, t: Translate) {
 	if (daysLeft === 0) {
-		return "Aujourd'hui";
+		return t('expiry.today');
 	}
 
-	return daysLeft === 1 ? 'Demain' : `Dans ${daysLeft} j`;
+	return daysLeft === 1 ? t('expiry.tomorrow') : t('expiry.in_days', { count: daysLeft });
 }
 
 /**
@@ -25,19 +26,20 @@ export function dateIn(duration: DurationLikeObject, today: string) {
 
 export function expiryLabel(
 	{ expiryStatus, expiresOn, daysLeft }: Pick<Batch, 'expiryStatus' | 'expiresOn' | 'daysLeft'>,
+	t: Translate,
 	locale: string,
 ) {
 	if (expiresOn === null || daysLeft === null) {
-		return 'Sans date';
+		return t('expiry.no_date');
 	}
 
 	switch (expiryStatus) {
 		case 'expired':
-			return 'Périmé';
+			return t('expiry.expired');
 		case 'check':
-			return 'À vérifier';
+			return t('expiry.check');
 		case 'soon':
-			return soonLabel(daysLeft);
+			return soonLabel(daysLeft, t);
 		default:
 			return formatExpiryDate(expiresOn, daysLeft, locale);
 	}

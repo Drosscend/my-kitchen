@@ -12,6 +12,7 @@ import {
 	type TimerChange,
 } from '~/lib/cooking_timers';
 import { type CookingSessionPayload } from '~/lib/cooking_types';
+import { useTranslate } from '~/lib/translate';
 
 const POLL_INTERVAL_MS = 500;
 
@@ -31,6 +32,7 @@ type CookingSessionUpdate = Partial<Pick<SessionState, 'currentStepIndex' | 'clo
  * each response.
  */
 export function useCookingSession(initial: CookingSessionPayload) {
+	const t = useTranslate();
 	const [session, setSession] = useState(initial);
 	const [expired, setExpired] = useState(false);
 	const clockOffset = useRef(0);
@@ -196,7 +198,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
 				clockOffset.current = payload.serverNow - Date.now();
 			})
 			.catch(() => {
-				toast.error('Erreur de synchronisation');
+				toast.error(t('cooking.sync_failed'));
 				// The local state was refused: the next poll applies the one of the server.
 				lastUpdate.current = 0;
 			})

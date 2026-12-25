@@ -34,7 +34,9 @@ An operation announces what a capability above its own reacts to with an event d
 
 ## Texts
 
-`resources/lang/fr` holds the texts `src` needs: the mails, the pushes, the default names, and a message for each name of the domain a person reads. `InertiaMiddleware` shares them with the pages, except those only the server writes. The texts of a page are still in its components, those of a refusal in `error_messages.ts` and those of the MCP tools in `app/mcp`.
+`resources/lang` holds every text a person reads, except the content of the kitchens. `LocaleMiddleware` gives the request its language, as `ctx.i18n` and as the `I18n` the container injects into Actions; the messages of the validators follow it.
+
+`InertiaMiddleware` shares the texts with the pages: a public page carries in its HTML the only files it needs, listed in `app/shared/public_pages.ts`, and the other pages receive those of the application once per visit.
 
 ## Database
 

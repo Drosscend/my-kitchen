@@ -1,5 +1,6 @@
 import i18nManager from '@adonisjs/i18n/services/main';
 import { test } from '@japa/runner';
+import { IntlMessageFormat } from 'intl-messageformat';
 import { defaultLocale, locales } from '#core/domain/locale';
 import { DEPARTURE_REASONS } from '#identity/domain/departure_reason';
 import { AISLE_VALUES } from '#inventory/domain/aisle';
@@ -31,6 +32,14 @@ test.group('Translations', () => {
 
 		for (const locale of locales) {
 			assert.deepEqual(Object.keys(i18nManager.getTranslationsFor(locale)).sort(), known, locale);
+		}
+	});
+
+	test('writes messages the browser can format', ({ assert }) => {
+		for (const locale of locales) {
+			for (const message of Object.values(i18nManager.getTranslationsFor(locale))) {
+				assert.doesNotThrow(() => new IntlMessageFormat(message, locale));
+			}
 		}
 	});
 

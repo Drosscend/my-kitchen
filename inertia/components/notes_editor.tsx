@@ -6,10 +6,12 @@ import Text from '@tiptap/extension-text';
 import { Placeholder, UndoRedo } from '@tiptap/extensions';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import { BoldIcon } from 'lucide-react';
+import { useState } from 'react';
 import { Toggle } from '~/components/ui/toggle';
 import { splitBold } from '~/lib/recipe_format';
+import { useTranslate } from '~/lib/translate';
 
-const NOTES_EXTENSIONS = [Document, Paragraph, Text, Bold, UndoRedo, Placeholder.configure({ placeholder: 'Notes' })];
+const NOTES_EXTENSIONS = [Document, Paragraph, Text, Bold, UndoRedo];
 
 /**
  * Notes are stored as lines with **bold** markers.
@@ -38,10 +40,13 @@ function toNotes(document: JSONContent) {
 }
 
 export function NotesEditor({ notes, onChange }: { notes: string; onChange: (notes: string) => void }) {
+	const t = useTranslate();
+	const [extensions] = useState(() => [...NOTES_EXTENSIONS, Placeholder.configure({ placeholder: t('common.notes') })]);
+
 	const editor = useEditor({
-		extensions: NOTES_EXTENSIONS,
+		extensions,
 		content: toDocument(notes),
-		editorProps: { attributes: { 'aria-label': 'Notes' } },
+		editorProps: { attributes: { 'aria-label': t('common.notes') } },
 		onUpdate: ({ editor: current }) => onChange(toNotes(current.getJSON())),
 	});
 
@@ -53,11 +58,11 @@ export function NotesEditor({ notes, onChange }: { notes: string; onChange: (not
 	return (
 		<section className="rounded-xl bg-accent/60 p-5 sm:p-6">
 			<div className="mb-3 flex items-center justify-between gap-4">
-				<h2 className="text-xl">Notes</h2>
+				<h2 className="text-xl">{t('common.notes')}</h2>
 				<Toggle
 					variant="outline"
 					size="sm"
-					aria-label="Gras"
+					aria-label={t('recipe_editor.bold')}
 					pressed={bold}
 					onMouseDown={(event) => event.preventDefault()}
 					onPressedChange={() => editor?.chain().focus().toggleBold().run()}

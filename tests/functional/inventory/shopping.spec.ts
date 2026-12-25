@@ -270,7 +270,7 @@ test.group('Shopping list', (group) => {
 			.form({ quantity: 2, unit: 'packet' });
 
 		response.assertFlashMessage('inputErrorsBag', {
-			unit: ["Cette unité ne se convertit pas dans celle de l'inventaire"],
+			unit: ['Cette unité ne se convertit pas dans celle de l’inventaire'],
 		});
 		const items = await storedItems(user);
 		assert.include(items[0], { name: 'Lait', unit: 'L' });
@@ -315,7 +315,7 @@ test.group('Shopping list', (group) => {
 			});
 
 		assertRedirectedTo(stored, `${path}/shopping`);
-		stored.assertFlashMessage('success', "2 produits rangés dans l'inventaire");
+		stored.assertFlashMessage('success', '2 produits rangés dans l’inventaire');
 		stored.assertFlashMessage('event', { name: 'purchases-store', data: { count: 2 } });
 		const items = await storedItems(user);
 		assert.lengthOf(items, 0);

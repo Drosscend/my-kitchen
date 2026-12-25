@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { ArrowRightLeftIcon, ScaleIcon } from 'lucide-react';
 import { useState } from 'react';
 import { CatalogSelect } from '~/components/catalog_select';
@@ -5,9 +6,9 @@ import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
+import { useTranslate } from '~/lib/translate';
 import {
 	CONVERSION_UNIT_VALUES,
-	CONVERSION_UNITS,
 	convert,
 	INGREDIENT_DENSITIES,
 	needsDensity,
@@ -26,26 +27,16 @@ function fractionDigits(value: number) {
 	return 3;
 }
 
-function formatResult(value: number) {
+function formatResult(value: number, locale: string) {
 	if (Number.isInteger(value)) {
 		return String(value);
 	}
 
-	return value.toLocaleString('fr-FR', {
+	return value.toLocaleString(locale, {
 		maximumFractionDigits: fractionDigits(value),
 		useGrouping: false,
 	});
 }
-
-const UNIT_OPTIONS = CONVERSION_UNIT_VALUES.map((unit) => ({
-	value: unit,
-	label: CONVERSION_UNITS[unit].label,
-}));
-
-const INGREDIENT_OPTIONS = INGREDIENT_DENSITIES.map((ingredient, index) => ({
-	value: String(index),
-	label: ingredient.name,
-}));
 
 function UnitSelect({
 	value,
@@ -56,9 +47,11 @@ function UnitSelect({
 	onChange: (unit: ConversionUnit) => void;
 	label: string;
 }) {
+	const t = useTranslate();
+
 	return (
 		<CatalogSelect
-			options={UNIT_OPTIONS}
+			options={CONVERSION_UNIT_VALUES.map((unit) => ({ value: unit, label: t(`converter.units.${unit}`) }))}
 			value={value}
 			ariaLabel={label}
 			triggerClassName="min-w-0 flex-1"
@@ -68,6 +61,8 @@ function UnitSelect({
 }
 
 export function UnitConverter() {
+	const t = useTranslate();
+	const { locale } = usePage().props;
 	const [value, setValue] = useState('100');
 	const [from, setFrom] = useState<ConversionUnit>('mL');
 	const [to, setTo] = useState<ConversionUnit>('g');
@@ -86,13 +81,13 @@ export function UnitConverter() {
 				render={
 					<Button variant="outline" size="lg">
 						<ScaleIcon data-icon="inline-start" />
-						Convertisseur
+						{t('converter.title')}
 					</Button>
 				}
 			/>
 			<DialogSheetContent>
 				<DialogHeader>
-					<DialogTitle className="text-xl font-extrabold">Convertisseur</DialogTitle>
+					<DialogTitle className="text-xl font-extrabold">{t('converter.title')}</DialogTitle>
 				</DialogHeader>
 				<div className="flex flex-col gap-3">
 					<Input
@@ -101,15 +96,15 @@ export function UnitConverter() {
 						min={0}
 						value={value}
 						onChange={(event) => setValue(event.target.value)}
-						aria-label="Valeur à convertir"
+						aria-label={t('converter.value')}
 					/>
 
 					<div className="flex items-center gap-2">
-						<UnitSelect value={from} onChange={setFrom} label="Unité de départ" />
+						<UnitSelect value={from} onChange={setFrom} label={t('converter.from')} />
 						<Button
 							variant="ghost"
 							size="icon"
-							aria-label="Inverser les unités"
+							aria-label={t('converter.swap')}
 							onClick={() => {
 								setFrom(to);
 								setTo(from);
@@ -117,25 +112,28 @@ export function UnitConverter() {
 						>
 							<ArrowRightLeftIcon />
 						</Button>
-						<UnitSelect value={to} onChange={setTo} label="Unité d'arrivée" />
+						<UnitSelect value={to} onChange={setTo} label={t('converter.to')} />
 					</div>
 
 					{crossing && (
 						<CatalogSelect
-							options={INGREDIENT_OPTIONS}
+							options={INGREDIENT_DENSITIES.map(({ id }, index) => ({
+								value: String(index),
+								label: t(`converter.ingredients.${id}`),
+							}))}
 							value={String(ingredientIndex)}
-							ariaLabel="Ingrédient"
+							ariaLabel={t('converter.ingredient')}
 							onValueChange={(next) => setIngredientIndex(Number(next))}
 						/>
 					)}
 
 					<div className="rounded-lg bg-muted px-4 py-5 text-center">
 						{result === null ? (
-							<p className="text-sm text-muted-foreground">Entre une valeur</p>
+							<p className="text-sm text-muted-foreground">{t('converter.enter_value')}</p>
 						) : (
 							<p className="text-3xl font-bold font-stretch-80% tabular-nums">
-								{formatResult(result)}{' '}
-								<span className="text-sm text-muted-foreground">{CONVERSION_UNITS[to].label}</span>
+								{formatResult(result, locale)}{' '}
+								<span className="text-sm text-muted-foreground">{t(`converter.units.${to}`)}</span>
 							</p>
 						)}
 					</div>

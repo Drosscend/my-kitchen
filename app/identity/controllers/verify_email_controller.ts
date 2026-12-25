@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { identityErrorMessages } from '#app/identity/error_messages';
+import { refusalText } from '#app/shared/refusals';
 import { VerifyEmail } from '#identity/actions/verify_email';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -7,11 +7,11 @@ import type { HttpContext } from '@adonisjs/core/http';
 export default class VerifyEmailController {
 	constructor(private readonly verifyEmail: VerifyEmail) {}
 
-	async execute({ params, response, session, auth }: HttpContext) {
+	async execute({ params, response, session, auth, i18n }: HttpContext) {
 		const result = await this.verifyEmail.execute({ token: params.token });
 
 		if (!result.ok) {
-			session.flash('error', identityErrorMessages[result.error.type]);
+			session.flash('error', refusalText(i18n, result.error));
 
 			if (!auth.user) {
 				return response.redirect().toRoute('session.create');
@@ -20,7 +20,7 @@ export default class VerifyEmailController {
 			return response.redirect().toRoute(auth.user.isEmailVerified ? 'account.show' : 'verification.notice');
 		}
 
-		session.flash('success', 'Adresse e-mail confirmée');
+		session.flash('success', i18n.t('notices.email_confirmed'));
 		session.flash('event', { name: 'email-verify' });
 
 		if (!auth.user) {

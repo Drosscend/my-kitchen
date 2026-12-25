@@ -29,14 +29,14 @@ const recipeDocument = vine.object({
 });
 
 const recipeHints = {
-	'recipe.baseServings': { description: 'Portions de base, 4 par défaut' },
-	'recipe.ingredients.id': { description: 'Clé courte mentionnée dans les étapes comme {id}' },
-	'recipe.ingredients.amount': { description: 'Quantité pour baseServings portions' },
-	'recipe.steps.timerSeconds': { description: 'Durée du chrono de l’étape, en secondes' },
+	'recipe.baseServings': { description: 'Base servings, 4 by default' },
+	'recipe.ingredients.id': { description: 'Short key the steps mention as {id}' },
+	'recipe.ingredients.amount': { description: 'Quantity for baseServings servings' },
+	'recipe.steps.timerSeconds': { description: 'Length of the timer of the step, in seconds' },
 	'recipe.steps.content': {
-		description: 'Texte de l’étape, avec {id} pour un ingrédient et {timer} pour son chrono',
+		description: 'Text of the step, with {id} for an ingredient and {timer} for its timer',
 	},
-	'recipe.notes': { description: 'Notes libres, **gras** autorisé' },
+	'recipe.notes': { description: 'Free notes, **bold** allowed' },
 };
 
 const addRecipeInput = vine.create({ householdId: vine.string(), recipe: recipeDocument });
@@ -111,9 +111,9 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'list_recipes',
 		{
-			title: 'Lister les recettes',
+			title: toolbox.i18n.t('tools.list_recipes'),
 			description:
-				'Liste les recettes de la bibliothèque du foyer : id, titre, description, nombre d’ingrédients et d’étapes. Leur contenu se lit avec get_recipe.',
+				'Lists the recipes in the library of the household: id, title, description, number of ingredients and steps. Their content is read with get_recipe.',
 			inputSchema: operationInput(vine.create({ householdId: vine.string() })),
 			outputSchema: toolSchema(
 				vine.create({
@@ -154,9 +154,9 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'get_recipe',
 		{
-			title: 'Lire une recette',
+			title: toolbox.i18n.t('tools.get_recipe'),
 			description:
-				'Renvoie une recette complète : portions de base, ingrédients, étapes, chronos et notes. Son id vient de list_recipes.',
+				'Returns a whole recipe: base servings, ingredients, steps, timers and notes. Its id comes from list_recipes.',
 			inputSchema: operationInput(vine.create({ householdId: vine.string(), id: vine.string() })),
 			outputSchema: toolSchema(vine.create({ recipe: recipeOutput })),
 			annotations: { readOnlyHint: true, openWorldHint: false },
@@ -173,9 +173,9 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'add_recipe',
 		{
-			title: 'Ajouter une recette',
+			title: toolbox.i18n.t('tools.add_recipe'),
 			description:
-				'Ajoute une recette à la bibliothèque du foyer. Il lui faut au moins un ingrédient ou une étape. Chaque id est unique parmi les ingrédients, et parmi les étapes. Une recette du même titre n’est pas remplacée : pour la changer, utiliser update_recipe.',
+				'Adds a recipe to the library of the household. It needs at least one ingredient or one step. Each id is unique among the ingredients, and among the steps. A recipe with the same title is not replaced: to change it, use update_recipe.',
 			inputSchema: operationInput(addRecipeInput, recipeHints),
 			outputSchema: toolSchema(vine.create({ recipe: recipeOutput })),
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
@@ -197,9 +197,9 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'update_recipe',
 		{
-			title: 'Remplacer une recette',
+			title: toolbox.i18n.t('tools.update_recipe'),
 			description:
-				'Remplace entièrement une recette existante par le document fourni. Un champ facultatif absent est effacé, et baseServings revient à 4. Pour un changement partiel, lire la recette avec get_recipe et renvoyer le document complet. L’ancienne version n’est pas conservée.',
+				'Replaces a whole existing recipe with the given document. An optional field left out is cleared, and baseServings goes back to 4. For a partial change, read the recipe with get_recipe and send the whole document back. The former version is not kept.',
 			inputSchema: operationInput(updateRecipeInput, recipeHints),
 			outputSchema: toolSchema(vine.create({ recipe: recipeOutput })),
 			annotations: {
@@ -227,9 +227,9 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'delete_recipe',
 		{
-			title: 'Supprimer une recette',
+			title: toolbox.i18n.t('tools.delete_recipe'),
 			description:
-				'Supprime définitivement une recette de la bibliothèque, pour tous les membres du foyer. Pour la corriger, utiliser update_recipe.',
+				'Deletes a recipe from the library for good, for every member of the household. To correct it, use update_recipe.',
 			inputSchema: operationInput(DeleteRecipe.validator),
 			outputSchema: toolSchema(vine.create({ deleted: vine.boolean({ strict: true }) })),
 			annotations: {

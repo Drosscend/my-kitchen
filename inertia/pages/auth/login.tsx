@@ -6,6 +6,7 @@ import { GoogleSignIn } from '~/components/google_sign_in';
 import { Button } from '~/components/ui/button';
 import { FieldGroup } from '~/components/ui/field';
 import { trackEvent } from '~/lib/track_event';
+import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
@@ -13,20 +14,22 @@ type PageProps = InertiaProps<{
 }>;
 
 export default function Login({ canSignInWithGoogle }: PageProps) {
+	const t = useTranslate();
+
 	return (
 		<>
-			<Head title="Connexion" />
+			<Head title={t('auth.sign_in.title')} />
 			<AuthShell
-				title="Connexion"
+				title={t('auth.sign_in.title')}
 				footer={
 					<>
-						Pas encore de compte ?{' '}
+						{t('auth.sign_in.no_account')}{' '}
 						<Link
 							route="new_account.create"
 							className="font-medium text-primary hover:underline"
 							onClick={() => trackEvent('signup-click', { location: 'login' })}
 						>
-							Créer un compte
+							{t('common.sign_up')}
 						</Link>
 					</>
 				}
@@ -36,7 +39,7 @@ export default function Login({ canSignInWithGoogle }: PageProps) {
 					{({ errors, processing }) => (
 						<FieldGroup>
 							<TextField
-								label="Adresse e-mail"
+								label={t('common.email')}
 								type="email"
 								name="email"
 								autoComplete="username"
@@ -45,7 +48,7 @@ export default function Login({ canSignInWithGoogle }: PageProps) {
 							/>
 
 							<TextField
-								label="Mot de passe"
+								label={t('common.password')}
 								type="password"
 								name="password"
 								autoComplete="current-password"
@@ -54,14 +57,14 @@ export default function Login({ canSignInWithGoogle }: PageProps) {
 							/>
 
 							<Button type="submit" size="lg" disabled={processing} className="w-full">
-								Se connecter
+								{t('common.sign_in')}
 							</Button>
 
 							<Link
 								route="password.forgot"
 								className="text-center text-sm text-muted-foreground hover:text-primary hover:underline"
 							>
-								Mot de passe oublié ?
+								{t('auth.sign_in.forgot')}
 							</Link>
 						</FieldGroup>
 					)}

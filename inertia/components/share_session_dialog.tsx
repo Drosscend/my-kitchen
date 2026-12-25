@@ -1,6 +1,7 @@
 import { QRCodeSVG } from 'qrcode.react';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import { useTranslate } from '~/lib/translate';
 
 interface ShareSessionDialogProps {
 	code: string;
@@ -10,11 +11,13 @@ interface ShareSessionDialogProps {
 }
 
 export function ShareSessionDialog({ code, url, open, onOpenChange }: ShareSessionDialogProps) {
+	const t = useTranslate();
+
 	return (
 		<DialogSheet open={open} onOpenChange={onOpenChange}>
 			<DialogSheetContent className="text-center">
 				<DialogHeader>
-					<DialogTitle className="text-xl font-extrabold">Scanner pour rejoindre</DialogTitle>
+					<DialogTitle className="text-xl font-extrabold">{t('cooking.scan')}</DialogTitle>
 				</DialogHeader>
 				<div className="flex justify-center rounded-lg bg-white p-4">
 					<QRCodeSVG value={url} size={200} level="M" />

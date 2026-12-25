@@ -1,0 +1,65 @@
+{
+	"warnings": {
+		"title": "Délais avant la date",
+		"caption": "Jours avant la date, par catégorie",
+		"perishable": "Se gâte vite",
+		"shelf_stable": "Se garde",
+		"perishable_of": "{category}, se gâte vite, jours avant la date",
+		"shelf_stable_of": "{category}, se garde, jours avant la date",
+		"invalid": "Un délai est un nombre entier de jours, entre 0 et 365.",
+		"reset": "Remettre par défaut",
+		"customized": "{count, plural, one {Personnalisés pour # catégorie} other {Personnalisés pour # catégories}}",
+		"default": "{count, plural, one {Par défaut pour # catégorie} other {Par défaut pour les # catégories}}"
+	},
+	"members": {
+		"you": "(toi)",
+		"manages": "Gère le foyer",
+		"remove_title": "Retirer {name} du foyer ?",
+		"remove_description": "{name} n’aura plus accès au garde-manger, à la liste de courses ni aux recettes de {household}. Ce que {name} y a ajouté reste au foyer.",
+		"remove": "Retirer {name}",
+		"invited_until": "Invitation jusqu’au {day}",
+		"pending": "En attente",
+		"title": "Membres",
+		"cancel_invitation": "Annuler l’invitation {email}",
+		"cancel_link": "Annuler l’invitation par lien",
+		"count": "{count, plural, one {# membre} other {# membres}}"
+	},
+	"invite": {
+		"link": "Lien d’invitation",
+		"copy_now": "Copie ce lien maintenant : il ne sera plus affiché.",
+		"copy_link": "Copier le lien",
+		"share_title": "Rejoins mon foyer sur Mon Garde-Manger",
+		"share": "Partager",
+		"link_open": "Toute personne qui l’ouvre pendant 7 jours peut rejoindre le foyer.",
+		"action": "Inviter quelqu’un",
+		"title": "Inviter dans {household}",
+		"send": "Envoyer l’invitation",
+		"create_link": "Créer un lien à partager",
+		"link_description": "Le lien ouvre {household} à toute personne qui le reçoit, pendant 7 jours."
+	},
+	"menu": {
+		"manage": "Gérer {household}",
+		"current": "Foyer : {household}",
+		"current_invited": "Foyer : {household}, invitation reçue",
+		"invitations": "{count, plural, one {Invitation} other {Invitations}}"
+	},
+	"leave": {
+		"action": "Quitter le foyer",
+		"last_member": "Tu es le dernier membre : le foyer sera supprimé.",
+		"consequence": "Tu n’auras plus accès à son garde-manger, sa liste de courses ni ses recettes.",
+		"title": "Quitter {household} ?",
+		"last_member_confirm": "Tu es le dernier membre : le foyer est supprimé avec son garde-manger, sa liste de courses et ses recettes.",
+		"confirm": "Tu n’auras plus accès à son garde-manger, sa liste de courses ni ses recettes. Ce que tu y as ajouté reste au foyer. Pour revenir, il faudra une nouvelle invitation."
+	},
+	"rename": "Renommer le foyer",
+	"name": "Nom du foyer",
+	"alerts_switch": "Alertes de ce foyer",
+	"nobody": {
+		"title": "Plus personne ne gère ce foyer",
+		"text": "Son créateur a supprimé son compte : personne ne peut inviter ni changer les délais."
+	},
+	"alerts": "Alertes",
+	"for_me": "Pour moi",
+	"mail_and_devices": "E-mail et appareils",
+	"in_account": "Dans Compte"
+}

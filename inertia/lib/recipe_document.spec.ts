@@ -18,20 +18,20 @@ test.group('Ingredient line', () => {
 			{ line: '  sel ', amount: null, unit: null, name: 'Sel' },
 		])
 		.run(({ assert }, { line, amount, unit, name }) => {
-			assert.containsSubset(parseIngredient(line, []), { amount, unit, name });
+			assert.containsSubset(parseIngredient(line, [], 'fr'), { amount, unit, name });
 		});
 
 	test('reads nothing from a line without a name', ({ assert }) => {
-		assert.isNull(parseIngredient('  ', []));
-		assert.isNull(parseIngredient('200', []));
-		assert.isNull(parseIngredient('200 g', []));
-		assert.isNull(parseIngredient('200 g de', []));
-		assert.isNull(parseIngredient('2 gousses', []));
-		assert.isNull(parseIngredient('3 c. à s.', []));
+		assert.isNull(parseIngredient('  ', [], 'fr'));
+		assert.isNull(parseIngredient('200', [], 'fr'));
+		assert.isNull(parseIngredient('200 g', [], 'fr'));
+		assert.isNull(parseIngredient('200 g de', [], 'fr'));
+		assert.isNull(parseIngredient('2 gousses', [], 'fr'));
+		assert.isNull(parseIngredient('3 c. à s.', [], 'fr'));
 	});
 
 	test('gives each ingredient a ref of its own', ({ assert }) => {
-		assert.equal(parseIngredient('3 œufs frais', [])?.ref, 'oeufs-frais');
-		assert.equal(parseIngredient('sel', ['sel', 'sel-2'])?.ref, 'sel-3');
+		assert.equal(parseIngredient('3 œufs frais', [], 'fr')?.ref, 'oeufs-frais');
+		assert.equal(parseIngredient('sel', ['sel', 'sel-2'], 'fr')?.ref, 'sel-3');
 	});
 });

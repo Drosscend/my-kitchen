@@ -4,9 +4,11 @@ import { client } from '~/client';
 import { AuthShell } from '~/components/auth_shell';
 import { TextField } from '~/components/form_field';
 import { GoogleSignIn } from '~/components/google_sign_in';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { FieldGroup } from '~/components/ui/field';
 import { trackEvent } from '~/lib/track_event';
+import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
@@ -14,16 +16,18 @@ type PageProps = InertiaProps<{
 }>;
 
 export default function Signup({ canSignInWithGoogle }: PageProps) {
+	const t = useTranslate();
+
 	return (
 		<>
-			<Head title="Créer un compte" />
+			<Head title={t('common.sign_up')} />
 			<AuthShell
-				title="Créer un compte"
+				title={t('common.sign_up')}
 				footer={
 					<>
-						Déjà un compte ?{' '}
+						{t('auth.sign_up.has_account')}{' '}
 						<Link route="session.create" className="font-medium text-primary hover:underline">
-							Se connecter
+							{t('common.sign_in')}
 						</Link>
 					</>
 				}
@@ -33,7 +37,7 @@ export default function Signup({ canSignInWithGoogle }: PageProps) {
 					{({ errors, processing }) => (
 						<FieldGroup>
 							<TextField
-								label="Prénom"
+								label={t('common.first_name')}
 								type="text"
 								name="name"
 								autoComplete="given-name"
@@ -42,7 +46,7 @@ export default function Signup({ canSignInWithGoogle }: PageProps) {
 							/>
 
 							<TextField
-								label="Adresse e-mail"
+								label={t('common.email')}
 								type="email"
 								name="email"
 								autoComplete="email"
@@ -51,7 +55,7 @@ export default function Signup({ canSignInWithGoogle }: PageProps) {
 							/>
 
 							<TextField
-								label="Mot de passe, 8 caractères ou plus"
+								label={t('auth.password_rule')}
 								type="password"
 								name="password"
 								autoComplete="new-password"
@@ -60,7 +64,7 @@ export default function Signup({ canSignInWithGoogle }: PageProps) {
 							/>
 
 							<TextField
-								label="Confirmer le mot de passe"
+								label={t('auth.confirm_password')}
 								type="password"
 								name="passwordConfirmation"
 								autoComplete="new-password"
@@ -69,19 +73,28 @@ export default function Signup({ canSignInWithGoogle }: PageProps) {
 							/>
 
 							<Button type="submit" size="lg" disabled={processing} className="w-full">
-								Créer mon compte
+								{t('auth.sign_up.submit')}
 							</Button>
 
 							<p className="text-center text-xs text-muted-foreground">
-								En créant un compte, tu acceptes les{' '}
-								<Link href={`${client.urlFor('legal.show')}#conditions`} className="underline hover:text-primary">
-									conditions d'utilisation
-								</Link>{' '}
-								et la{' '}
-								<Link href={`${client.urlFor('legal.show')}#confidentialite`} className="underline hover:text-primary">
-									politique de confidentialité
-								</Link>
-								.
+								<RichText
+									id="auth.sign_up.agreement"
+									values={{
+										terms: (chunks) => (
+											<Link href={`${client.urlFor('legal.show')}#conditions`} className="underline hover:text-primary">
+												{chunks}
+											</Link>
+										),
+										privacy: (chunks) => (
+											<Link
+												href={`${client.urlFor('legal.show')}#confidentialite`}
+												className="underline hover:text-primary"
+											>
+												{chunks}
+											</Link>
+										),
+									}}
+								/>
 							</p>
 						</FieldGroup>
 					)}

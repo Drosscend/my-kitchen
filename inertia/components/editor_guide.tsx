@@ -1,11 +1,15 @@
 import { AtSignIcon, BoldIcon, ChevronDownIcon, InfoIcon, PlusIcon, TimerIcon } from 'lucide-react';
+import { RichText } from '~/components/rich_text';
+import { useTranslate } from '~/lib/translate';
 
 export function EditorGuide({ open }: { open: boolean }) {
+	const t = useTranslate();
+
 	return (
 		<details open={open} className="group mb-8 rounded-xl border border-mustard/60 bg-mustard/15 px-5 py-3 sm:mb-10">
 			<summary className="flex cursor-pointer list-none items-center gap-2 font-semibold [&::-webkit-details-marker]:hidden">
 				<InfoIcon aria-hidden className="size-4 text-primary" />
-				Comment ça marche
+				{t('recipe_editor.guide.title')}
 				<ChevronDownIcon
 					aria-hidden
 					className="ml-auto size-4 text-muted-foreground transition-transform group-open:rotate-180"
@@ -15,24 +19,26 @@ export function EditorGuide({ open }: { open: boolean }) {
 				<li className="flex gap-2.5">
 					<PlusIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
 					<span>
-						Écris « 200 g farine » dans le champ des ingrédients puis Entrée : quantité, unité et nom sont reconnus.
-						Touche un ingrédient pour le modifier.
+						<RichText id="recipe_editor.guide.ingredients" />
 					</span>
 				</li>
 				<li className="flex gap-2.5">
 					<AtSignIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
 					<span>
-						Dans une étape, touche une pastille d’ingrédient pour le citer, ou tape @ sur ordinateur. Sa quantité
-						s’affiche et suit tes changements.
+						<RichText id="recipe_editor.guide.mentions" />
 					</span>
 				</li>
 				<li className="flex gap-2.5">
 					<TimerIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
-					<span>Minuteur ajoute un compte à rebours à l’étape, à lancer pendant la cuisine.</span>
+					<span>
+						<RichText id="recipe_editor.guide.timer" />
+					</span>
 				</li>
 				<li className="flex gap-2.5">
 					<BoldIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
-					<span>Dans les notes, le bouton B ou **texte** met en gras.</span>
+					<span>
+						<RichText id="recipe_editor.guide.notes" />
+					</span>
 				</li>
 			</ul>
 		</details>

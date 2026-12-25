@@ -2,8 +2,10 @@ import { Form, Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { type Data } from '@generated/data';
 import { AuthShell } from '~/components/auth_shell';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { useDateFormat } from '~/lib/dates';
+import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
@@ -13,19 +15,17 @@ type PageProps = InertiaProps<{
 }>;
 
 export default function ShowInvitation({ token, status, invitation }: PageProps) {
+	const t = useTranslate();
 	const date = useDateFormat();
 
 	if (!invitation) {
 		return (
 			<>
-				<Head title="Invitation expirée" />
-				<AuthShell title="Invitation expirée">
-					<p className="text-sm">
-						Ce lien d'invitation n'est plus valable : il a expiré ou a été annulé. Demande un nouveau lien à la personne
-						qui t'a invité.
-					</p>
+				<Head title={t('invitations.expired.title')} />
+				<AuthShell title={t('invitations.expired.title')}>
+					<p className="text-sm">{t('invitations.expired.text')}</p>
 					<Button size="lg" className="mt-6 w-full" render={<Link route="home" />}>
-						Retour à l'accueil
+						{t('common.back_home')}
 					</Button>
 				</AuthShell>
 			</>
@@ -34,47 +34,44 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 
 	return (
 		<>
-			<Head title={`Rejoindre ${invitation.householdName}`} />
+			<Head title={t('invitations.join_household', { household: invitation.householdName })} />
 			<AuthShell
-				title={`Rejoindre ${invitation.householdName}`}
-				footer={`Invitation valable jusqu'au ${date.longDay(invitation.expiresAt)}`}
+				title={t('invitations.join_household', { household: invitation.householdName })}
+				footer={t('invitations.valid_until', { day: date.longDay(invitation.expiresAt) })}
 			>
 				<p className="text-sm">
-					{invitation.inviterName} t'invite à partager le garde-manger, la liste de courses et les recettes de ce foyer.
-					Tu gardes ton propre foyer : rien de ce qu'il contient n'est mélangé.
+					<RichText id="invitations.text" values={{ inviter: invitation.inviterName }} />
 				</p>
 
 				<div className="mt-6 flex flex-col gap-3">
 					{status === 'guest' && (
 						<>
 							<Button size="lg" render={<Link route="new_account.create" />}>
-								Créer un compte
+								{t('common.sign_up')}
 							</Button>
 							<Button variant="outline" size="lg" render={<Link route="session.create" />}>
-								J'ai déjà un compte
+								{t('signup.sign_in')}
 							</Button>
 						</>
 					)}
 
 					{status === 'unverified' && (
 						<>
-							<p className="text-sm text-muted-foreground">
-								Confirme d'abord ton adresse e-mail avec le lien reçu à l'inscription, puis reviens ici.
-							</p>
+							<p className="text-sm text-muted-foreground">{t('invitations.verify')}</p>
 							<Button size="lg" render={<Link route="verification.notice" />}>
-								Confirmer mon adresse
+								{t('invitations.verify_action')}
 							</Button>
 						</>
 					)}
 
 					{status === 'member' && (
 						<>
-							<p className="text-sm text-muted-foreground">Tu fais déjà partie de ce foyer.</p>
+							<p className="text-sm text-muted-foreground">{t('invitations.already_member')}</p>
 							<Button
 								size="lg"
 								render={<Link route="inventory.index" routeParams={{ household: invitation.householdId }} />}
 							>
-								Ouvrir le foyer
+								{t('invitations.open')}
 							</Button>
 						</>
 					)}
@@ -84,12 +81,12 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 							<Form route="invitations.accept" routeParams={{ token }}>
 								{({ processing }) => (
 									<Button type="submit" size="lg" disabled={processing} className="w-full">
-										Rejoindre le foyer
+										{t('invitations.join')}
 									</Button>
 								)}
 							</Form>
 							<Button variant="outline" size="lg" render={<Link route="home" />}>
-								Plus tard
+								{t('welcome.later')}
 							</Button>
 						</>
 					)}

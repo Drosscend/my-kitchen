@@ -6,28 +6,31 @@ import { Button } from '~/components/ui/button';
 import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { dateIn } from '~/lib/expiry';
+import { useTranslate } from '~/lib/translate';
 
-function durations(state: string, today: string) {
+type Duration = [unit: 'days' | 'weeks' | 'months' | 'years', count: number];
+
+function durationsOf(state: string): Duration[] {
 	if (state === 'frozen') {
 		return [
-			{ label: '1 mois', value: dateIn({ months: 1 }, today) },
-			{ label: '3 mois', value: dateIn({ months: 3 }, today) },
-			{ label: '6 mois', value: dateIn({ months: 6 }, today) },
+			['months', 1],
+			['months', 3],
+			['months', 6],
 		];
 	}
 
 	if (state === 'dry') {
 		return [
-			{ label: '6 mois', value: dateIn({ months: 6 }, today) },
-			{ label: '1 an', value: dateIn({ years: 1 }, today) },
-			{ label: '2 ans', value: dateIn({ years: 2 }, today) },
+			['months', 6],
+			['years', 1],
+			['years', 2],
 		];
 	}
 
 	return [
-		{ label: '3 jours', value: dateIn({ days: 3 }, today) },
-		{ label: '1 semaine', value: dateIn({ weeks: 1 }, today) },
-		{ label: '2 semaines', value: dateIn({ weeks: 2 }, today) },
+		['days', 3],
+		['weeks', 1],
+		['weeks', 2],
 	];
 }
 
@@ -54,11 +57,16 @@ interface ExpiryChoiceProps {
 }
 
 export function ExpiryChoice({ label, state, error, expiresOn, onChange }: ExpiryChoiceProps) {
+	const t = useTranslate();
 	const [picking, setPicking] = useState(false);
 	const dateInput = useRef<HTMLInputElement>(null);
 	const errorId = useId();
 	const { today } = usePage().props;
-	const options = durations(state, today);
+
+	const options = durationsOf(state).map(([unit, count]) => ({
+		label: t(`expiry.durations.${unit}`, { count }),
+		value: dateIn({ [unit]: count }, today),
+	}));
 
 	function choose(value: string | null) {
 		setPicking(false);
@@ -82,17 +90,17 @@ export function ExpiryChoice({ label, state, error, expiresOn, onChange }: Expir
 			<div className="grid grid-cols-2 gap-2">
 				<Chip aria-pressed={Boolean(expiresOn) && options.every(({ value }) => value !== expiresOn)} onClick={pickDate}>
 					<CalendarIcon data-icon="inline-start" />
-					Choisir une date
+					{t('expiry.choose_date')}
 				</Chip>
 				<Chip aria-pressed={expiresOn === null} onClick={() => choose(null)}>
-					Sans date
+					{t('expiry.no_date')}
 				</Chip>
 			</div>
 			{picking && (
 				<Input
 					ref={dateInput}
 					type="date"
-					aria-label="Date exacte"
+					aria-label={t('expiry.exact_date')}
 					defaultValue={expiresOn ?? ''}
 					onChange={(event) => {
 						// A year typed on a keyboard goes through 0002, 0020 and 0202.

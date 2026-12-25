@@ -1,9 +1,11 @@
 import { ExternalLinkIcon } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { CopyButton } from '~/components/copy_button';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { trackEvent } from '~/lib/track_event';
+import { useTranslate } from '~/lib/translate';
 
 function Label({ children }: { children: ReactNode }) {
 	return (
@@ -22,6 +24,7 @@ function Steps({ children }: { children: ReactNode }) {
 }
 
 export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?: boolean }) {
+	const t = useTranslate();
 	const [assistant, setAssistant] = useState<'claude' | 'chatgpt'>('claude');
 
 	const claudeLink = `https://claude.ai/customize/connectors?${new URLSearchParams({
@@ -38,7 +41,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 			<div className="flex flex-col gap-5">
 				<ToggleGroup
 					variant="outline"
-					aria-label="Assistant"
+					aria-label={t('connector.assistant')}
 					value={[assistant]}
 					onValueChange={(pressed) => {
 						if (pressed[0] === 'claude' || pressed[0] === 'chatgpt') {
@@ -61,7 +64,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 				</ToggleGroup>
 
 				<div className="flex flex-col gap-2">
-					<p className="text-sm font-medium">Adresse du serveur</p>
+					<p className="text-sm font-medium">{t('connector.address')}</p>
 					<div className="flex items-center gap-2">
 						<code className="min-w-0 flex-1 truncate rounded-md bg-card px-3 py-2.5 font-mono text-sm shadow-[inset_0_0_0_1px_var(--color-input)]">
 							{mcpUrl}
@@ -69,11 +72,11 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 						<CopyButton
 							text={() => mcpUrl}
 							onCopy={() => trackEvent('connector-copy', { assistant })}
-							label="Copier l'adresse"
+							label={t('connector.copy_address')}
 							size="lg"
 							className="bg-card"
 						>
-							Copier
+							{t('connector.copy')}
 						</CopyButton>
 					</div>
 				</div>
@@ -85,7 +88,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 						render={<a href={claudeLink} target="_blank" rel="noreferrer" />}
 						onClick={() => trackEvent('connector-open', { assistant })}
 					>
-						Ajouter à Claude <ExternalLinkIcon data-icon="inline-end" />
+						{t('connector.add_to_claude')} <ExternalLinkIcon data-icon="inline-end" />
 					</Button>
 				) : (
 					<Button
@@ -94,7 +97,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 						render={<a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer" />}
 						onClick={() => trackEvent('connector-open', { assistant })}
 					>
-						Ouvrir les plugins ChatGPT <ExternalLinkIcon data-icon="inline-end" />
+						{t('connector.open_chatgpt')} <ExternalLinkIcon data-icon="inline-end" />
 					</Button>
 				)}
 			</div>
@@ -107,53 +110,43 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 					<>
 						<Steps>
 							<li>
-								« Ajouter à Claude » ouvre <Label>Add custom connector</Label> dans les <Label>Plugins</Label> de
-								Claude, avec le nom et l'adresse déjà remplis.
+								<RichText id="connector.claude.open" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 							<li>
-								Vérifie-les et clique sur <Label>Continue</Label>.
+								<RichText id="connector.claude.check" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 							<li>
-								Garde les options proposées et valide avec <Label>Continue</Label>.
+								<RichText id="connector.claude.options" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 							<li>
-								Clique sur <Label>Connect</Label> : Mon Garde-Manger s'ouvre. Connecte-toi et choisis{' '}
-								<Label>Autoriser</Label>.
+								<RichText id="connector.claude.connect" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 							<li>
-								Dans une conversation, active Mon Garde-Manger depuis le menu <Label>+</Label>, et pose ta question.
+								<RichText id="connector.claude.use" values={{ icon: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 						</Steps>
-						<p className="mt-6 border-t pt-4 text-sm text-muted-foreground">
-							L'offre gratuite de Claude accepte un connecteur personnalisé.
-						</p>
+						<p className="mt-6 border-t pt-4 text-sm text-muted-foreground">{t('connector.claude.free')}</p>
 					</>
 				) : (
 					<>
 						<Steps>
 							<li>
-								Sur la page des plugins, clique en haut sur <Label>Add</Label> puis <Label>Add custom MCP server</Label>
-								.
+								<RichText id="connector.chatgpt.open" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 							<li>
-								Nomme-le « Mon Garde-Manger » et colle l'adresse dans <Label>Server URL</Label>, sous{' '}
-								<Label>Connection</Label>.
+								<RichText id="connector.chatgpt.name" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 							<li>
-								Laisse <Label>OAuth</Label>, coche <Label>I understand and want to continue</Label> puis{' '}
-								<Label>Create as a plugin</Label>.
+								<RichText id="connector.chatgpt.auth" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 							<li>
-								Clique sur <Label>Connect Mon Garde-Manger</Label> : Mon Garde-Manger s'ouvre. Connecte-toi et choisis{' '}
-								<Label>Autoriser</Label>.
+								<RichText id="connector.chatgpt.connect" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 							<li>
-								Dans une nouvelle conversation, tape <Label>@</Label> et choisis Mon Garde-Manger.
+								<RichText id="connector.chatgpt.use" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
 						</Steps>
-						<p className="mt-6 border-t pt-4 text-sm text-muted-foreground">
-							L'offre gratuite de ChatGPT accepte un serveur MCP personnalisé.
-						</p>
+						<p className="mt-6 border-t pt-4 text-sm text-muted-foreground">{t('connector.chatgpt.free')}</p>
 					</>
 				)}
 			</div>

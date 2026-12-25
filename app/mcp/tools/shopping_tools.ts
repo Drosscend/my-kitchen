@@ -16,13 +16,13 @@ const itemOutput = vine.object({
 	ingredientId: vine
 		.string()
 		.nullable()
-		.meta({ description: "L'ingrédient du garde-manger à racheter, null s'il n'y est pas encore" }),
+		.meta({ description: 'The ingredient of the pantry to buy again, null if it is not in there yet' }),
 	name: vine.string(),
 	quantity: vine.number(),
 	unit: vine.enum(INGREDIENT_UNIT_VALUES),
 	category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 	state: vine.enum(INGREDIENT_STATE_VALUES).meta(stateHint),
-	isInBasket: vine.boolean({ strict: true }).meta({ description: 'Déjà pris en magasin, pas encore rangé' }),
+	isInBasket: vine.boolean({ strict: true }).meta({ description: 'Already picked in the shop, not stored yet' }),
 });
 
 function toItemOutput(item: ShoppingItem | ShoppingItemView) {
@@ -52,9 +52,9 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'list_shopping_items',
 		{
-			title: 'Lister les courses',
+			title: toolbox.i18n.t('tools.list_shopping_items'),
 			description:
-				"Liste les articles de la liste de courses, rayon par rayon, ceux déjà dans le panier compris. Un ingrédient qui s'épuise ou passe sous son seuil y entre tout seul.",
+				'Lists the items of the shopping list, aisle by aisle, including those already in the basket. An ingredient that runs out or falls below its threshold joins it on its own.',
 			inputSchema: operationInput(vine.create({ householdId: vine.string() })),
 			outputSchema: toolSchema(
 				vine.create({ items: vine.array(vine.object({ ...itemOutput.getProperties(), aisle: vine.string() })) }),
@@ -82,11 +82,11 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'add_shopping_items',
 		{
-			title: 'Ajouter aux courses',
-			description: `Ajoute des articles à la liste de courses. Un nom connu du garde-manger prend son unité et sa catégorie ; sans amount, ou si son unité ne se convertit pas, il prend la quantité habituelle, celle du dernier achat si elle est connue. Un article déjà dans la liste n'est pas ajouté en double : il garde sa quantité et ressort du panier s'il y était. Pour une recette, comparer d'abord avec list_ingredients et n'ajouter que ce qui manque. Catégories : ${toolbox.categoryHelp}.`,
+			title: toolbox.i18n.t('tools.add_shopping_items'),
+			description: `Adds items to the shopping list. A name the pantry knows takes its unit and its category; without amount, or if its unit does not convert, it takes the usual quantity, the one bought last when it is known. An item already on the list is not added twice: it keeps its quantity and leaves the basket if it was in it. For a recipe, first compare with list_ingredients and add only what is missing. Categories: ${toolbox.categoryHelp}.`,
 			inputSchema: operationInput(AddShoppingItems.validator, {
 				'items': { minItems: 1 },
-				'items.amount': { description: 'Quantité à acheter, pas celle de la recette quand elle est plus petite' },
+				'items.amount': { description: 'Quantity to buy, not the one of the recipe when that is smaller' },
 				'items.amount.quantity': { exclusiveMinimum: 0 },
 				'items.state': stateHint,
 			}),
@@ -110,9 +110,9 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'update_shopping_item',
 		{
-			title: 'Modifier un article des courses',
+			title: toolbox.i18n.t('tools.update_shopping_item'),
 			description:
-				"Change la quantité, l'unité, la catégorie ou l'état d'un article, ou le met dans le panier et l'en retire. L'unité, la catégorie et l'état d'un article lié à un ingrédient (ingredientId) viennent du garde-manger et ne changent pas ici : une quantité donnée dans une autre unité est convertie, ou refusée si l'unité ne se convertit pas.",
+				'Changes the quantity, unit, category or state of an item, or puts it in the basket and takes it out. The unit, category and state of an item tied to an ingredient (ingredientId) come from the pantry and do not change here: a quantity given in another unit is converted, or refused if the unit does not convert.',
 			inputSchema: operationInput(
 				vine.create({
 					...UpdateShoppingItem.validator.schema.getProperties(),
@@ -140,9 +140,8 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'remove_shopping_items',
 		{
-			title: 'Retirer des courses',
-			description:
-				"Retire des articles de la liste sans les ranger. Pour ce qui vient d'être acheté, utiliser store_purchases.",
+			title: toolbox.i18n.t('tools.remove_shopping_items'),
+			description: 'Takes items off the list without storing them. For what was just bought, use store_purchases.',
 			inputSchema: operationInput(RemoveShoppingItems.validator),
 			outputSchema: toolSchema(vine.create({ removed: vine.boolean({ strict: true }) })),
 			annotations: {
@@ -164,12 +163,12 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'store_purchases',
 		{
-			title: 'Ranger les achats',
+			title: toolbox.i18n.t('tools.store_purchases'),
 			description:
-				"Range des articles achetés dans le garde-manger et les retire de la liste, en une fois. quantity et unit remplacent ceux de la liste si l'achat diffère. Un produit frais exige expiresOn : demander la date, ou passer null s'il n'en a pas.",
+				'Stores the items bought in the pantry and takes them off the list, at once. quantity and unit replace those of the list if the purchase differs. A fresh product requires expiresOn: ask for the date, or pass null if it has none.',
 			inputSchema: operationInput(vine.create(StorePurchases.validator.schema.omit(['discarded'])), {
 				'purchases': { minItems: 1 },
-				'purchases.id': { description: "L'id de l'article dans la liste de courses" },
+				'purchases.id': { description: 'The id of the item in the shopping list' },
 				'purchases.quantity': { exclusiveMinimum: 0 },
 				'purchases.expiresOn': expiresOnHint,
 				'purchases.expiryKind': expiryKindHint,

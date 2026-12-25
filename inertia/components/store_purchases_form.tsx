@@ -2,7 +2,6 @@ import { Form } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
 import { useId, useState } from 'react';
 import { daysUntil } from '#core/dates';
-import { plural } from '#core/text';
 import { CatalogSelect } from '~/components/catalog_select';
 import { CheckRow } from '~/components/check_row';
 import { ExpiryChoice } from '~/components/expiry_choice';
@@ -15,6 +14,7 @@ import { defaultState, type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useQuantityFormat } from '~/lib/quantities';
 import { type ShoppingItem } from '~/lib/shopping_types';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 interface Purchase {
@@ -52,6 +52,7 @@ function PurchaseRow({
 	onChange,
 	onToggle,
 }: PurchaseRowProps) {
+	const t = useTranslate();
 	const { item, kept, quantity, unit, category, expiresOn } = purchase;
 	const { today } = usePage().props;
 	const options = useCatalogOptions(catalog);
@@ -72,13 +73,13 @@ function PurchaseRow({
 						<Button
 							variant="ghost"
 							aria-expanded={open}
-							aria-label={`Péremption : ${item.name}`}
+							aria-label={t('shopping.store.expiry_of', { name: item.name })}
 							onClick={onToggle}
 							className="px-1.5 font-normal"
 						>
 							{undated ? (
 								<span className="rounded-sm border-[1.5px] border-dashed border-warning px-1.75 py-0.5 text-xs font-bold text-warning-foreground font-stretch-75%">
-									À dater
+									{t('shopping.store.to_date')}
 								</span>
 							) : (
 								<ExpiryStamp
@@ -92,7 +93,7 @@ function PurchaseRow({
 							variant="secondary"
 							size="sm"
 							aria-expanded={isEditing || Boolean(quantityError)}
-							aria-label={`Modifier ${item.name}`}
+							aria-label={t('common.edit_name', { name: item.name })}
 							onClick={() => setEditing(!isEditing)}
 							className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
 						>
@@ -108,7 +109,7 @@ function PurchaseRow({
 						inputMode="decimal"
 						min={0}
 						step="any"
-						aria-label="Quantité"
+						aria-label={t('common.quantity')}
 						aria-invalid={Boolean(quantityError)}
 						aria-describedby={quantityError && quantityErrorId}
 						value={quantity}
@@ -118,13 +119,13 @@ function PurchaseRow({
 					{item.ingredientId === null && (
 						<>
 							<CatalogSelect
-								ariaLabel="Unité"
+								ariaLabel={t('common.unit')}
 								options={options.units}
 								value={unit}
 								onValueChange={(value) => onChange({ unit: value })}
 							/>
 							<CatalogSelect
-								ariaLabel="Catégorie"
+								ariaLabel={t('common.category')}
 								options={options.categories}
 								value={category}
 								icon={categoryIcon}
@@ -137,7 +138,7 @@ function PurchaseRow({
 			{quantityError && <FieldError id={quantityErrorId}>{quantityError}</FieldError>}
 			{open && (
 				<ExpiryChoice
-					label={`Péremption : ${item.name}`}
+					label={t('shopping.store.expiry_of', { name: item.name })}
 					state={state}
 					error={dateError}
 					expiresOn={expiresOn}
@@ -155,6 +156,7 @@ interface StorePurchasesFormProps {
 }
 
 export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFormProps) {
+	const t = useTranslate();
 	const household = useHousehold();
 
 	const [purchases, setPurchases] = useState<Purchase[]>(() =>
@@ -240,7 +242,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 								open={purchase.kept && openId === purchase.item.id}
 								dateError={
 									submitted && openId === purchase.item.id && isUndated(purchase)
-										? 'Choisis une date, ou « Sans date »'
+										? t('expiry.missing')
 										: errors[`purchases.${kept.indexOf(purchase)}.expiresOn`]
 								}
 								quantityError={errors[`purchases.${kept.indexOf(purchase)}.quantity`]}
@@ -251,7 +253,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 						))}
 					</ul>
 					<Button type="submit" disabled={processing} className="h-11 text-[15px]">
-						{kept.length > 0 ? `Ranger ${plural(kept.length, 'produit')}` : 'Retirer de la liste'}
+						{kept.length > 0 ? t('shopping.store.count', { count: kept.length }) : t('shopping.store.discard')}
 					</Button>
 				</>
 			)}

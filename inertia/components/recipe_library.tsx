@@ -1,7 +1,6 @@
 import { Link } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
 import { BookOpenIcon, CarrotIcon, PlusIcon, SearchIcon, SearchXIcon, TimerIcon, UsersIcon } from 'lucide-react';
-import { plural } from '#core/text';
 import { CatalogSelect } from '~/components/catalog_select';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
@@ -9,15 +8,11 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/in
 import { formatDuration, formatSince } from '~/lib/recipe_format';
 import { type RecipeSummary } from '~/lib/recipe_types';
 import { type Swatch } from '~/lib/swatch';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type RecipeSort, useRecipeFilter } from '~/lib/use_recipe_filter';
 
-const SORT_OPTIONS: { value: RecipeSort; label: string }[] = [
-	{ value: 'createdAt', label: 'Plus récentes' },
-	{ value: 'updatedAt', label: 'Modifiées récemment' },
-	{ value: 'title', label: 'De A à Z' },
-	{ value: 'duration', label: 'Plus rapides' },
-];
+const SORTS: RecipeSort[] = ['createdAt', 'updatedAt', 'title', 'duration'];
 
 const MAGNETS: Swatch[] = ['tomato', 'sage', 'cornflower', 'mustard', 'cinnamon'];
 
@@ -33,6 +28,7 @@ function magnetFor(id: string) {
 
 function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch }) {
 	const household = useHousehold();
+	const t = useTranslate();
 	const { locale } = usePage().props;
 
 	return (
@@ -61,22 +57,23 @@ function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch 
 					)}
 					<span className="flex items-center gap-1.5">
 						<UsersIcon aria-hidden className="size-4 text-primary" />
-						{plural(recipe.baseServings, 'portion')}
+						{t('recipes.serving_count', { count: recipe.baseServings })}
 					</span>
 					{recipe.ingredientNames.length > 0 && (
 						<span className="flex items-center gap-1.5">
 							<CarrotIcon aria-hidden className="size-4 text-primary" />
-							{plural(recipe.ingredientNames.length, 'ingrédient')}
+							{t('inventory.count', { count: recipe.ingredientNames.length })}
 						</span>
 					)}
 				</p>
-				<p className="text-muted-foreground">Ajoutée {formatSince(recipe.createdAt, locale)}</p>
+				<p className="text-muted-foreground">{t('recipes.added', { since: formatSince(recipe.createdAt, locale) })}</p>
 			</div>
 		</li>
 	);
 }
 
 export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
+	const t = useTranslate();
 	const household = useHousehold();
 	const { search, setSearch, sort, setSort, filtered } = useRecipeFilter(recipes);
 
@@ -87,12 +84,12 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 					<EmptyMedia variant="icon">
 						<BookOpenIcon />
 					</EmptyMedia>
-					<EmptyTitle>Aucune recette</EmptyTitle>
+					<EmptyTitle>{t('recipes.empty')}</EmptyTitle>
 				</EmptyHeader>
 				<EmptyContent>
 					<Button render={<Link route="recipes.create" routeParams={{ household: household.id }} />}>
 						<PlusIcon data-icon="inline-start" />
-						Créer une recette
+						{t('recipes.create')}
 					</Button>
 				</EmptyContent>
 			</Empty>
@@ -108,16 +105,16 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 					</InputGroupAddon>
 					<InputGroupInput
 						type="search"
-						aria-label="Rechercher une recette ou un ingrédient"
-						placeholder="Rechercher"
+						aria-label={t('recipes.search')}
+						placeholder={t('recipes.search_placeholder')}
 						value={search}
 						onChange={(event) => setSearch(event.target.value)}
 					/>
 				</InputGroup>
 				<CatalogSelect
-					options={SORT_OPTIONS}
+					options={SORTS.map((value) => ({ value, label: t(`recipes.sort.${value}`) }))}
 					value={sort}
-					ariaLabel="Tri"
+					ariaLabel={t('common.sort')}
 					triggerClassName="w-44 shrink-0 bg-card sm:w-full"
 					onValueChange={setSort}
 				/>
@@ -129,7 +126,7 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 						<EmptyMedia variant="icon">
 							<SearchXIcon />
 						</EmptyMedia>
-						<EmptyTitle>Aucune recette ne correspond à la recherche</EmptyTitle>
+						<EmptyTitle>{t('recipes.no_match')}</EmptyTitle>
 					</EmptyHeader>
 				</Empty>
 			) : (

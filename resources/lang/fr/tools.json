@@ -1,0 +1,20 @@
+{
+	"list_ingredients": "Lister le garde-manger",
+	"add_ingredient": "Ajouter un ingrédient",
+	"update_ingredient": "Modifier un ingrédient",
+	"add_ingredient_batch": "Ajouter un lot",
+	"update_ingredient_batch": "Modifier un lot",
+	"consume_ingredients": "Consommer des ingrédients",
+	"remove_ingredient": "Retirer un ingrédient",
+	"list_recipes": "Lister les recettes",
+	"get_recipe": "Lire une recette",
+	"add_recipe": "Ajouter une recette",
+	"update_recipe": "Remplacer une recette",
+	"delete_recipe": "Supprimer une recette",
+	"list_shopping_items": "Lister les courses",
+	"add_shopping_items": "Ajouter aux courses",
+	"update_shopping_item": "Modifier un article des courses",
+	"remove_shopping_items": "Retirer des courses",
+	"store_purchases": "Ranger les achats",
+	"list_households": "Lister les foyers"
+}

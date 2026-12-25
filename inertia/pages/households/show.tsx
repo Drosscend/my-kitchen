@@ -1,6 +1,5 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { Head, usePage } from '@inertiajs/react';
-import { plural } from '#core/text';
 import { type Data } from '@generated/data';
 import { client } from '~/client';
 import { ExpiryWarningSettings } from '~/components/expiry_warning_settings';
@@ -10,6 +9,7 @@ import { Page, PageHeader } from '~/components/page';
 import { RenameHouseholdDialog } from '~/components/rename_household_dialog';
 import { SettingsCard, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
 import { Switch } from '~/components/ui/switch';
+import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
@@ -21,10 +21,11 @@ type PageProps = InertiaProps<{
 }>;
 
 function FollowSwitch({ details, isFollowed }: { details: Data.Households.HouseholdDetails; isFollowed: boolean }) {
+	const t = useTranslate();
 	const router = useRouter();
 
 	return (
-		<SettingsRow label={<label htmlFor="household-alerts">Alertes de ce foyer</label>}>
+		<SettingsRow label={<label htmlFor="household-alerts">{t('households.alerts_switch')}</label>}>
 			<Switch
 				id="household-alerts"
 				checked={isFollowed}
@@ -43,6 +44,7 @@ function FollowSwitch({ details, isFollowed }: { details: Data.Households.Househ
 }
 
 export default function ShowHousehold({ details, canManage, expiryWarnings, isFollowed, invitationLink }: PageProps) {
+	const t = useTranslate();
 	const { households = [] } = usePage().props;
 
 	return (
@@ -52,7 +54,7 @@ export default function ShowHousehold({ details, canManage, expiryWarnings, isFo
 				<PageHeader
 					title={details.name}
 					titleAction={canManage && <RenameHouseholdDialog details={details} />}
-					meta={plural(details.members.length, 'membre')}
+					meta={t('households.members.count', { count: details.members.length })}
 				/>
 				<div className="flex flex-col gap-10">
 					{!details.hasCreator && (
@@ -62,28 +64,26 @@ export default function ShowHousehold({ details, canManage, expiryWarnings, isFo
 								data-swatch="neutral"
 								className="absolute -top-2.25 left-1/2 size-5 -translate-x-1/2 magnet"
 							/>
-							<p className="text-[15px] leading-snug font-semibold">Plus personne ne gère ce foyer</p>
-							<p className="mt-0.5 text-sm text-muted-foreground">
-								Son créateur a supprimé son compte : personne ne peut inviter ni changer les délais.
-							</p>
+							<p className="text-[15px] leading-snug font-semibold">{t('households.nobody.title')}</p>
+							<p className="mt-0.5 text-sm text-muted-foreground">{t('households.nobody.text')}</p>
 						</div>
 					)}
-					<SettingsSection id="members" title="Membres">
+					<SettingsSection id="members" title={t('households.members.title')}>
 						<HouseholdMembers details={details} canManage={canManage} invitationLink={invitationLink} />
 					</SettingsSection>
 					<div className="grid items-start gap-x-8 gap-y-10 lg:grid-cols-2">
-						<SettingsSection id="alerts" title="Alertes">
+						<SettingsSection id="alerts" title={t('households.alerts')}>
 							<SettingsCard>
 								<ExpiryWarningSettings warnings={expiryWarnings} isReadOnly={!canManage} />
 								{households.length > 1 && <FollowSwitch details={details} isFollowed={isFollowed} />}
 							</SettingsCard>
 						</SettingsSection>
-						<SettingsSection id="for-me" title="Pour moi">
+						<SettingsSection id="for-me" title={t('households.for_me')}>
 							<SettingsCard>
 								<SettingsLinkRow
 									href={`${client.urlFor('account.show')}#notifications`}
-									label="E-mail et appareils"
-									value="Dans Compte"
+									label={t('households.mail_and_devices')}
+									value={t('households.in_account')}
 								/>
 							</SettingsCard>
 						</SettingsSection>

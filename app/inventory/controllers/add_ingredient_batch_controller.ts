@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { ingredientErrorMessages } from '#app/inventory/error_messages';
+import { refusalText } from '#app/shared/refusals';
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,7 +9,7 @@ export default class AddIngredientBatchController {
 
 	constructor(private readonly addIngredientBatch: AddIngredientBatch) {}
 
-	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
+	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
 		const result = await this.addIngredientBatch.execute(auth.getUserOrFail(), {
 			...request.only(['quantity', 'expiresOn', 'expiryKind']),
 			householdId: householdId.toString(),
@@ -18,9 +18,9 @@ export default class AddIngredientBatchController {
 
 		if (!result.ok) {
 			if (result.error.type === 'invalid_expiry_date' || result.error.type === 'missing_expiry_date') {
-				session.flashInputErrors({ expiresOn: ingredientErrorMessages[result.error.type] });
+				session.flashInputErrors({ expiresOn: refusalText(i18n, result.error) });
 			} else {
-				session.flash('error', ingredientErrorMessages[result.error.type]);
+				session.flash('error', refusalText(i18n, result.error));
 			}
 		}
 

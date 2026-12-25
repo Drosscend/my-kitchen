@@ -6,13 +6,13 @@ import {
 	AutocompleteList,
 } from '@ui-sdk/react/autocomplete';
 import { type RefObject } from 'react';
-import { plural } from '#core/text';
 import { FormField } from '~/components/form_field';
 import { categoryIcon } from '~/components/option_icons';
 import { StateMark } from '~/components/state_mark';
 import { Input } from '~/components/ui/input';
 import { type Product } from '~/lib/product';
 import { useQuantityFormat } from '~/lib/quantities';
+import { useTranslate } from '~/lib/translate';
 
 interface ProductFieldProps {
 	name: string;
@@ -29,6 +29,7 @@ function suggestionId({ name, state }: Product) {
 }
 
 export function ProductField({ name, suggestions, error, inputRef, onNameChange, onPick, onBlur }: ProductFieldProps) {
+	const t = useTranslate();
 	const format = useQuantityFormat();
 
 	function change(value: string, picked?: string) {
@@ -42,17 +43,17 @@ export function ProductField({ name, suggestions, error, inputRef, onNameChange,
 	}
 
 	return (
-		<FormField label="Nom" error={error}>
+		<FormField label={t('common.name')} error={error}>
 			<Autocomplete
 				filter={false}
 				value={name}
 				onValueChange={(value, { item }) => change(value, item?.value)}
-				announcement={() => plural(suggestions.length, 'suggestion')}
+				announcement={() => t('common.suggestion_count', { count: suggestions.length })}
 			>
 				<AutocompleteInput
 					ref={inputRef}
 					render={<Input />}
-					placeholder="Ex : Beurre doux"
+					placeholder={t('inventory.name_example')}
 					maxLength={100}
 					required
 					onBlur={onBlur}
@@ -77,12 +78,12 @@ export function ProductField({ name, suggestions, error, inputRef, onNameChange,
 											{product.ingredient.state === 'frozen' && (
 												<>
 													<StateMark state="frozen" className="size-3.5" />
-													<span className="sr-only">Congelé</span>
+													<span className="sr-only">{t('catalog.states.frozen')}</span>
 												</>
 											)}
 											{product.ingredient.quantity > 0
 												? format.withUnit(product.ingredient.quantity, product.ingredient.unit)
-												: 'Épuisé'}
+												: t('inventory.out_of_stock')}
 										</span>
 									)}
 								</AutocompleteItem>

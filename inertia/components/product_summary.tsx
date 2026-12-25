@@ -15,22 +15,30 @@ export function ProductSummary({ product, state, isEditing, onToggleEditing }: P
 	const format = useQuantityFormat();
 	const t = useTranslate();
 	const { ingredient } = product;
+	const stateName = t(`catalog.states.${state}`);
+
+	function stock() {
+		if (!ingredient) {
+			return stateName;
+		}
+
+		return ingredient.quantity > 0
+			? t('inventory.state_in_stock', {
+					state: stateName,
+					amount: format.withUnit(ingredient.quantity, ingredient.unit),
+				})
+			: t('inventory.state_out_of_stock', { state: stateName });
+	}
 
 	return (
 		<div className="flex items-center gap-2.5">
 			{categoryIcon(product.category)}
 			<p className="min-w-0 flex-1">
 				<span className="font-semibold">{t(`catalog.categories.${product.category}`)}</span>
-				<span className="block text-muted-foreground">
-					{t(`catalog.states.${state}`)}
-					{ingredient &&
-						(ingredient.quantity > 0
-							? `, ${format.withUnit(ingredient.quantity, ingredient.unit)} en stock`
-							: ', épuisé')}
-				</span>
+				<span className="block text-muted-foreground">{stock()}</span>
 			</p>
 			<Button variant="link" aria-expanded={isEditing} onClick={onToggleEditing}>
-				Modifier
+				{t('common.edit')}
 			</Button>
 		</div>
 	);

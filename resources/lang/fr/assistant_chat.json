@@ -1,0 +1,16 @@
+{
+	"request": "Requête",
+	"response": "Réponse",
+	"title": "Repas avec ce qui périme",
+	"question": "Qu’est-ce que je peux cuisiner ce soir avec ce qui va périmer ?",
+	"answer": "Tes champignons de Paris sont à manger aujourd’hui et l’aubergine d’ici deux jours. Deux recettes de ta bibliothèque les utilisent :",
+	"first_recipe": "<strong>Risotto aux champignons</strong>, tu as tout ce qu’il faut ;",
+	"second_recipe": "<strong>Ratatouille au four</strong>, il te manque des poivrons.",
+	"follow_up": "Va pour le risotto, pour deux. C’est fait, tu peux mettre à jour ?",
+	"done": "C’est noté : j’ai retiré 160 g de riz, 125 g de champignons et 30 g de parmesan, en commençant par les lots les plus anciens. Il reste 125 g de champignons à finir aujourd’hui.",
+	"reply": "Répondre…",
+	"mushrooms": "Champignons de Paris",
+	"aubergine": "Aubergine",
+	"risotto": "Risotto aux champignons",
+	"ratatouille": "Ratatouille au four"
+}

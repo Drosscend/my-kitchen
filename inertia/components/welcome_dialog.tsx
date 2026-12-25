@@ -15,6 +15,7 @@ import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { type Swatch } from '~/lib/swatch';
 import { trackEvent } from '~/lib/track_event';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 interface StarterProps {
@@ -58,6 +59,7 @@ interface WelcomeDialogProps {
 }
 
 export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogProps) {
+	const t = useTranslate();
 	const household = useHousehold();
 	const [open, setOpen] = useState(defaultOpen);
 
@@ -80,14 +82,14 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
 		<DialogSheet open={open} onOpenChange={skip}>
 			<DialogSheetContent>
 				<DialogHeader>
-					<DialogTitle className="text-xl font-extrabold">Par quoi commencer ?</DialogTitle>
+					<DialogTitle className="text-xl font-extrabold">{t('welcome.title')}</DialogTitle>
 				</DialogHeader>
 				<ul className="-mx-2.5 divide-y divide-dashed">
 					<Starter
 						icon={CarrotIcon}
 						swatch="mustard"
-						title="Ajouter un ingrédient"
-						text="Ce qui périme passe en premier."
+						title={t('welcome.ingredient')}
+						text={t('welcome.ingredient_why')}
 						onClick={() => {
 							start('ingredient');
 							onAddIngredient();
@@ -96,16 +98,16 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
 					<Starter
 						icon={ShoppingBasketIcon}
 						swatch="cornflower"
-						title="Faire ta liste de courses"
-						text="Tes achats remplissent l'inventaire."
+						title={t('welcome.shopping')}
+						text={t('welcome.shopping_why')}
 						link={<Link route="shopping.index" routeParams={{ household: household.id }} />}
 						onClick={() => start('shopping')}
 					/>
 					<Starter
 						icon={BookOpenIcon}
 						swatch="tomato"
-						title="Ajouter une recette"
-						text="Chaque étape affiche ses quantités."
+						title={t('welcome.recipe')}
+						text={t('welcome.recipe_why')}
 						link={<Link route="recipes.create" routeParams={{ household: household.id }} />}
 						onClick={() => start('recipe')}
 					/>
@@ -113,8 +115,8 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
 						<Starter
 							icon={UserPlusIcon}
 							swatch="cinnamon"
-							title="Inviter ton foyer"
-							text="Un e-mail ou un lien suffit."
+							title={t('welcome.household')}
+							text={t('welcome.household_why')}
 							link={<Link route="households.show" routeParams={{ household: household.id }} />}
 							onClick={() => start('sharing')}
 						/>
@@ -122,14 +124,14 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
 					<Starter
 						icon={PlugIcon}
 						swatch="sage"
-						title="Brancher Claude ou ChatGPT"
-						text="Une photo des courses, et il les note."
+						title={t('welcome.assistant')}
+						text={t('welcome.assistant_why')}
 						link={<Link href={`${client.urlFor('account.show')}#assistants`} />}
 						onClick={() => start('assistant')}
 					/>
 				</ul>
 				<DialogClose render={<Button variant="ghost" size="lg" className="text-muted-foreground" />}>
-					Plus tard
+					{t('welcome.later')}
 				</DialogClose>
 			</DialogSheetContent>
 		</DialogSheet>

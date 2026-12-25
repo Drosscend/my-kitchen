@@ -7,6 +7,7 @@ import { ShoppingList } from '~/components/shopping_list';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { type Catalog, type CommonProduct } from '~/lib/catalog';
 import { type PantryProduct, type ShoppingItem } from '~/lib/shopping_types';
+import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
@@ -17,16 +18,21 @@ type PageProps = InertiaProps<{
 }>;
 
 export default function Shopping({ items, pantry, commonProducts, catalog }: PageProps) {
+	const t = useTranslate();
 	const toBuy = items.filter((item) => !item.isInBasket).length;
 
 	return (
 		<>
-			<Head title="Courses" />
+			<Head title={t('shopping.title')} />
 			<Page>
 				<div className="mb-7 flex flex-col gap-5 sm:mb-9 lg:flex-row lg:items-end lg:justify-between">
 					<div className="flex min-w-0 items-baseline gap-3">
-						<h1 className="text-4xl leading-none sm:text-[44px]">Courses</h1>
-						{toBuy > 0 && <span className="text-sm text-muted-foreground tabular-nums">{toBuy} à acheter</span>}
+						<h1 className="text-4xl leading-none sm:text-[44px]">{t('shopping.title')}</h1>
+						{toBuy > 0 && (
+							<span className="text-sm text-muted-foreground tabular-nums">
+								{t('shopping.to_buy_count', { count: toBuy })}
+							</span>
+						)}
 					</div>
 					<AddItemForm items={items} pantry={pantry} commonProducts={commonProducts} />
 				</div>
@@ -37,7 +43,7 @@ export default function Shopping({ items, pantry, commonProducts, catalog }: Pag
 							<EmptyMedia variant="icon">
 								<ShoppingBasketIcon />
 							</EmptyMedia>
-							<EmptyTitle>{items.length > 0 ? 'Tout est dans le panier' : 'Rien à acheter'}</EmptyTitle>
+							<EmptyTitle>{items.length > 0 ? t('shopping.all_in_basket') : t('shopping.empty')}</EmptyTitle>
 						</EmptyHeader>
 					</Empty>
 				)}

@@ -7,6 +7,7 @@ import { Checkbox } from '~/components/ui/checkbox';
 import { type Catalog } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
 import { type ShoppingItem } from '~/lib/shopping_types';
+import { useTranslate } from '~/lib/translate';
 import { useBasketToggle } from '~/lib/use_basket_toggle';
 import { useHousehold } from '~/lib/use_household';
 
@@ -22,6 +23,7 @@ function scrollToRow(row: HTMLLIElement | null) {
 }
 
 export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: ShoppingRowProps) {
+	const t = useTranslate();
 	const household = useHousehold();
 	const router = useRouter();
 	const toggle = useBasketToggle(item);
@@ -50,7 +52,7 @@ export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: Sho
 					<Button
 						variant="secondary"
 						size="sm"
-						aria-label={`Modifier ${item.name}`}
+						aria-label={t('common.edit_name', { name: item.name })}
 						onClick={() => setEditing(true)}
 						className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
 					>
@@ -59,7 +61,7 @@ export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: Sho
 					<Button
 						variant="ghost"
 						size="icon-sm"
-						aria-label={`Retirer ${item.name} de la liste`}
+						aria-label={t('shopping.remove_item', { name: item.name })}
 						onClick={() =>
 							router.visit(
 								{

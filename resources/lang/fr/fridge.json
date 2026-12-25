@@ -1,0 +1,38 @@
+{
+	"note_yogurt": "yaourts : lequel d’abord ?",
+	"note_mozzarella": "mozza ouverte <s>hier</s> avant-hier ?",
+	"note_cream": "crème ouverte <span>quand</span> ??",
+	"note_strawberries": "fraises <struck>mardi</struck> <struck>mer.</struck> encore bonnes ?",
+	"note_spinach": "épinards avant… samedi ?",
+	"note_aubergine": "aubergine achetée lundi (?)",
+	"most_urgent": "↑ le plus pressé en haut",
+	"compare": "Comparer le frigo sans et avec Mon Garde-Manger",
+	"without": "Sans l’app",
+	"with": "Avec Mon Garde-Manger",
+	"products": {
+		"strawberries": {
+			"name": "Fraises",
+			"amount": "250 g"
+		},
+		"spinach": {
+			"name": "Épinards",
+			"amount": "250 g"
+		},
+		"cream": {
+			"name": "Crème fraîche",
+			"amount": "20 cl"
+		},
+		"aubergine": {
+			"name": "Aubergine",
+			"amount": "350 g"
+		},
+		"yogurts": {
+			"name": "Yaourts",
+			"amount": "4 pots"
+		},
+		"mozzarella": {
+			"name": "Mozzarella",
+			"amount": "125 g"
+		}
+	}
+}

@@ -5,8 +5,10 @@ import { StickyNote } from '~/components/sticky_note';
 import { Button } from '~/components/ui/button';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
+import { useTranslate } from '~/lib/translate';
 
 function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: Catalog }) {
+	const t = useTranslate();
 	const format = useQuantityFormat();
 	const [isDialogOpen, setDialogOpen] = useState(false);
 
@@ -19,7 +21,7 @@ function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: 
 			<button
 				type="button"
 				onClick={() => setDialogOpen(true)}
-				aria-label={`Modifier ${ingredient.name}`}
+				aria-label={t('common.edit_name', { name: ingredient.name })}
 				className="absolute inset-0 cursor-pointer rounded-[inherit] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 			/>
 			<IngredientDialog ingredient={ingredient} catalog={catalog} open={isDialogOpen} onOpenChange={setDialogOpen} />
@@ -28,6 +30,7 @@ function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: 
 }
 
 export function UrgentShelf({ ingredients, catalog }: { ingredients: Ingredient[]; catalog: Catalog }) {
+	const t = useTranslate();
 	const shelf = useRef<HTMLUListElement>(null);
 	const [edges, setEdges] = useState({ isAtStart: true, isAtEnd: true });
 
@@ -70,13 +73,13 @@ export function UrgentShelf({ ingredients, catalog }: { ingredients: Ingredient[
 		<section aria-labelledby="urgent-title" className="mb-5 sm:mb-6">
 			<div className="mb-1 flex items-center justify-between gap-4">
 				<h2 id="urgent-title" className="text-xl">
-					À consommer vite
+					{t('inventory.expiring')}
 				</h2>
 				<div className="hidden gap-1.5 sm:flex">
 					<Button
 						variant="outline"
 						size="icon-sm"
-						aria-label="Post-its précédents"
+						aria-label={t('inventory.previous_notes')}
 						disabled={edges.isAtStart}
 						onClick={() => scroll(-1)}
 						className="bg-card"
@@ -86,7 +89,7 @@ export function UrgentShelf({ ingredients, catalog }: { ingredients: Ingredient[
 					<Button
 						variant="outline"
 						size="icon-sm"
-						aria-label="Post-its suivants"
+						aria-label={t('inventory.next_notes')}
 						disabled={edges.isAtEnd}
 						onClick={() => scroll(1)}
 						className="bg-card"

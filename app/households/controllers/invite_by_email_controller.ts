@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { householdErrorMessages } from '#app/households/error_messages';
+import { refusalText } from '#app/shared/refusals';
 import { InviteByEmail } from '#households/actions/invite_by_email';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,7 +9,7 @@ export default class InviteByEmailController {
 
 	constructor(private readonly inviteByEmail: InviteByEmail) {}
 
-	async execute({ request, response, auth, householdId, session }: HttpContext) {
+	async execute({ request, response, auth, householdId, session, i18n }: HttpContext) {
 		const result = await this.inviteByEmail.execute(auth.getUserOrFail(), {
 			...request.only(['email']),
 			householdId: householdId.toString(),
@@ -17,15 +17,15 @@ export default class InviteByEmailController {
 
 		if (!result.ok) {
 			if (result.error.type === 'invalid_email_address') {
-				session.flashInputErrors({ email: householdErrorMessages[result.error.type] });
+				session.flashInputErrors({ email: refusalText(i18n, result.error) });
 			} else {
-				session.flash('error', householdErrorMessages[result.error.type]);
+				session.flash('error', refusalText(i18n, result.error));
 			}
 
 			return response.redirect().back();
 		}
 
-		session.flash('success', 'Invitation envoyée');
+		session.flash('success', i18n.t('notices.invitation_sent'));
 
 		return response.redirect().toRoute('households.show', { household: householdId.toString() });
 	}

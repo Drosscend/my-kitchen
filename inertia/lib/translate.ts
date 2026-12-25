@@ -1,6 +1,8 @@
 import { usePage } from '@inertiajs/react';
 import { IntlMessageFormat, type PrimitiveType } from 'intl-messageformat';
 
+export type Translate = ReturnType<typeof useTranslate>;
+
 export function useTranslate() {
 	const { locale, translations } = usePage().props;
 

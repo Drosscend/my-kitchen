@@ -2,24 +2,25 @@ import { Link } from '@adonisjs/inertia/react';
 import { AssistantChat } from '~/components/assistant_chat';
 import { ConnectorGuide } from '~/components/connector_guide';
 import { Point } from '~/components/point';
+import { RichText } from '~/components/rich_text';
 import { Seo, type SeoMeta } from '~/components/seo';
 import { SignupActions } from '~/components/signup_actions';
+import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ mcpUrl: string; seo: SeoMeta }>;
 
 export default function AiAssistant({ mcpUrl, seo }: PageProps) {
+	const t = useTranslate();
+
 	return (
 		<main className="flex-1">
 			<Seo meta={seo} />
 
 			<section className="page-width grid grid-cols-1 items-start gap-10 pt-8 pb-16 sm:pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 lg:pb-24">
 				<div className="flex flex-col gap-6 lg:sticky lg:top-8">
-					<h1 className="text-5xl leading-[0.98] sm:text-6xl">Ton garde-manger dans Claude et ChatGPT.</h1>
-					<p className="max-w-xl text-lg text-pretty text-muted-foreground sm:text-xl">
-						Mon Garde-Manger se branche à Claude ou à ChatGPT comme un connecteur. L'assistant lit ton inventaire et tes
-						recettes, et les met à jour quand tu le lui demandes. Leurs offres gratuites suffisent.
-					</p>
+					<h1 className="text-5xl leading-[0.98] sm:text-6xl">{t('feature_assistant.title')}</h1>
+					<p className="max-w-xl text-lg text-pretty text-muted-foreground sm:text-xl">{t('feature_assistant.lead')}</p>
 					<SignupActions location="hero" />
 				</div>
 				<AssistantChat />
@@ -28,61 +29,73 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 			<section className="border-y bg-card py-16 sm:py-24">
 				<div className="page-width grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
 					<div className="flex flex-col gap-5">
-						<h2 className="text-4xl sm:text-5xl">Ce que tu peux lui demander.</h2>
+						<h2 className="text-4xl sm:text-5xl">{t('feature_assistant.ask.title')}</h2>
 						<ul className="flex flex-col gap-3.5 text-lg">
 							<Point swatch="mustard">
-								<strong>Au retour des courses</strong>, envoie-lui une photo de tes courses : il ajoute les produits à
-								ton garde-manger.
+								<RichText id="feature_assistant.ask.groceries" />
 							</Point>
 							<Point swatch="tomato">
-								<strong>Pour le repas du soir</strong>, il propose une recette avec{' '}
-								<Link route="features.expiry" className="font-medium text-primary hover:underline">
-									ce qui arrive à péremption
-								</Link>{' '}
-								et l'enregistre si elle te plaît.
+								<RichText
+									id="feature_assistant.ask.dinner"
+									values={{
+										expiry: (chunks) => (
+											<Link route="features.expiry" className="font-medium text-primary hover:underline">
+												{chunks}
+											</Link>
+										),
+									}}
+								/>
 							</Point>
 							<Point swatch="cornflower">
-								<strong>Après le repas</strong>, il retire du stock ce que le plat a utilisé.
+								<RichText id="feature_assistant.ask.after" />
 							</Point>
 							<Point swatch="sage">
-								<strong>Avant de faire les courses</strong>, il remplit{' '}
-								<Link route="features.shopping" className="font-medium text-primary hover:underline">
-									ta liste de courses
-								</Link>{' '}
-								à partir du stock bas et des recettes que tu veux faire.
+								<RichText
+									id="feature_assistant.ask.before"
+									values={{
+										shopping: (chunks) => (
+											<Link route="features.shopping" className="font-medium text-primary hover:underline">
+												{chunks}
+											</Link>
+										),
+									}}
+								/>
 							</Point>
 							<Point swatch="cinnamon">
-								<strong>Depuis un lien ou la photo d'un livre</strong>, il écrit la recette et la range dans{' '}
-								<Link route="features.recipes" className="font-medium text-primary hover:underline">
-									ta bibliothèque
-								</Link>
-								.
+								<RichText
+									id="feature_assistant.ask.link"
+									values={{
+										recipes: (chunks) => (
+											<Link route="features.recipes" className="font-medium text-primary hover:underline">
+												{chunks}
+											</Link>
+										),
+									}}
+								/>
 							</Point>
 						</ul>
 					</div>
 					<div className="flex flex-col gap-5">
-						<h2 className="text-4xl sm:text-5xl">Dix-huit actions, dans tes foyers seulement.</h2>
-						<p className="text-lg text-muted-foreground">
-							L'assistant peut voir tes foyers, lire l'inventaire, la liste de courses et les recettes, ajouter,
-							modifier ou retirer un ingrédient et ses paquets, retirer du stock ce qu'un plat a utilisé, remplir la
-							liste de courses et ranger les achats, et enregistrer, modifier ou supprimer une recette. Il ne fait rien
-							d'autre et ne voit que les foyers dont tu fais partie.
-						</p>
+						<h2 className="text-4xl sm:text-5xl">{t('feature_assistant.actions.title')}</h2>
+						<p className="text-lg text-muted-foreground">{t('feature_assistant.actions.list')}</p>
 						<ul className="flex flex-col gap-3.5">
 							<Point swatch="tomato">
-								<strong>Tu l'autorises une fois</strong>, et tu lui retires l'accès quand tu veux depuis ton compte.
+								<RichText id="feature_assistant.actions.revoke" />
 							</Point>
 							<Point swatch="mustard">
-								<strong>Un e-mail te prévient</strong> chaque fois qu'un nouvel assistant est relié à ton compte.
+								<RichText id="feature_assistant.actions.email" />
 							</Point>
 							<Point swatch="sage">
-								<strong>
-									Avec plusieurs{' '}
-									<Link route="features.sharing" className="text-primary hover:underline">
-										foyers
-									</Link>
-								</strong>
-								, il te demande dans lequel agir quand tu ne le précises pas.
+								<RichText
+									id="feature_assistant.actions.households"
+									values={{
+										sharing: (chunks) => (
+											<Link route="features.sharing" className="text-primary hover:underline">
+												{chunks}
+											</Link>
+										),
+									}}
+								/>
 							</Point>
 						</ul>
 					</div>
@@ -90,7 +103,7 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 			</section>
 
 			<section className="page-width flex flex-col gap-8 py-16 sm:py-24">
-				<h2 className="text-4xl sm:text-5xl">Le brancher prend deux minutes.</h2>
+				<h2 className="text-4xl sm:text-5xl">{t('marketing.connect_title')}</h2>
 				<ConnectorGuide mcpUrl={mcpUrl} />
 			</section>
 		</main>

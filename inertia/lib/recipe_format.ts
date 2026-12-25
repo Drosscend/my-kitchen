@@ -1,6 +1,7 @@
 import { DateTime } from 'luxon';
 import { formatAmount } from '#core/text';
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/lib/recipe_types';
+import { type Translate } from '~/lib/translate';
 
 export function formatDuration(seconds: number) {
 	if (seconds < 60) {
@@ -20,10 +21,10 @@ export function formatTimer(seconds: number) {
 	return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
 }
 
-export function formatIngredient(ingredient: RecipeIngredient) {
-	return [ingredient.amount === null ? '' : formatAmount(ingredient.amount), ingredient.unit ?? '', ingredient.name]
-		.filter(Boolean)
-		.join(' ');
+export function formatIngredient(ingredient: RecipeIngredient, locale: string) {
+	const amount = ingredient.amount === null ? '' : formatAmount(ingredient.amount, locale);
+
+	return [amount, ingredient.unit ?? '', ingredient.name].filter(Boolean).join(' ');
 }
 
 export function ingredientsByRef(ingredients: RecipeIngredient[]) {
@@ -77,7 +78,7 @@ export function splitBold(line: string) {
 		.filter(({ text }) => text);
 }
 
-export function resolveStep(step: RecipeStep, ingredients: Map<string, RecipeIngredient>) {
+export function resolveStep(step: RecipeStep, ingredients: Map<string, RecipeIngredient>, locale: string) {
 	return splitStep(step, ingredients, { appendTimer: false })
 		.map((part) => {
 			switch (part.kind) {
@@ -86,13 +87,13 @@ export function resolveStep(step: RecipeStep, ingredients: Map<string, RecipeIng
 				case 'timer':
 					return formatDuration(part.seconds);
 				case 'ingredient':
-					return formatIngredient(part.ingredient);
+					return formatIngredient(part.ingredient, locale);
 			}
 		})
 		.join('');
 }
 
-export function formatRecipeText(recipe: Recipe) {
+export function formatRecipeText(recipe: Recipe, t: Translate, locale: string) {
 	const ingredients = ingredientsByRef(recipe.ingredients);
 	const lines = [recipe.title];
 
@@ -101,21 +102,23 @@ export function formatRecipeText(recipe: Recipe) {
 	}
 
 	if (recipe.ingredients.length > 0) {
-		lines.push('', 'INGRÉDIENTS');
-		lines.push(...recipe.ingredients.map((ingredient) => `• ${formatIngredient(ingredient)}`));
+		lines.push('', t('recipes.text.ingredients'));
+		lines.push(...recipe.ingredients.map((ingredient) => `• ${formatIngredient(ingredient, locale)}`));
 	}
 
 	if (recipe.steps.length > 0) {
-		lines.push('', 'ÉTAPES');
+		lines.push('', t('recipes.text.steps'));
 		lines.push(
-			...recipe.steps.map(
-				(step, index) => `${index + 1}. ${step.title ? `${step.title} : ` : ''}${resolveStep(step, ingredients)}`,
-			),
+			...recipe.steps.map((step, index) => {
+				const content = resolveStep(step, ingredients, locale);
+
+				return `${index + 1}. ${step.title ? t('recipes.text.titled_step', { title: step.title, content }) : content}`;
+			}),
 		);
 	}
 
 	if (recipe.notes) {
-		lines.push('', 'NOTES', recipe.notes);
+		lines.push('', t('recipes.text.notes'), recipe.notes);
 	}
 
 	return lines.join('\n').trim();

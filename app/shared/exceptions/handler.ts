@@ -24,7 +24,7 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 				ctx.session.setIntendedUrl(ctx.request.url(true));
 			}
 
-			ctx.session.flash('error', 'Connecte-toi pour continuer');
+			ctx.session.flash('error', ctx.i18n.t('refusals.signed_out'));
 
 			return ctx.response.redirect().withIntendedUrl().toRoute('session.create');
 		}
@@ -38,7 +38,7 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 			ctx.request.accepts(['html', 'json']) === 'html';
 
 		if (isThrottledFormSubmission && ctx.session) {
-			ctx.session.flash('error', 'Trop de tentatives, réessaie plus tard');
+			ctx.session.flash('error', ctx.i18n.t('refusals.too_many_attempts'));
 
 			return ctx.response.redirect().back();
 		}

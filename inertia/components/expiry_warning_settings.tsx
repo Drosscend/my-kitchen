@@ -1,6 +1,5 @@
 import { Form, useRouter } from '@adonisjs/inertia/react';
 import { useState } from 'react';
-import { plural } from '#core/text';
 import { type Data } from '@generated/data';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { SettingsRow } from '~/components/settings';
@@ -29,18 +28,20 @@ export function ExpiryWarningSettings({
 
 	return (
 		<SettingsRow
-			label="Délais avant la date"
+			label={t('households.warnings.title')}
 			value={
 				customizedCount > 0
-					? `Personnalisés pour ${plural(customizedCount, 'catégorie')}`
-					: `Par défaut pour les ${warnings.length} catégories`
+					? t('households.warnings.customized', { count: customizedCount })
+					: t('households.warnings.default', { count: warnings.length })
 			}
 		>
 			<DialogSheet open={isOpen} onOpenChange={setOpen}>
-				<DialogTrigger render={<Button variant="outline" />}>{isReadOnly ? 'Voir' : 'Modifier'}</DialogTrigger>
+				<DialogTrigger render={<Button variant="outline" />}>
+					{isReadOnly ? t('common.see') : t('common.edit')}
+				</DialogTrigger>
 				<DialogSheetContent className="sm:max-w-3xl">
 					<DialogHeader>
-						<DialogTitle className="text-xl font-extrabold">Délais avant la date</DialogTitle>
+						<DialogTitle className="text-xl font-extrabold">{t('households.warnings.title')}</DialogTitle>
 					</DialogHeader>
 					<Form
 						route="expiry_warnings.update"
@@ -53,7 +54,7 @@ export function ExpiryWarningSettings({
 						{({ errors, processing }) => (
 							<>
 								<fieldset disabled={isReadOnly} className="min-w-0 [--warning-columns:minmax(0,1fr)_5rem_5rem]">
-									<legend className="sr-only">Jours avant la date, par catégorie</legend>
+									<legend className="sr-only">{t('households.warnings.caption')}</legend>
 									<div className="sticky -top-6 z-10 grid gap-x-12 bg-popover max-sm:-top-3 lg:grid-cols-2">
 										{['left', 'right'].map((side) => (
 											<div
@@ -61,9 +62,9 @@ export function ExpiryWarningSettings({
 												data-side={side}
 												className="grid grid-cols-(--warning-columns) items-end gap-3 pt-1 pb-2 text-center text-xs font-semibold text-muted-foreground data-[side=right]:max-lg:hidden"
 											>
-												<span className="sr-only">Catégorie</span>
-												<span className="col-start-2">Se gâte vite</span>
-												<span>Se garde</span>
+												<span className="sr-only">{t('common.category')}</span>
+												<span className="col-start-2">{t('households.warnings.perishable')}</span>
+												<span>{t('households.warnings.shelf_stable')}</span>
 											</div>
 										))}
 									</div>
@@ -91,7 +92,9 @@ export function ExpiryWarningSettings({
 															name={`warnings[${index}][perishable]`}
 															defaultValue={warning.custom.perishable?.toString() ?? ''}
 															placeholder={String(warning.defaults.perishable)}
-															aria-label={`${t(`catalog.categories.${warning.category}`)}, se gâte vite, jours avant la date`}
+															aria-label={t('households.warnings.perishable_of', {
+																category: t(`catalog.categories.${warning.category}`),
+															})}
 															aria-invalid={Boolean(perishableError)}
 															aria-describedby={perishableError ? 'expiry-warnings-error' : undefined}
 															className="text-right tabular-nums"
@@ -110,7 +113,9 @@ export function ExpiryWarningSettings({
 															name={`warnings[${index}][shelfStable]`}
 															defaultValue={warning.custom.shelfStable?.toString() ?? ''}
 															placeholder={String(warning.defaults.shelfStable)}
-															aria-label={`${t(`catalog.categories.${warning.category}`)}, se garde, jours avant la date`}
+															aria-label={t('households.warnings.shelf_stable_of', {
+																category: t(`catalog.categories.${warning.category}`),
+															})}
 															aria-invalid={Boolean(shelfStableError)}
 															aria-describedby={shelfStableError ? 'expiry-warnings-error' : undefined}
 															className="text-right tabular-nums"
@@ -123,9 +128,7 @@ export function ExpiryWarningSettings({
 									</div>
 								</fieldset>
 								{Object.keys(errors).length > 0 && (
-									<FieldError id="expiry-warnings-error">
-										Un délai est un nombre entier de jours, entre 0 et 365.
-									</FieldError>
+									<FieldError id="expiry-warnings-error">{t('households.warnings.invalid')}</FieldError>
 								)}
 								{!isReadOnly && (
 									<div className="sticky -bottom-6 flex flex-wrap justify-end gap-2 border-t bg-popover py-3 max-sm:bottom-[calc(-1.5rem-env(safe-area-inset-bottom))] max-sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
@@ -149,12 +152,12 @@ export function ExpiryWarningSettings({
 													)
 												}
 											>
-												Remettre par défaut
+												{t('households.warnings.reset')}
 											</Button>
 										)}
-										<DialogClose render={<Button variant="outline" />}>Annuler</DialogClose>
+										<DialogClose render={<Button variant="outline" />}>{t('common.cancel')}</DialogClose>
 										<Button type="submit" disabled={processing}>
-											Enregistrer
+											{t('common.save')}
 										</Button>
 									</div>
 								)}

@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { identityErrorMessages } from '#app/identity/error_messages';
+import { refusalText } from '#app/shared/refusals';
 import { RequestEmailChange } from '#identity/actions/request_email_change';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,21 +9,18 @@ export default class RequestEmailChangeController {
 
 	constructor(private readonly requestEmailChange: RequestEmailChange) {}
 
-	async execute({ request, response, auth, session }: HttpContext) {
+	async execute({ request, response, auth, session, i18n }: HttpContext) {
 		const result = await this.requestEmailChange.execute(auth.getUserOrFail(), request.only(['email', 'password']));
 
 		if (!result.ok) {
 			session.flashInputErrors({
-				[result.error.type === 'invalid_credentials' ? 'password' : 'email']: identityErrorMessages[result.error.type],
+				[result.error.type === 'invalid_credentials' ? 'password' : 'email']: refusalText(i18n, result.error),
 			});
 
 			return response.redirect().back();
 		}
 
-		session.flash(
-			'success',
-			`Un lien de confirmation a été envoyé à ${result.value.toString()}, l'adresse changera une fois confirmée`,
-		);
+		session.flash('success', i18n.t('notices.email_change_sent', { email: result.value.toString() }));
 
 		return response.redirect().toRoute('account.show');
 	}

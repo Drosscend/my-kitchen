@@ -4,6 +4,7 @@ import { XIcon } from 'lucide-react';
 import { type ComponentProps, type ReactNode } from 'react';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogClose } from '~/components/ui/dialog';
+import { useTranslate } from '~/lib/translate';
 
 export function DialogSheet(props: ComponentProps<typeof Dialog>) {
 	return <Dialog presentation="auto" {...props} />;
@@ -18,6 +19,8 @@ interface DialogSheetContentProps extends Omit<ComponentProps<typeof DialogConte
  * opens from.
  */
 export function DialogSheetContent({ className, children, ...props }: DialogSheetContentProps) {
+	const t = useTranslate();
+
 	return (
 		<>
 			<DialogBackdrop className="fixed inset-0 bg-black/10 transition-opacity duration-100 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs" />
@@ -47,7 +50,7 @@ export function DialogSheetContent({ className, children, ...props }: DialogShee
 					}
 				>
 					<XIcon />
-					<span className="sr-only">Fermer</span>
+					<span className="sr-only">{t('common.close')}</span>
 				</DialogClose>
 			</DialogContent>
 		</>

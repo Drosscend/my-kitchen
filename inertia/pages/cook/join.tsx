@@ -5,24 +5,26 @@ import { useState } from 'react';
 import { FormField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
+import { useTranslate } from '~/lib/translate';
 
 export default function JoinCookingSession() {
+	const t = useTranslate();
 	const [code, setCode] = useState('');
 
 	return (
 		<>
-			<Head title="Rejoindre une session" />
+			<Head title={t('cooking.join.title')} />
 			<main className="flex flex-1 flex-col items-center justify-center gap-6 p-4">
 				<div className="flex items-center gap-2">
 					<CookingPotIcon className="size-8" />
-					<h1 className="text-2xl">Rejoindre une session</h1>
+					<h1 className="text-2xl">{t('cooking.join.title')}</h1>
 				</div>
 
 				<Form route="cooking.join.store" className="flex flex-col items-center gap-4">
 					{({ errors, processing }) => (
 						<>
 							<FormField
-								label="Code de la session"
+								label={t('cooking.join.code')}
 								error={errors.code}
 								className="w-48 text-center *:data-[slot=field-label]:sr-only"
 							>
@@ -39,7 +41,7 @@ export default function JoinCookingSession() {
 								/>
 							</FormField>
 							<Button type="submit" size="lg" disabled={code.length !== 6 || processing}>
-								Rejoindre
+								{t('cooking.join.submit')}
 							</Button>
 						</>
 					)}

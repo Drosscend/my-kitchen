@@ -2,12 +2,14 @@ import { useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { CookingMode } from '~/components/cooking_mode';
 import { type Recipe } from '~/lib/recipe_types';
+import { useTranslate } from '~/lib/translate';
 import { useCookingDemo } from '~/lib/use_cooking_demo';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ recipe: Recipe }>;
 
 export default function CookingDemo({ recipe }: PageProps) {
+	const t = useTranslate();
 	const router = useRouter();
 
 	const demo = useCookingDemo(recipe.steps.length, 1, (code, sharer) =>
@@ -20,7 +22,7 @@ export default function CookingDemo({ recipe }: PageProps) {
 
 	return (
 		<>
-			<Head title="Démo du mode cuisine" />
+			<Head title={t('cooking.demo_title')} />
 			<CookingMode
 				recipe={recipe}
 				currentStepIndex={demo.currentStepIndex}

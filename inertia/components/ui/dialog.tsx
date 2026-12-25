@@ -1,3 +1,4 @@
+import { RichText } from '~/components/rich_text'
 import * as React from "react"
 import * as DialogPrimitive from "@ui-sdk/react/dialog"
 import { cn } from "cn"
@@ -73,7 +74,7 @@ function DialogContent({
           >
             <XIcon
             />
-            <span className="sr-only">Fermer</span>
+            <span className="sr-only"><RichText id="common.close" /></span>
           </DialogPrimitive.DialogClose>
         )}
       </DialogPrimitive.DialogContent>
@@ -111,7 +112,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.DialogClose render={<Button variant="outline" />}>
-          Fermer
+          <RichText id="common.close" />
         </DialogPrimitive.DialogClose>
       )}
     </div>

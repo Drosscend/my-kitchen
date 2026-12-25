@@ -1,0 +1,28 @@
+{
+	"add_item": "Ajouter un article",
+	"basket": {
+		"title": "Panier",
+		"store": "Ranger les achats"
+	},
+	"in_basket": "Dans le panier",
+	"quantity_in": "Quantité, en {unit}",
+	"stock_left": "Il t’en reste {amount}.",
+	"listed": "Dans la liste",
+	"stocked": "En stock",
+	"remove_item": "Retirer {name} de la liste",
+	"store": {
+		"expiry_of": "Péremption : {name}",
+		"to_date": "À dater",
+		"discard": "Retirer de la liste",
+		"count": "{count, plural, one {Ranger # produit} other {Ranger # produits}}"
+	},
+	"title": "Courses",
+	"all_in_basket": "Tout est dans le panier",
+	"empty": "Rien à acheter",
+	"left": "Reste {amount}",
+	"added_to_list": "{name} : ajouté aux courses",
+	"already_listed": "{name} : déjà dans les courses",
+	"removed_from_list": "{name} : retiré des courses",
+	"to_buy_count": "{count} à acheter",
+	"add_count": "{count, plural, one {Ajouter # article} other {Ajouter # articles}}"
+}

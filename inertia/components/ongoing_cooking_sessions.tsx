@@ -2,14 +2,11 @@ import { Link } from '@adonisjs/inertia/react';
 import { CookingPotIcon } from 'lucide-react';
 import { Button } from '~/components/ui/button';
 import { type OngoingCookingSession } from '~/lib/cooking_types';
-
-function progressOf(session: OngoingCookingSession) {
-	return session.currentStepIndex === -1
-		? 'Ingrédients'
-		: `Étape ${session.currentStepIndex + 1} / ${session.stepCount}`;
-}
+import { useTranslate } from '~/lib/translate';
 
 export function OngoingCookingSessions({ sessions }: { sessions: OngoingCookingSession[] }) {
+	const t = useTranslate();
+
 	if (sessions.length === 0) {
 		return null;
 	}
@@ -17,7 +14,7 @@ export function OngoingCookingSessions({ sessions }: { sessions: OngoingCookingS
 	return (
 		<section aria-labelledby="ongoing-cooking-sessions" className="mb-8 flex flex-col gap-3">
 			<h2 id="ongoing-cooking-sessions" className="text-xl">
-				En cours
+				{t('cooking.ongoing')}
 			</h2>
 			<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
 				{sessions.map((session) => (
@@ -29,12 +26,14 @@ export function OngoingCookingSessions({ sessions }: { sessions: OngoingCookingS
 						<div className="min-w-0 flex-1">
 							<p className="truncate font-semibold">{session.recipeTitle}</p>
 							<p className="truncate text-sm text-muted-foreground tabular-nums">
-								{progressOf(session)}
-								{session.startedBy && ` · lancée par ${session.startedBy}`}
+								{session.currentStepIndex === -1
+									? t('common.ingredients')
+									: t('cooking.step_of', { number: session.currentStepIndex + 1, total: session.stepCount })}
+								{session.startedBy && t('cooking.started_by', { name: session.startedBy })}
 							</p>
 						</div>
 						<Button variant="outline" render={<Link route="cooking.show" routeParams={{ code: session.code }} />}>
-							Reprendre
+							{t('cooking.resume')}
 						</Button>
 					</li>
 				))}

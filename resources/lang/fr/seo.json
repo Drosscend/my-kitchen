@@ -1,0 +1,30 @@
+{
+	"assistant": {
+		"title": "Connecteur Claude et ChatGPT pour ton frigo et tes recettes",
+		"description": "Relie ton garde-manger à Claude ou à ChatGPT : ajoute tes courses d’une photo, demande une recette avec ce qui périme et laisse l’assistant mettre le stock à jour."
+	},
+	"sharing": {
+		"title": "Liste de courses et garde-manger partagés en famille",
+		"description": "Application gratuite pour partager la liste de courses, l’inventaire du garde-manger et les recettes en famille, en couple ou en colocation. Invite par e-mail ou par lien."
+	},
+	"legal": {
+		"title": "Mentions légales",
+		"description": "Éditeur, hébergement, conditions d’utilisation et données personnelles de Mon Garde-Manger."
+	},
+	"recipes": {
+		"title": "Application gratuite pour ranger ses recettes et cuisiner",
+		"description": "Range tes recettes dans une application gratuite : recherche par ingrédient, étapes avec leurs quantités, minuteurs et mode cuisine sur plusieurs écrans."
+	},
+	"shopping": {
+		"title": "Application de liste de courses reliée à ton garde-manger",
+		"description": "Application gratuite : les produits terminés et les ingrédients d’une recette rejoignent ta liste de courses, triée par rayon, puis tes achats passent dans l’inventaire."
+	},
+	"home": {
+		"title": "Application d’inventaire garde-manger et recettes, avec Claude",
+		"description": "Application gratuite pour tenir l’inventaire de ton garde-manger avec les dates de péremption et ranger tes recettes. Se relie à Claude ou à ChatGPT."
+	},
+	"expiry": {
+		"title": "Application pour suivre les dates de péremption du frigo",
+		"description": "Note la DLC ou la DDM de chaque produit : ce qui périme remonte en haut, et un e-mail ou une notification te prévient le matin. Application gratuite."
+	}
+}

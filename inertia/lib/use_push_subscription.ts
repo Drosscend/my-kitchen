@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { toast } from '~/components/ui/toast';
+import { useTranslate } from '~/lib/translate';
 
 /**
  * iPhone and iPad only offer push to the app installed on the home screen (`install_app`), not to Safari.
@@ -23,6 +24,7 @@ function permissionSupport(): PushSupport {
 }
 
 export function usePushSubscription() {
+	const t = useTranslate();
 	const [support, setSupport] = useState(initialSupport);
 	const [endpoint, setEndpoint] = useState<string | null>(null);
 
@@ -55,7 +57,7 @@ export function usePushSubscription() {
 			.catch(() => null);
 
 		if (!subscription) {
-			toast.error("Ce navigateur n'a pas pu activer les notifications, réessaie plus tard");
+			toast.error(t('account.notifications.failed'));
 
 			return null;
 		}

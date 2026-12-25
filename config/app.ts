@@ -21,7 +21,7 @@ export const http = defineConfig({
 	 * "_method" parameter.
 	 */
 	allowMethodSpoofing: false,
-	useAsyncLocalStorage: false,
+	useAsyncLocalStorage: true,
 	redirect: {
 		/**
 		 * When enabled, all redirects automatically carry over the current

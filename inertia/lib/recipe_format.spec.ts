@@ -33,7 +33,7 @@ test.group('Step text', () => {
 	test('shows its timer where it is mentioned, and nothing once it has none', ({ assert }) => {
 		const step = { ref: 'rest', title: null, content: 'Laisser lever {timer}.', timerSeconds: 600 };
 
-		assert.equal(resolveStep(step, new Map()), 'Laisser lever 10min.');
-		assert.equal(resolveStep({ ...step, timerSeconds: null }, new Map()), 'Laisser lever.');
+		assert.equal(resolveStep(step, new Map(), 'fr'), 'Laisser lever 10min.');
+		assert.equal(resolveStep({ ...step, timerSeconds: null }, new Map(), 'fr'), 'Laisser lever.');
 	});
 });

@@ -1,0 +1,18 @@
+{
+	"choose_date": "Choisir une date",
+	"no_date": "Sans date",
+	"exact_date": "Date exacte",
+	"label": "Péremption",
+	"missing": "Choisis une date, ou « Sans date »",
+	"durations": {
+		"days": "{count, plural, one {# jour} other {# jours}}",
+		"weeks": "{count, plural, one {# semaine} other {# semaines}}",
+		"months": "{count, plural, one {# mois} other {# mois}}",
+		"years": "{count, plural, one {# an} other {# ans}}"
+	},
+	"today": "Aujourd’hui",
+	"tomorrow": "Demain",
+	"in_days": "Dans {count} j",
+	"expired": "Périmé",
+	"check": "À vérifier"
+}

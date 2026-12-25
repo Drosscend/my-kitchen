@@ -12,6 +12,7 @@ import { Page, PageHeader } from '~/components/page';
 import { ReceivedInvitations } from '~/components/received_invitations';
 import { SettingsCard, SettingsLinkRow, SettingsSection } from '~/components/settings';
 import { Button } from '~/components/ui/button';
+import { useTranslate } from '~/lib/translate';
 import { usePushSubscription } from '~/lib/use_push_subscription';
 import { type InertiaProps } from '~/types';
 
@@ -38,21 +39,22 @@ export default function ShowAccount({
 	canSignInWithGoogle,
 	departureReasons,
 }: PageProps) {
+	const t = useTranslate();
 	const { household, invitations = [] } = usePage().props;
 	const push = usePushSubscription();
 
 	return (
 		<>
-			<Head title="Mon compte" />
+			<Head title={t('account.page_title')} />
 			<Page>
 				<PageHeader
-					title="Compte"
+					title={t('account.title')}
 					actions={
 						<Form route="session.destroy">
 							{push.endpoint && <input type="hidden" name="device" value={push.endpoint} />}
 							<Button type="submit" variant="outline" size="lg">
 								<LogOutIcon data-icon="inline-start" />
-								Se déconnecter
+								{t('common.sign_out')}
 							</Button>
 						</Form>
 					}
@@ -61,17 +63,17 @@ export default function ShowAccount({
 					{invitations.length > 0 && <ReceivedInvitations invitations={invitations} />}
 					<div className="grid items-start gap-x-8 gap-y-10 lg:grid-cols-2">
 						<div className="flex min-w-0 flex-col gap-10">
-							<SettingsSection id="profile" title="Profil">
+							<SettingsSection id="profile" title={t('account.profile')}>
 								<AccountProfile account={account} />
 							</SettingsSection>
-							<SettingsSection id="connection" title="Connexion">
+							<SettingsSection id="connection" title={t('account.sign_in')}>
 								<AccountConnection account={account} canSignInWithGoogle={canSignInWithGoogle} />
 							</SettingsSection>
-							<SettingsSection id="assistants" title="Assistants">
+							<SettingsSection id="assistants" title={t('account.assistants.title')}>
 								<AccountAssistants oauthConnections={oauthConnections} mcpUrl={mcpUrl} />
 							</SettingsSection>
 						</div>
-						<SettingsSection id="notifications" title="Notifications">
+						<SettingsSection id="notifications" title={t('account.notifications.title')}>
 							<AccountNotifications
 								push={push}
 								notifications={notifications}
@@ -83,8 +85,8 @@ export default function ShowAccount({
 								<SettingsCard>
 									<SettingsLinkRow
 										href={client.urlFor('households.show', { household: household.id })}
-										label="Délais avant la date"
-										value="Sur la page du foyer"
+										label={t('households.warnings.title')}
+										value={t('account.on_household_page')}
 									/>
 								</SettingsCard>
 							)}

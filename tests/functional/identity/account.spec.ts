@@ -284,7 +284,7 @@ test.group('Account', (group) => {
 		const deleted = await client.delete('/account').loginAs(user).form({ email: 'ADA@example.com' });
 
 		refused.assertFlashMessage('inputErrorsBag', {
-			email: ["L'adresse saisie n'est pas celle du compte"],
+			email: ['L’adresse saisie n’est pas celle du compte'],
 		});
 		assertRedirectedTo(deleted, '/login');
 		const adaAccount = await storedUser('ada@example.com');

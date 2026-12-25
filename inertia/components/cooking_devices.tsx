@@ -1,6 +1,7 @@
 import { SignalIcon, WifiIcon } from 'lucide-react';
 import { useState } from 'react';
 import { client } from '~/client';
+import { useTranslate } from '~/lib/translate';
 
 /**
  * The demo keeps its real size, scaled down to the frame: the cooking mode lays itself out for the screen it is on.
@@ -71,19 +72,23 @@ function Phone({ title, battery, wifi }: { title: string; battery: number; wifi?
 }
 
 export function CookingDevices() {
+	const t = useTranslate();
+
 	return (
 		<div className="grid grid-cols-2 items-end gap-x-4 gap-y-8 sm:gap-x-8 lg:grid-cols-[minmax(0,1fr)_13rem_13rem]">
 			<figure className="col-span-2 lg:col-span-1 lg:mr-8">
 				<div className="rounded-t-2xl bg-[#2b2520] p-2.5 pb-3 shadow-[inset_0_0_0_2px_#4a4038] sm:p-3.5 sm:pb-4">
 					<div className="overflow-hidden rounded-md">
-						<Screen width={1280} height={800} title="Le PC de la cuisine" />
+						<Screen width={1280} height={800} title={t('cooking_devices.computer')} />
 					</div>
 				</div>
 				<div className="mx-[-4%] h-3 rounded-b-xl bg-linear-180 from-[#cfc5b1] to-[#a89c86] shadow-[0_24px_30px_-18px_rgb(41_35_30/0.6)] sm:h-4" />
-				<figcaption className="mt-3 text-center text-sm text-muted-foreground">Le PC de la cuisine</figcaption>
+				<figcaption className="mt-3 text-center text-sm text-muted-foreground">
+					{t('cooking_devices.computer')}
+				</figcaption>
 			</figure>
-			<Phone title="Ton téléphone" battery={62} wifi />
-			<Phone title="Le téléphone de Sam" battery={34} />
+			<Phone title={t('cooking_devices.your_phone')} battery={62} wifi />
+			<Phone title={t('cooking_devices.sam_phone')} battery={34} />
 		</div>
 	);
 }

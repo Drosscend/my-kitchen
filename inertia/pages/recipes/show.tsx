@@ -7,22 +7,24 @@ import { RecipeDetail } from '~/components/recipe_detail';
 import { Button } from '~/components/ui/button';
 import { type Recipe } from '~/lib/recipe_types';
 import { type RecipeShoppingIngredient } from '~/lib/shopping_types';
+import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ recipe: Recipe; shopping: RecipeShoppingIngredient[] }>;
 
 function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
+	const t = useTranslate();
 	const household = useHousehold();
 	const router = useRouter();
 
 	return (
 		<ConfirmDeleteDialog
-			title="Supprimer la recette ?"
-			description={`« ${title} » disparaît définitivement de la bibliothèque.`}
+			title={t('recipes.delete.title')}
+			description={t('recipes.delete.description', { title })}
 			onConfirm={() => router.visit({ route: 'recipes.destroy', routeParams: { household: household.id, id } })}
 			trigger={
-				<Button variant="ghost" size="icon" aria-label={`Supprimer ${title}`}>
+				<Button variant="ghost" size="icon" aria-label={t('recipes.delete.action', { title })}>
 					<Trash2Icon className="text-muted-foreground" />
 				</Button>
 			}
@@ -31,6 +33,7 @@ function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
 }
 
 export default function ShowRecipe({ recipe, shopping }: PageProps) {
+	const t = useTranslate();
 	const household = useHousehold();
 
 	return (
@@ -44,7 +47,7 @@ export default function ShowRecipe({ recipe, shopping }: PageProps) {
 						render={<Link route="recipes.index" routeParams={{ household: household.id }} />}
 					>
 						<ArrowLeftIcon data-icon="inline-start" />
-						Recettes
+						{t('recipes.title')}
 					</Button>
 					<div className="flex items-center gap-1">
 						<Button
@@ -52,7 +55,7 @@ export default function ShowRecipe({ recipe, shopping }: PageProps) {
 							render={<Link route="recipes.edit" routeParams={{ household: household.id, id: recipe.id }} />}
 						>
 							<PencilIcon data-icon="inline-start" />
-							Modifier
+							{t('common.edit')}
 						</Button>
 						<DeleteRecipeDialog id={recipe.id} title={recipe.title} />
 					</div>

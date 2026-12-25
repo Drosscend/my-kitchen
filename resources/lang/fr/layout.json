@@ -1,0 +1,17 @@
+{
+	"navigation": "Navigation",
+	"legal": "Mentions légales",
+	"terms": "Conditions d’utilisation",
+	"privacy": "Données personnelles",
+	"recipes": "Application de recettes",
+	"expiry": "Dates de péremption",
+	"shopping": "Liste de courses",
+	"sharing": "Partage en famille",
+	"assistant": "Assistant IA",
+	"sections": {
+		"inventory": "Inventaire",
+		"shopping": "Courses",
+		"recipes": "Recettes",
+		"account": "Compte"
+	}
+}

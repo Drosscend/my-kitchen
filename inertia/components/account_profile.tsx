@@ -3,8 +3,11 @@ import { type Data } from '@generated/data';
 import { TextField } from '~/components/form_field';
 import { SettingsCard } from '~/components/settings';
 import { Button } from '~/components/ui/button';
+import { useTranslate } from '~/lib/translate';
 
 export function AccountProfile({ account }: { account: Data.Identity.AccountDetails }) {
+	const t = useTranslate();
+
 	return (
 		<SettingsCard>
 			<Form
@@ -18,7 +21,7 @@ export function AccountProfile({ account }: { account: Data.Identity.AccountDeta
 						<div className="min-w-0 flex-[1_1_13.75rem]">
 							<TextField
 								name="name"
-								label="Prénom"
+								label={t('common.first_name')}
 								autoComplete="given-name"
 								defaultValue={account.name}
 								required
@@ -26,7 +29,7 @@ export function AccountProfile({ account }: { account: Data.Identity.AccountDeta
 							/>
 						</div>
 						<Button type="submit" disabled={processing} className="sm:mt-7">
-							Enregistrer
+							{t('common.save')}
 						</Button>
 					</>
 				)}

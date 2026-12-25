@@ -1,6 +1,5 @@
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
-import { plural } from '#core/text';
 import { AddIngredientDialog } from '~/components/add_ingredient_dialog';
 import { CopyPantryButton } from '~/components/copy_pantry_button';
 import { InventoryList } from '~/components/inventory_list';
@@ -9,6 +8,7 @@ import { Page, PageHeader } from '~/components/page';
 import { UrgentShelf } from '~/components/urgent_shelf';
 import { WelcomeDialog } from '~/components/welcome_dialog';
 import { type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
+import { useTranslate } from '~/lib/translate';
 import { useInventoryFilter } from '~/lib/use_inventory_filter';
 import { type InertiaProps } from '~/types';
 
@@ -20,6 +20,8 @@ type PageProps = InertiaProps<{
 }>;
 
 export default function Inventory({ ingredients, catalog, commonProducts, showWelcome }: PageProps) {
+	const t = useTranslate();
+
 	const { filters, sort, filtered, hasActiveFilters, updateFilters, setSort, resetFilters } =
 		useInventoryFilter(ingredients);
 
@@ -27,14 +29,14 @@ export default function Inventory({ ingredients, catalog, commonProducts, showWe
 
 	return (
 		<>
-			<Head title="Inventaire" />
+			<Head title={t('inventory.title')} />
 			<Page>
 				<PageHeader
-					title="Inventaire"
+					title={t('inventory.title')}
 					meta={
 						filtered.length === ingredients.length
-							? plural(ingredients.length, 'ingrédient')
-							: `${filtered.length} sur ${ingredients.length}`
+							? t('inventory.count', { count: ingredients.length })
+							: t('common.filtered_count', { shown: filtered.length, total: ingredients.length })
 					}
 					actions={
 						<>

@@ -1,6 +1,7 @@
 import { client } from '~/client';
 import { Button } from '~/components/ui/button';
 import { trackEvent } from '~/lib/track_event';
+import { useTranslate } from '~/lib/translate';
 
 /**
  * The branding rules of Google ask for this logo on a sign-in button.
@@ -32,6 +33,8 @@ function GoogleLogo() {
  * The redirect leaves for Google, which an XHR cannot follow: a full page navigation, not an Inertia visit.
  */
 export function GoogleSignIn() {
+	const t = useTranslate();
+
 	return (
 		<div className="mb-6 space-y-6">
 			<Button
@@ -42,11 +45,11 @@ export function GoogleSignIn() {
 				onClick={() => trackEvent('google-click')}
 			>
 				<GoogleLogo />
-				Continuer avec Google
+				{t('auth.google')}
 			</Button>
 			<div className="flex items-center gap-3 text-xs text-muted-foreground">
 				<span className="h-px flex-1 bg-border" />
-				ou avec ton adresse e-mail
+				{t('auth.or_email')}
 				<span className="h-px flex-1 bg-border" />
 			</div>
 		</div>

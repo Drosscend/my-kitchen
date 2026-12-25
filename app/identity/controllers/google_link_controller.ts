@@ -5,9 +5,9 @@ export default class GoogleLinkController {
 	/**
 	 * Google sends every user back to the same address: the session tells the callback that this one asked for a link.
 	 */
-	async execute({ ally, auth, response, session }: HttpContext) {
+	async execute({ ally, auth, response, session, i18n }: HttpContext) {
 		if (!isGoogleSignInEnabled) {
-			session.flash('error', "La connexion avec Google n'est pas disponible");
+			session.flash('error', i18n.t('refusals.google_unavailable'));
 
 			return response.redirect().toRoute('account.show');
 		}

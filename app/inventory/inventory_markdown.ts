@@ -17,7 +17,7 @@ function section(i18n: I18n, items: IngredientView[], title: string) {
 
 		for (const item of categoryItems) {
 			const unit = i18n.t(`catalog.units.${item.unit}`, { count: item.quantity });
-			const perishableTag = item.isPerishable ? ' (périssable)' : '';
+			const perishableTag = item.isPerishable ? ` (${i18n.t('catalog.perishable')})` : '';
 			lines.push(`- ${item.name}: ${item.quantity} ${unit}${perishableTag}${expiries(i18n, item)}`);
 		}
 	}

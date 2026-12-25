@@ -11,6 +11,7 @@ import {
 	type TimerChange,
 } from '~/lib/cooking_timers';
 import { type CookingSessionPayload } from '~/lib/cooking_types';
+import { useTranslate } from '~/lib/translate';
 
 type DemoState = Pick<CookingSessionPayload['state'], 'currentStepIndex' | 'activeTimers'> & {
 	changedAt: number;
@@ -27,6 +28,8 @@ export function useCookingDemo(
 	firstStepIndex: number,
 	onShared: (code: string, sharer: boolean) => void,
 ) {
+	const t = useTranslate();
+
 	const [state, setState] = useState<DemoState>({
 		currentStepIndex: firstStepIndex,
 		activeTimers: {},
@@ -93,7 +96,7 @@ export function useCookingDemo(
 			channel.current?.postMessage({ type: 'shared', code });
 			onShared(code, true);
 		} catch {
-			toast.error('Impossible de partager la démo, réessaie plus tard');
+			toast.error(t('cooking.share_failed'));
 		}
 	}
 
