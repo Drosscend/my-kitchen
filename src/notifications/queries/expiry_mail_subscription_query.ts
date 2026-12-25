@@ -4,8 +4,7 @@ import { readUnsubscribeToken } from '#notifications/domain/unsubscribe_token';
 import { NotificationSettingsQuery } from '#notifications/queries/notification_settings_query';
 
 /**
- * Whether the account an unsubscribe link was signed for still gets the
- * morning mail: null for a forged link, off for a deleted account.
+ * Null for a forged link, off for a deleted account.
  */
 @inject()
 export class ExpiryMailSubscriptionQuery {

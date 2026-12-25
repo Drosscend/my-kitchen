@@ -4,11 +4,6 @@ import { oauthProvider } from '#app/oauth/provider';
 import { mcpResourceUrl } from '#config/mcp';
 import { RecordOAuthConnectionUse } from '#identity/actions/record_oauth_connection_use';
 
-/**
- * Checks an access token against the authorization server storage: it
- * must exist, be unexpired, have been issued for the MCP endpoint and
- * belong to a connection nobody revoked.
- */
 export const mcpTokenVerifier: OAuthTokenVerifier = {
 	async verifyAccessToken(token) {
 		const accessToken = await oauthProvider.AccessToken.find(token);

@@ -5,14 +5,10 @@ import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
 /**
- * Whoever holds a browser after its user signed out must not read their
- * alerts. Their other devices keep them.
+ * Whoever holds a browser after its user signed out must not read their alerts.
  */
 @inject()
 export class RemoveSignedOutDevice {
-	/**
-	 * `device` is the push endpoint of the browser, if it has one.
-	 */
 	static readonly validator = vine.create({
 		device: vine.string().optional(),
 	});

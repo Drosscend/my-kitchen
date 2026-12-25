@@ -6,8 +6,7 @@ import type { OAuthConnectionNotFoundError } from '#identity/actions/revoke_oaut
 import type { InferInput } from '@vinejs/vine/types';
 
 /**
- * Dates the last call of a connected assistant, shown on the account page. A token stored by a refresh under way when
- * its connection was revoked outlives it: its call is refused.
+ * A token stored by a refresh under way when its connection was revoked outlives it: its call is refused here.
  */
 @inject()
 export class RecordOAuthConnectionUse {

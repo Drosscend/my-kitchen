@@ -2,9 +2,8 @@ let audioContext: AudioContext | null = null;
 let wakeLock: WakeLockSentinel | null = null;
 
 /**
- * Mobile browsers create the audio context suspended and only resume
- * it from a user gesture, so every button that may lead to a timer
- * ending calls this first.
+ * Mobile browsers only resume an audio context from a user gesture: every button that may lead to a timer ending calls
+ * this first.
  */
 export function ensureAudioContext() {
 	audioContext ??= new AudioContext();
@@ -38,8 +37,7 @@ export function playTimerSound() {
 }
 
 /**
- * Keeps the screen on for the whole cooking mode: hands are busy and a
- * sleeping phone throttles timeouts and blocks the vibration.
+ * A sleeping phone throttles timeouts and blocks the vibration.
  */
 export async function acquireWakeLock() {
 	if (!('wakeLock' in navigator) || wakeLock) {

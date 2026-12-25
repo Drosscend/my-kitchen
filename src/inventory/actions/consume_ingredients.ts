@@ -17,10 +17,6 @@ type ConsumeIngredientsResult = Result<
 	HouseholdNotFoundError | (IngredientNotFoundError & { id: string })
 >;
 
-/**
- * What a recipe used, taken off the shelves in one go: nothing changes
- * when one of the ingredients is unknown.
- */
 @inject()
 export class ConsumeIngredients {
 	static readonly validator = vine.create({

@@ -7,10 +7,6 @@ import type { HttpContext } from '@adonisjs/core/http';
 export default class RemoveShoppingItemController {
 	constructor(private readonly removeShoppingItems: RemoveShoppingItems) {}
 
-	/**
-	 * Back to the page it came from: the pantry offers to undo an automatic
-	 * addition, the list to put the item back.
-	 */
 	async execute({ response, auth, householdId, session, params }: HttpContext) {
 		const result = await this.removeShoppingItems.execute(auth.getUserOrFail(), {
 			householdId: householdId.toString(),

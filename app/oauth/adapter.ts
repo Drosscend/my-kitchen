@@ -6,10 +6,6 @@ async function repository() {
 	return app.container.make(OAuthModelRepository);
 }
 
-/**
- * Bridges the storage contract of oidc-provider to the Postgres
- * repository. The provider builds one instance per model kind.
- */
 export class OAuthAdapter implements Adapter {
 	constructor(private readonly kind: string) {}
 

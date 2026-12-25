@@ -98,9 +98,6 @@ export const categoryHelp = INGREDIENT_CATEGORY_VALUES.map(
 	(value) => `${value} (${INGREDIENT_CATEGORIES[value].label})`,
 ).join(', ');
 
-/**
- * The pantry as tools, every one scoped to a household of the token's owner.
- */
 export async function registerInventoryTools(toolbox: McpToolbox) {
 	const [
 		inventory,

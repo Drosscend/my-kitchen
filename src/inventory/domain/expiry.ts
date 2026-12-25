@@ -9,9 +9,6 @@ import {
 } from '#inventory/domain/catalog';
 import { daysUntil, isValid, parseISO } from '#utils/dates';
 
-/**
- * A calendar date, `YYYY-MM-DD`, with no time nor time zone.
- */
 export interface Expiry {
 	on: string;
 	kind: ExpiryKind;
@@ -41,8 +38,7 @@ export function validateExpiryDate(value: string): Result<string, InvalidExpiryD
 }
 
 /**
- * The date of a batch that reaches the pantry, null for none. A fresh
- * product has to say it has none.
+ * A fresh product has to say it has no date.
  */
 export function validateNewExpiryDate(
 	{ name, state }: { name: string; state: IngredientState },
@@ -56,8 +52,7 @@ export function validateNewExpiryDate(
 }
 
 /**
- * How many days before its date a batch becomes urgent: `perishable` for
- * a batch that truly spoils, `shelfStable` for any other one.
+ * `perishable` is for a batch that truly spoils, `shelfStable` for any other one.
  */
 export interface WarningDays {
 	perishable: number;
@@ -65,13 +60,10 @@ export interface WarningDays {
 }
 
 /**
- * The days a household set, null where the catalog value applies.
+ * Null where the catalog value applies.
  */
 export type CustomWarningDays = Record<keyof WarningDays, number | null>;
 
-/**
- * The warning days of a category, the household's own where set.
- */
 export function warningDaysFor(category: IngredientCategory, custom?: CustomWarningDays): WarningDays {
 	const defaults = INGREDIENT_CATEGORIES[category];
 
@@ -89,9 +81,7 @@ interface ExpiryContext {
 }
 
 /**
- * Freezing suspends expiry the way it suspends perishability.
- * The state alone cannot tell a batch that truly spoils: a use by date,
- * printed on the pack, says it as well.
+ * Freezing suspends expiry. A use by date tells a batch that truly spoils, whatever the state says.
  */
 export function expiryStatus(expiry: Expiry | null, context: ExpiryContext): ExpiryStatus {
 	if (!expiry || context.state === 'frozen') {
@@ -110,19 +100,12 @@ export function expiryStatus(expiry: Expiry | null, context: ExpiryContext): Exp
 	return daysLeft <= warning ? 'soon' : 'ok';
 }
 
-/**
- * Expired, soon or to check: what the pantry shows first and the digest
- * sends, from the most urgent.
- */
 export const URGENT_STATUSES = ['expired', 'soon', 'check'] as const;
 
 export function isUrgent(status: ExpiryStatus) {
 	return URGENT_STATUSES.some((urgent) => urgent === status);
 }
 
-/**
- * The higher, the sooner to eat: expired first, no date last.
- */
 export function urgencyOf(status: ExpiryStatus) {
 	return URGENCY[status];
 }
@@ -138,8 +121,7 @@ interface ExpiryRecord {
 }
 
 /**
- * Narrows the expiry columns of a batch: a kind outside the catalog, or a
- * date without its kind, is corrupt data.
+ * A kind outside the catalog, or a date without its kind, is corrupt data.
  */
 export function parseExpiry({ id, expires_on: on, expiry_kind: kind }: ExpiryRecord): Expiry | null {
 	if (on === null && kind === null) {

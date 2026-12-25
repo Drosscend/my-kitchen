@@ -7,8 +7,8 @@ import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
 
 /**
- * An ingredient spans two tables: the Action calling `insert` or `update`
- * owns the transaction that keeps them together.
+ * An ingredient spans two tables: the Action calling `insert` or `update` owns the transaction that keeps them
+ * together.
  */
 @inject()
 export class IngredientRepository {
@@ -34,11 +34,6 @@ export class IngredientRepository {
 		await this.#insertBatches(ingredient);
 	}
 
-	/**
-	 * Reads an ingredient and holds it until the end of the transaction: its
-	 * stock stays true until the commit. The rows that only refer to it, such
-	 * as a shopping item, are let through.
-	 */
 	async lock(householdId: HouseholdIdentifier, id: string) {
 		const database = this.transactions.currentDatabase();
 
@@ -102,9 +97,6 @@ export class IngredientRepository {
 		await this.#insertBatches(ingredient);
 	}
 
-	/**
-	 * Returns whether the household had it.
-	 */
 	async delete(householdId: HouseholdIdentifier, id: string) {
 		const result = await this.transactions
 			.currentDatabase()

@@ -14,9 +14,7 @@ import type { InferInput } from '@vinejs/vine/types';
 type UpdateExpiryWarningsResult = Result<void, NotCreatorError>;
 
 /**
- * The warning days are a setting of the household, which only its creator
- * changes. They come as a full set: a category left out, or a null day, goes
- * back to the catalog value.
+ * The days come as a full set: a category left out, or a null day, goes back to the catalog value.
  */
 @inject()
 export class UpdateExpiryWarnings {

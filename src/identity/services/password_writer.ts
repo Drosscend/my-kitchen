@@ -9,9 +9,7 @@ import type { User } from '#identity/domain/user';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
 /**
- * Replaces a password, whether changed or reset, in the transaction of the
- * Action. A reset link or an address change requested before must not undo
- * it.
+ * A reset link or an address change requested before must not undo a new password.
  */
 @inject()
 export class PasswordWriter {
@@ -29,9 +27,6 @@ export class PasswordWriter {
 		return user;
 	}
 
-	/**
-	 * Once committed, the owner hears of it by mail and on their devices.
-	 */
 	async announce(user: User) {
 		await mail.sendLater(new PasswordChangedMail(user.email, new Date()));
 		await AccountAlert.dispatch(user, { type: 'password_changed' });

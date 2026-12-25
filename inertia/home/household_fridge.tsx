@@ -11,10 +11,6 @@ interface HouseholdFridgeProps {
 	className?: string;
 }
 
-/**
- * A household as a fridge: its name on the freezer, one magnet per
- * member, and what they share pinned below.
- */
 function HouseholdFridge({ name, members, children, className }: HouseholdFridgeProps) {
 	return (
 		<div
@@ -100,10 +96,6 @@ export function SharedFridge() {
 	);
 }
 
-/**
- * Camille's magnet hangs on both doors: the household of the sign-up, and
- * one joined since.
- */
 export function TwoFridges() {
 	return (
 		<div className="grid grid-cols-2 items-end gap-4 sm:gap-8">

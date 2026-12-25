@@ -19,10 +19,8 @@ type DemoState = Pick<CookingSessionPayload['state'], 'currentStepIndex' | 'acti
 type DemoMessage = { type: 'hello' } | { type: 'state'; state: DemoState } | { type: 'shared'; code: string };
 
 /**
- * The cooking session API without a server: every frame of the demo on a
- * page shares its state through a BroadcastChannel, the way devices share
- * a real session through the polling endpoint. Sharing turns it into a
- * real session: `onShared` hears its code in every frame.
+ * The frames of the demo on a page share its state through a BroadcastChannel, as devices share a real session by
+ * polling.
  */
 export function useCookingDemo(
 	stepCount: number,

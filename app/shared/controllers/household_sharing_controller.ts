@@ -1,9 +1,6 @@
 import { seo } from '#app/shared/seo';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * The page that presents households and what their members share to visitors.
- */
 export default class HouseholdSharingController {
 	render({ inertia }: HttpContext) {
 		return inertia.render('features/sharing', {

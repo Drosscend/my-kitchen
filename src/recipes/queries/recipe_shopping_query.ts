@@ -10,10 +10,6 @@ export interface RecipeShoppingView extends RecipeIngredientProperties {
 	status: 'listed' | 'in_stock' | 'missing';
 }
 
-/**
- * What the pantry and the shopping list already hold of a recipe, by name:
- * quantities are not compared. Null for a stranger.
- */
 @inject()
 export class RecipeShoppingQuery {
 	constructor(

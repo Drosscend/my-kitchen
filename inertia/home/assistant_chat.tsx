@@ -1,10 +1,6 @@
 import { ArrowUpIcon, ChevronRightIcon, PlusIcon, SlidersHorizontalIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 
-/**
- * One tool call as chat assistants show it: a collapsed line naming the
- * connector and the tool, the exchanged JSON underneath.
- */
 function ToolCall({ tool, request, response }: { tool: string; request: string; response: string }) {
 	return (
 		<details className="group w-fit max-w-full rounded-lg border border-[#e5e2da] bg-white text-[13px] text-[#5e5a54] open:w-full">
@@ -32,10 +28,6 @@ function UserMessage({ children }: { children: ReactNode }) {
 	);
 }
 
-/**
- * A conversation with an assistant connected to the MCP server, drawn in
- * the neutral look of a chat app rather than the site's.
- */
 export function AssistantChat() {
 	return (
 		<div className="flex flex-col overflow-hidden rounded-2xl border border-[#e5e2da] bg-[#faf9f5] font-[system-ui,sans-serif] text-[#2b2925] shadow-[0_40px_60px_-40px_rgb(41_35_30/0.5)]">

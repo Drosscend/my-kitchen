@@ -27,9 +27,6 @@ const SOUP: RecipeInput = {
 	steps: [{ ref: 'cook', content: 'Cuire {leek}.', timerSeconds: 1200 }],
 };
 
-/**
- * Ada and Bob share the kitchen of Ada, which has a recipe of soup.
- */
 async function sharedLibrary() {
 	const ada = await createUser('ada@example.com');
 	const bob = await createUser('bob@example.com');

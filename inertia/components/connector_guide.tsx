@@ -21,10 +21,6 @@ function Steps({ children }: { children: ReactNode }) {
 	);
 }
 
-/**
- * How to add the MCP server to an assistant, with the labels each app
- * shows today. Embedded in a card, it stacks and drops its own paper.
- */
 export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?: boolean }) {
 	const [assistant, setAssistant] = useState<'claude' | 'chatgpt'>('claude');
 

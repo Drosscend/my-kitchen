@@ -10,8 +10,7 @@ export interface InvalidTokenError {
 }
 
 /**
- * The clear value is handed to the caller once, only its hash is stored:
- * a database leak does not hand out usable tokens.
+ * Only the hash is stored, so a leaked database hands out no usable token.
  */
 export function generateSecureToken(): SecureToken {
 	const value = randomBytes(32).toString('base64url');

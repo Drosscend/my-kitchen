@@ -15,21 +15,14 @@ import type { InferInput } from '@vinejs/vine/types';
 type UpdateCookingSessionResult = Result<CookingSession, SessionNotFoundError>;
 
 /**
- * It takes no actor on purpose: the code is the only credential, and whoever
- * holds it, with or without an account, drives the steps and the timers.
- *
- * The server stamps every change: two devices have no clock in common.
- * The session row stays locked from the read to the write, so changes
- * from two devices are applied one after the other, each on the state
- * the previous one left. The stamp is taken under the lock: a device that
- * polled the previous change would take an earlier one for already seen.
+ * It takes no actor: the code is the only credential. The change is stamped under the lock, or a device that polled the
+ * previous one would take it for already seen.
  */
 @inject()
 export class UpdateCookingSession {
 	static readonly validator = vine.create({
 		code: vine.string().regex(SESSION_CODE_PATTERN),
 		currentStepIndex: vine.number().withoutDecimals().optional(),
-		// Only the timers that change, null for one that is reset.
 		activeTimers: vine
 			.record(
 				vine

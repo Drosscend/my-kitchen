@@ -11,7 +11,7 @@ inertia/            pages, layouts, components, browser state
 utils/              the only code the server and the browser share
 ```
 
-The capabilities are `identity`, `households` (the people sharing a kitchen), `inventory` (pantry and shopping list), `recipes`, `cooking` and `notifications`. The `capability-dependency-order` lint rule checks the direction of their dependencies ([ADR 0015](../adr/0015-one-way-dependencies-between-capabilities.md)).
+The capabilities are `identity`, `households` (the people sharing a kitchen), `inventory` (pantry and shopping list), `recipes`, `cooking` and `notifications`. `oxlint.config.ts` checks the direction of their dependencies ([ADR 0015](../adr/0015-one-way-dependencies-between-capabilities.md)).
 
 `app/shared` and `src/shared` hold what several capabilities need, `src/core` the domain building blocks. `app/mcp` adapts the MCP SDK to the same Actions and Queries as the pages, and `app/oauth` mounts the authorization server that issues its tokens. `config`, `start`, `commands` and `database` keep their AdonisJS roles.
 

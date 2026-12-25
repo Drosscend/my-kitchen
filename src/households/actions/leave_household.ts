@@ -11,10 +11,6 @@ import type { InferInput } from '@vinejs/vine/types';
 
 type LeaveHouseholdResult = Result<void, HouseholdNotFoundError | CreatorStaysError>;
 
-/**
- * A member leaves without taking anything: what they added stays with
- * the household. The last one out deletes it with its data.
- */
 @inject()
 export class LeaveHousehold {
 	static readonly validator = vine.create({

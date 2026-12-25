@@ -29,10 +29,8 @@ import type { InferInput } from '@vinejs/vine/types';
 type AddIngredientResult = Result<Ingredient, HouseholdNotFoundError | InvalidExpiryDateError | MissingExpiryDateError>;
 
 /**
- * The quantity becomes a batch, with the expiry date if any. A product the
- * pantry already keeps in that state gets it, and only a new one, or one
- * counted in a unit that does not convert, becomes another ingredient. A
- * threshold given along replaces the one of the product already there.
+ * A product the pantry already keeps in that state gets the quantity; one counted in a unit that does not convert
+ * becomes another ingredient.
  */
 @inject()
 export class AddIngredient {

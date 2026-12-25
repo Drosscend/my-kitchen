@@ -3,8 +3,7 @@ import { defineRule } from '@oxlint/plugins';
 const ARROWS = ['\u2190', '\u2192', '\u21d0', '\u21d2'];
 
 /**
- * Keeps arrows to the icons: a raw character is read aloud and does not
- * follow the size and the stroke of the others.
+ * A raw arrow is read aloud and does not follow the size and the stroke of the icons.
  */
 export const noUiArrowRule = defineRule({
 	meta: {

@@ -14,8 +14,7 @@ export class EmailVerificationLink {
 	constructor(private readonly tokens: EmailVerificationTokenRepository) {}
 
 	/**
-	 * The mail that confirms the address of an account, or the new one it asks for. The caller sends it once its
-	 * transaction is committed.
+	 * The caller sends the mail once its transaction is committed.
 	 */
 	async issue(user: User, newEmail?: EmailAddress) {
 		const email = newEmail ?? user.emailAddress;

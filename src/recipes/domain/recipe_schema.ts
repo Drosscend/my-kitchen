@@ -23,8 +23,7 @@ export const recipeStepSchema = vine.object({
 });
 
 /**
- * The one rule for what a recipe may hold, whether a page or an assistant
- * writes it: what one of them saves, the other can save again.
+ * The one rule for a page and for an assistant: what one of them saves, the other can save again.
  */
 export const recipeSchema = vine.object({
 	title: vine.string().trim().minLength(1).maxLength(200),

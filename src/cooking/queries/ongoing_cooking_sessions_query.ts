@@ -13,17 +13,9 @@ export interface OngoingCookingSession {
 	currentStepIndex: number;
 	stepCount: number;
 	updatedAt: Date;
-	/**
-	 * The first name of the member who started it, null when it is the
-	 * actor or an account since deleted.
-	 */
 	startedBy: string | null;
 }
 
-/**
- * The sessions of a household that nobody closed, so any device of its
- * members can open them without the code. Null for a stranger.
- */
 @inject()
 export class OngoingCookingSessionsQuery {
 	constructor(

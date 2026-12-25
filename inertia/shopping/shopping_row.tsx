@@ -21,9 +21,6 @@ function scrollToRow(row: HTMLLIElement | null) {
 	row?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
-/**
- * A ticked row stays a moment, long enough to take it back, then folds away.
- */
 export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: ShoppingRowProps) {
 	const household = useHousehold();
 	const router = useRouter();

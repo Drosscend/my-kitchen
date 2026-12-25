@@ -4,9 +4,6 @@ import { InvitationQuery, type InvitationView } from '#households/queries/invita
 import type { User } from '#identity/domain/user';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * What the visitor of an invitation can do with it.
- */
 function statusOf(invitation: InvitationView | null, user: User | undefined) {
 	if (!invitation) {
 		return 'expired';
@@ -23,11 +20,6 @@ function statusOf(invitation: InvitationView | null, user: User | undefined) {
 	return invitation.isMember ? 'member' : 'invited';
 }
 
-/**
- * The page an invitation link opens, with or without an account: after
- * signing in, signing up or confirming their address, the visitor comes
- * back to it to join.
- */
 @inject()
 export default class InvitationController {
 	constructor(private readonly invitationQuery: InvitationQuery) {}

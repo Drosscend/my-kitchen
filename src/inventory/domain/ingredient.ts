@@ -14,10 +14,6 @@ import type { HouseholdIdentifier } from '#households/domain/household_identifie
 import type { Expiry } from '#inventory/domain/expiry';
 import type { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 
-/**
- * A part of the stock bought together, sharing one expiry date or none.
- * Its quantity is in the unit of its ingredient.
- */
 export interface IngredientBatchProperties {
 	id: string;
 	quantity: number;
@@ -32,30 +28,17 @@ interface IngredientProperties {
 	unit: IngredientUnit;
 	category: IngredientCategory;
 	state: IngredientState;
-	/**
-	 * In the unit of the ingredient: a smaller quantity is a low stock, and
-	 * zero never alerts.
-	 */
 	lowStockThreshold: number;
-	/**
-	 * What was bought last, the quantity the shopping list suggests.
-	 */
 	lastBatchQuantity: number | null;
 	batches: IngredientBatchProperties[];
 	createdAt: Date;
 	updatedAt: Date;
 }
 
-/**
- * The quantity and the threshold are in the new unit, if there is one.
- */
 type IngredientChanges = Partial<
 	Pick<IngredientProperties, 'name' | 'unit' | 'category' | 'state' | 'lowStockThreshold'>
 > & { quantity?: number };
 
-/**
- * Without a kind, a new date takes the usual one of the product.
- */
 interface BatchInput {
 	quantity: number;
 	expiresOn?: string | null;
@@ -73,22 +56,17 @@ export interface BatchNotFoundError {
 }
 
 /**
- * Below this, what is left of a batch is dust: three thirds, each rounded,
- * leave a millionth.
+ * Three thirds, each rounded, leave a millionth: below this, what is left of a batch is dust.
  */
 const DUST_QUANTITY = 1e-5;
 
 /**
- * A zero threshold never triggers.
+ * A zero threshold never alerts.
  */
 export function isLowStock(quantity: number, lowStockThreshold: number) {
 	return roundQuantity(quantity) < roundQuantity(lowStockThreshold);
 }
 
-/**
- * First expired, first out: dated batches by date, undated ones last, the
- * oldest first among equals.
- */
 function byExpiry(a: IngredientBatchProperties, b: IngredientBatchProperties) {
 	if (a.expiry?.on !== b.expiry?.on) {
 		if (!a.expiry) {
@@ -146,9 +124,6 @@ export class Ingredient extends Entity<IngredientProperties> {
 		return this.props.lastBatchQuantity;
 	}
 
-	/**
-	 * In consumption order.
-	 */
 	get batches() {
 		return this.props.batches.toSorted(byExpiry);
 	}
@@ -166,8 +141,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	/**
-	 * Whether going from `before` to this stock emptied the shelf or crossed
-	 * the low stock threshold. Staying low, or restocking, never counts.
+	 * Staying low, or restocking, never counts.
 	 */
 	ranOutSince(before: Ingredient) {
 		const previous = before.with({ unit: this.unit }, this.updatedAt).quantity;
@@ -178,12 +152,8 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	/**
-	 * A new entity carrying the changes: the stored one stays untouched
-	 * until the repository persists the result. A new unit converts what is
-	 * counted in the former one, and keeps the numbers when it measures
-	 * something else. Grams counted again in packets are shared out between
-	 * the batches, so each keeps its date, and tell what the threshold and the
-	 * last purchase are worth; without a new count, that purchase is forgotten.
+	 * A new unit converts the quantities, and keeps the numbers when it measures something else. A new count is shared
+	 * out between the batches, so each keeps its date.
 	 */
 	with({ quantity, ...changes }: IngredientChanges, at: Date) {
 		const { unit, lowStockThreshold, lastBatchQuantity } = this.props;
@@ -208,17 +178,15 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	/**
-	 * Quantities never go below zero: consuming more than the stock
-	 * leaves an empty shelf, not a debt. What is taken comes out of the
-	 * batches that expire first; what is added joins the latest batch.
+	 * Consuming more than the stock leaves an empty shelf, not a debt. What is taken comes out of the batches that expire
+	 * first.
 	 */
 	adjustedBy(delta: number, at: Date) {
 		return delta < 0 ? this.#consumed(-delta, at) : this.#restocked(delta, at);
 	}
 
 	/**
-	 * A batch with the same expiry as an existing one joins it, and makes it
-	 * the latest.
+	 * A batch with the same expiry as an existing one joins it, and makes it the latest.
 	 */
 	withBatch(input: BatchInput, at: Date) {
 		const expiry = this.#expiryOf(input, null);
@@ -317,10 +285,6 @@ export class Ingredient extends Entity<IngredientProperties> {
 		return current && { on: current.on, kind };
 	}
 
-	/**
-	 * Every change of the stock goes through here, which rounds it: a batch
-	 * rounded to nothing is gone.
-	 */
 	#withBatches(batches: IngredientBatchProperties[], at: Date, changes: Partial<IngredientProperties> = {}) {
 		const rounded = batches.map((batch) => ({ ...batch, quantity: roundQuantity(batch.quantity) }));
 

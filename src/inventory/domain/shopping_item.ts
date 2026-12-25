@@ -18,8 +18,8 @@ interface ShoppingItemProperties {
 	id: ShoppingItemIdentifier;
 	householdId: HouseholdIdentifier;
 	/**
-	 * The ingredient to restock, or null for something the pantry does not
-	 * know. A linked item takes its name, unit, category and state from it.
+	 * Null for something the pantry does not know. A linked item takes its name, unit, category and state from its
+	 * ingredient.
 	 */
 	ingredientId: string | null;
 	name: string;
@@ -43,9 +43,6 @@ export interface NewShoppingItem {
 	state?: IngredientState;
 }
 
-/**
- * What an item was when it left the list, to put it back.
- */
 export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'householdId'>;
 
 type ShoppingItemChanges = Partial<
@@ -72,8 +69,7 @@ type Product = Pick<
 >;
 
 /**
- * What two lines of a recipe ask of the same product. Amounts that do not
- * measure the same thing cannot add up: the first one stays.
+ * Amounts that do not measure the same thing cannot add up: the first one stays.
  */
 export function addAmounts(first?: Amount, second?: Amount): Amount | undefined {
 	const converted = first && second ? convertQuantity(second.quantity, second.unit, first.unit) : null;
@@ -81,9 +77,6 @@ export function addAmounts(first?: Amount, second?: Amount): Amount | undefined 
 	return first && converted ? { ...first, quantity: roundQuantity(first.quantity + converted) } : (first ?? second);
 }
 
-/**
- * Without a past purchase, the threshold gives the scale.
- */
 function usualQuantity(product: Product) {
 	return (
 		product.lastBatchQuantity || product.lowStockThreshold || (product.unit === 'g' || product.unit === 'mL' ? 500 : 1)
@@ -136,8 +129,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * An amount the unit of the pantry cannot express, three onions counted
-	 * in grams, gives way to the usual quantity.
+	 * An amount the unit of the pantry cannot express, three onions counted in grams, gives way to the usual quantity.
 	 */
 	static forProduct(householdId: HouseholdIdentifier, product: Product, amount?: Amount) {
 		return new ShoppingItem({
@@ -155,9 +147,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * Something the pantry does not know: the common products fill in what
-	 * is not said. The state of a common product goes with its category: green
-	 * beans asked for in a can are no longer fresh.
+	 * The state of a common product goes with its category: green beans asked for in a can are no longer fresh.
 	 */
 	static unlinked(householdId: HouseholdIdentifier, input: NewShoppingItem) {
 		const name = input.name.trim();
@@ -179,9 +169,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * An item put back as it was, at its place in the list. A linked item
-	 * whose ingredient is gone keeps its own copy and loses the link; one whose
-	 * ingredient changed its unit is counted in the new one.
+	 * An item whose ingredient is gone keeps its own copy, and one whose ingredient changed its unit is counted in the
+	 * new one.
 	 */
 	static restored(householdId: HouseholdIdentifier, removed: RemovedShoppingItem, product?: Product) {
 		return new ShoppingItem({
@@ -206,9 +195,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * The pantry decides the unit, category and state of a linked item: a
-	 * quantity given in another unit is converted. There is always something to
-	 * buy, never zero. A new category brings its default state along.
+	 * The pantry decides the unit, category and state of a linked item. There is always something to buy, never zero.
 	 */
 	with({
 		quantity,

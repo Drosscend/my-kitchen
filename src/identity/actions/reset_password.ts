@@ -47,7 +47,7 @@ export class ResetPassword {
 			const userId = UserIdentifier.fromString(found.userId);
 			await this.users.lockUserById(userId);
 
-			// Read again: the link may have ended while this waited for the lock.
+			// The link may have ended while this waited for the lock.
 			const token = await this.tokens.findValid(tokenHash, new Date());
 
 			if (!token) {

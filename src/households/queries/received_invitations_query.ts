@@ -11,10 +11,6 @@ export interface ReceivedInvitation {
 	expiresAt: Date;
 }
 
-/**
- * The invitations mailed to the address of a user, waiting on their
- * account page, for households they are not in yet.
- */
 @inject()
 export class ReceivedInvitationsQuery {
 	constructor(
@@ -35,10 +31,11 @@ export class ReceivedInvitationsQuery {
 			])
 			.where('household_invitations.email', '=', user.email)
 			.where('household_invitations.expires_at', '>', new Date())
-			.where(({ not, exists, selectFrom }) =>
-				not(
-					exists(
-						selectFrom('household_members')
+			.where((where) =>
+				where.not(
+					where.exists(
+						where
+							.selectFrom('household_members')
 							.select('household_members.user_id')
 							.whereRef('household_members.household_id', '=', 'households.id')
 							.where('household_members.user_id', '=', user.id),

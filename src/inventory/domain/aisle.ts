@@ -1,8 +1,5 @@
 import { keysOf, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
 
-/**
- * The parts of a store, in the order the list shows them.
- */
 export const AISLES = {
 	produce: { label: 'Fruits et légumes' },
 	chilled: { label: 'Frais' },

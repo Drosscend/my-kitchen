@@ -151,10 +151,6 @@ interface StorePurchasesFormProps {
 	onDone: () => void;
 }
 
-/**
- * One fresh product at a time asks for its date, and choosing it opens the
- * next one. What is unticked leaves the list without reaching the pantry.
- */
 export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFormProps) {
 	const household = useHousehold();
 

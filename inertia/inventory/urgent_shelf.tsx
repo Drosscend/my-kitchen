@@ -24,9 +24,6 @@ function UrgentNote({ ingredient, catalog }: { ingredient: Ingredient; catalog: 
 	);
 }
 
-/**
- * The ingredients to eat first, most urgent on the left.
- */
 export function UrgentShelf({ ingredients, catalog }: { ingredients: Ingredient[]; catalog: Catalog }) {
 	const shelf = useRef<HTMLUListElement>(null);
 	const [edges, setEdges] = useState({ isAtStart: true, isAtEnd: true });

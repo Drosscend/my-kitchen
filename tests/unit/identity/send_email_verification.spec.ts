@@ -45,7 +45,7 @@ test.group('E-mail verification links', (group) => {
 		message.assertSubject('Confirme ton adresse e-mail');
 		message.assertHtmlIncludes(/href="[^"]+\/verify-email\/[^"]+"/);
 		message.assertHtmlIncludes('Confirmer mon adresse');
-		assert.notInclude(String(message.nodeMailerMessage.html), '@!');
+		assert.notInclude(message.nodeMailerMessage.html, '@!');
 	});
 
 	test('sends nothing to an address already confirmed', async ({ assert }) => {

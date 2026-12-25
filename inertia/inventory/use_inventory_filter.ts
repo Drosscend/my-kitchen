@@ -25,8 +25,8 @@ const DEFAULT_FILTERS: InventoryFilters = {
 const DESCENDING: SortField[] = ['updatedAt'];
 
 /**
- * Freezing suspends expiry: a frozen ingredient keeps its printed date,
- * often long past, yet it comes after every running date.
+ * Freezing suspends expiry: a frozen ingredient keeps its printed date, often long past, yet comes after every running
+ * one.
  */
 function expiryRank(ingredient: Ingredient) {
 	if (ingredient.expiresOn === null) {

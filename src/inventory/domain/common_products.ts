@@ -10,7 +10,6 @@ import {
 import { recognizeName } from '#utils/text';
 
 /**
- * A product everyone buys, with the quantity and unit of a usual purchase.
  * The kind of date is null when the one of its category fits.
  */
 export interface CommonProduct {
@@ -435,11 +434,6 @@ export function findCommonProduct(name: string) {
 	return recognizeName(COMMON_PRODUCTS, name);
 }
 
-/**
- * The kind of date a product carries when nobody says: the one of a common
- * product, eggs being dated otherwise than the rest of the dairy, or else the
- * one of its category.
- */
 export function usualExpiryKind({ name, category, state }: Pick<CommonProduct, 'name' | 'category' | 'state'>) {
 	const common = findCommonProduct(name);
 
@@ -447,7 +441,7 @@ export function usualExpiryKind({ name, category, state }: Pick<CommonProduct, '
 }
 
 /**
- * Sponges and soap: bought with the rest, never kept in the pantry.
+ * Sponges and soap are bought with the rest, never kept in the pantry.
  */
 export function isHouseholdProduct(name: string) {
 	return findCommonProduct(name)?.category === 'other';

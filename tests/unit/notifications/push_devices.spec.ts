@@ -116,7 +116,10 @@ test.group('Push devices', (group) => {
 		const silentService = createServer((socket) => connections.add(socket));
 		await once(silentService.listen(0, '127.0.0.1'), 'listening');
 		cleanup(() => {
-			connections.forEach((socket) => socket.destroy());
+			for (const socket of connections) {
+				socket.destroy();
+			}
+
 			silentService.close();
 		});
 		const device = createECDH('prime256v1');

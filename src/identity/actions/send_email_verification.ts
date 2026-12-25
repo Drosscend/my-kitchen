@@ -8,9 +8,6 @@ import type { User } from '#identity/domain/user';
 
 type SendEmailVerificationResult = Result<void, { type: 'email_already_verified' }>;
 
-/**
- * Sends the confirmation link of an account again.
- */
 @inject()
 export class SendEmailVerification {
 	constructor(

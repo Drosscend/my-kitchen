@@ -8,10 +8,8 @@ import type { Json } from '#types/db';
 import type { AdapterPayload } from 'oidc-provider';
 
 /**
- * Grants and clients never act as credentials on their own, and a
- * session id is useless without the signed cookie that carries it (its
- * uid lookup also needs the clear id back). Every other identifier is a
- * bearer value, a token or a code, stored hashed.
+ * The identifiers of a grant, a client and a session open nothing alone, any other one is a bearer value, stored
+ * hashed.
  */
 const PLAIN_KINDS = new Set(['Grant', 'Client', 'Session']);
 
@@ -32,11 +30,6 @@ function storedPayload(kind: string, payload: AdapterPayload) {
 	return stored;
 }
 
-/**
- * Storage of the OAuth authorization server, shaped after the adapter
- * contract of oidc-provider: artifacts are addressed by kind and id,
- * expire on their own, and the tokens of a grant go with it.
- */
 @inject()
 export class OAuthModelRepository {
 	constructor(private readonly transactions: TransactionManager) {}
@@ -76,9 +69,6 @@ export class OAuthModelRepository {
 		return record ? this.#hydrate(id, record) : undefined;
 	}
 
-	/**
-	 * Only sessions are looked up by uid, and their id is kept clear.
-	 */
 	async findByUid(kind: string, uid: string) {
 		const record = await this.transactions
 			.currentDatabase()
@@ -111,9 +101,6 @@ export class OAuthModelRepository {
 			.execute();
 	}
 
-	/**
-	 * Removes the codes and tokens issued under a grant, not the grant.
-	 */
 	async revokeByGrantId(grantId: string) {
 		await this.transactions
 			.currentDatabase()
@@ -133,9 +120,6 @@ export class OAuthModelRepository {
 			.execute();
 	}
 
-	/**
-	 * Returns whether the grant still exists.
-	 */
 	async touchGrant(grantId: string, at: Date) {
 		const result = await this.transactions
 			.currentDatabase()
@@ -148,11 +132,6 @@ export class OAuthModelRepository {
 		return result.numUpdatedRows > 0n;
 	}
 
-	/**
-	 * Deletes a grant of the user with everything issued under it.
-	 * Returns whether it existed: a foreign or unknown grant is a no-op
-	 * the caller reports.
-	 */
 	async deleteGrant(userId: UserIdentifier, grantId: string) {
 		const result = await this.transactions
 			.currentDatabase()

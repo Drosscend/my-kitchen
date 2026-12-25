@@ -2,7 +2,7 @@ import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
 import HouseholdInvitationMail from '#households/mails/household_invitation_mail';
 import { db } from '#shared/services/db';
-import { householdPath, joinHousehold, memberEmails, ownHousehold } from '#tests/helpers/households';
+import { householdPath, invitationPathOf, joinHousehold, memberEmails, ownHousehold } from '#tests/helpers/households';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { queuedLink } from '#tests/helpers/mail';
 import { resetState } from '#tests/helpers/state';
@@ -68,7 +68,7 @@ test.group('Household invitations', (group) => {
 
 		const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada);
 
-		const link = new URL(String(created.flashMessages().invitationLink)).pathname;
+		const link = invitationPathOf(created);
 
 		const page = await client.get(link).loginAs(bob).withInertia();
 		page.assertInertiaPropsContains({
@@ -108,7 +108,7 @@ test.group('Household invitations', (group) => {
 
 		const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada);
 
-		const link = new URL(String(created.flashMessages().invitationLink)).pathname;
+		const link = invitationPathOf(created);
 
 		const page = await client.get(link).withInertia();
 		page.assertInertiaPropsContains({ status: 'guest' });
@@ -130,7 +130,7 @@ test.group('Household invitations', (group) => {
 
 		const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada);
 
-		const link = new URL(String(created.flashMessages().invitationLink)).pathname;
+		const link = invitationPathOf(created);
 
 		const page = await client.get(link).loginAs(bob).withInertia();
 		const joined = await client.post(link).loginAs(bob);
@@ -189,7 +189,7 @@ test.group('Household invitations', (group) => {
 
 		const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada);
 
-		const link = new URL(String(created.flashMessages().invitationLink)).pathname;
+		const link = invitationPathOf(created);
 		const invitation = await db.selectFrom('household_invitations').select('id').executeTakeFirstOrThrow();
 
 		await client.delete(`${adaPath}/invitations/${invitation.id}`).loginAs(ada);

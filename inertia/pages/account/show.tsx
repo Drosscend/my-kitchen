@@ -121,10 +121,6 @@ function ProfileCard({ account }: { account: Data.Identity.AccountDetails }) {
 	);
 }
 
-/**
- * A dialog holding one form of the account, closed once the server
- * accepts it and left open, with what was typed, when it refuses.
- */
 function FormDialog({
 	title,
 	trigger,

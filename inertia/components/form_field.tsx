@@ -10,10 +10,6 @@ interface FormFieldProps {
 	children: ReactNode;
 }
 
-/**
- * A control with its label and the error the server sent back for it. UI SDK
- * ties them together: the control inside needs no id nor aria attribute.
- */
 export function FormField({ label, error, className, children }: FormFieldProps) {
 	return (
 		<FieldRoot invalid={Boolean(error)} render={<Field data-invalid={Boolean(error)} className={className} />}>

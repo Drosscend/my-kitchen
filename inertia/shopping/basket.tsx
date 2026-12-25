@@ -13,10 +13,6 @@ interface BasketProps {
 	catalog: Catalog;
 }
 
-/**
- * What was picked in the store: a bar within thumb reach, its content to
- * put something back, then the way to the pantry.
- */
 export function Basket({ items, catalog }: BasketProps) {
 	const [dialog, setDialog] = useState<'content' | 'store' | null>(null);
 	const picked = items.filter((item) => item.isInBasket);

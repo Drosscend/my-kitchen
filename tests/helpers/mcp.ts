@@ -30,10 +30,6 @@ interface RpcResult {
 	structuredContent?: object;
 }
 
-/**
- * Speaks the 2025 flavor of the protocol, served statelessly: one
- * JSON-RPC request per POST, no session to open first.
- */
 export function rpc(client: ApiClient, token: string | null, method: string, params: RpcParams) {
 	const request = client
 		.post('/mcp')
@@ -45,8 +41,7 @@ export function rpc(client: ApiClient, token: string | null, method: string, par
 }
 
 /**
- * The stateless legacy path answers over SSE: the result is the JSON of
- * the single data line.
+ * The stateless legacy path answers over SSE: the result is the JSON of the single data line.
  */
 export function rpcResult(response: ApiResponse): RpcResult {
 	const data = response

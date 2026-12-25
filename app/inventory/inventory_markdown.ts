@@ -1,9 +1,6 @@
 import { INGREDIENT_STATE_VALUES, INGREDIENT_STATES } from '#inventory/domain/catalog';
 import type { IngredientView } from '#inventory/queries/inventory_query';
 
-/**
- * Dated batches only, in consumption order: the rest of the stock has no date.
- */
 function expiries(item: IngredientView) {
 	return item.batches
 		.filter((batch) => batch.expiresOn !== null)
@@ -26,10 +23,6 @@ function section(items: IngredientView[], title: string) {
 	return lines.join('\n');
 }
 
-/**
- * The pantry as a Markdown list meant to be pasted into a chat with an
- * assistant: in-stock items only, fresh, frozen then dry, grouped by category.
- */
 export function formatInventoryMarkdown(items: IngredientView[]) {
 	const inStock = items.filter((item) => item.quantity > 0);
 

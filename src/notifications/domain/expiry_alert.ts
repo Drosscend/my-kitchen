@@ -14,9 +14,6 @@ export interface ExpiryAlert {
 	daysLeft: number;
 }
 
-/**
- * The alerts of one household a recipient follows.
- */
 export interface HouseholdExpiryAlerts {
 	householdId: string;
 	householdName: string;
@@ -31,9 +28,6 @@ export function expiryAlertTitle(status: ExpiryAlertStatus) {
 	return { expired: 'Périmé', soon: 'Bientôt', check: 'À vérifier' }[status];
 }
 
-/**
- * Alerts grouped by status, most urgent first, each group by date.
- */
 export function groupExpiryAlerts(alerts: ExpiryAlert[]) {
 	return URGENT_STATUSES.map((status) => ({
 		status,
@@ -43,9 +37,6 @@ export function groupExpiryAlerts(alerts: ExpiryAlert[]) {
 	})).filter((group) => group.alerts.length > 0);
 }
 
-/**
- * Names the most urgent batch and counts the others.
- */
 export function expiryDigestHeadline(alerts: ExpiryAlert[]) {
 	const [first] = groupExpiryAlerts(alerts)[0].alerts;
 	const others = alerts.length - 1;

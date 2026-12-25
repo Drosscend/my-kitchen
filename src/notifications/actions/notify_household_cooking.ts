@@ -8,10 +8,6 @@ import { MutedMembersQuery } from '#notifications/queries/muted_members_query';
 import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
-/**
- * Pushes a recipe a member started to the other members of the household
- * who turned the alert on and still follow it, all at once.
- */
 @inject()
 export class NotifyHouseholdCooking {
 	static readonly validator = vine.create({

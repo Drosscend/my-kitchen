@@ -4,9 +4,6 @@ import CookingSessionTransformer from '#app/cooking/transformers/cooking_session
 import { CookingSessionQuery } from '#cooking/queries/cooking_session_query';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * Polled every half second by every device on the session.
- */
 @inject()
 export default class CookingSessionStateController {
 	constructor(private readonly cookingSessions: CookingSessionQuery) {}

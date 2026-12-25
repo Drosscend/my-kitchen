@@ -11,10 +11,7 @@ import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
 /**
- * Grants an assistant the kitchens of the actor through the MCP endpoint,
- * and returns the id of the grant. It keeps the name the assistant gave:
- * a client identified by a metadata document is not stored, so the
- * account page could not name it later.
+ * A client identified by a metadata document is not stored: the grant keeps its name for the account page.
  */
 @inject()
 export class AuthorizeClient {

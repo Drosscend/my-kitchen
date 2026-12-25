@@ -10,8 +10,7 @@ function soonLabel(daysLeft: number) {
 }
 
 /**
- * The year shows only outside the current one. The current year comes
- * from the server's `daysLeft`, not from the browser clock.
+ * The current year comes from the `daysLeft` of the server, not from the browser clock.
  */
 function formatExpiryDate(expiresOn: string, daysLeft: number) {
 	const date = parseISO(expiresOn);
@@ -23,9 +22,6 @@ export function dateIn(duration: Duration, today: string) {
 	return formatISO(add(parseISO(today), duration), { representation: 'date' });
 }
 
-/**
- * What a row says about its most urgent batch.
- */
 export function expiryLabel({
 	expiryStatus,
 	expiresOn,

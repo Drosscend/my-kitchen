@@ -11,8 +11,7 @@ interface InvalidUnsubscribeTokenError {
 }
 
 /**
- * Turns off the morning mail of the account its link was signed for, with
- * no one signed in. A deleted account gets no mail anymore: nothing to do.
+ * It takes no actor: the signed link names the account. A deleted one gets no mail anymore, so there is nothing to do.
  */
 @inject()
 export class UnsubscribeFromExpiryMail {

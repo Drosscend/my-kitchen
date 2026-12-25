@@ -9,10 +9,6 @@ import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
 import type { ApiClient } from '@japa/api-client';
 
-/**
- * Starts a recipe of the household `owner` opened at sign-up, the user's
- * own one unless told otherwise.
- */
 async function startSession(client: ApiClient, user: User, owner = user) {
 	const recipe = await addRecipe(owner, BREAD);
 

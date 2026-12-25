@@ -31,8 +31,7 @@ import { type RecipeIngredient, type RecipeStep } from '~/recipes/types';
 import { search } from '~/search';
 
 /**
- * Mentions and the suggestion menu read the ingredients from here, so a
- * renamed or re-weighed ingredient shows up in every step at once.
+ * Read from here, a renamed ingredient shows up in every step at once.
  */
 export const RecipeIngredientsContext = createContext<RecipeIngredient[]>([]);
 
@@ -150,8 +149,7 @@ const STEP_EXTENSIONS = [
 ];
 
 /**
- * Steps are stored as text where "{ref}" mentions an ingredient and
- * "{timer}" places the step's timer.
+ * Steps are stored as text, where "{ref}" mentions an ingredient and "{timer}" places the timer of the step.
  */
 function toDocument(content: string, ingredients: RecipeIngredient[]): JSONContent {
 	const nodes = content

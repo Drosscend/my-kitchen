@@ -5,8 +5,7 @@ import type { HttpContext } from '@adonisjs/core/http';
 import type { NextFn } from '@adonisjs/core/types/http';
 
 /**
- * Leaves the body of the MCP endpoint to its route, which reads it once it
- * knows who calls.
+ * The body of the MCP endpoint is left to its route, which reads it once it knows who calls.
  */
 @inject()
 export default class PageBodyParserMiddleware {

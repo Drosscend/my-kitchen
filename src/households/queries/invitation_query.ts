@@ -10,15 +10,11 @@ export interface InvitationView {
 	householdName: string;
 	inviterName: string;
 	expiresAt: Date;
-	/**
-	 * Whether the visitor already belongs to the household.
-	 */
 	isMember: boolean;
 }
 
 /**
- * What the link of an invitation opens, while it is valid, to whoever
- * holds it: a visitor without an account too.
+ * A visitor without an account opens it too.
  */
 @inject()
 export class InvitationQuery {

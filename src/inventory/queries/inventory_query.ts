@@ -46,8 +46,7 @@ interface BatchView {
 }
 
 /**
- * `expiryStatus`, `expiresOn` and `daysLeft` come from the most urgent
- * dated batch.
+ * `expiryStatus`, `expiresOn` and `daysLeft` come from the most urgent dated batch.
  */
 export interface IngredientView {
 	id: string;
@@ -65,19 +64,10 @@ export interface IngredientView {
 	isPerishable: boolean;
 	batches: BatchView[];
 	expiryStatus: ExpiryStatus;
-	/**
-	 * Expired, soon or to check.
-	 */
 	isUrgent: boolean;
-	/**
-	 * The higher, the sooner to eat.
-	 */
 	urgency: number;
 	expiresOn: string | null;
 	daysLeft: number | null;
-	/**
-	 * The kind a new batch starts with.
-	 */
 	defaultExpiryKind: ExpiryKind;
 	updatedAt: Date;
 }
@@ -96,7 +86,7 @@ function mostUrgent(batches: BatchView[]) {
 }
 
 /**
- * Frozen batches never count: freezing suspends expiry.
+ * Freezing suspends expiry.
  */
 function expiresWithin(item: IngredientView, days: number) {
 	return item.batches.some(
@@ -104,12 +94,6 @@ function expiresWithin(item: IngredientView, days: number) {
 	);
 }
 
-/**
- * The pantry of one household, with the stock and expiry rules already applied
- * so the client only filters and sorts. The search matches the name
- * literally, whatever its case and accents. Batches come in consumption order.
- * Null for a stranger.
- */
 @inject()
 export class InventoryQuery {
 	static readonly validator = vine.create({

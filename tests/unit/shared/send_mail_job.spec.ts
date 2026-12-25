@@ -20,9 +20,6 @@ function queuedJobs() {
 	return db.selectFrom('queue_jobs').select(['status', 'data']).execute();
 }
 
-/**
- * Runs every job that is due, the delayed ones included.
- */
 async function runWorker() {
 	await db.updateTable('queue_jobs').set({ execute_at: 0 }).where('status', '=', 'delayed').execute();
 	let cycle = await queueWorker.processCycle(['default']);
@@ -45,7 +42,13 @@ test.group('SendMailJob', (group) => {
 		await queueResetMail('ada@example.com');
 		const [waiting] = await queuedJobs();
 		const sent: { to: unknown; text: string }[] = [];
-		cleanup(emitter.on('mail:sent', ({ message }) => sent.push({ to: message.to, text: String(message.text) })));
+
+		cleanup(
+			emitter.on('mail:sent', ({ message }) => {
+				// SAFETY: every mail of the application writes its text as a string.
+				sent.push({ to: message.to, text: message.text as string });
+			}),
+		);
 
 		mail.fake();
 		await runWorker();
@@ -68,7 +71,8 @@ test.group('SendMailJob', (group) => {
 		const attempts: string[] = [];
 
 		transport.send = (message: NodeMailerMessage) => {
-			const recipient = String(message.to);
+			// SAFETY: the mails of the application go to a list of plain addresses.
+			const [recipient] = message.to as string[];
 			attempts.push(recipient);
 
 			return recipient === 'ada@example.com'

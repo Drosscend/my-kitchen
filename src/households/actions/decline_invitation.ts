@@ -8,9 +8,6 @@ import type { InferInput } from '@vinejs/vine/types';
 
 type DeclineInvitationResult = Result<void, InvitationNotFoundError>;
 
-/**
- * Ends an invitation sent to the address of the actor.
- */
 @inject()
 export class DeclineInvitation {
 	static readonly validator = vine.create({

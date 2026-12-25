@@ -9,23 +9,16 @@ export interface NotifyDevicesParams {
 	userId: UserIdentifier;
 	alert: 'expiry' | 'security' | 'cooking' | 'householdCooking';
 	message: PushMessage;
-	/**
-	 * The device the change comes from, which needs no telling.
-	 */
 	exceptEndpoint?: string | null;
 }
 
 /**
- * A started recipe is old news after a quarter of an hour: a device
- * offline longer never shows it.
+ * A started recipe is old news after a quarter of an hour: a device offline longer never shows it.
  */
 const COOKING_TTL_SECONDS = 15 * 60;
 
 /**
- * Pushes an alert to every device of the user who kept it on, all at
- * once. A device that is gone is forgotten; any other failure is logged
- * and skipped, so a push never fails the change that triggered it.
- * Returns the number of devices reached.
+ * A failure is logged and skipped, so a push never fails the change that triggered it.
  */
 @inject()
 export class NotifyDevices {

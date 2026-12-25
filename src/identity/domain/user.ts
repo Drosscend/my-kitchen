@@ -7,18 +7,12 @@ export const MAX_NAME_LENGTH = 100;
 
 interface UserProperties {
 	id: UserIdentifier;
-	/**
-	 * The first name, which names the household the account opens.
-	 */
 	name: string;
 	email: EmailAddress;
 	/**
 	 * Null for an account created through Google that never set a password.
 	 */
 	passwordHash: string | null;
-	/**
-	 * The Google subject of the linked Google account, if any.
-	 */
 	googleId: string | null;
 	emailVerifiedAt: Date | null;
 }
@@ -33,11 +27,6 @@ export function validateFirstName(value: string): Result<string, InvalidFirstNam
 	return name && name.length <= MAX_NAME_LENGTH ? ok(name) : err({ type: 'invalid_first_name' });
 }
 
-/**
- * A first name read from the start of an address, for an account nobody
- * typed one for: "kevin.veronesi+shop@" gives "Kevin". An address without
- * letters gives itself.
- */
 export function guessFirstName(email: EmailAddress) {
 	const local = email.toString().split('@')[0].split('+')[0];
 	const words = local.split(/[^\p{L}]+/u).filter(Boolean);

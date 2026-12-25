@@ -20,8 +20,7 @@ const { ref: ingredientRef, ...ingredientFields } = recipeIngredientSchema.getPr
 const { ref: stepRef, ...stepFields } = recipeStepSchema.getProperties();
 
 /**
- * The document assistants send, under the rules of the recipe: `id` is the
- * ref a step mentions as "{id}", "{timer}" stands for the step's own timer.
+ * `id` is the ref a step mentions as "{id}", and "{timer}" stands for the timer of the step.
  */
 const recipeDocument = vine.object({
 	...recipeSchema.getProperties(),

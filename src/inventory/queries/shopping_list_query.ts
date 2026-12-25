@@ -20,16 +20,9 @@ export interface ShoppingItemView {
 	aisleLabel: string;
 	isInBasket: boolean;
 	isHousehold: boolean;
-	/**
-	 * What the pantry still holds of a linked item, in its unit.
-	 */
 	stock: number | null;
 }
 
-/**
- * The shopping list of one household, basket included, aisle after aisle. Null for
- * a stranger.
- */
 @inject()
 export class ShoppingListQuery {
 	constructor(

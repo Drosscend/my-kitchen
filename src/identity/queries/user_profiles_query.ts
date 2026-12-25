@@ -7,10 +7,6 @@ interface UserProfile {
 	email: string;
 }
 
-/**
- * The first name and address of each account, by its id, for the pages
- * that show who else shares a kitchen.
- */
 @inject()
 export class UserProfilesQuery {
 	constructor(private readonly transactions: TransactionManager) {}

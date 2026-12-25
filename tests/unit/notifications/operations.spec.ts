@@ -25,11 +25,11 @@ test.group('Notification operations', (group) => {
 
 	test('refuses a push service the server should not call', async ({ assert }) => {
 		const ada = await createUser('ada@example.com');
-		const addPushDevice = await app.container.make(AddPushDevice);
+		const action = await app.container.make(AddPushDevice);
 		const keys = { p256dh: 'p256dh-key', auth: 'auth-secret' };
 
 		for (const endpoint of ['http://1.1.1.1/one', 'https://postgres/one', 'https://localhost/one']) {
-			await assert.rejects(() => addPushDevice.execute(ada, { endpoint, keys }), errors.E_VALIDATION_ERROR);
+			await assert.rejects(() => action.execute(ada, { endpoint, keys }), errors.E_VALIDATION_ERROR);
 		}
 
 		for (const endpoint of [
@@ -38,7 +38,7 @@ test.group('Notification operations', (group) => {
 			'https://10.0.0.4/one',
 			'https://1.1.1.1:5432/one',
 		]) {
-			const refused = await addPushDevice.execute(ada, { endpoint, keys });
+			const refused = await action.execute(ada, { endpoint, keys });
 			assert.deepEqual(refused, { ok: false, error: { type: 'push_service_refused' } }, endpoint);
 		}
 

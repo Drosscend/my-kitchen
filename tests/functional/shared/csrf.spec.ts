@@ -8,8 +8,7 @@ import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
 const SERVER = `http://${env.get('HOST')}:${env.get('PORT')}`;
 
 /**
- * The api client sends a CSRF token with every request, so these ones go
- * through fetch.
+ * The api client sends a CSRF token with every request, so these ones go through fetch.
  */
 test.group('CSRF token', (group) => {
 	group.each.setup(() => resetState());

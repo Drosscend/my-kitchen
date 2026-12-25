@@ -19,16 +19,12 @@ export interface EmailMismatchError {
 type DeleteAccountError = InvalidCredentialsError | EmailMismatchError;
 
 /**
- * What the account owns alone hangs off the users row through cascading
- * foreign keys; the households it leaves empty go with it. The reason its
- * owner may give is mailed to the publisher and stored nowhere.
+ * The reason its owner may give is mailed to the publisher and stored nowhere.
  */
 @inject()
 export class DeleteAccount {
 	/**
-	 * An account with a password confirms with it. An account created
-	 * through Google has none, so its owner types the account address
-	 * instead.
+	 * An account created through Google has no password: its owner types the address of the account instead.
 	 */
 	static readonly validator = vine.create({
 		password: vine.string().optional(),

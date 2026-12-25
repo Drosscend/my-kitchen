@@ -2,10 +2,6 @@ import { Link } from '@adonisjs/inertia/react';
 import { ChevronRightIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 
-/**
- * A titled block of a settings page, such as the account or a household,
- * reachable from a link by its id.
- */
 export function SettingsSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
 	return (
 		<section id={id} aria-labelledby={`${id}-title`} className="flex min-w-0 scroll-mt-6 flex-col gap-3.5">
@@ -28,10 +24,6 @@ export function SettingsCard({ destructive, children }: { destructive?: boolean;
 	);
 }
 
-/**
- * A line of a card: what it is, its current value, and the action that
- * changes it.
- */
 export function SettingsRow({ label, value, children }: { label: ReactNode; value?: ReactNode; children?: ReactNode }) {
 	return (
 		<div className="flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2.5 px-4.5 py-3 sm:px-6">
@@ -44,9 +36,6 @@ export function SettingsRow({ label, value, children }: { label: ReactNode; valu
 	);
 }
 
-/**
- * A line leading to the setting another page holds.
- */
 export function SettingsLinkRow({ href, label, value }: { href: string; label: string; value: string }) {
 	return (
 		<Link

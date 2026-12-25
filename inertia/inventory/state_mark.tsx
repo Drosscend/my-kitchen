@@ -49,9 +49,6 @@ interface StateMarkProps {
 	className: string;
 }
 
-/**
- * A single solid colour, so that a state never reads as a category.
- */
 export function StateMark({ state, className }: StateMarkProps) {
 	return (
 		<svg

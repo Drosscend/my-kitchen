@@ -3,10 +3,6 @@ import { householdErrorMessages } from '#app/households/error_messages';
 import { JoinHousehold } from '#households/actions/join_household';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * Joins a household from its invitation link, or from an invitation the
- * account page shows.
- */
 @inject()
 export default class JoinHouseholdController {
 	constructor(private readonly joinHousehold: JoinHousehold) {}

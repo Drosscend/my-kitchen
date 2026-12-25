@@ -30,8 +30,7 @@ export class VerifyUserCredentials {
 		const user = email.ok ? await this.users.findUserByEmail(email.value) : null;
 
 		/**
-		 * An account created through Google has no password to match: it
-		 * answers like an unknown address, after the same hashing work.
+		 * An account without a password answers like an unknown address, after the same hashing work.
 		 */
 		if (!user?.passwordHash) {
 			await hash.make('invalid-password');

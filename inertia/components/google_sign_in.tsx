@@ -3,8 +3,7 @@ import { Button } from '~/components/ui/button';
 import { trackEvent } from '~/track_event';
 
 /**
- * The official multicolour "G": Google's branding rules ask for it on a
- * sign-in button.
+ * The branding rules of Google ask for this logo on a sign-in button.
  */
 function GoogleLogo() {
 	return (
@@ -30,8 +29,7 @@ function GoogleLogo() {
 }
 
 /**
- * A full page navigation rather than an Inertia visit: the redirect leaves
- * for Google's consent page, which an XHR cannot follow.
+ * The redirect leaves for Google, which an XHR cannot follow: a full page navigation, not an Inertia visit.
  */
 export function GoogleSignIn() {
 	return (

@@ -25,10 +25,8 @@ interface AdvertisedField extends FieldHint {
 type HouseholdInput<Input> = Omit<Input, 'householdId'> & { household?: string };
 
 /**
- * An operation on a household validates its own input: its tool advertises the JSON Schema of the validator and passes
- * the arguments on untouched, because what VineJS outputs, such as a date, is not a valid input for a second pass. The
- * assistant names the `household`, which `inHousehold` turns into the `householdId` of the operation. The hints
- * complete the schema of a field, under its path, such as `items.quantity`: a `meta` on the validator would let null in.
+ * The arguments are passed on untouched: what VineJS outputs, such as a date, is not a valid input for a second pass. A
+ * `meta` on the validator would let null in, so the hints complete the schema of a field under its path.
  */
 export function operationInput<Schema extends SchemaTypes>(
 	validator: VineValidator<Schema, undefined>,
@@ -76,8 +74,7 @@ export function operationInput<Schema extends SchemaTypes>(
 }
 
 /**
- * The input of a tool that is no operation, or what any tool answers. VineJS describes its input only, which is its
- * output too for a schema without transform, and gives the path of an error as a text where the SDK reads a list.
+ * VineJS gives the path of an error as a text, where the SDK reads a list.
  */
 export function toolSchema<Schema extends SchemaTypes>(validator: VineValidator<Schema, undefined>) {
 	const { vendor, jsonSchema } = validator['~standard'];
@@ -104,9 +101,6 @@ export function toolSchema<Schema extends SchemaTypes>(validator: VineValidator<
 	return schema;
 }
 
-/**
- * What the tools of one request share: the households of the token's owner and the translation of an outcome.
- */
 export class McpToolbox {
 	constructor(
 		readonly server: McpServer,
@@ -114,10 +108,6 @@ export class McpToolbox {
 		readonly households: MemberHousehold[],
 	) {}
 
-	/**
-	 * Runs a tool in the household it names, or in the only one, an empty name being none. With several and none named,
-	 * it asks the assistant to ask the user.
-	 */
 	async inHousehold(
 		household: string | undefined,
 		work: (householdId: HouseholdIdentifier) => Promise<CallToolResult>,
@@ -138,8 +128,7 @@ export class McpToolbox {
 	}
 
 	/**
-	 * The structured payload the output schema declares, plus the same payload as text for clients that read nothing
-	 * else.
+	 * The payload is repeated as text for the clients that read nothing else.
 	 */
 	result(output: NonNullable<CallToolResult['structuredContent']>): CallToolResult {
 		return { content: [{ type: 'text', text: JSON.stringify(output) }], structuredContent: output };
@@ -161,8 +150,7 @@ export class McpToolbox {
 	}
 
 	/**
-	 * Answers invalid arguments with the messages of the operation, as a result the assistant can correct. Any other
-	 * failure goes to the logs, since the SDK would otherwise send its message to the assistant.
+	 * The SDK would send the message of an unexpected failure to the assistant: it goes to the logs instead.
 	 */
 	guard<Input>(handler: (input: Input) => Promise<CallToolResult>) {
 		return async (input: Input): Promise<CallToolResult> => {

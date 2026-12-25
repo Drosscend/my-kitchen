@@ -27,10 +27,8 @@ type SessionState = CookingSessionPayload['state'];
 type CookingSessionUpdate = Partial<Pick<SessionState, 'currentStepIndex' | 'closed'> & { activeTimers: TimerChange }>;
 
 /**
- * Every date of a session (updatedAt, a timer's startedAt) is in server
- * time: devices sharing a session have no other common clock, and a
- * phone easily drifts by several seconds. The server clock travels with
- * every response, the offset is refreshed each time.
+ * Every date of a session is in server time: a phone easily drifts by several seconds, so its offset is measured on
+ * each response.
  */
 export function useCookingSession(initial: CookingSessionPayload) {
 	const [session, setSession] = useState(initial);
@@ -41,8 +39,8 @@ export function useCookingSession(initial: CookingSessionPayload) {
 	// The browser restores a page left earlier with the props it had, its server clock included: the first answer is
 	// always applied.
 	const lastUpdate = useRef(0);
-	// In-flight PATCH count. A poll answer that left before them describes
-	// an earlier state, and applying it would undo the change just made.
+	// A poll answer that left before a change being sent describes an earlier state, and applying it would undo that
+	// change.
 	const pending = useRef(0);
 
 	useEffect(() => {
@@ -51,7 +49,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
 
 	const reading = useHttp({ route: 'cooking.state', routeParams: { code: initial.code } });
 	const writing = useHttp({ route: 'cooking.state.update', routeParams: { code: initial.code } });
-	const readState = useEffectEvent(reading.submit);
+	const readState = useEffectEvent((options: Parameters<typeof reading.submit>[0]) => reading.submit(options));
 
 	function serverNow() {
 		return Date.now() + clockOffset.current;
@@ -155,7 +153,11 @@ export function useCookingSession(initial: CookingSessionPayload) {
 			.filter((delay) => delay > 0 && delay <= MAX_TIMEOUT_MS)
 			.map((delay) => setTimeout(playTimerSound, delay));
 
-		return () => timeouts.forEach(clearTimeout);
+		return () => {
+			for (const timeout of timeouts) {
+				clearTimeout(timeout);
+			}
+		};
 	}, [syncedTimers]);
 
 	useEffect(() => {
@@ -195,7 +197,7 @@ export function useCookingSession(initial: CookingSessionPayload) {
 			})
 			.catch(() => {
 				toast.error('Erreur de synchronisation');
-				// The local state was refused, the next poll reapplies the server one.
+				// The local state was refused: the next poll applies the one of the server.
 				lastUpdate.current = 0;
 			})
 			.finally(() => {
@@ -207,20 +209,20 @@ export function useCookingSession(initial: CookingSessionPayload) {
 
 	function goToStep(index: number) {
 		ensureAudioContext();
-		update({ currentStepIndex: Math.max(-1, Math.min(stepCount - 1, index)) });
+		void update({ currentStepIndex: Math.max(-1, Math.min(stepCount - 1, index)) });
 	}
 
 	function startTimer(id: string, duration: number) {
 		ensureAudioContext();
-		update({ activeTimers: timerStarted(latest.current.state.activeTimers, id, duration, serverNow()) });
+		void update({ activeTimers: timerStarted(latest.current.state.activeTimers, id, duration, serverNow()) });
 	}
 
 	function stopTimer(id: string) {
-		update({ activeTimers: timerStopped(latest.current.state.activeTimers, id, serverNow()) });
+		void update({ activeTimers: timerStopped(latest.current.state.activeTimers, id, serverNow()) });
 	}
 
 	function resetTimer(id: string) {
-		update({ activeTimers: timerReset(id) });
+		void update({ activeTimers: timerReset(id) });
 	}
 
 	return {

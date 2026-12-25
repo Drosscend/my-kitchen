@@ -5,9 +5,6 @@ import { HouseholdRepository } from '#households/repositories/household_reposito
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
 
-/**
- * Opens a household with its creator as its only member.
- */
 @inject()
 export class CreateHousehold {
 	constructor(

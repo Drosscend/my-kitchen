@@ -22,11 +22,7 @@ export interface OAuthTokens {
 }
 
 /**
- * oidc-provider keeps its interaction state in its own cookies, which
- * the Japa client does not track. The jar carries them between requests
- * and writes them raw: the `cookie()` helper of the AdonisJS plugin
- * would sign them, and a bare cookie header would be overwritten by the
- * session cookie of `loginAs`.
+ * The api client does not track the cookies of oidc-provider, and its `cookie()` helper would sign them.
  */
 export class CookieJar {
 	#cookies = new Map<string, string>();
@@ -68,10 +64,6 @@ export function pkcePair() {
 	return { verifier, challenge };
 }
 
-/**
- * Registers a public client through dynamic client registration, the
- * way Claude does without a metadata document.
- */
 export async function registerClient(client: ApiClient, name = 'Claude') {
 	const response = await client.post('/oauth/register').json({
 		client_name: name,
@@ -100,7 +92,7 @@ function authorizationUrl(clientId: string, challenge: string, state = 'state-va
 		resource: MCP_RESOURCE,
 	});
 
-	return `/oauth/authorize?${query}`;
+	return `/oauth/authorize?${query.toString()}`;
 }
 
 export function locationPath(response: ApiResponse) {
@@ -115,9 +107,6 @@ export function locationPath(response: ApiResponse) {
 	return url.origin === 'http://localhost:3333' ? `${url.pathname}${url.search}` : url.href;
 }
 
-/**
- * Sends the user to the consent page of a fresh authorization request.
- */
 export async function startAuthorization(client: ApiClient, clientId: string, challenge: string) {
 	const jar = new CookieJar();
 	const started = await client.get(authorizationUrl(clientId, challenge));
@@ -127,10 +116,6 @@ export async function startAuthorization(client: ApiClient, clientId: string, ch
 	return { jar, consentPath: locationPath(started) };
 }
 
-/**
- * Plays the whole authorization code flow for the user, as Claude
- * would: registration, consent, code, then the token exchange.
- */
 export async function authorize(client: ApiClient, user: User, clientId?: string) {
 	const registeredClientId = clientId ?? (await registerClient(client));
 	const { verifier, challenge } = pkcePair();

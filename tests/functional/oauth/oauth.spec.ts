@@ -111,7 +111,7 @@ test.group('OAuth authorization', (group) => {
 				code_challenge: pkcePair().challenge,
 				code_challenge_method: 'S256',
 				resource: MCP_RESOURCE,
-			});
+			}).toString();
 
 		const anyPort = await client.get(`/oauth/authorize?${query('http://localhost:51234/callback')}`);
 		const otherPath = await client.get(`/oauth/authorize?${query('http://localhost:51234/elsewhere')}`);
@@ -215,7 +215,7 @@ test.group('OAuth authorization', (group) => {
 			resource: 'https://api.example.com/',
 		});
 
-		const response = await client.get(`/oauth/authorize?${query}`);
+		const response = await client.get(`/oauth/authorize?${query.toString()}`);
 
 		assert.equal(new URL(locationPath(response)).searchParams.get('error'), 'invalid_target');
 	});
@@ -230,7 +230,7 @@ test.group('OAuth authorization', (group) => {
 			resource: MCP_RESOURCE,
 		});
 
-		const response = await client.get(`/oauth/authorize?${query}`);
+		const response = await client.get(`/oauth/authorize?${query.toString()}`);
 
 		assert.equal(new URL(locationPath(response)).searchParams.get('error'), 'invalid_request');
 	});

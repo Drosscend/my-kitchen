@@ -1,11 +1,5 @@
 /**
- * Fixed catalog of the pantry, per category: label, perishability, the state
- * a new ingredient starts in, the days before an expiry date that make a
- * batch urgent and the expiry kind a new date starts with.
- * A batch that truly spoils (a use by date, or a perishable fresh product)
- * warns `perishableWarningDays` ahead, any other one `shelfStableWarningDays`.
- * The only source for these values, the client receives them as page props.
- * The warning days are defaults a household may override per category.
+ * A batch that truly spoils warns `perishableWarningDays` ahead, any other one `shelfStableWarningDays`.
  */
 export const INGREDIENT_CATEGORIES = {
 	vegetables: {
@@ -140,8 +134,7 @@ export const INGREDIENT_STATES = {
 } as const;
 
 /**
- * A use by date (DLC) is a safety limit, a best before date (DDM) only a
- * quality one.
+ * A use by date (DLC) is a safety limit, a best before date (DDM) only a quality one.
  */
 export const EXPIRY_KINDS = {
 	use_by: { label: 'DLC' },
@@ -190,8 +183,7 @@ interface CatalogRecord {
 }
 
 /**
- * Narrows the columns stored as text: a value outside the catalog is
- * corrupt data, not an input error.
+ * A stored value outside the catalog is corrupt data, not an input error.
  */
 export function parseCatalogValues(record: CatalogRecord) {
 	const { unit, category, state } = record;
@@ -204,24 +196,19 @@ export function parseCatalogValues(record: CatalogRecord) {
 }
 
 /**
- * Freezing suspends perishability, a dry product (a can, a packet of
- * pasta) keeps at room temperature whatever its category.
+ * Freezing suspends perishability, and a dry product keeps at room temperature whatever its category.
  */
 export function isPerishable(state: IngredientState, category: IngredientCategory) {
 	return state === 'fresh' && INGREDIENT_CATEGORIES[category].isPerishable;
 }
 
 /**
- * A dry product carries a best before date, even in a category whose fresh
- * products carry a use by date.
+ * A dry product carries a best before date, even in a category whose fresh products carry a use by date.
  */
 export function defaultExpiryKind(category: IngredientCategory, state: IngredientState) {
 	return state === 'dry' ? 'best_before' : INGREDIENT_CATEGORIES[category].defaultExpiryKind;
 }
 
-/**
- * Starches, spices and other groceries are mostly bought dry.
- */
 export function defaultState(category: IngredientCategory): IngredientState {
 	return INGREDIENT_CATEGORIES[category].defaultState;
 }
@@ -257,9 +244,6 @@ export function convertQuantity(quantity: number, from: IngredientUnit, to: Ingr
 		: null;
 }
 
-/**
- * Shape handed to the client for its select inputs.
- */
 export function catalogOptions() {
 	return {
 		categories: INGREDIENT_CATEGORY_VALUES.map((value) => ({

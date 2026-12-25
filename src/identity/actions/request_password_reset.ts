@@ -13,8 +13,7 @@ import { addHours } from '#utils/dates';
 import type { InferInput } from '@vinejs/vine/types';
 
 /**
- * Never reports whether the address exists: the caller gets the same
- * answer either way, only the mailbox learns the outcome.
+ * The caller gets the same answer whether the address exists or not.
  */
 @inject()
 export class RequestPasswordReset {

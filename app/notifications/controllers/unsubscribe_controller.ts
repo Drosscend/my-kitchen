@@ -4,8 +4,7 @@ import { ExpiryMailSubscriptionQuery } from '#notifications/queries/expiry_mail_
 import type { HttpContext } from '@adonisjs/core/http';
 
 /**
- * The link of the morning mail, open to whoever holds it. Mailboxes visit
- * it to scan it, so opening it changes nothing.
+ * Mailboxes visit the link to scan it, so opening it changes nothing.
  */
 @inject()
 export default class UnsubscribeController {
@@ -28,8 +27,7 @@ export default class UnsubscribeController {
 	}
 
 	/**
-	 * Posted by the page, or by the mailbox itself: the one-click unsubscribe
-	 * of RFC 8058, which must not be answered with a redirect.
+	 * The one-click unsubscribe of a mailbox (RFC 8058) must not be answered with a redirect.
 	 */
 	async execute({ params, request, response }: HttpContext) {
 		const token: string = params.token;

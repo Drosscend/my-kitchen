@@ -9,15 +9,14 @@ import Layout from '~/layouts/default';
 
 const appName = 'Mon Garde-Manger';
 
-createInertiaApp({
+void createInertiaApp({
 	title: (title) => (title ? `${title} · ${appName}` : appName),
-	resolve: (name) => {
-		return resolvePageComponent<ResolvedComponent>(
+	resolve: (name) =>
+		resolvePageComponent<ResolvedComponent>(
 			`./pages/${name}.tsx`,
 			import.meta.glob<ResolvedComponent>('./pages/**/*.tsx'),
 			(page: ReactElement) => <Layout>{page}</Layout>,
-		);
-	},
+		),
 	setup({ el, App, props }) {
 		const app = (
 			<TuyauProvider client={client}>

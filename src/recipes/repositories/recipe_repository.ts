@@ -6,8 +6,7 @@ import { RecipeIdentifier } from '#recipes/domain/recipe_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
 
 /**
- * A recipe spans three tables: the Action calling `insert` or `replace`
- * owns the transaction that keeps them together.
+ * A recipe spans three tables: the Action calling `insert` or `replace` owns the transaction that keeps them together.
  */
 @inject()
 export class RecipeRepository {
@@ -31,10 +30,6 @@ export class RecipeRepository {
 		await this.#insertContent(recipe);
 	}
 
-	/**
-	 * Ingredients and steps are rewritten as a whole: a recipe is edited as
-	 * one document, never line by line.
-	 */
 	async replace(recipe: Recipe) {
 		const database = this.transactions.currentDatabase();
 
@@ -55,10 +50,6 @@ export class RecipeRepository {
 		await this.#insertContent(recipe);
 	}
 
-	/**
-	 * Reads a recipe and holds it until the end of the transaction, so it is
-	 * still there when its new content is written.
-	 */
 	async lock(householdId: HouseholdIdentifier, id: string) {
 		const database = this.transactions.currentDatabase();
 
@@ -102,9 +93,6 @@ export class RecipeRepository {
 		});
 	}
 
-	/**
-	 * Returns whether the household had it.
-	 */
 	async delete(householdId: HouseholdIdentifier, id: string) {
 		const result = await this.transactions
 			.currentDatabase()

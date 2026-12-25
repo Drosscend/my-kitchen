@@ -9,10 +9,6 @@ export interface OAuthConnectionNotFoundError {
 	type: 'oauth_connection_not_found';
 }
 
-/**
- * Deletes the grant with its codes and tokens: the assistant has to go
- * through the authorization again.
- */
 @inject()
 export class RevokeOAuthConnection {
 	static readonly validator = vine.create({

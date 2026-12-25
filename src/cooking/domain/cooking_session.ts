@@ -5,9 +5,7 @@ import type { RecipeView } from '#recipes/queries/recipe_query';
 export const SESSION_CODE_PATTERN = /^\d{6}$/;
 
 /**
- * A running timer only stores when it started, in server time: every
- * device derives the remaining time from the same clock. A paused timer
- * stores what is left instead.
+ * Dates are in server time, the only clock two devices share.
  */
 export interface SyncedTimer {
 	total: number;
@@ -22,8 +20,7 @@ export interface CookingSessionState {
 }
 
 /**
- * A change holds only the timers it touches, null for one that is reset: two
- * devices changing their own timer at the same time keep both.
+ * It holds only the timers it touches, null for one that is reset: two devices changing their own timer both keep it.
  */
 interface CookingSessionUpdate {
 	currentStepIndex?: number;
@@ -53,9 +50,7 @@ export const INITIAL_STATE: CookingSessionState = {
 };
 
 /**
- * Steps live between the ingredient screen (-1) and the last step, a
- * closed session stays closed. A timer belongs to a step that has one: it
- * neither lasts longer than its step says nor starts in the future.
+ * The ingredient screen is step -1. A timer never lasts longer than its step says, nor starts in the future.
  */
 export function applyUpdate(
 	state: CookingSessionState,
@@ -87,8 +82,7 @@ export function applyUpdate(
 }
 
 /**
- * A session lives six hours after its last change, or after the end of its
- * last running timer when that comes later.
+ * Six hours after the last change, or after the end of the last running timer when that comes later.
  */
 export function sessionExpiry(state: CookingSessionState, now: Date) {
 	const timerEnds = Object.values(state.activeTimers)

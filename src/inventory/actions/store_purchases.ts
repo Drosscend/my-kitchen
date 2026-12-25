@@ -40,11 +40,6 @@ interface Purchase {
 	expiryKind?: ExpiryKind;
 }
 
-/**
- * Puts what was bought on the shelves, in one go: each purchase becomes a
- * batch of its ingredient, or a new ingredient, and leaves the list with
- * the discarded ones, the items of the basket left behind.
- */
 @inject()
 export class StorePurchases {
 	static readonly validator = vine.create({
@@ -124,10 +119,6 @@ export class StorePurchases {
 		});
 	}
 
-	/**
-	 * A linked item is counted in the unit of its ingredient; any other one
-	 * may match a product the pantry gained since it was listed.
-	 */
 	async #store(actor: User, { item, expiresOn, expiryKind }: Purchase) {
 		const batch = { householdId: item.householdId.toString(), quantity: item.quantity, expiresOn, expiryKind };
 

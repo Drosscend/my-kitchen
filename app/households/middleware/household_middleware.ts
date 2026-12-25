@@ -9,34 +9,14 @@ import type { NextFn } from '@adonisjs/core/types/http';
 
 declare module '@adonisjs/core/http' {
 	interface HttpContext {
-		/**
-		 * The household whose kitchen the request reads and changes, set by
-		 * the household middleware.
-		 */
 		householdId: HouseholdIdentifier;
-		/**
-		 * Every household of the account, for the pages to switch between.
-		 */
 		memberHouseholds: MemberHousehold[];
-		/**
-		 * The invitations waiting for the account, which the household menu
-		 * signals.
-		 */
 		receivedInvitations: ReceivedInvitation[];
 	}
 }
 
-/**
- * The cookie under which a device remembers the household it opened last.
- */
 const REMEMBERED_HOUSEHOLD_COOKIE = 'household';
 
-/**
- * Runs after the auth middleware and picks the household the request
- * works on: the one in the address, which the device then remembers, or
- * else the one it remembers, or else the account's own one. A household
- * the account is not a member of is not found.
- */
 @inject()
 export default class HouseholdMiddleware {
 	constructor(

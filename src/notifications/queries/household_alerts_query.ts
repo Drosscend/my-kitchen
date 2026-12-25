@@ -8,20 +8,10 @@ import type { User } from '#identity/domain/user';
 export interface HouseholdAlerts {
 	id: HouseholdIdentifier;
 	name: string;
-	/**
-	 * Whether its alerts reach the user: on until they mute it.
-	 */
 	isFollowed: boolean;
-	/**
-	 * Whether other people belong to it, whose cooking can reach the user.
-	 */
 	isShared: boolean;
 }
 
-/**
- * Every household of a user, the own one first, with whether its
- * alerts reach them.
- */
 @inject()
 export class HouseholdAlertsQuery {
 	constructor(

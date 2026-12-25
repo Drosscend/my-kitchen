@@ -3,7 +3,7 @@ import { appUrl } from '#config/app';
 import type { HttpContext } from '@adonisjs/core/http';
 
 /**
- * The indexed pages, the same ones `config/inertia.ts` renders on the server.
+ * The same pages as those `config/inertia.ts` renders on the server.
  */
 export default class SitemapController {
 	execute({ response }: HttpContext) {

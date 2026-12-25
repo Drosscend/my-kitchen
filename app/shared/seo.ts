@@ -2,8 +2,7 @@ import { urlFor } from '@adonisjs/core/services/url_builder';
 import { appUrl } from '#config/app';
 
 /**
- * The tags of a page search engines index, rendered by the `Seo`
- * component. A page that carries none is marked noindex by the layout.
+ * The layout marks a page without these tags as noindex.
  */
 export function seo(route: Parameters<typeof urlFor>[0], title: string, description: string) {
 	return {

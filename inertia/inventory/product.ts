@@ -2,10 +2,6 @@ import { findByName, normalizeText, recognizeName } from '#utils/text';
 import { type CommonProduct, type Ingredient } from '~/inventory/catalog';
 import { search } from '../search.js';
 
-/**
- * What fills in the add form: an ingredient of the pantry to restock, a
- * common product, or a new one still without a category.
- */
 export interface Product {
 	name: string;
 	category: string;
@@ -71,8 +67,7 @@ export function recognizeProduct(name: string, ingredients: Ingredient[], common
 }
 
 /**
- * Frozen butter and fresh butter are two lines of the pantry: another state
- * restocks another ingredient, or starts one.
+ * Frozen butter and fresh butter are two lines of the pantry.
  */
 export function inState(
 	product: Product,

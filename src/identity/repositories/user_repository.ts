@@ -32,8 +32,7 @@ export class UserRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * A taken address skips the insert instead of failing it, which would
-	 * abort the transaction of the caller.
+	 * A taken address skips the insert instead of failing it, which would abort the transaction of the caller.
 	 */
 	async createUser(payload: CreateUserPayload): Promise<Result<User, EmailAlreadyTakenError>> {
 		const record = await this.transactions
@@ -88,10 +87,8 @@ export class UserRepository {
 	}
 
 	/**
-	 * Holds the account until the end of the transaction, so what is read of
-	 * it and of its links after this stays true until the commit. The lock
-	 * leaves another operation add a row that belongs to the account: one
-	 * that holds a household never waits for an account waiting for it.
+	 * The lock lets through a new row that refers to the account, or an operation holding a household would wait for one
+	 * waiting for it.
 	 */
 	async lockUserById(id: UserIdentifier) {
 		const record = await this.transactions
@@ -121,8 +118,7 @@ export class UserRepository {
 	}
 
 	/**
-	 * Also stores the verified address, so confirming a link issued for a
-	 * new address is what makes the change effective.
+	 * Confirming the link sent to a new address is what makes the change effective.
 	 */
 	async markEmailVerified(id: UserIdentifier, email: EmailAddress, verifiedAt: Date) {
 		const record = await this.transactions
@@ -169,9 +165,6 @@ export class UserRepository {
 		return this.#toDomain(record);
 	}
 
-	/**
-	 * Gives back when the deleted account was opened.
-	 */
 	async deleteUser(id: UserIdentifier) {
 		const record = await this.transactions
 			.currentDatabase()

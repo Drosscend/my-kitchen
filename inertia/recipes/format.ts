@@ -35,16 +35,12 @@ type StepPart =
 	| { kind: 'timer'; seconds: number }
 	| { kind: 'ingredient'; ingredient: RecipeIngredient };
 
-/**
- * A step whose timer was removed no longer mentions it.
- */
 export function withoutTimerMention(content: string) {
 	return content.replaceAll(/\s*\{timer\}/g, '');
 }
 
 /**
  * Steps mention ingredients as "{ref}" and their own timer as "{timer}".
- * The text is split around the mentions so each can be rendered.
  */
 export function splitStep(
 	step: RecipeStep,
@@ -74,9 +70,6 @@ export function splitStep(
 		.filter((part) => part.kind !== 'text' || part.text);
 }
 
-/**
- * A line of notes split around its **bold** markers.
- */
 export function splitBold(line: string) {
 	return line
 		.split(/\*\*(.+?)\*\*/)
@@ -141,7 +134,6 @@ function distanceUnit(days: number) {
 }
 
 /**
- * "aujourd’hui", "hier", "il y a 3 jours", then weeks, months and years.
  * Left to choose the unit, date-fns would also count hours and quarters.
  */
 export function formatSince(date: string, now = new Date()) {

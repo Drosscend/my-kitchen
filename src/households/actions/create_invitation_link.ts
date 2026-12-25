@@ -18,14 +18,8 @@ import type { NotCreatorError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
-/**
- * The address of the link, shown once: only its hash is kept.
- */
 type CreateInvitationLinkResult = Result<string, NotCreatorError>;
 
-/**
- * A link the creator hands out themselves, open to whoever holds it.
- */
 @inject()
 export class CreateInvitationLink {
 	static readonly validator = vine.create({

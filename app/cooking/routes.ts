@@ -22,8 +22,7 @@ router
 	.use([middleware.auth(), middleware.verified(), middleware.household()]);
 
 /**
- * Open to anyone holding a session code: the phone scanning the QR
- * code has no account.
+ * The phone scanning the QR code has no account.
  */
 router.get('cook/join', [JoinCookingSessionController, 'render']).as('cooking.join');
 

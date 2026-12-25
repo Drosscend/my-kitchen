@@ -6,16 +6,10 @@ import type { UserIdentifier } from '#identity/domain/user_identifier';
 export interface MemberHousehold {
 	id: string;
 	name: string;
-	/**
-	 * The household the account opened at sign-up.
-	 */
 	isOwn: boolean;
 	memberCount: number;
 }
 
-/**
- * The households a user belongs to, their own one first.
- */
 @inject()
 export class MemberHouseholdsQuery {
 	constructor(private readonly transactions: TransactionManager) {}

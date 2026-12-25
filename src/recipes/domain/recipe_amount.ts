@@ -1,8 +1,7 @@
 import type { Amount } from '#inventory/domain/shopping_item';
 
 /**
- * A recipe writes its units freely. Null when its amount says nothing of
- * what to buy: two spoons of oil, a pinch of salt.
+ * Null when the amount says nothing of what to buy: two spoons of oil, a pinch of salt.
  */
 export function purchaseAmount(amount: number | null, unit: string | null): Amount | null {
 	if (!amount) {

@@ -9,19 +9,12 @@ import type { User } from '#identity/domain/user';
 import type { RecipeNotFoundError } from '#recipes/domain/recipe';
 import type { InferInput } from '@vinejs/vine/types';
 
-/**
- * The recipe no longer has one of the ingredients picked.
- */
 interface IngredientsChangedError {
 	type: 'ingredients_changed';
 }
 
 type AddRecipeToShoppingListResult = AddShoppingItemsResult | Err<RecipeNotFoundError | IngredientsChangedError>;
 
-/**
- * Lists the ingredients of a recipe picked by their ref. RecipeQuery answers
- * null to a stranger as for an unknown recipe.
- */
 @inject()
 export class AddRecipeToShoppingList {
 	static readonly validator = vine.create({

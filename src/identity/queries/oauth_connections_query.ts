@@ -9,10 +9,6 @@ export interface OAuthConnectionView {
 	lastUsedAt: Date | null;
 }
 
-/**
- * The assistants a user authorized: one grant per approval, alive until
- * it expires or the user revokes it.
- */
 @inject()
 export class OAuthConnectionsQuery {
 	constructor(private readonly transactions: TransactionManager) {}

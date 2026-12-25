@@ -11,19 +11,16 @@ export default function render(page: any) {
 		page,
 		render: ReactDOMServer.renderToString,
 		title: (title) => (title ? `${title} · Mon Garde-Manger` : 'Mon Garde-Manger'),
-		resolve: (name) => {
-			return resolvePageComponent<ResolvedComponent>(
+		resolve: (name) =>
+			resolvePageComponent<ResolvedComponent>(
 				`./pages/${name}.tsx`,
 				import.meta.glob<ResolvedComponent>('./pages/**/*.tsx', { eager: true }),
 				(resolved: ReactElement) => <Layout>{resolved}</Layout>,
-			);
-		},
-		setup: ({ App, props }) => {
-			return (
-				<TuyauProvider client={client}>
-					<App {...props} />
-				</TuyauProvider>
-			);
-		},
+			),
+		setup: ({ App, props }) => (
+			<TuyauProvider client={client}>
+				<App {...props} />
+			</TuyauProvider>
+		),
 	});
 }

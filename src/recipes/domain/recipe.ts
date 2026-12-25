@@ -6,8 +6,8 @@ import type { recipeSchema } from '#recipes/domain/recipe_schema';
 import type { Infer } from '@vinejs/vine/types';
 
 /**
- * `ref` is the key a step uses to mention the ingredient in its text
- * ("{flour}"), and the key a timer is tracked under for a step.
+ * `ref` is the key a step uses to mention the ingredient in its text ("{flour}"), and the key a timer is tracked under
+ * for a step.
  */
 export interface RecipeIngredientProperties {
 	ref: string;
@@ -54,10 +54,6 @@ function hasDuplicates(values: string[]) {
 	return new Set(values).size !== values.length;
 }
 
-/**
- * A recipe needs something to cook: ingredients, steps, or both. Refs must be
- * unique on each side so mentions and timers resolve.
- */
 export function createRecipeContent(input: Infer<typeof recipeSchema>): Result<RecipeContent, InvalidRecipeError> {
 	if (input.ingredients.length === 0 && input.steps.length === 0) {
 		return err({ type: 'invalid_recipe', reason: 'no_content' });

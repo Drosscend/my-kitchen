@@ -1,6 +1,3 @@
-/**
- * The sections of a household's kitchen, each opened at its own route.
- */
 export const SECTION_ROUTES = {
 	inventory: 'inventory.index',
 	shopping: 'shopping.index',

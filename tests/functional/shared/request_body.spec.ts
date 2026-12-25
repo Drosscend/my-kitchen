@@ -55,15 +55,20 @@ test.group('Request body', (group) => {
 		const uploads = await mkdtemp(join(tmpdir(), 'my-kitchen-uploads-'));
 		const variables = ['TMPDIR', 'TMP', 'TEMP'] as const;
 		const previous = variables.map((name) => process.env[name]);
-		variables.forEach((name) => (process.env[name] = uploads));
+
+		for (const name of variables) {
+			process.env[name] = uploads;
+		}
+
 		cleanup(async () => {
-			variables.forEach((name, index) => {
+			for (const [index, name] of variables.entries()) {
 				if (previous[index] === undefined) {
 					delete process.env[name];
 				} else {
 					process.env[name] = previous[index];
 				}
-			});
+			}
+
 			await rm(uploads, { recursive: true });
 		});
 

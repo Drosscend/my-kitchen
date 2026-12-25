@@ -21,14 +21,8 @@ type RequestEmailChangeError =
 	| SameEmailError
 	| EmailAlreadyTakenError;
 
-/**
- * The address only changes once the link mailed to it is confirmed.
- */
 @inject()
 export class RequestEmailChange {
-	/**
-	 * The password is required once the account has one.
-	 */
 	static readonly validator = vine.create({
 		email: vine.string().trim().email().maxLength(MAX_EMAIL_LENGTH),
 		password: vine.string().optional(),

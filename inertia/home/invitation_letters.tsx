@@ -1,7 +1,3 @@
-/**
- * The two ways to invite: the mail the application sends, and the link
- * pasted in a conversation.
- */
 export function InvitationLetters() {
 	return (
 		<div className="mx-auto grid w-full max-w-130 gap-6">

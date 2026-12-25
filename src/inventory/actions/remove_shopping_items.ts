@@ -14,8 +14,7 @@ import type { InferInput } from '@vinejs/vine/types';
 type RemoveShoppingItemsResult = Result<ShoppingItem[], HouseholdNotFoundError>;
 
 /**
- * An item already gone is no error: the list ends up the same. Returns the
- * items removed, to offer to put them back.
+ * An item already gone is no error: the list ends up the same.
  */
 @inject()
 export class RemoveShoppingItems {

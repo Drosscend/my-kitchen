@@ -2,10 +2,6 @@ import { EXPIRED_AUTHORIZATION_MESSAGE, findPendingAuthorization } from '#app/oa
 import { oauthProvider } from '#app/oauth/provider';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * Sends the assistant back with access_denied, as the spec expects
- * from a refused consent.
- */
 export default class DenyClientController {
 	async execute(ctx: HttpContext) {
 		const authorization = await findPendingAuthorization(ctx);

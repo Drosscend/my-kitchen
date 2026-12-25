@@ -14,9 +14,8 @@ interface MailError extends Error {
 }
 
 /**
- * The mails hold secret links, of which the database keeps only hashes, so a
- * mail waits encrypted. It is tried for about half an hour: the link that
- * resets a password is dead after one.
+ * The mails hold secret links, so they wait encrypted. The tries end within half an hour: the link that resets a
+ * password is dead after one.
  */
 export default class SendMailJob extends Job<string> {
 	static override options: JobOptions = {

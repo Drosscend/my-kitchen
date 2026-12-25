@@ -16,9 +16,6 @@ import type { NextFn } from '@adonisjs/core/types/http';
 
 declare module '@adonisjs/core/http' {
 	interface HttpContext {
-		/**
-		 * The owner of the access token, set by the MCP auth middleware.
-		 */
 		tokenOwner: User;
 	}
 }
@@ -30,8 +27,6 @@ const bearerAuth = {
 };
 
 /**
- * OAuth access tokens only: the 401 points the client at the protected
- * resource metadata, from which it discovers the authorization server.
  * The owner is read afresh, so a token never outlives its account.
  */
 @inject()
@@ -52,7 +47,10 @@ export default class McpAuthMiddleware {
 			ctx.tokenOwner = owner;
 		} catch (error) {
 			const challenge = bearerAuthChallengeResponse(error, bearerAuth);
-			challenge.headers.forEach((value, name) => response.header(name, value));
+
+			for (const [name, value] of challenge.headers) {
+				response.header(name, value);
+			}
 
 			const body = await challenge.text();
 

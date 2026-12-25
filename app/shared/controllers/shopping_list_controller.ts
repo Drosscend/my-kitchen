@@ -1,9 +1,6 @@
 import { seo } from '#app/shared/seo';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * The page that presents the shopping list to visitors.
- */
 export default class ShoppingListController {
 	render({ inertia }: HttpContext) {
 		return inertia.render('features/shopping', {

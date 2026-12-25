@@ -5,8 +5,7 @@ import type { HouseholdIdentifier } from '#households/domain/household_identifie
 import type { User } from '#identity/domain/user';
 
 /**
- * `timerSeconds` adds up the step timers: cooking and resting, not the
- * preparation.
+ * `timerSeconds` adds up the step timers: cooking and resting, not the preparation.
  */
 export interface RecipeSummary {
 	id: string;
@@ -20,9 +19,6 @@ export interface RecipeSummary {
 	updatedAt: Date;
 }
 
-/**
- * The recipes of a household, the latest first. Null for a stranger.
- */
 @inject()
 export class RecipeLibraryQuery {
 	constructor(

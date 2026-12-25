@@ -45,9 +45,6 @@ function toItemOutput(item: ShoppingItem | ShoppingItemView) {
 	};
 }
 
-/**
- * The shopping list as tools, every one scoped to a household of the token's owner.
- */
 export async function registerShoppingTools(toolbox: McpToolbox) {
 	const [shoppingList, addShoppingItems, updateShoppingItem, removeShoppingItems, storePurchases] = await Promise.all([
 		app.container.make(ShoppingListQuery),

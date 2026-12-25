@@ -4,10 +4,7 @@ const ICON_PACKAGE = 'lucide-react';
 const ICON_SUFFIX = 'Icon';
 
 /**
- * lucide-react exports every icon under two names, bare and suffixed.
- * The suffixed one is the only one that reads as an icon at the call
- * site, where "Menu", "Download" or "Star" are also names the app gives
- * its own components and domain values.
+ * lucide-react exports every icon under two names; "Menu" or "Star" are also names the app gives its own components.
  */
 export const requireLucideIconSuffixRule = defineRule({
 	meta: {

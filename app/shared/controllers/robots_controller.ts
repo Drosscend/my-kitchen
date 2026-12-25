@@ -2,8 +2,7 @@ import { appUrl } from '#config/app';
 import type { HttpContext } from '@adonisjs/core/http';
 
 /**
- * Only the MCP endpoint is disallowed: a crawler has to fetch a page to
- * read its noindex tag.
+ * A crawler has to fetch a page to read its noindex tag, so only the MCP endpoint is disallowed.
  */
 export default class RobotsController {
 	execute({ response }: HttpContext) {

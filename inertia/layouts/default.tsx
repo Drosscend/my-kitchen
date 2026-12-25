@@ -41,10 +41,6 @@ const SECTIONS: {
 	},
 ];
 
-/**
- * A section of the kitchen opens in the household on screen, else in the
- * one the device remembers.
- */
 function sectionUrl(section: (typeof SECTIONS)[number]['section'], household?: { id: string }) {
 	if (section === 'account') {
 		return client.urlFor('account.show');
@@ -170,7 +166,6 @@ export default function Layout({ children }: { children: ReactElement }) {
 
 			<div className="flex flex-1 flex-col">{children}</div>
 
-			{/* Signed-in phones keep the footer clear of the fixed tab bar. */}
 			<footer
 				data-tabs={props.user ? '' : undefined}
 				className="border-t py-5 data-tabs:max-md:pb-[calc(5.25rem+env(safe-area-inset-bottom))]"

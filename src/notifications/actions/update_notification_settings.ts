@@ -4,9 +4,6 @@ import { NotificationSettingsRepository } from '#notifications/repositories/noti
 import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
-/**
- * Turns alerts on or off, leaving the ones it is not told about.
- */
 @inject()
 export class UpdateNotificationSettings {
 	static readonly validator = vine.create({

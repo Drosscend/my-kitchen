@@ -17,10 +17,6 @@ interface ShoppingListProps {
 	catalog: Catalog;
 }
 
-/**
- * One card per aisle. An item in the basket stays in its card, folded, so
- * that ticking it can be seen and taken back.
- */
 export function ShoppingList({ items, catalog }: ShoppingListProps) {
 	const { flash } = usePage();
 	const aisles = Map.groupBy(items, (item) => item.aisle);

@@ -8,7 +8,7 @@ export const CHROME_ON_WINDOWS =
 	'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
 
 /**
- * Stored without the Action, which would look its made up push service up.
+ * The Action would look its made up push service up.
  */
 export async function addPushDevice(user: User, endpoint: string) {
 	const subscriptions = await app.container.make(PushSubscriptionRepository);
@@ -21,11 +21,6 @@ export async function addPushDevice(user: User, endpoint: string) {
 	});
 }
 
-/**
- * Records the messages instead of calling push services. An endpoint
- * listed in `gone` answers like a device that unsubscribed, one listed in
- * `failing` like a push service that failed.
- */
 class FakePushSender extends PushSender {
 	readonly sent: { endpoint: string; message: PushMessage; ttlSeconds?: number }[] = [];
 	readonly gone = new Set<string>();

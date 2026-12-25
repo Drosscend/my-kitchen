@@ -7,10 +7,6 @@ import { createGoogleUser, createUser, storedUser, TEST_PASSWORD } from '#tests/
 
 const STATE = 'a-state-value';
 
-/**
- * Replaces the token exchange and the profile request, the only calls
- * that reach Google, with a fixed profile.
- */
 function fakeGoogleProfile(profile: { sub: string; email: string }) {
 	const original = GoogleDriver.prototype.user;
 	GoogleDriver.prototype.user = () =>

@@ -7,9 +7,6 @@ import type { HttpContext } from '@adonisjs/core/http';
 export default class AddShoppingItemController {
 	constructor(private readonly addShoppingItems: AddShoppingItems) {}
 
-	/**
-	 * Back to the page it came from: the list, or an ingredient of the pantry.
-	 */
 	async execute({ request, response, auth, householdId, session }: HttpContext) {
 		const result = await this.addShoppingItems.execute(auth.getUserOrFail(), {
 			householdId: householdId.toString(),

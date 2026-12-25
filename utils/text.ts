@@ -1,7 +1,3 @@
-/**
- * Case, accents, ligatures and punctuation never count when comparing or
- * searching names.
- */
 export function normalizeText(text: string) {
 	return text
 		.toLowerCase()
@@ -13,8 +9,7 @@ export function normalizeText(text: string) {
 }
 
 /**
- * What two spellings of a product share: plurals do not count either, so
- * "Œufs" is "oeuf".
+ * Plurals do not count: "Œufs" is "oeuf".
  */
 export function productKey(name: string) {
 	return normalizeText(name)
@@ -32,8 +27,7 @@ export function plural(count: number, singular: string) {
 }
 
 /**
- * The item of that name, whatever its case, accents and plural. The very
- * spelling wins over a close one: "Pâté" is not "Pâtes".
+ * The very spelling wins over a close one: "Pâté" is not "Pâtes".
  */
 export function findByName<TItem extends { name: string }>(items: TItem[], name: string): TItem | undefined {
 	const key = productKey(name);
@@ -44,8 +38,7 @@ export function findByName<TItem extends { name: string }>(items: TItem[], name:
 }
 
 /**
- * The product of that name or alias, failing which the longest one the
- * name holds: "Lasagnes maison" are lasagne.
+ * Failing the name and the aliases, the longest product the name holds: "Lasagnes maison" are lasagne.
  */
 export function recognizeName<TItem extends { name: string; aliases: string[] }>(
 	items: TItem[],
@@ -75,8 +68,8 @@ const FRACTIONS: [number, string][] = [
 ];
 
 /**
- * Three significant digits, and every digit before the comma. A fraction stands for its value written with two
- * decimals, 0.33 or 0.67, but not for its neighbours: 0.13 is not an eighth.
+ * A fraction stands for its value written with two decimals, 0.33 or 0.67, but not for its neighbours: 0.13 is not an
+ * eighth.
  */
 export function formatAmount(value: number) {
 	if (Number.isInteger(value)) {

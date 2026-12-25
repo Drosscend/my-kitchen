@@ -28,8 +28,7 @@ export class HouseholdInvitationRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * One invitation per address and household: inviting it again sends a
-	 * new link and cancels the previous one.
+	 * Inviting an address again cancels its previous link.
 	 */
 	async create(payload: CreateInvitationPayload) {
 		const database = this.transactions.currentDatabase();
@@ -80,9 +79,6 @@ export class HouseholdInvitationRepository {
 		return record ?? null;
 	}
 
-	/**
-	 * Returns whether the household had this invitation.
-	 */
 	async deleteFromHousehold(householdId: HouseholdIdentifier, id: string) {
 		const result = await this.transactions
 			.currentDatabase()
@@ -94,10 +90,6 @@ export class HouseholdInvitationRepository {
 		return result.numDeletedRows > 0n;
 	}
 
-	/**
-	 * Ends the invitations a removed member could come back with: the links
-	 * open to whoever holds them, and the one sent to their address.
-	 */
 	async deleteOpenTo(householdId: HouseholdIdentifier, email: string) {
 		await this.transactions
 			.currentDatabase()
@@ -107,9 +99,6 @@ export class HouseholdInvitationRepository {
 			.execute();
 	}
 
-	/**
-	 * Returns whether the address had this invitation, still open.
-	 */
 	async deleteValidForEmail(id: string, email: string, now: Date) {
 		const result = await this.transactions
 			.currentDatabase()

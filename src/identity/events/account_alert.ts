@@ -9,9 +9,7 @@ export type AccountChange =
 	| { type: 'application_connected'; clientName: string };
 
 /**
- * A change of an account its owner hears about at once, on every device,
- * in case it was not them. Dispatched once the change is committed: its
- * listener calls the push services, which must not hold a transaction.
+ * Dispatched after the commit: its listener calls the push services, which must not hold a transaction.
  */
 export class AccountAlert extends BaseEvent {
 	constructor(

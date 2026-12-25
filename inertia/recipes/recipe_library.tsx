@@ -21,7 +21,13 @@ const SORT_OPTIONS: { value: RecipeSort; label: string }[] = [
 const MAGNETS: Swatch[] = ['tomato', 'sage', 'cornflower', 'mustard', 'cinnamon'];
 
 function magnetFor(id: string) {
-	return MAGNETS[[...id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % MAGNETS.length];
+	let sum = 0;
+
+	for (const character of id) {
+		sum += character.charCodeAt(0);
+	}
+
+	return MAGNETS[sum % MAGNETS.length];
 }
 
 function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch }) {

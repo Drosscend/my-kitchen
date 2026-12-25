@@ -22,11 +22,6 @@ export const plugins: Config['plugins'] = [
 	requestsAsAFormDoes(),
 ];
 
-/**
- * A request of the api client follows no redirect, so a test reads where
- * the application sends the user and what it flashes there. It carries a
- * CSRF token, as a page sends one with each form.
- */
 function requestsAsAFormDoes(): PluginFn {
 	return () => {
 		ApiClient.onRequest((request) => request.redirects(0).withCsrfToken());
@@ -34,9 +29,7 @@ function requestsAsAFormDoes(): PluginFn {
 }
 
 /**
- * The functional suite migrates and resets the configured database, so
- * pointing it at the development one would wipe it. Fail before the
- * first migration rather than after.
+ * The functional suite resets the configured database: pointed at the development one, it would wipe it.
  */
 function assertTestDatabase() {
 	const database = new URL(env.get('DATABASE_URL').release()).pathname;

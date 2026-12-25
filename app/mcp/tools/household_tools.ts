@@ -1,10 +1,6 @@
 import vine from '@vinejs/vine';
 import { toolSchema, type McpToolbox } from '#app/mcp/toolbox';
 
-/**
- * The households the token's owner belongs to, so the assistant can name
- * one when a request could reach several.
- */
 export function registerHouseholdTools(toolbox: McpToolbox) {
 	toolbox.server.registerTool(
 		'list_households',

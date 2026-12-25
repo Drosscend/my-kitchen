@@ -10,8 +10,7 @@ export class ShoppingItemRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * A linked item reads the current name, unit, category and state of its
-	 * ingredient, its own copy once the ingredient is gone.
+	 * A linked item reads the current values of its ingredient, and its own copy once the ingredient is gone.
 	 */
 	async listForHousehold(householdId: HouseholdIdentifier) {
 		const records = await this.transactions
@@ -84,8 +83,7 @@ export class ShoppingItemRepository {
 	}
 
 	/**
-	 * An ingredient holds one line at most. Returns the item the list holds:
-	 * another one when the ingredient ran out in the meantime and listed itself.
+	 * It returns the item the list holds, another one when the ingredient ran out in the meantime and listed itself.
 	 */
 	async insertUnlessListed(item: ShoppingItem) {
 		const inserted = await this.transactions

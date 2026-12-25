@@ -6,11 +6,6 @@ import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
 import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * The page of a household: its name, its members, its invitations and
- * its expiry warnings, which only its creator changes, and whether its
- * alerts reach the user.
- */
 @inject()
 export default class HouseholdController {
 	constructor(

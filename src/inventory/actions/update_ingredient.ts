@@ -66,9 +66,7 @@ export class UpdateIngredient {
 	}
 
 	/**
-	 * What is left to buy of an ingredient is counted in its unit, so its
-	 * quantity follows a new one, or starts from the usual one when it does
-	 * not convert.
+	 * The quantity left to buy follows a new unit, or starts from the usual one when it does not convert.
 	 */
 	async #convertListed(before: Ingredient, after: Ingredient) {
 		const listed = await this.shoppingItems.listForHousehold(before.householdId);

@@ -12,8 +12,7 @@ export default class InventoryController {
 	constructor(private readonly inventory: InventoryQuery) {}
 
 	/**
-	 * The browser writes the `pantry-welcome` cookie, in plain text, once the
-	 * welcome dialog is closed.
+	 * The browser writes the `pantry-welcome` cookie, in plain text, once the welcome dialog is closed.
 	 */
 	async render({ auth, householdId, inertia, request, response }: HttpContext) {
 		const ingredients = await this.inventory.execute(auth.getUserOrFail(), { householdId: householdId.toString() });

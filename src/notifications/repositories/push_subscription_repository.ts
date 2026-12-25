@@ -8,8 +8,7 @@ export class PushSubscriptionRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * A browser keeps its endpoint across accounts: adding it again moves
-	 * the device to the account that added it last, with its new keys.
+	 * A browser keeps its endpoint across accounts: adding it again moves the device to the account that added it last.
 	 */
 	async save(subscription: { userId: UserIdentifier; endpoint: string; p256dh: string; auth: string; label: string }) {
 		await this.transactions

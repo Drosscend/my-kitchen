@@ -1,8 +1,5 @@
 import { splitBold } from '~/recipes/format';
 
-/**
- * Notes are plain lines with **bold** markers, nothing more.
- */
 export function NotesRenderer({ notes }: { notes: string }) {
 	return (
 		<>

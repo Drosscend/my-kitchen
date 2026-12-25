@@ -5,10 +5,6 @@ import { type ComponentProps, type ReactNode } from 'react';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogClose } from '~/components/ui/dialog';
 
-/**
- * A dialog that docks to the bottom of the screen on phones, within thumb reach,
- * where a swipe down dismisses it. Dialog parts (trigger, title, header) work inside.
- */
 export function DialogSheet(props: ComponentProps<typeof Dialog>) {
 	return <Dialog presentation="auto" {...props} />;
 }
@@ -18,8 +14,8 @@ interface DialogSheetContentProps extends Omit<ComponentProps<typeof DialogConte
 }
 
 /**
- * It focuses the sheet itself rather than its first field, so the keyboard stays down.
- * It renders in the body: in place, it would fold away with the row it opens from.
+ * Focusing the sheet rather than its first field keeps the keyboard down. In place, it would fold away with the row it
+ * opens from.
  */
 export function DialogSheetContent({ className, children, ...props }: DialogSheetContentProps) {
 	return (

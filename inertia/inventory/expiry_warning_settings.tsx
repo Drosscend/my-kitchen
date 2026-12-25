@@ -10,10 +10,6 @@ import { FieldError } from '~/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
 import { useHousehold } from '~/households/use_household';
 
-/**
- * The warning days of the household on screen, opened from their line of
- * its page: only its creator changes them, the other members read them.
- */
 export function ExpiryWarningSettings({
 	warnings,
 	isReadOnly,
@@ -82,7 +78,7 @@ export function ExpiryWarningSettings({
 													<input type="hidden" name={`warnings[${index}][category]`} value={warning.category} />
 													<span className="text-sm font-medium">{warning.categoryLabel}</span>
 													<InputGroup
-														data-custom={warning.custom.perishable !== null ? '' : undefined}
+														data-custom={warning.custom.perishable === null ? undefined : ''}
 														className="data-custom:bg-note-soon"
 													>
 														<InputGroupInput
@@ -101,7 +97,7 @@ export function ExpiryWarningSettings({
 														<InputGroupAddon align="inline-end">j</InputGroupAddon>
 													</InputGroup>
 													<InputGroup
-														data-custom={warning.custom.shelfStable !== null ? '' : undefined}
+														data-custom={warning.custom.shelfStable === null ? undefined : ''}
 														className="data-custom:bg-note-soon"
 													>
 														<InputGroupInput

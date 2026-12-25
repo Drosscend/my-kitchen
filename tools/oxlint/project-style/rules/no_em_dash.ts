@@ -2,11 +2,6 @@ import { defineRule } from '@oxlint/plugins';
 
 const EM_DASH = '\u2014';
 
-/**
- * Reports every em dash of a file, in code and in content alike. The
- * replacement depends on the role the dash plays: a colon for an
- * explanation, commas for an aside, a full stop for two separate ideas.
- */
 export const noEmDashRule = defineRule({
 	meta: {
 		type: 'problem',

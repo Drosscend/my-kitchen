@@ -13,15 +13,10 @@ import type { Infer, InferInput } from '@vinejs/vine/types';
 type JoinHouseholdResult = Result<HouseholdIdentifier, InvitationNotFoundError | UnverifiedEmailError>;
 
 /**
- * Joins the household of a valid invitation. A link stays open to others
- * until it expires; one sent to the address of the actor ends with it.
+ * A link stays open to others until it expires; an invitation sent to the address of the actor ends with it.
  */
 @inject()
 export class JoinHousehold {
-	/**
-	 * The token of a link, or, from the account page of its address, the id
-	 * of an invitation sent by mail.
-	 */
 	static readonly validator = vine.create({
 		token: vine.string().optional(),
 		invitationId: vine.string().optional(),
@@ -50,7 +45,7 @@ export class JoinHousehold {
 			const householdId = HouseholdIdentifier.fromString(found.householdId);
 			await this.households.lock(householdId);
 
-			// Read again: the invitation may have ended while this waited for the lock.
+			// The invitation may have ended while this waited for the lock.
 			const invitation = await this.#findInvitation(actor, validated);
 
 			if (!invitation) {

@@ -8,19 +8,13 @@ import { MCP_SCOPE, mcpResourceUrl } from '#config/mcp';
 import { resolvesToPublicAddresses } from '#shared/services/public_host';
 import env from '#start/env';
 
-/**
- * Every route of the provider lives under this prefix, except the two
- * discovery documents it serves at the root of the issuer.
- */
 export const OAUTH_PREFIX = '/oauth';
 export const OAUTH_DISCOVERY_PATHS = ['/.well-known/oauth-authorization-server', '/.well-known/openid-configuration'];
 
 const DAY = 24 * 60 * 60;
 
 /**
- * The application session decides who signs in: every authorization
- * goes through the consent page, which hands back the account of the
- * logged in user.
+ * The application session decides who signs in: every authorization goes through the consent page.
  */
 function buildPolicy() {
 	const policy = interactionPolicy.base();
@@ -36,10 +30,8 @@ function buildPolicy() {
 }
 
 /**
- * Nothing this server signs outlives the process: access tokens are
- * opaque, and an ID token is only checked when the client receives it.
- * A key generated at boot spares a secret to provision. RS256 is the
- * algorithm clients get when they register without choosing one.
+ * Nothing this server signs outlives the process, so a key generated at boot spares a secret. RS256 is what clients get
+ * when they register without choosing.
  */
 function signingKeys() {
 	const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -53,11 +45,6 @@ const configuration: Configuration = {
 	cookies: { keys: [env.get('APP_KEY').release()] },
 	findAccount: (_ctx, sub) => ({ accountId: sub, claims: () => ({ sub }) }),
 
-	/**
-	 * Assistants register themselves (DCR) or point at their metadata
-	 * document (CIMD); most are public clients proving the code exchange
-	 * with PKCE.
-	 */
 	clientDefaults: {
 		grant_types: ['authorization_code', 'refresh_token'],
 		response_types: ['code'],
@@ -94,8 +81,7 @@ const configuration: Configuration = {
 	},
 
 	/**
-	 * An assistant keeps its access while it comes back within 30 days, the
-	 * life of a refresh token, and for a year at most, that of its grant.
+	 * An assistant keeps its access while it comes back within 30 days, and for a year at most.
 	 */
 	expiresWithSession: () => false,
 	issueRefreshToken: (_ctx, client) => client.grantTypeAllowed('refresh_token'),
@@ -122,10 +108,6 @@ const configuration: Configuration = {
 		pushed_authorization_request: `${OAUTH_PREFIX}/request`,
 	},
 
-	/**
-	 * What went wrong is told in English, to the developer of the client: it
-	 * goes to the logs, and the person to a page of the application.
-	 */
 	renderError: (ctx, out) => {
 		logger.warn({ error: out.error, reason: out.error_description }, 'oauth request refused');
 		ctx.status = 303;
@@ -136,8 +118,8 @@ const configuration: Configuration = {
 export const oauthProvider = new Provider(appUrl, configuration);
 
 /**
- * Dokploy terminates TLS in front of the app: trust its forwarded
- * protocol so the provider builds https URLs and secure cookies.
+ * Dokploy terminates TLS in front of the app: its forwarded protocol makes the provider build https URLs and secure
+ * cookies.
  */
 oauthProvider.proxy = true;
 
@@ -147,9 +129,6 @@ oauthProvider.on('server_error', (_ctx, error) => {
 
 export const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
-/**
- * Whether two http loopback URIs differ by their port only.
- */
 function sameLoopbackRedirect(allowed: string, requested: string) {
 	const allowedUrl = URL.parse(allowed);
 	const requestedUrl = URL.parse(requested);
@@ -165,10 +144,8 @@ function sameLoopbackRedirect(allowed: string, requested: string) {
 }
 
 /**
- * Native clients listen on an ephemeral port (RFC 8252). oidc-provider
- * ignores the port only for clients declared native, but the metadata
- * document of Claude Code declares no application type: match loopback
- * redirects without their port for every client.
+ * oidc-provider ignores the port of a loopback redirect (RFC 8252) only for clients declared native, which the metadata
+ * document of Claude Code does not say.
  */
 const { redirectUriAllowed } = oauthProvider.Client.prototype;
 

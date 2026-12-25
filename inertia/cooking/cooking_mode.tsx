@@ -10,9 +10,6 @@ interface CookingModeProps {
 	recipe: Recipe;
 	currentStepIndex: number;
 	activeTimers: ActiveTimers;
-	/**
-	 * Whether a dialog is open over it.
-	 */
 	isCovered: boolean;
 	onPreviousStep: () => void;
 	onNextStep: () => void;
@@ -26,15 +23,20 @@ interface CookingModeProps {
 }
 
 /**
- * The header and the footer stay under the cooking mode, out of reach of the
- * Tab key and of screen readers. A modal dialog would also take the back button
- * of Android, away from the home page that shows two demos in frames.
+ * A modal dialog would also take the back button of Android away from the home page, which shows two demos in frames.
  */
 function coverPage() {
 	const covered = document.querySelectorAll('header, footer, nav');
-	covered.forEach((element) => element.toggleAttribute('inert', true));
 
-	return () => covered.forEach((element) => element.toggleAttribute('inert', false));
+	function setInert(isInert: boolean) {
+		for (const element of covered) {
+			element.toggleAttribute('inert', isInert);
+		}
+	}
+
+	setInert(true);
+
+	return () => setInert(false);
 }
 
 export function CookingMode({

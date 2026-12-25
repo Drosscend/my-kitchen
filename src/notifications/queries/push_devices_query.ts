@@ -8,7 +8,7 @@ export interface PushDevice {
 	label: string;
 	isMobile: boolean;
 	/**
-	 * Lets the browser recognise itself in the list.
+	 * It lets the browser recognise itself in the list.
 	 */
 	endpoint: string;
 	createdAt: Date;

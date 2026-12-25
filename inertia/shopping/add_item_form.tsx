@@ -27,8 +27,7 @@ interface AddItemFormProps {
 type Suggestion = Pick<CommonProduct, 'name' | 'category' | 'state'> & { note: string };
 
 /**
- * The list first, then the pantry, then what everyone buys, each product
- * once. Frozen peas of the pantry are not the fresh ones of the list.
+ * Frozen peas of the pantry are not the fresh ones of the list.
  */
 function suggestionsFor({ items, pantry, commonProducts, catalog }: AddItemFormProps): Suggestion[] {
 	const listed = items.map(({ name, category, state, isInBasket }) => ({
@@ -71,8 +70,7 @@ export function AddItemForm(props: AddItemFormProps) {
 		: [];
 
 	/**
-	 * The field empties at once, ready for the next item, and gets back a name
-	 * the server did not take.
+	 * The field empties at once, ready for the next item, and gets back a name the server did not take.
 	 */
 	function add(item: { name: string; state?: string }) {
 		let isAdded = false;

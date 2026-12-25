@@ -6,10 +6,6 @@ import type { HouseholdIdentifier } from '#households/domain/household_identifie
 import type { User } from '#identity/domain/user';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 
-/**
- * Every product the pantry knows, the ones out of stock included, to
- * recognize a name written elsewhere. Null for a stranger.
- */
 @inject()
 export class PantryProductsQuery {
 	constructor(
@@ -28,7 +24,7 @@ export class PantryProductsQuery {
 			.currentDatabase()
 			.selectFrom('ingredients')
 			.leftJoin('ingredient_batches', 'ingredient_batches.ingredient_id', 'ingredients.id')
-			.select(({ fn, val }) => [
+			.select((column) => [
 				'ingredients.id',
 				'ingredients.name',
 				'ingredients.unit',
@@ -36,7 +32,7 @@ export class PantryProductsQuery {
 				'ingredients.state',
 				'ingredients.low_stock_threshold',
 				'ingredients.last_batch_quantity',
-				fn.coalesce(fn.sum<number>('ingredient_batches.quantity'), val(0)).as('quantity'),
+				column.fn.coalesce(column.fn.sum<number>('ingredient_batches.quantity'), column.val(0)).as('quantity'),
 			])
 			.where('ingredients.household_id', '=', householdId.toString())
 			.groupBy('ingredients.id')

@@ -3,10 +3,6 @@ import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
-/**
- * The households whose alerts a member turned off. Leaving one
- * forgets it.
- */
 @inject()
 export class MutedHouseholdRepository {
 	constructor(private readonly transactions: TransactionManager) {}

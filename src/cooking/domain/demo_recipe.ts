@@ -1,9 +1,5 @@
 import type { RecipeView } from '#recipes/queries/recipe_query';
 
-/**
- * The recipe of the cooking demo on the home page, frozen into the session
- * a visitor opens by sharing it.
- */
 export const DEMO_RECIPE: RecipeView = {
 	id: 'demo',
 	title: 'Ratatouille au four',

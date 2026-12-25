@@ -30,9 +30,6 @@ const CODE_ATTEMPTS = 10;
 export class CookingSessionRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	/**
-	 * Draws six digit codes until one is free, null after ten taken ones.
-	 */
 	async create(payload: CreateSessionPayload) {
 		for (let attempt = 0; attempt < CODE_ATTEMPTS; attempt++) {
 			const code = generateSessionCode();
@@ -48,9 +45,7 @@ export class CookingSessionRepository {
 	}
 
 	/**
-	 * False when the code is already taken. Objects go to postgres.js as
-	 * they are: a pre-serialized string would be stored as a JSON string,
-	 * not as the document.
+	 * Objects go to the driver as they are: a serialized string would be stored as a JSON string, not as the document.
 	 */
 	async #insert(code: string, payload: CreateSessionPayload) {
 		const inserted = await this.transactions
@@ -71,10 +66,6 @@ export class CookingSessionRepository {
 		return inserted !== undefined;
 	}
 
-	/**
-	 * Locks the row until the caller's transaction ends, so two updates
-	 * of the same session are applied one after the other.
-	 */
 	async lockLive(code: string): Promise<CookingSession | null> {
 		const record = await this.transactions
 			.currentDatabase()
@@ -82,7 +73,6 @@ export class CookingSessionRepository {
 			.select((eb) => [
 				'code',
 				'updated_at as updatedAt',
-				// Both columns are written by this repository from the typed values.
 				eb.ref('recipe').$castTo<RecipeView>().as('recipe'),
 				eb.ref('state').$castTo<CookingSessionState>().as('state'),
 			])

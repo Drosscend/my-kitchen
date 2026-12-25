@@ -5,8 +5,7 @@ import env from '#start/env';
 import { formatDistance } from '#utils/dates';
 
 /**
- * Tells the publisher why an account was deleted. It never says whose it
- * was: that person has just asked to be forgotten.
+ * It never says whose account it was: that person has just asked to be forgotten.
  */
 export default class DepartureMail extends BaseMail {
 	constructor(

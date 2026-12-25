@@ -7,11 +7,6 @@ import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{ recipe: Recipe }>;
 
-/**
- * Opens on the aubergine step and its 15 minute timer. Every frame moves to
- * the real session once one of them shares the demo, and the frame that
- * shared it shows the QR code.
- */
 export default function CookingDemo({ recipe }: PageProps) {
 	const router = useRouter();
 

@@ -22,7 +22,7 @@ export default class RequestEmailChangeController {
 
 		session.flash(
 			'success',
-			`Un lien de confirmation a été envoyé à ${result.value}, l'adresse changera une fois confirmée`,
+			`Un lien de confirmation a été envoyé à ${result.value.toString()}, l'adresse changera une fois confirmée`,
 		);
 
 		return response.redirect().toRoute('account.show');

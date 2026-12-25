@@ -2,8 +2,7 @@ import { BaseTransformer } from '@adonisjs/core/transformers';
 import type { CookingSession } from '#cooking/domain/cooking_session';
 
 /**
- * What both the page and the polling endpoint hand to the browser. The
- * server clock travels with it so a device can measure its own drift.
+ * The server clock travels with the session, so a device can measure its own drift.
  */
 export default class CookingSessionTransformer extends BaseTransformer<CookingSession> {
 	toObject() {

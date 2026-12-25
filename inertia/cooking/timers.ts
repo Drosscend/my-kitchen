@@ -6,11 +6,11 @@ export function computeTimers(synced: SyncedTimers, now: number): ActiveTimers {
 	const timers: ActiveTimers = {};
 
 	for (const [id, timer] of Object.entries(synced)) {
-		if (timer.pausedRemaining !== undefined) {
-			timers[id] = { remaining: timer.pausedRemaining, total: timer.total, isRunning: false };
-		} else {
+		if (timer.pausedRemaining === undefined) {
 			const remaining = Math.max(0, timer.total - Math.floor((now - timer.startedAt) / 1000));
 			timers[id] = { remaining, total: timer.total, isRunning: remaining > 0 };
+		} else {
+			timers[id] = { remaining: timer.pausedRemaining, total: timer.total, isRunning: false };
 		}
 	}
 
@@ -18,14 +18,11 @@ export function computeTimers(synced: SyncedTimers, now: number): ActiveTimers {
 }
 
 /**
- * The timers one action changes, null for one that is reset. A device sends
- * nothing else, so it never writes over a timer another one just changed.
+ * A device sends nothing but the timers it changes, null for one that is reset, so it never writes over one another
+ * device just changed.
  */
 export type TimerChange = Record<string, SyncedTimer | null>;
 
-/**
- * A paused timer starts again from what was left.
- */
 export function startTimer(synced: SyncedTimers, id: string, duration: number, now: number) {
 	return { [id]: { total: synced[id]?.pausedRemaining ?? duration, startedAt: now } };
 }

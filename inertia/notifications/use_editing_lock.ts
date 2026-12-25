@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
 
 /**
- * Held while a recipe is being edited, so a tap on a notification opens
- * another window instead of replacing this one: `public/sw.js` reads it.
+ * `public/sw.js` reads it, so a tap on a notification does not replace the recipe being edited.
  */
 export function useEditingLock() {
 	useEffect(() => {

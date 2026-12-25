@@ -3,10 +3,6 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
-/**
- * The household an account opened at sign-up. Its creator can never be
- * removed from it, so every account has one.
- */
 @inject()
 export class OwnHouseholdQuery {
 	constructor(private readonly transactions: TransactionManager) {}

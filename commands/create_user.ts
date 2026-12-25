@@ -50,7 +50,11 @@ export default class CreateUser extends BaseCommand {
 			}
 
 			const messages: { field: string; message: string }[] = error.messages;
-			messages.forEach(({ field, message }) => this.logger.error(`${field}: ${message}`));
+
+			for (const { field, message } of messages) {
+				this.logger.error(`${field}: ${message}`);
+			}
+
 			this.exitCode = 1;
 		}
 	}

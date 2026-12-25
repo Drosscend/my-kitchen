@@ -18,10 +18,6 @@ export async function verifyPassword(
 	return matches ? ok(undefined) : err({ type: 'invalid_credentials' });
 }
 
-/**
- * Confirms a sensitive change on a signed-in account. An account without
- * a password, created through Google, has nothing to confirm.
- */
 export async function confirmCurrentPassword(
 	user: User,
 	password: string | undefined,

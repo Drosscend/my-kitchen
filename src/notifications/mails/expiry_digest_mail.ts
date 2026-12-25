@@ -55,10 +55,6 @@ function sectionsOf(alerts: ExpiryAlert[]) {
 	}));
 }
 
-/**
- * The morning digest of a recipient, one part per household they follow
- * that has news, named once there are several.
- */
 export default class ExpiryDigestMail extends BaseMail {
 	constructor(
 		private readonly recipient: string,

@@ -16,9 +16,7 @@ import type { InferInput } from '@vinejs/vine/types';
 type RestoreShoppingItemResult = Result<{ item: ShoppingItem; isRestored: boolean }, HouseholdNotFoundError>;
 
 /**
- * Puts back an item taken off the list. The link to an ingredient holds only
- * for one of the household's own. An item listed again in the meantime stays as
- * it is, so that undoing twice adds nothing.
+ * An item listed again in the meantime stays as it is, so undoing twice adds nothing.
  */
 @inject()
 export class RestoreShoppingItem {

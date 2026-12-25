@@ -18,10 +18,6 @@ interface PushFailedError {
 
 export type SendTestPushError = PushDeviceNotFoundError | PushDeviceGoneError | PushFailedError;
 
-/**
- * Sends a test to one device, whatever the settings. A device that is
- * gone is forgotten and reported.
- */
 @inject()
 export class SendTestPush {
 	static readonly validator = vine.create({

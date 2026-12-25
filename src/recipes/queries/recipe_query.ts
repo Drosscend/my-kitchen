@@ -6,10 +6,6 @@ import type { HouseholdIdentifier } from '#households/domain/household_identifie
 import type { User } from '#identity/domain/user';
 import type { RecipeIngredientProperties, RecipeStepProperties } from '#recipes/domain/recipe';
 
-/**
- * The recipe as a document: what the page renders, what a cooking
- * session freezes, what the assistant reads.
- */
 export interface RecipeView {
 	id: string;
 	title: string;
@@ -20,9 +16,6 @@ export interface RecipeView {
 	steps: RecipeStepProperties[];
 }
 
-/**
- * Null for a stranger, as for a recipe the household does not have.
- */
 @inject()
 export class RecipeQuery {
 	constructor(

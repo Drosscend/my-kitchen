@@ -20,8 +20,7 @@ export interface GoogleAlreadyLinkedError {
 type LinkGoogleAccountResult = Result<User, GoogleAccountTakenError | GoogleAlreadyLinkedError>;
 
 /**
- * Links the Google account its owner chose from their own account. Both
- * sides are signed in, so the two addresses may differ.
+ * Both sides are signed in, so the two addresses may differ.
  */
 @inject()
 export class LinkGoogleAccount {

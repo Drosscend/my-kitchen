@@ -12,9 +12,7 @@ import { RecipeIngredientsContext, StepEditor } from '~/recipes/step_editor';
 import { type Recipe, type RecipeIngredient, type RecipeStep } from '~/recipes/types';
 
 /**
- * Asks before leaving a recipe with unsaved changes: through a link of the
- * app, the back button, which Inertia announces to nobody, or by closing
- * the tab.
+ * Inertia announces the back button to nobody, hence its own listener.
  */
 function useLeaveGuard(isDirty: boolean) {
 	useEffect(() => {
@@ -140,9 +138,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 	}
 
 	/**
-	 * Names the part of the recipe a refused field such as
-	 * `recipe.steps.1.content` belongs to. Blank steps are not sent, so a step
-	 * is found back by its ref.
+	 * Blank steps are not sent, so a step is found back by its ref.
 	 */
 	function refusedPart(field: string) {
 		const [, section, index] = field.split('.');

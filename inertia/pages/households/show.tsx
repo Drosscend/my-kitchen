@@ -75,10 +75,6 @@ function RenameDialog({ details }: { details: Data.Households.HouseholdDetails }
 	);
 }
 
-/**
- * A card of the members grid: a member, a pending invitation, or the
- * button that invites.
- */
 function MemberCard({
 	avatar,
 	label,

@@ -3,10 +3,6 @@ import { HouseholdRepository } from '#households/repositories/household_reposito
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
 
-/**
- * Takes the actor out of all their households, their own one included,
- * for an account that goes. Those they leave empty go with their data.
- */
 @inject()
 export class LeaveEveryHousehold {
 	constructor(

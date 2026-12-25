@@ -8,10 +8,6 @@ import type { CustomWarningDays } from '#inventory/domain/expiry';
 export class ExpiryWarningRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	/**
-	 * Replaces every custom day of the household; a category without any is not
-	 * stored.
-	 */
 	async replace(householdId: HouseholdIdentifier, warnings: (CustomWarningDays & { category: IngredientCategory })[]) {
 		const database = this.transactions.currentDatabase();
 

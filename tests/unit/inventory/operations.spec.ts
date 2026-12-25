@@ -28,10 +28,6 @@ import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
 
-/**
- * Ada and Bob share the kitchen of Ada, which holds yogurts in two batches
- * and has milk to buy.
- */
 async function sharedKitchen() {
 	const ada = await createUser('ada@example.com');
 	const bob = await createUser('bob@example.com');

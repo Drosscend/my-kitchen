@@ -26,21 +26,14 @@ export interface HouseholdDetails {
 	id: string;
 	name: string;
 	/**
-	 * Null once the creator deleted their account: nobody manages it.
+	 * Null once the creator deleted their account.
 	 */
 	creatorId: string | null;
 	members: HouseholdMember[];
 	invitations: PendingInvitation[];
-	/**
-	 * Whether the actor is its creator.
-	 */
 	canManage: boolean;
 }
 
-/**
- * A household with its members, by order of arrival, and its invitations
- * still open, for one of its members: null for anyone else.
- */
 @inject()
 export class HouseholdDetailsQuery {
 	constructor(

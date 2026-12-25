@@ -3,8 +3,7 @@ import { useHousehold } from '~/households/use_household';
 import { type ShoppingItem } from '~/shopping/types';
 
 /**
- * The row answers at once, and the server catches up: ticking several in a
- * row sends several requests side by side.
+ * The row answers at once: ticking several in a row sends several requests side by side.
  */
 export function useBasketToggle(item: ShoppingItem) {
 	const household = useHousehold();

@@ -5,10 +5,6 @@ const AuthorizeClientController = () => import('#app/oauth/controllers/authorize
 const ConnectionErrorController = () => import('#app/oauth/controllers/connection_error_controller');
 const DenyClientController = () => import('#app/oauth/controllers/deny_client_controller');
 
-/**
- * The consent page of the authorization server. oidc-provider serves
- * every other OAuth endpoint itself, see OAuthProviderMiddleware.
- */
 router
 	.group(() => {
 		router.get('oauth/interaction/:uid', [AuthorizeClientController, 'render']).as('oauth.authorization.show');

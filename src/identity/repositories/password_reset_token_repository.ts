@@ -15,7 +15,7 @@ export class PasswordResetTokenRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * One live token per user: issuing a new link cancels the previous one.
+	 * Issuing a new link cancels the previous one.
 	 */
 	async replaceForUser(payload: IssueTokenPayload) {
 		const database = this.transactions.currentDatabase();

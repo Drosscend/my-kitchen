@@ -57,8 +57,7 @@ export function draftFrom(recipe?: Recipe): RecipeDraft {
 }
 
 /**
- * What the server takes: blank steps are dropped rather than refused, unless
- * they have a title or a timer, which would be lost without a word.
+ * Blank steps are dropped rather than refused, unless they have a title or a timer, which would be lost without a word.
  */
 export function toPayload(draft: RecipeDraft) {
 	return {
@@ -102,8 +101,7 @@ function parseAmount(fraction: RegExpExecArray | null, decimal: RegExpExecArray 
 }
 
 /**
- * Reads "200 g farine", "1/2 citron", "1 1/2 kg de farine", "2 gousses
- * d'ail" or "sel" into an ingredient.
+ * It reads "200 g farine", "1/2 citron", "1 1/2 kg de farine", "2 gousses d'ail" or "sel".
  */
 export function parseIngredient(text: string, taken: string[]): RecipeIngredient | null {
 	const fraction = /^(?:(\d+)\s+)?(\d+)\s*\/\s*([1-9]\d*)\s*(.*)$/.exec(text.trim());
@@ -145,9 +143,6 @@ export function parseIngredient(text: string, taken: string[]): RecipeIngredient
 	};
 }
 
-/**
- * A removed ingredient stays readable in the steps that mentioned it.
- */
 export function forgetIngredient(steps: RecipeStep[], ingredient: RecipeIngredient) {
 	return steps.map((step) => ({
 		...step,

@@ -15,9 +15,7 @@ import type { InferInput } from '@vinejs/vine/types';
 type RemoveMemberResult = Result<void, NotCreatorError | CreatorStaysError | MemberNotFoundError>;
 
 /**
- * The creator removes a member, who leaves without taking anything and
- * only comes back with a new invitation: the links handed out and the
- * invitation of their address end with their membership.
+ * The open links and the invitation of the address end with the membership, or the member would come back alone.
  */
 @inject()
 export class RemoveMember {

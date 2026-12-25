@@ -16,10 +16,6 @@ import type { InferInput } from '@vinejs/vine/types';
 
 type ChangePasswordResult = Result<User, InvalidCredentialsError>;
 
-/**
- * An account created through Google sets its first password without a
- * current one.
- */
 @inject()
 export class ChangePassword {
 	static readonly validator = vine.create({

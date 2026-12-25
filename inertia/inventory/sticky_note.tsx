@@ -14,9 +14,6 @@ interface StickyNoteProps extends ComponentProps<'li'> {
 	ingredient: NoteIngredient;
 }
 
-/**
- * An ingredient pinned with a magnet, tinted by how urgent it is.
- */
 export function StickyNote({ ingredient, className, children, ...props }: StickyNoteProps) {
 	return (
 		<li

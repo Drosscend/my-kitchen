@@ -2,9 +2,6 @@ import { seo } from '#app/shared/seo';
 import { mcpResourceUrl } from '#config/mcp';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * The landing page for visitors; a signed-in user goes straight to the pantry.
- */
 export default class HomeController {
 	render({ auth, inertia, response }: HttpContext) {
 		if (auth.user) {

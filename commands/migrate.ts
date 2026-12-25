@@ -9,7 +9,10 @@ export default class Migrate extends BaseCommand {
 
 	async run() {
 		const { error, results } = await migrator.migrateToLatest();
-		results?.forEach((result) => this.logger.info(`${result.migrationName}: ${result.status}`));
+
+		for (const result of results ?? []) {
+			this.logger.info(`${result.migrationName}: ${result.status}`);
+		}
 
 		if (error) {
 			this.error = error;

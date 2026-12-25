@@ -15,8 +15,7 @@ import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
 /**
- * Confirms the address a link was mailed to. The link may be opened from a
- * browser without a session.
+ * The link may be opened from a browser without a session.
  */
 @inject()
 export class VerifyEmail {
@@ -47,7 +46,7 @@ export class VerifyEmail {
 			const userId = UserIdentifier.fromString(found.userId);
 			const previous = await this.users.lockUserById(userId);
 
-			// Read again: the link may have ended while this waited for the lock.
+			// The link may have ended while this waited for the lock.
 			const token = await this.tokens.findValid(tokenHash, new Date());
 			const email = token ? EmailAddress.create(token.email) : null;
 

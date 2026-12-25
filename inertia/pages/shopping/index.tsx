@@ -42,7 +42,6 @@ export default function Shopping({ items, pantry, commonProducts, catalog }: Pag
 					</Empty>
 				)}
 
-				{/* Keeps the last aisle clear of the basket bar. */}
 				<div data-basket={items.length > toBuy ? '' : undefined} className="pt-1 data-basket:pb-20">
 					<ShoppingList items={items} catalog={catalog} />
 				</div>

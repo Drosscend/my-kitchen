@@ -22,9 +22,8 @@ interface ListedItems {
 export type AddShoppingItemsResult = Result<ListedItems, HouseholdNotFoundError>;
 
 /**
- * A name the pantry knows restocks that ingredient. One already on the list
- * keeps its line and its quantity, and leaves the basket if it was there. A
- * product asked for twice at once, as a recipe may, adds up.
+ * An item already on the list keeps its quantity and leaves the basket. A product asked for twice at once, as a recipe
+ * may, adds up.
  */
 @inject()
 export class AddShoppingItems {

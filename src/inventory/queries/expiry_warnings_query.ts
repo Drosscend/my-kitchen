@@ -14,10 +14,6 @@ export interface ExpiryWarningView {
 	warningDays: WarningDays;
 }
 
-/**
- * The warning days of every category for a member of the household, null for
- * anyone else.
- */
 @inject()
 export class ExpiryWarningsQuery {
 	constructor(

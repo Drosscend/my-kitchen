@@ -1,8 +1,7 @@
 import type { BaseMail, FakeMailer } from '@adonisjs/mail';
 
 /**
- * The fake mailer captures class based mails before they are built, so
- * the message has to be assembled here before its content can be read.
+ * The fake mailer captures class based mails before they are built.
  */
 export async function queuedMessage(mailer: FakeMailer) {
 	const [queued] = mailer.mails.queued();
@@ -30,7 +29,9 @@ export async function queuedMessageOf(mailer: FakeMailer, mailClass: abstract ne
 
 export async function queuedLink(mailer: FakeMailer, pattern: RegExp) {
 	const message = await queuedMessage(mailer);
-	const match = String(message.nodeMailerMessage.text).match(pattern);
+	// SAFETY: every mail of the application writes its text as a string.
+	const text = message.nodeMailerMessage.text as string;
+	const match = text.match(pattern);
 
 	if (!match) {
 		throw new Error(`No link matching ${pattern} in the queued mail`);

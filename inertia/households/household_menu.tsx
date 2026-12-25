@@ -13,11 +13,6 @@ import {
 	DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
 
-/**
- * The name of the household on screen, always in the header: its menu
- * opens the section on screen in another household, the invitations
- * waiting for the account, and the page of the household.
- */
 export function HouseholdMenu() {
 	const { url, props } = usePage();
 	const router = useRouter();

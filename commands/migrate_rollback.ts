@@ -16,7 +16,10 @@ export default class MigrateRollback extends BaseCommand {
 		}
 
 		const { error, results } = await migrator.migrateDown();
-		results?.forEach((result) => this.logger.info(`${result.migrationName}: ${result.status}`));
+
+		for (const result of results ?? []) {
+			this.logger.info(`${result.migrationName}: ${result.status}`);
+		}
 
 		if (error) {
 			this.error = error;

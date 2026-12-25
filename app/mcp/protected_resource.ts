@@ -5,10 +5,6 @@ import {
 import { OAUTH_PREFIX, oauthProvider } from '#app/oauth/provider';
 import { MCP_SCOPE, mcpResourceUrl } from '#config/mcp';
 
-/**
- * RFC 9728 document of the MCP endpoint: where assistants find the
- * authorization server that issues its tokens.
- */
 export const protectedResourceMetadata = buildOAuthProtectedResourceMetadata({
 	oauthMetadata: {
 		issuer: oauthProvider.issuer,

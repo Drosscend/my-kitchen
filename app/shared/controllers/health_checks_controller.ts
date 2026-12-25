@@ -5,9 +5,7 @@ import type { HttpContext } from '@adonisjs/core/http';
 
 export default class HealthChecksController {
 	/**
-	 * When MONITORING_SECRET is configured, the detailed report is
-	 * reserved to callers presenting it in the x-monitoring-secret
-	 * header; anyone else only gets the bare status.
+	 * Without the secret of MONITORING_SECRET, a caller only gets the bare status.
 	 */
 	async execute({ request, response }: HttpContext) {
 		const report = await healthChecks.run();

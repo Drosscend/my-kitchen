@@ -19,7 +19,7 @@ import type { InferInput } from '@vinejs/vine/types';
 type UpdateRecipeResult = Result<Recipe, HouseholdNotFoundError | RecipeNotFoundError | InvalidRecipeError>;
 
 /**
- * Replaces the whole recipe: when two members save it, the last one wins.
+ * When two members save the recipe, the last one wins.
  */
 @inject()
 export class UpdateRecipe {

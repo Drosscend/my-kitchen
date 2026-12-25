@@ -5,9 +5,7 @@ import type { HttpContext } from '@adonisjs/core/http';
 export const EXPIRED_AUTHORIZATION_MESSAGE = "La demande de connexion a expiré : relance-la depuis l'assistant";
 
 /**
- * Loads the authorization request the provider parked behind its
- * interaction cookie. Null when the cookie is missing, expired, or
- * belongs to another request.
+ * Null when the interaction cookie is missing, expired, or belongs to another request.
  */
 export async function findPendingAuthorization({ request, response, params }: HttpContext) {
 	let interaction;
@@ -35,8 +33,7 @@ export async function findPendingAuthorization({ request, response, params }: Ht
 		clientId,
 		clientName: client?.clientName ?? URL.parse(clientId)?.hostname ?? clientId,
 		redirectHost: redirectUri.host,
-		// A loopback redirect means a program on the user's machine: any
-		// local process could claim that name, the page warns about it.
+		// Any program on the machine of the user could claim that name: the page warns about it.
 		isLocal: LOOPBACK_HOSTS.has(redirectUri.hostname),
 	};
 }

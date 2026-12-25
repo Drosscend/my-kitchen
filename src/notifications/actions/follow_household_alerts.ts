@@ -12,9 +12,6 @@ import type { InferInput } from '@vinejs/vine/types';
 
 type FollowHouseholdAlertsResult = Result<void, HouseholdNotFoundError>;
 
-/**
- * Turns on or off the alerts of one household of the user.
- */
 @inject()
 export class FollowHouseholdAlerts {
 	static readonly validator = vine.create({

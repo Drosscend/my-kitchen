@@ -3,8 +3,7 @@ import { useState } from 'react';
 import { client } from '~/client';
 
 /**
- * The demo page at its real size, scaled down to the frame: the cooking
- * mode lays itself out for a laptop or a phone screen, as it would on one.
+ * The demo keeps its real size, scaled down to the frame: the cooking mode lays itself out for the screen it is on.
  */
 function Screen({ width, height, title }: { width: number; height: number; title: string }) {
 	const [scale, setScale] = useState(0);
@@ -41,10 +40,6 @@ function Screen({ width, height, title }: { width: number; height: number; title
 	);
 }
 
-/**
- * An Android phone: the page sits between the status bar and the gesture
- * bar, both in the app's theme colour, sized from the frame's width.
- */
 function Phone({ title, battery, wifi }: { title: string; battery: number; wifi?: boolean }) {
 	return (
 		<figure className="@container">

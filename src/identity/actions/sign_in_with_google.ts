@@ -17,8 +17,8 @@ interface GoogleEmailUnverifiedError {
 }
 
 /**
- * An unconfirmed account may have been opened by someone else with this
- * address: linking it would hand them a way into the Google user's account.
+ * An unconfirmed account may have been opened by someone else with this address: linking it would hand them a way into
+ * the account of the Google user.
  */
 interface AccountEmailUnverifiedError {
 	type: 'account_email_unverified';
@@ -32,17 +32,8 @@ export type SignInWithGoogleError =
 
 type SignInWithGoogleResult = Result<{ user: User; isNewAccount: boolean; isNewLink: boolean }, SignInWithGoogleError>;
 
-/**
- * Finds the account of a Google user by its Google subject, else links
- * the account holding the same confirmed address, else creates one
- * without a password. The address of a new account counts as confirmed:
- * Google already verified it.
- */
 @inject()
 export class SignInWithGoogle {
-	/**
-	 * The profile Google returns once the user consented.
-	 */
 	static readonly validator = vine.create({
 		googleId: vine.string(),
 		email: vine.string(),
@@ -103,8 +94,7 @@ export class SignInWithGoogle {
 			}
 
 			/**
-			 * The account already belongs to another Google account, one that
-			 * used to carry this address.
+			 * The account already belongs to another Google account, which used to carry this address.
 			 */
 			if (existing.googleId !== null && existing.googleId !== profile.googleId) {
 				return err({ type: 'email_already_taken' });

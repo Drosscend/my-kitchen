@@ -34,9 +34,6 @@ router
 	})
 	.use(middleware.guest());
 
-/**
- * Brings back a guest who signs in and a user who links their account.
- */
 router.get('auth/google/callback', [GoogleCallbackController, 'execute']).as('google.callback').use(guestThrottle);
 
 /**

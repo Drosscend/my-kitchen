@@ -2,6 +2,7 @@ import app from '@adonisjs/core/services/app';
 import { OwnHouseholdQuery } from '#households/queries/own_household_query';
 import { db } from '#shared/services/db';
 import type { User } from '#identity/domain/user';
+import type { ApiResponse } from '@japa/api-client';
 
 export async function ownHousehold(user: User) {
 	const query = await app.container.make(OwnHouseholdQuery);
@@ -9,19 +10,12 @@ export async function ownHousehold(user: User) {
 	return query.execute(user.getIdentifier());
 }
 
-/**
- * Where the pages of a user's own household live, such as
- * `${await householdPath(user)}/inventory`.
- */
 export async function householdPath(user: User) {
 	const householdId = await ownHousehold(user);
 
 	return `/households/${householdId.toString()}`;
 }
 
-/**
- * Makes a user a member of the household another one opened at sign-up.
- */
 export async function joinHousehold(user: User, owner: User) {
 	const ownerHouseholdId = await ownHousehold(owner);
 	await db
@@ -42,4 +36,11 @@ export async function memberEmails(owner: User) {
 		.execute();
 
 	return rows.map(({ email }) => email);
+}
+
+export function invitationPathOf(response: ApiResponse) {
+	// SAFETY: the route that makes a link flashes its address.
+	const link = response.flashMessages().invitationLink as string;
+
+	return new URL(link).pathname;
 }

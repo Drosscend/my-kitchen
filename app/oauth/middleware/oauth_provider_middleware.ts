@@ -6,15 +6,10 @@ import type { NextFn } from '@adonisjs/core/types/http';
 
 const handleOAuthRequest = oauthProvider.callback();
 
-/**
- * The consent page is the only route under the prefix the application
- * serves itself, with its session and CSRF protection.
- */
 const INTERACTION_PREFIX = `${OAUTH_PREFIX}/interaction/`;
 
 /**
- * Registration is open to anyone and stores a client each time: cap it
- * per address. The router throttles do not run this early.
+ * Registration is open to anyone and stores a client each time, and the router throttles do not run this early.
  */
 const REGISTRATION_PATH = `${OAUTH_PREFIX}/register`;
 const registrationLimiter = limiter.use({ requests: 30, duration: '1 hour' });
@@ -34,9 +29,7 @@ function servedByProvider(path: string) {
 }
 
 /**
- * Hands the OAuth endpoints to oidc-provider before the router runs:
- * it reads the raw request body itself, and answers on the Node objects,
- * so the server writes nothing more.
+ * oidc-provider reads the raw request body and answers on the Node objects, so it runs before the router.
  */
 export default class OAuthProviderMiddleware {
 	async handle({ request, response }: HttpContext, next: NextFn) {

@@ -2,9 +2,6 @@ import { seo } from '#app/shared/seo';
 import { mcpResourceUrl } from '#config/mcp';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * The page that presents the Claude and ChatGPT connector to visitors.
- */
 export default class AiAssistantController {
 	render({ inertia }: HttpContext) {
 		return inertia.render('features/assistant', {

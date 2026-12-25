@@ -53,20 +53,12 @@ function keepAlerts(pantries: HouseholdExpiryAlerts[], isKept: (alert: ExpiryAle
 	});
 }
 
-/**
- * Where the digest leads: the pantry of its only household, else the one
- * the device remembers.
- */
 function inventoryPath(pantries: HouseholdExpiryAlerts[]) {
 	return pantries.length === 1 ? `/households/${pantries[0].householdId}/inventory` : '/inventory';
 }
 
 /**
- * Pushes and mails each recipient the batches of the households they follow
- * that entered their warning window or passed their date since they were last
- * told. What a channel sent is remembered as soon as it left, so neither a
- * mail that fails nor a restart repeats a push. A recipient that fails is
- * logged and counted, the next ones still get theirs.
+ * What a channel sent is remembered as soon as it left, so neither a mail that fails nor a restart repeats a push.
  */
 @inject()
 export class SendExpiryDigests {
@@ -155,7 +147,7 @@ export class SendExpiryDigests {
 		const households = await this.households.execute(actor);
 		const pantries: HouseholdExpiryAlerts[] = [];
 
-		for (const household of households.filter((household) => household.isFollowed)) {
+		for (const household of households.filter(({ isFollowed }) => isFollowed)) {
 			const householdId = household.id.toString();
 			const ingredients = await this.inventory.execute(actor, { householdId });
 			pantries.push({ householdId, householdName: household.name, alerts: (ingredients ?? []).flatMap(expiryAlerts) });

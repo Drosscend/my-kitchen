@@ -86,10 +86,6 @@ const notes: (Pick<Ingredient, 'name' | 'category' | 'quantity' | 'unitLabel' | 
 	},
 ];
 
-/**
- * One side of the door: the freezer seam and the two handles under
- * whatever is pinned to it.
- */
 export function Door({ children, className }: { children?: ReactNode; className?: string }) {
 	return (
 		<div
@@ -137,11 +133,6 @@ function PostIt({
 	);
 }
 
-/**
- * The same fridge twice, split by a seam the visitor drags: post-its with
- * dates nobody remembers on one side, the app's notes sorted by urgency on
- * the other.
- */
 export function FridgeCompare() {
 	const { today } = usePage().props;
 	const [cut, setCut] = useState(50);

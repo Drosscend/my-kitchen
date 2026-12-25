@@ -6,9 +6,6 @@ import { ownHousehold } from '#tests/helpers/households';
 import { valueOf } from '#tests/helpers/results';
 import type { User } from '#identity/domain/user';
 
-/**
- * The document shape the MCP tools take, as an assistant writes it.
- */
 export const BREAD = {
 	title: 'Pain maison',
 	description: 'Un pain simple',

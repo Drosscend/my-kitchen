@@ -1,9 +1,6 @@
 import { seo } from '#app/shared/seo';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * The page that presents expiry tracking and the morning digest to visitors.
- */
 export default class ExpiryDatesController {
 	render({ inertia }: HttpContext) {
 		return inertia.render('features/expiry', {

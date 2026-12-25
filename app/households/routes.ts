@@ -17,9 +17,7 @@ const JoinHouseholdController = () => import('#app/households/controllers/join_h
 const DeclineInvitationController = () => import('#app/households/controllers/decline_invitation_controller');
 
 /**
- * The short addresses of the sections, such as /inventory, open them in
- * the household the device remembers: the installed app starts there and
- * links that know no household point there.
+ * The installed app starts on these short addresses, and links that know no household point there.
  */
 router
 	.get(':section', [OpenSectionController, 'execute'])
@@ -56,10 +54,6 @@ router
 	.as('invitations.accept')
 	.use([middleware.auth(), middleware.verified()]);
 
-/**
- * The invitations mailed to the address of the account, answered from
- * its page.
- */
 router
 	.group(() => {
 		router.post('account/invitations/:id', [JoinHouseholdController, 'execute']).as('account.invitations.accept');

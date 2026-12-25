@@ -5,9 +5,7 @@ const exact = new uFuzzy({ interLft: 1 });
 const tolerant = new uFuzzy({ interLft: 1, intraMode: 1, intraSlice: [0, Infinity] });
 
 /**
- * The items whose texts hold every word of the query, best match first.
- * Accents, case, punctuation and missing spaces never matter; one typo per
- * word is accepted only when nothing matches exactly.
+ * One typo per word is accepted only when nothing matches exactly.
  */
 export function search<TItem>(items: TItem[], query: string, textsOf: (item: TItem) => string[]) {
 	const needle = normalizeText(query);

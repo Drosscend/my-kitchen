@@ -6,8 +6,7 @@ import type { RecipeView } from '#recipes/queries/recipe_query';
 import type { InferInput } from '@vinejs/vine/types';
 
 /**
- * It takes no actor on purpose: the code is the only credential, for a phone
- * without an account.
+ * It takes no actor: the code is the only credential, for a phone without an account.
  */
 @inject()
 export class CookingSessionQuery {
@@ -26,7 +25,6 @@ export class CookingSessionQuery {
 			.select((eb) => [
 				'code',
 				'updated_at as updatedAt',
-				// Both columns are written by the repository from the typed values.
 				eb.ref('recipe').$castTo<RecipeView>().as('recipe'),
 				eb.ref('state').$castTo<CookingSessionState>().as('state'),
 			])

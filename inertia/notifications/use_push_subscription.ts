@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react';
 import { toast } from '~/components/ui/toast';
 
 /**
- * - `install_app`: iPhone and iPad only offer push to the app installed
- *   on the home screen, not to Safari.
- * - `blocked`: the user refused notifications for the site.
+ * iPhone and iPad only offer push to the app installed on the home screen (`install_app`), not to Safari.
  */
 type PushSupport = 'checking' | 'unsupported' | 'install_app' | 'blocked' | 'available';
 

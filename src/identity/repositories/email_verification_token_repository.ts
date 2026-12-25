@@ -17,7 +17,7 @@ export class EmailVerificationTokenRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * One live token per user: issuing a new link cancels the previous one.
+	 * Issuing a new link cancels the previous one.
 	 */
 	async replaceForUser(payload: IssueTokenPayload) {
 		const database = this.transactions.currentDatabase();
@@ -49,8 +49,7 @@ export class EmailVerificationTokenRepository {
 	}
 
 	/**
-	 * A link issued for another address than the current one is a pending
-	 * address change.
+	 * A link issued for another address than the current one is a pending address change.
 	 */
 	async deleteAddressChangesForUser(userId: UserIdentifier, currentEmail: EmailAddress) {
 		await this.transactions

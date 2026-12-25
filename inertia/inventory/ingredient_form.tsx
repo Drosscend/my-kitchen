@@ -48,8 +48,7 @@ const EMPTY_DRAFT: Draft = {
 };
 
 /**
- * On a touch screen, the keyboard key only puts the keyboard away: the rest
- * of the form is picked by touch.
+ * On a touch screen, the keyboard key only puts the keyboard away: the rest of the form is picked by touch.
  */
 function closeKeyboardOnEnter(event: KeyboardEvent<HTMLInputElement>) {
 	if (event.key === 'Enter' && usesTouch()) {
@@ -109,10 +108,6 @@ interface IngredientFormProps {
 	nameInput: RefObject<HTMLInputElement | null>;
 }
 
-/**
- * Adds one product after another: naming a known one fills in everything
- * but the date of a fresh product.
- */
 export function IngredientForm({ ingredients, catalog, commonProducts, nameInput }: IngredientFormProps) {
 	const household = useHousehold();
 	const { today } = usePage().props;
@@ -156,8 +151,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 	function adopt(next: Product) {
 		flushSync(() => setDraft(draftOf(next)));
 
-		// The keyboard goes down with the pick, while the eyes are on the product,
-		// rather than at the next press, when the sheet would drop under the finger.
+		// The keyboard goes down with the pick rather than at the next press, when the sheet would drop under the finger.
 		if (usesTouch()) {
 			nameInput.current?.blur();
 		} else if (next.category !== '') {
@@ -188,7 +182,6 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 
 	function keepQuantityFocus(event: MouseEvent) {
 		// A typed quantity nudged with a button keeps its keyboard, hence the sheet, in place.
-		// Pressed while naming, the button still blurs the name, which recognizes the product.
 		if (document.activeElement === quantityInput.current) {
 			event.preventDefault();
 		}

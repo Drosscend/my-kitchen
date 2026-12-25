@@ -16,10 +16,8 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 
 	async handle(error: unknown, ctx: HttpContext) {
 		/**
-		 * The auth package flashes its English message before redirecting.
-		 * The page asked for, such as the consent page of an assistant, is
-		 * reached again after login. `withIntendedUrl` skips ajax requests,
-		 * which an Inertia visit is too.
+		 * The auth package would flash its English message, and `withIntendedUrl` skips ajax requests, which an Inertia
+		 * visit is too.
 		 */
 		if (error instanceof authErrors.E_UNAUTHORIZED_ACCESS && ctx.session) {
 			if (ctx.request.method() === 'GET' && ctx.request.header('x-inertia')) {
@@ -32,8 +30,7 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 		}
 
 		/**
-		 * A throttled form submission comes back to the form with a
-		 * message, instead of the bare 429 page the limiter would send.
+		 * A throttled form comes back with a message, instead of the bare 429 page the limiter would send.
 		 */
 		const isThrottledFormSubmission =
 			error instanceof limiterErrors.E_TOO_MANY_REQUESTS &&

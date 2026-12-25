@@ -15,9 +15,7 @@ export class TransactionManager {
 			return callback();
 		}
 
-		return db.transaction().execute((transaction) => {
-			return TransactionManager.#storage.run(transaction, callback);
-		});
+		return db.transaction().execute((transaction) => TransactionManager.#storage.run(transaction, callback));
 	}
 
 	currentDatabase(): DatabaseConnection {

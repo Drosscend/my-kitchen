@@ -1,7 +1,5 @@
 /**
- * Names a device the way its owner recognises it, "Chrome sur Windows",
- * from the user agent of the browser that subscribed. Order matters:
- * Edge and Samsung Internet also claim to be Chrome, Chrome to be Safari.
+ * The order matters: Edge and Samsung Internet also claim to be Chrome, and Chrome to be Safari.
  */
 export function deviceLabel(userAgent: string) {
 	const browser =

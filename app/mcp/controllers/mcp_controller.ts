@@ -16,9 +16,7 @@ export default class McpController {
 	constructor(private readonly memberHouseholds: MemberHouseholdsQuery) {}
 
 	/**
-	 * Each request gets a server of its own, holding the tools of the
-	 * token's owner. The SDK adapter writes the response on the Node objects
-	 * itself, so the controller returns nothing.
+	 * The SDK adapter writes the response on the Node objects itself, so the controller returns nothing.
 	 */
 	async execute(ctx: HttpContext) {
 		const { logger, request, tokenOwner } = ctx;

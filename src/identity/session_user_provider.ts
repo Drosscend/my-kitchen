@@ -14,8 +14,7 @@ function passwordFingerprint(user: User) {
 }
 
 /**
- * The session stores the user id with a fingerprint of the password hash:
- * a new password ends every session opened with the previous one.
+ * The fingerprint of the password hash ends every session opened with the previous password.
  */
 @inject()
 class SessionKyselyUserProvider implements SessionUserProviderContract<User> {

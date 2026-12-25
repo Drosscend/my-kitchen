@@ -9,9 +9,6 @@ import { valueOf } from '#tests/helpers/results';
 
 export const TEST_PASSWORD = 'a-secure-password';
 
-/**
- * An in-memory user for unit tests, never persisted.
- */
 export function makeUser() {
 	const email = valueOf(EmailAddress.create('ada@example.com'));
 
@@ -25,9 +22,6 @@ export function makeUser() {
 	});
 }
 
-/**
- * A persisted user for tests that go through the database.
- */
 export async function createUser(email: string, isEmailVerified = true) {
 	const registerUser = await app.container.make(RegisterUser);
 
@@ -39,9 +33,6 @@ export async function createUser(email: string, isEmailVerified = true) {
 	return valueOf(result);
 }
 
-/**
- * A persisted account created through Google, without a password.
- */
 export async function createGoogleUser(email: string, googleId = 'google-ada') {
 	const signInWithGoogle = await app.container.make(SignInWithGoogle);
 

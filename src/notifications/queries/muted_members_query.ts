@@ -2,9 +2,6 @@ import { inject } from '@adonisjs/core';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 
-/**
- * The ids of the members who turned off the alerts of a household.
- */
 @inject()
 export class MutedMembersQuery {
 	constructor(private readonly transactions: TransactionManager) {}

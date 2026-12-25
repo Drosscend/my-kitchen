@@ -5,9 +5,6 @@ import type { User } from '#identity/domain/user';
 export interface AccountDetails {
 	name: string;
 	email: string;
-	/**
-	 * False for an account created through Google that never set one.
-	 */
 	hasPassword: boolean;
 	isGoogleLinked: boolean;
 }

@@ -3,15 +3,10 @@ import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
 
-/**
- * The creator manages a household, every member manages its content.
- */
 type HouseholdRole = 'creator' | 'member';
 
 /**
- * The single check of what an actor may do in a household, for every
- * capability: read afresh by each operation, null for someone outside it.
- * Only the id of the actor counts, which is all the morning digest knows.
+ * The single check of what an actor may do in a household, read afresh by each operation.
  */
 @inject()
 export class HouseholdRoleQuery {

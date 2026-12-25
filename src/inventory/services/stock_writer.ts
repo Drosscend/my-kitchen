@@ -8,16 +8,9 @@ import type { Ingredient } from '#inventory/domain/ingredient';
 
 export interface StockChange {
 	ingredient: Ingredient;
-	/**
-	 * The item the change put on the shopping list, if any.
-	 */
 	listed: ShoppingItem | null;
 }
 
-/**
- * Persists an ingredient whose stock may have gone down: one that just ran
- * out, or fell under its threshold, joins the shopping list.
- */
 @inject()
 export class StockWriter {
 	constructor(

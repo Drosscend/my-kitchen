@@ -9,10 +9,6 @@ export interface ExpiryDigestRecipient {
 	expiryMail: boolean;
 }
 
-/**
- * Confirmed accounts that kept the expiry mail on, or its push with a
- * device to receive it.
- */
 @inject()
 export class ExpiryDigestRecipientsQuery {
 	constructor(private readonly transactions: TransactionManager) {}
@@ -22,21 +18,22 @@ export class ExpiryDigestRecipientsQuery {
 			.currentDatabase()
 			.selectFrom('users')
 			.leftJoin('notification_settings', 'notification_settings.user_id', 'users.id')
-			.select(({ fn, val }) => [
+			.select((column) => [
 				'users.id',
 				'users.email',
-				fn
-					.coalesce('notification_settings.expiry_mail', val(DEFAULT_NOTIFICATION_SETTINGS.expiryMail))
+				column.fn
+					.coalesce('notification_settings.expiry_mail', column.val(DEFAULT_NOTIFICATION_SETTINGS.expiryMail))
 					.as('expiry_mail'),
 			])
 			.where('users.email_verified_at', 'is not', null)
-			.where(({ and, exists, fn, or, selectFrom, val }) =>
-				or([
-					fn.coalesce('notification_settings.expiry_mail', val(DEFAULT_NOTIFICATION_SETTINGS.expiryMail)),
-					and([
-						fn.coalesce('notification_settings.expiry_push', val(DEFAULT_NOTIFICATION_SETTINGS.expiryPush)),
-						exists(
-							selectFrom('push_subscriptions')
+			.where((where) =>
+				where.or([
+					where.fn.coalesce('notification_settings.expiry_mail', where.val(DEFAULT_NOTIFICATION_SETTINGS.expiryMail)),
+					where.and([
+						where.fn.coalesce('notification_settings.expiry_push', where.val(DEFAULT_NOTIFICATION_SETTINGS.expiryPush)),
+						where.exists(
+							where
+								.selectFrom('push_subscriptions')
 								.select('push_subscriptions.id')
 								.whereRef('push_subscriptions.user_id', '=', 'users.id'),
 						),

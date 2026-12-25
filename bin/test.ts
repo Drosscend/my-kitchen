@@ -51,11 +51,11 @@ new Ignitor(APP_ROOT, { importer: IMPORTER })
 			...app.rcFile.tests,
 			...config,
 			setup: runnerHooks.setup,
-			teardown: runnerHooks.teardown.concat([() => app.terminate()]),
+			teardown: [...runnerHooks.teardown, () => app.terminate()],
 		});
 	})
 	.run(() => run())
-	.catch((error) => {
+	.catch(async (error) => {
 		process.exitCode = 1;
-		prettyPrintError(error);
+		await prettyPrintError(error);
 	});

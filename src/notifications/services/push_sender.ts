@@ -2,10 +2,6 @@ import { request } from 'node:https';
 import { generateRequestDetails } from 'web-push';
 import { webPushConfig } from '#config/web_push';
 
-/**
- * What the service worker shows: the notification text and the page a
- * tap opens.
- */
 export interface PushMessage {
 	title: string;
 	body: string;
@@ -28,10 +24,7 @@ class PushRefusedError extends Error {
 }
 
 /**
- * Delivers a message to one device through its push service, which drops
- * it once `ttlSeconds` pass without reaching the device. A device that
- * unsubscribed or uninstalled the app answers 404 or 410: it is gone for
- * good. A push service silent for `timeoutMs` fails the send.
+ * A device that unsubscribed or uninstalled the app answers 404 or 410: it is gone for good.
  */
 export class PushSender {
 	constructor(
@@ -69,7 +62,7 @@ export class PushSender {
 
 	/**
 	 * The endpoint comes from the browser, so its answer may be of any size and any speed: only the status is read,
-	 * before a deadline. web-push would keep the whole answer in memory.
+	 * before a deadline.
 	 */
 	#post({ endpoint, method, headers, body }: ReturnType<typeof generateRequestDetails>) {
 		return new Promise<number>((resolve, reject) => {

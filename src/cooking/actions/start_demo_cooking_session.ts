@@ -8,9 +8,7 @@ import { TransactionManager } from '#shared/services/transaction_manager';
 import type { InferInput } from '@vinejs/vine/types';
 
 /**
- * Turns the demo a visitor is playing with into a real session, at the
- * step and with the timers it had, so a phone can join it by its code. It
- * takes no actor: a visitor has no account.
+ * It takes no actor: a visitor has no account.
  */
 @inject()
 export class StartDemoCookingSession {

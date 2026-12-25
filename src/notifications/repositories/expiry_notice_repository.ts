@@ -7,10 +7,6 @@ import type { UserIdentifier } from '#identity/domain/user_identifier';
 export class ExpiryNoticeRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	/**
-	 * The status and date last told for each batch of the user, and whether
-	 * its mail is still to send.
-	 */
 	async findForUser(userId: UserIdentifier) {
 		const records = await this.transactions
 			.currentDatabase()
@@ -56,18 +52,17 @@ export class ExpiryNoticeRepository {
 	}
 
 	/**
-	 * Forgets the batches that were used up or removed since. A cascading
-	 * foreign key would also forget them on every edit of an ingredient,
-	 * whose batches are rewritten whole under the same identifiers.
+	 * A cascading foreign key would also forget them on every edit of an ingredient, whose batches are rewritten whole.
 	 */
 	async deleteOrphans() {
 		await this.transactions
 			.currentDatabase()
 			.deleteFrom('expiry_notices')
-			.where(({ not, exists, selectFrom }) =>
-				not(
-					exists(
-						selectFrom('ingredient_batches')
+			.where((where) =>
+				where.not(
+					where.exists(
+						where
+							.selectFrom('ingredient_batches')
 							.select('ingredient_batches.id')
 							.whereRef('ingredient_batches.id', '=', 'expiry_notices.batch_id'),
 					),

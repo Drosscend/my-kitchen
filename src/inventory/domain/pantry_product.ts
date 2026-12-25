@@ -13,8 +13,7 @@ export interface PantryProduct {
 }
 
 /**
- * The product of that name, in that state when one is asked for: frozen
- * peas and fresh ones are two lines of the pantry.
+ * Frozen peas and fresh ones are two lines of the pantry.
  */
 export function findProduct<TProduct extends Pick<PantryProduct, 'name' | 'state'>>(
 	products: TProduct[],

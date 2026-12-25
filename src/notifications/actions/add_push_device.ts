@@ -12,9 +12,8 @@ export interface PushServiceRefusedError {
 }
 
 /**
- * Adds the browser of the user, from the subscription it created with the
- * VAPID public key. The server posts to its endpoint later, so an address
- * inside the private network, or on another port than HTTPS, is refused.
+ * The server posts to this endpoint later, so an address inside the private network, or on another port than HTTPS, is
+ * refused.
  */
 @inject()
 export class AddPushDevice {

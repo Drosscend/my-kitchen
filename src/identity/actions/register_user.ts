@@ -15,10 +15,6 @@ import type { InferInput } from '@vinejs/vine/types';
 
 export type RegisterUserError = EmailAlreadyTakenError | InvalidEmailAddressError | InvalidFirstNameError;
 
-/**
- * Opens an account and mails the link that confirms its address. An
- * account opened from the command line counts as confirmed.
- */
 @inject()
 export class RegisterUser {
 	static readonly validator = vine.create({

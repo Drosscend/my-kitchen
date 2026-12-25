@@ -13,10 +13,10 @@ export default class DeleteRecipeController {
 			id: params.id,
 		});
 
-		if (!result.ok) {
-			session.flash('error', recipeErrorMessages[result.error.type]);
-		} else {
+		if (result.ok) {
 			session.flash('success', 'Recette supprimée');
+		} else {
+			session.flash('error', recipeErrorMessages[result.error.type]);
 		}
 
 		return response.redirect().toRoute('recipes.index', { household: params.household });

@@ -2,11 +2,6 @@ import router from '@adonisjs/core/services/router';
 import { test } from '@japa/runner';
 import { resetState } from '#tests/helpers/state';
 
-/**
- * Open to visitors: the presentation pages, the probes, the guest forms,
- * the links mailed to an address, the failed connection of an assistant,
- * and the cooking session a phone without an account joins by its code.
- */
 const publicRoutes = new Set([
 	'GET /',
 	'GET /recipe-app',

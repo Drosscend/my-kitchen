@@ -6,9 +6,8 @@ const McpController = () => import('#app/mcp/controllers/mcp_controller');
 const ProtectedResourceController = () => import('#app/mcp/controllers/protected_resource_controller');
 
 /**
- * Remote MCP endpoint, authenticated by an OAuth access token. GET and
- * DELETE reach the handler too so it can answer them per the spec. The
- * body is read last, so no stranger fills the memory.
+ * GET and DELETE reach the handler too, which answers them per the spec. The body is read last, so no stranger fills
+ * the memory.
  */
 router
 	.route('mcp', ['POST', 'GET', 'DELETE'], [McpController, 'execute'])
@@ -16,8 +15,7 @@ router
 	.use([middleware.mcpAuth(), mcpThrottle, middleware.body()]);
 
 /**
- * The protected resource metadata, at the path derived from the
- * endpoint (RFC 9728) and at the root, where some clients look first.
+ * Some clients look for the protected resource metadata at the root first (RFC 9728).
  */
 router
 	.get('.well-known/oauth-protected-resource/mcp', [ProtectedResourceController, 'execute'])

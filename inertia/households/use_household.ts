@@ -1,9 +1,5 @@
 import { usePage } from '@inertiajs/react';
 
-/**
- * The household a page works on, which every link and form of its
- * kitchen carries.
- */
 export function useHousehold() {
 	const { household } = usePage().props;
 

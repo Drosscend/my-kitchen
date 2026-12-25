@@ -13,19 +13,11 @@ import type { InferInput } from '@vinejs/vine/types';
 
 type StartCookingSessionError = RecipeNotFoundError | CodeExhaustedError;
 
-/**
- * Freezes a recipe of the household under a fresh six digit code and
- * announces it to the other devices of whoever started it and to the
- * other members. Expired sessions are swept on the way, the table never
- * needs a separate cleanup. RecipeQuery answers null to a stranger as for
- * an unknown recipe.
- */
 @inject()
 export class StartCookingSession {
 	static readonly validator = vine.create({
 		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
 		recipeId: vine.string(),
-		// The push endpoint of the browser starting the session, if it has one.
 		device: vine.string().url().maxLength(2048).optional(),
 	});
 

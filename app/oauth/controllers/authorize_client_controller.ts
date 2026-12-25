@@ -4,10 +4,6 @@ import { oauthProvider } from '#app/oauth/provider';
 import { AuthorizeClient } from '#identity/actions/authorize_client';
 import type { HttpContext } from '@adonisjs/core/http';
 
-/**
- * The consent page of the authorization server: the logged in user
- * lets an assistant act on their kitchen through the MCP endpoint.
- */
 @inject()
 export default class AuthorizeClientController {
 	constructor(private readonly authorizeClient: AuthorizeClient) {}

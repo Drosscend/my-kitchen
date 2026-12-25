@@ -24,8 +24,7 @@ import type { InferInput } from '@vinejs/vine/types';
 type InviteByEmailResult = Result<void, NotCreatorError | InvalidEmailAddressError>;
 
 /**
- * Mails a link to the household, whether the address has an account or
- * not: the creator never learns which addresses are signed up.
+ * The creator never learns which addresses have an account.
  */
 @inject()
 export class InviteByEmail {

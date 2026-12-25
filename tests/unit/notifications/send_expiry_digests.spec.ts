@@ -18,11 +18,11 @@ import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
 async function addIngredient(user: User, fields: Partial<InferInput<typeof AddIngredient.validator>>) {
-	const addIngredient = await app.container.make(AddIngredient);
+	const action = await app.container.make(AddIngredient);
 
 	const householdId = await ownHousehold(user);
 
-	const result = await addIngredient.execute(user, {
+	const result = await action.execute(user, {
 		householdId: householdId.toString(),
 		name: 'Yaourts',
 		quantity: 4,
@@ -37,9 +37,6 @@ async function addIngredient(user: User, fields: Partial<InferInput<typeof AddIn
 	return valueOf(result);
 }
 
-/**
- * Bob's household under a name of its own, joined by Ada.
- */
 async function shareBobsHousehold(ada: User) {
 	const bob = await createUser('bob@example.com');
 	const bobHouseholdId = await ownHousehold(bob);
@@ -100,8 +97,8 @@ test.group('SendExpiryDigests', (group) => {
 		message.assertHtmlIncludes('Yaourts');
 		message.assertHtmlIncludes('Crème fraîche');
 		message.assertHtmlIncludes('Riz');
-		assert.notInclude(String(message.nodeMailerMessage.html), 'Beurre');
-		assert.notInclude(String(message.nodeMailerMessage.html), 'Épinards');
+		assert.notInclude(message.nodeMailerMessage.html, 'Beurre');
+		assert.notInclude(message.nodeMailerMessage.html, 'Épinards');
 		assert.include(JSON.stringify(message.nodeMailerMessage.list), '/notifications/unsubscribe/');
 	});
 
@@ -233,8 +230,8 @@ test.group('SendExpiryDigests', (group) => {
 		toAda.assertHtmlIncludes('Yaourts');
 		toAda.assertHtmlIncludes('Crème fraîche');
 		toBob.assertHtmlIncludes('Crème fraîche');
-		assert.notInclude(String(toBob.nodeMailerMessage.html), 'Yaourts');
-		assert.notInclude(String(toBob.nodeMailerMessage.html), 'Chez Bob');
+		assert.notInclude(toBob.nodeMailerMessage.html, 'Yaourts');
+		assert.notInclude(toBob.nodeMailerMessage.html, 'Chez Bob');
 		assert.deepEqual(
 			sender.sent.map((push) => push.message.url),
 			['/inventory'],
@@ -255,7 +252,7 @@ test.group('SendExpiryDigests', (group) => {
 
 		const toAda = await sentDigest(mailer);
 		toAda.assertHtmlIncludes('Yaourts');
-		assert.notInclude(String(toAda.nodeMailerMessage.html), 'Crème fraîche');
+		assert.notInclude(toAda.nodeMailerMessage.html, 'Crème fraîche');
 	});
 
 	test('carries on with the next recipients after one fails', async ({ assert, cleanup }) => {
