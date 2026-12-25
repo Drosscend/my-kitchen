@@ -1,0 +1,45 @@
+{
+	"expiry": {
+		"headline": "{others, plural, =0 {Ojo a la fecha: {name}} one {Ojo a la fecha: {name} y # producto más} other {Ojo a la fecha: {name} y # productos más}}",
+		"status": {
+			"expired": "Caducado",
+			"soon": "Pronto",
+			"check": "Por revisar"
+		},
+		"count": {
+			"expired": "{count, plural, one {# caducado} other {# caducados}}",
+			"soon": "{count, plural, one {# próximo} other {# próximos}}",
+			"check": "{count} por revisar"
+		}
+	},
+	"cooking": {
+		"other_device": "Receta iniciada en otro dispositivo. Toca para seguirla aquí.",
+		"other_member": "{name} acaba de empezar esta receta. Toca para seguirla."
+	},
+	"test": {
+		"title": "Notificaciones activadas",
+		"body": "Este dispositivo recibirá los avisos de Mon Garde-Manger."
+	},
+	"security": {
+		"password_changed": {
+			"title": "Tu contraseña ha cambiado",
+			"body": "Si no has sido tú, restablécela cuanto antes."
+		},
+		"email_changed": {
+			"title": "La dirección de tu cuenta ha cambiado",
+			"body": "Nueva dirección: {email}"
+		},
+		"google_linked": {
+			"title": "Se ha vinculado una cuenta de Google a tu cuenta",
+			"body": "Si no has sido tú, desvincúlala y cambia tu contraseña."
+		},
+		"google_unlinked": {
+			"title": "Tu cuenta de Google se ha desvinculado",
+			"body": "Si no has sido tú, cambia tu contraseña cuanto antes."
+		},
+		"application_connected": {
+			"title": "Nueva aplicación conectada: {client}",
+			"body": "Si no has sido tú, revócala desde tu cuenta."
+		}
+	}
+}

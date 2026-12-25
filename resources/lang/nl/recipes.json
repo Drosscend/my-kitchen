@@ -1,0 +1,41 @@
+{
+	"cook": "Koken",
+	"copy": "Recept kopiëren",
+	"steps": "Stappen",
+	"title": "Recepten",
+	"empty": "Geen recepten",
+	"create": "Recept maken",
+	"search": "Zoek een recept of ingrediënt",
+	"search_placeholder": "Zoeken",
+	"no_match": "Geen recept gevonden voor deze zoekopdracht",
+	"step_done": "Stap {number} klaar",
+	"timer": {
+		"reset": "Timer resetten",
+		"done": "Klaar!",
+		"pause": "Pauze",
+		"resume": "Hervatten",
+		"start": "Starten"
+	},
+	"new": "Nieuw recept",
+	"create_short": "Maken",
+	"delete": {
+		"title": "Recept verwijderen?",
+		"description": "“{title}” verdwijnt definitief uit het receptenboek.",
+		"action": "{title} verwijderen"
+	},
+	"count": "{count, plural, one {# recept} other {# recepten}}",
+	"serving_count": "{count, plural, one {# portie} other {# porties}}",
+	"added": "Toegevoegd: {since}",
+	"sort": {
+		"createdAt": "Nieuwste",
+		"updatedAt": "Laatst bewerkt",
+		"title": "Van A tot Z",
+		"duration": "Snelste"
+	},
+	"text": {
+		"ingredients": "INGREDIËNTEN",
+		"steps": "STAPPEN",
+		"notes": "NOTITIES",
+		"titled_step": "{title}: {content}"
+	}
+}

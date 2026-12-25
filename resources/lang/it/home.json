@@ -1,0 +1,58 @@
+{
+	"title": "La tua dispensa e le tue ricette, in una sola app.",
+	"lead": "Mon Garde-Manger è un’app gratuita che tiene l’inventario della tua cucina con le date di scadenza e raccoglie le tue ricette. La condividi con le persone della tua casa. Collegata a Claude o a ChatGPT, si aggiorna con una foto della spesa e ti propone ricette con quello che ti resta.",
+	"free": "Gratis",
+	"no_ads": "Senza pubblicità",
+	"europe": "Ospitata in Europa",
+	"shared": "Condivisa in famiglia",
+	"expiry": {
+		"title": "Quello che scade prima, in cima alla lista.",
+		"text": "Annoti ogni ingrediente con la quantità e la data. Se ne hai più confezioni, ognuna tiene la sua. Quello che sta per scadere sale in cima all’inventario.",
+		"use_by": "<strong>Una data di scadenza superata fa scattare un avviso.</strong> Un TMC, “da consumarsi preferibilmente entro”, ti invita solo a controllare.",
+		"freeze": "<strong>Congelare mette in pausa la data.</strong> La confezione torna negli avvisi quando la tiri fuori.",
+		"oldest": "<strong>Le confezioni più vecchie si usano per prime.</strong> Quando togli 200 g, le scorte calano seguendo l’ordine delle date.",
+		"finished": "<strong>Un prodotto finito</strong> si aggiunge alla tua <shopping>lista della spesa</shopping>.",
+		"more": "Il controllo delle scadenze in dettaglio"
+	},
+	"recipes": {
+		"title": "Ricette facili da seguire mentre cucini.",
+		"text": "Ogni passaggio mostra gli ingredienti che usa, con le quantità: non devi più risalire alla lista con le mani piene di farina. I timer partono dal passaggio.",
+		"assistant": "<strong>L’assistente scrive la ricetta per te</strong>, partendo da un’idea, da un link o dalla foto di un libro, e la salva nel tuo ricettario.",
+		"copy": "<strong>“Copia la ricetta”</strong> la trasforma in testo da mandare a chi vuoi.",
+		"more": "L’app per le ricette in dettaglio"
+	},
+	"cooking": {
+		"title": "Cucinare insieme, su tutti gli schermi.",
+		"text": "La modalità cucina mostra la ricetta a schermo intero, un passaggio alla volta. Gli altri partecipano dal proprio telefono scansionando un codice QR, senza creare un account. Quando qualcuno cambia passaggio o avvia un timer, tutti gli schermi seguono."
+	},
+	"household": {
+		"title": "Una dispensa per tutta la casa.",
+		"text": "Invita le persone con cui vivi. Condividete l’inventario, la lista della spesa e le ricette, ognuno con il proprio account.",
+		"shopping": "<strong>La lista della spesa</strong> raccoglie quello che ognuno ha aggiunto.",
+		"alert": "<strong>L’avviso del mattino</strong> dice a tutti i membri cosa sta per scadere.",
+		"own": "<strong>Hai la tua casa</strong>, e puoi entrare in altre, per esempio quella dei tuoi genitori.",
+		"more": "La condivisione in famiglia in dettaglio"
+	},
+	"assistant": {
+		"title": "Il tuo assistente IA tiene le scorte con te.",
+		"text": "Collega Mon Garde-Manger a Claude o a ChatGPT. L’assistente legge il tuo inventario e le tue ricette, e li aggiorna quando glielo chiedi, fino a togliere dalle scorte quello che hai appena cucinato.",
+		"groceries": "<strong>Di ritorno dalla spesa</strong>, mandagli una foto: aggiunge i prodotti alla tua dispensa.",
+		"dinner": "<strong>Per la cena</strong>, propone una ricetta con quello che sta per scadere e la salva se ti piace.",
+		"before": "<strong>Prima di fare la spesa</strong>, prepara la tua lista partendo dalle scorte basse e dalle ricette che vuoi fare.",
+		"revoke": "Lo autorizzi una volta, e revochi l’accesso quando vuoi dal tuo account.",
+		"more": "L’assistente IA in dettaglio"
+	},
+	"promises": {
+		"title": "Quello che non cambierà.",
+		"price": "Prezzo",
+		"price_value": "Gratis, condivisione compresa",
+		"ads": "Pubblicità e tracciamento",
+		"ads_value": "Nessuno",
+		"hosting": "Hosting",
+		"hosting_value": "Germania, Unione europea",
+		"data": "I tuoi dati",
+		"data_value": "Eliminati quando vuoi dal tuo account",
+		"guests": "Ospiti in cucina",
+		"guests_value": "Senza account"
+	}
+}

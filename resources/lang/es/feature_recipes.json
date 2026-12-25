@@ -1,0 +1,27 @@
+{
+	"title": "Una app para guardar tus recetas y cocinarlas.",
+	"lead": "Mon Garde-Manger guarda tus recetas en el mismo sitio que tu inventario. Cada paso muestra los ingredientes que usa, los temporizadores se ponen en marcha desde la receta y los tuyos la siguen en su móvil mientras cocinas.",
+	"library": {
+		"title": "Todas tus recetas, a una búsqueda.",
+		"text": "El recetario muestra tus recetas en fichas. Las encuentras por su nombre o por uno de sus ingredientes, y las ordenas por fecha, de la A a la Z o de la más rápida a la más larga.",
+		"search": "<strong>Una búsqueda por ingrediente</strong> encuentra todas las recetas que usan ese calabacín que te queda.",
+		"notes": "<strong>Las notas</strong> guardan tus retoques para la próxima vez.",
+		"copy": "<strong>«Copiar la receta»</strong> la convierte en texto para mandársela a quien quieras.",
+		"shared": "<strong>Un recetario común</strong>: al <sharing>compartir en familia</sharing>, todos añaden y corrigen recetas."
+	},
+	"steps": {
+		"title": "Las cantidades, en cada paso.",
+		"text": "Al escribir un paso, metes en él los ingredientes que usa. Al cocinar, lees «200 g harina» en el propio paso, en vez de volver a la lista con las manos llenas de masa.",
+		"timer": "<strong>Un temporizador por paso</strong>, que se pone en marcha con un toque.",
+		"converter": "<strong>Un conversor</strong> pasa de gramos a mililitros o cucharadas, teniendo en cuenta la densidad de la harina, el azúcar o la mantequilla fundida."
+	},
+	"cooking": {
+		"title": "Un modo cocina para seguir en compañía.",
+		"text": "El modo cocina muestra la receta a pantalla completa, un paso cada vez. Los tuyos se unen escaneando un código QR o escribiendo un código de seis cifras, sin crear una cuenta. Cuando alguien cambia de paso o pone un temporizador, todas las pantallas lo siguen."
+	},
+	"assistant": {
+		"title": "Tu asistente escribe la receta por ti.",
+		"text": "Conectada a Claude o a ChatGPT, la app recibe las recetas que el asistente escribe a partir de una idea, un enlace o la foto de un libro. También puede proponerte un plato con <expiry>lo que está a punto de caducar</expiry> en tu despensa."
+	},
+	"start": "Empieza por tu receta favorita."
+}

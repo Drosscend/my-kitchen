@@ -1,0 +1,102 @@
+{
+	"tagline": "Mon Garde-Manger · zapasy, lista zakupów, przepisy i tryb gotowania",
+	"security_footer": "E-mail o bezpieczeństwie, wysyłany przy każdej ważnej zmianie na Twoim koncie.",
+	"link_fallback": "Przycisk nie działa? Skopiuj ten link do przeglądarki:",
+	"not_you": "To nie Ty?",
+	"fact": "{label}: {value}",
+	"link": "{label}:",
+	"date": "Data",
+	"account": "Konto",
+	"open_account": "Otwórz moje konto",
+	"connected_application": {
+		"subject": "Połączono nową aplikację: {client}",
+		"preheader": "Może odczytywać i zmieniać Twoją spiżarnię, listę zakupów i przepisy.",
+		"title": "{client} ma dostęp do Twojej spiżarni",
+		"lead": "Od teraz aplikacja może korzystać z Twojego konta.",
+		"application": "Aplikacja",
+		"authorized_on": "Data zgody",
+		"access": "Dostęp",
+		"access_detail": "Odczyt i zmiana spiżarni, listy zakupów i przepisów",
+		"advice": "Cofnij dostęp na stronie konta, a potem zmień hasło.",
+		"action": "Zarządzaj połączonymi aplikacjami"
+	},
+	"departure": {
+		"subject": "Właśnie usunięto konto",
+		"reason": "Powód",
+		"opened": "Konto założone"
+	},
+	"email_change": {
+		"subject": "Potwierdź nowy adres e-mail",
+		"preheader": "Po potwierdzeniu zastąpi obecny.",
+		"title": "Potwierdź {highlight}",
+		"highlight": "nowy adres",
+		"lead": "{newEmail} ma być nowym adresem Twojego konta. Zastąpi {currentEmail}, gdy tylko go potwierdzisz.",
+		"action": "Potwierdź ten adres",
+		"note": "Link jest ważny 24 godziny. Jeśli ta prośba nie pochodzi od Ciebie, zignoruj tę wiadomość: Twój obecny adres się nie zmieni."
+	},
+	"email_changed": {
+		"subject": "Adres Twojego konta się zmienił",
+		"preheader": "Nowy adres to {newEmail}.",
+		"title": "Twój {highlight} się zmienił",
+		"highlight": "adres e-mail",
+		"lead": "Piszemy na Twój poprzedni adres, na wypadek gdyby ta zmiana nie pochodziła od Ciebie.",
+		"previous": "Poprzedni",
+		"new": "Nowy",
+		"advice": "Odpowiedz na tę wiadomość, a zablokujemy konto."
+	},
+	"email_verification": {
+		"subject": "Potwierdź swój adres e-mail",
+		"preheader": "Jedno kliknięcie i Twoja spiżarnia jest gotowa.",
+		"title": "{highlight}, {name}",
+		"highlight": "Witaj",
+		"lead": "Zanim zapełnisz spiżarnię, został jeden krok: potwierdź, że ten adres należy do Ciebie.",
+		"action": "Potwierdź mój adres",
+		"note": "Link jest ważny 24 godziny. Jeśli to nie Ty zakładasz konto, zignoruj tę wiadomość.",
+		"signature": "Do zobaczenia w kuchni"
+	},
+	"google_linked": {
+		"subject": "Konto Google połączone z Twoim kontem",
+		"consequence": "Można się nim teraz logować do Mon Garde-Manger.",
+		"advice": "Odłącz je na stronie konta, a potem zmień hasło."
+	},
+	"google_unlinked": {
+		"subject": "Twoje konto Google zostało odłączone",
+		"consequence": "Od teraz logujesz się adresem e-mail i hasłem.",
+		"advice": "Od razu zmień hasło na stronie konta."
+	},
+	"household_invitation": {
+		"subject": "{inviter} zaprasza Cię do domu „{household}”",
+		"preheader": "Wspólna spiżarnia, lista zakupów i przepisy.",
+		"title": "{inviter} zaprasza Cię do domu „{household}”",
+		"lead": "Dołącz do tego domu w Mon Garde-Manger, żeby mieć wspólną spiżarnię, listę zakupów i przepisy. Twój dom zostaje bez zmian, nic się nie miesza.",
+		"action": "Zobacz zaproszenie",
+		"note": "Zaproszenie jest ważne 7 dni. Jeśli nie masz konta, założysz je z tego linku. Jeśli nie znasz tej osoby ({inviter}), zignoruj tę wiadomość."
+	},
+	"password_changed": {
+		"subject": "Twoje hasło zostało zmienione",
+		"preheader": "Jeśli to nie Ty, od razu je zresetuj.",
+		"title": "Twoje {highlight} zostało zmienione",
+		"highlight": "hasło",
+		"advice": "Od razu zresetuj hasło: link przyjdzie na ten adres.",
+		"action": "Zresetuj moje hasło"
+	},
+	"password_reset": {
+		"subject": "Zresetuj swoje hasło",
+		"preheader": "Link jest ważny 1 godzinę.",
+		"title": "Potrzebne {highlight}?",
+		"highlight": "nowe hasło",
+		"lead": "Ktoś, najpewniej Ty, prosi o zresetowanie hasła do Twojego konta.",
+		"action": "Wybierz nowe hasło",
+		"note": "Link jest ważny 1 godzinę i działa tylko raz. Jeśli ta prośba nie pochodzi od Ciebie, zignoruj tę wiadomość: obecne hasło nadal działa."
+	},
+	"expiry_digest": {
+		"title": "Dziś rano w Twojej {highlight}",
+		"highlight": "spiżarni",
+		"action": "Otwórz moją spiżarnię",
+		"note": "Są tu tylko opakowania, których status zmienił się od ostatniego przeglądu.",
+		"reason": "Dostajesz tę wiadomość, bo masz włączone alerty o datach ważności.",
+		"unsubscribe": "Wypisz się",
+		"relative_day": "{daysLeft, plural, =0 {dzisiaj} =1 {jutro} one {za # dzień} few {za # dni} many {za # dni} other {za # dnia}}",
+		"relative_past_day": "{daysPast, plural, =1 {od wczoraj} one {od # dnia} few {od # dni} many {od # dni} other {od # dnia}}"
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"add_item": "Artikel hinzufügen",
+	"basket": {
+		"title": "Korb",
+		"store": "Einkauf einräumen"
+	},
+	"in_basket": "Im Korb",
+	"quantity_in": "Menge ({unit})",
+	"stock_left": "Du hast noch {amount}.",
+	"listed": "Auf der Liste",
+	"stocked": "Vorrätig",
+	"remove_item": "{name} von der Liste entfernen",
+	"store": {
+		"expiry_of": "Ablaufdatum: {name}",
+		"to_date": "Datum fehlt",
+		"discard": "Von der Liste entfernen",
+		"count": "{count, plural, one {# Produkt einräumen} other {# Produkte einräumen}}"
+	},
+	"title": "Einkauf",
+	"all_in_basket": "Alles ist im Korb",
+	"empty": "Nichts zu kaufen",
+	"left": "Noch {amount}",
+	"added_to_list": "{name}: auf die Einkaufsliste gesetzt",
+	"already_listed": "{name}: schon auf der Einkaufsliste",
+	"removed_from_list": "{name}: von der Einkaufsliste entfernt",
+	"to_buy_count": "{count} zu kaufen",
+	"add_count": "{count, plural, one {# Artikel hinzufügen} other {# Artikel hinzufügen}}"
+}

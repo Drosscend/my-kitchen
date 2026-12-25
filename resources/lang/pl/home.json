@@ -1,0 +1,58 @@
+{
+	"title": "Twoja spiżarnia i przepisy w jednej aplikacji.",
+	"lead": "Mon Garde-Manger to bezpłatna aplikacja, która pilnuje zapasów w twojej kuchni i ich dat ważności oraz przechowuje twoje przepisy. Dzielisz ją z domownikami. Połączona z Claude lub ChatGPT, aktualizuje się na podstawie zdjęcia zakupów i proponuje przepisy z tego, co zostało.",
+	"free": "Za darmo",
+	"no_ads": "Bez reklam",
+	"europe": "Serwer w Europie",
+	"shared": "Wspólnie z rodziną",
+	"expiry": {
+		"title": "Najpilniejsze na górze listy.",
+		"text": "Zapisujesz każdy produkt z ilością i datą. Gdy masz kilka opakowań, każde zachowuje swoją. To, co zaraz straci ważność, trafia na górę zapasów.",
+		"use_by": "<strong>Przekroczone „Należy zużyć do” wywołuje alert.</strong> „Najlepiej spożyć przed” zachęca tylko do sprawdzenia.",
+		"freeze": "<strong>Zamrożenie wstrzymuje datę.</strong> Opakowanie wraca do alertów, gdy je wyjmiesz.",
+		"oldest": "<strong>Najstarsze opakowania idą pierwsze.</strong> Gdy odejmujesz 200 g, zapas ubywa w kolejności dat.",
+		"finished": "<strong>Produkt, który się skończył</strong>, trafia na twoją <shopping>listę zakupów</shopping>.",
+		"more": "Więcej o pilnowaniu dat ważności"
+	},
+	"recipes": {
+		"title": "Przepisy, które łatwo śledzić przy gotowaniu.",
+		"text": "Każdy krok pokazuje potrzebne składniki i ich ilość: koniec z wracaniem do listy z rękami w mące. Minutniki włączasz prosto z kroku.",
+		"assistant": "<strong>Asystent spisze przepis za ciebie</strong>, na podstawie pomysłu, linku lub zdjęcia książki kucharskiej, i zapisze go w twojej bibliotece.",
+		"copy": "<strong>„Skopiuj przepis”</strong> zamienia go w tekst, który wyślesz bliskiej osobie.",
+		"more": "Więcej o aplikacji z przepisami"
+	},
+	"cooking": {
+		"title": "Gotujcie razem, na wszystkich ekranach.",
+		"text": "Tryb gotowania pokazuje przepis na pełnym ekranie, krok po kroku. Bliscy dołączają z telefonu, skanując kod QR, bez zakładania konta. Gdy ktoś zmieni krok albo włączy minutnik, widać to na wszystkich ekranach."
+	},
+	"household": {
+		"title": "Jedna spiżarnia dla całego domu.",
+		"text": "Zaproś osoby, z którymi mieszkasz. Macie wspólne zapasy, listę zakupów i przepisy, a każdy ma własne konto.",
+		"shopping": "<strong>Lista zakupów</strong> zbiera to, co dopisali wszyscy.",
+		"alert": "<strong>Poranny alert</strong> mówi wszystkim domownikom, co traci ważność.",
+		"own": "<strong>Swój dom masz od początku</strong>, a możesz dołączyć też do innych, na przykład do domu rodziców.",
+		"more": "Więcej o wspólnym domu"
+	},
+	"assistant": {
+		"title": "Asystent AI pilnuje zapasów razem z tobą.",
+		"text": "Połącz Mon Garde-Manger z Claude lub ChatGPT. Asystent odczytuje twoje zapasy i przepisy i aktualizuje je, gdy o to poprosisz, a nawet zdejmuje z zapasów to, co właśnie poszło do garnka.",
+		"groceries": "<strong>Po powrocie ze sklepu</strong> wyślij mu zdjęcie: doda produkty do twojej spiżarni.",
+		"dinner": "<strong>Na kolację</strong> zaproponuje przepis z tego, co traci ważność, i zapisze go, jeśli ci się spodoba.",
+		"before": "<strong>Przed zakupami</strong> przygotuje listę: to, co się kończy, i składniki przepisów, które chcesz zrobić.",
+		"revoke": "Zezwalasz raz, a dostęp cofasz na swoim koncie, kiedy zechcesz.",
+		"more": "Więcej o asystencie AI"
+	},
+	"promises": {
+		"title": "To się nie zmieni.",
+		"price": "Cena",
+		"price_value": "Za darmo, także dla domowników",
+		"ads": "Reklamy i śledzenie",
+		"ads_value": "Brak",
+		"hosting": "Hosting",
+		"hosting_value": "Niemcy, Unia Europejska",
+		"data": "Twoje dane",
+		"data_value": "Usuniesz je na swoim koncie, kiedy zechcesz",
+		"guests": "Goście w kuchni",
+		"guests_value": "Bez konta"
+	}
+}

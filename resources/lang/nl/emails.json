@@ -1,0 +1,102 @@
+{
+	"tagline": "Mon Garde-Manger · voorraad, boodschappenlijst, recepten en kookmodus",
+	"security_footer": "Beveiligingsmail, verstuurd bij elke gevoelige wijziging in je account.",
+	"link_fallback": "Werkt de knop niet? Kopieer deze link naar je browser:",
+	"not_you": "Was jij dit niet?",
+	"fact": "{label}: {value}",
+	"link": "{label}:",
+	"date": "Datum",
+	"account": "Account",
+	"open_account": "Mijn accountpagina openen",
+	"connected_application": {
+		"subject": "Nieuwe app gekoppeld: {client}",
+		"preheader": "De app kan je voorraadkast, boodschappenlijst en recepten lezen en wijzigen.",
+		"title": "{client} heeft toegang tot je voorraadkast",
+		"lead": "Je hebt een app toestemming gegeven om je account te gebruiken.",
+		"application": "App",
+		"authorized_on": "Toegestaan op",
+		"access": "Toegang",
+		"access_detail": "Je voorraadkast, boodschappenlijst en recepten lezen en wijzigen",
+		"advice": "Trek de toegang in op je accountpagina en wijzig daarna je wachtwoord.",
+		"action": "Gekoppelde apps beheren"
+	},
+	"departure": {
+		"subject": "Er is een account verwijderd",
+		"reason": "Reden",
+		"opened": "Account aangemaakt"
+	},
+	"email_change": {
+		"subject": "Bevestig je nieuwe e-mailadres",
+		"preheader": "Na bevestiging vervangt het je huidige adres.",
+		"title": "Bevestig je {highlight}",
+		"highlight": "nieuwe adres",
+		"lead": "Je wilt {newEmail} gebruiken voor je account. Zodra je het bevestigt, vervangt het {currentEmail}.",
+		"action": "Dit adres bevestigen",
+		"note": "De link is 24 uur geldig. Heb je dit niet aangevraagd? Negeer dan dit bericht: je huidige adres verandert niet."
+	},
+	"email_changed": {
+		"subject": "Het adres van je account is gewijzigd",
+		"preheader": "Het is nu {newEmail}.",
+		"title": "Je {highlight} is gewijzigd",
+		"highlight": "e-mailadres",
+		"lead": "Deze mail gaat naar je oude adres, voor het geval de wijziging niet van jou komt.",
+		"previous": "Oud",
+		"new": "Nieuw",
+		"advice": "Beantwoord deze mail, dan blokkeren we het account."
+	},
+	"email_verification": {
+		"subject": "Bevestig je e-mailadres",
+		"preheader": "Eén klik en je voorraadkast staat klaar.",
+		"title": "{highlight}, {name}",
+		"highlight": "Welkom",
+		"lead": "Nog één stap voordat je je voorraadkast vult: bevestigen dat dit adres van jou is.",
+		"action": "Mijn adres bevestigen",
+		"note": "De link is 24 uur geldig. Heb je geen account aangemaakt? Negeer dan dit bericht.",
+		"signature": "Tot gauw in de keuken"
+	},
+	"google_linked": {
+		"subject": "Er is een Google-account aan je account gekoppeld",
+		"consequence": "Je kunt er nu mee inloggen bij Mon Garde-Manger.",
+		"advice": "Ontkoppel het op je accountpagina en wijzig daarna je wachtwoord."
+	},
+	"google_unlinked": {
+		"subject": "Je Google-account is ontkoppeld",
+		"consequence": "Je logt nu in met je e-mailadres en wachtwoord.",
+		"advice": "Wijzig meteen je wachtwoord op je accountpagina."
+	},
+	"household_invitation": {
+		"subject": "{inviter} nodigt je uit voor {household}",
+		"preheader": "Deel de voorraadkast, de boodschappenlijst en de recepten.",
+		"title": "{inviter} nodigt je uit voor {household}",
+		"lead": "Doe mee met dit huishouden op Mon Garde-Manger en deel de voorraadkast, de boodschappenlijst en de recepten. Je houdt je eigen huishouden, er wordt niets samengevoegd.",
+		"action": "Uitnodiging bekijken",
+		"note": "De uitnodiging is 7 dagen geldig. Heb je nog geen account, dan maak je er een aan via de link. Ken je {inviter} niet? Negeer dan dit bericht."
+	},
+	"password_changed": {
+		"subject": "Je wachtwoord is gewijzigd",
+		"preheader": "Was jij dit niet? Stel meteen een nieuw wachtwoord in.",
+		"title": "Je {highlight} is gewijzigd",
+		"highlight": "wachtwoord",
+		"advice": "Stel meteen een nieuw wachtwoord in: je krijgt de link op dit adres.",
+		"action": "Nieuw wachtwoord instellen"
+	},
+	"password_reset": {
+		"subject": "Stel een nieuw wachtwoord in",
+		"preheader": "De link is 1 uur geldig.",
+		"title": "Een {highlight}?",
+		"highlight": "nieuw wachtwoord",
+		"lead": "Iemand, waarschijnlijk jij, wil een nieuw wachtwoord instellen voor je account.",
+		"action": "Nieuw wachtwoord kiezen",
+		"note": "De link is 1 uur geldig en werkt maar één keer. Heb je dit niet aangevraagd? Negeer dan dit bericht: je huidige wachtwoord blijft gewoon werken."
+	},
+	"expiry_digest": {
+		"title": "Vanochtend in je {highlight}",
+		"highlight": "voorraadkast",
+		"action": "Mijn voorraadkast openen",
+		"note": "Je ziet hier alleen verpakkingen waarvan de status is veranderd sinds het vorige overzicht.",
+		"reason": "Je krijgt deze mail omdat het ochtendoverzicht aanstaat.",
+		"unsubscribe": "Uitschrijven",
+		"relative_day": "{daysLeft, plural, =0 {vandaag} =1 {morgen} one {over # dag} other {over # dagen}}",
+		"relative_past_day": "{daysPast, plural, =1 {sinds gisteren} one {al # dag} other {al # dagen}}"
+	}
+}

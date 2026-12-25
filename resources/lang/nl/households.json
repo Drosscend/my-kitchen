@@ -1,0 +1,65 @@
+{
+	"warnings": {
+		"title": "Waarschuwingstermijnen",
+		"caption": "Dagen voor de datum, per categorie",
+		"perishable": "Bederft snel",
+		"shelf_stable": "Blijft lang goed",
+		"perishable_of": "{category}, bederft snel, dagen voor de datum",
+		"shelf_stable_of": "{category}, blijft lang goed, dagen voor de datum",
+		"invalid": "Een termijn is een heel aantal dagen, van 0 tot en met 365.",
+		"reset": "Standaard herstellen",
+		"customized": "{count, plural, one {Aangepast voor # categorie} other {Aangepast voor # categorieën}}",
+		"default": "{count, plural, one {Standaard voor # categorie} other {Standaard voor alle # categorieën}}"
+	},
+	"members": {
+		"you": "(jij)",
+		"manages": "Beheert het huishouden",
+		"remove_title": "{name} uit het huishouden verwijderen?",
+		"remove_description": "{name} heeft dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten van {household}. Wat {name} heeft toegevoegd, blijft in het huishouden.",
+		"remove": "{name} verwijderen",
+		"invited_until": "Uitnodiging tot {day}",
+		"pending": "In afwachting",
+		"title": "Leden",
+		"cancel_invitation": "Uitnodiging voor {email} intrekken",
+		"cancel_link": "Uitnodigingslink intrekken",
+		"count": "{count, plural, one {# lid} other {# leden}}"
+	},
+	"invite": {
+		"link": "Uitnodigingslink",
+		"copy_now": "Kopieer deze link nu: je ziet hem hierna niet meer.",
+		"copy_link": "Link kopiëren",
+		"share_title": "Doe mee met mijn huishouden op Mon Garde-Manger",
+		"share": "Delen",
+		"link_open": "Wie de link binnen 7 dagen opent, kan meedoen met het huishouden.",
+		"action": "Iemand uitnodigen",
+		"title": "Uitnodigen voor {household}",
+		"send": "Uitnodiging versturen",
+		"create_link": "Link maken om te delen",
+		"link_description": "Met de link kan iedereen die hem krijgt 7 dagen lang meedoen met {household}."
+	},
+	"menu": {
+		"manage": "{household} beheren",
+		"current": "Huishouden: {household}",
+		"current_invited": "Huishouden: {household}, uitnodiging ontvangen",
+		"invitations": "{count, plural, one {Uitnodiging} other {Uitnodigingen}}"
+	},
+	"leave": {
+		"action": "Huishouden verlaten",
+		"last_member": "Je bent het laatste lid: het huishouden wordt verwijderd.",
+		"consequence": "Je hebt dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten.",
+		"title": "{household} verlaten?",
+		"last_member_confirm": "Je bent het laatste lid: het huishouden wordt verwijderd, met de voorraadkast, de boodschappenlijst en de recepten.",
+		"confirm": "Je hebt dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten. Wat je hebt toegevoegd, blijft in het huishouden. Terugkomen kan alleen met een nieuwe uitnodiging."
+	},
+	"rename": "Naam wijzigen",
+	"name": "Naam van het huishouden",
+	"alerts_switch": "Waarschuwingen van dit huishouden",
+	"nobody": {
+		"title": "Niemand beheert dit huishouden nog",
+		"text": "Wie het heeft aangemaakt, heeft het account verwijderd: niemand kan nog mensen uitnodigen of de termijnen wijzigen."
+	},
+	"alerts": "Waarschuwingen",
+	"for_me": "Voor mij",
+	"mail_and_devices": "E-mail en apparaten",
+	"in_account": "In Account"
+}

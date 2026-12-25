@@ -1,0 +1,14 @@
+{
+	"expired": {
+		"title": "Einladung abgelaufen",
+		"text": "Dieser Einladungslink gilt nicht mehr: Er ist abgelaufen oder wurde zurückgezogen. Bitte die Person, die dich eingeladen hat, um einen neuen."
+	},
+	"join_household": "{household} beitreten",
+	"valid_until": "Einladung gültig bis {day}",
+	"text": "{inviter} lädt dich ein, Vorrat, Einkaufsliste und Rezepte dieses Haushalts zu teilen. Deinen eigenen Haushalt behältst du: Nichts daraus wird vermischt.",
+	"verify": "Bestätige zuerst deine E-Mail-Adresse über den Link, den du bei der Registrierung bekommen hast, und komm dann hierher zurück.",
+	"verify_action": "Meine Adresse bestätigen",
+	"already_member": "Du gehörst schon zu diesem Haushalt.",
+	"open": "Haushalt öffnen",
+	"join": "Haushalt beitreten"
+}

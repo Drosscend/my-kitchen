@@ -1,0 +1,65 @@
+{
+	"warnings": {
+		"title": "Ile dni wcześniej",
+		"caption": "Dni przed datą, według kategorii",
+		"perishable": "Nietrwałe",
+		"shelf_stable": "Trwałe",
+		"perishable_of": "{category}, nietrwałe, dni przed datą",
+		"shelf_stable_of": "{category}, trwałe, dni przed datą",
+		"invalid": "Podaj pełną liczbę dni, od 0 do 365.",
+		"reset": "Przywróć domyślne",
+		"customized": "{count, plural, one {Własne ustawienia dla # kategorii} few {Własne ustawienia dla # kategorii} many {Własne ustawienia dla # kategorii} other {Własne ustawienia dla # kategorii}}",
+		"default": "{count, plural, one {Domyślne dla # kategorii} few {Domyślne dla # kategorii} many {Domyślne dla # kategorii} other {Domyślne dla # kategorii}}"
+	},
+	"members": {
+		"you": "(ty)",
+		"manages": "Zarządza domem",
+		"remove_title": "Usunąć z domu: {name}?",
+		"remove_description": "{name} straci dostęp do spiżarni, listy zakupów i przepisów domu „{household}”. Dodane przez tę osobę rzeczy zostaną w domu.",
+		"remove": "Usuń: {name}",
+		"invited_until": "Zaproszenie do {day}",
+		"pending": "Oczekuje",
+		"title": "Domownicy",
+		"cancel_invitation": "Anuluj zaproszenie: {email}",
+		"cancel_link": "Anuluj link z zaproszeniem",
+		"count": "{count, plural, one {# domownik} few {# domowników} many {# domowników} other {# domownika}}"
+	},
+	"invite": {
+		"link": "Link z zaproszeniem",
+		"copy_now": "Skopiuj ten link teraz: nie pokaże się ponownie.",
+		"copy_link": "Skopiuj link",
+		"share_title": "Dołącz do mojego domu w Mon Garde-Manger",
+		"share": "Udostępnij",
+		"link_open": "Każdy, kto otworzy go w ciągu 7 dni, może dołączyć do domu.",
+		"action": "Zaproś kogoś",
+		"title": "Zaproś do domu „{household}”",
+		"send": "Wyślij zaproszenie",
+		"create_link": "Utwórz link",
+		"link_description": "Przez 7 dni link wpuszcza do domu „{household}” każdego, kto go dostanie."
+	},
+	"menu": {
+		"manage": "Zarządzaj: {household}",
+		"current": "Dom: {household}",
+		"current_invited": "Dom: {household}, masz zaproszenie",
+		"invitations": "{count, plural, one {Zaproszenie} few {Zaproszenia} many {Zaproszenia} other {Zaproszenia}}"
+	},
+	"leave": {
+		"action": "Opuść dom",
+		"last_member": "Nie ma tu nikogo poza tobą: dom zostanie usunięty.",
+		"consequence": "Stracisz dostęp do jego spiżarni, listy zakupów i przepisów.",
+		"title": "Opuścić dom „{household}”?",
+		"last_member_confirm": "Nie ma tu nikogo poza tobą: dom zniknie razem ze spiżarnią, listą zakupów i przepisami.",
+		"confirm": "Stracisz dostęp do jego spiżarni, listy zakupów i przepisów. Dodane przez ciebie rzeczy zostaną w domu. Powrót będzie wymagał nowego zaproszenia."
+	},
+	"rename": "Zmień nazwę domu",
+	"name": "Nazwa domu",
+	"alerts_switch": "Alerty z tego domu",
+	"nobody": {
+		"title": "Nikt już nie zarządza tym domem",
+		"text": "Osoba, która go utworzyła, usunęła konto: nikt nie może zapraszać ani zmieniać wyprzedzenia alertów."
+	},
+	"alerts": "Alerty",
+	"for_me": "Dla mnie",
+	"mail_and_devices": "E-mail i urządzenia",
+	"in_account": "Na koncie"
+}

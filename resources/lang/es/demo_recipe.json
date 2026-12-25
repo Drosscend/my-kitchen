@@ -1,0 +1,63 @@
+{
+	"title": "Ratatouille al horno",
+	"description": "Verduras de verano asadas lentamente en el horno.",
+	"ingredients": {
+		"aubergine": "Berenjena",
+		"courgettes": "Calabacines",
+		"peppers": "Pimientos rojos",
+		"tomatoes": "Tomates",
+		"onion": "Cebollas",
+		"garlic": "Ajo",
+		"oil": "Aceite de oliva",
+		"herbs": "Hierbas provenzales",
+		"basil": "Albahaca"
+	},
+	"units": {
+		"garlic": "dientes",
+		"oil": "cdas.",
+		"herbs": "cdta.",
+		"basil": "hojas"
+	},
+	"steps": {
+		"oven": {
+			"title": "Horno",
+			"content": "Precalienta el horno a 200 °C, con ventilador."
+		},
+		"aubergine": {
+			"title": "Berenjena",
+			"content": "Corta {aubergine} en dados de 2 cm, échales sal y deja que suelten el agua en un colador."
+		},
+		"vegetables": {
+			"title": "Verduras",
+			"content": "Corta {courgettes} y {peppers} en dados del mismo tamaño."
+		},
+		"tomatoes": {
+			"title": "Tomates",
+			"content": "Haz un corte en cruz a {tomatoes}, pásalos 30 segundos por agua hirviendo, pélalos y trocéalos."
+		},
+		"aromatics": {
+			"title": "Cebolla y ajo",
+			"content": "Corta {onion} en tiras finas y pica {garlic}."
+		},
+		"fry": {
+			"title": "En la sartén",
+			"content": "Sofríe la cebolla y el ajo en un chorrito de aceite, a fuego medio, hasta que estén transparentes."
+		},
+		"dish": {
+			"title": "En la fuente",
+			"content": "Enjuaga y seca la berenjena, y junta todas las verduras en una fuente. Riega con {oil} y espolvorea con {herbs}."
+		},
+		"bake": {
+			"title": "Horneado",
+			"content": "Mete la fuente en el horno y remueve a media cocción."
+		},
+		"rest": {
+			"title": "Reposo",
+			"content": "Deja reposar fuera del horno: los jugos se espesan."
+		},
+		"serve": {
+			"title": "A la mesa",
+			"content": "Esparce por encima {basil} en trocitos y sirve caliente, o frío al día siguiente."
+		}
+	}
+}

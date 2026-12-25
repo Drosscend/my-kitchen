@@ -1,0 +1,16 @@
+{
+	"request": "Petición",
+	"response": "Respuesta",
+	"title": "Cena con lo que está a punto de caducar",
+	"question": "¿Qué puedo cocinar esta noche con lo que está a punto de caducar?",
+	"answer": "Los champiñones hay que comerlos hoy, y la berenjena, en dos días como mucho. En tu recetario hay dos recetas que los aprovechan:",
+	"first_recipe": "<strong>Risotto de champiñones</strong>, tienes todo lo que hace falta;",
+	"second_recipe": "<strong>Ratatouille al horno</strong>, te faltan los pimientos.",
+	"follow_up": "Venga, el risotto, para dos. Ya está hecho, ¿actualizas la despensa?",
+	"done": "Listo: he descontado 160 g de arroz, 125 g de champiñones y 30 g de parmesano, empezando por los paquetes más antiguos. Quedan 125 g de champiñones para terminar hoy.",
+	"reply": "Responder…",
+	"mushrooms": "Champiñones",
+	"aubergine": "Berenjena",
+	"risotto": "Risotto de champiñones",
+	"ratatouille": "Ratatouille al horno"
+}

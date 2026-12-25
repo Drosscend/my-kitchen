@@ -1,0 +1,45 @@
+{
+	"guide": {
+		"title": "Como funciona",
+		"ingredients": "Escreva “200 g farinha” no campo dos ingredientes e aperte Enter: quantidade, unidade e nome são reconhecidos. Toque em um ingrediente para editá-lo.",
+		"mentions": "Em um passo, toque em um ingrediente para citá-lo, ou digite @ no computador. A quantidade aparece e acompanha suas mudanças.",
+		"timer": "Timer adiciona uma contagem regressiva ao passo, para iniciar enquanto você cozinha.",
+		"notes": "Nas notas, o botão B ou **texto** deixa em negrito."
+	},
+	"servings": "Porções",
+	"fewer_servings": "Uma porção a menos",
+	"more_servings": "Uma porção a mais",
+	"add_ingredient": "Adicionar um ingrediente",
+	"ingredient_example": "200 g farinha",
+	"move_up": "Subir",
+	"move_down": "Descer",
+	"remove_ingredient": "Remover o ingrediente",
+	"bold": "Negrito",
+	"title": "Título da receita",
+	"title_missing": "Dê um título à receita",
+	"description": "Descrição",
+	"add_step": "Adicionar um passo",
+	"step": {
+		"placeholder": "Descreva o passo",
+		"title_of": "Título do passo {number}",
+		"title": "Título",
+		"timer_of": "Timer do passo {number}, em minutos",
+		"minutes": "min",
+		"remove_timer": "Remover o timer",
+		"mention": "Citar um ingrediente",
+		"timer": "Timer",
+		"move_up": "Subir o passo",
+		"move_down": "Descer o passo",
+		"delete": "Excluir o passo",
+		"timer_mention": "timer"
+	},
+	"leave": "Sair sem salvar as alterações?",
+	"parts": {
+		"ingredient": "Ingrediente",
+		"title": "Título",
+		"description": "Descrição",
+		"notes": "Notas",
+		"baseServings": "Porções"
+	},
+	"refused": "<strong>{part}</strong>: {message}"
+}

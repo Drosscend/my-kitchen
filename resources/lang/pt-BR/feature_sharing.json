@@ -1,0 +1,31 @@
+{
+	"title": "Sua lista de compras e sua despensa, compartilhadas em família.",
+	"lead": "Convide quem mora com você: todos têm o mesmo estoque, a mesma lista de compras e as mesmas receitas, cada um com sua própria conta. É gratuito, para quantas pessoas forem.",
+	"inventory_alt": "Estoque no celular: cada produto com a quantidade e a data de validade.",
+	"shopping_alt": "Lista de compras no celular: 15 itens ainda para comprar, seção por seção, e 8 no carrinho.",
+	"kitchen": {
+		"title": "Uma cozinha só, no celular de todo mundo.",
+		"text": "Uma casa reúne as pessoas que dividem uma cozinha. Cada membro vê e altera tudo o que está nela, pelo celular ou pelo computador.",
+		"inventory": "<strong>O estoque</strong> diz o que ainda tem em casa, mesmo quando foi outra pessoa que guardou as compras.",
+		"shopping": "<strong>A <link>lista de compras</link></strong> reúne o que cada um adicionou. Um produto que acaba entra nela sozinho.",
+		"recipes": "<strong>As <link>receitas</link></strong> ficam em uma biblioteca em comum, que todo mundo completa e corrige.",
+		"cooking": "<strong>Uma receita iniciada no modo cozinha</strong> aparece para os outros membros, que a abrem sem código.",
+		"morning": "<strong>De manhã, cada membro</strong> recebe um e-mail quando um produto <expiry>está perto da data</expiry>."
+	},
+	"invite": {
+		"title": "Um convite por <email>e-mail</email> ou por link.",
+		"text": "Na página da sua casa, você envia um convite para um e-mail ou cria um link para colar em uma conversa. A pessoa abre o convite, cria uma conta se ainda não tiver e entra na casa.",
+		"seven_days": "<strong>Um convite dura sete dias.</strong> O mesmo link pode servir para várias pessoas, e você o cancela quando quiser.",
+		"manage": "<strong>Você gerencia sua casa</strong>: é você quem convida, remove um membro e define a antecedência dos alertas.",
+		"guest": "<strong>Um amigo que cozinha com você uma noite</strong> não precisa de convite nem de conta: é só escanear o QR code do modo cozinha."
+	},
+	"households": {
+		"title": "Sua casa, e as outras em que você entra.",
+		"text": "Sua casa é criada junto com a sua conta. Você pode entrar em outras, a dos seus pais ou a da república, por exemplo, e passar de uma para outra no alto da tela.",
+		"apart": "<strong>Nada se mistura.</strong> Cada casa guarda seu estoque, sua lista e suas receitas.",
+		"leave": "<strong>Você pode sair de uma casa em que entrou.</strong> O que você adicionou fica lá, e a sua não muda.",
+		"alerts": "<strong>Os alertas podem ser desligados casa por casa</strong>, se você só quiser acompanhar a sua.",
+		"assistant": "<strong>Seu <link>assistente de IA</link></strong> trabalha em todas as suas casas e pergunta em qual agir quando você não diz."
+	},
+	"start": "Crie sua casa e convide a sua gente."
+}

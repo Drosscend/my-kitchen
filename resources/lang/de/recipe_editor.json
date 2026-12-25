@@ -1,0 +1,45 @@
+{
+	"guide": {
+		"title": "So funktioniert’s",
+		"ingredients": "Schreib „200 g Mehl“ ins Zutatenfeld und drück Enter: Menge, Einheit und Name werden erkannt. Tippe auf eine Zutat, um sie zu ändern.",
+		"mentions": "Tippe in einem Schritt auf eine Zutat, um sie einzufügen, oder gib am Computer @ ein. Ihre Menge wird angezeigt und passt sich deinen Änderungen an.",
+		"timer": "Timer gibt dem Schritt einen Countdown, den du beim Kochen startest.",
+		"notes": "In den Notizen macht der Button B oder **Text** die Schrift fett."
+	},
+	"servings": "Portionen",
+	"fewer_servings": "Eine Portion weniger",
+	"more_servings": "Eine Portion mehr",
+	"add_ingredient": "Zutat hinzufügen",
+	"ingredient_example": "200 g Mehl",
+	"move_up": "Nach oben",
+	"move_down": "Nach unten",
+	"remove_ingredient": "Zutat entfernen",
+	"bold": "Fett",
+	"title": "Titel des Rezepts",
+	"title_missing": "Gib dem Rezept einen Titel",
+	"description": "Beschreibung",
+	"add_step": "Schritt hinzufügen",
+	"step": {
+		"placeholder": "Beschreib den Schritt",
+		"title_of": "Titel von Schritt {number}",
+		"title": "Titel",
+		"timer_of": "Timer von Schritt {number}, in Minuten",
+		"minutes": "Min.",
+		"remove_timer": "Timer entfernen",
+		"mention": "Zutat einfügen",
+		"timer": "Timer",
+		"move_up": "Schritt nach oben",
+		"move_down": "Schritt nach unten",
+		"delete": "Schritt löschen",
+		"timer_mention": "Timer"
+	},
+	"leave": "Verlassen, ohne die Änderungen zu speichern?",
+	"parts": {
+		"ingredient": "Zutat",
+		"title": "Titel",
+		"description": "Beschreibung",
+		"notes": "Notizen",
+		"baseServings": "Portionen"
+	},
+	"refused": "<strong>{part}</strong>: {message}"
+}

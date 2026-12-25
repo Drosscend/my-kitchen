@@ -1,0 +1,63 @@
+{
+	"title": "Ratatouille al forno",
+	"description": "Verdure estive, cotte piano piano in forno.",
+	"ingredients": {
+		"aubergine": "Melanzana",
+		"courgettes": "Zucchine",
+		"peppers": "Peperoni rossi",
+		"tomatoes": "Pomodori",
+		"onion": "Cipolle dorate",
+		"garlic": "Aglio",
+		"oil": "Olio d’oliva",
+		"herbs": "Erbe di Provenza",
+		"basil": "Basilico"
+	},
+	"units": {
+		"garlic": "spicchi",
+		"oil": "cucchiai",
+		"herbs": "cucchiaino",
+		"basil": "foglie"
+	},
+	"steps": {
+		"oven": {
+			"title": "Forno",
+			"content": "Preriscalda il forno ventilato a 200 °C."
+		},
+		"aubergine": {
+			"title": "Melanzana",
+			"content": "Taglia {aubergine} a cubetti di 2 cm, sala e lascia spurgare in uno scolapasta."
+		},
+		"vegetables": {
+			"title": "Verdure",
+			"content": "Taglia {courgettes} e {peppers} a cubetti della stessa misura."
+		},
+		"tomatoes": {
+			"title": "Pomodori",
+			"content": "Incidi a croce {tomatoes}, tuffali per 30 secondi in acqua bollente, poi spellali e tagliali a pezzetti."
+		},
+		"aromatics": {
+			"title": "Aromi",
+			"content": "Affetta {onion} e trita {garlic}."
+		},
+		"fry": {
+			"title": "In padella",
+			"content": "Fai appassire la cipolla e l’aglio in un filo d’olio, a fuoco medio, finché diventano trasparenti."
+		},
+		"dish": {
+			"title": "Nella teglia",
+			"content": "Sciacqua e asciuga la melanzana, poi riunisci tutte le verdure in una teglia. Condisci con {oil} e cospargi con {herbs}."
+		},
+		"bake": {
+			"title": "Cottura",
+			"content": "Inforna e mescola a metà cottura."
+		},
+		"rest": {
+			"title": "Riposo",
+			"content": "Lascia riposare fuori dal forno: il sughetto si addensa."
+		},
+		"serve": {
+			"title": "In tavola",
+			"content": "Completa con {basil} a pezzetti e servi calda, o fredda il giorno dopo."
+		}
+	}
+}

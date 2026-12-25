@@ -1,0 +1,38 @@
+{
+	"note_yogurt": "jogurty: który pierwszy?",
+	"note_mozzarella": "mozzarella otwarta <s>wczoraj</s> przedwczoraj?",
+	"note_cream": "śmietana otwarta <span>kiedy</span> ??",
+	"note_strawberries": "truskawki <struck>wt.</struck> <struck>śr.</struck> jeszcze dobre?",
+	"note_spinach": "szpinak do… soboty?",
+	"note_aubergine": "bakłażan z poniedziałku (?)",
+	"most_urgent": "↑ najpilniejsze na górze",
+	"compare": "Porównaj lodówkę bez Mon Garde-Manger i z nim",
+	"without": "Bez aplikacji",
+	"with": "Z Mon Garde-Manger",
+	"products": {
+		"strawberries": {
+			"name": "Truskawki",
+			"amount": "250 g"
+		},
+		"spinach": {
+			"name": "Szpinak",
+			"amount": "250 g"
+		},
+		"cream": {
+			"name": "Śmietana",
+			"amount": "200 g"
+		},
+		"aubergine": {
+			"name": "Bakłażan",
+			"amount": "350 g"
+		},
+		"yogurts": {
+			"name": "Jogurty",
+			"amount": "4 kubeczki"
+		},
+		"mozzarella": {
+			"name": "Mozzarella",
+			"amount": "125 g"
+		}
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"authorize": {
+		"page_title": "Zezwól asystentowi",
+		"title": "Zezwolić na dostęp: {client}?",
+		"text": "<strong>{client}</strong> będzie odczytywać i zmieniać spiżarnię, listę zakupów i przepisy wszystkich twoich domów, dopóki nie cofniesz dostępu na swoim koncie.",
+		"redirect": "Nastąpi powrót na stronę <strong>{host}</strong>.",
+		"local": "Ta aplikacja działa na twoim komputerze. Zezwól na dostęp tylko wtedy, gdy to połączenie rozpoczynasz właśnie ty.",
+		"deny": "Odmów",
+		"approve": "Zezwól"
+	},
+	"error": {
+		"title": "Nie udało się połączyć",
+		"text": "Nie udało się połączyć asystenta z Mon Garde-Manger. Rozpocznij połączenie ponownie w asystencie."
+	}
+}

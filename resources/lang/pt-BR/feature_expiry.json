@@ -1,0 +1,28 @@
+{
+	"title": "O app que acompanha a validade do que está na geladeira e nos armários.",
+	"lead": "Você anota cada produto com a quantidade e a data impressa na embalagem. O Mon Garde-Manger coloca no topo o que vence primeiro e avisa de manhã quando um produto está chegando à data.",
+	"kinds": {
+		"title": "Validade ou melhor antes: cada data tem seu peso.",
+		"text": "A validade é um limite de segurança: passou da data, o produto é marcado como vencido. “Melhor antes”, o “consumir preferencialmente antes de” do rótulo, só fala de qualidade: passou da data, o aplicativo apenas sugere que você verifique o produto.",
+		"fresh": "<strong>Os produtos frescos</strong> entram em alerta alguns dias antes da data.",
+		"dry": "<strong>Os produtos secos</strong> avisam com duas semanas de antecedência, e os temperos, com um mês.",
+		"days": "<strong>A antecedência é você quem define</strong>, para cada categoria, na página da sua casa."
+	},
+	"lots": {
+		"title": "Uma data por lote.",
+		"text": "Quando você tem dois potes de creme comprados com uma semana de diferença, cada lote guarda a sua data. Quando você retira uma quantidade, o estoque diminui começando pelo lote que vence primeiro.",
+		"freeze": "<strong>Congelar pausa a data.</strong> O lote volta aos alertas quando você o tira do congelador.",
+		"threshold": "<strong>Um limite de estoque baixo</strong> adiciona o produto à sua <shopping>lista de compras</shopping>."
+	},
+	"digest": {
+		"title": "O resumo da manhã.",
+		"text": "Às 8h, você recebe um e-mail com os produtos que chegaram perto da data, ou passaram dela, desde o último resumo. O mesmo alerta pode chegar por notificação no celular ou no computador. Em dia sem novidade, você não recebe nada.",
+		"off": "<strong>Dá para desligar o resumo da manhã</strong> na sua conta, tanto por e-mail quanto por notificação.",
+		"household": "<strong>A casa toda recebe o aviso</strong> quando você <sharing>compartilha sua despensa</sharing>.",
+		"iphone": "<strong>No iPhone</strong>, as notificações exigem que o aplicativo esteja na Tela de Início."
+	},
+	"recipe": {
+		"title": "Uma receita com o que está para vencer.",
+		"text": "Conectado ao Claude ou ao ChatGPT, seu assistente vê o que está para vencer e sugere um prato para aproveitar. Se você gostar, ele o salva nas <recipes>suas receitas</recipes> e depois tira do estoque o que você cozinhou."
+	}
+}

@@ -1,0 +1,40 @@
+{
+	"title": "Een boodschappenlijst die je voorraadkast kent.",
+	"lead": "Is een product op, dan zet Mon Garde-Manger het op je lijst. Terug van de winkel gaat wat je hebt afgevinkt naar je voorraad: je hoeft niets dubbel in te voeren.",
+	"list_alt": "Lijst van 23 artikelen, gesorteerd per schap: groente en fruit, koeling, houdbaar, diepvries en overig.",
+	"fills": {
+		"title": "Een lijst die zich vult voordat je gaat.",
+		"text": "Een deel van de lijst komt uit je voorraad en je recepten. De rest vul je aan door een paar letters te typen: bij alledaagse producten staan de hoeveelheid en het schap al klaar.",
+		"ran_out_alt": "Voorraad op een telefoon: de basmatirijst staat op nul en een bericht meldt dat die op de boodschappenlijst staat, met een knop “Ongedaan maken”.",
+		"ran_out_title": "Wat net op is",
+		"ran_out": "De rijst staat op nul in de voorraad en komt op de lijst, met de hoeveelheid van je vorige aankoop. Wil je geen nieuwe kopen, dan annuleer je.",
+		"threshold": "Voor wat nooit op mag raken, stel je een minimumvoorraad in. Kom je daaronder, dan staat het product meteen op de lijst.",
+		"recipe_alt": "Ingrediënten van tabouleh: de couscous, tomaten en komkommer zijn aangevinkt, de rest is in huis.",
+		"recipe_title": "Wat je nodig hebt voor een recept",
+		"recipe": "Maak je tabouleh? Vanuit <recipes>het recept</recipes> vinkt “Op de lijst zetten” de couscous, tomaten en komkommer aan die niet in je voorraad staan.",
+		"in_stock": "Bij ingrediënten die je al hebt, staat “In huis”. Je kunt ze ook aanvinken, als er niet genoeg meer is."
+	},
+	"store": {
+		"title": "In de winkel, schap voor schap.",
+		"text": "Groente en fruit, koeling, houdbaar en diepvries hebben elk een eigen kaart. Vink je een artikel af, dan gaat het van de lijst naar het mandje: op je scherm staat alleen nog wat je moet pakken.",
+		"hesitate": "<strong>Twijfel je of je nog hebt?</strong> Open het artikel en je ziet hoeveel er thuis ligt.",
+		"mistake": "<strong>Per ongeluk iets afgevinkt?</strong> Vanuit het mandje zet je het terug op de lijst.",
+		"together": "<strong>Doen jullie samen boodschappen?</strong> <sharing>Deel de lijst met je gezin</sharing>: iedereen zet erop wat ontbreekt.",
+		"phone_alt": "Boodschappenlijst op een telefoon: nog 15 artikelen te kopen, schap voor schap, en 8 in het mandje.",
+		"basket_alt": "Inhoud van het mandje: tomaten, komkommer, avocado’s, yoghurt, gerookte zalm, basmatirijst, couscous en sponsjes."
+	},
+	"back": {
+		"store_alt": "Scherm “Boodschappen opruimen”: de tomaten en de komkommer hebben een datum, de avocado’s nog niet.",
+		"pantry_alt": "Voorraad na het opruimen: dezelfde producten, met hun hoeveelheid en houdbaarheidsdatum.",
+		"title": "Thuis gaan je boodschappen naar de voorraad.",
+		"text": "“Boodschappen opruimen” neemt je mandje over, met de hoeveelheden. De app vraagt alleen een datum voor verse producten: drie dagen, een week, twee weken of de datum op de verpakking.",
+		"known": "<strong>Een product dat je al hebt</strong> krijgt een nieuwe verpakking, met een eigen datum.",
+		"first": "<strong>Wat het eerst op moet</strong>, komt daarna boven aan de voorraad te staan, omdat de app <expiry>de houdbaarheidsdatums bijhoudt</expiry>.",
+		"household": "<strong>Huishoudelijke producten</strong> gaan van de lijst zonder in de voorraad te komen, tenzij je ze aanvinkt."
+	},
+	"assistant": {
+		"title": "Je AI-assistent maakt de lijst.",
+		"text": "Koppel Mon Garde-Manger aan Claude of ChatGPT en vertel wat je deze week wilt koken. De assistent bekijkt je recepten en je voorraad, en zet op de lijst wat ontbreekt."
+	},
+	"start": "Begin met je volgende boodschappen."
+}

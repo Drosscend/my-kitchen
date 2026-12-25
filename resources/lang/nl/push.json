@@ -1,0 +1,45 @@
+{
+	"expiry": {
+		"headline": "{others, plural, =0 {Let op: {name}} one {Let op: {name} en nog # product} other {Let op: {name} en nog # producten}}",
+		"status": {
+			"expired": "Verlopen",
+			"soon": "Binnenkort",
+			"check": "Te checken"
+		},
+		"count": {
+			"expired": "{count} verlopen",
+			"soon": "{count} binnenkort",
+			"check": "{count} te checken"
+		}
+	},
+	"cooking": {
+		"other_device": "Recept gestart op een ander apparaat. Tik om het hier te volgen.",
+		"other_member": "{name} is met dit recept begonnen. Tik om mee te kijken."
+	},
+	"test": {
+		"title": "Meldingen staan aan",
+		"body": "Dit apparaat krijgt de waarschuwingen van Mon Garde-Manger."
+	},
+	"security": {
+		"password_changed": {
+			"title": "Je wachtwoord is gewijzigd",
+			"body": "Was jij dit niet? Stel meteen een nieuw wachtwoord in."
+		},
+		"email_changed": {
+			"title": "Het adres van je account is gewijzigd",
+			"body": "Nieuw adres: {email}"
+		},
+		"google_linked": {
+			"title": "Er is een Google-account aan je account gekoppeld",
+			"body": "Was jij dit niet? Ontkoppel het en wijzig daarna je wachtwoord."
+		},
+		"google_unlinked": {
+			"title": "Je Google-account is ontkoppeld",
+			"body": "Was jij dit niet? Wijzig meteen je wachtwoord."
+		},
+		"application_connected": {
+			"title": "Nieuwe app gekoppeld: {client}",
+			"body": "Was jij dit niet? Trek de toegang in via je account."
+		}
+	}
+}

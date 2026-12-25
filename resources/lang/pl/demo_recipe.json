@@ -1,0 +1,63 @@
+{
+	"title": "Ratatouille z piekarnika",
+	"description": "Warzywa pełne słońca, powoli duszone w piekarniku.",
+	"ingredients": {
+		"aubergine": "Bakłażan",
+		"courgettes": "Cukinie",
+		"peppers": "Czerwona papryka",
+		"tomatoes": "Pomidory",
+		"onion": "Cebula",
+		"garlic": "Czosnek",
+		"oil": "Oliwa",
+		"herbs": "Zioła prowansalskie",
+		"basil": "Bazylia"
+	},
+	"units": {
+		"garlic": "ząbki",
+		"oil": "łyżek",
+		"herbs": "łyżeczka",
+		"basil": "listków"
+	},
+	"steps": {
+		"oven": {
+			"title": "Piekarnik",
+			"content": "Rozgrzej piekarnik do 200 °C z termoobiegiem."
+		},
+		"aubergine": {
+			"title": "Bakłażan",
+			"content": "Pokrój w kostkę o boku 2 cm: {aubergine}. Posól i odstaw na durszlaku, żeby puścił sok."
+		},
+		"vegetables": {
+			"title": "Warzywa",
+			"content": "Pokrój w kostkę tej samej wielkości: {courgettes} i {peppers}."
+		},
+		"tomatoes": {
+			"title": "Pomidory",
+			"content": "Natnij na krzyż: {tomatoes}. Zanurz na 30 sekund we wrzątku, potem obierz i posiekaj."
+		},
+		"aromatics": {
+			"title": "Cebula i czosnek",
+			"content": "Pokrój w piórka: {onion}. Posiekaj: {garlic}."
+		},
+		"fry": {
+			"title": "Na patelni",
+			"content": "Podsmaż cebulę i czosnek na odrobinie oliwy, na średnim ogniu, aż się zeszklą."
+		},
+		"dish": {
+			"title": "W naczyniu",
+			"content": "Opłucz i osusz bakłażana, potem przełóż wszystkie warzywa do naczynia żaroodpornego. Dodaj: {oil} i {herbs}."
+		},
+		"bake": {
+			"title": "Pieczenie",
+			"content": "Wstaw do piekarnika i zamieszaj w połowie pieczenia."
+		},
+		"rest": {
+			"title": "Odpoczynek",
+			"content": "Wyjmij z piekarnika i odstaw: sos zgęstnieje."
+		},
+		"serve": {
+			"title": "Podanie",
+			"content": "Posiekaj i posyp po wierzchu: {basil}. Podawaj na ciepło albo na zimno następnego dnia."
+		}
+	}
+}

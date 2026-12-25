@@ -1,0 +1,19 @@
+{
+	"title": "Dein Vorrat in Claude und ChatGPT.",
+	"lead": "Mon Garde-Manger lässt sich als Konnektor mit Claude oder ChatGPT verbinden. Der Assistent liest deinen Vorrat und deine Rezepte und aktualisiert sie, wenn du ihn darum bittest. Die Gratistarife reichen aus.",
+	"ask": {
+		"title": "Worum du ihn bitten kannst.",
+		"groceries": "<strong>Nach dem Einkauf</strong> schickst du ihm ein Foto deiner Einkäufe: Er trägt die Produkte in deinen Vorrat ein.",
+		"dinner": "<strong>Fürs Abendessen</strong> schlägt er ein Rezept mit dem vor, <expiry>was bald abläuft</expiry>, und speichert es, wenn es dir gefällt.",
+		"after": "<strong>Nach dem Essen</strong> nimmt er aus dem Vorrat, was das Gericht verbraucht hat.",
+		"before": "<strong>Vor dem Einkauf</strong> füllt er <shopping>deine Einkaufsliste</shopping> mit dem, was knapp wird, und den Zutaten für die Rezepte, die du kochen willst.",
+		"link": "<strong>Aus einem Link oder dem Foto eines Kochbuchs</strong> schreibt er das Rezept und legt es in <recipes>deiner Sammlung</recipes> ab."
+	},
+	"actions": {
+		"title": "Achtzehn Aktionen, nur in deinen Haushalten.",
+		"list": "Der Assistent kann deine Haushalte sehen, Vorrat, Einkaufsliste und Rezepte lesen, Zutaten und ihre Packungen hinzufügen, ändern oder entfernen, aus dem Vorrat nehmen, was ein Gericht verbraucht hat, die Einkaufsliste füllen und den Einkauf einräumen sowie Rezepte speichern, ändern oder löschen. Mehr macht er nicht, und er sieht nur Haushalte, zu denen du gehörst.",
+		"revoke": "<strong>Du erlaubst es ihm einmal</strong> und entziehst ihm den Zugriff über dein Konto, wann du willst.",
+		"email": "<strong>Eine E-Mail sagt dir Bescheid</strong>, sobald ein neuer Assistent mit deinem Konto verbunden wird.",
+		"households": "<strong>Bei mehreren <sharing>Haushalten</sharing></strong> fragt er nach, welchen du meinst, wenn du es nicht dazusagst."
+	}
+}

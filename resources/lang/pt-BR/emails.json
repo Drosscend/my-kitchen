@@ -1,0 +1,102 @@
+{
+	"tagline": "Mon Garde-Manger · estoque, lista de compras, receitas e modo cozinha",
+	"security_footer": "E-mail de segurança, enviado a cada mudança importante na sua conta.",
+	"link_fallback": "O botão não abre? Copie este link no seu navegador:",
+	"not_you": "Não foi você?",
+	"fact": "{label}: {value}",
+	"link": "{label}:",
+	"date": "Data",
+	"account": "Conta",
+	"open_account": "Abrir a página da minha conta",
+	"connected_application": {
+		"subject": "Novo aplicativo conectado: {client}",
+		"preheader": "Ele pode ler e alterar sua despensa, sua lista de compras e suas receitas.",
+		"title": "{client} tem acesso à sua despensa",
+		"lead": "Você acabou de autorizar um aplicativo a usar sua conta.",
+		"application": "Aplicativo",
+		"authorized_on": "Autorizado em",
+		"access": "Acesso",
+		"access_detail": "Ler e alterar sua despensa, sua lista de compras e suas receitas",
+		"advice": "Remova o acesso na página da sua conta e depois altere sua senha.",
+		"action": "Gerenciar os aplicativos conectados"
+	},
+	"departure": {
+		"subject": "Uma conta acabou de ser excluída",
+		"reason": "Motivo",
+		"opened": "Conta aberta"
+	},
+	"email_change": {
+		"subject": "Confirme seu novo e-mail",
+		"preheader": "Ele vai substituir o atual depois da confirmação.",
+		"title": "Um {highlight} para confirmar",
+		"highlight": "novo e-mail",
+		"lead": "Você pediu para usar {newEmail} na sua conta. Ele vai substituir {currentEmail} assim que você confirmar.",
+		"action": "Confirmar este e-mail",
+		"note": "O link vale por 24 horas. Se você não fez esse pedido, ignore esta mensagem: seu e-mail atual não muda."
+	},
+	"email_changed": {
+		"subject": "O e-mail da sua conta mudou",
+		"preheader": "Agora é {newEmail}.",
+		"title": "Seu {highlight} mudou",
+		"highlight": "e-mail",
+		"lead": "Esta mensagem vai para o seu e-mail antigo, caso a mudança não tenha sido feita por você.",
+		"previous": "Antigo",
+		"new": "Novo",
+		"advice": "Responda a este e-mail e nós bloqueamos a conta."
+	},
+	"email_verification": {
+		"subject": "Confirme seu e-mail",
+		"preheader": "Um clique e sua despensa está pronta.",
+		"title": "{highlight}, {name}",
+		"highlight": "Boas-vindas",
+		"lead": "Falta só um passo antes de encher sua despensa: confirmar que este e-mail é seu.",
+		"action": "Confirmar meu e-mail",
+		"note": "O link vale por 24 horas. Se você não criou uma conta, ignore esta mensagem.",
+		"signature": "Até já, na cozinha"
+	},
+	"google_linked": {
+		"subject": "Uma conta Google foi vinculada à sua conta",
+		"consequence": "Agora ela permite entrar no Mon Garde-Manger.",
+		"advice": "Desvincule essa conta na página da sua conta e depois altere sua senha."
+	},
+	"google_unlinked": {
+		"subject": "Sua conta Google foi desvinculada",
+		"consequence": "Agora você entra com seu e-mail e sua senha.",
+		"advice": "Altere sua senha agora mesmo na página da sua conta."
+	},
+	"household_invitation": {
+		"subject": "{inviter} convidou você para {household}",
+		"preheader": "Compartilhe a despensa, a lista de compras e as receitas.",
+		"title": "{inviter} convidou você para {household}",
+		"lead": "Entre nesta casa no Mon Garde-Manger para compartilhar a despensa, a lista de compras e as receitas. Você continua com a sua própria casa, e nada do que está nela se mistura.",
+		"action": "Ver o convite",
+		"note": "O convite vale por 7 dias. Se você não tem conta, pode criar uma pelo link. Se não conhece {inviter}, ignore esta mensagem."
+	},
+	"password_changed": {
+		"subject": "Sua senha foi alterada",
+		"preheader": "Se não foi você, redefina a senha agora mesmo.",
+		"title": "Sua {highlight} foi alterada",
+		"highlight": "senha",
+		"advice": "Redefina sua senha agora mesmo: o link chega neste e-mail.",
+		"action": "Redefinir minha senha"
+	},
+	"password_reset": {
+		"subject": "Redefina sua senha",
+		"preheader": "O link vale por 1 hora.",
+		"title": "Uma {highlight}?",
+		"highlight": "nova senha",
+		"lead": "Alguém, provavelmente você, pediu para redefinir a senha da sua conta.",
+		"action": "Escolher uma nova senha",
+		"note": "O link vale por 1 hora e só funciona uma vez. Se você não fez esse pedido, ignore esta mensagem: sua senha atual continua valendo."
+	},
+	"expiry_digest": {
+		"title": "Hoje cedo na sua {highlight}",
+		"highlight": "despensa",
+		"action": "Abrir minha despensa",
+		"note": "Aqui só aparecem os lotes que mudaram de situação desde o último resumo.",
+		"reason": "Você recebe este e-mail porque os alertas de validade estão ativados.",
+		"unsubscribe": "Cancelar inscrição",
+		"relative_day": "{daysLeft, plural, =0 {hoje} =1 {amanhã} one {em # dia} other {em # dias}}",
+		"relative_past_day": "{daysPast, plural, =1 {desde ontem} one {há # dia} other {há # dias}}"
+	}
+}

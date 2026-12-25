@@ -1,0 +1,28 @@
+{
+	"add_item": "Dodaj produkt",
+	"basket": {
+		"title": "Koszyk",
+		"store": "Rozpakuj zakupy"
+	},
+	"in_basket": "W koszyku",
+	"quantity_in": "Ilość ({unit})",
+	"stock_left": "Masz jeszcze {amount}.",
+	"listed": "Na liście",
+	"stocked": "W zapasach",
+	"remove_item": "Usuń z listy: {name}",
+	"store": {
+		"expiry_of": "Data ważności: {name}",
+		"to_date": "Podaj datę",
+		"discard": "Usuń z listy",
+		"count": "{count, plural, one {Rozpakuj # produkt} few {Rozpakuj # produkty} many {Rozpakuj # produktów} other {Rozpakuj # produktu}}"
+	},
+	"title": "Zakupy",
+	"all_in_basket": "Wszystko jest w koszyku",
+	"empty": "Nic do kupienia",
+	"left": "Zostało {amount}",
+	"added_to_list": "{name}: dodano do zakupów",
+	"already_listed": "{name}: już jest w zakupach",
+	"removed_from_list": "{name}: usunięto z zakupów",
+	"to_buy_count": "{count} do kupienia",
+	"add_count": "{count, plural, one {Dodaj # produkt} few {Dodaj # produkty} many {Dodaj # produktów} other {Dodaj # produktu}}"
+}

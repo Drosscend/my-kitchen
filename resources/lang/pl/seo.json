@@ -1,0 +1,30 @@
+{
+	"assistant": {
+		"title": "Konektor Claude i ChatGPT do lodówki i przepisów",
+		"description": "Połącz spiżarnię z Claude lub ChatGPT: dodaj zakupy ze zdjęcia, poproś o przepis z tego, co traci ważność, i pozwól asystentowi aktualizować zapasy."
+	},
+	"sharing": {
+		"title": "Wspólna lista zakupów i spiżarnia dla rodziny",
+		"description": "Darmowa aplikacja: wspólna lista zakupów, zapasy i przepisy dla rodziny, pary lub współlokatorów. Zaproś e-mailem albo linkiem."
+	},
+	"legal": {
+		"title": "Informacje prawne",
+		"description": "Wydawca, hosting, regulamin i dane osobowe w Mon Garde-Manger."
+	},
+	"recipes": {
+		"title": "Darmowa aplikacja do przepisów kulinarnych i gotowania",
+		"description": "Trzymaj przepisy w darmowej aplikacji: wyszukiwanie po składnikach, kroki z ilościami, minutniki i tryb gotowania na kilku ekranach."
+	},
+	"shopping": {
+		"title": "Lista zakupów: aplikacja połączona z twoją spiżarnią",
+		"description": "Darmowa aplikacja: produkty, które się skończyły, i składniki przepisu trafiają na listę zakupów według działów, a zakupy prosto do zapasów."
+	},
+	"home": {
+		"title": "Aplikacja do zapasów w spiżarni i przepisów, z Claude",
+		"description": "Darmowa aplikacja do pilnowania domowych zapasów żywności i dat ważności oraz przechowywania przepisów. Łączy się z Claude i ChatGPT."
+	},
+	"expiry": {
+		"title": "Aplikacja do pilnowania dat ważności w lodówce",
+		"description": "Zapisz datę ważności każdego produktu: najpilniejsze trafiają na górę, a rano przychodzi e-mail lub powiadomienie. Darmowa aplikacja."
+	}
+}

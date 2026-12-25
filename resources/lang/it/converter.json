@@ -1,0 +1,33 @@
+{
+	"title": "Convertitore",
+	"value": "Valore da convertire",
+	"from": "Unità di partenza",
+	"swap": "Inverti le unità",
+	"to": "Unità di arrivo",
+	"ingredient": "Ingrediente",
+	"enter_value": "Inserisci un valore",
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"cL": "cl",
+		"L": "L",
+		"cac": "cucch.ino",
+		"cas": "cucch.io"
+	},
+	"ingredients": {
+		"water": "Acqua",
+		"flour": "Farina",
+		"sugar": "Zucchero",
+		"icing_sugar": "Zucchero a velo",
+		"melted_butter": "Burro fuso",
+		"oil": "Olio",
+		"milk": "Latte",
+		"cream": "Panna",
+		"honey": "Miele",
+		"cocoa_powder": "Cacao in polvere",
+		"fine_salt": "Sale fino",
+		"raw_rice": "Riso (crudo)",
+		"rolled_oats": "Fiocchi d’avena"
+	}
+}

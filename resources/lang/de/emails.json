@@ -1,0 +1,102 @@
+{
+	"tagline": "Mon Garde-Manger · Vorrat, Einkaufsliste, Rezepte und Kochmodus",
+	"security_footer": "Sicherheits-E-Mail, verschickt bei jeder wichtigen Änderung an deinem Konto.",
+	"link_fallback": "Der Button funktioniert nicht? Kopier diesen Link in deinen Browser:",
+	"not_you": "Das warst nicht du?",
+	"fact": "{label}: {value}",
+	"link": "{label}:",
+	"date": "Am",
+	"account": "Konto",
+	"open_account": "Meine Kontoseite öffnen",
+	"connected_application": {
+		"subject": "Neue App verbunden: {client}",
+		"preheader": "Sie kann deinen Vorrat, deine Einkaufsliste und deine Rezepte lesen und ändern.",
+		"title": "{client} hat Zugriff auf deinen Vorrat",
+		"lead": "Du hast gerade einer App erlaubt, dein Konto zu nutzen.",
+		"application": "App",
+		"authorized_on": "Erlaubt am",
+		"access": "Zugriff",
+		"access_detail": "Vorrat, Einkaufsliste und Rezepte lesen und ändern",
+		"advice": "Entzieh den Zugriff auf deiner Kontoseite und ändere dann dein Passwort.",
+		"action": "Verbundene Apps verwalten"
+	},
+	"departure": {
+		"subject": "Ein Konto wurde gerade gelöscht",
+		"reason": "Grund",
+		"opened": "Konto erstellt"
+	},
+	"email_change": {
+		"subject": "Bestätige deine neue E-Mail-Adresse",
+		"preheader": "Nach der Bestätigung ersetzt sie die bisherige.",
+		"title": "Bestätige deine {highlight}",
+		"highlight": "neue Adresse",
+		"lead": "Du möchtest {newEmail} für dein Konto verwenden. Sobald du die Adresse bestätigst, ersetzt sie {currentEmail}.",
+		"action": "Diese Adresse bestätigen",
+		"note": "Der Link ist 24 Stunden gültig. Wenn die Anfrage nicht von dir kommt, ignorier diese Nachricht: Deine aktuelle Adresse bleibt unverändert."
+	},
+	"email_changed": {
+		"subject": "Die Adresse deines Kontos wurde geändert",
+		"preheader": "Sie lautet jetzt {newEmail}.",
+		"title": "Deine {highlight} wurde geändert",
+		"highlight": "E-Mail-Adresse",
+		"lead": "Diese E-Mail geht an deine alte Adresse, falls die Änderung nicht von dir kommt.",
+		"previous": "Alt",
+		"new": "Neu",
+		"advice": "Antworte auf diese E-Mail, dann sperren wir das Konto."
+	},
+	"email_verification": {
+		"subject": "Bestätige deine E-Mail-Adresse",
+		"preheader": "Ein Klick, und dein Vorrat ist startklar.",
+		"title": "{highlight}, {name}",
+		"highlight": "Willkommen",
+		"lead": "Bevor du deinen Vorrat füllst, fehlt nur noch ein Schritt: Bestätige, dass diese Adresse dir gehört.",
+		"action": "Meine Adresse bestätigen",
+		"note": "Der Link ist 24 Stunden gültig. Wenn du kein Konto erstellt hast, ignorier diese Nachricht.",
+		"signature": "Bis bald in der Küche"
+	},
+	"google_linked": {
+		"subject": "Ein Google-Konto ist mit deinem Konto verknüpft",
+		"consequence": "Damit ist jetzt die Anmeldung bei Mon Garde-Manger möglich.",
+		"advice": "Trenn es auf deiner Kontoseite und ändere dann dein Passwort."
+	},
+	"google_unlinked": {
+		"subject": "Dein Google-Konto ist getrennt",
+		"consequence": "Du meldest dich jetzt mit deiner Adresse und deinem Passwort an.",
+		"advice": "Ändere sofort dein Passwort auf deiner Kontoseite."
+	},
+	"household_invitation": {
+		"subject": "{inviter} lädt dich zu „{household}“ ein",
+		"preheader": "Teilt euch Vorrat, Einkaufsliste und Rezepte.",
+		"title": "{inviter} lädt dich zu „{household}“ ein",
+		"lead": "Tritt diesem Haushalt auf Mon Garde-Manger bei und teile Vorrat, Einkaufsliste und Rezepte. Deinen eigenen Haushalt behältst du, und nichts daraus wird vermischt.",
+		"action": "Einladung ansehen",
+		"note": "Die Einladung ist 7 Tage gültig. Wenn du noch kein Konto hast, kannst du über den Link eins erstellen. Wenn dir {inviter} nichts sagt, ignorier diese Nachricht."
+	},
+	"password_changed": {
+		"subject": "Dein Passwort wurde geändert",
+		"preheader": "Wenn du das nicht warst, setz es sofort zurück.",
+		"title": "Dein {highlight} wurde geändert",
+		"highlight": "Passwort",
+		"advice": "Setz dein Passwort sofort zurück: Der Link kommt an diese Adresse.",
+		"action": "Mein Passwort zurücksetzen"
+	},
+	"password_reset": {
+		"subject": "Setz dein Passwort zurück",
+		"preheader": "Der Link ist 1 Stunde gültig.",
+		"title": "Ein {highlight}?",
+		"highlight": "neues Passwort",
+		"lead": "Jemand, vermutlich du, möchte das Passwort deines Kontos zurücksetzen.",
+		"action": "Neues Passwort wählen",
+		"note": "Der Link ist 1 Stunde gültig und funktioniert nur einmal. Wenn die Anfrage nicht von dir kommt, ignorier diese Nachricht: Dein aktuelles Passwort gilt weiter."
+	},
+	"expiry_digest": {
+		"title": "Heute Morgen in deinem {highlight}",
+		"highlight": "Vorrat",
+		"action": "Meinen Vorrat öffnen",
+		"note": "Hier stehen nur Packungen, deren Status sich seit der letzten Übersicht geändert hat.",
+		"reason": "Du bekommst diese E-Mail, weil die Ablaufwarnungen eingeschaltet sind.",
+		"unsubscribe": "Abbestellen",
+		"relative_day": "{daysLeft, plural, =0 {heute} =1 {morgen} one {in # Tag} other {in # Tagen}}",
+		"relative_past_day": "{daysPast, plural, =1 {seit gestern} one {seit # Tag} other {seit # Tagen}}"
+	}
+}

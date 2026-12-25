@@ -1,0 +1,45 @@
+{
+	"categories": {
+		"vegetables": "Gemüse",
+		"fruits": "Obst",
+		"meat": "Fleisch und Wurst",
+		"fish": "Fisch",
+		"dairy": "Milchprodukte und Eier",
+		"bakery": "Backwaren",
+		"meals": "Fertiggerichte",
+		"starches": "Nudeln, Reis, Getreide",
+		"canned": "Konserven",
+		"condiments": "Soßen, Öl und Essig",
+		"spices": "Kräuter und Gewürze",
+		"sweets": "Süßes und Snacks",
+		"drinks": "Getränke",
+		"other": "Sonstiges"
+	},
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"L": "l",
+		"unit": "{count, plural, one {Einheit} other {Einheiten}}",
+		"piece": "{count, plural, one {Stück} other {Stück}}",
+		"packet": "{count, plural, one {Päckchen} other {Päckchen}}",
+		"box": "{count, plural, one {Dose} other {Dosen}}"
+	},
+	"states": {
+		"fresh": "Frisch",
+		"frozen": "Tiefgekühlt",
+		"dry": "Lange haltbar"
+	},
+	"expiry_kinds": {
+		"use_by": "Verbrauchsdatum",
+		"best_before": "MHD"
+	},
+	"aisles": {
+		"produce": "Obst und Gemüse",
+		"chilled": "Kühlregal",
+		"grocery": "Haltbares",
+		"frozen": "Tiefkühlregal",
+		"other": "Sonstiges"
+	},
+	"perishable": "verderblich"
+}

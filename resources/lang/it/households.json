@@ -1,0 +1,65 @@
+{
+	"warnings": {
+		"title": "Preavviso prima della data",
+		"caption": "Giorni prima della data, per categoria",
+		"perishable": "Va a male presto",
+		"shelf_stable": "Si conserva",
+		"perishable_of": "{category}, va a male presto, giorni prima della data",
+		"shelf_stable_of": "{category}, si conserva, giorni prima della data",
+		"invalid": "Il preavviso è un numero intero di giorni, tra 0 e 365.",
+		"reset": "Ripristina",
+		"customized": "{count, plural, one {Personalizzato per # categoria} other {Personalizzato per # categorie}}",
+		"default": "{count, plural, one {Predefinito per # categoria} other {Predefinito per le # categorie}}"
+	},
+	"members": {
+		"you": "(tu)",
+		"manages": "Gestisce la casa",
+		"remove_title": "Rimuovere {name} dalla casa?",
+		"remove_description": "{name} non avrà più accesso alla dispensa, alla lista della spesa e alle ricette di {household}. Quello che {name} ha aggiunto resta alla casa.",
+		"remove": "Rimuovi {name}",
+		"invited_until": "Scadenza dell’invito: {day}",
+		"pending": "In attesa",
+		"title": "Membri",
+		"cancel_invitation": "Annulla l’invito a {email}",
+		"cancel_link": "Annulla l’invito con link",
+		"count": "{count, plural, one {# membro} other {# membri}}"
+	},
+	"invite": {
+		"link": "Link di invito",
+		"copy_now": "Copia ora questo link: non verrà più mostrato.",
+		"copy_link": "Copia il link",
+		"share_title": "Entra nella mia casa su Mon Garde-Manger",
+		"share": "Condividi",
+		"link_open": "Chiunque lo apra entro 7 giorni può entrare nella casa.",
+		"action": "Invita qualcuno",
+		"title": "Invita in {household}",
+		"send": "Invia l’invito",
+		"create_link": "Crea un link da condividere",
+		"link_description": "Il link apre {household} a chiunque lo riceva, per 7 giorni."
+	},
+	"menu": {
+		"manage": "Gestisci {household}",
+		"current": "Casa: {household}",
+		"current_invited": "Casa: {household}, invito ricevuto",
+		"invitations": "{count, plural, one {Invito} other {Inviti}}"
+	},
+	"leave": {
+		"action": "Lascia la casa",
+		"last_member": "Non ci sono altri membri: la casa verrà eliminata.",
+		"consequence": "Non avrai più accesso alla dispensa, alla lista della spesa e alle ricette di questa casa.",
+		"title": "Lasciare {household}?",
+		"last_member_confirm": "Non ci sono altri membri: la casa viene eliminata con la sua dispensa, la sua lista della spesa e le sue ricette.",
+		"confirm": "Non avrai più accesso alla dispensa, alla lista della spesa e alle ricette di questa casa. Quello che hai aggiunto resta qui. Per tornare servirà un nuovo invito."
+	},
+	"rename": "Rinomina la casa",
+	"name": "Nome della casa",
+	"alerts_switch": "Avvisi di questa casa",
+	"nobody": {
+		"title": "Nessuno gestisce più questa casa",
+		"text": "Chi l’ha creata ha eliminato il proprio account: nessuno può invitare né cambiare il preavviso."
+	},
+	"alerts": "Avvisi",
+	"for_me": "Per me",
+	"mail_and_devices": "Email e dispositivi",
+	"in_account": "In Account"
+}

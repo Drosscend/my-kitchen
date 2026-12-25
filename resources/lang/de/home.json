@@ -1,0 +1,58 @@
+{
+	"title": "Dein Vorrat und deine Rezepte in einer App.",
+	"lead": "Mon Garde-Manger ist eine kostenlose App, die deine Küchenvorräte mit Ablaufdatum im Blick behält und deine Rezepte sammelt. Du teilst sie mit den Menschen in deinem Haushalt. Verbunden mit Claude oder ChatGPT aktualisiert sie sich mit einem Foto deines Einkaufs und schlägt dir Rezepte mit dem vor, was noch da ist.",
+	"free": "Kostenlos",
+	"no_ads": "Ohne Werbung",
+	"europe": "In Europa gehostet",
+	"shared": "Mit der Familie geteilt",
+	"expiry": {
+		"title": "Was zuerst abläuft, steht ganz oben.",
+		"text": "Du trägst jede Zutat mit Menge und Datum ein. Hast du mehrere Packungen davon, behält jede ihr eigenes. Was bald abläuft, rückt im Vorrat nach oben.",
+		"use_by": "<strong>Ein überschrittenes Verbrauchsdatum löst eine Warnung aus.</strong> Beim MHD rät dir die App nur, kurz zu prüfen.",
+		"freeze": "<strong>Einfrieren hält das Datum an.</strong> Sobald du die Packung herausnimmst, zählt sie wieder für die Warnungen.",
+		"oldest": "<strong>Die ältesten Packungen gehen zuerst weg.</strong> Nimmst du 200 g heraus, leert sich der Vorrat in der Reihenfolge der Daten.",
+		"finished": "<strong>Was aufgebraucht ist</strong>, landet auf deiner <shopping>Einkaufsliste</shopping>.",
+		"more": "Mehr über die Ablaufdaten"
+	},
+	"recipes": {
+		"title": "Rezepte, denen du beim Kochen leicht folgst.",
+		"text": "Jeder Schritt zeigt die Zutaten, die er braucht, samt Menge: Du musst nicht mehr mit Mehl an den Händen zur Liste hochscrollen. Timer startest du direkt im Schritt.",
+		"assistant": "<strong>Dein Assistent schreibt das Rezept für dich</strong>, aus einer Idee, einem Link oder dem Foto eines Kochbuchs, und speichert es in deiner Sammlung.",
+		"copy": "<strong>„Rezept kopieren“</strong> macht daraus einen Text zum Verschicken.",
+		"more": "Mehr über die Rezepte-App"
+	},
+	"cooking": {
+		"title": "Zusammen kochen, auf allen Bildschirmen.",
+		"text": "Der Kochmodus zeigt das Rezept im Vollbild, einen Schritt nach dem anderen. Wer mitkocht, scannt mit dem Handy einen QR-Code, ganz ohne Konto. Wechselt jemand den Schritt oder startet einen Timer, ziehen alle Bildschirme mit."
+	},
+	"household": {
+		"title": "Ein Vorrat für den ganzen Haushalt.",
+		"text": "Lade die Menschen ein, mit denen du zusammenlebst. Ihr teilt euch Vorrat, Einkaufsliste und Rezepte, jeder mit eigenem Konto.",
+		"shopping": "<strong>Die Einkaufsliste</strong> sammelt, was alle hinzugefügt haben.",
+		"alert": "<strong>Die Warnung am Morgen</strong> sagt allen Mitgliedern, was bald abläuft.",
+		"own": "<strong>Du hast deinen eigenen Haushalt</strong> und kannst weiteren beitreten, zum Beispiel dem deiner Eltern.",
+		"more": "Mehr über das Teilen in der Familie"
+	},
+	"assistant": {
+		"title": "Dein KI-Assistent führt den Vorrat mit dir.",
+		"text": "Verbinde Mon Garde-Manger mit Claude oder ChatGPT. Der Assistent liest deinen Vorrat und deine Rezepte und aktualisiert sie, wenn du ihn darum bittest. Er nimmt sogar aus dem Vorrat, was du gerade verbraucht hast.",
+		"groceries": "<strong>Nach dem Einkauf</strong> schickst du ihm ein Foto: Er trägt die Produkte in deinen Vorrat ein.",
+		"dinner": "<strong>Fürs Abendessen</strong> schlägt er ein Rezept mit dem vor, was bald abläuft, und speichert es, wenn es dir gefällt.",
+		"before": "<strong>Vor dem Einkauf</strong> stellt er deine Liste zusammen: was knapp wird und was dir für deine Rezepte fehlt.",
+		"revoke": "Du erlaubst es ihm einmal und entziehst ihm den Zugriff über dein Konto, wann du willst.",
+		"more": "Mehr über den KI-Assistenten"
+	},
+	"promises": {
+		"title": "Was sich nicht ändern wird.",
+		"price": "Preis",
+		"price_value": "Kostenlos, Teilen inklusive",
+		"ads": "Werbung und Tracking",
+		"ads_value": "Gibt es nicht",
+		"hosting": "Hosting",
+		"hosting_value": "Deutschland, Europäische Union",
+		"data": "Deine Daten",
+		"data_value": "Jederzeit über dein Konto löschbar",
+		"guests": "Gäste beim Kochen",
+		"guests_value": "Ohne Konto"
+	}
+}

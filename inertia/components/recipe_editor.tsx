@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { EditorGuide } from '~/components/editor_guide';
 import { IngredientEditor } from '~/components/ingredient_editor';
 import { NotesEditor } from '~/components/notes_editor';
+import { RichText } from '~/components/rich_text';
 import { RecipeIngredientsContext, StepEditor } from '~/components/step_editor';
 import { Button } from '~/components/ui/button';
 import { draftFrom, forgetIngredient, move, newStep, toPayload, type RecipeDraft } from '~/lib/recipe_document';
@@ -230,7 +231,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 					>
 						{Object.entries(refusals).map(([part, message]) => (
 							<li key={part} className="wrap-anywhere">
-								<strong>{part}</strong> : {message}
+								<RichText id="recipe_editor.refused" values={{ part, message }} />
 							</li>
 						))}
 					</ul>

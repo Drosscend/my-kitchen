@@ -5,7 +5,7 @@
 	"fills": {
 		"title": "A list that fills up before you shop.",
 		"text": "Part of the list comes from your stock and your recipes. You complete it by typing a few letters: for an everyday product, the quantity and the aisle are already filled in.",
-		"ran_out_alt": "Inventory on a phone: the basmati rice is at zero and a message says it has been added to the shopping list, with a “Cancel” button.",
+		"ran_out_alt": "Inventory on a phone: the basmati rice is at zero and a message says it has been added to the shopping list, with a “Undo” button.",
 		"ran_out_title": "What you have just finished",
 		"ran_out": "The rice drops to zero in the inventory: it joins the list, with the quantity you last bought. If you do not plan to buy more, you cancel.",
 		"threshold": "For what must never run out, set a low stock threshold. The product is added as soon as you fall below it.",

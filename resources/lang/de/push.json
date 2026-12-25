@@ -1,0 +1,45 @@
+{
+	"expiry": {
+		"headline": "{others, plural, =0 {{name} im Blick behalten} one {{name} und # weiteres Produkt im Blick behalten} other {{name} und # weitere Produkte im Blick behalten}}",
+		"status": {
+			"expired": "Abgelaufen",
+			"soon": "Bald",
+			"check": "Prüfen"
+		},
+		"count": {
+			"expired": "{count} abgelaufen",
+			"soon": "{count} bald",
+			"check": "{count} zu prüfen"
+		}
+	},
+	"cooking": {
+		"other_device": "Rezept auf einem anderen Gerät gestartet. Tippe, um hier mitzukochen.",
+		"other_member": "{name} hat dieses Rezept gerade gestartet. Tippe, um mitzukochen."
+	},
+	"test": {
+		"title": "Mitteilungen eingeschaltet",
+		"body": "Dieses Gerät erhält jetzt die Warnungen von Mon Garde-Manger."
+	},
+	"security": {
+		"password_changed": {
+			"title": "Dein Passwort wurde geändert",
+			"body": "Wenn du das nicht warst, setz es sofort zurück."
+		},
+		"email_changed": {
+			"title": "Die Adresse deines Kontos wurde geändert",
+			"body": "Neue Adresse: {email}"
+		},
+		"google_linked": {
+			"title": "Ein Google-Konto ist mit deinem Konto verknüpft",
+			"body": "Wenn du das nicht warst, trenn es und ändere dann dein Passwort."
+		},
+		"google_unlinked": {
+			"title": "Dein Google-Konto ist getrennt",
+			"body": "Wenn du das nicht warst, ändere sofort dein Passwort."
+		},
+		"application_connected": {
+			"title": "Neue App verbunden: {client}",
+			"body": "Wenn du das nicht warst, entzieh ihr den Zugriff über dein Konto."
+		}
+	}
+}

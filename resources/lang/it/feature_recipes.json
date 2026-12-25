@@ -1,0 +1,27 @@
+{
+	"title": "Un’app per raccogliere le tue ricette e cucinarle.",
+	"lead": "Mon Garde-Manger tiene le ricette nello stesso posto dell’inventario. Ogni passaggio mostra gli ingredienti che usa, i timer partono dalla ricetta e chi è con te la segue sul proprio telefono mentre cucini.",
+	"library": {
+		"title": "Tutte le tue ricette, a portata di ricerca.",
+		"text": "Il ricettario presenta le tue ricette in schede. Le ritrovi per nome o per ingrediente, e le ordini per data, dalla A alla Z o dalle più veloci alle più lunghe.",
+		"search": "<strong>Una ricerca per ingrediente</strong> trova tutte le ricette che usano la zucchina che ti è rimasta.",
+		"notes": "<strong>Le note</strong> conservano le tue modifiche per la prossima volta.",
+		"copy": "<strong>“Copia la ricetta”</strong> la trasforma in testo da mandare a chi vuoi.",
+		"shared": "<strong>Un ricettario comune</strong>: con la <sharing>condivisione in famiglia</sharing>, ognuno aggiunge e corregge ricette."
+	},
+	"steps": {
+		"title": "Le quantità in ogni passaggio.",
+		"text": "Quando scrivi un passaggio, ci inserisci gli ingredienti che usa. Quando cucini, leggi “200 g farina” nel passaggio invece di risalire alla lista con le mani piene di impasto.",
+		"timer": "<strong>Un timer per passaggio</strong>, che parte con un tocco.",
+		"converter": "<strong>Un convertitore</strong> passa dai grammi ai millilitri o ai cucchiai, tenendo conto della densità della farina, dello zucchero o del burro fuso."
+	},
+	"cooking": {
+		"title": "Una modalità cucina da seguire insieme.",
+		"text": "La modalità cucina mostra la ricetta a schermo intero, un passaggio alla volta. Gli altri partecipano scansionando un codice QR o inserendo un codice a sei cifre, senza creare un account. Quando qualcuno cambia passaggio o avvia un timer, tutti gli schermi seguono."
+	},
+	"assistant": {
+		"title": "L’assistente scrive la ricetta per te.",
+		"text": "Collegato a Claude o a ChatGPT, Mon Garde-Manger riceve le ricette che l’assistente scrive partendo da un’idea, da un link o dalla foto di un libro. Può anche proporti un piatto con <expiry>quello che sta per scadere</expiry> nella tua dispensa."
+	},
+	"start": "Comincia dalla tua ricetta preferita."
+}

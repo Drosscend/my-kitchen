@@ -1,0 +1,45 @@
+{
+	"expiry": {
+		"headline": "{others, plural, =0 {Miej na oku: {name}} one {Miej na oku: {name} i # inny produkt} few {Miej na oku: {name} i # inne produkty} many {Miej na oku: {name} i # innych produktów} other {Miej na oku: {name} i # innego produktu}}",
+		"status": {
+			"expired": "Po terminie",
+			"soon": "Wkrótce",
+			"check": "Do sprawdzenia"
+		},
+		"count": {
+			"expired": "{count} po terminie",
+			"soon": "{count} wkrótce",
+			"check": "{count} do sprawdzenia"
+		}
+	},
+	"cooking": {
+		"other_device": "Gotowanie zaczęte na innym urządzeniu. Dotknij, aby śledzić je tutaj.",
+		"other_member": "{name} zaczyna gotować ten przepis. Dotknij, aby śledzić."
+	},
+	"test": {
+		"title": "Powiadomienia włączone",
+		"body": "To urządzenie będzie dostawać alerty z Mon Garde-Manger."
+	},
+	"security": {
+		"password_changed": {
+			"title": "Twoje hasło zostało zmienione",
+			"body": "Jeśli to nie ty, od razu je zresetuj."
+		},
+		"email_changed": {
+			"title": "Adres twojego konta się zmienił",
+			"body": "Nowy adres: {email}"
+		},
+		"google_linked": {
+			"title": "Konto Google połączone z twoim kontem",
+			"body": "Jeśli to nie ty, odłącz je, a potem zmień hasło."
+		},
+		"google_unlinked": {
+			"title": "Twoje konto Google zostało odłączone",
+			"body": "Jeśli to nie ty, od razu zmień hasło."
+		},
+		"application_connected": {
+			"title": "Połączono nową aplikację: {client}",
+			"body": "Jeśli to nie ty, cofnij jej dostęp na swoim koncie."
+		}
+	}
+}

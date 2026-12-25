@@ -1,0 +1,14 @@
+{
+	"expired": {
+		"title": "Convite expirado",
+		"text": "Este link de convite não vale mais: ele expirou ou foi cancelado. Peça um novo link a quem convidou você."
+	},
+	"join_household": "Entrar em {household}",
+	"valid_until": "Convite válido até {day}",
+	"text": "{inviter} convidou você para compartilhar a despensa, a lista de compras e as receitas desta casa. Você continua com a sua própria casa: nada do que está nela se mistura.",
+	"verify": "Primeiro confirme seu e-mail pelo link que recebeu ao criar a conta, depois volte aqui.",
+	"verify_action": "Confirmar meu e-mail",
+	"already_member": "Você já faz parte desta casa.",
+	"open": "Abrir a casa",
+	"join": "Entrar na casa"
+}

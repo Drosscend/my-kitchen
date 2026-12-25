@@ -1,0 +1,30 @@
+{
+	"assistant": {
+		"title": "Conector de Claude y ChatGPT para tu nevera y tus recetas",
+		"description": "Conecta tu despensa a Claude o a ChatGPT: añade la compra con una foto, pide recetas con lo que va a caducar y deja que el asistente actualice el stock."
+	},
+	"sharing": {
+		"title": "Lista de la compra y despensa compartidas en familia",
+		"description": "App gratis para compartir la lista de la compra, la despensa y las recetas en familia, en pareja o en un piso compartido. Invita por correo o por enlace."
+	},
+	"legal": {
+		"title": "Aviso legal",
+		"description": "Titular, alojamiento, condiciones de uso y política de privacidad de Mon Garde-Manger."
+	},
+	"recipes": {
+		"title": "App gratis para guardar recetas de cocina y prepararlas",
+		"description": "Guarda tus recetas en una app gratis: búsqueda por ingrediente, pasos con sus cantidades, temporizadores y modo cocina en varias pantallas."
+	},
+	"shopping": {
+		"title": "App de lista de la compra conectada a tu despensa",
+		"description": "App gratis: lo que se termina y los ingredientes de una receta van a tu lista de la compra, ordenada por secciones, y tu compra pasa al inventario."
+	},
+	"home": {
+		"title": "App de inventario de despensa y recetas, con Claude",
+		"description": "App gratis para llevar el inventario de tu despensa con las fechas de caducidad y guardar tus recetas. Se conecta a Claude o a ChatGPT."
+	},
+	"expiry": {
+		"title": "App para controlar la caducidad de los alimentos en casa",
+		"description": "Apunta la fecha de caducidad de cada alimento: lo que antes caduca aparece arriba, y un correo o una notificación te avisa por la mañana. App gratis."
+	}
+}

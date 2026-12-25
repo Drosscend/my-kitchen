@@ -1,0 +1,63 @@
+{
+	"title": "Ratatouille uit de oven",
+	"description": "Zonnige groenten, langzaam gegaard in de oven.",
+	"ingredients": {
+		"aubergine": "Aubergine",
+		"courgettes": "Courgettes",
+		"peppers": "Rode paprika’s",
+		"tomatoes": "Tomaten",
+		"onion": "Uien",
+		"garlic": "Knoflook",
+		"oil": "Olijfolie",
+		"herbs": "Provençaalse kruiden",
+		"basil": "Basilicum"
+	},
+	"units": {
+		"garlic": "teentjes",
+		"oil": "el",
+		"herbs": "tl",
+		"basil": "blaadjes"
+	},
+	"steps": {
+		"oven": {
+			"title": "Oven",
+			"content": "Verwarm de oven voor op 200 °C, hetelucht."
+		},
+		"aubergine": {
+			"title": "Aubergine",
+			"content": "Snijd {aubergine} in blokjes van 2 cm, bestrooi ze met zout en laat ze uitlekken in een vergiet."
+		},
+		"vegetables": {
+			"title": "Groenten",
+			"content": "Snijd {courgettes} en {peppers} in even grote blokjes."
+		},
+		"tomatoes": {
+			"title": "Tomaten",
+			"content": "Kruis {tomatoes} in, dompel ze 30 seconden in kokend water, ontvel ze en hak ze in stukken."
+		},
+		"aromatics": {
+			"title": "Smaakmakers",
+			"content": "Snipper {onion} en hak {garlic} fijn."
+		},
+		"fry": {
+			"title": "In de pan",
+			"content": "Fruit de ui en de knoflook in een scheutje olie op middelhoog vuur, tot ze glazig zijn."
+		},
+		"dish": {
+			"title": "In de ovenschaal",
+			"content": "Spoel de aubergine af, dep droog en doe alle groenten in een ovenschaal. Besprenkel met {oil} en bestrooi met {herbs}."
+		},
+		"bake": {
+			"title": "In de oven",
+			"content": "Zet de schaal in de oven en schep halverwege om."
+		},
+		"rest": {
+			"title": "Rusten",
+			"content": "Laat buiten de oven rusten: het vocht dikt nog in."
+		},
+		"serve": {
+			"title": "Serveren",
+			"content": "Bestrooi met {basil}, fijngesneden, en serveer warm, of de volgende dag koud."
+		}
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"shared": {
+		"messages": {
+			"required": "To pole jest wymagane",
+			"string": "To pole musi być tekstem",
+			"number": "To pole musi być liczbą",
+			"email": "Adres e-mail jest nieprawidłowy",
+			"minLength": "Minimalna liczba znaków w tym polu: {min}",
+			"maxLength": "Maksymalna liczba znaków w tym polu: {max}",
+			"min": "Najmniejsza dozwolona wartość: {min}",
+			"max": "Największa dozwolona wartość: {max}",
+			"positive": "To pole musi być liczbą dodatnią",
+			"withoutDecimals": "To pole musi być liczbą całkowitą",
+			"passwordConfirmation": {
+				"confirmed": "Hasła nie są takie same"
+			}
+		}
+	}
+}

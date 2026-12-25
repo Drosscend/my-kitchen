@@ -1,0 +1,18 @@
+{
+	"choose_date": "Elegir una fecha",
+	"no_date": "Sin fecha",
+	"exact_date": "Fecha exacta",
+	"label": "Caducidad",
+	"missing": "Elige una fecha, o «Sin fecha»",
+	"durations": {
+		"days": "{count, plural, one {# día} other {# días}}",
+		"weeks": "{count, plural, one {# semana} other {# semanas}}",
+		"months": "{count, plural, one {# mes} other {# meses}}",
+		"years": "{count, plural, one {# año} other {# años}}"
+	},
+	"today": "Hoy",
+	"tomorrow": "Mañana",
+	"in_days": "En {count} días",
+	"expired": "Caducado",
+	"check": "Por revisar"
+}

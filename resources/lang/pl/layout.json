@@ -1,0 +1,18 @@
+{
+	"navigation": "Nawigacja",
+	"legal": "Informacje prawne",
+	"terms": "Regulamin",
+	"privacy": "Dane osobowe",
+	"recipes": "Aplikacja z przepisami",
+	"expiry": "Daty ważności",
+	"shopping": "Lista zakupów",
+	"sharing": "Wspólnie z rodziną",
+	"assistant": "Asystent AI",
+	"sections": {
+		"inventory": "Zapasy",
+		"shopping": "Zakupy",
+		"recipes": "Przepisy",
+		"account": "Konto"
+	},
+	"language": "Język"
+}

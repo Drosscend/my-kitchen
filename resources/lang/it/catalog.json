@@ -1,0 +1,45 @@
+{
+	"categories": {
+		"vegetables": "Verdura",
+		"fruits": "Frutta",
+		"meat": "Carne e salumi",
+		"fish": "Pesce",
+		"dairy": "Latticini e uova",
+		"bakery": "Panetteria",
+		"meals": "Piatti pronti",
+		"starches": "Pasta, riso e cereali",
+		"canned": "Conserve",
+		"condiments": "Salse e condimenti",
+		"spices": "Erbe e spezie",
+		"sweets": "Dolci e snack",
+		"drinks": "Bevande",
+		"other": "Altro"
+	},
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"L": "L",
+		"unit": "{count, plural, one {unità} other {unità}}",
+		"piece": "{count, plural, one {pezzo} other {pezzi}}",
+		"packet": "{count, plural, one {pacchetto} other {pacchetti}}",
+		"box": "{count, plural, one {scatola} other {scatole}}"
+	},
+	"states": {
+		"fresh": "Fresco",
+		"frozen": "Congelato",
+		"dry": "Lunga conservazione"
+	},
+	"expiry_kinds": {
+		"use_by": "Scadenza",
+		"best_before": "TMC"
+	},
+	"aisles": {
+		"produce": "Frutta e verdura",
+		"chilled": "Banco frigo",
+		"grocery": "Alimentari",
+		"frozen": "Surgelati",
+		"other": "Altro"
+	},
+	"perishable": "deperibile"
+}

@@ -1,0 +1,20 @@
+{
+	"list_ingredients": "Voorraadkast bekijken",
+	"add_ingredient": "Ingrediënt toevoegen",
+	"update_ingredient": "Ingrediënt wijzigen",
+	"add_ingredient_batch": "Verpakking toevoegen",
+	"update_ingredient_batch": "Verpakking wijzigen",
+	"consume_ingredients": "Ingrediënten verbruiken",
+	"remove_ingredient": "Ingrediënt verwijderen",
+	"list_recipes": "Recepten bekijken",
+	"get_recipe": "Recept lezen",
+	"add_recipe": "Recept toevoegen",
+	"update_recipe": "Recept vervangen",
+	"delete_recipe": "Recept verwijderen",
+	"list_shopping_items": "Boodschappenlijst bekijken",
+	"add_shopping_items": "Op de lijst zetten",
+	"update_shopping_item": "Artikel op de lijst wijzigen",
+	"remove_shopping_items": "Van de lijst halen",
+	"store_purchases": "Boodschappen opruimen",
+	"list_households": "Huishoudens bekijken"
+}

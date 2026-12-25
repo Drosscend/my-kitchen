@@ -1,0 +1,15 @@
+{
+	"authorize": {
+		"page_title": "Autorizza un assistente",
+		"title": "Autorizzare {client}?",
+		"text": "<strong>{client}</strong> potrà leggere e modificare la dispensa, la lista della spesa e le ricette di tutte le tue case finché non revochi l’accesso dal tuo account.",
+		"redirect": "Tornerai su <strong>{host}</strong>.",
+		"local": "Questa applicazione gira sul tuo computer. Autorizzala solo se hai appena avviato tu il collegamento.",
+		"deny": "Rifiuta",
+		"approve": "Autorizza"
+	},
+	"error": {
+		"title": "Collegamento non riuscito",
+		"text": "Non è stato possibile collegare l’assistente a Mon Garde-Manger. Riavvia il collegamento dall’assistente."
+	}
+}

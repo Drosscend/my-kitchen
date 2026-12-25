@@ -1,0 +1,33 @@
+{
+	"title": "Conversor",
+	"value": "Valor a converter",
+	"from": "Converter de",
+	"swap": "Inverter as unidades",
+	"to": "Converter para",
+	"ingredient": "Ingrediente",
+	"enter_value": "Digite um valor",
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"cL": "cl",
+		"L": "L",
+		"cac": "c. chá",
+		"cas": "c. sopa"
+	},
+	"ingredients": {
+		"water": "Água",
+		"flour": "Farinha",
+		"sugar": "Açúcar",
+		"icing_sugar": "Açúcar de confeiteiro",
+		"melted_butter": "Manteiga derretida",
+		"oil": "Óleo",
+		"milk": "Leite",
+		"cream": "Creme de leite",
+		"honey": "Mel",
+		"cocoa_powder": "Cacau em pó",
+		"fine_salt": "Sal refinado",
+		"raw_rice": "Arroz (cru)",
+		"rolled_oats": "Aveia em flocos"
+	}
+}

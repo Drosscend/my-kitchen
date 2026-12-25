@@ -1,0 +1,65 @@
+{
+	"warnings": {
+		"title": "Vorlauf der Warnungen",
+		"caption": "Tage vor dem Datum, nach Kategorie",
+		"perishable": "Verdirbt schnell",
+		"shelf_stable": "Lange haltbar",
+		"perishable_of": "{category}, verdirbt schnell, Tage vor dem Datum",
+		"shelf_stable_of": "{category}, lange haltbar, Tage vor dem Datum",
+		"invalid": "Der Vorlauf ist eine ganze Zahl von Tagen, zwischen 0 und 365.",
+		"reset": "Auf Standard zurücksetzen",
+		"customized": "{count, plural, one {Angepasst für # Kategorie} other {Angepasst für # Kategorien}}",
+		"default": "{count, plural, one {Standard für # Kategorie} other {Standard für alle # Kategorien}}"
+	},
+	"members": {
+		"you": "(du)",
+		"manages": "Verwaltet den Haushalt",
+		"remove_title": "{name} aus dem Haushalt entfernen?",
+		"remove_description": "{name} hat dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte von „{household}“. Was {name} hinzugefügt hat, bleibt im Haushalt.",
+		"remove": "{name} entfernen",
+		"invited_until": "Eingeladen bis {day}",
+		"pending": "Ausstehend",
+		"title": "Mitglieder",
+		"cancel_invitation": "Einladung an {email} zurückziehen",
+		"cancel_link": "Einladungslink zurückziehen",
+		"count": "{count, plural, one {# Mitglied} other {# Mitglieder}}"
+	},
+	"invite": {
+		"link": "Einladungslink",
+		"copy_now": "Kopier diesen Link jetzt: Er wird nicht noch einmal angezeigt.",
+		"copy_link": "Link kopieren",
+		"share_title": "Komm in meinen Haushalt auf Mon Garde-Manger",
+		"share": "Teilen",
+		"link_open": "Wer ihn innerhalb von 7 Tagen öffnet, kann dem Haushalt beitreten.",
+		"action": "Jemanden einladen",
+		"title": "Einladen: {household}",
+		"send": "Einladung senden",
+		"create_link": "Link zum Teilen erstellen",
+		"link_description": "Wer den Link bekommt, kann 7 Tage lang beitreten: {household}."
+	},
+	"menu": {
+		"manage": "{household} verwalten",
+		"current": "Haushalt: {household}",
+		"current_invited": "Haushalt: {household}, Einladung erhalten",
+		"invitations": "{count, plural, one {Einladung} other {Einladungen}}"
+	},
+	"leave": {
+		"action": "Haushalt verlassen",
+		"last_member": "Du bist das letzte Mitglied: Der Haushalt wird gelöscht.",
+		"consequence": "Du hast dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte.",
+		"title": "{household} verlassen?",
+		"last_member_confirm": "Du bist das letzte Mitglied: Der Haushalt wird samt Vorrat, Einkaufsliste und Rezepten gelöscht.",
+		"confirm": "Du hast dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte. Was du hinzugefügt hast, bleibt im Haushalt. Um zurückzukommen, brauchst du eine neue Einladung."
+	},
+	"rename": "Haushalt umbenennen",
+	"name": "Name des Haushalts",
+	"alerts_switch": "Warnungen dieses Haushalts",
+	"nobody": {
+		"title": "Niemand verwaltet diesen Haushalt mehr",
+		"text": "Das Konto, das ihn erstellt hat, wurde gelöscht: Niemand kann einladen oder den Vorlauf ändern."
+	},
+	"alerts": "Warnungen",
+	"for_me": "Für mich",
+	"mail_and_devices": "E-Mail und Geräte",
+	"in_account": "Im Konto"
+}

@@ -1,0 +1,43 @@
+{
+	"title": "Veelgestelde vragen.",
+	"free": {
+		"question": "Is Mon Garde-Manger echt gratis?",
+		"answer": "Ja. De app is gratis, zonder reclame en zonder tracking, en er is geen betaalde versie."
+	},
+	"install": {
+		"question": "Moet ik een app installeren?",
+		"answer": "Nee. Mon Garde-Manger opent in de browser, op je computer en op je telefoon. Je kunt hem ook op het beginscherm van je telefoon zetten en openen als een gewone app."
+	},
+	"assistants": {
+		"question": "Welke AI-assistenten kan ik koppelen?",
+		"answer": "Claude en ChatGPT. Je voegt het adres van de connector toe in de assistent, logt in en geeft toestemming. De gratis abonnementen zijn genoeg."
+	},
+	"actions": {
+		"question": "Wat kan de assistent in mijn voorraadkast doen?",
+		"answer": "Er zijn achttien acties: je huishoudens zien, de voorraad, de boodschappenlijst en de recepten lezen, een ingrediënt toevoegen, wijzigen of verwijderen, uit de voorraad halen wat je voor een gerecht hebt gebruikt, de boodschappenlijst vullen en de boodschappen opruimen, en een recept opslaan, wijzigen of verwijderen. De assistent ziet alleen de huishoudens waar je bij hoort, en je trekt de toegang in wanneer je wilt."
+	},
+	"dates": {
+		"question": "Wat is het verschil tussen TGT en THT?",
+		"answer": "TGT betekent “te gebruiken tot” en gaat over veiligheid: na die datum staat het product als verlopen in de app. THT betekent “ten minste houdbaar tot” en gaat over kwaliteit: na die datum vraagt de app je alleen om het product even te checken."
+	},
+	"alerts": {
+		"question": "Hoe weet ik op tijd dat iets bijna over datum is?",
+		"answer": "Wat het eerst over datum gaat, staat boven aan de voorraad. ’s Ochtends krijg je een e-mail als producten hun datum naderen of voorbij zijn, en die waarschuwing kan ook als melding komen. Hoeveel dagen vooraf stel je per categorie in op de pagina van je huishouden."
+	},
+	"guests": {
+		"question": "Hebben mijn vrienden een account nodig om mee te koken?",
+		"answer": "Nee. Ze scannen de QR-code van de kookmodus of typen de code van zes cijfers, en volgen het recept op hun eigen telefoon. Stappen en timers lopen op alle schermen gelijk."
+	},
+	"family": {
+		"question": "Kan ik mijn voorraadkast delen met mijn gezin?",
+		"answer": "Ja. Je nodigt de mensen in je huishouden uit per e-mail of met een link, en jullie delen de voorraad, de boodschappenlijst en de recepten. Iedereen heeft een eigen gratis account, en er is geen maximum aantal personen."
+	},
+	"leaving": {
+		"question": "Wat gebeurt er als iemand het huishouden verlaat?",
+		"answer": "Die persoon heeft geen toegang meer, maar wat die heeft toegevoegd, blijft in het huishouden. Aan het eigen huishouden verandert niets. Terugkomen kan met een nieuwe uitnodiging."
+	},
+	"data": {
+		"question": "Waar worden mijn gegevens bewaard?",
+		"answer": "Op een server in Duitsland, in de Europese Unie. Je verwijdert ze wanneer je wilt via je account. Een gedeeld huishouden blijft bestaan voor de andere leden."
+	}
+}

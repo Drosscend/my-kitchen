@@ -1,0 +1,58 @@
+{
+	"title": "Sua despensa e suas receitas, em um só aplicativo.",
+	"lead": "O Mon Garde-Manger é um aplicativo gratuito que controla o estoque da sua cozinha com as datas de validade e guarda suas receitas. Você o compartilha com quem mora na sua casa. Conectado ao Claude ou ao ChatGPT, ele se atualiza com uma foto das compras e sugere receitas com o que você ainda tem.",
+	"free": "Gratuito",
+	"no_ads": "Sem anúncios",
+	"europe": "Hospedado na Europa",
+	"shared": "Compartilhado em família",
+	"expiry": {
+		"title": "O que vence primeiro, no topo da lista.",
+		"text": "Você anota cada ingrediente com a quantidade e a data. Quando tem vários lotes, cada um guarda a sua. O que está para vencer sobe para o topo do estoque.",
+		"use_by": "<strong>Uma validade vencida dispara um alerta.</strong> Uma data “melhor antes” só sugere que você verifique.",
+		"freeze": "<strong>Congelar pausa a data.</strong> O lote volta aos alertas quando você o tira do congelador.",
+		"oldest": "<strong>Os lotes mais antigos saem primeiro.</strong> Quando você retira 200 g, o estoque diminui na ordem das datas.",
+		"finished": "<strong>Um produto que acabou</strong> entra na sua <shopping>lista de compras</shopping>.",
+		"more": "O controle de validade em detalhes"
+	},
+	"recipes": {
+		"title": "Receitas fáceis de seguir enquanto você cozinha.",
+		"text": "Cada passo mostra os ingredientes que usa, com a quantidade: chega de voltar à lista com as mãos cheias de farinha. Os timers começam no próprio passo.",
+		"assistant": "<strong>Seu assistente escreve a receita para você</strong>, a partir de uma ideia, de um link ou da foto de um livro, e a salva na sua biblioteca.",
+		"copy": "<strong>“Copiar a receita”</strong> transforma a receita em texto para mandar a um amigo.",
+		"more": "O app de receitas em detalhes"
+	},
+	"cooking": {
+		"title": "Cozinhe em grupo, em todas as telas.",
+		"text": "O modo cozinha mostra a receita em tela cheia, um passo de cada vez. Seus amigos participam pelo celular escaneando um QR code, sem criar conta. Quando alguém muda de passo ou inicia um timer, todas as telas acompanham."
+	},
+	"household": {
+		"title": "Uma despensa para a casa toda.",
+		"text": "Convide quem mora com você. Vocês compartilham o estoque, a lista de compras e as receitas, cada um com sua própria conta.",
+		"shopping": "<strong>A lista de compras</strong> reúne o que cada um adicionou.",
+		"alert": "<strong>O alerta da manhã</strong> avisa todos os membros do que está para vencer.",
+		"own": "<strong>Você tem sua própria casa</strong> e pode entrar em outras, a dos seus pais, por exemplo.",
+		"more": "O compartilhamento em família em detalhes"
+	},
+	"assistant": {
+		"title": "Seu assistente de IA cuida do estoque com você.",
+		"text": "Conecte o Mon Garde-Manger ao Claude ou ao ChatGPT. O assistente lê seu estoque e suas receitas e atualiza tudo quando você pede, até tirar do estoque o que você acabou de cozinhar.",
+		"groceries": "<strong>Na volta do mercado</strong>, mande uma foto: ele adiciona os produtos à sua despensa.",
+		"dinner": "<strong>Para o jantar</strong>, ele sugere uma receita com o que está para vencer e a salva se você gostar.",
+		"before": "<strong>Antes de ir ao mercado</strong>, ele prepara sua lista com o que está com estoque baixo e com as receitas que você quer fazer.",
+		"revoke": "Você autoriza uma vez e revoga quando quiser pela sua conta.",
+		"more": "O assistente de IA em detalhes"
+	},
+	"promises": {
+		"title": "O que não vai mudar.",
+		"price": "Preço",
+		"price_value": "Gratuito, compartilhamento incluso",
+		"ads": "Anúncios e rastreamento",
+		"ads_value": "Nenhum",
+		"hosting": "Hospedagem",
+		"hosting_value": "Alemanha, União Europeia",
+		"data": "Seus dados",
+		"data_value": "Excluídos quando você quiser, pela sua conta",
+		"guests": "Convidados na cozinha",
+		"guests_value": "Sem conta"
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"request": "Richiesta",
+	"response": "Risposta",
+	"title": "Cena con quello che sta per scadere",
+	"question": "Cosa posso cucinare stasera con quello che sta per scadere?",
+	"answer": "I tuoi champignon sono da mangiare oggi e la melanzana entro due giorni. Due ricette del tuo ricettario li usano:",
+	"first_recipe": "<strong>Risotto ai funghi</strong>, hai già tutto quello che serve;",
+	"second_recipe": "<strong>Ratatouille al forno</strong>, ti mancano i peperoni.",
+	"follow_up": "Vada per il risotto, per due. Fatto, puoi aggiornare la dispensa?",
+	"done": "Fatto: ho tolto 160 g di riso, 125 g di champignon e 30 g di parmigiano, partendo dalle confezioni più vecchie. Restano 125 g di champignon da finire oggi.",
+	"reply": "Rispondi…",
+	"mushrooms": "Champignon",
+	"aubergine": "Melanzana",
+	"risotto": "Risotto ai funghi",
+	"ratatouille": "Ratatouille al forno"
+}

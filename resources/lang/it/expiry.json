@@ -1,0 +1,18 @@
+{
+	"choose_date": "Scegli una data",
+	"no_date": "Senza data",
+	"exact_date": "Data esatta",
+	"label": "Scadenza",
+	"missing": "Scegli una data, oppure “Senza data”",
+	"durations": {
+		"days": "{count, plural, one {# giorno} other {# giorni}}",
+		"weeks": "{count, plural, one {# settimana} other {# settimane}}",
+		"months": "{count, plural, one {# mese} other {# mesi}}",
+		"years": "{count, plural, one {# anno} other {# anni}}"
+	},
+	"today": "Oggi",
+	"tomorrow": "Domani",
+	"in_days": "Tra {count} gg",
+	"expired": "Scaduto",
+	"check": "Controlla"
+}

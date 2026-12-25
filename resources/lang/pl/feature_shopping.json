@@ -1,0 +1,40 @@
+{
+	"title": "Lista zakupów połączona z twoją spiżarnią.",
+	"lead": "Gdy produkt się skończy, Mon Garde-Manger dopisze go do listy. Po powrocie ze sklepu odhaczone produkty trafiają do zapasów: niczego nie wpisujesz dwa razy.",
+	"list_alt": "Lista 23 produktów według działów: warzywa i owoce, chłodzone, spożywcze, mrożonki i inne.",
+	"fills": {
+		"title": "Lista, która wypełnia się przed zakupami.",
+		"text": "Część listy bierze się z zapasów i przepisów. Resztę dopisujesz, wpisując kilka liter: przy popularnych produktach ilość i dział są już uzupełnione.",
+		"ran_out_alt": "Zapasy na telefonie: ryż basmati spadł do zera, a komunikat mówi, że dodano go do zakupów, z przyciskiem „Cofnij”.",
+		"ran_out_title": "To, co właśnie się skończyło",
+		"ran_out": "Ryż spada w zapasach do zera: trafia na listę, w ilości z ostatnich zakupów. Nie chcesz go znów kupować? Wystarczy to cofnąć.",
+		"threshold": "Dla rzeczy, których nie może zabraknąć, ustaw próg niskiego zapasu. Produkt trafi na listę, gdy tylko spadnie poniżej.",
+		"recipe_alt": "Składniki tabbouleh: kuskus, pomidory i ogórek są zaznaczone, pozostałe są w zapasach.",
+		"recipe_title": "To, czego wymaga przepis",
+		"recipe": "Planujesz tabbouleh? W <recipes>przepisie</recipes> „Dodaj do zakupów” zaznacza kuskus, pomidory i ogórek, których brakuje w twoich zapasach.",
+		"in_stock": "Składniki, które masz, są oznaczone „W zapasach”. Możesz je też zaznaczyć, jeśli zostało ich za mało."
+	},
+	"store": {
+		"title": "W sklepie, dział po dziale.",
+		"text": "Warzywa i owoce, chłodzone, spożywcze i mrożonki mają osobne karty. Odhaczasz produkt, a on znika z listy i trafia do koszyka: na ekranie widać tylko to, co zostało do wzięcia.",
+		"hesitate": "<strong>Nie wiesz, czy dokupić?</strong> Karta produktu pokazuje, ile masz jeszcze w domu.",
+		"mistake": "<strong>Produkt odhaczony przez pomyłkę</strong> wróci z koszyka na listę.",
+		"together": "<strong>Robicie zakupy razem?</strong> <sharing>Podziel się listą z rodziną</sharing>: każdy dopisze, czego brakuje.",
+		"phone_alt": "Lista zakupów na telefonie: jeszcze 15 produktów do kupienia, dział po dziale, i 8 w koszyku.",
+		"basket_alt": "Zawartość koszyka: pomidory, ogórek, awokado, jogurty, wędzony łosoś, ryż basmati, kuskus i gąbki."
+	},
+	"back": {
+		"store_alt": "Ekran „Rozpakuj zakupy”: pomidory i ogórek mają już datę, awokado na nią czeka.",
+		"pantry_alt": "Zapasy po rozpakowaniu: te same produkty, z ilością i datą ważności.",
+		"title": "W domu zakupy trafiają do zapasów.",
+		"text": "„Rozpakuj zakupy” przenosi koszyk razem z ilościami. Aplikacja pyta o datę tylko przy świeżych produktach: trzy dni, tydzień, dwa tygodnie albo ta z opakowania.",
+		"known": "<strong>Produkt, który już masz</strong>, zyskuje nowe opakowanie z własną datą.",
+		"first": "<strong>To, co najpilniejsze</strong>, trafia potem na górę zapasów dzięki <expiry>pilnowaniu dat ważności</expiry>.",
+		"household": "<strong>Środki czystości</strong> znikają z listy i nie trafiają do zapasów, chyba że je zaznaczysz."
+	},
+	"assistant": {
+		"title": "Asystent AI przygotuje listę.",
+		"text": "Połącz Mon Garde-Manger z Claude lub ChatGPT i powiedz, co chcesz ugotować w tym tygodniu. Asystent sprawdzi przepisy i zapasy, a brakujące rzeczy dopisze do listy."
+	},
+	"start": "Zacznij od najbliższych zakupów."
+}

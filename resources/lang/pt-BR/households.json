@@ -1,0 +1,65 @@
+{
+	"warnings": {
+		"title": "Antecedência dos alertas",
+		"caption": "Dias antes da data, por categoria",
+		"perishable": "Estraga rápido",
+		"shelf_stable": "Dura mais",
+		"perishable_of": "{category}, estraga rápido, dias antes da data",
+		"shelf_stable_of": "{category}, dura mais, dias antes da data",
+		"invalid": "A antecedência é um número inteiro de dias, entre 0 e 365.",
+		"reset": "Restaurar o padrão",
+		"customized": "{count, plural, one {Personalizada em # categoria} other {Personalizada em # categorias}}",
+		"default": "{count, plural, one {Padrão em # categoria} other {Padrão nas # categorias}}"
+	},
+	"members": {
+		"you": "(você)",
+		"manages": "Gerencia a casa",
+		"remove_title": "Remover {name} da casa?",
+		"remove_description": "{name} não terá mais acesso à despensa, à lista de compras nem às receitas de {household}. O que {name} adicionou fica na casa.",
+		"remove": "Remover {name}",
+		"invited_until": "Convite até {day}",
+		"pending": "Pendente",
+		"title": "Membros",
+		"cancel_invitation": "Cancelar o convite para {email}",
+		"cancel_link": "Cancelar o convite por link",
+		"count": "{count, plural, one {# membro} other {# membros}}"
+	},
+	"invite": {
+		"link": "Link de convite",
+		"copy_now": "Copie este link agora: ele não será mostrado de novo.",
+		"copy_link": "Copiar o link",
+		"share_title": "Entre na minha casa no Mon Garde-Manger",
+		"share": "Compartilhar",
+		"link_open": "Qualquer pessoa que o abrir em até 7 dias pode entrar na casa.",
+		"action": "Convidar alguém",
+		"title": "Convidar para {household}",
+		"send": "Enviar o convite",
+		"create_link": "Criar um link para compartilhar",
+		"link_description": "O link abre {household} a qualquer pessoa que o receber, por 7 dias."
+	},
+	"menu": {
+		"manage": "Gerenciar {household}",
+		"current": "Casa: {household}",
+		"current_invited": "Casa: {household}, convite recebido",
+		"invitations": "{count, plural, one {Convite} other {Convites}}"
+	},
+	"leave": {
+		"action": "Sair da casa",
+		"last_member": "Só resta você nesta casa: ela será excluída.",
+		"consequence": "Você não terá mais acesso à despensa, à lista de compras nem às receitas dela.",
+		"title": "Sair de {household}?",
+		"last_member_confirm": "Só resta você nesta casa: ela será excluída com a despensa, a lista de compras e as receitas.",
+		"confirm": "Você não terá mais acesso à despensa, à lista de compras nem às receitas dela. O que você adicionou fica na casa. Para voltar, será preciso um novo convite."
+	},
+	"rename": "Renomear a casa",
+	"name": "Nome da casa",
+	"alerts_switch": "Alertas desta casa",
+	"nobody": {
+		"title": "Ninguém mais gerencia esta casa",
+		"text": "Quem criou a casa excluiu a própria conta: ninguém pode convidar nem mudar a antecedência dos alertas."
+	},
+	"alerts": "Alertas",
+	"for_me": "Para mim",
+	"mail_and_devices": "E-mail e aparelhos",
+	"in_account": "Em Conta"
+}

@@ -1,0 +1,43 @@
+{
+	"title": "Häufige Fragen.",
+	"free": {
+		"question": "Ist Mon Garde-Manger wirklich kostenlos?",
+		"answer": "Ja. Die App ist kostenlos, ohne Werbung und ohne Tracking, und es gibt keinen Bezahltarif."
+	},
+	"install": {
+		"question": "Muss ich eine App installieren?",
+		"answer": "Nein. Mon Garde-Manger läuft im Browser, am Computer genauso wie auf dem Handy. Du kannst es auch zum Home-Bildschirm deines Handys hinzufügen und wie eine App öffnen."
+	},
+	"assistants": {
+		"question": "Welche KI-Assistenten kann ich verbinden?",
+		"answer": "Claude und ChatGPT. Du trägst die Adresse des Konnektors im Assistenten ein, meldest dich an und erlaubst den Zugriff. Die Gratistarife reichen aus."
+	},
+	"actions": {
+		"question": "Was kann der Assistent mit meinem Vorrat machen?",
+		"answer": "Er hat achtzehn Aktionen: deine Haushalte sehen, Vorrat, Einkaufsliste und Rezepte lesen, Zutaten hinzufügen, ändern oder entfernen, aus dem Vorrat nehmen, was ein Gericht verbraucht hat, die Einkaufsliste füllen und den Einkauf einräumen sowie Rezepte speichern, ändern oder löschen. Er sieht nur Haushalte, zu denen du gehörst, und du entziehst ihm den Zugriff, wann du willst."
+	},
+	"dates": {
+		"question": "Was ist der Unterschied zwischen Verbrauchsdatum und MHD?",
+		"answer": "Beim Verbrauchsdatum („zu verbrauchen bis“) geht es um die Sicherheit: Ist es überschritten, gilt das Produkt als abgelaufen. Beim Mindesthaltbarkeitsdatum (MHD, „mindestens haltbar bis“) geht es um die Qualität: Ist es überschritten, rät dir die App nur, das Produkt zu prüfen."
+	},
+	"alerts": {
+		"question": "Wie erfahre ich, dass bald etwas abläuft?",
+		"answer": "Was zuerst abläuft, rückt im Vorrat nach oben. Morgens bekommst du eine E-Mail, wenn Produkte kurz vor ihrem Datum stehen oder darüber sind, auf Wunsch auch als Mitteilung. Wie viele Tage vorher, stellst du auf der Seite deines Haushalts für jede Kategorie ein."
+	},
+	"guests": {
+		"question": "Braucht man ein Konto, um mit mir zu kochen?",
+		"answer": "Nein. Deine Gäste scannen den QR-Code des Kochmodus oder geben den sechsstelligen Code ein und folgen dem Rezept auf ihrem Handy. Schritte und Timer laufen auf allen Bildschirmen mit."
+	},
+	"family": {
+		"question": "Kann ich meinen Vorrat mit meiner Familie teilen?",
+		"answer": "Ja. Du lädst die Menschen in deinem Haushalt per E-Mail oder Link ein, und ihr teilt euch Vorrat, Einkaufsliste und Rezepte. Alle haben ein eigenes, kostenloses Konto, und die Zahl der Personen ist nicht begrenzt."
+	},
+	"leaving": {
+		"question": "Was passiert, wenn jemand den Haushalt verlässt?",
+		"answer": "Die Person hat keinen Zugriff mehr, und was sie hinzugefügt hat, bleibt im Haushalt. Ihr eigener Haushalt ändert sich nicht. Um zurückzukommen, braucht sie eine neue Einladung."
+	},
+	"data": {
+		"question": "Wo werden meine Daten gespeichert?",
+		"answer": "Auf einem Server in Deutschland, in der Europäischen Union. Du löschst sie jederzeit über dein Konto. Ein geteilter Haushalt bleibt den anderen Mitgliedern erhalten."
+	}
+}

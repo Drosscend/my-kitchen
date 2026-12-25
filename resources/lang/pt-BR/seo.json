@@ -1,0 +1,30 @@
+{
+	"assistant": {
+		"title": "Conector do Claude e ChatGPT para sua geladeira e receitas",
+		"description": "Conecte sua despensa ao Claude ou ao ChatGPT: adicione as compras com uma foto, peça receitas com o que está para vencer e deixe o estoque em dia."
+	},
+	"sharing": {
+		"title": "Lista de compras e despensa compartilhadas em família",
+		"description": "App gratuito para compartilhar lista de compras, estoque da despensa e receitas com a família, o casal ou a república. Convide por e-mail ou por link."
+	},
+	"legal": {
+		"title": "Aviso legal",
+		"description": "Responsável pelo site, hospedagem, termos de uso e dados pessoais do Mon Garde-Manger."
+	},
+	"recipes": {
+		"title": "App de receitas gratuito para guardar e cozinhar",
+		"description": "Guarde suas receitas em um app gratuito: busca por ingrediente, passos com as quantidades, timers e modo cozinha em várias telas."
+	},
+	"shopping": {
+		"title": "App de lista de compras ligada à sua despensa",
+		"description": "App gratuito: o que acaba e os ingredientes das receitas entram na lista de compras, organizada por seção, e depois tudo vai para o estoque."
+	},
+	"home": {
+		"title": "App de controle de despensa e receitas, com Claude",
+		"description": "App gratuito para controlar o estoque da despensa com as datas de validade e organizar suas receitas. Conecta-se ao Claude ou ao ChatGPT."
+	},
+	"expiry": {
+		"title": "App de controle de validade dos alimentos da geladeira",
+		"description": "Anote a data de validade de cada produto: o que vence primeiro sobe para o topo, e um e-mail ou uma notificação avisa de manhã. App gratuito."
+	}
+}

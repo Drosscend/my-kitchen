@@ -1,0 +1,28 @@
+{
+	"title": "L’app che tiene d’occhio le scadenze di frigo e dispensa.",
+	"lead": "Annoti ogni prodotto con la quantità e la data stampata sulla confezione. Mon Garde-Manger mette in cima quello che scade prima e ti avvisa la mattina quando un prodotto si avvicina alla sua data.",
+	"kinds": {
+		"title": "Scadenza o TMC, ogni data conta a modo suo.",
+		"text": "La data di scadenza, “da consumare entro”, è un limite di sicurezza: una volta passata, il prodotto è segnalato come scaduto. Il termine minimo di conservazione (TMC), “da consumarsi preferibilmente entro”, parla solo di qualità: una volta passato, l’app ti invita semplicemente a controllare il prodotto.",
+		"fresh": "<strong>Per i prodotti freschi</strong> l’avviso arriva qualche giorno prima della data.",
+		"dry": "<strong>Per i prodotti secchi</strong> arriva due settimane prima, un mese per le spezie.",
+		"days": "<strong>Il preavviso lo scegli tu</strong> per ogni categoria, nella pagina della tua casa."
+	},
+	"lots": {
+		"title": "Una data per ogni confezione.",
+		"text": "Se hai due confezioni di panna comprate a una settimana di distanza, ognuna tiene la sua data. Quando togli una quantità, si comincia dalla confezione che scade prima.",
+		"freeze": "<strong>Congelare mette in pausa la data.</strong> La confezione torna negli avvisi quando la togli dal congelatore.",
+		"threshold": "<strong>Una soglia di scorte basse</strong> aggiunge il prodotto alla tua <shopping>lista della spesa</shopping>."
+	},
+	"digest": {
+		"title": "Il riepilogo del mattino.",
+		"text": "Alle 8 ricevi un’email con i prodotti che si sono avvicinati alla data, o che l’hanno superata, dall’ultimo riepilogo. Lo stesso avviso può arrivare come notifica sul telefono o sul computer. Se non c’è niente di nuovo, non ricevi nulla.",
+		"off": "<strong>Il riepilogo del mattino si disattiva</strong> dal tuo account, sia via email sia come notifica.",
+		"household": "<strong>Tutta la casa riceve l’avviso</strong> quando <sharing>condividi la dispensa</sharing>.",
+		"iphone": "<strong>Su iPhone</strong>, per le notifiche bisogna aggiungere l’app alla schermata Home."
+	},
+	"recipe": {
+		"title": "Una ricetta con quello che sta per scadere.",
+		"text": "Collegato a Claude o a ChatGPT, il tuo assistente legge cosa sta per scadere e ti propone un piatto per finirlo. Se ti piace lo salva tra <recipes>le tue ricette</recipes>, poi toglie dalle scorte quello che hai cucinato."
+	}
+}

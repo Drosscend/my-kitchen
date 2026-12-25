@@ -1,0 +1,27 @@
+{
+	"title": "Een app om je recepten te bewaren en ermee te koken.",
+	"lead": "Mon Garde-Manger bewaart je recepten op dezelfde plek als je voorraad. Elke stap toont de ingrediënten die je nodig hebt, timers start je vanuit het recept, en je vrienden volgen mee op hun telefoon terwijl jij kookt.",
+	"library": {
+		"title": "Al je recepten, zo gevonden.",
+		"text": "In het receptenboek staan je recepten als kaarten. Je vindt ze op naam of op ingrediënt, en je sorteert ze op datum, van A tot Z of van snel naar langzaam.",
+		"search": "<strong>Zoek op ingrediënt</strong> en je vindt elk recept met die courgette die je nog hebt liggen.",
+		"notes": "<strong>In notities</strong> bewaar je je aanpassingen voor de volgende keer.",
+		"copy": "<strong>“Recept kopiëren”</strong> maakt er tekst van die je zo naar een vriend stuurt.",
+		"shared": "<strong>Een gezamenlijk receptenboek</strong>: als je <sharing>deelt met je gezin</sharing>, kan iedereen recepten toevoegen en verbeteren."
+	},
+	"steps": {
+		"title": "De hoeveelheden in elke stap.",
+		"text": "Schrijf je een stap, dan zet je er meteen de ingrediënten in. Tijdens het koken lees je “200 g bloem” in de stap zelf, en hoef je niet terug naar de lijst met je handen vol deeg.",
+		"timer": "<strong>Eén timer per stap</strong>, die je met één tik start.",
+		"converter": "<strong>Omrekenen</strong> van gram naar milliliter of lepels kan ook, en de app houdt rekening met de dichtheid van bloem, suiker of gesmolten boter."
+	},
+	"cooking": {
+		"title": "Een kookmodus om samen te volgen.",
+		"text": "De kookmodus toont het recept op volledig scherm, stap voor stap. Je vrienden doen mee door een QR-code te scannen of een code van zes cijfers te typen, zonder account. Gaat iemand naar een andere stap of start iemand een timer, dan volgen alle schermen."
+	},
+	"assistant": {
+		"title": "Je assistent schrijft het recept voor je.",
+		"text": "Gekoppeld aan Claude of ChatGPT ontvangt Mon Garde-Manger de recepten die de assistent schrijft op basis van een idee, een link of een foto uit een kookboek. Je assistent kan ook een gerecht voorstellen met <expiry>wat bijna over datum is</expiry> in je voorraadkast."
+	},
+	"start": "Begin met je lievelingsrecept."
+}

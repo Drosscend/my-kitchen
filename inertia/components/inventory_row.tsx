@@ -89,13 +89,15 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 		label: ReactNode;
 		icon?: (value: string) => ReactNode;
 	}) {
+		const ariaLabel = t('common.labelled', { label: editLabel, value: ingredient.name });
+
 		if (editedField !== field) {
 			return (
 				<button
 					ref={leftField === field ? focus : undefined}
 					type="button"
 					onClick={() => startEditing(field)}
-					aria-label={`${editLabel} : ${ingredient.name}, ${options.find(({ value }) => value === ingredient[field])?.label}`}
+					aria-label={`${ariaLabel}, ${options.find(({ value }) => value === ingredient[field])?.label}`}
 					className="flex h-9 cursor-pointer items-center gap-1.5 truncate text-left text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
 				>
 					{label}
@@ -107,7 +109,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 			<CatalogSelect
 				options={options}
 				value={ingredient[field]}
-				ariaLabel={`${editLabel} : ${ingredient.name}`}
+				ariaLabel={ariaLabel}
 				icon={icon}
 				opensOnMount
 				onOpenChange={(open) => {
@@ -271,7 +273,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 				type="button"
 				onClick={() => setDialogOpen(true)}
 				aria-label={t('inventory.manage_lots', { name: ingredient.name })}
-				className="hidden h-9 cursor-pointer items-center gap-2 lg:flex"
+				className="hidden min-h-9 cursor-pointer flex-wrap items-center gap-x-2 gap-y-0.5 text-left lg:flex"
 			>
 				{expiry}
 			</button>

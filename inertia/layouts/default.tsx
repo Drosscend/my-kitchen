@@ -84,7 +84,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 				duration: 6000,
 				action: isAdded
 					? {
-							label: t('common.cancel'),
+							label: t('common.undo'),
 							onAction: () =>
 								router.delete(
 									{ route: 'shopping.destroy', routeParams: { household: household.id, id } },
@@ -100,7 +100,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 			toast(t('shopping.removed_from_list', { name: removed.name }), {
 				duration: 6000,
 				action: {
-					label: t('common.cancel'),
+					label: t('common.undo'),
 					onAction: () =>
 						router.visit(
 							{ route: 'shopping.restore', routeParams: { household: household.id } },
@@ -251,7 +251,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 								href={href}
 								aria-current={isCurrent ? 'page' : undefined}
 								data-swatch={swatch}
-								className="relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch) after:absolute after:inset-x-3 after:-top-2 after:bottom-1.5 after:-z-10 after:hidden after:rounded-t-xl after:rounded-b-md after:bg-(--swatch) after:shadow-[0_-2px_6px_-3px_rgb(41_35_30/0.3)] aria-[current=page]:text-foreground aria-[current=page]:before:hidden aria-[current=page]:after:block"
+								className="relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground font-stretch-95% before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch) after:absolute after:inset-x-2 after:-top-2 after:bottom-1.5 after:-z-10 after:hidden after:rounded-t-xl after:rounded-b-md after:bg-(--swatch) after:shadow-[0_-2px_6px_-3px_rgb(41_35_30/0.3)] aria-[current=page]:text-foreground aria-[current=page]:before:hidden aria-[current=page]:after:block"
 							>
 								<Icon className="size-5" strokeWidth={isCurrent ? 2.25 : 1.75} />
 								{t(`layout.sections.${section}`)}

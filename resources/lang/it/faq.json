@@ -1,0 +1,43 @@
+{
+	"title": "Domande frequenti.",
+	"free": {
+		"question": "Mon Garde-Manger è davvero gratis?",
+		"answer": "Sì. L’app è gratuita, senza pubblicità né tracciamento, e non esiste un piano a pagamento."
+	},
+	"install": {
+		"question": "Bisogna installare un’app?",
+		"answer": "No. Mon Garde-Manger si apre nel browser, sul computer come sul telefono. Puoi anche aggiungerlo alla schermata Home del telefono e aprirlo come un’app."
+	},
+	"assistants": {
+		"question": "Quali assistenti IA posso collegare?",
+		"answer": "Claude e ChatGPT. Aggiungi l’indirizzo del connettore nell’assistente, accedi e autorizzi l’accesso. Bastano i loro piani gratuiti."
+	},
+	"actions": {
+		"question": "Cosa può fare l’assistente nella mia dispensa?",
+		"answer": "Ha a disposizione diciotto azioni: vedere le tue case, leggere l’inventario, la lista della spesa e le ricette, aggiungere, modificare o rimuovere un ingrediente, togliere dalle scorte quello che un piatto ha usato, riempire la lista della spesa e mettere via la spesa, e salvare, modificare o eliminare una ricetta. Vede solo le case di cui fai parte, e gli togli l’accesso quando vuoi."
+	},
+	"dates": {
+		"question": "Che differenza c’è tra data di scadenza e TMC?",
+		"answer": "La data di scadenza, “da consumare entro”, riguarda la sicurezza: una volta superata, il prodotto è segnalato come scaduto. Il TMC è il termine minimo di conservazione, “da consumarsi preferibilmente entro”: una volta superato, l’app ti invita solo a controllare il prodotto."
+	},
+	"alerts": {
+		"question": "Come vengo a sapere che un prodotto sta per scadere?",
+		"answer": "Quello che scade prima sale in cima all’inventario. La mattina ricevi un’email quando ci sono prodotti vicini alla data o già oltre, e lo stesso avviso può arrivare come notifica. I giorni di preavviso si scelgono per categoria nella pagina della tua casa."
+	},
+	"guests": {
+		"question": "Chi cucina con me deve creare un account?",
+		"answer": "No. Basta scansionare il codice QR della modalità cucina, o inserire il codice a sei cifre, per seguire la ricetta sul proprio telefono. Passaggi e timer avanzano su tutti gli schermi."
+	},
+	"family": {
+		"question": "Posso condividere la dispensa con la mia famiglia?",
+		"answer": "Sì. Inviti le persone della tua casa via email o con un link, e condividete l’inventario, la lista della spesa e le ricette. Ognuno ha il proprio account, gratuito, e non c’è un limite al numero di persone."
+	},
+	"leaving": {
+		"question": "Cosa succede quando qualcuno lascia la casa?",
+		"answer": "Perde l’accesso, e quello che ha aggiunto resta alla casa. La sua casa personale non cambia. Per tornare serve un nuovo invito."
+	},
+	"data": {
+		"question": "Dove sono conservati i miei dati?",
+		"answer": "Su un server in Germania, nell’Unione europea. Li elimini quando vuoi dal tuo account. Una casa condivisa resta agli altri membri."
+	}
+}

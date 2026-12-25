@@ -1,0 +1,24 @@
+{
+	"assistant": "Assistent",
+	"address": "Serveradresse",
+	"copy_address": "Adresse kopieren",
+	"copy": "Kopieren",
+	"add_to_claude": "Zu Claude hinzufügen",
+	"open_chatgpt": "ChatGPT-Plugins öffnen",
+	"claude": {
+		"open": "„Zu Claude hinzufügen“ öffnet <label>Add custom connector</label> in den <label>Plugins</label> von Claude. Name und Adresse sind schon ausgefüllt.",
+		"check": "Prüfe beides und klick auf <label>Continue</label>.",
+		"options": "Lass die vorgeschlagenen Optionen stehen und bestätige mit <label>Continue</label>.",
+		"connect": "Klick auf <label>Connect</label>: Mon Garde-Manger öffnet sich. Melde dich an und wähle <label>Erlauben</label>.",
+		"use": "Schalte Mon Garde-Manger in einem Chat über das Menü <icon>+</icon> ein und stell deine Frage.",
+		"free": "Der Gratistarif von Claude erlaubt einen eigenen Konnektor."
+	},
+	"chatgpt": {
+		"open": "Klick auf der Plugin-Seite oben auf <label>Add</label>, dann auf <label>Add custom MCP server</label>.",
+		"name": "Nenn ihn „Mon Garde-Manger“ und füge die Adresse unter <label>Connection</label> bei <label>Server URL</label> ein.",
+		"auth": "Lass <label>OAuth</label> stehen, hake <label>I understand and want to continue</label> an und klick auf <label>Create as a plugin</label>.",
+		"connect": "Klick auf <label>Connect Mon Garde-Manger</label>: Mon Garde-Manger öffnet sich. Melde dich an und wähle <label>Erlauben</label>.",
+		"use": "Tippe in einem neuen Chat <label>@</label> und wähle Mon Garde-Manger.",
+		"free": "Der Gratistarif von ChatGPT erlaubt einen eigenen MCP-Server."
+	}
+}

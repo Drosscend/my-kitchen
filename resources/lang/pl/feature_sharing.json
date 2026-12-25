@@ -1,0 +1,31 @@
+{
+	"title": "Lista zakupów i spiżarnia wspólne dla całej rodziny.",
+	"lead": "Zaproś osoby, z którymi mieszkasz: macie te same zapasy, tę samą listę zakupów i te same przepisy, a każdy ma własne konto. Za darmo, niezależnie od liczby osób.",
+	"inventory_alt": "Zapasy na telefonie: każdy produkt z ilością i datą ważności.",
+	"shopping_alt": "Lista zakupów na telefonie: jeszcze 15 produktów do kupienia, dział po dziale, i 8 w koszyku.",
+	"kitchen": {
+		"title": "Jedna kuchnia w telefonie każdego domownika.",
+		"text": "Dom łączy osoby, które dzielą jedną kuchnię. Każdy domownik widzi i zmienia wszystko, co w nim jest, na telefonie lub komputerze.",
+		"inventory": "<strong>Zapasy</strong> pokazują, co jeszcze jest w domu, nawet jeśli zakupy rozpakował ktoś inny.",
+		"shopping": "<strong><link>Lista zakupów</link></strong> zbiera to, co dopisali wszyscy. Produkt, który się skończył, trafia na nią sam.",
+		"recipes": "<strong><link>Przepisy</link></strong> są we wspólnej bibliotece, którą każdy uzupełnia i poprawia.",
+		"cooking": "<strong>Przepis uruchomiony w trybie gotowania</strong> pojawia się u pozostałych domowników, a oni otwierają go bez kodu.",
+		"morning": "<strong>Rano każdy domownik</strong> dostaje e-mail, gdy jakiś produkt <expiry>zbliża się do swojej daty</expiry>."
+	},
+	"invite": {
+		"title": "Zaproszenie <email>e-mailem</email> albo linkiem.",
+		"text": "Na stronie domu wysyłasz zaproszenie na podany adres albo tworzysz link do wklejenia w rozmowie. Zaproszona osoba otwiera zaproszenie, zakłada konto, jeśli go nie ma, i dołącza do domu.",
+		"seven_days": "<strong>Zaproszenie jest ważne siedem dni.</strong> Z jednego linku może skorzystać kilka osób, a anulujesz go, kiedy zechcesz.",
+		"manage": "<strong>Swoim domem zarządzasz ty</strong>: zapraszasz, usuwasz domowników i ustawiasz, z jakim wyprzedzeniem przychodzą alerty.",
+		"guest": "<strong>Ktoś, kto wpada pogotować na jeden wieczór</strong>, nie potrzebuje ani zaproszenia, ani konta: wystarczy zeskanować kod QR trybu gotowania."
+	},
+	"households": {
+		"title": "Twój dom i te, do których dołączasz.",
+		"text": "Twój dom powstaje przy rejestracji. Możesz dołączyć do innych, na przykład do domu rodziców albo współlokatorów, i przełączać się między nimi u góry ekranu.",
+		"apart": "<strong>Nic się nie miesza.</strong> Każdy dom ma swoje zapasy, listę i przepisy.",
+		"leave": "<strong>Dom, do którego dołączasz, możesz też opuścić.</strong> Dodane przez ciebie rzeczy tam zostają, a twój dom się nie zmienia.",
+		"alerts": "<strong>Alerty wyłączysz osobno dla każdego domu</strong>, jeśli chcesz pilnować tylko swojego.",
+		"assistant": "<strong>Twój <link>asystent AI</link></strong> działa we wszystkich twoich domach i pyta, o który chodzi, gdy tego nie powiesz."
+	},
+	"start": "Stwórz swój dom i zaproś bliskich."
+}

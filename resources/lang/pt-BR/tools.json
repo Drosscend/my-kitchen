@@ -1,0 +1,20 @@
+{
+	"list_ingredients": "Listar a despensa",
+	"add_ingredient": "Adicionar um ingrediente",
+	"update_ingredient": "Editar um ingrediente",
+	"add_ingredient_batch": "Adicionar um lote",
+	"update_ingredient_batch": "Editar um lote",
+	"consume_ingredients": "Consumir ingredientes",
+	"remove_ingredient": "Remover um ingrediente",
+	"list_recipes": "Listar as receitas",
+	"get_recipe": "Ler uma receita",
+	"add_recipe": "Adicionar uma receita",
+	"update_recipe": "Substituir uma receita",
+	"delete_recipe": "Excluir uma receita",
+	"list_shopping_items": "Listar as compras",
+	"add_shopping_items": "Adicionar às compras",
+	"update_shopping_item": "Editar um item das compras",
+	"remove_shopping_items": "Remover das compras",
+	"store_purchases": "Guardar as compras",
+	"list_households": "Listar as casas"
+}

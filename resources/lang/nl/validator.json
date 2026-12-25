@@ -1,0 +1,19 @@
+{
+	"shared": {
+		"messages": {
+			"required": "Dit veld is verplicht",
+			"string": "Dit veld moet tekst zijn",
+			"number": "Dit veld moet een getal zijn",
+			"email": "Het e-mailadres is niet geldig",
+			"minLength": "Dit veld moet minstens {min} tekens hebben",
+			"maxLength": "Dit veld mag hoogstens {max} tekens hebben",
+			"min": "Dit veld moet minstens {min} zijn",
+			"max": "Dit veld mag hoogstens {max} zijn",
+			"positive": "Dit veld moet een positief getal zijn",
+			"withoutDecimals": "Dit veld moet een heel getal zijn",
+			"passwordConfirmation": {
+				"confirmed": "De twee wachtwoorden komen niet overeen"
+			}
+		}
+	}
+}

@@ -1,0 +1,102 @@
+{
+	"tagline": "Mon Garde-Manger · inventario, lista della spesa, ricette e modalità cucina",
+	"security_footer": "Email di sicurezza, inviata a ogni modifica importante del tuo account.",
+	"link_fallback": "Il pulsante non si apre? Copia questo link nel tuo browser:",
+	"not_you": "Non eri tu?",
+	"fact": "{label}: {value}",
+	"link": "{label}:",
+	"date": "Data",
+	"account": "Account",
+	"open_account": "Apri la pagina del mio account",
+	"connected_application": {
+		"subject": "Nuova app collegata: {client}",
+		"preheader": "Può leggere e modificare la tua dispensa, la tua lista della spesa e le tue ricette.",
+		"title": "{client} ha accesso alla tua dispensa",
+		"lead": "Hai appena autorizzato un’app a usare il tuo account.",
+		"application": "App",
+		"authorized_on": "Data di autorizzazione",
+		"access": "Accesso",
+		"access_detail": "Leggere e modificare la tua dispensa, la tua lista della spesa e le tue ricette",
+		"advice": "Revoca l’accesso dalla pagina del tuo account, poi cambia la password.",
+		"action": "Gestisci le app collegate"
+	},
+	"departure": {
+		"subject": "Un account è appena stato eliminato",
+		"reason": "Motivo",
+		"opened": "Account aperto"
+	},
+	"email_change": {
+		"subject": "Conferma il tuo nuovo indirizzo email",
+		"preheader": "Sostituirà quello attuale dopo la conferma.",
+		"title": "Un {highlight} da confermare",
+		"highlight": "nuovo indirizzo",
+		"lead": "Hai chiesto di usare {newEmail} per il tuo account. Sostituirà {currentEmail} appena lo avrai confermato.",
+		"action": "Conferma questo indirizzo",
+		"note": "Il link è valido per 24 ore. Se la richiesta non viene da te, ignora questo messaggio: il tuo indirizzo attuale non cambia."
+	},
+	"email_changed": {
+		"subject": "L’indirizzo del tuo account è cambiato",
+		"preheader": "Ora è {newEmail}.",
+		"title": "Il tuo {highlight} è cambiato",
+		"highlight": "indirizzo email",
+		"lead": "Questa email arriva al tuo vecchio indirizzo, nel caso in cui la modifica non venisse da te.",
+		"previous": "Vecchio",
+		"new": "Nuovo",
+		"advice": "Rispondi a questa email e bloccheremo l’account."
+	},
+	"email_verification": {
+		"subject": "Conferma il tuo indirizzo email",
+		"preheader": "Un clic e la tua dispensa è pronta.",
+		"title": "{highlight}, {name}",
+		"highlight": "Ciao",
+		"lead": "Manca un solo passaggio prima di riempire la tua dispensa: confermare che questo indirizzo è proprio il tuo.",
+		"action": "Conferma il mio indirizzo",
+		"note": "Il link è valido per 24 ore. Se non hai creato un account, ignora questo messaggio.",
+		"signature": "Ci vediamo in cucina"
+	},
+	"google_linked": {
+		"subject": "Un account Google è collegato al tuo account",
+		"consequence": "Ora permette di accedere a Mon Garde-Manger.",
+		"advice": "Scollegalo dalla pagina del tuo account, poi cambia la password."
+	},
+	"google_unlinked": {
+		"subject": "Il tuo account Google è scollegato",
+		"consequence": "Ora accedi con il tuo indirizzo e la tua password.",
+		"advice": "Cambia subito la password dalla pagina del tuo account."
+	},
+	"household_invitation": {
+		"subject": "{inviter} ti invita in {household}",
+		"preheader": "Condividete la dispensa, la lista della spesa e le ricette.",
+		"title": "{inviter} ti invita in {household}",
+		"lead": "Entra in questa casa su Mon Garde-Manger per condividere la dispensa, la lista della spesa e le ricette. La tua casa resta tua: niente di quello che contiene si mescola.",
+		"action": "Vedi l’invito",
+		"note": "L’invito è valido per 7 giorni. Se non hai un account, potrai crearne uno dal link. Se non conosci {inviter}, ignora questo messaggio."
+	},
+	"password_changed": {
+		"subject": "La tua password è stata modificata",
+		"preheader": "Se non eri tu, reimpostala subito.",
+		"title": "La tua {highlight} è stata modificata",
+		"highlight": "password",
+		"advice": "Reimposta subito la password: il link arriva a questo indirizzo.",
+		"action": "Reimposta la mia password"
+	},
+	"password_reset": {
+		"subject": "Reimposta la tua password",
+		"preheader": "Il link è valido per 1 ora.",
+		"title": "Una {highlight}?",
+		"highlight": "nuova password",
+		"lead": "Qualcuno, probabilmente tu, ha chiesto di reimpostare la password del tuo account.",
+		"action": "Scegli una nuova password",
+		"note": "Il link è valido per 1 ora e funziona una sola volta. Se la richiesta non viene da te, ignora questo messaggio: la tua password attuale resta valida."
+	},
+	"expiry_digest": {
+		"title": "Stamattina nella tua {highlight}",
+		"highlight": "dispensa",
+		"action": "Apri la mia dispensa",
+		"note": "Qui trovi solo le confezioni che hanno cambiato stato dall’ultimo riepilogo.",
+		"reason": "Ricevi questa email perché gli avvisi di scadenza sono attivi.",
+		"unsubscribe": "Annulla l’iscrizione",
+		"relative_day": "{daysLeft, plural, =0 {oggi} =1 {domani} one {tra # giorno} other {tra # giorni}}",
+		"relative_past_day": "{daysPast, plural, =1 {da ieri} one {da # giorno} other {da # giorni}}"
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"title": "Od czego zacząć?",
+	"ingredient": "Dodaj produkt",
+	"ingredient_why": "Najpilniejsze będzie na górze.",
+	"shopping": "Zrób listę zakupów",
+	"shopping_why": "Zakupy same zapełnią zapasy.",
+	"recipe": "Dodaj przepis",
+	"recipe_why": "Każdy krok pokazuje swoje ilości.",
+	"household": "Zaproś domowników",
+	"household_why": "Wystarczy e-mail albo link.",
+	"assistant": "Podłącz Claude lub ChatGPT",
+	"assistant_why": "Jedno zdjęcie zakupów i wszystko zapisane.",
+	"later": "Później"
+}

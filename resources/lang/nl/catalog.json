@@ -1,0 +1,45 @@
+{
+	"categories": {
+		"vegetables": "Groente",
+		"fruits": "Fruit",
+		"meat": "Vlees",
+		"fish": "Vis",
+		"dairy": "Zuivel en eieren",
+		"bakery": "Brood en gebak",
+		"meals": "Kant-en-klaar",
+		"starches": "Pasta, rijst en granen",
+		"canned": "Conserven",
+		"condiments": "Sauzen en smaakmakers",
+		"spices": "Kruiden en specerijen",
+		"sweets": "Zoet en snacks",
+		"drinks": "Dranken",
+		"other": "Overig"
+	},
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"L": "L",
+		"unit": "{count, plural, one {eenheid} other {eenheden}}",
+		"piece": "{count, plural, one {stuk} other {stuks}}",
+		"packet": "{count, plural, one {pak} other {pakken}}",
+		"box": "{count, plural, one {blik} other {blikken}}"
+	},
+	"states": {
+		"fresh": "Vers",
+		"frozen": "Diepvries",
+		"dry": "Lang houdbaar"
+	},
+	"expiry_kinds": {
+		"use_by": "TGT",
+		"best_before": "THT"
+	},
+	"aisles": {
+		"produce": "Groente en fruit",
+		"chilled": "Koeling",
+		"grocery": "Houdbaar",
+		"frozen": "Diepvries",
+		"other": "Overig"
+	},
+	"perishable": "bederfelijk"
+}

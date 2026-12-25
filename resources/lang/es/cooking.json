@@ -1,0 +1,25 @@
+{
+	"step": "Paso {number}",
+	"timer_done": "Temporizador terminado: {name}",
+	"leave": "Salir",
+	"step_of": "Paso {number} / {total}",
+	"share": "Compartir la sesión",
+	"previous": "Anterior",
+	"finish": "Terminar",
+	"next": "Siguiente",
+	"ongoing": "En curso",
+	"started_by": " · iniciada por {name}",
+	"resume": "Reanudar",
+	"scan": "Escanea para unirte",
+	"share_failed": "No se ha podido compartir la demo, inténtalo más tarde",
+	"sync_failed": "Error de sincronización",
+	"demo_title": "Demo del modo cocina",
+	"join": {
+		"title": "Unirse a una sesión",
+		"code": "Código de la sesión",
+		"submit": "Unirme"
+	},
+	"expired": "Sesión no encontrada o caducada",
+	"closed": "Sesión terminada",
+	"step_out_of": "Paso {number} de {total}"
+}

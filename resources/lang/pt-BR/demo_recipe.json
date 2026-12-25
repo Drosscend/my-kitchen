@@ -1,0 +1,63 @@
+{
+	"title": "Ratatouille de forno",
+	"description": "Legumes de verão assados devagar, até ficarem bem macios.",
+	"ingredients": {
+		"aubergine": "Berinjela",
+		"courgettes": "Abobrinhas",
+		"peppers": "Pimentões vermelhos",
+		"tomatoes": "Tomates",
+		"onion": "Cebolas",
+		"garlic": "Alho",
+		"oil": "Azeite",
+		"herbs": "Ervas de Provence",
+		"basil": "Manjericão"
+	},
+	"units": {
+		"garlic": "dentes",
+		"oil": "c. sopa",
+		"herbs": "c. chá",
+		"basil": "folhas"
+	},
+	"steps": {
+		"oven": {
+			"title": "Forno",
+			"content": "Preaqueça o forno a 200 °C, com a ventilação ligada."
+		},
+		"aubergine": {
+			"title": "Berinjela",
+			"content": "Corte {aubergine} em cubos de 2 cm, salgue e deixe escorrer em uma peneira."
+		},
+		"vegetables": {
+			"title": "Legumes",
+			"content": "Corte {courgettes} e {peppers} em cubos do mesmo tamanho."
+		},
+		"tomatoes": {
+			"title": "Tomates",
+			"content": "Separe {tomatoes}, faça um corte em cruz em cada um, mergulhe por 30 segundos em água fervente, depois tire a pele e pique."
+		},
+		"aromatics": {
+			"title": "Cebola e alho",
+			"content": "Fatie {onion} e pique {garlic}."
+		},
+		"fry": {
+			"title": "Na frigideira",
+			"content": "Refogue a cebola e o alho em um fio de azeite, em fogo médio, até ficarem translúcidos."
+		},
+		"dish": {
+			"title": "Na assadeira",
+			"content": "Lave e seque a berinjela, depois junte todos os legumes em uma assadeira. Regue com {oil} e polvilhe com {herbs}."
+		},
+		"bake": {
+			"title": "No forno",
+			"content": "Leve ao forno e mexa na metade do tempo."
+		},
+		"rest": {
+			"title": "Descanso",
+			"content": "Deixe descansar fora do forno: o caldo engrossa."
+		},
+		"serve": {
+			"title": "Para servir",
+			"content": "Pique {basil}, espalhe por cima e sirva quente, ou frio no dia seguinte."
+		}
+	}
+}

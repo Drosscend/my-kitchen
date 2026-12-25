@@ -1,0 +1,43 @@
+{
+	"title": "Częste pytania.",
+	"free": {
+		"question": "Czy Mon Garde-Manger jest naprawdę za darmo?",
+		"answer": "Tak. Aplikacja jest bezpłatna, bez reklam i bez śledzenia, a płatnego planu po prostu nie ma."
+	},
+	"install": {
+		"question": "Czy trzeba instalować aplikację?",
+		"answer": "Nie. Mon Garde-Manger otwiera się w przeglądarce, na komputerze i na telefonie. Możesz też dodać go do ekranu głównego telefonu i uruchamiać jak aplikację."
+	},
+	"assistants": {
+		"question": "Jakich asystentów AI można połączyć?",
+		"answer": "Claude i ChatGPT. Dodajesz adres konektora w asystencie, logujesz się i zezwalasz na dostęp. Wystarczą ich darmowe plany."
+	},
+	"actions": {
+		"question": "Co asystent może zrobić w mojej spiżarni?",
+		"answer": "Ma osiemnaście działań: widzi twoje domy, odczytuje zapasy, listę zakupów i przepisy, dodaje, zmienia lub usuwa produkt, zdejmuje z zapasów to, co poszło na danie, uzupełnia listę zakupów i rozpakowuje zakupy, a także zapisuje, zmienia lub usuwa przepis. Widzi tylko domy, do których należysz, a dostęp cofniesz, kiedy zechcesz."
+	},
+	"dates": {
+		"question": "Czym różni się „Należy zużyć do” od „Najlepiej spożyć przed”?",
+		"answer": "„Należy zużyć do” to termin przydatności do spożycia i dotyczy bezpieczeństwa: gdy minie, produkt dostaje oznaczenie „Po terminie”. „Najlepiej spożyć przed” to data minimalnej trwałości i dotyczy jakości: gdy minie, aplikacja radzi tylko sprawdzić produkt."
+	},
+	"alerts": {
+		"question": "Skąd będę wiedzieć, że produkt zaraz straci ważność?",
+		"answer": "To, co najpilniejsze, trafia na górę zapasów. Rano dostajesz e-mail, gdy jakieś produkty zbliżają się do swojej daty lub są już po niej, a ten sam alert może przyjść jako powiadomienie. Na stronie domu ustawisz dla każdej kategorii, ile dni wcześniej ma się pojawiać."
+	},
+	"guests": {
+		"question": "Czy bliscy muszą mieć konto, żeby ze mną gotować?",
+		"answer": "Nie. Skanują kod QR trybu gotowania albo wpisują sześciocyfrowy kod i śledzą przepis na swoim telefonie. Kroki i minutniki zmieniają się na wszystkich ekranach."
+	},
+	"family": {
+		"question": "Czy mogę dzielić spiżarnię z rodziną?",
+		"answer": "Tak. Zapraszasz domowników e-mailem lub linkiem i macie wspólne zapasy, listę zakupów i przepisy. Każdy ma własne, bezpłatne konto, a liczba osób jest nieograniczona."
+	},
+	"leaving": {
+		"question": "Co się dzieje, gdy ktoś opuszcza dom?",
+		"answer": "Traci do niego dostęp, a dodane przez tę osobę rzeczy zostają w domu. Jej własny dom w aplikacji się nie zmienia. Żeby wrócić, potrzebuje nowego zaproszenia."
+	},
+	"data": {
+		"question": "Gdzie są przechowywane moje dane?",
+		"answer": "Na serwerze w Niemczech, w Unii Europejskiej. Usuniesz je ze swojego konta, kiedy zechcesz. Wspólny dom zostaje u pozostałych domowników."
+	}
+}

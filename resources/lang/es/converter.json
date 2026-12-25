@@ -1,0 +1,33 @@
+{
+	"title": "Conversor",
+	"value": "Valor a convertir",
+	"from": "Unidad de origen",
+	"swap": "Intercambiar las unidades",
+	"to": "Unidad de destino",
+	"ingredient": "Ingrediente",
+	"enter_value": "Escribe un valor",
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"cL": "cl",
+		"L": "L",
+		"cac": "cdta.",
+		"cas": "cda."
+	},
+	"ingredients": {
+		"water": "Agua",
+		"flour": "Harina",
+		"sugar": "Azúcar",
+		"icing_sugar": "Azúcar glas",
+		"melted_butter": "Mantequilla fundida",
+		"oil": "Aceite",
+		"milk": "Leche",
+		"cream": "Nata",
+		"honey": "Miel",
+		"cocoa_powder": "Cacao en polvo",
+		"fine_salt": "Sal fina",
+		"raw_rice": "Arroz (crudo)",
+		"rolled_oats": "Copos de avena"
+	}
+}

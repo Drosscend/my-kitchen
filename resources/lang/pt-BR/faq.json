@@ -1,0 +1,43 @@
+{
+	"title": "Perguntas frequentes.",
+	"free": {
+		"question": "O Mon Garde-Manger é gratuito mesmo?",
+		"answer": "Sim. O aplicativo é gratuito, sem anúncios nem rastreamento, e não existe plano pago."
+	},
+	"install": {
+		"question": "Preciso instalar um aplicativo?",
+		"answer": "Não. O Mon Garde-Manger abre no navegador, no computador ou no celular. Você também pode adicioná-lo à tela inicial do celular e abrir como um aplicativo."
+	},
+	"assistants": {
+		"question": "Quais assistentes de IA dá para conectar?",
+		"answer": "Claude e ChatGPT. Você adiciona o endereço do conector no assistente, entra na sua conta e autoriza o acesso. Os planos gratuitos deles são suficientes."
+	},
+	"actions": {
+		"question": "O que o assistente pode fazer na minha despensa?",
+		"answer": "Ele tem dezoito ações: ver suas casas, ler o estoque, a lista de compras e as receitas, adicionar, editar ou remover um ingrediente, tirar do estoque o que um prato usou, preencher a lista de compras e guardar as compras, e salvar, editar ou excluir uma receita. Ele só vê as casas de que você faz parte, e você retira o acesso quando quiser."
+	},
+	"dates": {
+		"question": "Qual é a diferença entre “validade” e “melhor antes”?",
+		"answer": "A validade é um limite de segurança: passou da data, o produto é marcado como vencido. “Melhor antes” fala de qualidade e corresponde ao “consumir preferencialmente antes de” do rótulo: passou da data, o aplicativo só sugere que você verifique o produto."
+	},
+	"alerts": {
+		"question": "Como fico sabendo que um produto vai vencer?",
+		"answer": "O que vence primeiro sobe para o topo do estoque. De manhã, você recebe um e-mail quando há produtos perto da data ou já vencidos, e o mesmo alerta pode chegar por notificação. A antecedência, em dias, é definida por categoria na página da sua casa."
+	},
+	"guests": {
+		"question": "Meus amigos precisam criar uma conta para cozinhar comigo?",
+		"answer": "Não. Eles escaneiam o QR code do modo cozinha, ou digitam o código de seis dígitos, e acompanham a receita no celular. Os passos e os timers avançam em todas as telas."
+	},
+	"family": {
+		"question": "Posso compartilhar minha despensa com a família?",
+		"answer": "Sim. Você convida quem mora com você por e-mail ou por link, e todos compartilham o estoque, a lista de compras e as receitas. Cada pessoa tem sua própria conta, gratuita, e não há limite de pessoas."
+	},
+	"leaving": {
+		"question": "O que acontece quando alguém sai da casa?",
+		"answer": "A pessoa perde o acesso, e o que ela adicionou fica na casa. A casa dela não muda. Para voltar, é preciso um novo convite."
+	},
+	"data": {
+		"question": "Onde ficam meus dados?",
+		"answer": "Em um servidor na Alemanha, na União Europeia. Você os exclui quando quiser pela sua conta. Uma casa compartilhada fica com os outros membros."
+	}
+}

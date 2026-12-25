@@ -1,0 +1,18 @@
+{
+	"choose_date": "Escolher uma data",
+	"no_date": "Sem data",
+	"exact_date": "Data exata",
+	"label": "Validade",
+	"missing": "Escolha uma data ou “Sem data”",
+	"durations": {
+		"days": "{count, plural, one {# dia} other {# dias}}",
+		"weeks": "{count, plural, one {# semana} other {# semanas}}",
+		"months": "{count, plural, one {# mês} other {# meses}}",
+		"years": "{count, plural, one {# ano} other {# anos}}"
+	},
+	"today": "Hoje",
+	"tomorrow": "Amanhã",
+	"in_days": "Em {count} dias",
+	"expired": "Vencido",
+	"check": "Verificar"
+}

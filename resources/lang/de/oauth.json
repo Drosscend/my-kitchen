@@ -1,0 +1,15 @@
+{
+	"authorize": {
+		"page_title": "Assistenten erlauben",
+		"title": "Zugriff für {client} erlauben?",
+		"text": "<strong>{client}</strong> kann Vorrat, Einkaufsliste und Rezepte aller deiner Haushalte lesen und ändern, bis du den Zugriff über dein Konto entziehst.",
+		"redirect": "Du wirst zu <strong>{host}</strong> weitergeleitet.",
+		"local": "Diese App läuft auf deinem Computer. Erlaube den Zugriff nur, wenn du die Verbindung gerade selbst gestartet hast.",
+		"deny": "Ablehnen",
+		"approve": "Erlauben"
+	},
+	"error": {
+		"title": "Verbindung fehlgeschlagen",
+		"text": "Der Assistent konnte nicht mit Mon Garde-Manger verbunden werden. Starte die Verbindung im Assistenten noch einmal."
+	}
+}

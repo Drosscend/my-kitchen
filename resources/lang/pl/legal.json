@@ -1,0 +1,91 @@
+{
+	"translation": "Ta strona jest tłumaczeniem: wiążąca jest wyłącznie wersja francuska.",
+	"title": "Informacje prawne",
+	"updated": "Aktualizacja: 25 grudnia 2026",
+	"publisher": {
+		"title": "Wydawca serwisu",
+		"text": "Wydawcą serwisu Mon Garde-Manger jest osoba prywatna, Kévin Véronési, odpowiedzialna także za publikację treści.",
+		"contact": "Kontakt: <contact></contact>"
+	},
+	"hosting": {
+		"title": "Hosting",
+		"host": "Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Niemcy. Telefon: +49 (0)9831 505-0.",
+		"europe": "Dane są przechowywane w Unii Europejskiej."
+	},
+	"property": {
+		"title": "Własność intelektualna",
+		"site": "Właścicielem kodu, tekstów i grafik serwisu jest Kévin Véronési, o ile nie zaznaczono inaczej. Każde zwielokrotnienie wymaga uprzedniej zgody.",
+		"yours": "Wprowadzane przez ciebie zapasy, lista zakupów i przepisy pozostają twoje: służą wyłącznie do świadczenia ci usługi."
+	},
+	"terms": {
+		"title": "Regulamin",
+		"text": "Mon Garde-Manger to usługa bezpłatna. Założenie konta, także przez Google, oznacza akceptację poniższych warunków.",
+		"service_title": "Usługa",
+		"service": "Usługa jest świadczona w stanie, w jakim jest, bez gwarancji dostępności ani braku błędów. Wydawca może ją zmieniać, przerywać na czas prac technicznych lub zakończyć. W razie ostatecznego zakończenia w miarę możliwości uprzedzi e-mailem, aby dać ci czas na odzyskanie danych.",
+		"account": "Konto wymaga ważnego adresu e-mail, który należy do ciebie. Odpowiadasz za poufność swojego hasła i za to, co dzieje się na twoim koncie, także za działania asystentów, którym zezwalasz na dostęp.",
+		"use_title": "Dozwolone korzystanie",
+		"use": "Usługa jest przeznaczona do użytku osobistego. Zabrania się:",
+		"use_data": "prób uzyskania dostępu do danych innego konta;",
+		"use_abuse": "zakłócania działania usługi, obchodzenia jej zabezpieczeń lub automatycznego odpytywania jej w sposób stanowiący nadużycie;",
+		"use_illegal": "zapisywania w niej treści bezprawnych.",
+		"use_cooking": "Udostępnioną sesję gotowania widzi każdy, kto zna jej kod: nie umieszczaj w niej nic poufnego.",
+		"food_title": "Daty ważności i przepisy",
+		"food": "Alerty o datach ważności, progi zapasu i przeliczenia jednostek mają charakter orientacyjny: są obliczane na podstawie wprowadzonych przez ciebie danych i nie zastępują ani informacji na opakowaniu, ani własnej oceny. To samo dotyczy przepisów, także tych napisanych przez asystenta. Przed spożyciem zawsze sprawdź stan żywności.",
+		"liability_title": "Odpowiedzialność",
+		"liability": "Wydawca nie ponosi odpowiedzialności za niedostępność usługi, utratę danych ani skutki błędnych informacji. Jeśli zależy ci na zapasach, pamiętaj o zrobieniu ich kopii.",
+		"suspension_title": "Zawieszenie i usunięcie",
+		"suspension": "Wydawca może zawiesić lub usunąć konto, które narusza ten regulamin. Swoje konto możesz usunąć w każdej chwili na stronie konta.",
+		"changes_title": "Zmiany i prawo właściwe",
+		"changes": "Regulamin może się zmieniać: data aktualizacji znajduje się u góry strony. Podlega prawu francuskiemu."
+	},
+	"account_title": "Konto",
+	"privacy": {
+		"title": "Dane osobowe",
+		"text": "Administratorem danych jest Kévin Véronési. Dane służą wyłącznie do działania aplikacji: nie są sprzedawane, wykorzystywane do celów reklamowych ani przekazywane poza Unię Europejską, z wyjątkiem usług, z których korzystasz z własnego wyboru (Google, połączeni asystenci, powiadomienia).",
+		"account": "Konto przechowuje twój adres e-mail, imię, język, strefę czasową i hasło, zapisane w postaci skrótu, nigdy jawnie. Dane te są niezbędne do świadczenia usługi, o którą prosisz, zakładając konto. Pozostali domownicy twoich domów widzą twoje imię i adres.",
+		"deletion_title": "Usunięcie konta",
+		"deletion": "Usuwając konto, możesz podać powód. Odpowiedź trafia e-mailem do wydawcy razem z wiekiem konta, bez twojego imienia i adresu, a wybrany powód jest liczony w statystykach odwiedzin. Służy to wyłącznie ulepszaniu aplikacji.",
+		"content_title": "Zapasy, zakupy i przepisy",
+		"content": "Produkty, ich opakowania i daty ważności, lista zakupów i przepisy są przypisane do twojego domu. Dostęp mają do nich tylko domownicy i asystenci, którym na to zezwolą, z wyjątkiem tego, co udostępnisz w trybie gotowania.",
+		"cooking_title": "Udostępniony tryb gotowania",
+		"cooking": "Uruchomienie sesji gotowania tworzy kopię przepisu, którą bez konta może odczytać każdy, kto zna jej sześciocyfrowy kod. Kopia przestaje być dostępna sześć godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie jest usuwana.",
+		"google_title": "Logowanie przez Google",
+		"google": "Jeśli logujesz się przez Google lub łączysz swoje konto Google, Google przekazuje twoje imię i nazwisko, adres e-mail, informację o jego zweryfikowaniu oraz twój identyfikator Google. Identyfikator jest przechowywany, aby rozpoznać cię przy kolejnych logowaniach, do czasu odłączenia go lub usunięcia konta, podobnie jak adres i imię, jeśli takie logowanie tworzy konto. Aplikacja nigdy nie otrzymuje twojego hasła Google i nie ma dostępu do żadnych innych danych z konta Google. Google przetwarza te informacje zgodnie ze swoją <policy>polityką prywatności</policy>.",
+		"assistants_title": "Połączeni asystenci",
+		"assistants": "Gdy na stronie zgody zezwolisz asystentowi (Claude, ChatGPT…) na dostęp, może on w twoim imieniu odczytywać i zmieniać zapasy, listę zakupów i przepisy wszystkich twoich domów. Aplikacja przechowuje tę zgodę, nazwę asystenta, daty udzielenia zgody i ostatniego użycia oraz jego tokeny w postaci skrótu. To, co asystent odczyta, przetwarza następnie jego dostawca, zgodnie z własną polityką prywatności, czasem poza Unią Europejską. Ten dostęp możesz cofnąć w każdej chwili na swoim koncie.",
+		"mails_title": "E-maile",
+		"mails": "Twój adres służy wyłącznie do wiadomości związanych z kontem: potwierdzenia adresu, resetowania hasła, alertów bezpieczeństwa, zaproszeń do domu i przypomnień o datach ważności. Przypomnienia są domyślnie włączone, a wyłączysz je na swoim koncie lub jednym kliknięciem w swojej poczcie. Nie wysyłamy newslettera ani żadnych informacji handlowych.",
+		"mails_memory": "Aby nie wysyłać ci dwa razy tego samego przypomnienia, aplikacja zapamiętuje zgłoszone już opakowania i datę wysyłki.",
+		"mails_invited": "Gdy ktoś z domowników zaprasza inną osobę e-mailem, jej adres jest przechowywany do czasu odpowiedzi, a najpóźniej do nocy po wygaśnięciu zaproszenia, które następuje po siedmiu dniach.",
+		"push_title": "Powiadomienia",
+		"push": "Jeśli włączysz powiadomienia na urządzeniu, aplikacja przechowuje jego nazwę, na przykład Chrome na Windows, adres powiadomień podany przez przeglądarkę i jej klucze szyfrujące. Służą do przypomnień o datach ważności, alertów bezpieczeństwa i informowania o rozpoczęciu gotowania. Wiadomości są szyfrowane i przechodzą przez usługę powiadomień twojej przeglądarki (Google, Apple, Mozilla lub Microsoft), czasem poza Unią Europejską. Urządzenie możesz usunąć w każdej chwili na swoim koncie.",
+		"security_title": "Bezpieczeństwo",
+		"security": "Aby ograniczyć nadużycia, twój adres IP służy do liczenia prób logowania, rejestracji i wysyłania e-maili. Licznik pozostaje w pamięci, nigdy nie trafia do bazy danych i jest kasowany najpóźniej po godzinie.",
+		"audience_title": "Statystyki odwiedzin",
+		"audience": "Serwis mierzy ruch za pomocą narzędzia <umami>Umami</umami>, hostowanego przez wydawcę. Umami nie zapisuje plików cookie i nie zbiera danych osobowych: statystyki są anonimowe i zbiorcze, więc zgoda nie jest potrzebna.",
+		"cookies_title": "Pliki cookie",
+		"cookies": "Serwis nie używa reklamowych ani śledzących plików cookie. Zapisuje tylko techniczne pliki cookie, niezbędne do działania i zwolnione z obowiązku uzyskania zgody:",
+		"cookie_session": "<name>adonis-session</name> utrzymuje twoją sesję przez 30 dni;",
+		"cookie_csrf": "<name>XSRF-TOKEN</name> chroni formularze przed fałszowaniem żądań;",
+		"cookie_google": "<name>google_oauth_state</name> zabezpiecza logowanie przez Google i znika po powrocie do serwisu;",
+		"cookie_household": "<name>household</name> przez 400 dni pamięta dom ostatnio otwarty na tym urządzeniu;",
+		"cookie_welcome": "<name>pantry-welcome</name> przez rok pamięta, że okno powitalne zostało zamknięte;",
+		"cookie_locale": "<name>locale</name> przez rok pamięta język ostatnio otwartej strony publicznej;",
+		"cookie_oauth": "pliki cookie serwera autoryzacji, pod adresem <name>/oauth</name>, na czas udzielania zgody asystentowi."
+	},
+	"retention": {
+		"title": "Okresy przechowywania danych",
+		"account": "Konto: dopóki nie usuniesz go na stronie konta, co kasuje je natychmiast i bezpowrotnie.",
+		"content": "Zapasy, lista zakupów i przepisy: dopóki istnieje ich dom. Dom, w którym nie ma nikogo poza tobą, jest usuwany razem z kontem. Wspólny dom zostaje u pozostałych domowników, z całą zawartością.",
+		"links": "Linki potwierdzające adres: 24 godziny. Linki do resetowania hasła: 1 godzina.",
+		"cooking": "Udostępnione sesje gotowania: niedostępne 6 godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie usuwane przy uruchomieniu innej sesji.",
+		"devices": "Urządzenia z powiadomieniami: do ich usunięcia albo do anulowania subskrypcji przez przeglądarkę.",
+		"reminders": "Wysłane przypomnienia: do następnego dnia po usunięciu opakowania.",
+		"assistants": "Dostęp asystentów: do cofnięcia, najwyżej rok. Dostęp nieużywany przez 30 dni wygasa samoczynnie."
+	},
+	"rights": {
+		"title": "Twoje prawa",
+		"text": "Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia i przenoszenia, a także prawo do sprzeciwu i do ograniczenia przetwarzania. Z większości skorzystasz bezpośrednio w aplikacji: imię i adres zmienisz, a konto usuniesz na stronie <account>Moje konto</account>, zapasy skopiujesz w formacie Markdown na stronie zapasów, na komputerze. W pozostałych sprawach napisz na adres <contact></contact>.",
+		"complaint": "Możesz też wnieść skargę do <cnil>CNIL</cnil>, francuskiego organu ochrony danych."
+	}
+}

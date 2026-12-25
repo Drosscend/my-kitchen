@@ -1,0 +1,31 @@
+{
+	"title": "Je boodschappenlijst en voorraadkast, gedeeld met je gezin.",
+	"lead": "Nodig de mensen uit met wie je woont: jullie hebben dezelfde voorraad, dezelfde boodschappenlijst en dezelfde recepten, ieder met een eigen account. Het is gratis, met hoeveel jullie ook zijn.",
+	"inventory_alt": "Voorraad op een telefoon: elk product met de hoeveelheid en de houdbaarheidsdatum.",
+	"shopping_alt": "Boodschappenlijst op een telefoon: nog 15 artikelen te kopen, schap voor schap, en 8 in het mandje.",
+	"kitchen": {
+		"title": "Eén keuken, op ieders telefoon.",
+		"text": "Een huishouden brengt de mensen samen die een keuken delen. Elk lid kan alles bekijken en wijzigen, op telefoon of computer.",
+		"inventory": "<strong>De voorraad</strong> laat zien wat er nog in huis is, ook als iemand anders de boodschappen heeft opgeruimd.",
+		"shopping": "<strong>Op de <link>boodschappenlijst</link></strong> staat alles wat jullie hebben toegevoegd. Wat op is, komt er vanzelf bij.",
+		"recipes": "<strong>De <link>recepten</link></strong> staan in een gezamenlijk receptenboek, dat iedereen aanvult en verbetert.",
+		"cooking": "<strong>Start iemand een recept in de kookmodus</strong>, dan zien de andere leden het ook en openen ze het zonder code.",
+		"morning": "<strong>’s Ochtends krijgt elk lid</strong> een e-mail als een product <expiry>zijn datum nadert</expiry>."
+	},
+	"invite": {
+		"title": "Uitnodigen per <email>e-mail</email> of met een link.",
+		"text": "Op de pagina van je huishouden stuur je een uitnodiging naar een e-mailadres, of maak je een link die je in een gesprek plakt. Wie de uitnodiging opent, maakt zo nodig een account aan en doet mee met het huishouden.",
+		"seven_days": "<strong>Een uitnodiging is zeven dagen geldig.</strong> Eén link werkt voor meerdere personen, en je trekt hem in wanneer je wilt.",
+		"manage": "<strong>Jij beheert je huishouden</strong>: jij nodigt uit, verwijdert leden en bepaalt hoe vroeg de waarschuwingen komen.",
+		"guest": "<strong>Kookt er een avondje een vriend mee?</strong> Dan is geen uitnodiging of account nodig: de QR-code van de kookmodus scannen is genoeg."
+	},
+	"households": {
+		"title": "Jouw huishouden, en die van anderen.",
+		"text": "Je huishouden wordt aangemaakt als je een account maakt. Je kunt ook meedoen met andere, bijvoorbeeld dat van je ouders of je studentenhuis, en boven in het scherm wissel je ertussen.",
+		"apart": "<strong>Er wordt niets samengevoegd.</strong> Elk huishouden houdt zijn eigen voorraad, lijst en recepten.",
+		"leave": "<strong>Een ander huishouden kun je weer verlaten.</strong> Wat je hebt toegevoegd, blijft daar, en aan dat van jou verandert niets.",
+		"alerts": "<strong>Waarschuwingen zet je per huishouden uit</strong>, als je alleen die van jezelf wilt volgen.",
+		"assistant": "<strong>Je <link>AI-assistent</link></strong> werkt in al je huishoudens, en vraagt welk je bedoelt als je het niet zegt."
+	},
+	"start": "Maak je huishouden aan en nodig je huisgenoten uit."
+}

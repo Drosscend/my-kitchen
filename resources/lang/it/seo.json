@@ -1,0 +1,30 @@
+{
+	"assistant": {
+		"title": "Collega Claude e ChatGPT al tuo frigo e alle tue ricette",
+		"description": "Collega la dispensa a Claude o a ChatGPT: aggiungi la spesa con una foto, chiedi una ricetta con quello che sta per scadere e lascia aggiornare le scorte."
+	},
+	"sharing": {
+		"title": "Lista della spesa e dispensa condivise in famiglia",
+		"description": "App gratis per condividere lista della spesa, inventario della dispensa e ricette in famiglia, in coppia o tra coinquilini. Inviti via email o con un link."
+	},
+	"legal": {
+		"title": "Note legali",
+		"description": "Gestore, hosting, condizioni d’uso e dati personali di Mon Garde-Manger."
+	},
+	"recipes": {
+		"title": "App ricettario gratis per salvare e cucinare le tue ricette",
+		"description": "Salva le tue ricette in un’app gratuita: ricerca per ingrediente, passaggi con le quantità, timer e modalità cucina su più schermi."
+	},
+	"shopping": {
+		"title": "App per la lista della spesa collegata alla dispensa",
+		"description": "App gratis: i prodotti finiti e gli ingredienti delle ricette vanno nella lista della spesa, per reparto, poi gli acquisti passano nell’inventario."
+	},
+	"home": {
+		"title": "App per gestire la dispensa e le ricette, con Claude",
+		"description": "App gratis per tenere l’inventario della dispensa con le date di scadenza e raccogliere le tue ricette. Si collega a Claude o a ChatGPT."
+	},
+	"expiry": {
+		"title": "App per le scadenze degli alimenti in frigo e dispensa",
+		"description": "Annota la scadenza o il TMC di ogni prodotto: quello che scade prima sale in cima, e un’email o una notifica ti avvisa la mattina. App gratuita."
+	}
+}

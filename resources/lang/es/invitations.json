@@ -1,0 +1,14 @@
+{
+	"expired": {
+		"title": "Invitación caducada",
+		"text": "Este enlace de invitación ya no es válido: ha caducado o se ha cancelado. Pide uno nuevo a la persona que te invitó."
+	},
+	"join_household": "Unirme a {household}",
+	"valid_until": "Invitación válida hasta el {day}",
+	"text": "{inviter} te invita a compartir la despensa, la lista de la compra y las recetas de este hogar. Conservas tu propio hogar: nada de lo que contiene se mezcla.",
+	"verify": "Confirma antes tu correo electrónico con el enlace que recibiste al registrarte y vuelve aquí.",
+	"verify_action": "Confirmar mi correo",
+	"already_member": "Ya formas parte de este hogar.",
+	"open": "Abrir el hogar",
+	"join": "Unirme al hogar"
+}

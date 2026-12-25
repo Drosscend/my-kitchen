@@ -1,0 +1,30 @@
+{
+	"assistant": {
+		"title": "Claude und ChatGPT mit Kühlschrank und Rezepten verbinden",
+		"description": "Verbinde deinen Vorrat mit Claude oder ChatGPT: Einkauf per Foto eintragen, Rezepte mit dem finden, was bald abläuft, und den Vorrat aktuell halten."
+	},
+	"sharing": {
+		"title": "Einkaufsliste und Vorrat mit der Familie teilen",
+		"description": "Kostenlose App, um Einkaufsliste, Vorrat und Rezepte zu teilen: in der Familie, zu zweit oder in der WG. Einladung per E-Mail oder Link."
+	},
+	"legal": {
+		"title": "Impressum",
+		"description": "Anbieter, Hosting, Nutzungsbedingungen und Datenschutz von Mon Garde-Manger."
+	},
+	"recipes": {
+		"title": "Kostenlose Rezepte-App zum Sammeln und Kochen",
+		"description": "Rezepte sammeln in einer kostenlosen App: Suche nach Zutaten, Schritte mit Mengenangaben, Timer und Kochmodus auf mehreren Bildschirmen."
+	},
+	"shopping": {
+		"title": "Einkaufslisten-App, die deinen Vorrat kennt",
+		"description": "Kostenlose App: Was aufgebraucht ist oder für ein Rezept fehlt, kommt auf die Einkaufsliste, nach Abteilung sortiert, und nach dem Einkauf in den Vorrat."
+	},
+	"home": {
+		"title": "Vorratsverwaltung und Rezepte in einer App, mit Claude",
+		"description": "Kostenlose App zur Vorratsverwaltung: Lebensmittel mit Ablaufdatum im Blick behalten und Rezepte sammeln. Verbindet sich mit Claude oder ChatGPT."
+	},
+	"expiry": {
+		"title": "Ablaufdatum-App: MHD von Lebensmitteln im Blick behalten",
+		"description": "Trag MHD oder Verbrauchsdatum ein: Was bald abläuft, steht oben, und morgens warnt dich eine E-Mail oder Mitteilung. Kostenlose App gegen Verschwendung."
+	}
+}

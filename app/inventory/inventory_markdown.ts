@@ -5,7 +5,7 @@ import type { I18n } from '@adonisjs/i18n';
 function expiries(i18n: I18n, item: IngredientView) {
 	return item.batches
 		.filter((batch) => batch.expiresOn !== null)
-		.map((batch) => `, ${i18n.t(`catalog.expiry_kinds.${batch.expiryKind}`)} ${batch.expiresOn} : ${batch.quantity}`)
+		.map((batch) => `, ${i18n.t(`catalog.expiry_kinds.${batch.expiryKind}`)} ${batch.expiresOn}: ${batch.quantity}`)
 		.join('');
 }
 

@@ -8,8 +8,14 @@ import type { I18n } from '@adonisjs/i18n';
  * The names Facebook knows the languages by.
  */
 const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
-	fr: 'fr_FR',
-	en: 'en_GB',
+	'fr': 'fr_FR',
+	'en': 'en_GB',
+	'de': 'de_DE',
+	'es': 'es_ES',
+	'pt-BR': 'pt_BR',
+	'it': 'it_IT',
+	'pl': 'pl_PL',
+	'nl': 'nl_NL',
 };
 
 export function publicPageUrl(page: PublicPage, locale: Locale) {

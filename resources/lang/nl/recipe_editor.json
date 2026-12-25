@@ -1,0 +1,45 @@
+{
+	"guide": {
+		"title": "Zo werkt het",
+		"ingredients": "Typ “200 g bloem” in het ingrediëntenveld en druk op Enter: hoeveelheid, eenheid en naam worden herkend. Tik op een ingrediënt om het te bewerken.",
+		"mentions": "Tik in een stap op een ingrediënt om het te vermelden, of typ @ op een computer. De hoeveelheid staat erbij en verandert met je mee.",
+		"timer": "Timer zet een aftelklok bij de stap, die je start tijdens het koken.",
+		"notes": "In de notities maak je tekst vet met de knop B of met **tekst**."
+	},
+	"servings": "Porties",
+	"fewer_servings": "Eén portie minder",
+	"more_servings": "Eén portie meer",
+	"add_ingredient": "Ingrediënt toevoegen",
+	"ingredient_example": "200 g bloem",
+	"move_up": "Omhoog",
+	"move_down": "Omlaag",
+	"remove_ingredient": "Ingrediënt weghalen",
+	"bold": "Vet",
+	"title": "Titel van het recept",
+	"title_missing": "Geef het recept een titel",
+	"description": "Beschrijving",
+	"add_step": "Stap toevoegen",
+	"step": {
+		"placeholder": "Beschrijf de stap",
+		"title_of": "Titel van stap {number}",
+		"title": "Titel",
+		"timer_of": "Timer van stap {number}, in minuten",
+		"minutes": "min",
+		"remove_timer": "Timer weghalen",
+		"mention": "Ingrediënt vermelden",
+		"timer": "Timer",
+		"move_up": "Stap omhoog",
+		"move_down": "Stap omlaag",
+		"delete": "Stap verwijderen",
+		"timer_mention": "timer"
+	},
+	"leave": "Weggaan zonder de wijzigingen op te slaan?",
+	"parts": {
+		"ingredient": "Ingrediënt",
+		"title": "Titel",
+		"description": "Beschrijving",
+		"notes": "Notities",
+		"baseServings": "Porties"
+	},
+	"refused": "<strong>{part}</strong>: {message}"
+}

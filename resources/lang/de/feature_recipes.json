@@ -1,0 +1,27 @@
+{
+	"title": "Eine App, die deine Rezepte sammelt und beim Kochen hilft.",
+	"lead": "Mon Garde-Manger bewahrt deine Rezepte am selben Ort auf wie deinen Vorrat. Jeder Schritt zeigt die Zutaten, die er braucht, Timer startest du direkt im Rezept, und deine Gäste folgen auf ihrem Handy, während du kochst.",
+	"library": {
+		"title": "Alle deine Rezepte, eine Suche entfernt.",
+		"text": "Die Sammlung zeigt deine Rezepte als Karten. Du findest sie über ihren Namen oder eine ihrer Zutaten und sortierst sie nach Datum, von A bis Z oder von schnell bis aufwendig.",
+		"search": "<strong>Die Suche nach Zutaten</strong> findet alle Rezepte für die Zucchini, die noch übrig ist.",
+		"notes": "<strong>Notizen</strong> merken sich deine Kniffe fürs nächste Mal.",
+		"copy": "<strong>„Rezept kopieren“</strong> macht daraus einen Text zum Verschicken.",
+		"shared": "<strong>Eine gemeinsame Sammlung</strong>: Wenn ihr <sharing>als Familie teilt</sharing>, können alle Rezepte ergänzen und verbessern."
+	},
+	"steps": {
+		"title": "Die Mengen in jedem Schritt.",
+		"text": "Beim Schreiben fügst du in jeden Schritt die Zutaten ein, die er braucht. Beim Kochen liest du dann „200 g Mehl“ direkt im Schritt, statt mit Teig an den Händen zur Liste hochzuscrollen.",
+		"timer": "<strong>Ein Timer pro Schritt</strong>, mit einem Tipp gestartet.",
+		"converter": "<strong>Ein Umrechner</strong> macht aus Gramm Milliliter oder Löffel und berücksichtigt dabei die Dichte von Mehl, Zucker oder geschmolzener Butter."
+	},
+	"cooking": {
+		"title": "Ein Kochmodus zum Mitmachen.",
+		"text": "Der Kochmodus zeigt das Rezept im Vollbild, einen Schritt nach dem anderen. Wer mitkocht, scannt einen QR-Code oder gibt einen sechsstelligen Code ein, ganz ohne Konto. Wechselt jemand den Schritt oder startet einen Timer, ziehen alle Bildschirme mit."
+	},
+	"assistant": {
+		"title": "Dein Assistent schreibt das Rezept für dich.",
+		"text": "Verbunden mit Claude oder ChatGPT übernimmt Mon Garde-Manger die Rezepte, die der Assistent aus einer Idee, einem Link oder dem Foto eines Kochbuchs schreibt. Er kann dir auch ein Gericht mit dem vorschlagen, <expiry>was bald abläuft</expiry>."
+	},
+	"start": "Fang mit deinem Lieblingsrezept an."
+}

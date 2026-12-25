@@ -1,0 +1,33 @@
+{
+	"title": "Omrekenen",
+	"value": "Om te rekenen waarde",
+	"from": "Van",
+	"swap": "Eenheden omwisselen",
+	"to": "Naar",
+	"ingredient": "Ingrediënt",
+	"enter_value": "Vul een waarde in",
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"cL": "cl",
+		"L": "L",
+		"cac": "tl",
+		"cas": "el"
+	},
+	"ingredients": {
+		"water": "Water",
+		"flour": "Bloem",
+		"sugar": "Suiker",
+		"icing_sugar": "Poedersuiker",
+		"melted_butter": "Gesmolten boter",
+		"oil": "Olie",
+		"milk": "Melk",
+		"cream": "Room",
+		"honey": "Honing",
+		"cocoa_powder": "Cacaopoeder",
+		"fine_salt": "Fijn zout",
+		"raw_rice": "Rijst (ongekookt)",
+		"rolled_oats": "Havermout"
+	}
+}

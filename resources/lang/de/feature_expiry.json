@@ -1,0 +1,28 @@
+{
+	"title": "Die App, die die Ablaufdaten in Kühlschrank und Vorratsschrank im Blick behält.",
+	"lead": "Du trägst jedes Produkt mit seiner Menge und dem Datum von der Packung ein. Mon Garde-Manger stellt nach oben, was zuerst abläuft, und sagt dir morgens Bescheid, wenn ein Datum näher rückt.",
+	"kinds": {
+		"title": "Verbrauchsdatum oder MHD: Jedes Datum zählt auf seine Art.",
+		"text": "Das Verbrauchsdatum („zu verbrauchen bis“) ist eine Sicherheitsgrenze: Ist es überschritten, gilt das Produkt als abgelaufen. Das Mindesthaltbarkeitsdatum (MHD) sagt nur etwas über die Qualität: Ist es überschritten, rät dir die App lediglich, das Produkt zu prüfen.",
+		"fresh": "<strong>Frische Produkte</strong> melden sich ein paar Tage vor ihrem Datum.",
+		"dry": "<strong>Haltbare Lebensmittel</strong> melden sich zwei Wochen vorher, Gewürze einen Monat.",
+		"days": "<strong>Den Vorlauf bestimmst du</strong> für jede Kategorie auf der Seite deines Haushalts."
+	},
+	"lots": {
+		"title": "Ein Datum pro Packung.",
+		"text": "Hast du zwei Becher Sahne im Abstand von einer Woche gekauft, behält jeder sein Datum. Nimmst du etwas heraus, leert sich zuerst die Packung, die am frühesten abläuft.",
+		"freeze": "<strong>Einfrieren hält das Datum an.</strong> Sobald du die Packung aus dem Gefrierfach nimmst, zählt sie wieder für die Warnungen.",
+		"threshold": "<strong>Ein Mindestbestand</strong> setzt das Produkt auf deine <shopping>Einkaufsliste</shopping>."
+	},
+	"digest": {
+		"title": "Der Überblick am Morgen.",
+		"text": "Um 8 Uhr bekommst du eine E-Mail mit den Produkten, die seit dem letzten Überblick kurz vor ihr Datum oder darüber hinaus gerückt sind. Dieselbe Warnung kann als Mitteilung auf deinem Handy oder Computer ankommen. Gibt es nichts Neues, bekommst du nichts.",
+		"off": "<strong>Der Überblick lässt sich abschalten</strong>, über dein Konto, per E-Mail genauso wie als Mitteilung.",
+		"household": "<strong>Dein ganzer Haushalt weiß Bescheid</strong>, wenn du <sharing>deinen Vorrat teilst</sharing>.",
+		"iphone": "<strong>Auf dem iPhone</strong> musst du die App für Mitteilungen zum Home-Bildschirm hinzufügen."
+	},
+	"recipe": {
+		"title": "Ein Rezept mit dem, was bald abläuft.",
+		"text": "Verbunden mit Claude oder ChatGPT liest dein Assistent, was bald abläuft, und schlägt dir ein Gericht zum Aufbrauchen vor. Gefällt es dir, speichert er es in <recipes>deinen Rezepten</recipes> und nimmt danach aus dem Vorrat, was du verbraucht hast."
+	}
+}

@@ -1,0 +1,63 @@
+{
+	"title": "Ratatouille aus dem Ofen",
+	"description": "Sonnengereiftes Gemüse, langsam im Ofen geschmort.",
+	"ingredients": {
+		"aubergine": "Aubergine",
+		"courgettes": "Zucchini",
+		"peppers": "Rote Paprika",
+		"tomatoes": "Tomaten",
+		"onion": "Zwiebeln",
+		"garlic": "Knoblauch",
+		"oil": "Olivenöl",
+		"herbs": "Kräuter der Provence",
+		"basil": "Basilikum"
+	},
+	"units": {
+		"garlic": "Zehen",
+		"oil": "EL",
+		"herbs": "TL",
+		"basil": "Blätter"
+	},
+	"steps": {
+		"oven": {
+			"title": "Ofen",
+			"content": "Den Ofen auf 200 °C Umluft vorheizen."
+		},
+		"aubergine": {
+			"title": "Aubergine",
+			"content": "{aubergine} in 2 cm große Würfel schneiden, salzen und in einem Sieb Wasser ziehen lassen."
+		},
+		"vegetables": {
+			"title": "Gemüse",
+			"content": "{courgettes} und {peppers} in gleich große Würfel schneiden."
+		},
+		"tomatoes": {
+			"title": "Tomaten",
+			"content": "{tomatoes} kreuzweise einritzen, 30 Sekunden in kochendes Wasser tauchen, dann häuten und grob hacken."
+		},
+		"aromatics": {
+			"title": "Zwiebeln und Knoblauch",
+			"content": "{onion} in feine Streifen schneiden und {garlic} hacken."
+		},
+		"fry": {
+			"title": "In der Pfanne",
+			"content": "Zwiebeln und Knoblauch in etwas Öl bei mittlerer Hitze glasig dünsten."
+		},
+		"dish": {
+			"title": "In der Form",
+			"content": "Die Aubergine abspülen und trocken tupfen, dann das ganze Gemüse in eine Auflaufform geben. Mit {oil} beträufeln und mit {herbs} bestreuen."
+		},
+		"bake": {
+			"title": "Backen",
+			"content": "In den Ofen schieben und nach der Hälfte der Zeit umrühren."
+		},
+		"rest": {
+			"title": "Ruhen",
+			"content": "Außerhalb des Ofens ruhen lassen: Der Saft dickt ein."
+		},
+		"serve": {
+			"title": "Servieren",
+			"content": "{basil} fein schneiden und darüberstreuen. Heiß servieren, oder kalt am nächsten Tag."
+		}
+	}
+}

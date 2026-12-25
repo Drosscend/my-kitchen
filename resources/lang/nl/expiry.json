@@ -1,0 +1,18 @@
+{
+	"choose_date": "Kies een datum",
+	"no_date": "Zonder datum",
+	"exact_date": "Exacte datum",
+	"label": "Houdbaarheid",
+	"missing": "Kies een datum, of “Zonder datum”",
+	"durations": {
+		"days": "{count, plural, one {# dag} other {# dagen}}",
+		"weeks": "{count, plural, one {# week} other {# weken}}",
+		"months": "{count, plural, one {# maand} other {# maanden}}",
+		"years": "{count, plural, one {# jaar} other {# jaar}}"
+	},
+	"today": "Vandaag",
+	"tomorrow": "Morgen",
+	"in_days": "Nog {count} dagen",
+	"expired": "Verlopen",
+	"check": "Te checken"
+}

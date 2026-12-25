@@ -1,0 +1,38 @@
+{
+	"note_yogurt": "yogurt: quale prima?",
+	"note_mozzarella": "mozzarella aperta <s>ieri</s> l’altro ieri?",
+	"note_cream": "panna aperta <span>quando</span> ??",
+	"note_strawberries": "fragole <struck>mar</struck> <struck>mer</struck> ancora buone?",
+	"note_spinach": "spinaci entro… sabato?",
+	"note_aubergine": "melanzana presa lunedì (?)",
+	"most_urgent": "↑ il più urgente in alto",
+	"compare": "Confronta il frigo senza e con Mon Garde-Manger",
+	"without": "Senza l’app",
+	"with": "Con Mon Garde-Manger",
+	"products": {
+		"strawberries": {
+			"name": "Fragole",
+			"amount": "250 g"
+		},
+		"spinach": {
+			"name": "Spinaci",
+			"amount": "250 g"
+		},
+		"cream": {
+			"name": "Panna fresca",
+			"amount": "200 ml"
+		},
+		"aubergine": {
+			"name": "Melanzana",
+			"amount": "350 g"
+		},
+		"yogurts": {
+			"name": "Yogurt",
+			"amount": "4 vasetti"
+		},
+		"mozzarella": {
+			"name": "Mozzarella",
+			"amount": "125 g"
+		}
+	}
+}

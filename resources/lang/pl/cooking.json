@@ -1,0 +1,25 @@
+{
+	"step": "Krok {number}",
+	"timer_done": "Koniec odliczania: {name}",
+	"leave": "Wyjdź",
+	"step_of": "Krok {number} / {total}",
+	"share": "Udostępnij sesję",
+	"previous": "Wstecz",
+	"finish": "Zakończ",
+	"next": "Dalej",
+	"ongoing": "W toku",
+	"started_by": " · gotuje {name}",
+	"resume": "Wznów",
+	"scan": "Zeskanuj, aby dołączyć",
+	"share_failed": "Nie udało się udostępnić demo, spróbuj później",
+	"sync_failed": "Błąd synchronizacji",
+	"demo_title": "Demo trybu gotowania",
+	"join": {
+		"title": "Dołącz do sesji",
+		"code": "Kod sesji",
+		"submit": "Dołącz"
+	},
+	"expired": "Sesja nie istnieje lub wygasła",
+	"closed": "Sesja zakończona",
+	"step_out_of": "Krok {number} z {total}"
+}

@@ -1,0 +1,30 @@
+{
+	"assistant": {
+		"title": "Claude- en ChatGPT-connector voor je koelkast en recepten",
+		"description": "Koppel je voorraadkast aan Claude of ChatGPT: voeg boodschappen toe met een foto en vraag een recept met wat op moet. De assistent werkt de voorraad bij."
+	},
+	"sharing": {
+		"title": "Boodschappenlijst en voorraadkast delen met je gezin",
+		"description": "Gratis app om je boodschappenlijst, voorraad en recepten te delen met je gezin, partner of huisgenoten. Uitnodigen kan per e-mail of met een link."
+	},
+	"legal": {
+		"title": "Juridische informatie",
+		"description": "Uitgever, hosting, gebruiksvoorwaarden en privacybeleid van Mon Garde-Manger."
+	},
+	"recipes": {
+		"title": "Gratis receptenapp: recepten bewaren en ermee koken",
+		"description": "Bewaar je recepten in een gratis app: zoeken op ingrediënt, stappen met hoeveelheden, timers en een kookmodus op meerdere schermen."
+	},
+	"shopping": {
+		"title": "Boodschappenlijst-app gekoppeld aan je voorraadkast",
+		"description": "Gratis app: wat op is en wat je voor een recept nodig hebt, komt op je boodschappenlijst, per schap. Na het winkelen gaat alles naar je voorraad."
+	},
+	"home": {
+		"title": "App voor je voorraadkast en recepten, met Claude",
+		"description": "Gratis app om je voorraad met houdbaarheidsdatums bij te houden en je recepten te bewaren. Te koppelen aan Claude of ChatGPT."
+	},
+	"expiry": {
+		"title": "App om houdbaarheidsdatums in je koelkast bij te houden",
+		"description": "Noteer de TGT- of THT-datum van elk product: wat eerst op moet, staat bovenaan, en ’s ochtends krijg je een e-mail of melding. Gratis app."
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"request": "Solicitação",
+	"response": "Resposta",
+	"title": "Jantar com o que está vencendo",
+	"question": "O que dá para cozinhar hoje à noite com o que está para vencer?",
+	"answer": "Seus champignons precisam ser consumidos hoje, e a berinjela, em até dois dias. Duas receitas da sua biblioteca aproveitam esses ingredientes:",
+	"first_recipe": "<strong>Risoto de cogumelos</strong>, você tem tudo o que precisa;",
+	"second_recipe": "<strong>Ratatouille de forno</strong>, faltam os pimentões.",
+	"follow_up": "Vou de risoto, para dois. Já está pronto, pode atualizar a despensa?",
+	"done": "Feito: tirei 160 g de arroz, 125 g de champignons e 30 g de parmesão, começando pelos lotes mais antigos. Ainda restam 125 g de champignons para acabar hoje.",
+	"reply": "Responder…",
+	"mushrooms": "Champignons",
+	"aubergine": "Berinjela",
+	"risotto": "Risoto de cogumelos",
+	"ratatouille": "Ratatouille de forno"
+}

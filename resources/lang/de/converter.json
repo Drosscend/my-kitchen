@@ -1,0 +1,33 @@
+{
+	"title": "Umrechner",
+	"value": "Umzurechnender Wert",
+	"from": "Ausgangseinheit",
+	"swap": "Einheiten tauschen",
+	"to": "Zieleinheit",
+	"ingredient": "Zutat",
+	"enter_value": "Gib einen Wert ein",
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"cL": "cl",
+		"L": "l",
+		"cac": "TL",
+		"cas": "EL"
+	},
+	"ingredients": {
+		"water": "Wasser",
+		"flour": "Mehl",
+		"sugar": "Zucker",
+		"icing_sugar": "Puderzucker",
+		"melted_butter": "Geschmolzene Butter",
+		"oil": "Öl",
+		"milk": "Milch",
+		"cream": "Sahne",
+		"honey": "Honig",
+		"cocoa_powder": "Kakaopulver",
+		"fine_salt": "Feines Salz",
+		"raw_rice": "Reis (roh)",
+		"rolled_oats": "Haferflocken"
+	}
+}

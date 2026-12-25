@@ -1,0 +1,16 @@
+{
+	"request": "Zapytanie",
+	"response": "Odpowiedź",
+	"title": "Kolacja z tego, co traci ważność",
+	"question": "Co mogę dziś ugotować z tego, co zaraz straci ważność?",
+	"answer": "Pieczarki trzeba zjeść dzisiaj, a bakłażana w ciągu dwóch dni. Wykorzystują je dwa przepisy z twojej biblioteki:",
+	"first_recipe": "<strong>Risotto z pieczarkami</strong>, masz wszystko, czego trzeba;",
+	"second_recipe": "<strong>Ratatouille z piekarnika</strong>, brakuje ci papryki.",
+	"follow_up": "To risotto, dla dwóch osób. Już ugotowane, zaktualizujesz zapasy?",
+	"done": "Gotowe: z zapasów zniknęło 160 g ryżu, 125 g pieczarek i 30 g parmezanu, zaczynając od najstarszych opakowań. Zostało 125 g pieczarek do zjedzenia dzisiaj.",
+	"reply": "Odpowiedz…",
+	"mushrooms": "Pieczarki",
+	"aubergine": "Bakłażan",
+	"risotto": "Risotto z pieczarkami",
+	"ratatouille": "Ratatouille z piekarnika"
+}

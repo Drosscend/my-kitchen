@@ -1,0 +1,18 @@
+{
+	"navigation": "Navigation",
+	"legal": "Impressum",
+	"terms": "Nutzungsbedingungen",
+	"privacy": "Datenschutz",
+	"recipes": "Rezepte-App",
+	"expiry": "Ablaufdaten",
+	"shopping": "Einkaufsliste",
+	"sharing": "In der Familie teilen",
+	"assistant": "KI-Assistent",
+	"sections": {
+		"inventory": "Vorrat",
+		"shopping": "Einkauf",
+		"recipes": "Rezepte",
+		"account": "Konto"
+	},
+	"language": "Sprache"
+}

@@ -1,0 +1,27 @@
+{
+	"title": "Um app para guardar suas receitas e cozinhar com elas.",
+	"lead": "O Mon Garde-Manger guarda suas receitas no mesmo lugar que seu estoque. Cada passo mostra os ingredientes que usa, os timers começam na própria receita e seus amigos acompanham tudo no celular enquanto você cozinha.",
+	"library": {
+		"title": "Todas as suas receitas, em uma busca.",
+		"text": "A biblioteca mostra suas receitas em cartões. Você as encontra pelo nome ou por um dos ingredientes, e ordena por data, de A a Z ou das mais rápidas às mais demoradas.",
+		"search": "<strong>A busca por ingrediente</strong> encontra todas as receitas que usam aquela abobrinha que sobrou.",
+		"notes": "<strong>As notas</strong> guardam seus ajustes para a próxima vez.",
+		"copy": "<strong>“Copiar a receita”</strong> transforma a receita em texto para mandar a um amigo.",
+		"shared": "<strong>Uma biblioteca em comum</strong>: com o <sharing>compartilhamento em família</sharing>, todo mundo adiciona e corrige receitas."
+	},
+	"steps": {
+		"title": "As quantidades em cada passo.",
+		"text": "Ao escrever um passo, você inclui os ingredientes que ele usa. Ao cozinhar, você lê “200 g farinha” no próprio passo, em vez de voltar à lista com as mãos cheias de massa.",
+		"timer": "<strong>Um timer por passo</strong>, que começa com um toque.",
+		"converter": "<strong>Um conversor</strong> passa de gramas para mililitros ou colheres, levando em conta a densidade da farinha, do açúcar ou da manteiga derretida."
+	},
+	"cooking": {
+		"title": "Um modo cozinha para acompanhar em grupo.",
+		"text": "O modo cozinha mostra a receita em tela cheia, um passo de cada vez. Seus amigos participam escaneando um QR code ou digitando um código de seis dígitos, sem criar conta. Quando alguém muda de passo ou inicia um timer, todas as telas acompanham."
+	},
+	"assistant": {
+		"title": "Seu assistente escreve a receita para você.",
+		"text": "Conectado ao Claude ou ao ChatGPT, o Mon Garde-Manger recebe as receitas que o assistente escreve a partir de uma ideia, de um link ou da foto de um livro. Ele também pode sugerir um prato com <expiry>o que está para vencer</expiry> na sua despensa."
+	},
+	"start": "Comece pela sua receita favorita."
+}

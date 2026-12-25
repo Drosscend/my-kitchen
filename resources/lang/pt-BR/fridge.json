@@ -1,0 +1,38 @@
+{
+	"note_yogurt": "iogurtes: qual primeiro?",
+	"note_mozzarella": "muçarela aberta <s>ontem</s> anteontem?",
+	"note_cream": "creme aberto <span>quando</span>??",
+	"note_strawberries": "morangos <struck>terça</struck> <struck>qua.</struck> ainda dá?",
+	"note_spinach": "espinafre até… sábado?",
+	"note_aubergine": "berinjela comprada segunda (?)",
+	"most_urgent": "↑ o mais urgente em cima",
+	"compare": "Comparar a geladeira sem e com o Mon Garde-Manger",
+	"without": "Sem o app",
+	"with": "Com o Mon Garde-Manger",
+	"products": {
+		"strawberries": {
+			"name": "Morangos",
+			"amount": "250 g"
+		},
+		"spinach": {
+			"name": "Espinafre",
+			"amount": "250 g"
+		},
+		"cream": {
+			"name": "Creme de leite",
+			"amount": "200 ml"
+		},
+		"aubergine": {
+			"name": "Berinjela",
+			"amount": "350 g"
+		},
+		"yogurts": {
+			"name": "Iogurtes",
+			"amount": "4 potes"
+		},
+		"mozzarella": {
+			"name": "Muçarela",
+			"amount": "125 g"
+		}
+	}
+}

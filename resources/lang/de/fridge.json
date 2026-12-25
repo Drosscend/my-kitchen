@@ -1,0 +1,38 @@
+{
+	"note_yogurt": "Joghurt: welcher zuerst?",
+	"note_mozzarella": "Mozza offen seit <s>gestern</s> vorgestern?",
+	"note_cream": "Sahne auf seit <span>wann</span> ??",
+	"note_strawberries": "Erdbeeren <struck>Di</struck> <struck>Mi</struck> noch gut?",
+	"note_spinach": "Spinat bis… Samstag?",
+	"note_aubergine": "Aubergine von Montag (?)",
+	"most_urgent": "↑ das Dringendste oben",
+	"compare": "Den Kühlschrank ohne und mit Mon Garde-Manger vergleichen",
+	"without": "Ohne die App",
+	"with": "Mit Mon Garde-Manger",
+	"products": {
+		"strawberries": {
+			"name": "Erdbeeren",
+			"amount": "250 g"
+		},
+		"spinach": {
+			"name": "Spinat",
+			"amount": "250 g"
+		},
+		"cream": {
+			"name": "Sahne",
+			"amount": "200 ml"
+		},
+		"aubergine": {
+			"name": "Aubergine",
+			"amount": "350 g"
+		},
+		"yogurts": {
+			"name": "Joghurt",
+			"amount": "4 Becher"
+		},
+		"mozzarella": {
+			"name": "Mozzarella",
+			"amount": "125 g"
+		}
+	}
+}

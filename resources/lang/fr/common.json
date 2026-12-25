@@ -1,5 +1,6 @@
 {
 	"cancel": "Annuler",
+	"undo": "Annuler",
 	"email": "Adresse e-mail",
 	"password": "Mot de passe",
 	"edit": "Modifier",
@@ -29,5 +30,6 @@
 	"sign_out": "Se déconnecter",
 	"suggestion_count": "{count, plural, one {# suggestion} other {# suggestions}}",
 	"filtered_count": "{shown} sur {total}",
-	"loading": "Chargement"
+	"loading": "Chargement",
+	"labelled": "{label} : {value}"
 }

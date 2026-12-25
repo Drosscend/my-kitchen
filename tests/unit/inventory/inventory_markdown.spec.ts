@@ -70,7 +70,7 @@ test.group('Inventory markdown', () => {
 				'## Frais',
 				'',
 				'### Légumes',
-				'- Tomates cerises: 250 g (périssable), DLC 2026-03-12 : 150',
+				'- Tomates cerises: 250 g (périssable), DLC 2026-03-12: 150',
 				'',
 				'## Congelé',
 				'',

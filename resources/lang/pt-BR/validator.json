@@ -1,0 +1,19 @@
+{
+	"shared": {
+		"messages": {
+			"required": "Este campo é obrigatório",
+			"string": "Este campo deve ser um texto",
+			"number": "Este campo deve ser um número",
+			"email": "O e-mail não é válido",
+			"minLength": "Este campo deve ter pelo menos {min} caracteres",
+			"maxLength": "Este campo deve ter no máximo {max} caracteres",
+			"min": "Este campo deve ser no mínimo {min}",
+			"max": "Este campo deve ser no máximo {max}",
+			"positive": "Este campo deve ser um número positivo",
+			"withoutDecimals": "Este campo deve ser um número inteiro",
+			"passwordConfirmation": {
+				"confirmed": "As duas senhas não são iguais"
+			}
+		}
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"title": "Lista della spesa e dispensa, condivise in famiglia.",
+	"lead": "Invita le persone con cui vivi: avete lo stesso inventario, la stessa lista della spesa e le stesse ricette, ognuno con il proprio account. È gratis, per quante persone vuoi.",
+	"inventory_alt": "Inventario sul telefono: ogni prodotto con la sua quantità e la sua data di scadenza.",
+	"shopping_alt": "Lista della spesa sul telefono: 15 articoli ancora da comprare, reparto per reparto, e 8 nel carrello.",
+	"kitchen": {
+		"title": "Una sola cucina, sul telefono di ognuno.",
+		"text": "Una casa riunisce le persone che condividono una cucina. Ogni membro vede e modifica tutto quello che contiene, dal telefono o dal computer.",
+		"inventory": "<strong>L’inventario</strong> dice cosa è rimasto, anche quando la spesa l’ha messa via qualcun altro.",
+		"shopping": "<strong>La <link>lista della spesa</link></strong> raccoglie quello che ognuno ha aggiunto. Un prodotto finito ci va da solo.",
+		"recipes": "<strong>Le <link>ricette</link></strong> stanno in un ricettario comune, che ognuno completa e corregge.",
+		"cooking": "<strong>Una ricetta avviata in modalità cucina</strong> compare agli altri membri, che la aprono senza codice.",
+		"morning": "<strong>La mattina, ogni membro</strong> riceve un’email quando un prodotto <expiry>si avvicina alla sua data</expiry>."
+	},
+	"invite": {
+		"title": "Un invito via <email>email</email> o con un link.",
+		"text": "Dalla pagina della tua casa mandi un invito a un indirizzo, oppure crei un link da incollare in una chat. La persona apre l’invito, crea un account se non ne ha uno, ed entra nella casa.",
+		"seven_days": "<strong>Un invito dura sette giorni.</strong> Lo stesso link può servire a più persone, e lo annulli quando vuoi.",
+		"manage": "<strong>La tua casa la gestisci tu</strong>: sei tu a invitare, a rimuovere un membro e a scegliere il preavviso.",
+		"guest": "<strong>Chi cucina con te per una sera</strong> non ha bisogno né di invito né di account: basta scansionare il codice QR della modalità cucina."
+	},
+	"households": {
+		"title": "La tua casa, e quelle in cui entri.",
+		"text": "La tua casa nasce quando ti registri. Puoi entrare in altre, per esempio quella dei tuoi genitori o dei tuoi coinquilini, e passare dall’una all’altra dalla parte alta dello schermo.",
+		"apart": "<strong>Niente si mescola.</strong> Ogni casa ha il suo inventario, la sua lista e le sue ricette.",
+		"leave": "<strong>Puoi lasciare una casa che non è la tua.</strong> Quello che hai aggiunto resta lì, e la tua non cambia.",
+		"alerts": "<strong>Gli avvisi si disattivano casa per casa</strong>, se vuoi seguire solo la tua.",
+		"assistant": "<strong>Il tuo <link>assistente IA</link></strong> lavora in tutte le tue case, e ti chiede quale quando non lo precisi."
+	},
+	"start": "Crea la tua casa, poi invita chi vive con te."
+}

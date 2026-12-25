@@ -1,0 +1,31 @@
+{
+	"title": "Tu lista de la compra y tu despensa, compartidas en familia.",
+	"lead": "Invita a las personas con las que vives: tenéis el mismo inventario, la misma lista de la compra y las mismas recetas, cada cual con su propia cuenta. Es gratis, seáis cuantos seáis.",
+	"inventory_alt": "Inventario en el móvil: cada producto con su cantidad y su fecha de caducidad.",
+	"shopping_alt": "Lista de la compra en el móvil: 15 artículos por comprar, sección a sección, y 8 en la cesta.",
+	"kitchen": {
+		"title": "Una sola cocina, en el móvil de cada uno.",
+		"text": "Un hogar reúne a las personas que comparten una cocina. Cada miembro consulta y modifica todo lo que contiene, desde el móvil o el ordenador.",
+		"inventory": "<strong>El inventario</strong> dice lo que queda en casa, aunque la compra la haya colocado otra persona.",
+		"shopping": "<strong>La <link>lista de la compra</link></strong> reúne lo que ha añadido cada uno. Un producto que se termina se apunta solo.",
+		"recipes": "<strong>Las <link>recetas</link></strong> están en un recetario común, que todos completan y corrigen.",
+		"cooking": "<strong>Una receta iniciada en modo cocina</strong> les aparece a los demás miembros, que la abren sin código.",
+		"morning": "<strong>Por la mañana, cada miembro</strong> recibe un correo cuando un producto <expiry>se acerca a su fecha</expiry>."
+	},
+	"invite": {
+		"title": "Una invitación por <email>correo</email> o con un enlace.",
+		"text": "Desde la página de tu hogar, envías una invitación a una dirección o creas un enlace para pegarlo en un chat. La persona abre la invitación, crea su cuenta si no la tiene y se une al hogar.",
+		"seven_days": "<strong>Una invitación dura siete días.</strong> El mismo enlace puede servir para varias personas, y lo cancelas cuando quieras.",
+		"manage": "<strong>Tú gestionas tu hogar</strong>: tú invitas, quitas a un miembro y ajustas la antelación de los avisos.",
+		"guest": "<strong>Alguien que viene a cocinar contigo una noche</strong> no necesita ni invitación ni cuenta: escanea el código QR del modo cocina."
+	},
+	"households": {
+		"title": "Tu hogar, y aquellos a los que te unes.",
+		"text": "Tu hogar se crea cuando te registras. Puedes unirte a otros, el de tus padres o el de tu piso compartido, por ejemplo, y pasar de uno a otro desde la parte de arriba de la pantalla.",
+		"apart": "<strong>Nada se mezcla.</strong> Cada hogar conserva su inventario, su lista y sus recetas.",
+		"leave": "<strong>Puedes dejar un hogar al que te has unido.</strong> Lo que añadiste se queda allí, y el tuyo no cambia.",
+		"alerts": "<strong>Los avisos se desactivan hogar a hogar</strong>, si solo quieres seguir el tuyo.",
+		"assistant": "<strong>Tu <link>asistente de IA</link></strong> trabaja en todos tus hogares, y te pregunta en cuál cuando no lo dices."
+	},
+	"start": "Crea tu hogar e invita a los tuyos."
+}

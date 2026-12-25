@@ -1,0 +1,25 @@
+{
+	"step": "Schritt {number}",
+	"timer_done": "Timer abgelaufen: {name}",
+	"leave": "Verlassen",
+	"step_of": "Schritt {number} / {total}",
+	"share": "Sitzung teilen",
+	"previous": "Zurück",
+	"finish": "Fertig",
+	"next": "Weiter",
+	"ongoing": "Läuft gerade",
+	"started_by": " · gestartet von {name}",
+	"resume": "Fortsetzen",
+	"scan": "Zum Mitkochen scannen",
+	"share_failed": "Die Demo konnte nicht geteilt werden, versuch es später noch einmal",
+	"sync_failed": "Synchronisierung fehlgeschlagen",
+	"demo_title": "Demo des Kochmodus",
+	"join": {
+		"title": "Mitkochen",
+		"code": "Code der Sitzung",
+		"submit": "Beitreten"
+	},
+	"expired": "Sitzung nicht gefunden oder abgelaufen",
+	"closed": "Sitzung beendet",
+	"step_out_of": "Schritt {number} von {total}"
+}

@@ -1,0 +1,16 @@
+{
+	"request": "Anfrage",
+	"response": "Antwort",
+	"title": "Abendessen mit dem, was bald abläuft",
+	"question": "Was kann ich heute Abend aus dem kochen, was bald abläuft?",
+	"answer": "Deine Champignons müssen heute weg, die Aubergine in den nächsten zwei Tagen. Zwei Rezepte aus deiner Sammlung passen dazu:",
+	"first_recipe": "<strong>Champignon-Risotto</strong>, dafür hast du alles da;",
+	"second_recipe": "<strong>Ratatouille aus dem Ofen</strong>, dafür fehlt dir Paprika.",
+	"follow_up": "Dann das Risotto, für zwei. Ist gekocht, trägst du es ein?",
+	"done": "Erledigt: Ich habe 160 g Reis, 125 g Champignons und 30 g Parmesan aus dem Vorrat genommen, die ältesten Packungen zuerst. 125 g Champignons sind noch übrig und müssen heute weg.",
+	"reply": "Antworten…",
+	"mushrooms": "Champignons",
+	"aubergine": "Aubergine",
+	"risotto": "Champignon-Risotto",
+	"ratatouille": "Ratatouille aus dem Ofen"
+}

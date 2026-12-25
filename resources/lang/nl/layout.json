@@ -1,0 +1,18 @@
+{
+	"navigation": "Navigatie",
+	"legal": "Juridische informatie",
+	"terms": "Gebruiksvoorwaarden",
+	"privacy": "Privacybeleid",
+	"recipes": "Receptenapp",
+	"expiry": "Houdbaarheidsdatums",
+	"shopping": "Boodschappenlijst",
+	"sharing": "Delen met je gezin",
+	"assistant": "AI-assistent",
+	"sections": {
+		"inventory": "Voorraad",
+		"shopping": "Boodschappen",
+		"recipes": "Recepten",
+		"account": "Account"
+	},
+	"language": "Taal"
+}

@@ -1,0 +1,14 @@
+{
+	"expired": {
+		"title": "Invito scaduto",
+		"text": "Questo link di invito non è più valido: è scaduto o è stato annullato. Chiedi un nuovo link a chi ti ha mandato l’invito."
+	},
+	"join_household": "Entra in {household}",
+	"valid_until": "Scadenza dell’invito: {day}",
+	"text": "{inviter} ti invita a condividere la dispensa, la lista della spesa e le ricette di questa casa. La tua casa resta tua: niente di quello che contiene si mescola.",
+	"verify": "Conferma prima il tuo indirizzo email con il link ricevuto alla registrazione, poi torna qui.",
+	"verify_action": "Conferma il mio indirizzo",
+	"already_member": "Fai già parte di questa casa.",
+	"open": "Apri la casa",
+	"join": "Entra nella casa"
+}

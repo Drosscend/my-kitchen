@@ -17,6 +17,12 @@ test.group('Pantry product', () => {
 		assert.notEqual(productKey('Riz'), productKey('Riz basmati'));
 	});
 
+	test('recognizes the letters of every language', ({ assert }) => {
+		assert.equal(productKey('Śledź w oleju'), productKey('sledz w oleju'));
+		assert.equal(productKey('Łosoś'), productKey('losos'));
+		assert.equal(productKey('Grieß'), productKey('griess'));
+	});
+
 	test('tells a frozen product from a fresh one when asked', ({ assert }) => {
 		const peas = [
 			{ name: 'Petits pois', state: 'frozen' },

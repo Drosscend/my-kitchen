@@ -1,0 +1,14 @@
+{
+	"expired": {
+		"title": "Uitnodiging verlopen",
+		"text": "Deze uitnodigingslink werkt niet meer: hij is verlopen of ingetrokken. Vraag een nieuwe link aan de persoon die je heeft uitgenodigd."
+	},
+	"join_household": "Meedoen met {household}",
+	"valid_until": "Uitnodiging geldig tot {day}",
+	"text": "{inviter} nodigt je uit om de voorraadkast, de boodschappenlijst en de recepten van dit huishouden te delen. Je houdt je eigen huishouden: er wordt niets samengevoegd.",
+	"verify": "Bevestig eerst je e-mailadres met de link die je kreeg toen je je account aanmaakte, en kom daarna hier terug.",
+	"verify_action": "Mijn adres bevestigen",
+	"already_member": "Je hoort al bij dit huishouden.",
+	"open": "Huishouden openen",
+	"join": "Meedoen met het huishouden"
+}

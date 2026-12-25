@@ -1,0 +1,45 @@
+{
+	"guide": {
+		"title": "Jak to działa",
+		"ingredients": "Wpisz „200 g mąka” w polu składników i naciśnij Enter: ilość, jednostka i nazwa zostaną rozpoznane. Dotknij składnika, aby go zmienić.",
+		"mentions": "W kroku dotknij składnika, aby go wstawić, albo na komputerze wpisz @. Jego ilość będzie widoczna i zaktualizuje się po każdej zmianie.",
+		"timer": "Minutnik dodaje do kroku odliczanie, które włączysz podczas gotowania.",
+		"notes": "W notatkach przycisk B lub **tekst** daje pogrubienie."
+	},
+	"servings": "Porcje",
+	"fewer_servings": "O jedną porcję mniej",
+	"more_servings": "O jedną porcję więcej",
+	"add_ingredient": "Dodaj składnik",
+	"ingredient_example": "200 g mąka",
+	"move_up": "W górę",
+	"move_down": "W dół",
+	"remove_ingredient": "Usuń składnik",
+	"bold": "Pogrubienie",
+	"title": "Nazwa przepisu",
+	"title_missing": "Nadaj przepisowi nazwę",
+	"description": "Opis",
+	"add_step": "Dodaj krok",
+	"step": {
+		"placeholder": "Opisz krok",
+		"title_of": "Tytuł kroku {number}",
+		"title": "Tytuł",
+		"timer_of": "Minutnik kroku {number}, w minutach",
+		"minutes": "min",
+		"remove_timer": "Usuń minutnik",
+		"mention": "Wstaw składnik",
+		"timer": "Minutnik",
+		"move_up": "Przesuń krok w górę",
+		"move_down": "Przesuń krok w dół",
+		"delete": "Usuń krok",
+		"timer_mention": "minutnik"
+	},
+	"leave": "Wyjść bez zapisywania zmian?",
+	"parts": {
+		"ingredient": "Składnik",
+		"title": "Nazwa",
+		"description": "Opis",
+		"notes": "Notatki",
+		"baseServings": "Porcje"
+	},
+	"refused": "<strong>{part}</strong>: {message}"
+}

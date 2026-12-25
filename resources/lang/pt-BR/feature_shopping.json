@@ -1,0 +1,40 @@
+{
+	"title": "Uma lista de compras ligada à sua despensa.",
+	"lead": "Quando você termina um produto, o Mon Garde-Manger o adiciona à sua lista. Na volta do mercado, o que você marcou vai para o estoque: nada para digitar duas vezes.",
+	"list_alt": "Lista de 23 itens organizada por seção: hortifrúti, refrigerados, mercearia, congelados e outros.",
+	"fills": {
+		"title": "Uma lista que se preenche antes das compras.",
+		"text": "Uma parte da lista vem do seu estoque e das suas receitas. Você completa digitando algumas letras: para um produto comum, a quantidade e a seção já vêm preenchidas.",
+		"ran_out_alt": "Estoque no celular: o arroz basmati está zerado e uma mensagem avisa que ele foi adicionado às compras, com um botão “Desfazer”.",
+		"ran_out_title": "O que você acabou de terminar",
+		"ran_out": "O arroz chega a zero no estoque: ele entra na lista, com a quantidade da sua última compra. Se você não pretende comprar de novo, é só cancelar.",
+		"threshold": "Para o que nunca pode faltar, defina um limite de estoque baixo. O produto entra na lista assim que você fica abaixo dele.",
+		"recipe_alt": "Ingredientes de um tabule: o trigo para quibe, os tomates e o pepino estão marcados, os outros estão em estoque.",
+		"recipe_title": "O que falta para uma receita",
+		"recipe": "Vai fazer um tabule? Na <recipes>receita</recipes>, “Adicionar às compras” marca o trigo para quibe, os tomates e o pepino, que faltam no seu estoque.",
+		"in_stock": "Os ingredientes que você tem aparecem como “Em estoque”. Você também pode marcá-los, se não houver o suficiente."
+	},
+	"store": {
+		"title": "No mercado, uma seção depois da outra.",
+		"text": "Hortifrúti, refrigerados, mercearia e congelados têm cada um o seu cartão. Você marca um item, ele sai da lista e vai para o carrinho: a tela só mostra o que ainda falta pegar.",
+		"hesitate": "<strong>Na dúvida se precisa levar mais?</strong> A ficha do item mostra quanto ainda tem em casa.",
+		"mistake": "<strong>Um item marcado por engano</strong> volta para a lista a partir do carrinho.",
+		"together": "<strong>Vai às compras com mais gente?</strong> <sharing>Compartilhe a lista com a família</sharing>: cada um adiciona o que falta.",
+		"phone_alt": "Lista de compras no celular: 15 itens ainda para comprar, seção por seção, e 8 no carrinho.",
+		"basket_alt": "Conteúdo do carrinho: tomates, pepino, avocados, iogurtes, salmão defumado, arroz basmati, trigo para quibe e esponjas."
+	},
+	"back": {
+		"store_alt": "Tela “Guardar as compras”: os tomates e o pepino já têm data, os avocados ainda esperam a deles.",
+		"pantry_alt": "Estoque depois de guardar as compras: os mesmos produtos, com a quantidade e a data de validade.",
+		"title": "Na volta, suas compras vão para o estoque.",
+		"text": "“Guardar as compras” pega o seu carrinho, já com as quantidades. O aplicativo só pede uma data para os produtos frescos: três dias, uma semana, duas semanas ou a da embalagem.",
+		"known": "<strong>Um produto que você já tem</strong> ganha um novo lote, com sua própria data.",
+		"first": "<strong>O que vence primeiro</strong> sobe então para o topo do estoque, graças ao <expiry>controle de validade</expiry>.",
+		"household": "<strong>Os produtos de limpeza e higiene</strong> saem da lista sem entrar no estoque, a não ser que você os marque."
+	},
+	"assistant": {
+		"title": "Seu assistente de IA prepara a lista.",
+		"text": "Conecte o Mon Garde-Manger ao Claude ou ao ChatGPT e diga o que quer cozinhar nesta semana. Ele olha suas receitas e seu estoque e adiciona à lista o que falta."
+	},
+	"start": "Comece pelas suas próximas compras."
+}

@@ -1,0 +1,28 @@
+{
+	"add_item": "Adicionar um item",
+	"basket": {
+		"title": "Carrinho",
+		"store": "Guardar as compras"
+	},
+	"in_basket": "No carrinho",
+	"quantity_in": "Quantidade, em {unit}",
+	"stock_left": "Você ainda tem {amount}.",
+	"listed": "Na lista",
+	"stocked": "Em estoque",
+	"remove_item": "Remover {name} da lista",
+	"store": {
+		"expiry_of": "Validade: {name}",
+		"to_date": "Falta a data",
+		"discard": "Remover da lista",
+		"count": "{count, plural, one {Guardar # produto} other {Guardar # produtos}}"
+	},
+	"title": "Compras",
+	"all_in_basket": "Está tudo no carrinho",
+	"empty": "Nada para comprar",
+	"left": "Resta {amount}",
+	"added_to_list": "{name}: na lista de compras",
+	"already_listed": "{name}: já está na lista de compras",
+	"removed_from_list": "{name}: fora da lista de compras",
+	"to_buy_count": "{count} para comprar",
+	"add_count": "{count, plural, one {Adicionar # item} other {Adicionar # itens}}"
+}

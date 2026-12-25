@@ -1,0 +1,18 @@
+{
+	"navigation": "Navegación",
+	"legal": "Aviso legal",
+	"terms": "Condiciones de uso",
+	"privacy": "Política de privacidad",
+	"recipes": "App de recetas",
+	"expiry": "Fechas de caducidad",
+	"shopping": "Lista de la compra",
+	"sharing": "Compartir en familia",
+	"assistant": "Asistente de IA",
+	"sections": {
+		"inventory": "Inventario",
+		"shopping": "Compra",
+		"recipes": "Recetas",
+		"account": "Cuenta"
+	},
+	"language": "Idioma"
+}

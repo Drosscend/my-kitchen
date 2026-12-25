@@ -40,5 +40,6 @@
 		"description": "Description",
 		"notes": "Notes",
 		"baseServings": "Portions"
-	}
+	},
+	"refused": "<strong>{part}</strong> : {message}"
 }

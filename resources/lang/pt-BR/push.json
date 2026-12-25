@@ -1,0 +1,45 @@
+{
+	"expiry": {
+		"headline": "{others, plural, =0 {De olho em {name}} one {De olho em {name} e mais # produto} other {De olho em {name} e mais # produtos}}",
+		"status": {
+			"expired": "Vencido",
+			"soon": "Vence logo",
+			"check": "Verificar"
+		},
+		"count": {
+			"expired": "{count, plural, one {# vencido} other {# vencidos}}",
+			"soon": "{count, plural, one {# vence logo} other {# vencem logo}}",
+			"check": "{count} para verificar"
+		}
+	},
+	"cooking": {
+		"other_device": "Receita iniciada em outro aparelho. Toque para acompanhar aqui.",
+		"other_member": "{name} acabou de iniciar esta receita. Toque para acompanhar."
+	},
+	"test": {
+		"title": "Notificações ativadas",
+		"body": "Este aparelho vai receber os alertas do Mon Garde-Manger."
+	},
+	"security": {
+		"password_changed": {
+			"title": "Sua senha foi alterada",
+			"body": "Se não foi você, redefina a senha agora mesmo."
+		},
+		"email_changed": {
+			"title": "O e-mail da sua conta mudou",
+			"body": "Novo e-mail: {email}"
+		},
+		"google_linked": {
+			"title": "Uma conta Google foi vinculada à sua conta",
+			"body": "Se não foi você, desvincule essa conta e depois altere sua senha."
+		},
+		"google_unlinked": {
+			"title": "Sua conta Google foi desvinculada",
+			"body": "Se não foi você, altere sua senha agora mesmo."
+		},
+		"application_connected": {
+			"title": "Novo aplicativo conectado: {client}",
+			"body": "Se não foi você, revogue o acesso na sua conta."
+		}
+	}
+}

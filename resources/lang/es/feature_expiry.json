@@ -1,0 +1,28 @@
+{
+	"title": "La app que controla las fechas de caducidad de tu nevera y tus armarios.",
+	"lead": "Apuntas cada producto con su cantidad y la fecha impresa en el envase. Mon Garde-Manger pone arriba lo que antes caduca y te avisa por la mañana cuando un producto se acerca a su fecha.",
+	"kinds": {
+		"title": "Caducidad o consumo preferente: cada fecha cuenta a su manera.",
+		"text": "La fecha de caducidad es un límite de seguridad: una vez pasada, el producto se marca como caducado. La de consumo preferente solo habla de calidad: una vez pasada, la app simplemente te invita a revisar el producto.",
+		"fresh": "<strong>Los productos frescos</strong> dan el aviso unos días antes de su fecha.",
+		"dry": "<strong>Los productos de larga duración</strong> te avisan dos semanas antes, y un mes antes las especias.",
+		"days": "<strong>La antelación se ajusta</strong> para cada categoría en la página de tu hogar."
+	},
+	"lots": {
+		"title": "Una fecha por paquete.",
+		"text": "Si tienes dos envases de nata comprados con una semana de diferencia, cada uno conserva su fecha. Cuando gastas una cantidad, se descuenta primero del que antes caduca.",
+		"freeze": "<strong>Congelar pone la fecha en pausa.</strong> El paquete vuelve a los avisos cuando lo sacas del congelador.",
+		"threshold": "<strong>Un umbral de stock bajo</strong> añade el producto a tu <shopping>lista de la compra</shopping>."
+	},
+	"digest": {
+		"title": "El aviso de la mañana.",
+		"text": "A las 8:00 recibes un correo con los productos que se han acercado a su fecha, o la han pasado, desde el aviso anterior. El mismo aviso puede llegarte como notificación al móvil o al ordenador. El día que no hay novedades, no recibes nada.",
+		"off": "<strong>El aviso de la mañana se desactiva</strong> desde tu cuenta, tanto por correo como por notificación.",
+		"household": "<strong>Se entera todo tu hogar</strong> cuando <sharing>compartes tu despensa</sharing>.",
+		"iphone": "<strong>En iPhone</strong>, para recibir notificaciones hay que añadir la app a la pantalla de inicio."
+	},
+	"recipe": {
+		"title": "Una receta con lo que está a punto de caducar.",
+		"text": "Conectado a Claude o a ChatGPT, tu asistente mira lo que está a punto de caducar y te propone un plato para terminarlo. Lo guarda en <recipes>tus recetas</recipes> si te gusta, y luego descuenta de la despensa lo que has cocinado."
+	}
+}

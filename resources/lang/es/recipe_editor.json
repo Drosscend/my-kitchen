@@ -1,0 +1,45 @@
+{
+	"guide": {
+		"title": "Cómo funciona",
+		"ingredients": "Escribe «200 g harina» en el campo de ingredientes y pulsa Intro: se reconocen la cantidad, la unidad y el nombre. Toca un ingrediente para editarlo.",
+		"mentions": "En un paso, toca la etiqueta de un ingrediente para mencionarlo, o escribe @ en el ordenador. Su cantidad se muestra y sigue tus cambios.",
+		"timer": "Temporizador añade una cuenta atrás al paso, para ponerla en marcha mientras cocinas.",
+		"notes": "En las notas, el botón B o **texto** pone en negrita."
+	},
+	"servings": "Raciones",
+	"fewer_servings": "Una ración menos",
+	"more_servings": "Una ración más",
+	"add_ingredient": "Añadir un ingrediente",
+	"ingredient_example": "200 g harina",
+	"move_up": "Subir",
+	"move_down": "Bajar",
+	"remove_ingredient": "Quitar el ingrediente",
+	"bold": "Negrita",
+	"title": "Título de la receta",
+	"title_missing": "Ponle un título a la receta",
+	"description": "Descripción",
+	"add_step": "Añadir un paso",
+	"step": {
+		"placeholder": "Describe el paso",
+		"title_of": "Título del paso {number}",
+		"title": "Título",
+		"timer_of": "Temporizador del paso {number}, en minutos",
+		"minutes": "min",
+		"remove_timer": "Quitar el temporizador",
+		"mention": "Mencionar un ingrediente",
+		"timer": "Temporizador",
+		"move_up": "Subir el paso",
+		"move_down": "Bajar el paso",
+		"delete": "Eliminar el paso",
+		"timer_mention": "temporizador"
+	},
+	"leave": "¿Salir sin guardar los cambios?",
+	"parts": {
+		"ingredient": "Ingrediente",
+		"title": "Título",
+		"description": "Descripción",
+		"notes": "Notas",
+		"baseServings": "Raciones"
+	},
+	"refused": "<strong>{part}</strong>: {message}"
+}

@@ -1,0 +1,40 @@
+{
+	"title": "Eine Einkaufsliste, die deinen Vorrat kennt.",
+	"lead": "Ist etwas aufgebraucht, setzt Mon Garde-Manger es auf deine Liste. Nach dem Einkauf wandert alles, was du abgehakt hast, in deinen Vorrat: Du tippst nichts zweimal.",
+	"list_alt": "Liste mit 23 Artikeln, nach Abteilung sortiert: Obst und Gemüse, Kühlregal, Haltbares, Tiefkühlregal und Sonstiges.",
+	"fills": {
+		"title": "Eine Liste, die sich vor dem Einkauf füllt.",
+		"text": "Ein Teil der Liste kommt aus deinem Vorrat und deinen Rezepten. Den Rest ergänzt du mit ein paar Buchstaben: Bei gängigen Produkten sind Menge und Abteilung schon ausgefüllt.",
+		"ran_out_alt": "Vorrat auf dem Handy: Der Basmatireis steht auf null, und eine Meldung sagt, dass er auf die Einkaufsliste gesetzt wurde, mit einem Button „Rückgängig“.",
+		"ran_out_title": "Was gerade alle ist",
+		"ran_out": "Der Reis fällt im Vorrat auf null: Er landet auf der Liste, mit der Menge deines letzten Einkaufs. Willst du keinen neuen kaufen, brichst du ab.",
+		"threshold": "Für alles, was nie fehlen darf, legst du einen Mindestbestand fest. Sobald du darunter liegst, kommt das Produkt auf die Liste.",
+		"recipe_alt": "Zutaten für ein Taboulé: Couscous, Tomaten und Gurke sind angehakt, der Rest ist vorrätig.",
+		"recipe_title": "Was du für ein Rezept brauchst",
+		"recipe": "Es soll Taboulé geben? „Auf die Einkaufsliste“ hakt in <recipes>deinem Rezept</recipes> Couscous, Tomaten und Gurke an, die in deinem Vorrat fehlen.",
+		"in_stock": "Zutaten, die du schon hast, sind als „Vorrätig“ markiert. Du kannst sie trotzdem anhaken, wenn nicht mehr genug da ist."
+	},
+	"store": {
+		"title": "Im Laden eine Abteilung nach der anderen.",
+		"text": "Obst und Gemüse, Kühlregal, Haltbares und Tiefkühlregal haben je eine eigene Karte. Du hakst einen Artikel ab, er verlässt die Liste und landet im Korb: Der Bildschirm zeigt nur noch, was dir fehlt.",
+		"hesitate": "<strong>Unsicher, ob du noch etwas brauchst?</strong> Die Karte eines Artikels zeigt, wie viel du davon zu Hause hast.",
+		"mistake": "<strong>Aus Versehen abgehakt?</strong> Aus dem Korb geht der Artikel zurück auf die Liste.",
+		"together": "<strong>Ihr kauft zu mehreren ein?</strong> <sharing>Teilt die Liste in der Familie</sharing>: Alle setzen darauf, was fehlt.",
+		"phone_alt": "Einkaufsliste auf dem Handy: noch 15 Artikel zu kaufen, nach Abteilung sortiert, und 8 im Korb.",
+		"basket_alt": "Inhalt des Korbs: Tomaten, Gurke, Avocados, Joghurt, Räucherlachs, Basmatireis, Couscous und Schwämme."
+	},
+	"back": {
+		"store_alt": "Bildschirm „Einkauf einräumen“: Tomaten und Gurke haben ihr Datum, bei den Avocados fehlt es noch.",
+		"pantry_alt": "Vorrat nach dem Einräumen: dieselben Produkte mit Menge und Ablaufdatum.",
+		"title": "Zu Hause wandert dein Einkauf in den Vorrat.",
+		"text": "„Einkauf einräumen“ übernimmt deinen Korb samt Mengen. Nur bei frischen Produkten fragt die App nach einem Datum: drei Tage, eine Woche, zwei Wochen oder das von der Packung.",
+		"known": "<strong>Ein Produkt, das du schon hast</strong>, bekommt eine neue Packung mit eigenem Datum.",
+		"first": "<strong>Was zuerst abläuft</strong>, rückt danach im Vorrat nach oben, denn die App <expiry>behält die Ablaufdaten im Blick</expiry>.",
+		"household": "<strong>Haushaltswaren</strong> verschwinden von der Liste, ohne in den Vorrat zu kommen, es sei denn, du hakst sie an."
+	},
+	"assistant": {
+		"title": "Dein KI-Assistent bereitet die Liste vor.",
+		"text": "Verbinde Mon Garde-Manger mit Claude oder ChatGPT und sag, was du diese Woche kochen willst. Er schaut in deine Rezepte und deinen Vorrat und setzt auf die Liste, was fehlt."
+	},
+	"start": "Fang mit deinem nächsten Einkauf an."
+}

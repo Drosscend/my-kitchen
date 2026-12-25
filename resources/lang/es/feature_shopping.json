@@ -1,0 +1,40 @@
+{
+	"title": "Una lista de la compra conectada a tu despensa.",
+	"lead": "Cuando terminas un producto, Mon Garde-Manger lo añade a tu lista. Al volver de la tienda, lo que has marcado pasa a tu inventario: no tienes que escribir nada dos veces.",
+	"list_alt": "Lista de 23 artículos ordenada por secciones: fruta y verdura, refrigerados, alimentación, congelados y otros.",
+	"fills": {
+		"title": "Una lista que se rellena antes de ir a comprar.",
+		"text": "Una parte de la lista sale de tu stock y de tus recetas. La completas escribiendo unas letras: en un producto habitual, la cantidad y la sección ya vienen puestas.",
+		"ran_out_alt": "Inventario en el móvil: el arroz basmati está a cero y un mensaje anuncia que se ha añadido a la compra, con un botón «Deshacer».",
+		"ran_out_title": "Lo que acabas de terminar",
+		"ran_out": "El arroz llega a cero en el inventario: se añade a la lista, con la cantidad de tu última compra. Si no piensas comprar más, lo cancelas.",
+		"threshold": "Para lo que nunca debe faltar, fija un umbral de stock bajo. El producto se añade en cuanto bajas de ahí.",
+		"recipe_alt": "Ingredientes de un tabulé: el cuscús, los tomates y el pepino están marcados, los demás están en stock.",
+		"recipe_title": "Lo que te hace falta para una receta",
+		"recipe": "¿Vas a hacer tabulé? Desde <recipes>la receta</recipes>, «Añadir a la compra» marca el cuscús, los tomates y el pepino, que no están en tu inventario.",
+		"in_stock": "Los ingredientes que tienes aparecen como «En stock». También puedes marcarlos, si no queda suficiente."
+	},
+	"store": {
+		"title": "En la tienda, sección a sección.",
+		"text": "La fruta y verdura, los refrigerados, la alimentación y los congelados tienen cada uno su tarjeta. Marcas un artículo, sale de la lista y pasa a la cesta: la pantalla solo muestra lo que te queda por coger.",
+		"hesitate": "<strong>¿Dudas si comprar más?</strong> La ficha de un artículo te dice cuánto te queda en casa.",
+		"mistake": "<strong>Un artículo marcado por error</strong> vuelve a la lista desde la cesta.",
+		"together": "<strong>¿Hacéis la compra entre varios?</strong> <sharing>Comparte la lista en familia</sharing>: cada uno añade lo que falta.",
+		"phone_alt": "Lista de la compra en el móvil: 15 artículos por comprar, sección a sección, y 8 en la cesta.",
+		"basket_alt": "Contenido de la cesta: tomates, pepino, aguacates, yogures, salmón ahumado, arroz basmati, cuscús y estropajos."
+	},
+	"back": {
+		"store_alt": "Pantalla «Colocar la compra»: los tomates y el pepino tienen su fecha, los aguacates esperan la suya.",
+		"pantry_alt": "Inventario después de colocar la compra: los mismos productos, con su cantidad y su fecha de caducidad.",
+		"title": "Al volver, tu compra pasa al inventario.",
+		"text": "«Colocar la compra» toma tu cesta, con las cantidades. La app solo te pide una fecha para los productos frescos: tres días, una semana, dos semanas o la del envase.",
+		"known": "<strong>Un producto que ya tienes</strong> recibe un paquete nuevo, con su propia fecha.",
+		"first": "<strong>Lo que antes caduca</strong> sube después al principio del inventario, gracias al <expiry>control de las fechas de caducidad</expiry>.",
+		"household": "<strong>Los productos de limpieza e higiene</strong> salen de la lista sin entrar en el inventario, salvo que los marques."
+	},
+	"assistant": {
+		"title": "Tu asistente de IA prepara la lista.",
+		"text": "Conecta Mon Garde-Manger a Claude o a ChatGPT y dile qué quieres cocinar esta semana. Mira tus recetas y tu stock, y añade a tu lista lo que falta."
+	},
+	"start": "Empieza por tu próxima compra."
+}

@@ -1,0 +1,20 @@
+{
+	"list_ingredients": "Pokaż spiżarnię",
+	"add_ingredient": "Dodaj produkt",
+	"update_ingredient": "Zmień produkt",
+	"add_ingredient_batch": "Dodaj opakowanie",
+	"update_ingredient_batch": "Zmień opakowanie",
+	"consume_ingredients": "Zużyj produkty",
+	"remove_ingredient": "Usuń produkt",
+	"list_recipes": "Pokaż przepisy",
+	"get_recipe": "Odczytaj przepis",
+	"add_recipe": "Dodaj przepis",
+	"update_recipe": "Zastąp przepis",
+	"delete_recipe": "Usuń przepis",
+	"list_shopping_items": "Pokaż zakupy",
+	"add_shopping_items": "Dodaj do zakupów",
+	"update_shopping_item": "Zmień produkt w zakupach",
+	"remove_shopping_items": "Usuń z zakupów",
+	"store_purchases": "Rozpakuj zakupy",
+	"list_households": "Pokaż domy"
+}

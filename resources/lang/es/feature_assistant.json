@@ -1,0 +1,19 @@
+{
+	"title": "Tu despensa en Claude y ChatGPT.",
+	"lead": "Mon Garde-Manger se añade a Claude o a ChatGPT como conector. El asistente lee tu inventario y tus recetas, y los actualiza cuando se lo pides. Bastan sus planes gratuitos.",
+	"ask": {
+		"title": "Lo que puedes pedirle.",
+		"groceries": "<strong>Al volver de la compra</strong>, mándale una foto de lo que has comprado: añade los productos a tu despensa.",
+		"dinner": "<strong>Para la cena</strong>, te propone una receta con <expiry>lo que está a punto de caducar</expiry> y la guarda si te gusta.",
+		"after": "<strong>Después de comer</strong>, descuenta de la despensa lo que se ha usado en el plato.",
+		"before": "<strong>Antes de ir a comprar</strong>, rellena <shopping>tu lista de la compra</shopping> con lo que se está acabando y las recetas que quieres hacer.",
+		"link": "<strong>Desde un enlace o la foto de un libro</strong>, escribe la receta y la guarda en <recipes>tu recetario</recipes>."
+	},
+	"actions": {
+		"title": "Dieciocho acciones, y solo en tus hogares.",
+		"list": "El asistente puede ver tus hogares, leer el inventario, la lista de la compra y las recetas, añadir, modificar o quitar un ingrediente y sus paquetes, descontar lo que se ha usado en un plato, rellenar la lista de la compra y colocar la compra, y guardar, modificar o eliminar una receta. No hace nada más y solo ve los hogares de los que formas parte.",
+		"revoke": "<strong>Lo autorizas una vez</strong>, y le retiras el acceso cuando quieras desde tu cuenta.",
+		"email": "<strong>Un correo te avisa</strong> cada vez que se conecta un nuevo asistente a tu cuenta.",
+		"households": "<strong>Si tienes varios <sharing>hogares</sharing></strong>, te pregunta en cuál actuar cuando no lo dices."
+	}
+}

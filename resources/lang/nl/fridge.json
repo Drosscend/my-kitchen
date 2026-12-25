@@ -1,0 +1,38 @@
+{
+	"note_yogurt": "yoghurt: welke eerst?",
+	"note_mozzarella": "mozzarella open <s>gisteren</s> eergisteren?",
+	"note_cream": "room open sinds <span>wanneer</span>??",
+	"note_strawberries": "aardbeien <struck>di</struck> <struck>wo</struck> nog goed?",
+	"note_spinach": "spinazie voor… zaterdag?",
+	"note_aubergine": "aubergine maandag gekocht (?)",
+	"most_urgent": "↑ meeste haast bovenaan",
+	"compare": "Vergelijk de koelkast zonder en met Mon Garde-Manger",
+	"without": "Zonder de app",
+	"with": "Met Mon Garde-Manger",
+	"products": {
+		"strawberries": {
+			"name": "Aardbeien",
+			"amount": "250 g"
+		},
+		"spinach": {
+			"name": "Spinazie",
+			"amount": "250 g"
+		},
+		"cream": {
+			"name": "Crème fraîche",
+			"amount": "200 ml"
+		},
+		"aubergine": {
+			"name": "Aubergine",
+			"amount": "350 g"
+		},
+		"yogurts": {
+			"name": "Yoghurt",
+			"amount": "4 bekers"
+		},
+		"mozzarella": {
+			"name": "Mozzarella",
+			"amount": "125 g"
+		}
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"note_yogurt": "yogures: ¿cuál primero?",
+	"note_mozzarella": "mozza abierta <s>ayer</s> ¿anteayer?",
+	"note_cream": "nata abierta ¿¿<span>cuándo</span>??",
+	"note_strawberries": "fresas <struck>martes</struck> <struck>miér.</struck> ¿aún buenas?",
+	"note_spinach": "espinacas antes del… ¿sábado?",
+	"note_aubergine": "berenjena comprada el lunes (?)",
+	"most_urgent": "↑ lo más urgente, arriba",
+	"compare": "Comparar la nevera sin y con Mon Garde-Manger",
+	"without": "Sin la app",
+	"with": "Con Mon Garde-Manger",
+	"products": {
+		"strawberries": {
+			"name": "Fresas",
+			"amount": "250 g"
+		},
+		"spinach": {
+			"name": "Espinacas",
+			"amount": "250 g"
+		},
+		"cream": {
+			"name": "Nata",
+			"amount": "200 ml"
+		},
+		"aubergine": {
+			"name": "Berenjena",
+			"amount": "350 g"
+		},
+		"yogurts": {
+			"name": "Yogures",
+			"amount": "4 unidades"
+		},
+		"mozzarella": {
+			"name": "Mozzarella",
+			"amount": "125 g"
+		}
+	}
+}

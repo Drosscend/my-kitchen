@@ -1,0 +1,14 @@
+{
+	"title": "¿Por dónde empezar?",
+	"ingredient": "Añadir un ingrediente",
+	"ingredient_why": "Lo que antes caduca va primero.",
+	"shopping": "Hacer tu lista de la compra",
+	"shopping_why": "Lo que compras llena el inventario.",
+	"recipe": "Añadir una receta",
+	"recipe_why": "Cada paso muestra sus cantidades.",
+	"household": "Invitar a tu hogar",
+	"household_why": "Basta un correo o un enlace.",
+	"assistant": "Conectar Claude o ChatGPT",
+	"assistant_why": "Una foto de la compra y toma nota.",
+	"later": "Más tarde"
+}

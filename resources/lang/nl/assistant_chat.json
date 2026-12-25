@@ -1,0 +1,16 @@
+{
+	"request": "Verzoek",
+	"response": "Antwoord",
+	"title": "Koken met wat op moet",
+	"question": "Wat kan ik vanavond koken met wat bijna over datum is?",
+	"answer": "Je champignons moeten vandaag op en de aubergine binnen twee dagen. Twee recepten uit je receptenboek gebruiken ze:",
+	"first_recipe": "<strong>Risotto met champignons</strong>, daar heb je alles voor in huis;",
+	"second_recipe": "<strong>Ratatouille uit de oven</strong>, daarvoor mis je nog paprika’s.",
+	"follow_up": "Doe maar de risotto, voor twee. Hij is klaar, werk jij de voorraad bij?",
+	"done": "Gedaan: ik heb 160 g rijst, 125 g champignons en 30 g Parmezaan uit de voorraad gehaald, te beginnen met de oudste verpakkingen. Er is nog 125 g champignons over die vandaag op moet.",
+	"reply": "Antwoorden…",
+	"mushrooms": "Champignons",
+	"aubergine": "Aubergine",
+	"risotto": "Risotto met champignons",
+	"ratatouille": "Ratatouille uit de oven"
+}

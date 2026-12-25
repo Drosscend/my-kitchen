@@ -1,0 +1,25 @@
+{
+	"step": "Stap {number}",
+	"timer_done": "Timer klaar: {name}",
+	"leave": "Verlaten",
+	"step_of": "Stap {number} / {total}",
+	"share": "Sessie delen",
+	"previous": "Vorige",
+	"finish": "Klaar",
+	"next": "Volgende",
+	"ongoing": "Nu bezig",
+	"started_by": " · gestart door {name}",
+	"resume": "Hervatten",
+	"scan": "Scan om mee te doen",
+	"share_failed": "De demo delen is niet gelukt, probeer het later opnieuw",
+	"sync_failed": "Synchronisatiefout",
+	"demo_title": "Demo van de kookmodus",
+	"join": {
+		"title": "Meedoen met een sessie",
+		"code": "Code van de sessie",
+		"submit": "Meedoen"
+	},
+	"expired": "Sessie niet gevonden of verlopen",
+	"closed": "Sessie afgelopen",
+	"step_out_of": "Stap {number} van {total}"
+}

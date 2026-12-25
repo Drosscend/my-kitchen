@@ -1,0 +1,19 @@
+{
+	"title": "La tua dispensa in Claude e ChatGPT.",
+	"lead": "Mon Garde-Manger si collega a Claude o a ChatGPT come connettore. L’assistente legge il tuo inventario e le tue ricette, e li aggiorna quando glielo chiedi. Bastano i loro piani gratuiti.",
+	"ask": {
+		"title": "Cosa puoi chiedergli.",
+		"groceries": "<strong>Di ritorno dalla spesa</strong>, mandagli una foto di quello che hai comprato: aggiunge i prodotti alla tua dispensa.",
+		"dinner": "<strong>Per la cena</strong>, propone una ricetta con <expiry>quello che sta per scadere</expiry> e la salva se ti piace.",
+		"after": "<strong>Dopo aver mangiato</strong>, toglie dalle scorte quello che il piatto ha usato.",
+		"before": "<strong>Prima di fare la spesa</strong>, riempie <shopping>la tua lista della spesa</shopping> partendo dalle scorte basse e dalle ricette che vuoi fare.",
+		"link": "<strong>Da un link o dalla foto di un libro</strong>, scrive la ricetta e la mette nel <recipes>tuo ricettario</recipes>."
+	},
+	"actions": {
+		"title": "Diciotto azioni, solo nelle tue case.",
+		"list": "L’assistente può vedere le tue case, leggere l’inventario, la lista della spesa e le ricette, aggiungere, modificare o rimuovere un ingrediente e le sue confezioni, togliere dalle scorte quello che un piatto ha usato, riempire la lista della spesa e mettere via la spesa, e salvare, modificare o eliminare una ricetta. Non fa nient’altro e vede solo le case di cui fai parte.",
+		"revoke": "<strong>Lo autorizzi una volta</strong>, e gli togli l’accesso quando vuoi dal tuo account.",
+		"email": "<strong>Un’email ti avvisa</strong> ogni volta che un nuovo assistente viene collegato al tuo account.",
+		"households": "<strong>Se hai più <sharing>case</sharing></strong>, ti chiede in quale agire quando non lo precisi."
+	}
+}

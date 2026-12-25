@@ -83,6 +83,7 @@ export function HouseholdMembers({
 							{member.name}
 							{member.email === user?.email && (
 								<span className="font-normal text-muted-foreground">
+									{' '}
 									<RichText id="households.members.you" />
 								</span>
 							)}

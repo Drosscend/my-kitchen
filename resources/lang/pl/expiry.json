@@ -1,0 +1,18 @@
+{
+	"choose_date": "Wybierz datę",
+	"no_date": "Bez daty",
+	"exact_date": "Dokładna data",
+	"label": "Data ważności",
+	"missing": "Wybierz datę albo „Bez daty”",
+	"durations": {
+		"days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+		"weeks": "{count, plural, one {# tydzień} few {# tygodnie} many {# tygodni} other {# tygodnia}}",
+		"months": "{count, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}",
+		"years": "{count, plural, one {# rok} few {# lata} many {# lat} other {# roku}}"
+	},
+	"today": "Dziś",
+	"tomorrow": "Jutro",
+	"in_days": "Za {count} dni",
+	"expired": "Po terminie",
+	"check": "Sprawdź"
+}

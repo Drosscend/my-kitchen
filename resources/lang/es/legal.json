@@ -1,0 +1,91 @@
+{
+	"translation": "Esta página es una traducción: solo la versión francesa es vinculante.",
+	"title": "Aviso legal",
+	"updated": "Actualizado el 25 de diciembre de 2026",
+	"publisher": {
+		"title": "Titular del sitio",
+		"text": "Mon Garde-Manger es un sitio editado a título personal por Kévin Véronési, que es también responsable de la publicación.",
+		"contact": "Contacto: <contact></contact>"
+	},
+	"hosting": {
+		"title": "Alojamiento",
+		"host": "Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Alemania. Teléfono: +49 (0)9831 505-0.",
+		"europe": "Los datos se alojan en la Unión Europea."
+	},
+	"property": {
+		"title": "Propiedad intelectual",
+		"site": "El código, los textos y los elementos visuales del sitio pertenecen a Kévin Véronési, salvo indicación contraria. Toda reproducción requiere su autorización previa.",
+		"yours": "El inventario, la lista de la compra y las recetas que introduces siguen siendo tuyos: solo se usan para prestarte el servicio."
+	},
+	"terms": {
+		"title": "Condiciones de uso",
+		"text": "Mon Garde-Manger es un servicio gratuito. Crear una cuenta, también con Google, supone aceptar las condiciones siguientes.",
+		"service_title": "Servicio",
+		"service": "El servicio se presta tal cual, sin garantía de disponibilidad ni de ausencia de errores. El titular puede modificarlo, interrumpirlo por mantenimiento o ponerle fin. En caso de cierre definitivo, avisará por correo electrónico en la medida de lo posible, para darte tiempo a recuperar tus datos.",
+		"account": "Una cuenta requiere una dirección de correo electrónico válida de la que seas titular. Eres responsable de la confidencialidad de tu contraseña y de lo que se haga con tu cuenta, incluido lo que hagan los asistentes a los que autorizas a acceder a ella.",
+		"use_title": "Uso aceptable",
+		"use": "El servicio está destinado a un uso personal. Está prohibido:",
+		"use_data": "intentar acceder a los datos de otra cuenta;",
+		"use_abuse": "perturbar el servicio, eludir sus protecciones o consultarlo de forma automatizada y abusiva;",
+		"use_illegal": "guardar en él contenidos ilícitos.",
+		"use_cooking": "Una sesión de cocina compartida es visible para cualquiera que conozca su código: no pongas en ella nada confidencial.",
+		"food_title": "Fechas de caducidad y recetas",
+		"food": "Los avisos de caducidad, los umbrales de stock y las conversiones de unidades son orientativos: se calculan a partir de lo que introduces y no sustituyen ni al envase ni a tu propio criterio. Lo mismo ocurre con las recetas, incluidas las que escribe un asistente. Comprueba siempre el estado de un alimento antes de consumirlo.",
+		"liability_title": "Responsabilidad",
+		"liability": "El titular no será responsable de la falta de disponibilidad del servicio, de la pérdida de datos ni de las consecuencias de una información errónea. Acuérdate de copiar tu inventario si es importante para ti.",
+		"suspension_title": "Suspensión y eliminación",
+		"suspension": "El titular puede suspender o eliminar una cuenta que no respete estas condiciones. Puedes eliminar la tuya en cualquier momento desde la página de la cuenta.",
+		"changes_title": "Modificaciones y legislación aplicable",
+		"changes": "Estas condiciones pueden cambiar: la fecha de actualización figura al principio de la página. Se rigen por la legislación francesa."
+	},
+	"account_title": "Cuenta",
+	"privacy": {
+		"title": "Política de privacidad",
+		"text": "El responsable del tratamiento es Kévin Véronési. Los datos solo se utilizan para hacer funcionar la aplicación: no se venden, no se usan con fines publicitarios ni se transfieren fuera de la Unión Europea, salvo a los servicios que tú decides utilizar (Google, asistentes conectados, notificaciones).",
+		"account": "Tu cuenta conserva tu correo electrónico, tu nombre, tu idioma, tu zona horaria y tu contraseña, guardada en forma de hash y nunca en claro. Estos datos son necesarios para el servicio que solicitas al crear una cuenta. Los demás miembros de tus hogares ven tu nombre y tu correo.",
+		"deletion_title": "Eliminación de la cuenta",
+		"deletion": "Cuando eliminas tu cuenta, puedes decir por qué. Tu respuesta se envía por correo electrónico al titular con la antigüedad de la cuenta, sin tu nombre ni tu dirección, y el motivo elegido se contabiliza en la medición de audiencia. Solo sirve para mejorar la aplicación.",
+		"content_title": "Inventario, compra y recetas",
+		"content": "Los ingredientes, sus lotes y fechas de caducidad, la lista de la compra y las recetas están asociados a tu hogar. Solo tienen acceso sus miembros y los asistentes que estos autoricen, salvo lo que tú compartas en modo cocina.",
+		"cooking_title": "Modo cocina compartido",
+		"cooking": "Iniciar una sesión de cocina crea una copia de la receta, que puede consultar sin cuenta cualquiera que conozca su código de seis cifras. Deja de estar accesible seis horas después de su última modificación, o al terminar el último temporizador si acaba más tarde, y después se elimina.",
+		"google_title": "Inicio de sesión con Google",
+		"google": "Si decides iniciar sesión con Google o vincular tu cuenta de Google, Google transmite tu nombre, tu correo electrónico, la indicación de que está verificado y tu identificador de Google. El identificador se conserva para reconocerte en los siguientes inicios de sesión, hasta que lo desvincules o elimines tu cuenta, al igual que tu correo y tu nombre si ese inicio de sesión crea tu cuenta. La aplicación nunca recibe tu contraseña de Google ni accede a ningún otro dato de tu cuenta de Google. Google trata esta información según su <policy>política de privacidad</policy>.",
+		"assistants_title": "Asistentes conectados",
+		"assistants": "Cuando autorizas a un asistente (Claude, ChatGPT…) en la página de consentimiento, puede leer y modificar en tu nombre el inventario, la lista de la compra y las recetas de todos tus hogares. La aplicación conserva esta autorización, el nombre del asistente, sus fechas de autorización y de último uso, y sus tokens en forma de hash. Lo que el asistente lee lo trata después la empresa que lo ofrece, según su propia política de privacidad, a veces fuera de la Unión Europea. Puedes revocar este acceso en cualquier momento desde tu cuenta.",
+		"mails_title": "Correos electrónicos",
+		"mails": "Tu dirección solo se usa para los correos relacionados con tu cuenta: confirmación de la dirección, restablecimiento de la contraseña, avisos de seguridad, invitaciones a un hogar y recordatorios de caducidad. Estos recordatorios están activados por defecto y se desactivan desde tu cuenta o con la baja en un clic de tu servicio de correo. No se te envía ningún boletín ni mensaje comercial.",
+		"mails_memory": "Para no enviarte dos veces el mismo recordatorio, la aplicación recuerda los lotes ya señalados y la fecha de envío.",
+		"mails_invited": "Cuando un miembro invita a alguien por correo electrónico, la dirección invitada se conserva hasta que haya respuesta y, como máximo, hasta la noche siguiente a la caducidad de la invitación, a los siete días.",
+		"push_title": "Notificaciones",
+		"push": "Si activas las notificaciones en un dispositivo, la aplicación conserva su nombre, como Chrome en Windows, la dirección de notificación que facilita tu navegador y sus claves de cifrado. Sirven para los recordatorios de caducidad, los avisos de seguridad y para avisarte cuando se inicia una receta. Los mensajes van cifrados y pasan por el servicio de notificaciones de tu navegador (Google, Apple, Mozilla o Microsoft), a veces fuera de la Unión Europea. Puedes quitar un dispositivo en cualquier momento desde tu cuenta.",
+		"security_title": "Seguridad",
+		"security": "Para limitar los abusos, tu dirección IP sirve para contar los intentos de inicio de sesión, de registro y de envío de correos. Este recuento se mantiene en memoria, nunca se guarda en la base de datos y se borra al cabo de una hora como máximo.",
+		"audience_title": "Medición de audiencia",
+		"audience": "El sitio mide su audiencia con <umami>Umami</umami>, alojado por el titular. Umami no instala ninguna cookie ni recoge ningún dato personal: las estadísticas son anónimas y agregadas, por lo que no se necesita consentimiento.",
+		"cookies_title": "Cookies",
+		"cookies": "El sitio no utiliza ninguna cookie publicitaria ni de seguimiento. Solo instala cookies técnicas, indispensables para su funcionamiento y exentas de consentimiento:",
+		"cookie_session": "<name>adonis-session</name> mantiene tu sesión abierta, durante 30 días;",
+		"cookie_csrf": "<name>XSRF-TOKEN</name> protege los formularios contra la falsificación de peticiones;",
+		"cookie_google": "<name>google_oauth_state</name> protege el inicio de sesión con Google y desaparece cuando vuelves al sitio;",
+		"cookie_household": "<name>household</name> recuerda durante 400 días el último hogar abierto en este dispositivo;",
+		"cookie_welcome": "<name>pantry-welcome</name> recuerda durante un año que has cerrado la ventana de bienvenida;",
+		"cookie_locale": "<name>locale</name> recuerda durante un año el idioma de la última página pública abierta;",
+		"cookie_oauth": "las cookies del servidor de autorización, en <name>/oauth</name>, el tiempo necesario para autorizar a un asistente."
+	},
+	"retention": {
+		"title": "Plazos de conservación",
+		"account": "Cuenta: mientras no la elimines desde la página de la cuenta, lo que la borra de forma inmediata y definitiva.",
+		"content": "Inventario, lista de la compra y recetas: mientras exista su hogar. Un hogar del que eres el único miembro se elimina con tu cuenta. Un hogar compartido se queda con sus demás miembros, con todo lo que contiene.",
+		"links": "Enlaces de confirmación de la dirección: 24 horas. Enlaces para restablecer la contraseña: 1 hora.",
+		"cooking": "Sesiones de cocina compartidas: inaccesibles 6 horas después de su última modificación, o al terminar el último temporizador si acaba más tarde, y eliminadas después al iniciarse otra sesión.",
+		"devices": "Dispositivos con notificaciones: hasta que se quiten, o hasta que el navegador cancele la suscripción.",
+		"reminders": "Recordatorios enviados: hasta el día siguiente a la retirada del lote.",
+		"assistants": "Acceso de los asistentes: hasta su revocación, un año como máximo. Un acceso sin usar durante 30 días caduca por sí solo."
+	},
+	"rights": {
+		"title": "Tus derechos",
+		"text": "Tienes derecho de acceso, rectificación, supresión, portabilidad, oposición y limitación del tratamiento de tus datos. La mayoría se ejercen directamente en la aplicación: modificar tu nombre o tu correo y eliminar tu cuenta desde la página <account>Mi cuenta</account>, copiar tu inventario en formato Markdown desde el inventario, en el ordenador. Para lo demás, escribe a <contact></contact>.",
+		"complaint": "También puedes presentar una reclamación ante la <cnil>CNIL</cnil>, la autoridad francesa de protección de datos."
+	}
+}

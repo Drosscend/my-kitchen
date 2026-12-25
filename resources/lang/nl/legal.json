@@ -1,0 +1,91 @@
+{
+	"translation": "Deze pagina is een vertaling: alleen de Franse versie is bindend.",
+	"title": "Juridische informatie",
+	"updated": "Bijgewerkt op 25 december 2026",
+	"publisher": {
+		"title": "Uitgever van de site",
+		"text": "Mon Garde-Manger wordt op persoonlijke titel uitgegeven door Kévin Véronési, die ook verantwoordelijk is voor de publicatie.",
+		"contact": "Contact: <contact></contact>"
+	},
+	"hosting": {
+		"title": "Hosting",
+		"host": "Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Duitsland. Telefoon: +49 (0)9831 505-0.",
+		"europe": "De gegevens worden gehost in de Europese Unie."
+	},
+	"property": {
+		"title": "Intellectuele eigendom",
+		"site": "De code, teksten en beelden van de site zijn eigendom van Kévin Véronési, tenzij anders vermeld. Voor elke verveelvoudiging is voorafgaande toestemming nodig.",
+		"yours": "De voorraad, de boodschappenlijst en de recepten die je invoert, blijven van jou: ze worden alleen gebruikt om je de dienst te leveren."
+	},
+	"terms": {
+		"title": "Gebruiksvoorwaarden",
+		"text": "Mon Garde-Manger is een gratis dienst. Als je een account aanmaakt, ook via Google, ga je akkoord met de onderstaande voorwaarden.",
+		"service_title": "Dienst",
+		"service": "De dienst wordt geleverd zoals hij is, zonder garantie op beschikbaarheid of foutloze werking. De uitgever kan de dienst wijzigen, onderbreken voor onderhoud of beëindigen. Stopt de dienst definitief, dan laat de uitgever dat voor zover mogelijk per e-mail weten, zodat je tijd hebt om je gegevens op te halen.",
+		"account": "Voor een account heb je een geldig e-mailadres nodig dat van jou is. Je bent verantwoordelijk voor de geheimhouding van je wachtwoord en voor wat er met je account gebeurt, ook door de assistenten die je toegang geeft.",
+		"use_title": "Aanvaardbaar gebruik",
+		"use": "De dienst is bedoeld voor persoonlijk gebruik. Het is verboden om:",
+		"use_data": "te proberen toegang te krijgen tot de gegevens van een ander account;",
+		"use_abuse": "de dienst te verstoren, de beveiliging te omzeilen of de dienst geautomatiseerd en overmatig te bevragen;",
+		"use_illegal": "er onrechtmatige inhoud in op te slaan.",
+		"use_cooking": "Een gedeelde kooksessie is zichtbaar voor iedereen die de code kent: zet er niets vertrouwelijks in.",
+		"food_title": "Houdbaarheidsdatums en recepten",
+		"food": "Houdbaarheidswaarschuwingen, minimumvoorraden en omrekeningen zijn indicatief: ze worden berekend op basis van wat je invoert en vervangen de verpakking en je eigen oordeel niet. Dat geldt ook voor recepten, inclusief recepten die een assistent heeft geschreven. Controleer altijd of een product nog goed is voordat je het eet.",
+		"liability_title": "Aansprakelijkheid",
+		"liability": "De uitgever is niet aansprakelijk voor het niet beschikbaar zijn van de dienst, voor verlies van gegevens of voor de gevolgen van onjuiste informatie. Maak een kopie van je voorraad als die belangrijk voor je is.",
+		"suspension_title": "Opschorting en verwijdering",
+		"suspension": "De uitgever kan een account waarmee deze voorwaarden worden overtreden, opschorten of verwijderen. Je kunt je eigen account op elk moment verwijderen op de accountpagina.",
+		"changes_title": "Wijzigingen en toepasselijk recht",
+		"changes": "Deze voorwaarden kunnen wijzigen: de datum van de laatste wijziging staat boven aan de pagina. Op deze voorwaarden is Frans recht van toepassing."
+	},
+	"account_title": "Account",
+	"privacy": {
+		"title": "Privacybeleid",
+		"text": "De verwerkingsverantwoordelijke is Kévin Véronési. De gegevens worden alleen gebruikt om de app te laten werken: ze worden niet verkocht, niet voor reclame gebruikt en niet doorgegeven buiten de Europese Unie, behalve aan de diensten die je zelf kiest te gebruiken (Google, gekoppelde assistenten, meldingen).",
+		"account": "In je account staan je e-mailadres, je voornaam, je taal, je tijdzone en je wachtwoord, dat als hash wordt opgeslagen en nooit in leesbare vorm. Deze gegevens zijn nodig voor de dienst waar je om vraagt als je een account aanmaakt. De andere leden van je huishoudens zien je voornaam en je adres.",
+		"deletion_title": "Verwijdering van het account",
+		"deletion": "Als je je account verwijdert, kun je zeggen waarom. Je antwoord gaat per e-mail naar de uitgever, met hoe lang het account bestond, zonder je naam of adres, en de gekozen reden telt mee in de bezoekersstatistieken. Het wordt alleen gebruikt om de app te verbeteren.",
+		"content_title": "Voorraad, boodschappen en recepten",
+		"content": "De ingrediënten, hun verpakkingen en houdbaarheidsdatums, de boodschappenlijst en de recepten horen bij je huishouden. Alleen de leden en de assistenten die zij toestaan, hebben er toegang toe, behalve tot wat je zelf deelt in de kookmodus.",
+		"cooking_title": "Gedeelde kookmodus",
+		"cooking": "Als je een kooksessie start, wordt er een kopie van het recept gemaakt die iedereen met de code van zes cijfers zonder account kan bekijken. Die is niet meer toegankelijk zes uur na de laatste wijziging, of na het einde van de laatste timer als die later afloopt, en wordt daarna verwijderd.",
+		"google_title": "Inloggen met Google",
+		"google": "Als je ervoor kiest om in te loggen met Google of je Google-account te koppelen, geeft Google je naam, je e-mailadres, de vermelding dat het is geverifieerd en je Google-ID door. Die ID wordt bewaard om je de volgende keren te herkennen, tot je Google ontkoppelt of je account verwijdert, net als je adres en je voornaam als je account op deze manier wordt aangemaakt. De app ontvangt nooit je Google-wachtwoord en heeft geen toegang tot andere gegevens van je Google-account. Google verwerkt deze informatie volgens zijn eigen <policy>privacybeleid</policy>.",
+		"assistants_title": "Gekoppelde assistenten",
+		"assistants": "Als je een assistent (Claude, ChatGPT…) toegang geeft op de toestemmingspagina, kan die namens jou de voorraad, de boodschappenlijst en de recepten van al je huishoudens lezen en wijzigen. De app bewaart deze toestemming, de naam van de assistent, de datums van toestemming en laatste gebruik, en de tokens als hash. Wat de assistent leest, wordt daarna verwerkt door de aanbieder ervan, volgens diens eigen privacybeleid, soms buiten de Europese Unie. Je kunt deze toegang op elk moment intrekken via je account.",
+		"mails_title": "E-mails",
+		"mails": "Je adres wordt alleen gebruikt voor e-mails over je account: bevestiging van je adres, een nieuw wachtwoord instellen, beveiligingswaarschuwingen, uitnodigingen voor een huishouden en houdbaarheidsherinneringen. Deze herinneringen staan standaard aan en zet je uit via je account of door je met één klik uit te schrijven in je mailprogramma. Je krijgt geen nieuwsbrief en geen commerciële berichten.",
+		"mails_memory": "Om je niet twee keer dezelfde herinnering te sturen, onthoudt de app welke verpakkingen al zijn gemeld en wanneer.",
+		"mails_invited": "Als een lid iemand per e-mail uitnodigt, wordt dat adres bewaard tot er een antwoord is, en uiterlijk tot de nacht nadat de uitnodiging verloopt, na zeven dagen.",
+		"push_title": "Meldingen",
+		"push": "Als je meldingen aanzet op een apparaat, bewaart de app de naam ervan, zoals Chrome op Windows, het meldingsadres dat je browser geeft en de bijbehorende versleutelingssleutels. Ze worden gebruikt voor houdbaarheidsherinneringen, beveiligingswaarschuwingen en om te laten weten dat er een recept is gestart. De berichten zijn versleuteld en lopen via de meldingendienst van je browser (Google, Apple, Mozilla of Microsoft), soms buiten de Europese Unie. Je kunt een apparaat op elk moment verwijderen via je account.",
+		"security_title": "Beveiliging",
+		"security": "Om misbruik te beperken, wordt je IP-adres gebruikt om te tellen hoe vaak er wordt geprobeerd in te loggen, een account aan te maken en e-mails te versturen. Die telling blijft in het werkgeheugen, wordt nooit in de database opgeslagen en verdwijnt na uiterlijk een uur.",
+		"audience_title": "Bezoekersstatistieken",
+		"audience": "De site meet het bezoek met <umami>Umami</umami>, gehost door de uitgever. Umami plaatst geen cookies en verzamelt geen persoonsgegevens: de statistieken zijn anoniem en geaggregeerd, dus er is geen toestemming nodig.",
+		"cookies_title": "Cookies",
+		"cookies": "De site gebruikt geen reclame- of trackingcookies. Er worden alleen technische cookies geplaatst, die nodig zijn om de site te laten werken en waarvoor geen toestemming vereist is:",
+		"cookie_session": "<name>adonis-session</name> houdt je sessie 30 dagen open;",
+		"cookie_csrf": "<name>XSRF-TOKEN</name> beschermt formulieren tegen vervalste verzoeken;",
+		"cookie_google": "<name>google_oauth_state</name> beveiligt het inloggen met Google en verdwijnt zodra je terug bent op de site;",
+		"cookie_household": "<name>household</name> onthoudt 400 dagen welk huishouden je het laatst op dit apparaat hebt geopend;",
+		"cookie_welcome": "<name>pantry-welcome</name> onthoudt een jaar dat je het welkomstvenster hebt gesloten;",
+		"cookie_locale": "<name>locale</name> onthoudt een jaar de taal van de laatste openbare pagina die je hebt geopend;",
+		"cookie_oauth": "de cookies van de autorisatieserver, onder <name>/oauth</name>, zolang je bezig bent een assistent toe te staan."
+	},
+	"retention": {
+		"title": "Bewaartermijnen",
+		"account": "Account: zolang je het niet verwijdert op de accountpagina, waarna het meteen en definitief wordt gewist.",
+		"content": "Voorraad, boodschappenlijst en recepten: zolang het huishouden bestaat. Een huishouden waarvan je het enige lid bent, wordt samen met je account verwijderd. Een gedeeld huishouden blijft bestaan voor de andere leden, met alles wat erin staat.",
+		"links": "Links om een adres te bevestigen: 24 uur. Links om een nieuw wachtwoord in te stellen: 1 uur.",
+		"cooking": "Gedeelde kooksessies: niet meer toegankelijk 6 uur na de laatste wijziging, of aan het einde van de laatste timer als die later afloopt, en daarna verwijderd zodra er een andere sessie start.",
+		"devices": "Apparaten met meldingen: tot je ze verwijdert, of tot de browser het abonnement opzegt.",
+		"reminders": "Verstuurde herinneringen: tot de dag nadat de verpakking is verwijderd.",
+		"assistants": "Toegang van assistenten: tot je die intrekt, en hoogstens een jaar. Toegang die 30 dagen niet wordt gebruikt, verloopt vanzelf."
+	},
+	"rights": {
+		"title": "Jouw rechten",
+		"text": "Je hebt recht op inzage, rectificatie, wissing, overdraagbaarheid, bezwaar en beperking van de verwerking van je gegevens. Het meeste regel je zelf in de app: je voornaam of adres wijzigen en je account verwijderen op de pagina <account>Mijn account</account>, en je voorraad als Markdown kopiëren vanuit de voorraad, op een computer. Voor al het andere schrijf je naar <contact></contact>.",
+		"complaint": "Je kunt ook een klacht indienen bij de <cnil>CNIL</cnil>, de Franse privacytoezichthouder."
+	}
+}

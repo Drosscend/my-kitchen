@@ -1,0 +1,58 @@
+{
+	"title": "Je voorraadkast en je recepten, in één app.",
+	"lead": "Mon Garde-Manger is een gratis app die bijhoudt wat je in de keuken hebt, met de houdbaarheidsdatums, en waarin je je recepten bewaart. Je deelt hem met de mensen in je huishouden. Koppel je hem aan Claude of ChatGPT, dan is een foto van je boodschappen genoeg om de voorraad bij te werken, en krijg je recepten met wat je nog hebt.",
+	"free": "Gratis",
+	"no_ads": "Zonder reclame",
+	"europe": "Gehost in Europa",
+	"shared": "Samen met je gezin",
+	"expiry": {
+		"title": "Wat het eerst op moet, staat bovenaan.",
+		"text": "Je noteert elk ingrediënt met de hoeveelheid en de datum. Heb je meerdere verpakkingen, dan houdt elk zijn eigen datum. Wat bijna over datum is, komt boven aan de voorraad te staan.",
+		"use_by": "<strong>Is een TGT-datum voorbij, dan krijg je een waarschuwing.</strong> Bij “ten minste houdbaar tot” vraagt de app alleen om even te checken.",
+		"freeze": "<strong>Invriezen zet de datum op pauze.</strong> Je krijgt weer waarschuwingen zodra je de verpakking eruit haalt.",
+		"oldest": "<strong>De oudste verpakkingen gaan eerst.</strong> Haal je er 200 g uit, dan gaat dat van de voorraad af op volgorde van datum.",
+		"finished": "<strong>Een product dat op is</strong>, komt op je <shopping>boodschappenlijst</shopping>.",
+		"more": "Meer over houdbaarheidsdatums bijhouden"
+	},
+	"recipes": {
+		"title": "Recepten die je makkelijk volgt tijdens het koken.",
+		"text": "Elke stap toont de ingrediënten met hun hoeveelheid: je hoeft niet meer terug naar de lijst met je handen onder de bloem. Timers start je vanuit de stap.",
+		"assistant": "<strong>Je assistent schrijft het recept voor je</strong>, op basis van een idee, een link of een foto uit een kookboek, en zet het in je receptenboek.",
+		"copy": "<strong>“Recept kopiëren”</strong> maakt er tekst van die je zo naar een vriend stuurt.",
+		"more": "Meer over de receptenapp"
+	},
+	"cooking": {
+		"title": "Samen koken, op al je schermen.",
+		"text": "De kookmodus toont het recept op volledig scherm, stap voor stap. Je vrienden doen mee op hun telefoon door een QR-code te scannen, zonder account. Gaat iemand naar een andere stap of start iemand een timer, dan volgen alle schermen."
+	},
+	"household": {
+		"title": "Eén voorraadkast voor het hele huishouden.",
+		"text": "Nodig de mensen uit met wie je woont. Jullie delen de voorraad, de boodschappenlijst en de recepten, ieder met een eigen account.",
+		"shopping": "<strong>Op de boodschappenlijst</strong> staat alles wat jullie hebben toegevoegd.",
+		"alert": "<strong>Het ochtendoverzicht</strong> laat alle leden weten wat bijna over datum is.",
+		"own": "<strong>Je hebt je eigen huishouden</strong>, en je kunt ook meedoen met andere, bijvoorbeeld dat van je ouders.",
+		"more": "Meer over delen met je gezin"
+	},
+	"assistant": {
+		"title": "Je AI-assistent houdt de voorraad met je bij.",
+		"text": "Koppel Mon Garde-Manger aan Claude of ChatGPT. De assistent leest je voorraad en je recepten, werkt ze bij als je dat vraagt, en haalt zelfs uit de voorraad wat je net hebt gekookt.",
+		"groceries": "<strong>Terug van de winkel</strong> stuur je een foto: de assistent zet de producten in je voorraadkast.",
+		"dinner": "<strong>Voor het avondeten</strong> stelt de assistent een recept voor met wat bijna over datum is, en slaat het op als het je bevalt.",
+		"before": "<strong>Voordat je boodschappen doet</strong>, maakt de assistent je lijst met wat bijna op is en wat je nodig hebt voor je recepten.",
+		"revoke": "Je geeft één keer toestemming, en trekt die in wanneer je wilt via je account.",
+		"more": "Meer over de AI-assistent"
+	},
+	"promises": {
+		"title": "Wat niet verandert.",
+		"price": "Prijs",
+		"price_value": "Gratis, ook als je deelt",
+		"ads": "Reclame en tracking",
+		"ads_value": "Geen",
+		"hosting": "Hosting",
+		"hosting_value": "Duitsland, Europese Unie",
+		"data": "Jouw gegevens",
+		"data_value": "Te verwijderen wanneer je wilt, via je account",
+		"guests": "Gasten in de keuken",
+		"guests_value": "Geen account nodig"
+	}
+}

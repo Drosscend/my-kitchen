@@ -1,0 +1,45 @@
+{
+	"categories": {
+		"vegetables": "Warzywa",
+		"fruits": "Owoce",
+		"meat": "Mięso i wędliny",
+		"fish": "Ryby",
+		"dairy": "Nabiał i jajka",
+		"bakery": "Pieczywo",
+		"meals": "Dania gotowe",
+		"starches": "Makarony, ryż i kasze",
+		"canned": "Konserwy",
+		"condiments": "Sosy i dodatki",
+		"spices": "Zioła i przyprawy",
+		"sweets": "Słodycze i przekąski",
+		"drinks": "Napoje",
+		"other": "Inne"
+	},
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"L": "l",
+		"unit": "{count, plural, one {jednostka} few {jednostki} many {jednostek} other {jednostki}}",
+		"piece": "{count, plural, one {sztuka} few {sztuki} many {sztuk} other {sztuki}}",
+		"packet": "{count, plural, one {paczka} few {paczki} many {paczek} other {paczki}}",
+		"box": "{count, plural, one {puszka} few {puszki} many {puszek} other {puszki}}"
+	},
+	"states": {
+		"fresh": "Świeże",
+		"frozen": "Mrożone",
+		"dry": "Trwałe"
+	},
+	"expiry_kinds": {
+		"use_by": "Zużyć do",
+		"best_before": "Najlepiej przed"
+	},
+	"aisles": {
+		"produce": "Warzywa i owoce",
+		"chilled": "Chłodzone",
+		"grocery": "Spożywcze",
+		"frozen": "Mrożonki",
+		"other": "Inne"
+	},
+	"perishable": "nietrwałe"
+}

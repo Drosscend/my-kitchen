@@ -1,0 +1,45 @@
+{
+	"expiry": {
+		"headline": "{others, plural, =0 {{name} da tenere d’occhio} one {{name} e # altro prodotto da tenere d’occhio} other {{name} e altri # prodotti da tenere d’occhio}}",
+		"status": {
+			"expired": "Scaduto",
+			"soon": "A breve",
+			"check": "Da controllare"
+		},
+		"count": {
+			"expired": "{count, plural, one {# scaduto} other {# scaduti}}",
+			"soon": "{count} a breve",
+			"check": "{count} da controllare"
+		}
+	},
+	"cooking": {
+		"other_device": "Ricetta avviata su un altro dispositivo. Tocca per seguirla qui.",
+		"other_member": "{name} ha appena avviato questa ricetta. Tocca per seguirla."
+	},
+	"test": {
+		"title": "Notifiche attivate",
+		"body": "Questo dispositivo riceverà gli avvisi di Mon Garde-Manger."
+	},
+	"security": {
+		"password_changed": {
+			"title": "La tua password è stata modificata",
+			"body": "Se non eri tu, reimpostala subito."
+		},
+		"email_changed": {
+			"title": "L’indirizzo del tuo account è cambiato",
+			"body": "Nuovo indirizzo: {email}"
+		},
+		"google_linked": {
+			"title": "Un account Google è collegato al tuo account",
+			"body": "Se non eri tu, scollegalo, poi cambia la password."
+		},
+		"google_unlinked": {
+			"title": "Il tuo account Google è scollegato",
+			"body": "Se non eri tu, cambia subito la password."
+		},
+		"application_connected": {
+			"title": "Nuova app collegata: {client}",
+			"body": "Se non eri tu, revoca l’accesso dal tuo account."
+		}
+	}
+}

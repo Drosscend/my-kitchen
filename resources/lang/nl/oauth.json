@@ -1,0 +1,15 @@
+{
+	"authorize": {
+		"page_title": "Assistent toestaan",
+		"title": "{client} toestaan?",
+		"text": "<strong>{client}</strong> kan de voorraadkast, de boodschappenlijst en de recepten van al je huishoudens lezen en wijzigen, tot je de toegang intrekt via je account.",
+		"redirect": "Je gaat daarna terug naar <strong>{host}</strong>.",
+		"local": "Deze app draait op je computer. Sta hem alleen toe als je de koppeling net zelf hebt gestart.",
+		"deny": "Weigeren",
+		"approve": "Toestaan"
+	},
+	"error": {
+		"title": "Koppelen mislukt",
+		"text": "De assistent kon niet aan Mon Garde-Manger worden gekoppeld. Start de koppeling opnieuw vanuit de assistent."
+	}
+}

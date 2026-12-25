@@ -1,0 +1,28 @@
+{
+	"title": "Aplikacja, która pilnuje dat ważności w twojej lodówce i szafkach.",
+	"lead": "Zapisujesz każdy produkt z ilością i datą z opakowania. Mon Garde-Manger pokazuje na górze to, co najpilniejsze, i rano daje ci znać, gdy produkt zbliża się do swojej daty.",
+	"kinds": {
+		"title": "Dwa rodzaje dat, każdy liczy się inaczej.",
+		"text": "„Należy zużyć do” to granica bezpieczeństwa: gdy minie, produkt dostaje oznaczenie „Po terminie”. „Najlepiej spożyć przed” mówi tylko o jakości: gdy ta data minie, aplikacja radzi po prostu sprawdzić produkt.",
+		"fresh": "<strong>Świeże produkty</strong> wywołują alert kilka dni przed datą.",
+		"dry": "<strong>Produkty suche</strong> dają znać dwa tygodnie wcześniej, a przyprawy miesiąc.",
+		"days": "<strong>Wyprzedzenie ustawiasz</strong> dla każdej kategorii na stronie domu."
+	},
+	"lots": {
+		"title": "Osobna data dla każdego opakowania.",
+		"text": "Masz dwie śmietany kupione w odstępie tygodnia? Każda zachowuje swoją datę. Gdy odejmujesz jakąś ilość, najpierw ubywa z opakowania, które najszybciej straci ważność.",
+		"freeze": "<strong>Zamrożenie wstrzymuje datę.</strong> Opakowanie wraca do alertów, gdy wyjmiesz je z zamrażarki.",
+		"threshold": "<strong>Próg niskiego zapasu</strong> dopisuje produkt do twojej <shopping>listy zakupów</shopping>."
+	},
+	"digest": {
+		"title": "Poranny przegląd.",
+		"text": "O 8:00 dostajesz e-mail z listą produktów, które od ostatniego przeglądu zbliżyły się do swojej daty lub ją przekroczyły. Ten sam alert może przyjść jako powiadomienie na telefon lub komputer. Gdy nic się nie zmieniło, nie dostajesz nic.",
+		"off": "<strong>Poranny przegląd możesz wyłączyć</strong> na swoim koncie, zarówno e-mail, jak i powiadomienie.",
+		"household": "<strong>Wiedzą wszyscy domownicy</strong>, gdy <sharing>dzielicie jedną spiżarnię</sharing>.",
+		"iphone": "<strong>Na iPhonie</strong> powiadomienia wymagają dodania aplikacji do ekranu początkowego."
+	},
+	"recipe": {
+		"title": "Przepis z tego, co traci ważność.",
+		"text": "Po połączeniu z Claude lub ChatGPT asystent sprawdza, co zaraz straci ważność, i proponuje danie, które to wykorzysta. Jeśli ci się spodoba, zapisze je w <recipes>twoich przepisach</recipes>, a potem zdejmie z zapasów to, co poszło do garnka."
+	}
+}

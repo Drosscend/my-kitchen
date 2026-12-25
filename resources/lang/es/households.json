@@ -1,0 +1,65 @@
+{
+	"warnings": {
+		"title": "Antelación de los avisos",
+		"caption": "Días antes de la fecha, por categoría",
+		"perishable": "Se estropea pronto",
+		"shelf_stable": "Se conserva bien",
+		"perishable_of": "{category}, se estropea pronto, días antes de la fecha",
+		"shelf_stable_of": "{category}, se conserva bien, días antes de la fecha",
+		"invalid": "La antelación es un número entero de días, entre 0 y 365.",
+		"reset": "Volver a los valores por defecto",
+		"customized": "{count, plural, one {Personalizada en # categoría} other {Personalizada en # categorías}}",
+		"default": "{count, plural, one {Por defecto en # categoría} other {Por defecto en las # categorías}}"
+	},
+	"members": {
+		"you": "(tú)",
+		"manages": "Gestiona el hogar",
+		"remove_title": "¿Quitar a {name} del hogar?",
+		"remove_description": "{name} ya no tendrá acceso a la despensa, la lista de la compra ni las recetas de {household}. Lo que {name} ha añadido se queda en el hogar.",
+		"remove": "Quitar a {name}",
+		"invited_until": "Invitación hasta el {day}",
+		"pending": "Pendiente",
+		"title": "Miembros",
+		"cancel_invitation": "Cancelar la invitación a {email}",
+		"cancel_link": "Cancelar la invitación por enlace",
+		"count": "{count, plural, one {# miembro} other {# miembros}}"
+	},
+	"invite": {
+		"link": "Enlace de invitación",
+		"copy_now": "Copia este enlace ahora: no se volverá a mostrar.",
+		"copy_link": "Copiar el enlace",
+		"share_title": "Únete a mi hogar en Mon Garde-Manger",
+		"share": "Compartir",
+		"link_open": "Cualquiera que lo abra en los próximos 7 días puede unirse al hogar.",
+		"action": "Invitar a alguien",
+		"title": "Invitar a alguien a {household}",
+		"send": "Enviar la invitación",
+		"create_link": "Crear un enlace para compartir",
+		"link_description": "El enlace abre {household} a cualquiera que lo reciba, durante 7 días."
+	},
+	"menu": {
+		"manage": "Gestionar {household}",
+		"current": "Hogar: {household}",
+		"current_invited": "Hogar: {household}, invitación recibida",
+		"invitations": "{count, plural, one {Invitación} other {Invitaciones}}"
+	},
+	"leave": {
+		"action": "Dejar el hogar",
+		"last_member": "No queda ningún otro miembro: el hogar se eliminará.",
+		"consequence": "Ya no tendrás acceso a su despensa, su lista de la compra ni sus recetas.",
+		"title": "¿Dejar {household}?",
+		"last_member_confirm": "No queda ningún otro miembro: el hogar se elimina con su despensa, su lista de la compra y sus recetas.",
+		"confirm": "Ya no tendrás acceso a su despensa, su lista de la compra ni sus recetas. Lo que has añadido se queda en el hogar. Para volver, hará falta una nueva invitación."
+	},
+	"rename": "Cambiar el nombre del hogar",
+	"name": "Nombre del hogar",
+	"alerts_switch": "Avisos de este hogar",
+	"nobody": {
+		"title": "Ya nadie gestiona este hogar",
+		"text": "Quien lo creó ha eliminado su cuenta: nadie puede invitar ni cambiar la antelación."
+	},
+	"alerts": "Avisos",
+	"for_me": "Para mí",
+	"mail_and_devices": "Correo y dispositivos",
+	"in_account": "En Cuenta"
+}

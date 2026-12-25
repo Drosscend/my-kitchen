@@ -1,0 +1,14 @@
+{
+	"title": "Womit fängst du an?",
+	"ingredient": "Zutat hinzufügen",
+	"ingredient_why": "Was abläuft, kommt zuerst dran.",
+	"shopping": "Einkaufsliste schreiben",
+	"shopping_why": "Dein Einkauf füllt den Vorrat.",
+	"recipe": "Rezept hinzufügen",
+	"recipe_why": "Jeder Schritt zeigt seine Mengen.",
+	"household": "Deinen Haushalt einladen",
+	"household_why": "Eine E-Mail oder ein Link genügt.",
+	"assistant": "Claude oder ChatGPT verbinden",
+	"assistant_why": "Ein Foto vom Einkauf, und alles ist notiert.",
+	"later": "Später"
+}

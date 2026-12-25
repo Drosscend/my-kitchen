@@ -1,0 +1,24 @@
+{
+	"assistant": "Assistent",
+	"address": "Serveradres",
+	"copy_address": "Adres kopiëren",
+	"copy": "Kopiëren",
+	"add_to_claude": "Toevoegen aan Claude",
+	"open_chatgpt": "ChatGPT-plugins openen",
+	"claude": {
+		"open": "“Toevoegen aan Claude” opent <label>Add custom connector</label> bij de <label>Plugins</label> van Claude, met de naam en het adres al ingevuld.",
+		"check": "Controleer ze en klik op <label>Continue</label>.",
+		"options": "Laat de voorgestelde opties staan en bevestig met <label>Continue</label>.",
+		"connect": "Klik op <label>Connect</label>: Mon Garde-Manger gaat open. Log in en kies <label>Toestaan</label>.",
+		"use": "Zet in een gesprek Mon Garde-Manger aan via het menu <icon>+</icon> en stel je vraag.",
+		"free": "Met het gratis abonnement van Claude kun je één eigen connector toevoegen."
+	},
+	"chatgpt": {
+		"open": "Klik boven aan de pagina met plugins op <label>Add</label> en dan op <label>Add custom MCP server</label>.",
+		"name": "Noem hem “Mon Garde-Manger” en plak het adres in <label>Server URL</label>, onder <label>Connection</label>.",
+		"auth": "Laat <label>OAuth</label> staan, vink <label>I understand and want to continue</label> aan en kies <label>Create as a plugin</label>.",
+		"connect": "Klik op <label>Connect Mon Garde-Manger</label>: Mon Garde-Manger gaat open. Log in en kies <label>Toestaan</label>.",
+		"use": "Typ in een nieuw gesprek <label>@</label> en kies Mon Garde-Manger.",
+		"free": "Met het gratis abonnement van ChatGPT kun je één eigen MCP-server toevoegen."
+	}
+}

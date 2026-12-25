@@ -1,0 +1,25 @@
+{
+	"step": "Passaggio {number}",
+	"timer_done": "Timer finito: {name}",
+	"leave": "Esci",
+	"step_of": "Passaggio {number} / {total}",
+	"share": "Condividi la sessione",
+	"previous": "Indietro",
+	"finish": "Fine",
+	"next": "Avanti",
+	"ongoing": "In corso",
+	"started_by": " · avviata da {name}",
+	"resume": "Riprendi",
+	"scan": "Scansiona per partecipare",
+	"share_failed": "Impossibile condividere la demo, riprova più tardi",
+	"sync_failed": "Errore di sincronizzazione",
+	"demo_title": "Demo della modalità cucina",
+	"join": {
+		"title": "Partecipa a una sessione",
+		"code": "Codice della sessione",
+		"submit": "Partecipa"
+	},
+	"expired": "Sessione non trovata o scaduta",
+	"closed": "Sessione terminata",
+	"step_out_of": "Passaggio {number} di {total}"
+}

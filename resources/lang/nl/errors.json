@@ -1,0 +1,10 @@
+{
+	"not_found": {
+		"page_title": "Pagina niet gevonden",
+		"title": "Deze pagina bestaat niet."
+	},
+	"server_error": {
+		"page_title": "Fout",
+		"title": "Er ging iets mis, probeer het zo nog eens."
+	}
+}

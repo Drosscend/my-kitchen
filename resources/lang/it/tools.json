@@ -1,0 +1,20 @@
+{
+	"list_ingredients": "Mostra la dispensa",
+	"add_ingredient": "Aggiungi un ingrediente",
+	"update_ingredient": "Modifica un ingrediente",
+	"add_ingredient_batch": "Aggiungi una confezione",
+	"update_ingredient_batch": "Modifica una confezione",
+	"consume_ingredients": "Consuma ingredienti",
+	"remove_ingredient": "Rimuovi un ingrediente",
+	"list_recipes": "Mostra le ricette",
+	"get_recipe": "Leggi una ricetta",
+	"add_recipe": "Aggiungi una ricetta",
+	"update_recipe": "Sostituisci una ricetta",
+	"delete_recipe": "Elimina una ricetta",
+	"list_shopping_items": "Mostra la spesa",
+	"add_shopping_items": "Aggiungi alla spesa",
+	"update_shopping_item": "Modifica un articolo della spesa",
+	"remove_shopping_items": "Rimuovi dalla spesa",
+	"store_purchases": "Metti via la spesa",
+	"list_households": "Mostra le case"
+}

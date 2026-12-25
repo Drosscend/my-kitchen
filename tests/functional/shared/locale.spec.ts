@@ -1,4 +1,7 @@
 import { test } from '@japa/runner';
+import { PUBLIC_PAGE_NAMES } from '#app/shared/public_pages';
+import { publicPageUrl } from '#app/shared/seo';
+import { locales } from '#core/domain/locale';
 import { db } from '#shared/services/db';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
@@ -25,6 +28,18 @@ test.group('Language', (group) => {
 			assert.include(page.text(), 'hrefLang="fr" href="http://localhost:3333/expiry-dates"');
 			assert.include(page.text(), 'hrefLang="en" href="http://localhost:3333/en/expiry-dates"');
 			assert.include(page.text(), 'hrefLang="x-default" href="http://localhost:3333/en/expiry-dates"');
+		}
+	});
+
+	test('shows every public page in every language', async ({ client, assert }) => {
+		for (const locale of locales) {
+			for (const page of PUBLIC_PAGE_NAMES) {
+				const address = new URL(publicPageUrl(page, locale)).pathname;
+				const response = await client.get(address);
+
+				response.assertStatus(200);
+				assert.include(response.text(), `<html lang="${locale}">`, address);
+			}
 		}
 	});
 

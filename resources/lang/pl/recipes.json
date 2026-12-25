@@ -1,0 +1,41 @@
+{
+	"cook": "Gotuj",
+	"copy": "Skopiuj przepis",
+	"steps": "Kroki",
+	"title": "Przepisy",
+	"empty": "Brak przepisów",
+	"create": "Utwórz przepis",
+	"search": "Szukaj przepisu lub składnika",
+	"search_placeholder": "Szukaj",
+	"no_match": "Żaden przepis nie pasuje do wyszukiwania",
+	"step_done": "Krok {number} zrobiony",
+	"timer": {
+		"reset": "Wyzeruj minutnik",
+		"done": "Gotowe!",
+		"pause": "Pauza",
+		"resume": "Wznów",
+		"start": "Start"
+	},
+	"new": "Nowy przepis",
+	"create_short": "Utwórz",
+	"delete": {
+		"title": "Usunąć przepis?",
+		"description": "„{title}” zniknie z biblioteki na dobre.",
+		"action": "Usuń: {title}"
+	},
+	"count": "{count, plural, one {# przepis} few {# przepisy} many {# przepisów} other {# przepisu}}",
+	"serving_count": "{count, plural, one {# porcja} few {# porcje} many {# porcji} other {# porcji}}",
+	"added": "Dodano {since}",
+	"sort": {
+		"createdAt": "Najnowsze",
+		"updatedAt": "Ostatnio zmienione",
+		"title": "Od A do Z",
+		"duration": "Najszybsze"
+	},
+	"text": {
+		"ingredients": "SKŁADNIKI",
+		"steps": "KROKI",
+		"notes": "NOTATKI",
+		"titled_step": "{title}: {content}"
+	}
+}

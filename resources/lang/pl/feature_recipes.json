@@ -1,0 +1,27 @@
+{
+	"title": "Aplikacja na twoje przepisy, do przechowywania i gotowania.",
+	"lead": "Mon Garde-Manger trzyma przepisy tam, gdzie zapasy. Każdy krok pokazuje potrzebne składniki, minutniki uruchamiasz prosto z przepisu, a bliscy śledzą go na swoim telefonie, gdy gotujesz.",
+	"library": {
+		"title": "Wszystkie przepisy pod ręką.",
+		"text": "Biblioteka pokazuje przepisy jako karty. Znajdziesz je po nazwie albo po jednym ze składników, a posortujesz od najnowszych, od A do Z lub od najszybszych.",
+		"search": "<strong>Wyszukiwanie po składniku</strong> znajdzie każdy przepis na cukinię, która ci została.",
+		"notes": "<strong>Notatki</strong> zachowają twoje poprawki na następny raz.",
+		"copy": "<strong>„Skopiuj przepis”</strong> zamienia go w tekst, który wyślesz bliskiej osobie.",
+		"shared": "<strong>Wspólna biblioteka</strong>: gdy <sharing>dzielisz ją z rodziną</sharing>, każdy dodaje i poprawia przepisy."
+	},
+	"steps": {
+		"title": "Ilości w każdym kroku.",
+		"text": "Pisząc krok, wstawiasz do niego potrzebne składniki. Gotując, czytasz w nim „200 g mąka”, zamiast wracać do listy z rękami w cieście.",
+		"timer": "<strong>Minutnik w każdym kroku</strong>, włączany jednym dotknięciem.",
+		"converter": "<strong>Przelicznik</strong> zamienia gramy na mililitry lub łyżki i uwzględnia gęstość mąki, cukru czy roztopionego masła."
+	},
+	"cooking": {
+		"title": "Tryb gotowania dla kilku osób.",
+		"text": "Tryb gotowania pokazuje przepis na pełnym ekranie, krok po kroku. Bliscy dołączają, skanując kod QR lub wpisując sześciocyfrowy kod, bez zakładania konta. Gdy ktoś zmieni krok albo włączy minutnik, widać to na wszystkich ekranach."
+	},
+	"assistant": {
+		"title": "Asystent spisze przepis za ciebie.",
+		"text": "Połączony z Claude lub ChatGPT, Mon Garde-Manger odbiera przepisy, które asystent pisze na podstawie pomysłu, linku lub zdjęcia książki kucharskiej. Może też zaproponować danie z tego, <expiry>co zaraz straci ważność</expiry> w twojej spiżarni."
+	},
+	"start": "Zacznij od ulubionego przepisu."
+}

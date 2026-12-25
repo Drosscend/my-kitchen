@@ -1,0 +1,19 @@
+{
+	"title": "Je voorraadkast in Claude en ChatGPT.",
+	"lead": "Mon Garde-Manger koppel je als connector aan Claude of ChatGPT. De assistent leest je voorraad en je recepten, en werkt ze bij als je dat vraagt. De gratis abonnementen zijn genoeg.",
+	"ask": {
+		"title": "Wat je kunt vragen.",
+		"groceries": "<strong>Terug van de winkel</strong> stuur je een foto van je boodschappen: de assistent zet de producten in je voorraadkast.",
+		"dinner": "<strong>Voor het avondeten</strong> stelt de assistent een recept voor met <expiry>wat bijna over datum is</expiry>, en slaat het op als het je bevalt.",
+		"after": "<strong>Na het eten</strong> haalt de assistent uit de voorraad wat je hebt gebruikt.",
+		"before": "<strong>Voordat je boodschappen doet</strong>, vult de assistent <shopping>je boodschappenlijst</shopping> met wat bijna op is en wat je nodig hebt voor je recepten.",
+		"link": "<strong>Van een link of een foto uit een kookboek</strong> maakt de assistent een recept in <recipes>je receptenboek</recipes>."
+	},
+	"actions": {
+		"title": "Achttien acties, alleen in jouw huishoudens.",
+		"list": "De assistent kan je huishoudens zien, de voorraad, de boodschappenlijst en de recepten lezen, een ingrediënt en de verpakkingen ervan toevoegen, wijzigen of verwijderen, uit de voorraad halen wat je voor een gerecht hebt gebruikt, de boodschappenlijst vullen en de boodschappen opruimen, en een recept opslaan, wijzigen of verwijderen. Meer niet, en alleen in de huishoudens waar je bij hoort.",
+		"revoke": "<strong>Je geeft één keer toestemming</strong>, en trekt de toegang in wanneer je wilt via je account.",
+		"email": "<strong>Je krijgt een e-mail</strong> telkens als er een nieuwe assistent aan je account wordt gekoppeld.",
+		"households": "<strong>Heb je meerdere <sharing>huishoudens</sharing>?</strong> Dan vraagt de assistent welk je bedoelt als je het niet zegt."
+	}
+}

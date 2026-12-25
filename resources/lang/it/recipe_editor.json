@@ -1,0 +1,45 @@
+{
+	"guide": {
+		"title": "Come funziona",
+		"ingredients": "Scrivi “200 g farina” nel campo degli ingredienti, poi Invio: quantità, unità e nome vengono riconosciuti. Tocca un ingrediente per modificarlo.",
+		"mentions": "In un passaggio, tocca un ingrediente per citarlo, o digita @ sul computer. La sua quantità compare e segue le tue modifiche.",
+		"timer": "Timer aggiunge un conto alla rovescia al passaggio, da avviare mentre cucini.",
+		"notes": "Nelle note, il pulsante B o **testo** mette in grassetto."
+	},
+	"servings": "Porzioni",
+	"fewer_servings": "Una porzione in meno",
+	"more_servings": "Una porzione in più",
+	"add_ingredient": "Aggiungi un ingrediente",
+	"ingredient_example": "200 g farina",
+	"move_up": "Sposta su",
+	"move_down": "Sposta giù",
+	"remove_ingredient": "Rimuovi l’ingrediente",
+	"bold": "Grassetto",
+	"title": "Titolo della ricetta",
+	"title_missing": "Dai un titolo alla ricetta",
+	"description": "Descrizione",
+	"add_step": "Aggiungi un passaggio",
+	"step": {
+		"placeholder": "Descrivi il passaggio",
+		"title_of": "Titolo del passaggio {number}",
+		"title": "Titolo",
+		"timer_of": "Timer del passaggio {number}, in minuti",
+		"minutes": "min",
+		"remove_timer": "Rimuovi il timer",
+		"mention": "Cita un ingrediente",
+		"timer": "Timer",
+		"move_up": "Sposta su il passaggio",
+		"move_down": "Sposta giù il passaggio",
+		"delete": "Elimina il passaggio",
+		"timer_mention": "timer"
+	},
+	"leave": "Uscire senza salvare le modifiche?",
+	"parts": {
+		"ingredient": "Ingrediente",
+		"title": "Titolo",
+		"description": "Descrizione",
+		"notes": "Note",
+		"baseServings": "Porzioni"
+	},
+	"refused": "<strong>{part}</strong>: {message}"
+}

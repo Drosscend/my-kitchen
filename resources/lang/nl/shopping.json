@@ -1,0 +1,28 @@
+{
+	"add_item": "Artikel toevoegen",
+	"basket": {
+		"title": "Mandje",
+		"store": "Boodschappen opruimen"
+	},
+	"in_basket": "In het mandje",
+	"quantity_in": "Hoeveelheid, in {unit}",
+	"stock_left": "Je hebt nog {amount}.",
+	"listed": "Op de lijst",
+	"stocked": "In huis",
+	"remove_item": "{name} van de lijst halen",
+	"store": {
+		"expiry_of": "Houdbaarheid: {name}",
+		"to_date": "Datum nodig",
+		"discard": "Van de lijst halen",
+		"count": "{count, plural, one {# product opruimen} other {# producten opruimen}}"
+	},
+	"title": "Boodschappen",
+	"all_in_basket": "Alles ligt in het mandje",
+	"empty": "Niets te kopen",
+	"left": "Nog {amount}",
+	"added_to_list": "{name}: op de lijst gezet",
+	"already_listed": "{name}: staat al op de lijst",
+	"removed_from_list": "{name}: van de lijst gehaald",
+	"to_buy_count": "{count} te kopen",
+	"add_count": "{count, plural, one {# artikel toevoegen} other {# artikelen toevoegen}}"
+}

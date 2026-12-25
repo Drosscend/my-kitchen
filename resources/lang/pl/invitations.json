@@ -1,0 +1,14 @@
+{
+	"expired": {
+		"title": "Zaproszenie wygasło",
+		"text": "Ten link z zaproszeniem już nie działa: wygasł albo został anulowany. Poproś o nowy osobę, która cię zaprasza."
+	},
+	"join_household": "Dołącz do domu „{household}”",
+	"valid_until": "Zaproszenie ważne do {day}",
+	"text": "{inviter} zaprasza cię do wspólnej spiżarni, listy zakupów i przepisów tego domu. Twój dom zostaje bez zmian: nic się nie miesza.",
+	"verify": "Najpierw potwierdź swój adres e-mail linkiem otrzymanym przy rejestracji, a potem wróć tutaj.",
+	"verify_action": "Potwierdź mój adres",
+	"already_member": "Należysz już do tego domu.",
+	"open": "Otwórz dom",
+	"join": "Dołącz do domu"
+}

@@ -1,0 +1,20 @@
+{
+	"list_ingredients": "Vorrat auflisten",
+	"add_ingredient": "Zutat hinzufügen",
+	"update_ingredient": "Zutat ändern",
+	"add_ingredient_batch": "Packung hinzufügen",
+	"update_ingredient_batch": "Packung ändern",
+	"consume_ingredients": "Zutaten verbrauchen",
+	"remove_ingredient": "Zutat entfernen",
+	"list_recipes": "Rezepte auflisten",
+	"get_recipe": "Rezept lesen",
+	"add_recipe": "Rezept hinzufügen",
+	"update_recipe": "Rezept ersetzen",
+	"delete_recipe": "Rezept löschen",
+	"list_shopping_items": "Einkaufsliste anzeigen",
+	"add_shopping_items": "Auf die Einkaufsliste",
+	"update_shopping_item": "Artikel der Einkaufsliste ändern",
+	"remove_shopping_items": "Von der Einkaufsliste entfernen",
+	"store_purchases": "Einkauf einräumen",
+	"list_households": "Haushalte auflisten"
+}

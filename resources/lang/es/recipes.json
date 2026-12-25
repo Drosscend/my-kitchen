@@ -1,0 +1,41 @@
+{
+	"cook": "Cocinar",
+	"copy": "Copiar la receta",
+	"steps": "Pasos",
+	"title": "Recetas",
+	"empty": "Ninguna receta",
+	"create": "Crear una receta",
+	"search": "Buscar una receta o un ingrediente",
+	"search_placeholder": "Buscar",
+	"no_match": "Ninguna receta coincide con la búsqueda",
+	"step_done": "Paso {number} hecho",
+	"timer": {
+		"reset": "Reiniciar el temporizador",
+		"done": "¡Listo!",
+		"pause": "Pausa",
+		"resume": "Reanudar",
+		"start": "Iniciar"
+	},
+	"new": "Nueva receta",
+	"create_short": "Crear",
+	"delete": {
+		"title": "¿Eliminar la receta?",
+		"description": "«{title}» desaparece para siempre del recetario.",
+		"action": "Eliminar {title}"
+	},
+	"count": "{count, plural, one {# receta} other {# recetas}}",
+	"serving_count": "{count, plural, one {# ración} other {# raciones}}",
+	"added": "Añadida {since}",
+	"sort": {
+		"createdAt": "Más recientes",
+		"updatedAt": "Editadas hace poco",
+		"title": "De la A a la Z",
+		"duration": "Más rápidas"
+	},
+	"text": {
+		"ingredients": "INGREDIENTES",
+		"steps": "PASOS",
+		"notes": "NOTAS",
+		"titled_step": "{title}: {content}"
+	}
+}

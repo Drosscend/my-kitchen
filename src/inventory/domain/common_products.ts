@@ -9,8 +9,14 @@ import {
 	type IngredientState,
 	type IngredientUnit,
 } from '#inventory/domain/catalog';
+import { germanProducts } from '#inventory/domain/common_products/de';
 import { englishProducts } from '#inventory/domain/common_products/en';
+import { spanishProducts } from '#inventory/domain/common_products/es';
 import { frenchProducts } from '#inventory/domain/common_products/fr';
+import { italianProducts } from '#inventory/domain/common_products/it';
+import { dutchProducts } from '#inventory/domain/common_products/nl';
+import { polishProducts } from '#inventory/domain/common_products/pl';
+import { brazilianProducts } from '#inventory/domain/common_products/pt_br';
 import type { CommonProductList } from '#inventory/domain/common_products/product_list';
 
 /**
@@ -42,8 +48,14 @@ function productsOf(list: CommonProductList) {
  * What people buy differs from one country to the next: each language has its own list, not a translation.
  */
 export const COMMON_PRODUCTS: Record<Locale, CommonProduct[]> = {
-	fr: productsOf(frenchProducts),
-	en: productsOf(englishProducts),
+	'fr': productsOf(frenchProducts),
+	'en': productsOf(englishProducts),
+	'de': productsOf(germanProducts),
+	'es': productsOf(spanishProducts),
+	'pt-BR': productsOf(brazilianProducts),
+	'it': productsOf(italianProducts),
+	'pl': productsOf(polishProducts),
+	'nl': productsOf(dutchProducts),
 };
 
 export function findCommonProduct(name: string, locale: Locale) {

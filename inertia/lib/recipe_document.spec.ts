@@ -21,6 +21,20 @@ test.group('Ingredient line', () => {
 			assert.containsSubset(parseIngredient(line, [], 'fr'), { amount, unit, name });
 		});
 
+	test('reads "{line}" in {locale}')
+		.with([
+			{ locale: 'en', line: '2 cloves of garlic', amount: 2, unit: 'cloves', name: 'Garlic' },
+			{ locale: 'de', line: '3 EL Olivenöl', amount: 3, unit: 'EL', name: 'Olivenöl' },
+			{ locale: 'es', line: '200 g de harina', amount: 200, unit: 'g', name: 'Harina' },
+			{ locale: 'pt-BR', line: '2 dentes de alho', amount: 2, unit: 'dentes', name: 'Alho' },
+			{ locale: 'it', line: '1 cucchiaio d’olio', amount: 1, unit: 'cucchiaio', name: 'Olio' },
+			{ locale: 'pl', line: '2 ząbki czosnku', amount: 2, unit: 'ząbki', name: 'Czosnku' },
+			{ locale: 'nl', line: '1,5 kg aardappelen', amount: 1.5, unit: 'kg', name: 'Aardappelen' },
+		] as const)
+		.run(({ assert }, { locale, line, amount, unit, name }) => {
+			assert.containsSubset(parseIngredient(line, [], locale), { amount, unit, name });
+		});
+
 	test('reads nothing from a line without a name', ({ assert }) => {
 		assert.isNull(parseIngredient('  ', [], 'fr'));
 		assert.isNull(parseIngredient('200', [], 'fr'));

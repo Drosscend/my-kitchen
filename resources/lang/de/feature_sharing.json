@@ -1,0 +1,31 @@
+{
+	"title": "Einkaufsliste und Vorrat, geteilt mit der Familie.",
+	"lead": "Lade die Menschen ein, mit denen du zusammenlebst: Ihr habt denselben Vorrat, dieselbe Einkaufsliste und dieselben Rezepte, jeder mit eigenem Konto. Das ist kostenlos, egal wie viele ihr seid.",
+	"inventory_alt": "Vorrat auf dem Handy: jedes Produkt mit Menge und Ablaufdatum.",
+	"shopping_alt": "Einkaufsliste auf dem Handy: noch 15 Artikel zu kaufen, nach Abteilung sortiert, und 8 im Korb.",
+	"kitchen": {
+		"title": "Eine Küche, auf jedem Handy.",
+		"text": "Ein Haushalt bringt alle zusammen, die sich eine Küche teilen. Jedes Mitglied sieht und bearbeitet alles darin, am Handy oder am Computer.",
+		"inventory": "<strong>Der Vorrat</strong> zeigt, was noch zu Hause ist, auch wenn jemand anderes den Einkauf eingeräumt hat.",
+		"shopping": "<strong>Die <link>Einkaufsliste</link></strong> sammelt, was alle hinzugefügt haben. Was aufgebraucht ist, landet von selbst darauf.",
+		"recipes": "<strong>Die <link>Rezepte</link></strong> liegen in einer gemeinsamen Sammlung, die alle ergänzen und verbessern.",
+		"cooking": "<strong>Ein Rezept, das im Kochmodus läuft</strong>, erscheint bei den anderen Mitgliedern, die es ohne Code öffnen.",
+		"morning": "<strong>Morgens bekommt jedes Mitglied</strong> eine E-Mail, wenn ein Produkt <expiry>kurz vor seinem Datum steht</expiry>."
+	},
+	"invite": {
+		"title": "Einladen per <email>E-Mail</email> oder Link.",
+		"text": "Auf der Seite deines Haushalts schickst du eine Einladung an eine Adresse oder erstellst einen Link für euren Chat. Die Person öffnet die Einladung, legt ein Konto an, falls sie noch keins hat, und tritt dem Haushalt bei.",
+		"seven_days": "<strong>Eine Einladung gilt sieben Tage.</strong> Ein Link kann für mehrere Personen reichen, und du ziehst ihn zurück, wann du willst.",
+		"manage": "<strong>Du verwaltest deinen Haushalt</strong>: Du lädst ein, entfernst Mitglieder und stellst ein, wie früh die Warnungen kommen.",
+		"guest": "<strong>Wer nur einen Abend mit dir kocht</strong>, braucht weder Einladung noch Konto: Es genügt, den QR-Code des Kochmodus zu scannen."
+	},
+	"households": {
+		"title": "Dein Haushalt und die, denen du beitrittst.",
+		"text": "Dein Haushalt entsteht bei der Registrierung. Du kannst weiteren beitreten, zum Beispiel dem deiner Eltern oder deiner WG, und oben auf dem Bildschirm zwischen ihnen wechseln.",
+		"apart": "<strong>Nichts vermischt sich.</strong> Jeder Haushalt behält seinen Vorrat, seine Liste und seine Rezepte.",
+		"leave": "<strong>Einen Haushalt, dem du beigetreten bist, kannst du verlassen.</strong> Was du dort hinzugefügt hast, bleibt da, und dein eigener ändert sich nicht.",
+		"alerts": "<strong>Warnungen schaltest du pro Haushalt ab</strong>, wenn du nur deinen eigenen verfolgen willst.",
+		"assistant": "<strong>Dein <link>KI-Assistent</link></strong> arbeitet in allen deinen Haushalten und fragt nach, welchen du meinst, wenn du es nicht dazusagst."
+	},
+	"start": "Leg deinen Haushalt an und hol deine Leute dazu."
+}

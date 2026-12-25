@@ -1,0 +1,28 @@
+{
+	"title": "De app die de houdbaarheidsdatums in je koelkast en kastjes bijhoudt.",
+	"lead": "Je noteert elk product met de hoeveelheid en de datum op de verpakking. Mon Garde-Manger zet bovenaan wat het eerst op moet en waarschuwt je ’s ochtends als een product zijn datum nadert.",
+	"kinds": {
+		"title": "TGT of THT, elke datum telt op zijn eigen manier.",
+		"text": "“Te gebruiken tot” (TGT) is een veiligheidsgrens: na die datum staat het product als verlopen in de app. “Ten minste houdbaar tot” (THT) zegt alleen iets over de kwaliteit: na die datum vraagt de app je alleen om het product even te checken.",
+		"fresh": "<strong>Voor verse producten</strong> krijg je een paar dagen voor de datum een waarschuwing.",
+		"dry": "<strong>Voor houdbare producten</strong> is dat twee weken vooraf, voor specerijen een maand.",
+		"days": "<strong>Je stelt de termijn zelf in</strong>, per categorie, op de pagina van je huishouden."
+	},
+	"lots": {
+		"title": "Eén datum per verpakking.",
+		"text": "Heb je twee bekers room die je een week na elkaar kocht, dan houdt elk zijn eigen datum. Haal je er iets uit, dan gaat dat eerst van de verpakking af die het eerst verloopt.",
+		"freeze": "<strong>Invriezen zet de datum op pauze.</strong> Je krijgt weer waarschuwingen zodra je de verpakking uit de vriezer haalt.",
+		"threshold": "<strong>Met een minimumvoorraad</strong> komt het product vanzelf op je <shopping>boodschappenlijst</shopping>."
+	},
+	"digest": {
+		"title": "Het ochtendoverzicht.",
+		"text": "Om 8 uur krijg je een e-mail met de producten die sinds het vorige overzicht hun datum naderen of voorbij zijn. Dezelfde waarschuwing kan ook als melding op je telefoon of computer komen. Is er niets nieuws, dan krijg je niets.",
+		"off": "<strong>Het ochtendoverzicht zet je uit</strong> via je account, zowel de e-mail als de melding.",
+		"household": "<strong>Je hele huishouden krijgt bericht</strong> als je <sharing>je voorraadkast deelt</sharing>.",
+		"iphone": "<strong>Op iPhone</strong> werken meldingen pas als de app op je beginscherm staat."
+	},
+	"recipe": {
+		"title": "Een recept met wat op moet.",
+		"text": "Gekoppeld aan Claude of ChatGPT ziet je assistent wat bijna over datum is en stelt een gerecht voor om het op te maken. Bevalt het je, dan komt het bij <recipes>je recepten</recipes>, en daarna gaat uit de voorraad wat je hebt gekookt."
+	}
+}

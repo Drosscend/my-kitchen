@@ -1,0 +1,33 @@
+{
+	"title": "Przelicznik",
+	"value": "Wartość do przeliczenia",
+	"from": "Przelicz z",
+	"swap": "Zamień jednostki",
+	"to": "Przelicz na",
+	"ingredient": "Składnik",
+	"enter_value": "Wpisz wartość",
+	"units": {
+		"g": "g",
+		"kg": "kg",
+		"mL": "ml",
+		"cL": "cl",
+		"L": "l",
+		"cac": "łyżecz.",
+		"cas": "łyż."
+	},
+	"ingredients": {
+		"water": "Woda",
+		"flour": "Mąka",
+		"sugar": "Cukier",
+		"icing_sugar": "Cukier puder",
+		"melted_butter": "Roztopione masło",
+		"oil": "Olej",
+		"milk": "Mleko",
+		"cream": "Śmietana",
+		"honey": "Miód",
+		"cocoa_powder": "Kakao",
+		"fine_salt": "Drobna sól",
+		"raw_rice": "Ryż (surowy)",
+		"rolled_oats": "Płatki owsiane"
+	}
+}

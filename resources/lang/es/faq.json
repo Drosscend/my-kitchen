@@ -1,0 +1,43 @@
+{
+	"title": "Preguntas frecuentes.",
+	"free": {
+		"question": "¿Mon Garde-Manger es gratis de verdad?",
+		"answer": "Sí. La app es gratuita, sin publicidad ni rastreo, y no existe ningún plan de pago."
+	},
+	"install": {
+		"question": "¿Hay que instalar una aplicación?",
+		"answer": "No. Mon Garde-Manger se abre en el navegador, tanto en el ordenador como en el móvil. También puedes añadirla a la pantalla de inicio del móvil para abrirla como una app más."
+	},
+	"assistants": {
+		"question": "¿Qué asistentes de IA se pueden conectar?",
+		"answer": "Claude y ChatGPT. Añades la dirección del conector en el asistente, inicias sesión y autorizas el acceso. Bastan sus planes gratuitos."
+	},
+	"actions": {
+		"question": "¿Qué puede hacer el asistente en mi despensa?",
+		"answer": "Dispone de dieciocho acciones: ver tus hogares, leer el inventario, la lista de la compra y las recetas, añadir, modificar o quitar un ingrediente, descontar lo que se ha usado en un plato, rellenar la lista de la compra y colocar la compra, y guardar, modificar o eliminar una receta. Solo ve los hogares de los que formas parte, y le retiras el acceso cuando quieras."
+	},
+	"dates": {
+		"question": "¿Qué diferencia hay entre la caducidad y el consumo preferente?",
+		"answer": "La fecha de caducidad es cuestión de seguridad: una vez pasada, el producto se marca como caducado. La de consumo preferente es cuestión de calidad: una vez pasada, la app solo te invita a revisar el producto."
+	},
+	"alerts": {
+		"question": "¿Cómo me entero antes de que caduque un producto?",
+		"answer": "Lo que antes caduca sube al principio del inventario. Por la mañana recibes un correo cuando hay productos cerca de su fecha o que ya la han pasado, y el mismo aviso puede llegarte como notificación. Los días de antelación se ajustan por categoría en la página de tu hogar."
+	},
+	"guests": {
+		"question": "¿Mis amigos necesitan una cuenta para cocinar conmigo?",
+		"answer": "No. Escanean el código QR del modo cocina, o escriben su código de seis cifras, y siguen la receta en su móvil. Los pasos y los temporizadores avanzan en todas las pantallas."
+	},
+	"family": {
+		"question": "¿Puedo compartir mi despensa con mi familia?",
+		"answer": "Sí. Invitas a las personas de tu hogar por correo o con un enlace, y compartís el inventario, la lista de la compra y las recetas. Cada persona tiene su propia cuenta gratuita, y no hay límite de personas."
+	},
+	"leaving": {
+		"question": "¿Qué pasa cuando alguien deja el hogar?",
+		"answer": "Ya no tiene acceso, y lo que añadió se queda en el hogar. Su propio hogar no cambia. Para volver, necesita una nueva invitación."
+	},
+	"data": {
+		"question": "¿Dónde se guardan mis datos?",
+		"answer": "En un servidor en Alemania, dentro de la Unión Europea. Los eliminas cuando quieras desde tu cuenta. Un hogar compartido se queda con sus demás miembros."
+	}
+}

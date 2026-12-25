@@ -1,0 +1,91 @@
+{
+	"translation": "Diese Seite ist eine Übersetzung: Rechtlich verbindlich ist allein die französische Fassung.",
+	"title": "Impressum",
+	"updated": "Stand: 25. Dezember 2026",
+	"publisher": {
+		"title": "Anbieter der Website",
+		"text": "Mon Garde-Manger wird privat von Kévin Véronési betrieben, zugleich verantwortlich für den Inhalt.",
+		"contact": "Kontakt: <contact></contact>"
+	},
+	"hosting": {
+		"title": "Hosting",
+		"host": "Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland. Telefon: +49 (0)9831 505-0.",
+		"europe": "Die Daten werden in der Europäischen Union gespeichert."
+	},
+	"property": {
+		"title": "Geistiges Eigentum",
+		"site": "Code, Texte und Bilder der Website gehören Kévin Véronési, sofern nichts anderes angegeben ist. Jede Vervielfältigung bedarf der vorherigen Zustimmung.",
+		"yours": "Vorrat, Einkaufsliste und Rezepte, die du einträgst, bleiben deine: Sie dienen nur dazu, dir den Dienst bereitzustellen."
+	},
+	"terms": {
+		"title": "Nutzungsbedingungen",
+		"text": "Mon Garde-Manger ist ein kostenloser Dienst. Mit dem Erstellen eines Kontos, auch über Google, akzeptierst du die folgenden Bedingungen.",
+		"service_title": "Dienst",
+		"service": "Der Dienst wird ohne Mängelgewähr bereitgestellt, ohne Garantie für Verfügbarkeit oder Fehlerfreiheit. Der Anbieter kann ihn weiterentwickeln, für Wartungsarbeiten unterbrechen oder einstellen. Bei einer endgültigen Einstellung informiert er dich nach Möglichkeit per E-Mail, damit du deine Daten rechtzeitig sichern kannst.",
+		"account": "Für ein Konto brauchst du eine gültige E-Mail-Adresse, die dir gehört. Du bist dafür verantwortlich, dein Passwort geheim zu halten, und für alles, was mit deinem Konto geschieht, auch durch die Assistenten, denen du den Zugriff erlaubst.",
+		"use_title": "Zulässige Nutzung",
+		"use": "Der Dienst ist für den persönlichen Gebrauch bestimmt. Untersagt ist es:",
+		"use_data": "auf Daten eines anderen Kontos zuzugreifen oder dies zu versuchen;",
+		"use_abuse": "den Dienst zu stören, seine Schutzmaßnahmen zu umgehen oder ihn automatisiert und missbräuchlich abzufragen;",
+		"use_illegal": "rechtswidrige Inhalte darin zu speichern.",
+		"use_cooking": "Eine geteilte Kochsitzung ist für alle sichtbar, die ihren Code kennen: Trag dort nichts Vertrauliches ein.",
+		"food_title": "Ablaufdaten und Rezepte",
+		"food": "Ablaufwarnungen, Mindestbestände und Umrechnungen sind unverbindliche Richtwerte: Sie werden aus deinen Eingaben berechnet und ersetzen weder die Angaben auf der Verpackung noch dein eigenes Urteil. Dasselbe gilt für Rezepte, auch für die von einem Assistenten geschriebenen. Prüf immer den Zustand eines Lebensmittels, bevor du es isst.",
+		"liability_title": "Haftung",
+		"liability": "Der Anbieter haftet nicht für die Nichtverfügbarkeit des Dienstes, für Datenverluste oder für die Folgen fehlerhafter Informationen. Kopier deinen Vorrat, wenn er dir wichtig ist.",
+		"suspension_title": "Sperrung und Löschung",
+		"suspension": "Der Anbieter kann ein Konto sperren oder löschen, das gegen diese Bedingungen verstößt. Dein eigenes kannst du jederzeit auf der Kontoseite löschen.",
+		"changes_title": "Änderungen und anwendbares Recht",
+		"changes": "Diese Bedingungen können sich ändern: Der aktuelle Stand steht oben auf der Seite. Es gilt französisches Recht."
+	},
+	"account_title": "Konto",
+	"privacy": {
+		"title": "Datenschutz",
+		"text": "Verantwortlich für die Datenverarbeitung ist Kévin Véronési. Die Daten dienen allein dem Betrieb der Anwendung: Sie werden weder verkauft noch für Werbung genutzt noch außerhalb der Europäischen Union übermittelt, außer an Dienste, für die du dich selbst entscheidest (Google, verbundene Assistenten, Mitteilungen).",
+		"account": "In deinem Konto werden deine E-Mail-Adresse, dein Vorname, deine Sprache, deine Zeitzone und dein Passwort gespeichert, letzteres nur als Hash und nie im Klartext. Diese Daten sind für den Dienst erforderlich, den du mit dem Erstellen eines Kontos anforderst. Die anderen Mitglieder deiner Haushalte sehen deinen Vornamen und deine Adresse.",
+		"deletion_title": "Löschung des Kontos",
+		"deletion": "Wenn du dein Konto löschst, kannst du sagen, warum. Deine Antwort geht per E-Mail an den Anbieter, zusammen mit dem Alter des Kontos, aber ohne deinen Namen und deine Adresse, und der gewählte Grund wird in der Reichweitenmessung gezählt. Sie dient nur dazu, die Anwendung zu verbessern.",
+		"content_title": "Vorrat, Einkauf und Rezepte",
+		"content": "Zutaten, ihre Packungen und Ablaufdaten, die Einkaufsliste und die Rezepte gehören zu deinem Haushalt. Zugriff haben nur seine Mitglieder und die Assistenten, denen sie es erlauben, abgesehen von dem, was du selbst im Kochmodus teilst.",
+		"cooking_title": "Geteilter Kochmodus",
+		"cooking": "Beim Start einer Kochsitzung entsteht eine Kopie des Rezepts, die alle, die den sechsstelligen Code kennen, ohne Konto aufrufen können. Sechs Stunden nach der letzten Änderung, oder nach dem Ende des letzten Timers, falls dieser später abläuft, ist sie nicht mehr zugänglich und wird anschließend gelöscht.",
+		"google_title": "Anmeldung mit Google",
+		"google": "Wenn du dich mit Google anmeldest oder dein Google-Konto verknüpfst, übermittelt Google deinen Namen, deine E-Mail-Adresse, die Angabe, dass sie bestätigt ist, und deine Google-Kennung. Die Kennung wird gespeichert, um dich bei späteren Anmeldungen zu erkennen, bis du die Verknüpfung trennst oder dein Konto löschst, ebenso deine Adresse und dein Vorname, falls bei der Anmeldung dein Konto erstellt wird. Die Anwendung erhält nie dein Google-Passwort und greift auf keine anderen Daten deines Google-Kontos zu. Google verarbeitet diese Informationen gemäß seiner <policy>Datenschutzerklärung</policy>.",
+		"assistants_title": "Verbundene Assistenten",
+		"assistants": "Wenn du einem Assistenten (Claude, ChatGPT…) auf der Freigabeseite den Zugriff erlaubst, kann er in deinem Namen Vorrat, Einkaufsliste und Rezepte aller deiner Haushalte lesen und ändern. Die Anwendung speichert diese Freigabe, den Namen des Assistenten, das Datum der Freigabe und der letzten Nutzung sowie seine Tokens als Hash. Was der Assistent liest, verarbeitet anschließend sein Anbieter gemäß seiner eigenen Datenschutzerklärung, teils außerhalb der Europäischen Union. Du kannst diesen Zugriff jederzeit über dein Konto widerrufen.",
+		"mails_title": "E-Mails",
+		"mails": "Deine Adresse wird nur für E-Mails zu deinem Konto verwendet: Bestätigung der Adresse, Zurücksetzen des Passworts, Sicherheitshinweise, Einladungen in einen Haushalt und Ablaufwarnungen. Diese Warnungen sind standardmäßig eingeschaltet und lassen sich über dein Konto oder die Ein-Klick-Abmeldung deines E-Mail-Programms abschalten. Du bekommst weder Newsletter noch Werbung.",
+		"mails_memory": "Damit du dieselbe Warnung nicht zweimal bekommst, merkt sich die Anwendung die bereits gemeldeten Packungen und das Versanddatum.",
+		"mails_invited": "Lädt ein Mitglied jemanden per E-Mail ein, wird die eingeladene Adresse bis zur Antwort gespeichert, längstens bis zur Nacht nach Ablauf der Einladung, die sieben Tage gilt.",
+		"push_title": "Mitteilungen",
+		"push": "Wenn du Mitteilungen auf einem Gerät einschaltest, speichert die Anwendung dessen Namen, etwa Chrome auf Windows, die von deinem Browser bereitgestellte Mitteilungsadresse und die zugehörigen Schlüssel. Sie werden für Ablaufwarnungen und Sicherheitshinweise verwendet und um dir zu sagen, wenn ein Rezept gestartet wird. Die Nachrichten sind verschlüsselt und laufen über den Mitteilungsdienst deines Browsers (Google, Apple, Mozilla oder Microsoft), teils außerhalb der Europäischen Union. Du kannst ein Gerät jederzeit über dein Konto entfernen.",
+		"security_title": "Sicherheit",
+		"security": "Um Missbrauch zu begrenzen, wird anhand deiner IP-Adresse gezählt, wie oft Anmeldungen, Registrierungen und der Versand von E-Mails versucht werden. Dieser Zähler bleibt im Arbeitsspeicher, wird nie in der Datenbank gespeichert und nach spätestens einer Stunde gelöscht.",
+		"audience_title": "Reichweitenmessung",
+		"audience": "Die Website misst ihre Reichweite mit <umami>Umami</umami>, das der Anbieter selbst hostet. Umami setzt keine Cookies und erhebt keine personenbezogenen Daten: Die Statistiken sind anonym und zusammengefasst, eine Einwilligung ist daher nicht erforderlich.",
+		"cookies_title": "Cookies",
+		"cookies": "Die Website verwendet keine Werbe- oder Tracking-Cookies. Sie setzt nur technisch notwendige Cookies, für die keine Einwilligung erforderlich ist:",
+		"cookie_session": "<name>adonis-session</name> hält deine Sitzung 30 Tage lang offen;",
+		"cookie_csrf": "<name>XSRF-TOKEN</name> schützt Formulare vor gefälschten Anfragen;",
+		"cookie_google": "<name>google_oauth_state</name> sichert die Anmeldung mit Google ab und verschwindet, sobald du auf die Website zurückkehrst;",
+		"cookie_household": "<name>household</name> merkt sich 400 Tage lang den zuletzt auf diesem Gerät geöffneten Haushalt;",
+		"cookie_welcome": "<name>pantry-welcome</name> merkt sich ein Jahr lang, dass du das Willkommensfenster geschlossen hast;",
+		"cookie_locale": "<name>locale</name> merkt sich ein Jahr lang die Sprache der zuletzt geöffneten öffentlichen Seite;",
+		"cookie_oauth": "die Cookies des Autorisierungsservers unter <name>/oauth</name>, solange du einem Assistenten den Zugriff erlaubst."
+	},
+	"retention": {
+		"title": "Speicherdauer",
+		"account": "Konto: solange du es nicht auf der Kontoseite löschst. Damit wird es sofort und endgültig entfernt.",
+		"content": "Vorrat, Einkaufsliste und Rezepte: solange ihr Haushalt besteht. Ein Haushalt, in dem du das einzige Mitglied bist, wird mit deinem Konto gelöscht. Ein geteilter Haushalt bleibt mit seinem gesamten Inhalt den anderen Mitgliedern erhalten.",
+		"links": "Links zur Bestätigung der Adresse: 24 Stunden. Links zum Zurücksetzen des Passworts: 1 Stunde.",
+		"cooking": "Geteilte Kochsitzungen: 6 Stunden nach der letzten Änderung nicht mehr zugänglich, oder am Ende des letzten Timers, falls dieser später abläuft, und beim Start einer anderen Sitzung gelöscht.",
+		"devices": "Geräte für Mitteilungen: bis sie entfernt werden oder der Browser das Abonnement beendet.",
+		"reminders": "Verschickte Warnungen: bis zum Tag, nachdem die Packung entfernt wurde.",
+		"assistants": "Zugriffe von Assistenten: bis zum Widerruf, höchstens ein Jahr. Ein Zugriff, der 30 Tage lang nicht genutzt wird, erlischt von selbst."
+	},
+	"rights": {
+		"title": "Deine Rechte",
+		"text": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Widerspruch und Einschränkung der Verarbeitung deiner Daten. Das meiste erledigst du direkt in der Anwendung: Auf der Seite <account>Mein Konto</account> änderst du deinen Vornamen oder deine Adresse und löschst dein Konto, und am Computer kopierst du deinen Vorrat im Markdown-Format. Für alles andere schreib an <contact></contact>.",
+		"complaint": "Du kannst dich auch bei der französischen Datenschutzbehörde <cnil>CNIL</cnil> beschweren."
+	}
+}

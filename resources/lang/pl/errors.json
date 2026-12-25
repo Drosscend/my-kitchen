@@ -1,0 +1,10 @@
+{
+	"not_found": {
+		"page_title": "Nie znaleziono strony",
+		"title": "Ta strona nie istnieje."
+	},
+	"server_error": {
+		"page_title": "Błąd",
+		"title": "Coś poszło nie tak, spróbuj ponownie za chwilę."
+	}
+}
