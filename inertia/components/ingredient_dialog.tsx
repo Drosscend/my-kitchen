@@ -98,14 +98,14 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 							update({ expiresOn });
 						}
 					}}
-					className={batch.expiryKind ? 'col-span-2' : undefined}
+					className={batch.expiryKind ? 'max-sm:col-span-2' : 'sm:col-span-2'}
 				/>
 				{batch.expiryKind && (
 					<CatalogSelect
 						options={options.expiryKinds}
 						value={batch.expiryKind}
 						ariaLabel={t('inventory.lot.date_kind')}
-						triggerClassName="col-span-2 w-full"
+						triggerClassName="w-full max-sm:col-span-2"
 						onValueChange={(expiryKind) => expiryKind !== batch.expiryKind && update({ expiryKind })}
 					/>
 				)}
@@ -167,11 +167,11 @@ function NewBatchForm({ ingredient, catalog }: { ingredient: Ingredient; catalog
 						label={t('expiry.label')}
 						name="expiresOn"
 						type="date"
-						className="col-span-2"
+						className="max-sm:col-span-2"
 						aria-invalid={Boolean(errors.expiresOn)}
 						aria-describedby={errors.expiresOn && errorId}
 					/>
-					<FormField label={t('inventory.lot.kind')} className="col-span-2">
+					<FormField label={t('inventory.lot.kind')} className="max-sm:col-span-2">
 						<CatalogSelect
 							name="expiryKind"
 							options={options.expiryKinds}
@@ -288,7 +288,7 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 					/>
 				</div>
 
-				<section className="flex flex-col gap-4 border-t pt-5 [--batch-columns:5.5rem_minmax(0,1fr)_auto]">
+				<section className="flex flex-col gap-4 border-t pt-5 [--batch-columns:5.5rem_minmax(0,1fr)_auto] sm:[--batch-columns:5rem_minmax(9rem,1fr)_minmax(6rem,auto)_auto]">
 					<h3 className="text-base">{t('inventory.lot.title')}</h3>
 					{ingredient.batches.length === 0 ? (
 						<p className="text-sm text-muted-foreground">{t('inventory.lot.none')}</p>
