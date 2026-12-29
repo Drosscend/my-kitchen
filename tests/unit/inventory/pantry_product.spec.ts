@@ -42,6 +42,26 @@ test.group('Pantry product', () => {
 		assert.equal(findCommonProduct('zucchini', 'en')?.name, 'Courgettes');
 	});
 
+	test('keeps dried fruits with the fruits, in the dry state', ({ assert }) => {
+		const driedFruits = [
+			['abricots secs', 'fr'],
+			['raisins secs', 'fr'],
+			['raisins', 'en'],
+			['Rosinen', 'de'],
+			['pasas', 'es'],
+			['uvetta', 'it'],
+			['rozijnen', 'nl'],
+			['rodzynki', 'pl'],
+			['uvas-passas', 'pt-BR'],
+		] as const;
+
+		for (const [name, locale] of driedFruits) {
+			assert.containsSubset(findCommonProduct(name, locale), { category: 'fruits', state: 'dry' }, name);
+		}
+
+		assert.equal(findCommonProduct('raisin', 'fr')?.state, 'fresh');
+	});
+
 	test('dates eggs with a best before date, not the dishes that hold some', ({ assert }) => {
 		assert.equal(usualExpiryKind({ name: 'Œufs bio', category: 'dairy', state: 'fresh' }), 'best_before');
 		assert.equal(usualExpiryKind({ name: 'Yaourts', category: 'dairy', state: 'fresh' }), 'use_by');

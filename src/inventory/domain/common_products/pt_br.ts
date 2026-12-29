@@ -88,8 +88,10 @@ export const brazilianProducts: CommonProductList = {
 		{ name: 'Peras', quantity: 4, unit: 'piece' },
 		{ name: 'Pêssegos', quantity: 4, unit: 'piece' },
 		{ name: 'Polpa de fruta', quantity: 400, unit: 'g', state: 'frozen', aliases: ['polpa'] },
+		{ name: 'Tâmaras', quantity: 200, unit: 'g', state: 'dry' },
 		{ name: 'Tangerinas', quantity: 6, unit: 'piece', aliases: ['mexerica', 'bergamota', 'ponkan'] },
 		{ name: 'Uvas', quantity: 500, unit: 'g' },
+		{ name: 'Uvas-passas', quantity: 100, unit: 'g', state: 'dry', aliases: ['passas'] },
 	],
 	meat: [
 		{ name: 'Acém', quantity: 1, unit: 'kg' },
@@ -383,8 +385,6 @@ export const brazilianProducts: CommonProductList = {
 		{ name: 'Rapadura', quantity: 400, unit: 'g' },
 		{ name: 'Salgadinhos', quantity: 1, unit: 'packet', aliases: ['batata chips', 'doritos'] },
 		{ name: 'Sorvete', quantity: 1.5, unit: 'L', state: 'frozen' },
-		{ name: 'Tâmaras', quantity: 200, unit: 'g' },
-		{ name: 'Uvas-passas', quantity: 100, unit: 'g', aliases: ['passas'] },
 	],
 	drinks: [
 		{ name: 'Água com gás', quantity: 1.5, unit: 'L' },
