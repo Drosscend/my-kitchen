@@ -1,6 +1,8 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { useState } from 'react';
+import { roundQuantity } from '#core/quantity';
 import { type Ingredient } from '~/lib/catalog';
+import { withItemChanged, withItemRemoved } from '~/lib/optimistic';
 import { useHousehold } from '~/lib/use_household';
 
 export const VISIT_OPTIONS = { preserveScroll: true, preserveState: true } as const;
@@ -16,18 +18,47 @@ export function useIngredientActions(ingredient: Ingredient) {
 	function update(changes: IngredientChanges) {
 		router.visit(
 			{ route: 'inventory.update', routeParams },
-			{ ...VISIT_OPTIONS, data: changes, onStart: () => setErrors({}), onError: setErrors },
+			{
+				...VISIT_OPTIONS,
+				data: changes,
+				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({ ...current, ...changes })),
+				onStart: () => setErrors({}),
+				onError: setErrors,
+			},
 		);
 	}
 
 	function updateField(field: 'unit' | 'category' | 'state', value: string) {
-		if (value !== ingredient[field]) {
-			router.visit({ route: 'inventory.update', routeParams }, { ...VISIT_OPTIONS, data: { [field]: value } });
+		if (value === ingredient[field]) {
+			return;
 		}
+
+		router.visit(
+			{ route: 'inventory.update', routeParams },
+			{
+				...VISIT_OPTIONS,
+				data: { [field]: value },
+				// The server converts the quantities to the new unit.
+				optimistic:
+					field === 'unit'
+						? undefined
+						: withItemChanged('ingredients', ingredient.id, (current) => ({ ...current, [field]: value })),
+			},
+		);
 	}
 
 	function adjust(delta: number) {
-		router.visit({ route: 'inventory.adjust', routeParams }, { ...VISIT_OPTIONS, data: { delta } });
+		router.visit(
+			{ route: 'inventory.adjust', routeParams },
+			{
+				...VISIT_OPTIONS,
+				data: { delta },
+				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({
+					...current,
+					quantity: Math.max(0, roundQuantity(current.quantity + delta)),
+				})),
+			},
+		);
 	}
 
 	function addToShoppingList() {
@@ -38,7 +69,10 @@ export function useIngredientActions(ingredient: Ingredient) {
 	}
 
 	function destroy() {
-		router.visit({ route: 'inventory.destroy', routeParams }, VISIT_OPTIONS);
+		router.visit(
+			{ route: 'inventory.destroy', routeParams },
+			{ ...VISIT_OPTIONS, optimistic: withItemRemoved('ingredients', ingredient.id) },
+		);
 	}
 
 	return { errors, update, updateField, adjust, addToShoppingList, destroy };

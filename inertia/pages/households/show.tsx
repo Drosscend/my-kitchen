@@ -35,7 +35,12 @@ function FollowSwitch({ details, isFollowed }: { details: Data.Households.Househ
 							route: 'account.notifications.households.update',
 							routeParams: { household: details.id },
 						},
-						{ preserveScroll: true, preserveState: true, data: { isFollowed: checked } },
+						{
+							preserveScroll: true,
+							preserveState: true,
+							data: { isFollowed: checked },
+							optimistic: () => ({ isFollowed: checked }),
+						},
 					)
 				}
 			/>

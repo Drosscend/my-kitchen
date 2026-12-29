@@ -1,4 +1,3 @@
-import { useRouter } from '@adonisjs/inertia/react';
 import { XIcon } from 'lucide-react';
 import { useState } from 'react';
 import { ItemDialog } from '~/components/item_dialog';
@@ -8,8 +7,7 @@ import { type Catalog } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
 import { type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
-import { useBasketToggle } from '~/lib/use_basket_toggle';
-import { useHousehold } from '~/lib/use_household';
+import { useShoppingItemActions } from '~/lib/use_shopping_item_actions';
 
 interface ShoppingRowProps {
 	item: ShoppingItem;
@@ -24,9 +22,7 @@ function scrollToRow(row: HTMLLIElement | null) {
 
 export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: ShoppingRowProps) {
 	const t = useTranslate();
-	const household = useHousehold();
-	const router = useRouter();
-	const toggle = useBasketToggle(item);
+	const { toggle, remove } = useShoppingItemActions(item);
 	const format = useQuantityFormat();
 	const [isEditing, setEditing] = useState(false);
 
@@ -62,15 +58,7 @@ export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: Sho
 						variant="ghost"
 						size="icon-sm"
 						aria-label={t('shopping.remove_item', { name: item.name })}
-						onClick={() =>
-							router.visit(
-								{
-									route: 'shopping.destroy',
-									routeParams: { household: household.id, id: item.id },
-								},
-								{ preserveScroll: true, preserveState: true },
-							)
-						}
+						onClick={remove}
 						className="rounded-full text-muted-foreground hover:text-destructive"
 					>
 						<XIcon />

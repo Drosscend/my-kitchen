@@ -2,6 +2,7 @@ import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
 import { sql } from 'kysely';
 import { daysUntil, today } from '#core/dates';
+import { roundQuantity } from '#core/quantity';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import {
@@ -9,7 +10,6 @@ import {
 	INGREDIENT_STATE_VALUES,
 	isPerishable,
 	parseCatalogValues,
-	roundQuantity,
 	type ExpiryKind,
 	type IngredientCategory,
 	type IngredientState,

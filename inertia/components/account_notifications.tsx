@@ -5,6 +5,7 @@ import { SettingsCard } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { Switch } from '~/components/ui/switch';
 import { useDateFormat } from '~/lib/dates';
+import { withItemRemoved } from '~/lib/optimistic';
 import { useTranslate } from '~/lib/translate';
 import { type usePushSubscription } from '~/lib/use_push_subscription';
 
@@ -109,7 +110,17 @@ export function AccountNotifications({
 	function update(changes: Partial<Data.Notifications.NotificationSettings>) {
 		router.visit(
 			{ route: 'account.notifications.update' },
-			{ preserveScroll: true, preserveState: true, data: changes },
+			{
+				preserveScroll: true,
+				preserveState: true,
+				data: changes,
+				optimistic: (props) => {
+					// SAFETY: Only the account page renders these switches, from its `notifications` prop.
+					const current = props.notifications as Data.Notifications.NotificationSettings;
+
+					return { notifications: { ...current, ...changes } };
+				},
+			},
 		);
 	}
 
@@ -131,7 +142,7 @@ export function AccountNotifications({
 
 		router.visit(
 			{ route: 'account.push_devices.destroy', routeParams: { id: device.id } },
-			{ preserveScroll: true, preserveState: true },
+			{ preserveScroll: true, preserveState: true, optimistic: withItemRemoved('pushDevices', device.id) },
 		);
 	}
 

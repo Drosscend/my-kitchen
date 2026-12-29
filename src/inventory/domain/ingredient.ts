@@ -1,9 +1,9 @@
 import { createId } from '@paralleldrive/cuid2';
 import { Entity } from '#core/domain/entity';
+import { roundQuantity } from '#core/quantity';
 import { err, ok, type Result } from '#core/result';
 import {
 	convertQuantity,
-	roundQuantity,
 	type ExpiryKind,
 	type IngredientCategory,
 	type IngredientState,

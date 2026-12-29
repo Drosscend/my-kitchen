@@ -1,10 +1,10 @@
 import { Entity } from '#core/domain/entity';
+import { roundQuantity } from '#core/quantity';
 import { err, ok, type Result } from '#core/result';
 import { capitalize } from '#core/text';
 import {
 	convertQuantity,
 	defaultState,
-	roundQuantity,
 	type IngredientCategory,
 	type IngredientState,
 	type IngredientUnit,

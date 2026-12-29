@@ -3,6 +3,7 @@ import { type Data } from '@generated/data';
 import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { useDateFormat } from '~/lib/dates';
+import { withItemRemoved } from '~/lib/optimistic';
 import { useTranslate } from '~/lib/translate';
 
 export function ReceivedInvitations({ invitations }: { invitations: Data.Households.ReceivedInvitation[] }) {
@@ -36,7 +37,7 @@ export function ReceivedInvitations({ invitations }: { invitations: Data.Househo
 							onClick={() =>
 								router.delete(
 									{ route: 'account.invitations.destroy', routeParams: { id: invitation.id } },
-									{ preserveScroll: true },
+									{ preserveScroll: true, optimistic: withItemRemoved('invitations', invitation.id) },
 								)
 							}
 						>

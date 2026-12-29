@@ -13,6 +13,7 @@ import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { type Batch, type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
+import { withItemChanged } from '~/lib/optimistic';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
@@ -38,6 +39,19 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 		router.visit(
 			{ route: 'inventory.batches.update', routeParams },
 			{ ...VISIT_OPTIONS, data: changes, onStart: () => setErrors({}), onError: setErrors },
+		);
+	}
+
+	function remove() {
+		router.visit(
+			{ route: 'inventory.batches.destroy', routeParams },
+			{
+				...VISIT_OPTIONS,
+				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({
+					...current,
+					batches: current.batches.filter(({ id }) => id !== batch.id),
+				})),
+			},
 		);
 	}
 
@@ -100,7 +114,7 @@ function BatchRow({ ingredient, batch, catalog }: { ingredient: Ingredient; batc
 					description={t('inventory.lot.delete_description', {
 						amount: format.withUnit(batch.quantity, ingredient.unit),
 					})}
-					onConfirm={() => router.visit({ route: 'inventory.batches.destroy', routeParams }, VISIT_OPTIONS)}
+					onConfirm={remove}
 					trigger={
 						<Button variant="ghost" size="icon" aria-label={t('inventory.lot.delete')}>
 							<Trash2Icon className="text-muted-foreground" />

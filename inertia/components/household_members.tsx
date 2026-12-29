@@ -64,6 +64,25 @@ export function HouseholdMembers({
 	const router = useRouter();
 	const date = useDateFormat();
 
+	function cancelInvitation(invitation: Data.Households.HouseholdDetails['invitations'][number]) {
+		router.delete(
+			{
+				route: 'households.invitations.destroy',
+				routeParams: { household: details.id, id: invitation.id },
+			},
+			{
+				preserveScroll: true,
+				optimistic: (props) => {
+					// SAFETY: Only the household page renders the members, from its `details` prop.
+					const current = props.details as Data.Households.HouseholdDetails;
+					const invitations = current.invitations.filter(({ id }) => id !== invitation.id);
+
+					return { details: { ...current, invitations } };
+				},
+			},
+		);
+	}
+
 	return (
 		<ul className="grid grid-cols-[repeat(auto-fill,minmax(15.5rem,1fr))] gap-x-5 gap-y-6 max-sm:gap-4">
 			{details.members.map((member, index) => (
@@ -145,15 +164,7 @@ export function HouseholdMembers({
 									? t('households.members.cancel_invitation', { email: invitation.email })
 									: t('households.members.cancel_link')
 							}
-							onClick={() =>
-								router.delete(
-									{
-										route: 'households.invitations.destroy',
-										routeParams: { household: details.id, id: invitation.id },
-									},
-									{ preserveScroll: true },
-								)
-							}
+							onClick={() => cancelInvitation(invitation)}
 						>
 							<XIcon className="text-muted-foreground" />
 						</Button>

@@ -1,4 +1,4 @@
-import { Form, useRouter } from '@adonisjs/inertia/react';
+import { Form } from '@adonisjs/inertia/react';
 import { Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { CatalogSelect } from '~/components/catalog_select';
@@ -14,6 +14,7 @@ import { useQuantityFormat } from '~/lib/quantities';
 import { type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useShoppingItemActions } from '~/lib/use_shopping_item_actions';
 
 interface ItemDialogProps {
 	item: ShoppingItem;
@@ -24,7 +25,7 @@ interface ItemDialogProps {
 
 function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
 	const household = useHousehold();
-	const router = useRouter();
+	const { remove } = useShoppingItemActions(item);
 	const [unit, setUnit] = useState<string>(item.unit);
 	const [category, setCategory] = useState<string>(item.category);
 	const isLinked = item.ingredientId !== null;
@@ -83,19 +84,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 						)}
 					</div>
 					<div className="flex justify-between gap-2">
-						<Button
-							variant="destructive"
-							size="lg"
-							onClick={() =>
-								router.visit(
-									{
-										route: 'shopping.destroy',
-										routeParams: { household: household.id, id: item.id },
-									},
-									{ preserveScroll: true, preserveState: true },
-								)
-							}
-						>
+						<Button variant="destructive" size="lg" onClick={remove}>
 							<Trash2Icon data-icon="inline-start" />
 							{t('common.remove')}
 						</Button>

@@ -1,0 +1,34 @@
+import { type PageProps } from '@inertiajs/core';
+import { type Data } from '@generated/data';
+import { type Ingredient } from '~/lib/catalog';
+import { type ShoppingItem } from '~/lib/shopping_types';
+
+interface PageLists {
+	ingredients: Ingredient;
+	items: ShoppingItem;
+	pushDevices: Data.Notifications.PushDevice;
+	invitations: Data.Households.ReceivedInvitation;
+}
+
+function listOf<TList extends keyof PageLists>(props: PageProps, list: TList) {
+	// SAFETY: Each of these props bears the same name on every page that shows its rows.
+	return (props as Record<TList, PageLists[TList][]>)[list];
+}
+
+/**
+ * Inertia replays the change over each answer of the server until its own arrives: compute it from the item received,
+ * never from the one on screen.
+ */
+export function withItemChanged<TList extends keyof PageLists>(
+	list: TList,
+	id: string,
+	change: (item: PageLists[TList]) => PageLists[TList],
+) {
+	return (props: PageProps) => ({
+		[list]: listOf(props, list).map((item) => (item.id === id ? change(item) : item)),
+	});
+}
+
+export function withItemRemoved(list: keyof PageLists, id: string) {
+	return (props: PageProps) => ({ [list]: listOf(props, list).filter((item) => item.id !== id) });
+}
