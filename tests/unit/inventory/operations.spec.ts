@@ -3,6 +3,7 @@ import { test } from '@japa/runner';
 import { errors } from '@vinejs/vine';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
+import { AddIngredients } from '#inventory/actions/add_ingredients';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { AdjustIngredientQuantity } from '#inventory/actions/adjust_ingredient_quantity';
 import { ConsumeIngredients } from '#inventory/actions/consume_ingredients';
@@ -80,6 +81,7 @@ test.group('Inventory operations', (group) => {
 
 		const addIngredient = await app.container.make(AddIngredient);
 		const addBatch = await app.container.make(AddIngredientBatch);
+		const addIngredients = await app.container.make(AddIngredients);
 		const adjust = await app.container.make(AdjustIngredientQuantity);
 		const consume = await app.container.make(ConsumeIngredients);
 		const remove = await app.container.make(RemoveIngredient);
@@ -97,6 +99,7 @@ test.group('Inventory operations', (group) => {
 
 		const refusals = [
 			await addIngredient.execute(eve, flour),
+			await addIngredients.execute(eve, { householdId, ingredients: [flour] }),
 			await addBatch.execute(eve, { householdId, id, quantity: 1, expiresOn: null }),
 			await adjust.execute(eve, { householdId, id, delta: -1 }),
 			await adjust.execute(eve, { householdId, id: 'unknown', delta: -1 }),
@@ -196,6 +199,55 @@ test.group('Inventory operations', (group) => {
 		assert.deepEqual(impossible, { ok: false, error: { type: 'invalid_expiry_date' } });
 		assert.isNull(valueOf(dateless).batches[0].expiry);
 		assert.isTrue(frozen.ok);
+	});
+
+	test('adds a whole list, a product given twice in one line of the pantry', async ({ assert }) => {
+		const { ada, householdId, id } = await sharedKitchen();
+		const addIngredients = await app.container.make(AddIngredients);
+		const flour = { name: 'Farine', quantity: 1, unit: 'kg', category: 'starches' } as const;
+		const yogurts = { name: 'yaourt', quantity: 2, unit: 'piece', category: 'dairy', expiresOn: null } as const;
+
+		const added = await addIngredients.execute(ada, {
+			householdId,
+			ingredients: [flour, yogurts, { ...flour, quantity: 500, unit: 'g' }],
+		});
+
+		assert.deepEqual(
+			valueOf(added).map(({ name, quantity }) => ({ name, quantity })),
+			[
+				{ name: 'Farine', quantity: 1.5 },
+				{ name: 'Yaourts', quantity: 10 },
+			],
+		);
+		assert.equal(valueOf(added)[1].id, id);
+	});
+
+	test('adds nothing of a list with a refused product, and names them all', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addIngredients = await app.container.make(AddIngredients);
+		const flour = { name: 'Farine', quantity: 1, unit: 'kg', category: 'starches' } as const;
+		const leeks = { name: 'Poireaux', quantity: 3, unit: 'piece', category: 'vegetables' } as const;
+		const before = await storedKitchens();
+
+		const undated = await addIngredients.execute(ada, {
+			householdId,
+			ingredients: [flour, leeks, { ...leeks, name: 'Carottes' }],
+		});
+
+		const impossible = await addIngredients.execute(ada, {
+			householdId,
+			ingredients: [flour, { ...leeks, expiresOn: '2026-02-30' }],
+		});
+
+		await assert.rejects(
+			() => addIngredients.execute(ada, { householdId, ingredients: [flour, { ...flour, quantity: 0 }] }),
+			errors.E_VALIDATION_ERROR,
+		);
+
+		const after = await storedKitchens();
+		assert.deepEqual(undated, { ok: false, error: { type: 'missing_expiry_date', name: 'Poireaux, Carottes' } });
+		assert.deepEqual(impossible, { ok: false, error: { type: 'invalid_expiry_date', name: 'Poireaux' } });
+		assert.deepEqual(after, before);
 	});
 
 	test('sets the threshold given with a product already there', async ({ assert }) => {

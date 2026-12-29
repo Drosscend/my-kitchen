@@ -96,8 +96,8 @@ test.group('MCP', (group) => {
 		const tools = await rpc(client, token, 'tools/list', {});
 
 		const added = await rpc(client, token, 'tools/call', {
-			name: 'add_ingredient',
-			arguments: FLOUR,
+			name: 'add_ingredients',
+			arguments: { ingredients: [FLOUR] },
 		});
 
 		const listed = await rpc(client, token, 'tools/call', {
@@ -109,7 +109,7 @@ test.group('MCP', (group) => {
 		assert.sameMembers(rpcResult(tools).tools?.map((tool) => tool.name) ?? [], [
 			'list_households',
 			'list_ingredients',
-			'add_ingredient',
+			'add_ingredients',
 			'update_ingredient',
 			'add_ingredient_batch',
 			'update_ingredient_batch',
@@ -126,7 +126,7 @@ test.group('MCP', (group) => {
 			'update_recipe',
 			'delete_recipe',
 		]);
-		assert.containsSubset(structured(added), { ingredient: { name: 'Farine', state: 'dry' } });
+		assert.containsSubset(structured(added), { ingredients: [{ name: 'Farine', state: 'dry' }] });
 		assert.deepEqual(
 			structured<{ ingredients: { name: string }[] }>(listed).ingredients.map((item) => item.name),
 			['Farine'],
@@ -137,10 +137,10 @@ test.group('MCP', (group) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);
 		await rpc(client, token, 'tools/call', {
-			name: 'add_ingredient',
-			arguments: { ...FLOUR, name: 'Œufs' },
+			name: 'add_ingredients',
+			arguments: { ingredients: [{ ...FLOUR, name: 'Œufs' }] },
 		});
-		await rpc(client, token, 'tools/call', { name: 'add_ingredient', arguments: FLOUR });
+		await rpc(client, token, 'tools/call', { name: 'add_ingredients', arguments: { ingredients: [FLOUR] } });
 
 		const listed = await rpc(client, token, 'tools/call', {
 			name: 'list_ingredients',
@@ -158,11 +158,11 @@ test.group('MCP', (group) => {
 		const token = await issueToken(client, ada);
 
 		const added = await rpc(client, token, 'tools/call', {
-			name: 'add_ingredient',
-			arguments: FLOUR,
+			name: 'add_ingredients',
+			arguments: { ingredients: [FLOUR] },
 		});
 
-		const id = structured<{ ingredient: { id: string } }>(added).ingredient.id;
+		const id = structured<{ ingredients: { id: string }[] }>(added).ingredients[0].id;
 
 		const consumed = await rpc(client, token, 'tools/call', {
 			name: 'consume_ingredients',
@@ -186,11 +186,11 @@ test.group('MCP', (group) => {
 		const token = await issueToken(client, ada);
 
 		const added = await rpc(client, token, 'tools/call', {
-			name: 'add_ingredient',
-			arguments: FLOUR,
+			name: 'add_ingredients',
+			arguments: { ingredients: [FLOUR] },
 		});
 
-		const id = structured<{ ingredient: { id: string } }>(added).ingredient.id;
+		const id = structured<{ ingredients: { id: string }[] }>(added).ingredients[0].id;
 
 		const consumed = await rpc(client, token, 'tools/call', {
 			name: 'consume_ingredients',
@@ -216,11 +216,11 @@ test.group('MCP', (group) => {
 		const token = await issueToken(client, ada);
 
 		const added = await rpc(client, token, 'tools/call', {
-			name: 'add_ingredient',
-			arguments: FLOUR,
+			name: 'add_ingredients',
+			arguments: { ingredients: [FLOUR] },
 		});
 
-		const id = structured<{ ingredient: { id: string } }>(added).ingredient.id;
+		const id = structured<{ ingredients: { id: string }[] }>(added).ingredients[0].id;
 
 		const consumed = await rpc(client, token, 'tools/call', {
 			name: 'consume_ingredients',
@@ -244,12 +244,12 @@ test.group('MCP', (group) => {
 		const tomorrow = inDays(1);
 
 		const milk = await rpc(client, token, 'tools/call', {
-			name: 'add_ingredient',
-			arguments: { name: 'Lait', quantity: 1, unit: 'L', category: 'dairy', expiresOn: null },
+			name: 'add_ingredients',
+			arguments: { ingredients: [{ name: 'Lait', quantity: 1, unit: 'L', category: 'dairy', expiresOn: null }] },
 		});
 
-		await rpc(client, token, 'tools/call', { name: 'add_ingredient', arguments: FLOUR });
-		const id = structured<{ ingredient: { id: string } }>(milk).ingredient.id;
+		await rpc(client, token, 'tools/call', { name: 'add_ingredients', arguments: { ingredients: [FLOUR] } });
+		const id = structured<{ ingredients: { id: string }[] }>(milk).ingredients[0].id;
 
 		const undated = await rpc(client, token, 'tools/call', {
 			name: 'add_ingredient_batch',
@@ -285,13 +285,13 @@ test.group('MCP', (group) => {
 		const tomorrow = inDays(1);
 
 		const added = await rpc(client, token, 'tools/call', {
-			name: 'add_ingredient',
-			arguments: FLOUR,
+			name: 'add_ingredients',
+			arguments: { ingredients: [FLOUR] },
 		});
 
-		const { id, batches } = structured<{
-			ingredient: { id: string; batches: { id: string }[] };
-		}>(added).ingredient;
+		const [{ id, batches }] = structured<{
+			ingredients: { id: string; batches: { id: string }[] }[];
+		}>(added).ingredients;
 
 		const updated = await rpc(client, token, 'tools/call', {
 			name: 'update_ingredient',
@@ -320,7 +320,7 @@ test.group('MCP', (group) => {
 	test('fills the shopping list and stores what was bought', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);
-		await rpc(client, token, 'tools/call', { name: 'add_ingredient', arguments: FLOUR });
+		await rpc(client, token, 'tools/call', { name: 'add_ingredients', arguments: { ingredients: [FLOUR] } });
 
 		const added = await rpc(client, token, 'tools/call', {
 			name: 'add_shopping_items',
@@ -476,8 +476,8 @@ test.group('MCP', (group) => {
 		});
 
 		await rpc(client, token, 'tools/call', {
-			name: 'add_ingredient',
-			arguments: { ...FLOUR, household: bobHousehold },
+			name: 'add_ingredients',
+			arguments: { household: bobHousehold, ingredients: [FLOUR] },
 		});
 
 		const bobPantry = await rpc(client, token, 'tools/call', {

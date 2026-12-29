@@ -1,8 +1,8 @@
 import app from '@adonisjs/core/services/app';
 import vine from '@vinejs/vine';
 import { operationInput, toolSchema, type McpToolbox } from '#app/mcp/toolbox';
-import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
+import { AddIngredients } from '#inventory/actions/add_ingredients';
 import { ConsumeIngredients } from '#inventory/actions/consume_ingredients';
 import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
 import { UpdateIngredient } from '#inventory/actions/update_ingredient';
@@ -96,7 +96,7 @@ export function toOutput(ingredient: Ingredient) {
 export async function registerInventoryTools(toolbox: McpToolbox) {
 	const [
 		inventory,
-		addIngredient,
+		addIngredients,
 		updateIngredient,
 		addIngredientBatch,
 		updateIngredientBatch,
@@ -104,7 +104,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		removeIngredient,
 	] = await Promise.all([
 		app.container.make(InventoryQuery),
-		app.container.make(AddIngredient),
+		app.container.make(AddIngredients),
 		app.container.make(UpdateIngredient),
 		app.container.make(AddIngredientBatch),
 		app.container.make(UpdateIngredientBatch),
@@ -169,25 +169,28 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 	);
 
 	toolbox.server.registerTool(
-		'add_ingredient',
+		'add_ingredients',
 		{
-			title: toolbox.i18n.t('tools.add_ingredient'),
-			description: `Adds an ingredient to the pantry. An ingredient of the same name and state receives the quantity, in its batch of the same date or in a new one; if the units do not convert, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp}. A tinned product goes in canned, even a vegetable or a fish; fresh or frozen, it keeps its own family. Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none.`,
-			inputSchema: operationInput(AddIngredient.validator, {
-				quantity: { exclusiveMinimum: 0 },
-				state: stateHint,
-				lowStockThreshold: { description: 'Low stock below this quantity, in the unit of the ingredient; 0: never' },
-				expiresOn: expiresOnHint,
-				expiryKind: expiryKindHint,
+			title: toolbox.i18n.t('tools.add_ingredients'),
+			description: `Adds one or several ingredients to the pantry, all in a single call. If one is refused, none is added. An ingredient of the same name and state receives the quantity, in its batch of the same date or in a new one; if the units do not convert, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp}. A tinned product goes in canned, even a vegetable or a fish; fresh or frozen, it keeps its own family. Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none.`,
+			inputSchema: operationInput(AddIngredients.validator, {
+				'ingredients': { minItems: 1 },
+				'ingredients.quantity': { exclusiveMinimum: 0 },
+				'ingredients.state': stateHint,
+				'ingredients.lowStockThreshold': {
+					description: 'Low stock below this quantity, in the unit of the ingredient; 0: never',
+				},
+				'ingredients.expiresOn': expiresOnHint,
+				'ingredients.expiryKind': expiryKindHint,
 			}),
-			outputSchema: toolSchema(vine.create({ ingredient: ingredientOutput })),
+			outputSchema: toolSchema(vine.create({ ingredients: vine.array(ingredientOutput) })),
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
 		},
 		toolbox.guard(async ({ household, ...input }) =>
 			toolbox.inHousehold(household, async (householdId) => {
-				const result = await addIngredient.execute(actor, { ...input, householdId: householdId.toString() });
+				const result = await addIngredients.execute(actor, { ...input, householdId: householdId.toString() });
 
-				return result.ok ? toolbox.result({ ingredient: toOutput(result.value) }) : toolbox.refusal(result.error);
+				return result.ok ? toolbox.result({ ingredients: result.value.map(toOutput) }) : toolbox.refusal(result.error);
 			}),
 		),
 	);

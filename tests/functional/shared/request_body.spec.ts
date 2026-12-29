@@ -44,10 +44,14 @@ test.group('Request body', (group) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);
 
-		const added = await rpc(client, token, 'tools/call', { name: 'add_ingredient', arguments: FLOUR });
+		const added = await rpc(client, token, 'tools/call', {
+			name: 'add_ingredients',
+			arguments: { ingredients: [FLOUR] },
+		});
+
 		const unknown = await rpc(client, token, 'tools/call', { name: 'get_recipe', arguments: { id: 'a\0b' } });
 
-		assert.containsSubset(structured(added), { ingredient: { name: 'Farine' } });
+		assert.containsSubset(structured(added), { ingredients: [{ name: 'Farine' }] });
 		assert.include(errorText(unknown), 'Recette introuvable');
 	});
 

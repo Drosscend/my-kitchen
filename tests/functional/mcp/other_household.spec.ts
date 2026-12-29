@@ -9,8 +9,8 @@ import { createUser } from '#tests/helpers/users';
 
 const YOGURTS = { name: 'Yaourts', quantity: 4, unit: 'piece', category: 'dairy', expiresOn: inDays(3) };
 
-interface AddedIngredient {
-	ingredient: { id: string; batches: { id: string }[] };
+interface AddedIngredients {
+	ingredients: { id: string; batches: { id: string }[] }[];
 }
 
 async function storedKitchens() {
@@ -33,8 +33,15 @@ test.group('MCP and another household', (group) => {
 		const adaToken = await issueToken(client, ada);
 		const bobToken = await issueToken(client, bob);
 
-		const adaYogurts = await rpc(client, adaToken, 'tools/call', { name: 'add_ingredient', arguments: YOGURTS });
-		const bobYogurts = await rpc(client, bobToken, 'tools/call', { name: 'add_ingredient', arguments: YOGURTS });
+		const adaYogurts = await rpc(client, adaToken, 'tools/call', {
+			name: 'add_ingredients',
+			arguments: { ingredients: [YOGURTS] },
+		});
+
+		const bobYogurts = await rpc(client, bobToken, 'tools/call', {
+			name: 'add_ingredients',
+			arguments: { ingredients: [YOGURTS] },
+		});
 
 		const bobItems = await rpc(client, bobToken, 'tools/call', {
 			name: 'add_shopping_items',
@@ -43,8 +50,8 @@ test.group('MCP and another household', (group) => {
 
 		const bobRecipe = await rpc(client, bobToken, 'tools/call', { name: 'add_recipe', arguments: { recipe: BREAD } });
 
-		const adaIngredient = structured<AddedIngredient>(adaYogurts).ingredient;
-		const bobIngredient = structured<AddedIngredient>(bobYogurts).ingredient;
+		const [adaIngredient] = structured<AddedIngredients>(adaYogurts).ingredients;
+		const [bobIngredient] = structured<AddedIngredients>(bobYogurts).ingredients;
 		const [bobItem] = structured<{ added: { id: string }[] }>(bobItems).added;
 		const recipeId = structured<{ recipe: { id: string } }>(bobRecipe).recipe.id;
 		const id = bobIngredient.id;
@@ -96,8 +103,13 @@ test.group('MCP and another household', (group) => {
 		const adaPath = await householdPath(ada);
 		const adaToken = await issueToken(client, ada);
 		const tokens = [await issueToken(client, bob), await issueToken(client, eve)];
-		const added = await rpc(client, adaToken, 'tools/call', { name: 'add_ingredient', arguments: YOGURTS });
-		const { id } = structured<AddedIngredient>(added).ingredient;
+
+		const added = await rpc(client, adaToken, 'tools/call', {
+			name: 'add_ingredients',
+			arguments: { ingredients: [YOGURTS] },
+		});
+
+		const [{ id }] = structured<AddedIngredients>(added).ingredients;
 
 		const listedBefore = [];
 
