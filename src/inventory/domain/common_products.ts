@@ -1,5 +1,5 @@
 import { locales, type Locale } from '#core/domain/locale';
-import { recognizeName } from '#core/text';
+import { nameRecognizer } from '#core/text';
 import {
 	defaultExpiryKind,
 	defaultState,
@@ -58,8 +58,10 @@ export const COMMON_PRODUCTS: Record<Locale, CommonProduct[]> = {
 	'nl': productsOf(dutchProducts),
 };
 
+const recognizers = new Map(locales.map((locale) => [locale, nameRecognizer(COMMON_PRODUCTS[locale])]));
+
 export function findCommonProduct(name: string, locale: Locale) {
-	return recognizeName(COMMON_PRODUCTS[locale], name);
+	return recognizers.get(locale)?.(name);
 }
 
 /**

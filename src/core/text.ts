@@ -45,21 +45,31 @@ export function findByName<TItem extends { name: string }>(items: TItem[], name:
 }
 
 /**
- * Failing the name and the aliases, the longest product the name holds: "Lasagnes maison" are lasagne.
+ * Failing the name and the aliases, the longest product the name holds: "Lasagnes maison" are lasagne. The keys of a
+ * list cost far more than a search in it: prepare them once for many names.
  */
-export function recognizeName<TItem extends { name: string; aliases: string[] }>(
-	items: TItem[],
-	name: string,
-): TItem | undefined {
-	const key = productKey(name);
+export function nameRecognizer<TItem extends { name: string; aliases: string[] }>(items: TItem[]) {
+	const byKey = Map.groupBy(items, ({ name }) => productKey(name));
 
-	return (
-		findByName(items, name) ??
-		items.find(({ aliases }) => aliases.some((alias) => productKey(alias) === key)) ??
-		items
-			.filter((item) => ` ${key} `.includes(` ${productKey(item.name)} `))
-			.toSorted((a, b) => b.name.length - a.name.length)[0]
+	const byAlias = Map.groupBy(
+		items.flatMap((item) => item.aliases.map((alias) => ({ item, key: productKey(alias) }))),
+		({ key }) => key,
 	);
+
+	const longestFirst = items
+		.toSorted((a, b) => b.name.length - a.name.length)
+		.map((item) => ({ item, words: ` ${productKey(item.name)} ` }));
+
+	return (name: string): TItem | undefined => {
+		const key = productKey(name);
+		const words = ` ${key} `;
+
+		return (
+			findByName(byKey.get(key) ?? [], name) ??
+			byAlias.get(key)?.[0].item ??
+			longestFirst.find((candidate) => words.includes(candidate.words))?.item
+		);
+	};
 }
 
 const FRACTIONS: [number, string][] = [

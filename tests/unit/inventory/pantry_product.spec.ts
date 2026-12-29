@@ -48,6 +48,17 @@ test.group('Pantry product', () => {
 		assert.equal(usualExpiryKind({ name: 'Œufs mimosa', category: 'meals', state: 'fresh' }), 'use_by');
 	});
 
+	test('recognizes the products of a large pantry without holding the server', ({ assert }) => {
+		const names = COMMON_PRODUCTS.fr.slice(0, 250).map(({ name }) => `${name} maison`);
+		const start = performance.now();
+
+		for (const name of names) {
+			usualExpiryKind({ name, category: 'dairy', state: 'fresh' });
+		}
+
+		assert.isBelow(performance.now() - start, 500);
+	});
+
 	test('lists each common product once, household ones apart', ({ assert }) => {
 		for (const products of Object.values(COMMON_PRODUCTS)) {
 			for (const [index, product] of products.entries()) {
