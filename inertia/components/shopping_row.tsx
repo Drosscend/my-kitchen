@@ -1,3 +1,4 @@
+import { GripVerticalIcon } from 'lucide-react';
 import { useDragControls } from 'motion/react';
 import { Reorder } from 'motion/react-m';
 import { useRef } from 'react';
@@ -83,7 +84,10 @@ export function ShoppingRow({ isJustAdded, isDragged, onDragStart, onDrop, ...li
 			className="relative foldable bg-card px-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset data-dragged:z-2! data-dragged:rounded-md data-just-added:animate-just-added sm:px-5"
 		>
 			<div {...handleProps} className="min-h-0 touch-pan-y overflow-hidden select-none [-webkit-touch-callout:none]">
-				<ShoppingLine {...line}>{prices && <BestShop prices={prices} />}</ShoppingLine>
+				<ShoppingLine {...line}>
+					{prices && <BestShop prices={prices} />}
+					<GripVerticalIcon aria-hidden className="size-5 shrink-0 cursor-grab text-input pointer-coarse:hidden" />
+				</ShoppingLine>
 			</div>
 		</Reorder.Item>
 	);

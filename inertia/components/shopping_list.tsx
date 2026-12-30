@@ -13,10 +13,7 @@ import { useHousehold } from '~/lib/use_household';
 
 type Aisle = ShoppingItem['aisle'];
 
-const COLUMNS = [
-	['produce', 'chilled'],
-	['grocery', 'frozen', 'other'],
-] satisfies Aisle[][];
+const AISLES = ['produce', 'chilled', 'grocery', 'frozen', 'other'] satisfies Aisle[];
 
 /**
  * Inertia shows the optimistic list a moment after the drop: until then, the order stays over the items it was dropped on.
@@ -86,7 +83,7 @@ export function ShoppingList({ items, plannedRecipes, prices, catalog }: Shoppin
 			return;
 		}
 
-		const aisle = COLUMNS.flat().find((candidate) => order[candidate].includes(id));
+		const aisle = AISLES.find((candidate) => order[candidate].includes(id));
 
 		if (!aisle || order[aisle].indexOf(id) === listedOrder[aisle].indexOf(id)) {
 			setDrag(null);
@@ -109,39 +106,38 @@ export function ShoppingList({ items, plannedRecipes, prices, catalog }: Shoppin
 	}
 
 	return (
-		<div className="flex flex-col gap-8">
+		<div
+			data-planned={plannedRecipes.length > 0 ? '' : undefined}
+			className="grid grid-cols-[minmax(0,40rem)] items-start justify-center gap-8 lg:data-planned:grid-cols-[minmax(0,40rem)_20rem]"
+		>
 			<div data-folded={items.every((item) => item.taken) ? '' : undefined} className="foldable">
 				<div className="min-h-0 overflow-clip [overflow-clip-margin:1rem]">
 					<Reorder.Board>
 						<div
 							data-dragging={isDragging ? '' : undefined}
-							className="grid grid-cols-1 rounded-[4px_4px_14px_4px] bg-card pb-2 shadow-[0_1px_0_rgb(41_35_30/0.07),0_12px_22px_-14px_rgb(74_55_40/0.55)] md:grid-cols-2"
+							className="rounded-[4px_4px_14px_4px] bg-card pb-2 shadow-[0_1px_0_rgb(41_35_30/0.07),0_12px_22px_-14px_rgb(74_55_40/0.55)]"
 						>
-							{COLUMNS.map((aisles) => (
-								<div key={aisles[0]}>
-									{aisles.map((aisle) => (
-										<ShoppingAisle
-											key={aisle}
-											aisle={aisle}
-											order={order[aisle]}
-											onReorder={(ids, id) => reorder(aisle, ids, id)}
-										>
-											{rowsOf(aisle).map((item) => (
-												<ShoppingRow
-													key={item.id}
-													item={item}
-													recipes={plannedRecipes.filter(({ itemIds }) => itemIds.includes(item.id))}
-													prices={prices.items.find(({ itemId }) => itemId === item.id)}
-													catalog={catalog}
-													isJustAdded={flash.listed?.id === item.id}
-													isDragged={isDragging && drag.id === item.id}
-													onDragStart={() => setDrag({ id: item.id, order: listedOrder, droppedOn: null })}
-													onDrop={() => drop(item.id)}
-												/>
-											))}
-										</ShoppingAisle>
+							{AISLES.map((aisle) => (
+								<ShoppingAisle
+									key={aisle}
+									aisle={aisle}
+									order={order[aisle]}
+									onReorder={(ids, id) => reorder(aisle, ids, id)}
+								>
+									{rowsOf(aisle).map((item) => (
+										<ShoppingRow
+											key={item.id}
+											item={item}
+											recipes={plannedRecipes.filter(({ itemIds }) => itemIds.includes(item.id))}
+											prices={prices.items.find(({ itemId }) => itemId === item.id)}
+											catalog={catalog}
+											isJustAdded={flash.listed?.id === item.id}
+											isDragged={isDragging && drag.id === item.id}
+											onDragStart={() => setDrag({ id: item.id, order: listedOrder, droppedOn: null })}
+											onDrop={() => drop(item.id)}
+										/>
 									))}
-								</div>
+								</ShoppingAisle>
 							))}
 						</div>
 					</Reorder.Board>
