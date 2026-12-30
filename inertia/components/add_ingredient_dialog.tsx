@@ -1,5 +1,4 @@
 import { PlusIcon } from 'lucide-react';
-import { useRef } from 'react';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { IngredientForm } from '~/components/ingredient_form';
 import { Button } from '~/components/ui/button';
@@ -24,7 +23,6 @@ export function AddIngredientDialog({
 	onOpenChange,
 }: AddIngredientDialogProps) {
 	const t = useTranslate();
-	const nameInput = useRef<HTMLInputElement>(null);
 
 	return (
 		<DialogSheet open={open} onOpenChange={onOpenChange}>
@@ -43,12 +41,7 @@ export function AddIngredientDialog({
 				<DialogHeader>
 					<DialogTitle className="text-xl font-extrabold">{t('inventory.add_title')}</DialogTitle>
 				</DialogHeader>
-				<IngredientForm
-					ingredients={ingredients}
-					catalog={catalog}
-					commonProducts={commonProducts}
-					nameInput={nameInput}
-				/>
+				<IngredientForm ingredients={ingredients} catalog={catalog} commonProducts={commonProducts} />
 			</DialogSheetContent>
 		</DialogSheet>
 	);

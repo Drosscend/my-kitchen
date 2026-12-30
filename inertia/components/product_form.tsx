@@ -101,6 +101,7 @@ export function ProductForm({
 							aria-labelledby={`${formId}-state`}
 							value={[draft.state]}
 							onValueChange={(pressed) => pressed[0] && change({ state: pressed[0] })}
+							className="flex-wrap"
 						>
 							{options.states.map(({ value, label }) => (
 								<ToggleGroupItem

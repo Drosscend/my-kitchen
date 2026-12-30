@@ -20,6 +20,7 @@
 	"unsaved": "¿Guardar tus cambios?",
 	"discard": "No guardar",
 	"choose_category": "Elige una categoría",
+	"next": "Continuar",
 	"added": "Añadido: {name}",
 	"empty": "La despensa está vacía",
 	"no_match": "Ningún ingrediente coincide con los filtros",

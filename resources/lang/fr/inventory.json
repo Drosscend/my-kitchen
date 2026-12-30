@@ -20,6 +20,7 @@
 	"unsaved": "Enregistrer tes modifications ?",
 	"discard": "Ne pas enregistrer",
 	"choose_category": "Choisis une catégorie",
+	"next": "Continuer",
 	"added": "{name} : ajouté",
 	"empty": "Le garde-manger est vide",
 	"no_match": "Aucun ingrédient ne correspond aux filtres",

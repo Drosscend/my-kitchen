@@ -20,6 +20,7 @@
 	"unsaved": "Salvare le tue modifiche?",
 	"discard": "Non salvare",
 	"choose_category": "Scegli una categoria",
+	"next": "Continua",
 	"added": "Aggiunto: {name}",
 	"empty": "La dispensa è vuota",
 	"no_match": "Nessun ingrediente corrisponde ai filtri",

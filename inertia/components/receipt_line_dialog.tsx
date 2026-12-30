@@ -1,5 +1,5 @@
 import { CheckIcon } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
@@ -33,7 +33,6 @@ function ReceiptLineForm({ line, pantry, settings, catalog, onSave, onRemove }: 
 	const t = useTranslate();
 	const options = useCatalogOptions(catalog);
 	const format = useMoneyFormat(settings.currency);
-	const nameInput = useRef<HTMLInputElement>(null);
 	const [draft, setDraft] = useState(line);
 	const [choice, setChoice] = useState(() => choiceOf(line.amount));
 	const [price, setPrice] = useState(() => format.field(line.price));
@@ -73,10 +72,8 @@ function ReceiptLineForm({ line, pantry, settings, catalog, onSave, onRemove }: 
 			<ProductField
 				name={draft.name}
 				suggestions={draft.isFood ? suggestions : []}
-				inputRef={nameInput}
 				onNameChange={(name) => setDraft({ ...draft, name, productId: null })}
 				onPick={pick}
-				onBlur={() => {}}
 			/>
 			<label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold">
 				{t('receipts.is_food')}

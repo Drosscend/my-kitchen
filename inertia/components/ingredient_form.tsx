@@ -2,7 +2,7 @@ import { Form } from '@adonisjs/inertia/react';
 import { type Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/react';
 import { CheckIcon, PlusIcon } from 'lucide-react';
-import { type RefObject, useState } from 'react';
+import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { daysUntil } from '#core/dates';
 import { AddedList, type Addition } from '~/components/added_list';
@@ -22,7 +22,6 @@ import { defaultState, type Catalog, type CommonProduct, type Ingredient } from 
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { inState, recognizeProduct, suggestProducts, type Product } from '~/lib/product';
 import { useQuantityFormat } from '~/lib/quantities';
-import { usesTouch } from '~/lib/touch';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
@@ -38,7 +37,7 @@ interface Draft {
 	 * Undefined until chosen, null for no date.
 	 */
 	expiresOn: string | null | undefined;
-	isEditing: boolean;
+	step: 'product' | 'batch';
 	missing: 'category' | 'date' | null;
 }
 
@@ -47,7 +46,7 @@ const EMPTY_DRAFT: Draft = {
 	product: null,
 	choice: null,
 	expiresOn: undefined,
-	isEditing: false,
+	step: 'product',
 	missing: null,
 };
 
@@ -57,7 +56,7 @@ function draftOf(product: Product): Draft {
 		product,
 		choice: choiceOf(product.amount),
 		expiresOn: product.state === 'fresh' ? undefined : null,
-		isEditing: product.category === '',
+		step: product.category === '' ? 'product' : 'batch',
 		missing: null,
 	};
 }
@@ -66,62 +65,28 @@ interface IngredientFormProps {
 	ingredients: Ingredient[];
 	catalog: Catalog;
 	commonProducts: CommonProduct[];
-	nameInput: RefObject<HTMLInputElement | null>;
 }
 
-export function IngredientForm({ ingredients, catalog, commonProducts, nameInput }: IngredientFormProps) {
+export function IngredientForm({ ingredients, catalog, commonProducts }: IngredientFormProps) {
 	const household = useHousehold();
 	const { today } = usePage().props;
 	const options = useCatalogOptions(catalog);
 	const format = useQuantityFormat();
 	const t = useTranslate();
+	const nameInput = useRef<HTMLInputElement>(null);
 	const [draft, setDraft] = useState(EMPTY_DRAFT);
 	const [additions, setAdditions] = useState<Addition[]>([]);
 	const [addedName, setAddedName] = useState<string | null>(null);
-	const { name, product, choice, expiresOn, isEditing, missing } = draft;
-	const state = product?.state ?? 'fresh';
+	const { name, product, choice, expiresOn, step, missing } = draft;
 	const ingredient = product?.ingredient;
-	const isSummaryShown = product !== null && product.category !== '' && (Boolean(ingredient) || !isEditing);
-	const isEditingProduct = product !== null && isEditing;
 	const isJustAdded = Boolean(addedName) && !name;
 
 	function change(changes: Partial<Draft>) {
 		setDraft({ ...draft, ...changes });
 	}
 
-	function recognize() {
-		setDraft((current) => {
-			if (current.product || !current.name.trim()) {
-				return current;
-			}
-
-			const recognized = draftOf(recognizeProduct(current.name, ingredients, commonProducts));
-
-			return current.expiresOn === undefined ? recognized : { ...recognized, expiresOn: current.expiresOn };
-		});
-	}
-
-	function leaveName() {
-		// Unfolding the product moves the buttons: the one being pressed gets its click first.
-		if (document.querySelector('button:active')) {
-			window.addEventListener('click', recognize, { once: true });
-		} else {
-			recognize();
-		}
-	}
-
-	function adopt(next: Product) {
-		flushSync(() => setDraft(draftOf(next)));
-
-		// The keyboard goes down with the pick rather than at the next press, when the sheet would drop under the finger.
-		if (usesTouch()) {
-			nameInput.current?.blur();
-		}
-	}
-
-	function changeProduct(next: Product, changes: Partial<Draft> = {}) {
+	function changeProduct(next: Product) {
 		change({
-			...changes,
 			product: next,
 			expiresOn: next.state === 'fresh' ? undefined : null,
 			missing: null,
@@ -133,9 +98,9 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 			const next = inState(product, nextState, ingredients, commonProducts);
 
 			if (next.ingredient) {
-				setDraft(draftOf(next));
+				setDraft({ ...draftOf(next), step: 'product' });
 			} else {
-				changeProduct(next, { isEditing: !product.ingredient });
+				changeProduct(next);
 			}
 		}
 	}
@@ -143,7 +108,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 	function isComplete() {
 		if (!product) {
 			if (name.trim()) {
-				adopt(recognizeProduct(name, ingredients, commonProducts));
+				setDraft(draftOf(recognizeProduct(name, ingredients, commonProducts)));
 			}
 
 			return false;
@@ -151,6 +116,12 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 
 		if (product.category === '') {
 			change({ missing: 'category' });
+
+			return false;
+		}
+
+		if (step === 'product') {
+			change({ step: 'batch' });
 
 			return false;
 		}
@@ -180,10 +151,34 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 			]);
 		}
 
-		setDraft(EMPTY_DRAFT);
-		setAddedName(product.name);
+		flushSync(() => {
+			setDraft(EMPTY_DRAFT);
+			setAddedName(product.name);
+		});
 		setTimeout(() => setAddedName(null), 1600);
 		nameInput.current?.focus();
+	}
+
+	function submitLabel() {
+		if (isJustAdded) {
+			return (
+				<>
+					<CheckIcon data-icon="inline-start" />
+					<span className="truncate">{t('inventory.added', { name: addedName })}</span>
+				</>
+			);
+		}
+
+		if (step === 'batch' && choice) {
+			return (
+				<>
+					<PlusIcon data-icon="inline-start" />
+					{t('inventory.add_amount', { amount: format.amount(amountOfChoice(choice)) })}
+				</>
+			);
+		}
+
+		return t('inventory.next');
 	}
 
 	return (
@@ -196,7 +191,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 					name: product?.name,
 					...(choice && amountOfChoice(choice)),
 					category: product?.category,
-					state,
+					state: product?.state,
 					expiresOn,
 					expiryKind: product?.expiryKind ?? undefined,
 				})}
@@ -206,99 +201,94 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 			>
 				{({ errors, processing }) => (
 					<>
-						<div className="flex flex-col gap-3">
-							<ProductField
-								name={name}
-								suggestions={product ? [] : suggestProducts(name, ingredients, commonProducts)}
-								error={errors.name}
-								inputRef={nameInput}
-								onNameChange={(value) => setDraft({ ...EMPTY_DRAFT, name: value })}
-								onPick={adopt}
-								onBlur={leaveName}
-							/>
-
-							{isSummaryShown && (
-								<ProductSummary
-									product={product}
-									state={state}
-									isEditing={isEditing}
-									onToggleEditing={() => change({ isEditing: !isEditing })}
+						{step === 'product' && (
+							<div className="flex flex-col gap-3">
+								<ProductField
+									name={name}
+									suggestions={product ? [] : suggestProducts(name, ingredients, commonProducts)}
+									error={errors.name}
+									inputRef={nameInput}
+									onNameChange={(value) => setDraft({ ...EMPTY_DRAFT, name: value })}
+									onPick={(picked) => setDraft(draftOf(picked))}
 								/>
-							)}
 
-							{isEditingProduct && !ingredient && (
-								<FormField
-									label={t('common.category')}
-									error={missing === 'category' ? t('inventory.choose_category') : errors.category}
-								>
-									<CatalogSelect
-										options={options.categories}
-										value={product.category}
-										icon={categoryIcon}
-										onValueChange={(category) =>
-											changeProduct({
-												...product,
-												category,
-												state: defaultState(catalog, category),
-												expiryKind: null,
-											})
-										}
-									/>
-								</FormField>
-							)}
-
-							{isEditingProduct && (
-								<Field>
-									<FieldTitle id="new-state">{t('common.state')}</FieldTitle>
-									<ToggleGroup
-										variant="outline"
-										spacing={1}
-										aria-labelledby="new-state"
-										value={[state]}
-										onValueChange={(pressed) => pressed[0] && changeState(pressed[0])}
+								{product && !ingredient && (
+									<FormField
+										label={t('common.category')}
+										error={missing === 'category' ? t('inventory.choose_category') : errors.category}
 									>
-										{options.states.map(({ value, label }) => (
-											<ToggleGroupItem
-												key={value}
-												value={value}
-												className="rounded-full bg-card px-2 text-xs font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:px-3 sm:text-[13px]"
-											>
-												{stateIcon(value)}
-												{label}
-											</ToggleGroupItem>
-										))}
-									</ToggleGroup>
-								</Field>
-							)}
-						</div>
+										<CatalogSelect
+											options={options.categories}
+											value={product.category}
+											icon={categoryIcon}
+											onValueChange={(category) =>
+												changeProduct({
+													...product,
+													category,
+													state: defaultState(catalog, category),
+													expiryKind: null,
+												})
+											}
+										/>
+									</FormField>
+								)}
 
-						{product && choice && (
-							<AmountField
-								key={`${product.name}:${state}`}
-								choice={choice}
-								catalog={catalog}
-								measure={ingredient && ingredient.quantity > 0 && ingredient.unit !== 'piece' ? ingredient.unit : null}
-								error={errors.quantity}
-								onChange={(next) => change({ choice: next })}
-							/>
-						)}
-
-						<Field data-invalid={missing === 'date' || Boolean(errors.expiresOn)}>
-							<div className="flex h-6 items-center justify-between">
-								<FieldTitle>{t('expiry.label')}</FieldTitle>
-								{expiresOn && (
-									<ExpiryStamp expiryStatus="ok" expiresOn={expiresOn} daysLeft={daysUntil(expiresOn, today)} />
+								{product && (
+									<Field>
+										<FieldTitle id="new-state">{t('common.state')}</FieldTitle>
+										<ToggleGroup
+											variant="outline"
+											spacing={1}
+											aria-labelledby="new-state"
+											value={[product.state]}
+											onValueChange={(pressed) => pressed[0] && changeState(pressed[0])}
+											className="flex-wrap"
+										>
+											{options.states.map(({ value, label }) => (
+												<ToggleGroupItem
+													key={value}
+													value={value}
+													className="rounded-full bg-card px-2 text-xs font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:px-3 sm:text-[13px]"
+												>
+													{stateIcon(value)}
+													{label}
+												</ToggleGroupItem>
+											))}
+										</ToggleGroup>
+									</Field>
 								)}
 							</div>
-							<ExpiryChoice
-								key={additions.length}
-								label={t('expiry.label')}
-								state={state}
-								error={missing === 'date' ? t('expiry.missing') : errors.expiresOn}
-								expiresOn={expiresOn}
-								onChange={(date) => change({ expiresOn: date, missing: null })}
-							/>
-						</Field>
+						)}
+
+						{step === 'batch' && product && choice && (
+							<div className="flex flex-col gap-5">
+								<ProductSummary product={product} onEdit={() => change({ step: 'product' })} />
+								<AmountField
+									choice={choice}
+									catalog={catalog}
+									measure={
+										ingredient && ingredient.quantity > 0 && ingredient.unit !== 'piece' ? ingredient.unit : null
+									}
+									error={errors.quantity}
+									onChange={(next) => change({ choice: next })}
+								/>
+								<Field data-invalid={missing === 'date' || Boolean(errors.expiresOn)}>
+									<div className="flex h-6 items-center justify-between">
+										<FieldTitle>{t('expiry.label')}</FieldTitle>
+										{expiresOn && (
+											<ExpiryStamp expiryStatus="ok" expiresOn={expiresOn} daysLeft={daysUntil(expiresOn, today)} />
+										)}
+									</div>
+									<ExpiryChoice
+										label={t('expiry.label')}
+										state={product.state}
+										error={missing === 'date' ? t('expiry.missing') : errors.expiresOn}
+										expiresOn={expiresOn}
+										onChange={(date) => change({ expiresOn: date, missing: null })}
+									/>
+								</Field>
+							</div>
+						)}
 
 						<Button
 							type="submit"
@@ -307,19 +297,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							data-added={isJustAdded ? '' : undefined}
 							className="w-full data-added:bg-sage data-added:text-foreground"
 						>
-							{isJustAdded ? (
-								<>
-									<CheckIcon data-icon="inline-start" />
-									<span className="truncate">{t('inventory.added', { name: addedName })}</span>
-								</>
-							) : (
-								<>
-									<PlusIcon data-icon="inline-start" />
-									{choice
-										? t('inventory.add_amount', { amount: format.amount(amountOfChoice(choice)) })
-										: t('common.add')}
-								</>
-							)}
+							{submitLabel()}
 						</Button>
 						<output className="sr-only">{addedName && t('inventory.added', { name: addedName })}</output>
 					</>

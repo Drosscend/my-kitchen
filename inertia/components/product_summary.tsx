@@ -6,38 +6,33 @@ import { useTranslate } from '~/lib/translate';
 
 interface ProductSummaryProps {
 	product: Product;
-	state: string;
-	isEditing: boolean;
-	onToggleEditing: () => void;
+	onEdit: () => void;
 }
 
-export function ProductSummary({ product, state, isEditing, onToggleEditing }: ProductSummaryProps) {
+export function ProductSummary({ product, onEdit }: ProductSummaryProps) {
 	const format = useQuantityFormat();
 	const t = useTranslate();
 	const { ingredient } = product;
-	const stateName = t(`catalog.states.${state}`);
+	const state = t(`catalog.states.${product.state}`);
 
 	function stock() {
 		if (!ingredient) {
-			return stateName;
+			return state;
 		}
 
 		return ingredient.quantity > 0
-			? t('inventory.state_in_stock', {
-					state: stateName,
-					amount: format.stock(ingredient),
-				})
-			: t('inventory.state_out_of_stock', { state: stateName });
+			? t('inventory.state_in_stock', { state, amount: format.stock(ingredient) })
+			: t('inventory.state_out_of_stock', { state });
 	}
 
 	return (
 		<div className="flex items-center gap-2.5">
 			{categoryIcon(product.category)}
 			<p className="min-w-0 flex-1">
-				<span className="font-semibold">{t(`catalog.categories.${product.category}`)}</span>
+				<span className="block truncate text-base font-semibold">{product.name}</span>
 				<span className="block text-muted-foreground">{stock()}</span>
 			</p>
-			<Button variant="link" aria-expanded={isEditing} onClick={onToggleEditing}>
+			<Button variant="link" onClick={onEdit}>
 				{t('common.edit')}
 			</Button>
 		</div>

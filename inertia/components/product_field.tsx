@@ -18,17 +18,16 @@ interface ProductFieldProps {
 	name: string;
 	suggestions: Product[];
 	error?: string;
-	inputRef: RefObject<HTMLInputElement | null>;
+	inputRef?: RefObject<HTMLInputElement | null>;
 	onNameChange: (name: string) => void;
 	onPick: (product: Product) => void;
-	onBlur: () => void;
 }
 
 function suggestionId({ name, state }: Product) {
 	return `${name}:${state}`;
 }
 
-export function ProductField({ name, suggestions, error, inputRef, onNameChange, onPick, onBlur }: ProductFieldProps) {
+export function ProductField({ name, suggestions, error, inputRef, onNameChange, onPick }: ProductFieldProps) {
 	const t = useTranslate();
 	const format = useQuantityFormat();
 
@@ -56,7 +55,6 @@ export function ProductField({ name, suggestions, error, inputRef, onNameChange,
 					placeholder={t('inventory.name_example')}
 					maxLength={100}
 					required
-					onBlur={onBlur}
 				/>
 				{suggestions.length > 0 && (
 					<AutocompleteContent

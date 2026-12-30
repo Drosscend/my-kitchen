@@ -20,6 +20,7 @@
 	"unsaved": "Save your changes?",
 	"discard": "Don’t save",
 	"choose_category": "Choose a category",
+	"next": "Continue",
 	"added": "{name}: added",
 	"empty": "The pantry is empty",
 	"no_match": "No ingredient matches the filters",
