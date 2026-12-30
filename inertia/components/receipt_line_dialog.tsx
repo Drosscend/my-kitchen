@@ -37,7 +37,7 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 	const [draft, setDraft] = useState(line);
 	const [choice, setChoice] = useState(() => choiceOf(line.amount));
 	const [price, setPrice] = useState(() => format.field(line.price));
-	const cents = parseMoney(price);
+	const cents = settings.tracksPrices ? parseMoney(price) : line.price;
 
 	const suggestions = search(pantry, draft.name, ({ name }) => [name])
 		.slice(0, MAX_SUGGESTIONS)
@@ -100,13 +100,15 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 				</div>
 			)}
 			<AmountField choice={choice} catalog={catalog} measure={null} onChange={setChoice} />
-			<MoneyField
-				label={t('receipts.price')}
-				value={price}
-				symbol={format.symbol}
-				error={cents === null ? t('spending.invalid_amount') : undefined}
-				onChange={setPrice}
-			/>
+			{settings.tracksPrices && (
+				<MoneyField
+					label={t('receipts.price')}
+					value={price}
+					symbol={format.symbol}
+					error={cents === null ? t('spending.invalid_amount') : undefined}
+					onChange={setPrice}
+				/>
+			)}
 			<Button type="submit" size="lg" className="h-12 text-base" disabled={cents === null || !draft.name.trim()}>
 				<CheckIcon data-icon="inline-start" />
 				{t('common.save')}

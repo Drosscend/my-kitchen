@@ -38,14 +38,14 @@ const STOCKED_DAYS = 3;
 
 interface LineRowProps {
 	line: ReceiptLine;
-	currency: string;
 	onEdit: () => void;
 }
 
-function LineRow({ line, currency, onEdit }: LineRowProps) {
+function LineRow({ line, onEdit }: LineRowProps) {
+	const settings = useInventorySettings();
 	const t = useTranslate();
 	const quantities = useQuantityFormat();
-	const { money } = useMoneyFormat(currency);
+	const { money } = useMoneyFormat(settings.currency);
 
 	return (
 		<li>
@@ -62,7 +62,9 @@ function LineRow({ line, currency, onEdit }: LineRowProps) {
 						{line.isSure ? quantities.toBuy(line.amount) : line.text}
 					</span>
 				</span>
-				<span className="shrink-0 text-base font-bold tabular-nums">{money(line.price)}</span>
+				{settings.tracksPrices && (
+					<span className="shrink-0 text-base font-bold tabular-nums">{money(line.price)}</span>
+				)}
 			</button>
 		</li>
 	);
@@ -135,7 +137,7 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 		return (
 			<ul className="divide-y divide-dashed">
 				{shown.map((line) => (
-					<LineRow key={line.key} line={line} currency={settings.currency} onEdit={() => setEditedKey(line.key)} />
+					<LineRow key={line.key} line={line} onEdit={() => setEditedKey(line.key)} />
 				))}
 			</ul>
 		);
