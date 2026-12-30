@@ -4,9 +4,9 @@
 	"copy": "Copy my pantry",
 	"lot": {
 		"date_kind": "Kind of date",
-		"delete_title": "Remove this purchase?",
-		"delete_description": "{amount} leaves the pantry for good.",
-		"delete": "Remove from the pantry",
+		"finish": "Finished",
+		"finished": "{name}, {amount}: finished",
+		"finished_and_listed": "{name}, {amount}: finished, added to the shopping list",
 		"count": "{count, plural, one {# pack} other {# packs}}"
 	},
 	"low_stock_threshold": "Tell me when there is less than",

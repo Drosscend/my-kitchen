@@ -32,7 +32,7 @@ interface IngredientOverviewProps {
 	onEditProduct: () => void;
 	onAddStock: () => void;
 	onEditBatch: (id: Batch['id']) => void;
-	onListed: () => void;
+	onDone: () => void;
 }
 
 export function IngredientOverview({
@@ -41,10 +41,10 @@ export function IngredientOverview({
 	onEditProduct,
 	onAddStock,
 	onEditBatch,
-	onListed,
+	onDone,
 }: IngredientOverviewProps) {
 	const settings = useInventorySettings();
-	const { addToShoppingList } = useIngredientActions(ingredient);
+	const { addToShoppingList, finishBatch } = useIngredientActions(ingredient);
 	const format = useQuantityFormat();
 	const t = useTranslate();
 
@@ -65,11 +65,11 @@ export function IngredientOverview({
 			{ingredient.batches.length > 0 && (
 				<ul className="divide-y divide-dashed">
 					{ingredient.batches.map((batch) => (
-						<li key={batch.id}>
+						<li key={batch.id} className="flex items-center gap-2">
 							<button
 								type="button"
 								onClick={() => onEditBatch(batch.id)}
-								className="flex min-h-13 w-full cursor-pointer items-center gap-2 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+								className="flex min-h-13 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 							>
 								<span className="min-w-0 flex-1 truncate text-base font-semibold tabular-nums">
 									{format.amount(batch)}
@@ -77,6 +77,18 @@ export function IngredientOverview({
 								{settings.tracksExpiry && <ExpiryStamp {...batch} />}
 								<ChevronRightIcon className="size-4.5 text-muted-foreground" />
 							</button>
+							<Button
+								variant="outline"
+								aria-label={t('common.labelled', { label: t('inventory.lot.finish'), value: format.amount(batch) })}
+								onClick={() => {
+									finishBatch(batch.id);
+									onDone();
+								}}
+								className="h-11 rounded-full bg-card px-4 text-[15px]"
+							>
+								<CheckIcon data-icon="inline-start" />
+								{t('inventory.lot.finish')}
+							</Button>
 						</li>
 					))}
 				</ul>
@@ -93,7 +105,7 @@ export function IngredientOverview({
 					className="h-12 border-input bg-card text-base"
 					onClick={() => {
 						addToShoppingList();
-						onListed();
+						onDone();
 					}}
 				>
 					<ShoppingBasketIcon data-icon="inline-start" />

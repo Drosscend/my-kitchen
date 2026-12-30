@@ -323,6 +323,37 @@ test.group('Inventory', (group) => {
 		assert.include(ingredients[0], { name: 'Yaourts', quantity: 0 });
 	});
 
+	test('puts a finished batch back as it was', async ({ client, assert }) => {
+		const user = await createUser('ada@example.com');
+		const path = await householdPath(user);
+		await client.post(`${path}/inventory`).loginAs(user).form(YOGURTS);
+		const [ingredient] = await storedIngredients(user);
+		const batches = `${path}/inventory/${ingredient.id}/batches`;
+
+		const jars = {
+			quantity: 840,
+			unit: 'g',
+			container: 'jar',
+			size: 420,
+			expiresOn: inDays(1),
+			expiryKind: 'best_before',
+		};
+
+		const [loose] = await storedBatches(ingredient.id);
+		await client.delete(`${batches}/${loose.id}`).loginAs(user);
+		await client.post(batches).loginAs(user).json(jars);
+		const [batch] = await storedBatches(ingredient.id);
+
+		const finished = await client.delete(`${batches}/${batch.id}`).loginAs(user);
+		const left = await storedBatches(ingredient.id);
+		await client.post(batches).loginAs(user).json(jars);
+		const restored = await storedBatches(ingredient.id);
+
+		finished.assertFlashMessage('finished', { ingredientId: ingredient.id, name: 'Yaourts', batch: jars });
+		assert.isEmpty(left);
+		assert.deepEqual(restored, [{ ...batch, id: restored[0].id }]);
+	});
+
 	test('refuses invalid dates and batches of another account', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');

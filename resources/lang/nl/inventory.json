@@ -4,9 +4,9 @@
 	"copy": "Mijn voorraadkast kopiëren",
 	"lot": {
 		"date_kind": "Soort datum",
-		"delete_title": "Deze aankoop weghalen?",
-		"delete_description": "{amount} verdwijnt definitief uit de voorraadkast.",
-		"delete": "Uit de voorraadkast halen",
+		"finish": "Op",
+		"finished": "{name}, {amount}: op",
+		"finished_and_listed": "{name}, {amount}: op en op de lijst gezet",
 		"count": "{count, plural, one {# verpakking} other {# verpakkingen}}"
 	},
 	"low_stock_threshold": "Waarschuw me bij minder dan",

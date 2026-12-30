@@ -4,9 +4,9 @@
 	"copy": "Skopiuj moją spiżarnię",
 	"lot": {
 		"date_kind": "Rodzaj daty",
-		"delete_title": "Usunąć ten zakup?",
-		"delete_description": "{amount}: zniknie ze spiżarni na dobre.",
-		"delete": "Usuń ze spiżarni",
+		"finish": "Zużyte",
+		"finished": "{name}, {amount}: zużyte",
+		"finished_and_listed": "{name}, {amount}: zużyte, dodano do zakupów",
 		"count": "{count, plural, one {# opakowanie} few {# opakowania} many {# opakowań} other {# opakowania}}"
 	},
 	"low_stock_threshold": "Powiadom mnie, gdy zostanie mniej niż",

@@ -1,7 +1,7 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { useState } from 'react';
 import { roundQuantity } from '#core/quantity';
-import { type Ingredient } from '~/lib/catalog';
+import { type Batch, type Ingredient } from '~/lib/catalog';
 import { withItemChanged, withItemRemoved } from '~/lib/optimistic';
 import { useHousehold } from '~/lib/use_household';
 
@@ -57,6 +57,19 @@ export function useIngredientActions(ingredient: Ingredient) {
 		);
 	}
 
+	function finishBatch(batchId: Batch['id']) {
+		router.visit(
+			{ route: 'inventory.batches.destroy', routeParams: { ...routeParams, batchId } },
+			{
+				...VISIT_OPTIONS,
+				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({
+					...current,
+					batches: current.batches.filter(({ id }) => id !== batchId),
+				})),
+			},
+		);
+	}
+
 	function addToShoppingList() {
 		router.visit(
 			{ route: 'shopping.store', routeParams: { household: household.id } },
@@ -71,5 +84,5 @@ export function useIngredientActions(ingredient: Ingredient) {
 		);
 	}
 
-	return { errors, update, updateField, adjust, addToShoppingList, destroy };
+	return { errors, update, updateField, adjust, finishBatch, addToShoppingList, destroy };
 }

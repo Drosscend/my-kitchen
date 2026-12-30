@@ -7,6 +7,8 @@ import { publicPageOf } from '#app/shared/public_pages';
 import { today } from '#core/dates';
 import { localeOf } from '#core/domain/locale';
 import { defaultTimeZone } from '#core/domain/time_zone';
+import type { Amount } from '#inventory/domain/amount';
+import type { ExpiryKind } from '#inventory/domain/catalog';
 import type { RemovedShoppingItem } from '#inventory/domain/shopping_item';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { NextFn } from '@adonisjs/core/types/http';
@@ -46,7 +48,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 		// SAFETY: This application only flashes strings under the `error` and `success` keys,
 		// an analytics event under the `event` key, the item that just joined the shopping list,
 		// or was there already, under the `listed` key, the item that just left it under `unlisted`,
-		// the stored ingredient under `stored`, and the purchases put away under `purchased`, with what they cost once somebody said it.
+		// the batch just finished under `finished`, the stored ingredient under `stored`, and the purchases put away under `purchased`, with what they cost once somebody said it.
 		return {
 			error: session?.flashMessages.get('error') as string | undefined,
 			success: session?.flashMessages.get('success') as string | undefined,
@@ -55,6 +57,9 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 				| undefined,
 			listed: session?.flashMessages.get('listed') as
 				| { id: string; name: string; ingredientId: string | null; isAdded: boolean }
+				| undefined,
+			finished: session?.flashMessages.get('finished') as
+				| { ingredientId: string; name: string; batch: Amount & { expiresOn: string | null; expiryKind?: ExpiryKind } }
 				| undefined,
 			unlisted: session?.flashMessages.get('unlisted') as
 				| (Omit<RemovedShoppingItem, 'createdAt'> & { createdAt: string })

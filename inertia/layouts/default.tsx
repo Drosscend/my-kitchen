@@ -2,6 +2,7 @@ import { Link, useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
 import { BookOpenIcon, CircleUserRoundIcon, type LucideIcon, ShelvingUnitIcon, ShoppingBasketIcon } from 'lucide-react';
 import { type ReactElement, useEffect, useEffectEvent } from 'react';
+import { type Data } from '@generated/data';
 import { client } from '~/client';
 import { FlightsProvider } from '~/components/flights';
 import { HouseholdMenu } from '~/components/household_menu';
@@ -11,6 +12,7 @@ import { PublicLink } from '~/components/public_link';
 import { type SeoMeta } from '~/components/seo';
 import { Button } from '~/components/ui/button';
 import { Toaster, toast } from '~/components/ui/toast';
+import { useQuantityFormat } from '~/lib/quantities';
 import { type Swatch } from '~/lib/swatch';
 import { trackEvent } from '~/lib/track_event';
 import { useTranslate } from '~/lib/translate';
@@ -41,6 +43,8 @@ const SECTIONS: {
 		swatch: 'sage',
 	},
 ];
+
+type FinishedBatch = NonNullable<Data.FlashMessages['finished']>;
 
 function sectionUrl(section: (typeof SECTIONS)[number]['section'], household?: { id: string }) {
 	if (section === 'account') {
@@ -80,6 +84,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 	const t = useTranslate();
 	const { url, flash, props } = usePage<{ seo?: SeoMeta }>();
 	const router = useRouter();
+	const quantities = useQuantityFormat();
 	const { household } = props;
 	const currentSection = SECTIONS.findIndex(({ section }) => isInSection(url, sectionUrl(section, household)));
 	const isOnShoppingList = isInSection(url, sectionUrl('shopping', household));
@@ -92,6 +97,26 @@ export default function Layout({ children }: { children: ReactElement }) {
 		document.documentElement.lang = props.locale;
 	}, [props.locale]);
 
+	function putBack(householdId: string, { ingredientId, batch }: FinishedBatch, listedId?: string) {
+		const options = { preserveScroll: true, preserveState: true };
+
+		router.visit(
+			{ route: 'inventory.batches.store', routeParams: { household: householdId, id: ingredientId } },
+			{
+				...options,
+				data: { ...batch },
+				onSuccess: (page) => {
+					if (listedId && !page.flash.error) {
+						router.delete(
+							{ route: 'shopping.destroy', routeParams: { household: householdId, id: listedId } },
+							options,
+						);
+					}
+				},
+			},
+		);
+	}
+
 	const announce = useEffectEvent(() => {
 		if (flash.error) {
 			toast.error(flash.error);
@@ -101,7 +126,18 @@ export default function Layout({ children }: { children: ReactElement }) {
 			toast.success(flash.success);
 		}
 
-		if (flash.listed && household && !isOnShoppingList) {
+		if (flash.finished && household) {
+			const { finished, listed } = flash;
+			const names = { name: finished.name, amount: quantities.short(finished.batch) };
+
+			toast.success(t(listed ? 'inventory.lot.finished_and_listed' : 'inventory.lot.finished', names), {
+				duration: 6000,
+				action: {
+					label: t('common.undo'),
+					onAction: () => putBack(household.id, finished, listed?.id),
+				},
+			});
+		} else if (flash.listed && household && !isOnShoppingList) {
 			const { id, name, isAdded } = flash.listed;
 			toast.success(t(isAdded ? 'shopping.added_to_list' : 'shopping.already_listed', { name }), {
 				duration: 6000,

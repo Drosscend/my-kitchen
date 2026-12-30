@@ -1,16 +1,12 @@
-import { Form, useRouter } from '@adonisjs/inertia/react';
+import { Form } from '@adonisjs/inertia/react';
 import { useState } from 'react';
 import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
-import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { EditActions, type EditFormProps } from '~/components/edit_actions';
 import { FormField, TextField } from '~/components/form_field';
-import { Button } from '~/components/ui/button';
 import { amountOfChoice, choiceOf, isSameChoice, type AmountChoice } from '~/lib/amount_choice';
 import { type Batch, type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
-import { withItemChanged } from '~/lib/optimistic';
-import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
@@ -36,9 +32,7 @@ export function BatchForm({
 }: EditFormProps & { batch: Batch; catalog: Catalog }) {
 	const household = useHousehold();
 	const settings = useInventorySettings();
-	const router = useRouter();
 	const options = useCatalogOptions(catalog);
-	const format = useQuantityFormat();
 	const t = useTranslate();
 	const routeParams = { household: household.id, id: ingredient.id, batchId: batch.id };
 
@@ -63,20 +57,6 @@ export function BatchForm({
 		const next = { ...draft, ...changes };
 		setDraft(next);
 		onDirtyChange(Object.keys(changesOf(next)).length > 0);
-	}
-
-	function remove() {
-		router.visit(
-			{ route: 'inventory.batches.destroy', routeParams },
-			{
-				...VISIT_OPTIONS,
-				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({
-					...current,
-					batches: current.batches.filter(({ id }) => id !== batch.id),
-				})),
-			},
-		);
-		onCancel();
 	}
 
 	return (
@@ -117,19 +97,6 @@ export function BatchForm({
 						</div>
 					)}
 					<EditActions disabled={processing || Object.keys(changed).length === 0} onCancel={onCancel} />
-					<ConfirmDeleteDialog
-						title={t('inventory.lot.delete_title')}
-						description={t('inventory.lot.delete_description', {
-							amount: format.amount(batch),
-						})}
-						onConfirm={remove}
-						confirmLabel={t('common.remove')}
-						trigger={
-							<Button variant="link" className="self-center text-destructive">
-								{t('inventory.lot.delete')}
-							</Button>
-						}
-					/>
 				</>
 			)}
 		</Form>

@@ -252,7 +252,7 @@ test.group('Ingredient', () => {
 			on: '2026-04-01',
 			kind: 'use_by',
 		});
-		assert.deepEqual(removed.ok && quantities(removed.value), [['b', 1]]);
+		assert.deepEqual(removed.ok && quantities(removed.value.ingredient), [['b', 1]]);
 		assert.deepEqual(missing, { ok: false, error: { type: 'batch_not_found' } });
 	});
 });

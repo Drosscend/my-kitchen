@@ -36,7 +36,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **State** ("Conservation"): how an ingredient is kept: fresh, frozen or dry ("Longue conservation"). Dry means kept long outside the fridge, a can or a bottle of oil as well as pasta.
 
-**Batch** ("Lot", or "Achat" when it is edited): a part of the stock of an ingredient sharing one expiry date, or none. One added by hand to a fresh product needs its date, or the explicit choice of none.
+**Batch** ("Lot", or "Achat" when it is edited): a part of the stock of an ingredient sharing one expiry date, or none. One added by hand to a fresh product needs its date, or the explicit choice of none. "Fini" takes the whole of it out, and can be undone for a moment.
 
 **Container** ("Contenant"): what a batch comes in: a jar, a packet, a box, a bottle or a carton, or none ("vrac" for a loose weight). Its **size** ("Taille") is what one of them holds, when it is known: 840 g in jars of 420 g are two jars. The same product keeps one ingredient, whatever the sizes.
 

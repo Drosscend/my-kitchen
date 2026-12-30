@@ -412,17 +412,19 @@ export class Ingredient extends Entity<IngredientProperties> {
 		);
 	}
 
-	withoutBatch(batchId: string, at: Date): Result<Ingredient, BatchNotFoundError> {
-		if (!this.props.batches.some((batch) => batch.id === batchId)) {
+	withoutBatch(
+		batchId: string,
+		at: Date,
+	): Result<{ ingredient: Ingredient; removed: IngredientBatchProperties }, BatchNotFoundError> {
+		const removed = this.props.batches.find((batch) => batch.id === batchId);
+
+		if (!removed) {
 			return err({ type: 'batch_not_found' });
 		}
 
-		return ok(
-			this.#withBatches(
-				this.props.batches.filter((batch) => batch.id !== batchId),
-				at,
-			),
-		);
+		const left = this.props.batches.filter((batch) => batch !== removed);
+
+		return ok({ ingredient: this.#withBatches(left, at), removed });
 	}
 
 	#countedBatches(): CountedBatch[] {

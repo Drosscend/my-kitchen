@@ -4,9 +4,9 @@
 	"copy": "Copia la mia dispensa",
 	"lot": {
 		"date_kind": "Tipo di data",
-		"delete_title": "Togliere questo acquisto?",
-		"delete_description": "{amount}: sparisce per sempre dalla dispensa.",
-		"delete": "Togli dalla dispensa",
+		"finish": "Finito",
+		"finished": "Finito: {name}, {amount}",
+		"finished_and_listed": "Finito e aggiunto alla spesa: {name}, {amount}",
 		"count": "{count, plural, one {# confezione} other {# confezioni}}"
 	},
 	"low_stock_threshold": "Avvisami quando ne resta meno di",

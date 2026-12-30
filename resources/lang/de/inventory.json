@@ -4,9 +4,9 @@
 	"copy": "Meinen Vorrat kopieren",
 	"lot": {
 		"date_kind": "Art des Datums",
-		"delete_title": "Diesen Einkauf entfernen?",
-		"delete_description": "{amount}: verschwindet endgültig aus dem Vorrat.",
-		"delete": "Aus dem Vorrat entfernen",
+		"finish": "Leer",
+		"finished": "{name}, {amount}: leer",
+		"finished_and_listed": "{name}, {amount}: leer, auf die Einkaufsliste gesetzt",
 		"count": "{count, plural, one {# Packung} other {# Packungen}}"
 	},
 	"low_stock_threshold": "Sag mir Bescheid bei weniger als",

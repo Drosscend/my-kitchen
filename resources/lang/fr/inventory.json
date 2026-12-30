@@ -4,9 +4,9 @@
 	"copy": "Copier mon garde-manger",
 	"lot": {
 		"date_kind": "Type de date",
-		"delete_title": "Retirer cet achat ?",
-		"delete_description": "{amount} disparaît définitivement du garde-manger.",
-		"delete": "Retirer du garde-manger",
+		"finish": "Fini",
+		"finished": "{name}, {amount} : fini",
+		"finished_and_listed": "{name}, {amount} : fini, ajouté aux courses",
 		"count": "{count, plural, one {# lot} other {# lots}}"
 	},
 	"low_stock_threshold": "Me prévenir quand il en reste moins de",

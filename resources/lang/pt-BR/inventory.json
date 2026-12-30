@@ -4,9 +4,9 @@
 	"copy": "Copiar minha despensa",
 	"lot": {
 		"date_kind": "Tipo de data",
-		"delete_title": "Remover esta compra?",
-		"delete_description": "{amount}: sai da despensa definitivamente.",
-		"delete": "Remover da despensa",
+		"finish": "Acabou",
+		"finished": "Acabou: {name}, {amount}",
+		"finished_and_listed": "Acabou e foi para a lista de compras: {name}, {amount}",
 		"count": "{count, plural, one {# lote} other {# lotes}}"
 	},
 	"low_stock_threshold": "Avise quando restar menos de",

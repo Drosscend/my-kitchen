@@ -75,7 +75,7 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 					onEditProduct={() => show({ name: 'product' })}
 					onAddStock={() => show({ name: 'stock' })}
 					onEditBatch={(id) => show({ name: 'batch', id })}
-					onListed={() => onOpenChange(false)}
+					onDone={() => onOpenChange(false)}
 				/>
 			),
 		};

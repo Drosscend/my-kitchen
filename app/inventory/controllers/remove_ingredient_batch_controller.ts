@@ -18,8 +18,17 @@ export default class RemoveIngredientBatchController {
 			throw new OperationRefused(result.error);
 		}
 
-		if (result.value.listed) {
-			const { id, name, ingredientId } = result.value.listed;
+		const { ingredient, listed, removed } = result.value;
+		const { expiry, ...amount } = removed;
+
+		session.flash('finished', {
+			ingredientId: ingredient.id,
+			name: ingredient.name,
+			batch: { ...amount, expiresOn: expiry?.on ?? null, expiryKind: expiry?.kind },
+		});
+
+		if (listed) {
+			const { id, name, ingredientId } = listed;
 			session.flash('listed', { id, name, ingredientId, isAdded: true });
 		}
 

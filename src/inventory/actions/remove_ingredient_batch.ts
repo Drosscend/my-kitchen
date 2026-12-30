@@ -4,16 +4,26 @@ import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
+import { batchAmount } from '#inventory/domain/ingredient';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
+import type { Amount } from '#inventory/domain/amount';
+import type { Expiry } from '#inventory/domain/expiry';
 import type { BatchNotFoundError, IngredientNotFoundError } from '#inventory/domain/ingredient';
 import type { InferInput } from '@vinejs/vine/types';
 
+/**
+ * What `AddIngredientBatch` needs to put it back.
+ */
+interface RemovedBatch extends Amount {
+	expiry: Expiry | null;
+}
+
 type RemoveIngredientBatchResult = Result<
-	StockChange,
+	StockChange & { removed: RemovedBatch },
 	HouseholdNotFoundError | IngredientNotFoundError | BatchNotFoundError
 >;
 
@@ -58,9 +68,11 @@ export class RemoveIngredientBatch {
 				return updated;
 			}
 
-			const change = await this.stock.save(actor, ingredient, updated.value);
+			const { removed } = updated.value;
 
-			return ok(change);
+			const change = await this.stock.save(actor, ingredient, updated.value.ingredient);
+
+			return ok({ ...change, removed: { ...batchAmount(removed, ingredient.unit), expiry: removed.expiry } });
 		});
 	}
 }
