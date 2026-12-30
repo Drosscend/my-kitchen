@@ -55,6 +55,7 @@ test.group('Prices', () => {
 
 		assert.lengthOf(history?.purchases ?? [], 1);
 		assert.equal(history?.cents, 900);
+		assert.equal(history?.purchases[0].price, 1800);
 		assert.isNull(history?.change);
 	});
 

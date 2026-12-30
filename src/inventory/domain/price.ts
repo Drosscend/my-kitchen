@@ -37,9 +37,16 @@ export interface PriceHistory extends UnitPrice {
 	 */
 	shops: { shop: string; boughtOn: string; cents: number; isCheapest: boolean }[];
 	/**
-	 * The last one first.
+	 * The last one first. `price` is what was paid for the whole amount, `cents` what one unit cost.
 	 */
-	purchases: { tripId: string; boughtOn: string; shop: string | null; amount: Amount; cents: number }[];
+	purchases: {
+		tripId: string;
+		boughtOn: string;
+		shop: string | null;
+		amount: Amount;
+		price: number;
+		cents: number;
+	}[];
 }
 
 interface PricedProduct {
@@ -160,6 +167,7 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency) {
 					boughtOn: purchase.boughtOn,
 					shop: purchase.shop,
 					amount: purchase.amount,
+					price: purchase.price,
 					cents: unitCents(purchase),
 				})),
 			}
