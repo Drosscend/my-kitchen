@@ -86,15 +86,20 @@ export default function Shopping({
 								</span>
 							)}
 						</div>
-						<Button
-							variant="outline"
-							size="lg"
-							className="bg-card"
-							render={<Link route="spending.show" routeParams={{ household: household.id }} />}
-						>
-							<ReceiptTextIcon data-icon="inline-start" />
-							{t('spending.my_purchases')}
-						</Button>
+						<div className="flex shrink-0 gap-2">
+							{canScan && items.length > 0 && (
+								<ScanReceipt variant="outline" size="lg" className="bg-card max-lg:hidden" />
+							)}
+							<Button
+								variant="outline"
+								size="lg"
+								className="bg-card"
+								render={<Link route="spending.show" routeParams={{ household: household.id }} />}
+							>
+								<ReceiptTextIcon data-icon="inline-start" />
+								{t('spending.my_purchases')}
+							</Button>
+						</div>
 					</div>
 					<AddItemForm items={items} pantry={pantry} commonProducts={commonProducts} />
 				</div>
