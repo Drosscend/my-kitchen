@@ -11,6 +11,8 @@
 @theme inline {
 	--font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-hand: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
+	/* The curve of `SETTLE` in inertia/lib/motion.ts. */
+	--ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
 	--animate-just-added: just-added 1.6s ease-out;
 	--animate-fridge-nudge: fridge-nudge 2.6s 0.7s ease-in-out both;
 	--color-background: var(--background);
@@ -215,7 +217,7 @@ input[type='number'] {
 		transition-property: display, grid-template-rows, opacity;
 		transition-duration: 260ms;
 		transition-delay: 350ms;
-		transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+		transition-timing-function: var(--ease-settle);
 		transition-behavior: allow-discrete;
 	}
 }

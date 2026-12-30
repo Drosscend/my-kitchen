@@ -26,6 +26,14 @@ paths:
 - The theme lives in `inertia/css/app.css`, light only: no `dark:` class. Use its colours and its utilities, such as `magnet`, `highlight`, `paper-stack`, `ruled` and `page-width`.
 - Tailwind classes live in `className` only, never in a constant or a lookup table: a variant goes through a `data-*` attribute, a colour through `data-swatch`, a grid shared by siblings through a CSS variable on their parent, a recurring block through an `@utility`.
 
+## Animations
+
+- An animation says where a product went or what just changed, never more. The work is already done when it plays, and nobody waits for it.
+- One pace: `SETTLE` of `inertia/lib/motion.ts`, or `duration-300 ease-settle` in CSS. A list that moves row after row takes its delays from `staggerDelay`, so a hundred rows last no longer than eight.
+- What plays on appearing is a CSS animation of `app.css`, under `motion-safe:`. What leaves or follows the finger goes through Motion, with `m` of `motion/react-m` and never `motion`. The page still works when its engine never loads.
+- The same event looks the same everywhere: `useDeparture` sends a product to the shopping list or the basket, `SlammedStamp` marks a state that begins.
+- `MotionProvider` is not on the indexed pages: an `m` with an `initial` state would stay hidden there.
+
 ## Navigation and forms
 
 - Navigate and submit with `Link`, `Form` and `useRouter` of `@adonisjs/inertia/react` and a route name. A URL text comes from `client.urlFor`, never from a string built by hand.
