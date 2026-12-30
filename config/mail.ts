@@ -24,7 +24,7 @@ const mailConfig = defineConfig({
 			secure: false,
 			requireTLS: app.inProduction,
 			tls: { rejectUnauthorized: false },
-			auth: username ? { type: 'login', user: username, pass: env.get('SMTP_PASSWORD') ?? '' } : undefined,
+			auth: username ? { type: 'login', user: username, pass: env.get('SMTP_PASSWORD')?.release() ?? '' } : undefined,
 		}),
 	},
 });

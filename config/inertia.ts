@@ -1,6 +1,10 @@
 import { defineConfig } from '@adonisjs/inertia';
 
 const inertiaConfig = defineConfig({
+	/**
+	 * The login page clears the key: after a sign-out, the back button shows no page of the session.
+	 */
+	encryptHistory: true,
 	ssr: {
 		enabled: true,
 		entrypoint: 'inertia/ssr.tsx',

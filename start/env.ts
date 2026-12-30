@@ -12,7 +12,7 @@ const env = await Env.create(new URL('../', import.meta.url), {
 	SMTP_HOST: Env.schema.string(),
 	SMTP_PORT: Env.schema.number(),
 	SMTP_USERNAME: Env.schema.string.optional(),
-	SMTP_PASSWORD: Env.schema.string.optional(),
+	SMTP_PASSWORD: Env.schema.secret.optional(),
 	MAIL_FROM_ADDRESS: Env.schema.string(),
 	MAIL_FROM_NAME: Env.schema.string(),
 	UMAMI_SCRIPT_URL: Env.schema.string.optional(),

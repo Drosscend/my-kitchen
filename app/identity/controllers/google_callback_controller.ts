@@ -17,15 +17,12 @@ export default class GoogleCallbackController {
 		private readonly linkGoogleAccount: LinkGoogleAccount,
 	) {}
 
-	/**
-	 * Redirects drop the query string: it carries the authorization code.
-	 */
 	async execute(ctx: HttpContext) {
 		const { ally, auth, i18n, response, session } = ctx;
 		const linkingUserId = session.pull('google_link_user_id');
 
 		if (auth.user && auth.user.id !== linkingUserId) {
-			return response.redirect().withQs(false).toRoute('households.section', { section: 'inventory' });
+			return response.redirect().toRoute('households.section', { section: 'inventory' });
 		}
 
 		const startRoute = auth.user ? 'account.show' : 'session.create';
@@ -33,7 +30,7 @@ export default class GoogleCallbackController {
 		if (!isGoogleSignInEnabled) {
 			session.flash('error', i18n.t('refusals.google_unavailable'));
 
-			return response.redirect().withQs(false).toRoute(startRoute);
+			return response.redirect().toRoute(startRoute);
 		}
 
 		const google = ally.use('google');
@@ -41,13 +38,13 @@ export default class GoogleCallbackController {
 		if (google.accessDenied()) {
 			session.flash('error', i18n.t('refusals.google_cancelled'));
 
-			return response.redirect().withQs(false).toRoute(startRoute);
+			return response.redirect().toRoute(startRoute);
 		}
 
 		if (google.stateMisMatch() || google.hasError()) {
 			session.flash('error', i18n.t('refusals.google_failed'));
 
-			return response.redirect().withQs(false).toRoute(startRoute);
+			return response.redirect().toRoute(startRoute);
 		}
 
 		const profile = await google.user();
@@ -64,7 +61,7 @@ export default class GoogleCallbackController {
 			session.flash('error', refusalText(i18n, result.error));
 		}
 
-		return response.redirect().withQs(false).toRoute('account.show');
+		return response.redirect().toRoute('account.show');
 	}
 
 	async #signIn({ auth, i18n, response, session }: HttpContext, profile: GoogleProfile) {
@@ -85,7 +82,7 @@ export default class GoogleCallbackController {
 					: refusalText(i18n, result.error),
 			);
 
-			return response.redirect().withQs(false).toRoute('session.create');
+			return response.redirect().toRoute('session.create');
 		}
 
 		if (result.value.isNewAccount) {
@@ -94,6 +91,6 @@ export default class GoogleCallbackController {
 
 		await auth.use('web').login(result.value.user);
 
-		return response.redirect().withQs(false).toIntendedRoute('households.section', { section: 'inventory' });
+		return response.redirect().toIntendedRoute('households.section', { section: 'inventory' });
 	}
 }

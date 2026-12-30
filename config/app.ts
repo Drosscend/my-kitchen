@@ -24,11 +24,9 @@ export const http = defineConfig({
 	useAsyncLocalStorage: true,
 	redirect: {
 		/**
-		 * When enabled, all redirects automatically carry over the current
-		 * request's query string parameters to the redirect destination.
-		 * Use withQs(false) to opt out for a specific redirect.
+		 * Forwarding it by default would copy secrets, such as an authorization code, into the next address.
 		 */
-		forwardQueryString: true,
+		forwardQueryString: false,
 	},
 	cookie: {
 		domain: '',

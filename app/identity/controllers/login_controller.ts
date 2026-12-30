@@ -10,6 +10,8 @@ export default class LoginController {
 	constructor(private readonly verifyUserCredentials: VerifyUserCredentials) {}
 
 	render({ inertia }: HttpContext) {
+		inertia.clearHistory();
+
 		return inertia.render('auth/login', { canSignInWithGoogle: isGoogleSignInEnabled });
 	}
 
