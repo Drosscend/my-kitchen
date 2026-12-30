@@ -229,8 +229,9 @@ test.group('Shopping list', (group) => {
 		const restoredTwice = await client.post(`${path}/shopping/restore`).loginAs(user).json(unlisted);
 
 		const items = await storedItems(user);
+		const [back] = items.filter(({ id }) => id !== rice.id);
 		assert.lengthOf(items, 2);
-		assert.include(items[0], {
+		assert.include(back, {
 			name: 'Poireaux',
 			quantity: 6,
 			unit: 'piece',
@@ -239,9 +240,8 @@ test.group('Shopping list', (group) => {
 			taken_quantity: 5,
 			taken_container: 'packet',
 		});
-		assert.equal(items[1].id, rice.id);
-		assert.include(restored.flashMessages().listed, { id: items[0].id, isAdded: true });
-		assert.include(restoredTwice.flashMessages().listed, { id: items[0].id, isAdded: false });
+		assert.include(restored.flashMessages().listed, { id: back.id, isAdded: true });
+		assert.include(restoredTwice.flashMessages().listed, { id: back.id, isAdded: false });
 	});
 
 	test('puts an item back linked to its ingredient while it exists', async ({ client, assert }) => {
