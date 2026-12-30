@@ -24,7 +24,7 @@ export function WheelColumn<TValue extends string | number | null>({
 }: WheelColumnProps<TValue>) {
 	const name = useId();
 	const [values] = useState(initialValues);
-	const column = useRef<HTMLFieldSetElement>(null);
+	const column = useRef<HTMLDivElement>(null);
 	const isPlaced = useRef(false);
 	const chosen = values.indexOf(value);
 
@@ -35,7 +35,7 @@ export function WheelColumn<TValue extends string | number | null>({
 	/**
 	 * A dialog that opens lays its content out after it is mounted: until then, the column cannot turn.
 	 */
-	function attach(list: HTMLFieldSetElement) {
+	function attach(list: HTMLDivElement) {
 		column.current = list;
 
 		const layouts = new ResizeObserver(() => {
@@ -64,30 +64,32 @@ export function WheelColumn<TValue extends string | number | null>({
 	}
 
 	return (
-		<fieldset
-			ref={attach}
-			aria-label={label}
-			onScroll={(event) => settle(event.currentTarget)}
-			className="relative h-33 min-w-0 snap-y snap-mandatory [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-lg has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
-		>
-			<div className="h-11" />
-			{values.map((option, index) => (
-				<label
-					key={option}
-					data-chosen={index === chosen ? '' : undefined}
-					className="relative flex h-11 cursor-pointer snap-center items-center justify-center text-base font-medium whitespace-nowrap text-muted-foreground tabular-nums data-chosen:text-[19px] data-chosen:font-bold data-chosen:text-foreground"
-				>
-					<input
-						type="radio"
-						name={name}
-						checked={index === chosen}
-						onChange={() => rollTo(index)}
-						className="absolute inset-0 cursor-pointer opacity-0"
-					/>
-					{labelOf(option)}
-				</label>
-			))}
-			<div className="h-11" />
+		<fieldset aria-label={label} className="min-w-0 rounded-lg has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+			{/* Chrome does not snap a fieldset that scrolls. */}
+			<div
+				ref={attach}
+				onScroll={(event) => settle(event.currentTarget)}
+				className="relative h-33 snap-y snap-mandatory [scrollbar-width:none] overflow-y-auto overscroll-contain"
+			>
+				<div className="h-11" />
+				{values.map((option, index) => (
+					<label
+						key={option}
+						data-chosen={index === chosen ? '' : undefined}
+						className="relative flex h-11 cursor-pointer snap-center items-center justify-center text-base font-medium whitespace-nowrap text-muted-foreground tabular-nums data-chosen:text-[19px] data-chosen:font-bold data-chosen:text-foreground"
+					>
+						<input
+							type="radio"
+							name={name}
+							checked={index === chosen}
+							onChange={() => rollTo(index)}
+							className="absolute inset-0 cursor-pointer opacity-0"
+						/>
+						{labelOf(option)}
+					</label>
+				))}
+				<div className="h-11" />
+			</div>
 		</fieldset>
 	);
 }

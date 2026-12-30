@@ -75,7 +75,7 @@ export function withKind(choice: AmountChoice, kind: Kind, measure: SizeUnit | n
 	}
 
 	if (kind === 'loose') {
-		return { count: 1, kind, size: 500, sizeUnit };
+		return { ...choice, kind, size: 500, sizeUnit };
 	}
 
 	return { ...choice, kind, size: measure && USUAL_SIZES[kind][measure], sizeUnit };

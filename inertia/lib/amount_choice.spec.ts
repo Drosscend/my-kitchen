@@ -39,6 +39,12 @@ test.group('Amount choice', () => {
 		assert.deepEqual(withKind(pieces, 'jar', 'g'), { count: 2, kind: 'jar', size: 420, sizeUnit: 'g' });
 	});
 
+	test('keeps the count when the product becomes loose', ({ assert }) => {
+		const jars = { count: 3, kind: 'jar', size: 420, sizeUnit: 'g' } as const;
+
+		assert.deepEqual(withKind(jars, 'loose', null), { count: 3, kind: 'loose', size: 500, sizeUnit: 'g' });
+	});
+
 	test('reads a typed size in the unit people write', ({ assert }) => {
 		assert.deepEqual(typedSize('1,5 kg', 'mL'), { size: 1500, sizeUnit: 'g' });
 		assert.deepEqual(typedSize('75cL', 'g'), { size: 750, sizeUnit: 'mL' });
