@@ -145,6 +145,53 @@ test.group('Prices', () => {
 			assert.isNull(dealIn(shops, 'Carrefour'));
 		});
 
+	test('tells the usual price, a low one and the extremes of the last three years', ({ assert }) => {
+		const book = priceBook(
+			[
+				purchase('e', 850),
+				purchase('d', 1000, { boughtOn: '2026-09-01' }),
+				purchase('c', 1000, { boughtOn: '2026-06-01' }),
+				purchase('b', 1400, { boughtOn: '2024-06-01' }),
+				purchase('a', 100, { boughtOn: '2023-01-01' }),
+			],
+			'EUR',
+			TODAY,
+		);
+
+		const history = book.historyOf(CHICKEN);
+
+		assert.equal(history?.usualCents, 1000);
+		assert.isTrue(history?.isLow);
+		assert.deepEqual(history?.extremes, {
+			lowest: { boughtOn: '2026-12-30', cents: 850 },
+			highest: { boughtOn: '2024-06-01', cents: 1400 },
+		});
+		assert.lengthOf(history?.curve ?? [], 4);
+		assert.isNull(history?.season);
+	});
+
+	test('finds the season of a {category} across the new year: {isKnown}')
+		.with([
+			{ category: 'fruits', isKnown: true },
+			{ category: 'meat', isKnown: false },
+		] as const)
+		.run(({ assert }, { category, isKnown }) => {
+			const cheapMonths = ['11', '12', '01', '02'];
+
+			const purchases = ['2026', '2025'].flatMap((year) =>
+				['12', '11', '09', '07', '05', '03', '02', '01'].map((month) =>
+					purchase(`${year}-${month}`, cheapMonths.includes(month) ? 200 : 400, {
+						boughtOn: `${year}-${month}-10`,
+						category,
+					}),
+				),
+			);
+
+			const season = priceBook(purchases, 'EUR', TODAY).historyOf(CHICKEN)?.season;
+
+			assert.deepEqual(season?.best, isKnown ? { from: 11, to: 2, isNow: true } : undefined);
+		});
+
 	test('tells what the prices did over a year, each product at its average price', ({ assert }) => {
 		const rice = { ingredientId: null, name: 'Riz' };
 

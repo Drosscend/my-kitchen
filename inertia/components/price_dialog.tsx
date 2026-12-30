@@ -2,8 +2,10 @@ import { useHttp } from '@adonisjs/inertia/react';
 import { type ReactElement, useState } from 'react';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { PriceCurve } from '~/components/price_curve';
+import { PriceSeason } from '~/components/price_season';
 import { ShopMark } from '~/components/shop_mark';
 import { ShopPrices } from '~/components/shop_prices';
+import { Stamp } from '~/components/stamp';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { useDateFormat } from '~/lib/dates';
 import { type PriceHistory, usePriceFormat } from '~/lib/prices';
@@ -19,6 +21,26 @@ function changeKey(change: number) {
 	return change > 0 ? 'prices.more' : 'prices.less';
 }
 
+function PriceStamp({ history }: { history: PriceHistory }) {
+	const t = useTranslate();
+
+	if (history.isLow) {
+		return <Stamp tone="ok">{t('prices.low')}</Stamp>;
+	}
+
+	return history.season && !history.season.best.isNow && <Stamp tone="soon">{t('prices.off_season')}</Stamp>;
+}
+
+function PriceFact({ label, price, detail }: { label: string; price: string; detail: string }) {
+	return (
+		<div>
+			<dt className="text-muted-foreground">{label}</dt>
+			<dd className="text-base font-bold tabular-nums">{price}</dd>
+			<dd className="text-muted-foreground">{detail}</dd>
+		</div>
+	);
+}
+
 function PriceDetails({ history }: { history: PriceHistory }) {
 	const t = useTranslate();
 	const dates = useDateFormat();
@@ -28,11 +50,14 @@ function PriceDetails({ history }: { history: PriceHistory }) {
 	return (
 		<div className="flex flex-col gap-5">
 			<div>
-				<p className="text-muted-foreground">
+				<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
 					<b className="text-4xl leading-none font-extrabold tracking-tight text-foreground font-stretch-80% tabular-nums">
 						{money(history.cents)}
-					</b>{' '}
+					</b>
 					<span className="text-base">/ {unit}</span>
+					<span className="ml-auto">
+						<PriceStamp history={history} />
+					</span>
 				</p>
 				{history.change !== null && (
 					<p className="mt-1 text-base text-muted-foreground">
@@ -40,7 +65,25 @@ function PriceDetails({ history }: { history: PriceHistory }) {
 					</p>
 				)}
 			</div>
-			{history.purchases.length > 1 && <PriceCurve history={history} />}
+			{history.curve.length > 1 && <PriceCurve history={history} />}
+			{history.extremes && (
+				<dl className="grid grid-cols-3 gap-3">
+					{history.usualCents !== null && (
+						<PriceFact label={t('prices.usual')} price={money(history.usualCents)} detail={t('prices.over_a_year')} />
+					)}
+					<PriceFact
+						label={t('prices.lowest')}
+						price={money(history.extremes.lowest.cents)}
+						detail={dates.day(history.extremes.lowest.boughtOn)}
+					/>
+					<PriceFact
+						label={t('prices.highest')}
+						price={money(history.extremes.highest.cents)}
+						detail={dates.day(history.extremes.highest.boughtOn)}
+					/>
+				</dl>
+			)}
+			{history.season && <PriceSeason history={history} season={history.season} />}
 			{history.shops.length > 1 && <ShopPrices prices={history} />}
 			<section>
 				<h3 className="text-base font-bold">{t('prices.all_purchases')}</h3>

@@ -100,6 +100,10 @@ Part of the inventory capability.
 
 **Good price** ("Bon prix"): a product of the pantry that is not on the list and costs at least a tenth less in the chosen shop than in any other.
 
+**Usual price** ("D’habitude"): the middle price of a product over the last twelve months, once three purchases tell it. The last price is a low one ("Prix bas") when it is noticeably under it.
+
+**Best season** ("Meilleure saison"): the months in a row when a fruit or a vegetable costs the least, on average over the years. It takes purchases over two years and in half of the months.
+
 **Year of purchases** ("Année"): what a year cost beside the one before, up to the same day while it is not over, with the part the prices explain: the products bought both years, at their average price.
 
 **Cost of a recipe** ("Coût de la recette"): its ingredients at their last price. Spoons, pinches and products without a price are left out and named.

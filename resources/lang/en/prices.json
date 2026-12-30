@@ -21,5 +21,14 @@
 	"estimate": "about {amount}",
 	"partial_estimate": "about {amount} for {count, plural, one {# item} other {# items}}",
 	"best_estimate": "about {amount} at the best price",
-	"partial_best_estimate": "about {amount} at the best price for {count, plural, one {# item} other {# items}}"
+	"partial_best_estimate": "about {amount} at the best price for {count, plural, one {# item} other {# items}}",
+	"usual": "Usually",
+	"over_a_year": "over 12 months",
+	"lowest": "Lowest",
+	"highest": "Highest",
+	"low": "Low price",
+	"off_season": "Out of season",
+	"best_season": "Best season: {months}",
+	"season_average": "Average price of each month",
+	"on_day": "{day}: {price}"
 }

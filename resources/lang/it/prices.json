@@ -21,5 +21,14 @@
 	"estimate": "circa {amount}",
 	"partial_estimate": "circa {amount} per {count, plural, one {# articolo} other {# articoli}}",
 	"best_estimate": "circa {amount} al miglior prezzo",
-	"partial_best_estimate": "circa {amount} al miglior prezzo per {count, plural, one {# articolo} other {# articoli}}"
+	"partial_best_estimate": "circa {amount} al miglior prezzo per {count, plural, one {# articolo} other {# articoli}}",
+	"usual": "Di solito",
+	"over_a_year": "su 12 mesi",
+	"lowest": "Il più basso",
+	"highest": "Il più alto",
+	"low": "Prezzo basso",
+	"off_season": "Fuori stagione",
+	"best_season": "Stagione migliore: {months}",
+	"season_average": "Prezzo medio di ogni mese",
+	"on_day": "{day}: {price}"
 }

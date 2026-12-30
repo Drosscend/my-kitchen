@@ -21,5 +21,14 @@
 	"estimate": "environ {amount}",
 	"partial_estimate": "environ {amount} pour {count, plural, one {# article} other {# articles}}",
 	"best_estimate": "environ {amount} au meilleur prix",
-	"partial_best_estimate": "environ {amount} au meilleur prix pour {count, plural, one {# article} other {# articles}}"
+	"partial_best_estimate": "environ {amount} au meilleur prix pour {count, plural, one {# article} other {# articles}}",
+	"usual": "D’habitude",
+	"over_a_year": "sur 12 mois",
+	"lowest": "Au plus bas",
+	"highest": "Au plus haut",
+	"low": "Prix bas",
+	"off_season": "Hors saison",
+	"best_season": "Meilleure saison : {months}",
+	"season_average": "Prix moyen de chaque mois",
+	"on_day": "{day} : {price}"
 }

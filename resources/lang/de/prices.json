@@ -21,5 +21,14 @@
 	"estimate": "etwa {amount}",
 	"partial_estimate": "etwa {amount} für {count, plural, one {# Artikel} other {# Artikel}}",
 	"best_estimate": "etwa {amount} zum besten Preis",
-	"partial_best_estimate": "etwa {amount} zum besten Preis für {count, plural, one {# Artikel} other {# Artikel}}"
+	"partial_best_estimate": "etwa {amount} zum besten Preis für {count, plural, one {# Artikel} other {# Artikel}}",
+	"usual": "Üblich",
+	"over_a_year": "über 12 Monate",
+	"lowest": "Am niedrigsten",
+	"highest": "Am höchsten",
+	"low": "Niedriger Preis",
+	"off_season": "Außer Saison",
+	"best_season": "Beste Saison: {months}",
+	"season_average": "Durchschnittspreis je Monat",
+	"on_day": "{day}: {price}"
 }

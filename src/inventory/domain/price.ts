@@ -29,15 +29,48 @@ export interface UnitPrice {
 	container: Container | null;
 }
 
-export interface PriceHistory extends UnitPrice {
+export interface PricedDay {
+	boughtOn: string;
+	cents: number;
+}
+
+/**
+ * The average price of each month, whatever the year, from January. Null for a month without a purchase.
+ */
+export interface PriceSeason {
+	months: (number | null)[];
 	/**
-	 * Since the purchase before, whatever the shop; null for the first one.
+	 * The cheapest months in a row, from 1 to 12.
 	 */
-	change: number | null;
+	best: { from: number; to: number; isNow: boolean };
+}
+
+export interface PriceComparison extends UnitPrice {
 	/**
 	 * The last price of each shop over a year, the cheapest first.
 	 */
 	shops: { shop: string; boughtOn: string; cents: number; isCheapest: boolean }[];
+}
+
+export interface PriceHistory extends PriceComparison {
+	/**
+	 * The middle price of the last twelve months, null while too few purchases tell it.
+	 */
+	usualCents: number | null;
+	/**
+	 * The last price is noticeably under the usual one.
+	 */
+	isLow: boolean;
+	/**
+	 * Over the last three years, as the curve. Null while the price never moved.
+	 */
+	extremes: { lowest: PricedDay; highest: PricedDay } | null;
+	curve: PricedDay[];
+	season: PriceSeason | null;
+	/**
+	 * Since the purchase before, whatever the shop; null for the first one.
+	 */
+	change: number | null;
 	/**
 	 * The last one first. `price` is what was paid for the whole amount, `cents` what one unit cost.
 	 */
@@ -101,6 +134,14 @@ const COMPARED_MONTHS = 12;
 
 const RECENT_MONTHS = 3;
 
+const CURVE_MONTHS = 36;
+
+const USUAL_PRICE_PURCHASES = 3;
+
+const SEASON_MONTHS = 6;
+
+const SEASONAL_CATEGORIES: IngredientCategory[] = ['fruits', 'vegetables'];
+
 function monthsBefore(day: string, months: number) {
 	return DateTime.fromISO(day, { zone: 'utc' }).minus({ months }).toFormat('yyyy-MM-dd');
 }
@@ -109,7 +150,7 @@ export function isOldPrice(boughtOn: string, today: string) {
 	return boughtOn < monthsBefore(today, RECENT_MONTHS);
 }
 
-function pricesByShop(purchases: PricedPurchase[]): PriceHistory['shops'] {
+function pricesByShop(purchases: PricedPurchase[]): PriceComparison['shops'] {
 	const known = purchases.flatMap((purchase) =>
 		purchase.shop === null ? [] : [{ shop: purchase.shop, boughtOn: purchase.boughtOn, cents: unitCents(purchase) }],
 	);
@@ -138,7 +179,7 @@ function percentAbove(cents: number, base: number) {
 /**
  * Where a product stands in a shop: at its best price, cheaper elsewhere, or with nothing to compare.
  */
-export function shopStanding(shops: PriceHistory['shops'], shop: string) {
+export function shopStanding(shops: PriceComparison['shops'], shop: string) {
 	const [best, ...others] = shops;
 
 	if (others.length === 0) {
@@ -151,7 +192,7 @@ export function shopStanding(shops: PriceHistory['shops'], shop: string) {
 /**
  * Null unless the shop is cheaper than every other one by enough to notice.
  */
-export function dealIn(shops: PriceHistory['shops'], shop: string) {
+export function dealIn(shops: PriceComparison['shops'], shop: string) {
 	const [best, next] = shops;
 
 	if (!next || best.shop !== shop) {
@@ -161,6 +202,73 @@ export function dealIn(shops: PriceHistory['shops'], shop: string) {
 	const percent = percentAbove(next.cents, best.cents);
 
 	return percent >= NOTICED_PERCENT ? { best, next, percent } : null;
+}
+
+function medianOf(values: number[]) {
+	const sorted = values.toSorted((a, b) => a - b);
+	const middle = Math.floor(sorted.length / 2);
+
+	return sorted.length % 2 === 1 ? sorted[middle] : Math.round((sorted[middle - 1] + sorted[middle]) / 2);
+}
+
+function usualPrice(year: PricedDay[]) {
+	return year.length < USUAL_PRICE_PURCHASES ? null : medianOf(year.map(({ cents }) => cents));
+}
+
+function extremesOf(curve: PricedDay[]): PriceHistory['extremes'] {
+	const [lowest, ...others] = curve.toSorted((a, b) => a.cents - b.cents);
+	const highest = others.at(-1);
+
+	return highest && highest.cents > lowest.cents ? { lowest, highest } : null;
+}
+
+/**
+ * Only fruits and vegetables have seasons, once two years and half of the months tell them.
+ */
+function seasonOf(purchases: PricedPurchase[], today: string): PriceSeason | null {
+	const years = new Set(purchases.map(({ boughtOn }) => boughtOn.slice(0, 4)));
+
+	const months = Array.from({ length: 12 }, (_, index) => {
+		const bought = purchases.filter(({ boughtOn }) => Number(boughtOn.slice(5, 7)) === index + 1);
+
+		return averageOf(bought)?.cents ?? null;
+	});
+
+	const known = months.filter((cents) => cents !== null);
+
+	if (
+		!purchases.every(({ category }) => SEASONAL_CATEGORIES.includes(category)) ||
+		years.size < 2 ||
+		known.length < SEASON_MONTHS
+	) {
+		return null;
+	}
+
+	const average = known.reduce((sum, cents) => sum + cents, 0) / known.length;
+	const isCheap = months.map((cents) => cents !== null && percentAbove(average, cents) >= NOTICED_PERCENT);
+
+	const runs = isCheap.flatMap((_, start) => {
+		const length = isCheap.findIndex((_month, offset) => !isCheap[(start + offset) % 12]);
+
+		return length > 0 ? [{ start, length }] : [];
+	});
+
+	const [longest] = runs.toSorted((a, b) => b.length - a.length);
+
+	if (!longest) {
+		return null;
+	}
+
+	const currentMonth = Number(today.slice(5, 7)) - 1;
+
+	return {
+		months,
+		best: {
+			from: longest.start + 1,
+			to: ((longest.start + longest.length - 1) % 12) + 1,
+			isNow: (currentMonth - longest.start + 12) % 12 < longest.length,
+		},
+	};
 }
 
 export interface PriceRise {
@@ -216,6 +324,7 @@ function averageOf(purchases: PricedPurchase[]) {
  */
 export function priceBook(purchases: PricedPurchase[], currency: Currency, today: string) {
 	const comparedSince = monthsBefore(today, COMPARED_MONTHS);
+	const curveSince = monthsBefore(today, CURVE_MONTHS);
 
 	const recentByShop = Map.groupBy(
 		purchases.filter(({ shop, boughtOn }) => shop !== null && boughtOn >= comparedSince),
@@ -247,22 +356,40 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency, today
 		return last ? { cents: unitCents(last), currency, unit: last.amount.unit, container: last.amount.container } : null;
 	}
 
-	function historyOf(product: PricedProduct): PriceHistory | null {
-		const found = purchasesOf(product);
+	function comparisonOf(product: PricedProduct): PriceComparison | null {
 		const price = priceOf(product);
 
 		return (
 			price && {
 				...price,
-				change: found.length > 1 ? unitCents(found[0]) - unitCents(found[1]) : null,
 				shops: pricesByShop(
-					found
+					purchasesOf(product)
 						.filter(({ boughtOn }) => boughtOn >= comparedSince)
 						.map((purchase) => ({
 							...purchase,
 							shop: recentByShop.get(shopKey(purchase.shop))?.[0].shop ?? null,
 						})),
 				),
+			}
+		);
+	}
+
+	function historyOf(product: PricedProduct): PriceHistory | null {
+		const found = purchasesOf(product);
+		const comparison = comparisonOf(product);
+		const days = found.map((purchase) => ({ boughtOn: purchase.boughtOn, cents: unitCents(purchase) }));
+		const usualCents = usualPrice(days.filter(({ boughtOn }) => boughtOn >= comparedSince));
+		const curve = days.filter(({ boughtOn }) => boughtOn >= curveSince).toReversed();
+
+		return (
+			comparison && {
+				...comparison,
+				usualCents,
+				isLow: usualCents !== null && percentAbove(usualCents, comparison.cents) >= NOTICED_PERCENT,
+				extremes: extremesOf(curve),
+				curve,
+				season: seasonOf(found, today),
+				change: found.length > 1 ? unitCents(found[0]) - unitCents(found[1]) : null,
 				purchases: found.map((purchase) => ({
 					tripId: purchase.tripId,
 					boughtOn: purchase.boughtOn,
@@ -398,7 +525,7 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency, today
 	 */
 	const shops = [...recentByShop.values()].flatMap(([{ shop }]) => shop ?? []);
 
-	return { currency, shops, priceOf, historyOf, costOf, riseOf, yearOf };
+	return { currency, shops, priceOf, comparisonOf, historyOf, costOf, riseOf, yearOf };
 }
 
 export type PriceBook = ReturnType<typeof priceBook>;

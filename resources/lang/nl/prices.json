@@ -21,5 +21,14 @@
 	"estimate": "ongeveer {amount}",
 	"partial_estimate": "ongeveer {amount} voor {count, plural, one {# artikel} other {# artikelen}}",
 	"best_estimate": "ongeveer {amount} voor de beste prijs",
-	"partial_best_estimate": "ongeveer {amount} voor de beste prijs voor {count, plural, one {# artikel} other {# artikelen}}"
+	"partial_best_estimate": "ongeveer {amount} voor de beste prijs voor {count, plural, one {# artikel} other {# artikelen}}",
+	"usual": "Gewoonlijk",
+	"over_a_year": "over 12 maanden",
+	"lowest": "Laagst",
+	"highest": "Hoogst",
+	"low": "Lage prijs",
+	"off_season": "Buiten het seizoen",
+	"best_season": "Beste seizoen: {months}",
+	"season_average": "Gemiddelde prijs per maand",
+	"on_day": "{day}: {price}"
 }

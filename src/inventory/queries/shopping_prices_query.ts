@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { today } from '#core/dates';
-import { dealIn, isOldPrice, shopStanding, type PriceHistory, type UnitPrice } from '#inventory/domain/price';
+import { dealIn, isOldPrice, shopStanding, type PriceComparison, type UnitPrice } from '#inventory/domain/price';
 import { InventoryQuery, type IngredientView } from '#inventory/queries/inventory_query';
 import { PriceBookQuery } from '#inventory/queries/price_book_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
@@ -14,11 +14,11 @@ interface Deal
 	extends
 		UnitPrice,
 		Pick<IngredientView, 'name' | 'category' | 'state' | 'isLowStock'>,
-		Pick<PriceHistory['shops'][number], 'boughtOn'> {
+		Pick<PriceComparison['shops'][number], 'boughtOn'> {
 	ingredientId: string;
 	stock: Pick<IngredientView, 'quantity' | 'unit' | 'container'>;
 	isOld: boolean;
-	next: Pick<PriceHistory['shops'][number], 'shop' | 'cents'>;
+	next: Pick<PriceComparison['shops'][number], 'shop' | 'cents'>;
 }
 
 export interface ShoppingPricesView {
@@ -28,7 +28,7 @@ export interface ShoppingPricesView {
 	estimate:
 		| (Pick<UnitPrice, 'cents' | 'currency'> & { pricedCount: number; isPartial: boolean; isCompared: boolean })
 		| null;
-	items: (Pick<UnitPrice, 'currency' | 'unit' | 'container'> & { itemId: string; shops: PriceHistory['shops'] })[];
+	items: (Pick<UnitPrice, 'currency' | 'unit' | 'container'> & { itemId: string; shops: PriceComparison['shops'] })[];
 	/**
 	 * The list as seen from each shop, the last one visited first. Empty while the household only knows one.
 	 */
@@ -69,27 +69,27 @@ export class ShoppingPricesQuery {
 
 		const priced = items.flatMap((item) => {
 			const product = { id: item.ingredientId, name: item.name };
-			const history = book.historyOf(product);
+			const comparison = book.comparisonOf(product);
 
-			return history
-				? [{ item, history, cost: item.taken ? null : book.costOf(product, item.wanted ?? item.usualAmount) }]
+			return comparison
+				? [{ item, comparison, cost: item.taken ? null : book.costOf(product, item.wanted ?? item.usualAmount) }]
 				: [];
 		});
 
 		const unlisted = (pantry ?? [])
 			.filter(({ id }) => !listedIds.has(id))
 			.flatMap((ingredient) => {
-				const history = book.historyOf(ingredient);
+				const comparison = book.comparisonOf(ingredient);
 
-				return history ? [{ ingredient, history }] : [];
+				return comparison ? [{ ingredient, comparison }] : [];
 			});
 
-		const costs = priced.flatMap(({ history, cost }) => {
-			const isCompared = history.shops.length > 1;
+		const costs = priced.flatMap(({ comparison, cost }) => {
+			const isCompared = comparison.shops.length > 1;
 
 			return cost === null
 				? []
-				: [{ isCompared, cents: isCompared ? costAt(history.shops[0].cents, cost, history) : cost }];
+				: [{ isCompared, cents: isCompared ? costAt(comparison.shops[0].cents, cost, comparison) : cost }];
 		});
 
 		const currentDay = today(actor.timeZone);
@@ -106,42 +106,42 @@ export class ShoppingPricesQuery {
 						}
 					: null,
 			items: priced
-				.filter(({ history }) => history.shops.length > 0)
-				.map(({ item, history }) => ({
+				.filter(({ comparison }) => comparison.shops.length > 0)
+				.map(({ item, comparison }) => ({
 					itemId: item.id,
-					currency: history.currency,
-					unit: history.unit,
-					container: history.container,
-					shops: history.shops,
+					currency: comparison.currency,
+					unit: comparison.unit,
+					container: comparison.container,
+					shops: comparison.shops,
 				})),
 			shops: shops.map((shop) => {
-				const elsewhere = priced.filter(({ history }) => shopStanding(history.shops, shop) === 'elsewhere');
+				const elsewhere = priced.filter(({ comparison }) => shopStanding(comparison.shops, shop) === 'elsewhere');
 
-				const gain = elsewhere.reduce((sum, { history, cost }) => {
-					const here = history.shops.find((candidate) => candidate.shop === shop);
+				const gain = elsewhere.reduce((sum, { comparison, cost }) => {
+					const here = comparison.shops.find((candidate) => candidate.shop === shop);
 
-					return here && cost !== null ? sum + costAt(here.cents - history.shops[0].cents, cost, history) : sum;
+					return here && cost !== null ? sum + costAt(here.cents - comparison.shops[0].cents, cost, comparison) : sum;
 				}, 0);
 
 				return {
 					shop,
 					bestItemIds: priced
-						.filter(({ history }) => shopStanding(history.shops, shop) === 'best')
+						.filter(({ comparison }) => shopStanding(comparison.shops, shop) === 'best')
 						.map(({ item }) => item.id),
 					elsewhereItemIds: elsewhere.map(({ item }) => item.id),
 					gain: Math.round(gain),
 					deals: unlisted
-						.flatMap(({ ingredient, history }) => {
-							const deal = dealIn(history.shops, shop);
+						.flatMap(({ ingredient, comparison }) => {
+							const deal = dealIn(comparison.shops, shop);
 
-							return deal ? [{ ingredient, history, deal }] : [];
+							return deal ? [{ ingredient, comparison, deal }] : [];
 						})
 						.toSorted(
 							(a, b) =>
 								Number(isRunningOut(b.ingredient)) - Number(isRunningOut(a.ingredient)) ||
 								b.deal.percent - a.deal.percent,
 						)
-						.map(({ ingredient, history, deal }) => ({
+						.map(({ ingredient, comparison, deal }) => ({
 							ingredientId: ingredient.id,
 							name: ingredient.name,
 							category: ingredient.category,
@@ -149,9 +149,9 @@ export class ShoppingPricesQuery {
 							isLowStock: ingredient.isLowStock,
 							stock: { quantity: ingredient.quantity, unit: ingredient.unit, container: ingredient.container },
 							cents: deal.best.cents,
-							currency: history.currency,
-							unit: history.unit,
-							container: history.container,
+							currency: comparison.currency,
+							unit: comparison.unit,
+							container: comparison.container,
 							boughtOn: deal.best.boughtOn,
 							isOld: isOldPrice(deal.best.boughtOn, currentDay),
 							next: { shop: deal.next.shop, cents: deal.next.cents },
