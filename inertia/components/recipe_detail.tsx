@@ -4,15 +4,18 @@ import { CookingPotIcon, RefrigeratorIcon } from 'lucide-react';
 import { useState } from 'react';
 import { formatAmount } from '#core/text';
 import { CopyButton } from '~/components/copy_button';
+import { useDeparture } from '~/components/flights';
 import { LinkRecipeDialog } from '~/components/link_recipe_dialog';
 import { NotesRenderer } from '~/components/notes_renderer';
 import { PlanRecipeButton } from '~/components/plan_recipe_button';
 import { RecipeCostDialog } from '~/components/recipe_cost_dialog';
 import { RecipeStepDisplay } from '~/components/recipe_step';
+import { ShoppingSlip } from '~/components/shopping_slip';
 import { Stamp } from '~/components/stamp';
 import { TakeOutDialog } from '~/components/take_out_dialog';
 import { Button } from '~/components/ui/button';
 import { type Catalog } from '~/lib/catalog';
+import { staggerDelay } from '~/lib/motion';
 import { type RecipeCost } from '~/lib/prices';
 import { formatRecipeText, ingredientsByRef } from '~/lib/recipe_format';
 import { type Recipe } from '~/lib/recipe_types';
@@ -30,6 +33,32 @@ function stampOf(isInStock: boolean, isListed: boolean) {
 	return isListed
 		? ({ tone: 'soon', label: 'recipes.to_buy' } as const)
 		: ({ tone: 'expired', label: 'recipes.missing' } as const);
+}
+
+interface RecipeIngredientProps {
+	ingredient: RecipePantryIngredient;
+	departureDelay: number;
+}
+
+function RecipeIngredient({ ingredient, departureDelay }: RecipeIngredientProps) {
+	const { name, amount, unit, isInStock, isListed } = ingredient;
+	const t = useTranslate();
+	const { locale } = usePage().props;
+	const row = useDeparture(isListed, { to: 'shopping', content: <ShoppingSlip name={name} />, delay: departureDelay });
+
+	return (
+		<li ref={row} className="flex items-center gap-3 py-2.5">
+			<span className="min-w-0 flex-1">{name}</span>
+			{isInStock !== null && (
+				<Stamp tone={stampOf(isInStock, isListed).tone}>{t(stampOf(isInStock, isListed).label)}</Stamp>
+			)}
+			{amount !== null && (
+				<span className="shrink-0 text-muted-foreground tabular-nums">
+					{formatAmount(amount, locale)} {unit}
+				</span>
+			)}
+		</li>
+	);
 }
 
 interface RecipeDetailProps {
@@ -50,6 +79,7 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 	const [isTakingOut, setTakingOut] = useState(false);
 	const push = usePushSubscription();
 	const ingredients = ingredientsByRef(recipe.ingredients);
+	const listed = pantryIngredients.filter(({ isListed }) => isListed);
 
 	function toggleStep(ref: string) {
 		setCompleted((current) => (current.includes(ref) ? current.filter((item) => item !== ref) : [...current, ref]));
@@ -102,18 +132,12 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 						{recipe.ingredients.length > 0 && (
 							<>
 								<ul className="divide-y divide-ruling">
-									{pantryIngredients.map(({ ref, name, amount, unit, isInStock, isListed }) => (
-										<li key={ref} className="flex items-center gap-3 py-2.5">
-											<span className="min-w-0 flex-1">{name}</span>
-											{isInStock !== null && (
-												<Stamp tone={stampOf(isInStock, isListed).tone}>{t(stampOf(isInStock, isListed).label)}</Stamp>
-											)}
-											{amount !== null && (
-												<span className="shrink-0 text-muted-foreground tabular-nums">
-													{formatAmount(amount, locale)} {unit}
-												</span>
-											)}
-										</li>
+									{pantryIngredients.map((ingredient) => (
+										<RecipeIngredient
+											key={ingredient.ref}
+											ingredient={ingredient}
+											departureDelay={staggerDelay(listed.indexOf(ingredient), listed.length)}
+										/>
 									))}
 								</ul>
 								<PlanRecipeButton recipeId={recipe.id} isPlanned={isPlanned} />
