@@ -13,6 +13,7 @@ import {
 } from '#app/mcp/tools/inventory_tools';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items';
+import { SaveTripPayment } from '#inventory/actions/save_trip_payment';
 import { StorePurchases } from '#inventory/actions/store_purchases';
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
 import {
@@ -21,7 +22,10 @@ import {
 	INGREDIENT_STATE_VALUES,
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
+import { CURRENCY_VALUES } from '#inventory/domain/spending';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
+import { ShoppingTripsQuery } from '#inventory/queries/shopping_trips_query';
+import { SpendingSettingsQuery } from '#inventory/queries/spending_settings_query';
 import type { ShoppingItem } from '#inventory/domain/shopping_item';
 import type { ShoppingItemView } from '#inventory/queries/shopping_list_query';
 
@@ -61,12 +65,24 @@ function toItemOutput(item: ShoppingItem | ShoppingItemView) {
 }
 
 export async function registerShoppingTools(toolbox: McpToolbox) {
-	const [shoppingList, addShoppingItems, updateShoppingItem, removeShoppingItems, storePurchases] = await Promise.all([
+	const [
+		shoppingList,
+		addShoppingItems,
+		updateShoppingItem,
+		removeShoppingItems,
+		storePurchases,
+		shoppingTrips,
+		spendingSettings,
+		saveTripPayment,
+	] = await Promise.all([
 		app.container.make(ShoppingListQuery),
 		app.container.make(AddShoppingItems),
 		app.container.make(UpdateShoppingItem),
 		app.container.make(RemoveShoppingItems),
 		app.container.make(StorePurchases),
+		app.container.make(ShoppingTripsQuery),
+		app.container.make(SpendingSettingsQuery),
+		app.container.make(SaveTripPayment),
 	]);
 
 	const actor = toolbox.ctx.tokenOwner;
@@ -194,7 +210,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.store_purchases'),
 			description:
-				'Stores the items bought in the pantry and takes them off the list, at once. amount is what was bought: without it, the item counts what is in the basket, or else what was wanted, and is refused if neither is known. A fresh product without expiresOn is stored without a date: ask for the dates the user can read.',
+				'Stores the items bought in the pantry and takes them off the list, at once. amount is what was bought: without it, the item counts what is in the basket, or else what was wanted, and is refused if neither is known. A fresh product without expiresOn is stored without a date: ask for the dates the user can read. The trip stays in the purchases of the household.',
 			inputSchema: operationInput(vine.create(StorePurchases.validator.schema.omit(['discarded'])), {
 				'purchases': { minItems: 1 },
 				'purchases.id': { description: 'The id of the item in the shopping list' },
@@ -206,14 +222,84 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 				'purchases.expiresOn': expiresOnHint,
 				'purchases.expiryKind': expiryKindHint,
 			}),
-			outputSchema: toolSchema(vine.create({ ingredients: vine.array(ingredientOutput) })),
+			outputSchema: toolSchema(
+				vine.create({
+					ingredients: vine.array(ingredientOutput),
+					tripId: vine
+						.string()
+						.nullable()
+						.meta({ description: 'The shopping trip remembered, for record_trip_payment' }),
+				}),
+			),
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
 		},
 		toolbox.guard(async ({ household, purchases }) =>
 			toolbox.inHousehold(household, async (householdId) => {
 				const result = await storePurchases.execute(actor, { purchases, householdId: householdId.toString() });
 
-				return result.ok ? toolbox.result({ ingredients: result.value.map(toOutput) }) : toolbox.refusal(result.error);
+				return result.ok
+					? toolbox.result({ ingredients: result.value.ingredients.map(toOutput), tripId: result.value.tripId })
+					: toolbox.refusal(result.error);
+			}),
+		),
+	);
+
+	toolbox.server.registerTool(
+		'list_shopping_trips',
+		{
+			title: toolbox.i18n.t('tools.list_shopping_trips'),
+			description:
+				'Lists the shopping trips put away by the household, the last one first: the day, the shop and what it cost when a member said so. Amounts are in cents: 2995 is 29.95.',
+			inputSchema: operationInput(vine.create({ householdId: vine.string() })),
+			outputSchema: toolSchema(
+				vine.create({
+					currency: vine.enum(CURRENCY_VALUES),
+					trips: vine.array(
+						vine.object({
+							id: vine.string(),
+							boughtOn: vine.string(),
+							shop: vine.string().nullable(),
+							itemCount: vine.number(),
+							total: vine.number().nullable(),
+							nonFoodTotal: vine.number().nullable(),
+						}),
+					),
+				}),
+			),
+			annotations: { readOnlyHint: true, openWorldHint: false },
+		},
+		toolbox.guard(async ({ household }) =>
+			toolbox.inHousehold(household, async (householdId) => {
+				const trips = await shoppingTrips.execute(actor, householdId);
+				const settings = await spendingSettings.execute(actor, householdId);
+
+				return trips && settings
+					? toolbox.result({ currency: settings.currency, trips })
+					: toolbox.refusal({ type: 'household_not_found' });
+			}),
+		),
+	);
+
+	toolbox.server.registerTool(
+		'record_trip_payment',
+		{
+			title: toolbox.i18n.t('tools.record_trip_payment'),
+			description:
+				'Says where a shopping trip was made and what it cost, only as the user tells it. It replaces what was said before: null is unknown.',
+			inputSchema: operationInput(SaveTripPayment.validator, {
+				id: { description: 'The id of the trip, from store_purchases or list_shopping_trips' },
+				shop: { description: 'The name of the shop' },
+				total: { description: 'What was paid, in cents: 2995 is 29.95' },
+				nonFoodTotal: { description: 'The part of the total that is not food, in cents' },
+			}),
+			outputSchema: toolSchema(vine.create({ recorded: vine.boolean({ strict: true }) })),
+			annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+		},
+		toolbox.guard(async ({ household, ...input }) =>
+			toolbox.inHousehold(household, async (householdId) => {
+				const result = await saveTripPayment.execute(actor, { ...input, householdId: householdId.toString() });
+
+				return result.ok ? toolbox.result({ recorded: true }) : toolbox.refusal(result.error);
 			}),
 		),
 	);

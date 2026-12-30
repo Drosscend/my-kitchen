@@ -7,3 +7,7 @@ export type PantryProduct = Data.Inventory.PantryProduct;
 export type RecipePantryIngredient = Data.Recipes.RecipePantry;
 
 export type PlannedRecipe = Data.Recipes.PlannedRecipe;
+
+export type SpendingSettings = Data.Inventory.SpendingSettings;
+
+export type ShoppingTripSummary = Data.Inventory.ShoppingTripSummary;

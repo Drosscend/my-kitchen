@@ -1,0 +1,41 @@
+import { Link } from '@adonisjs/inertia/react';
+import { ChevronRightIcon } from 'lucide-react';
+import { ShopMark } from '~/components/shop_mark';
+import { useDateFormat } from '~/lib/dates';
+import { useMoneyFormat } from '~/lib/money';
+import { type ShoppingTripSummary, type SpendingSettings } from '~/lib/shopping_types';
+import { useTranslate } from '~/lib/translate';
+import { useHousehold } from '~/lib/use_household';
+
+export function TripList({ trips, settings }: { trips: ShoppingTripSummary[]; settings: SpendingSettings }) {
+	const t = useTranslate();
+	const household = useHousehold();
+	const dates = useDateFormat();
+	const { money } = useMoneyFormat(settings.currency);
+
+	return (
+		<ul className="divide-y divide-dashed">
+			{trips.map((trip) => (
+				<li key={trip.id}>
+					<Link
+						route="purchases.show"
+						routeParams={{ household: household.id, id: trip.id }}
+						className="flex min-h-15.5 items-center gap-3 rounded-md py-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+					>
+						<ShopMark shop={trip.shop} />
+						<span className="min-w-0 flex-1">
+							<span className="block truncate text-base font-semibold">{trip.shop ?? t('spending.some_shop')}</span>
+							<span className="block truncate text-muted-foreground">
+								{dates.weekday(trip.boughtOn)} · {t('spending.item_count', { count: trip.itemCount })}
+							</span>
+						</span>
+						{settings.isTracked && trip.total !== null && (
+							<span className="shrink-0 text-base font-bold tabular-nums">{money(trip.total)}</span>
+						)}
+						<ChevronRightIcon aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
+					</Link>
+				</li>
+			))}
+		</ul>
+	);
+}

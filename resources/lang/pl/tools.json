@@ -18,5 +18,7 @@
 	"store_purchases": "Rozpakuj zakupy",
 	"list_households": "Pokaż domy",
 	"link_recipe_ingredients": "Połącz przepis ze spiżarnią",
-	"plan_recipe": "Zaplanuj przepis"
+	"plan_recipe": "Zaplanuj przepis",
+	"list_shopping_trips": "Pokaż wizyty w sklepie",
+	"record_trip_payment": "Zapisz koszt zakupów"
 }

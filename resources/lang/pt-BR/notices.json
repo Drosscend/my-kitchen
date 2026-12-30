@@ -26,5 +26,7 @@
 	"password_changed": "Senha alterada",
 	"password_set": "Senha definida",
 	"email_change_sent": "Enviamos um link de confirmação para {email}, o e-mail muda assim que for confirmado",
-	"recipe_taken_out": "Despensa em dia"
+	"recipe_taken_out": "Despensa em dia",
+	"trip_removed": "Compra excluída",
+	"spending_off": "Preços desativados. Você pode reativá-los na página da casa."
 }

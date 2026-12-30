@@ -46,7 +46,7 @@
 		"deletion_title": "Deleting the account",
 		"deletion": "When you delete your account, you can say why. Your answer is sent by email to the publisher with the age of the account, without your name or address, and the reason you chose is counted in the audience measurement. It is only used to improve the application.",
 		"content_title": "Inventory, shopping and recipes",
-		"content": "Ingredients, their packs and expiry dates, the shopping list and the recipes belong to your household. Only its members and the assistants they allow have access to them, apart from what you share yourself in cooking mode.",
+		"content": "Ingredients, their packs and expiry dates, the shopping list, your purchases with their shop and price, and the recipes belong to your household. Only its members and the assistants they allow have access to them, apart from what you share yourself in cooking mode.",
 		"cooking_title": "Shared cooking mode",
 		"cooking": "Starting a cooking session creates a copy of the recipe, which anyone who knows its six-digit code can read without an account. It stops being accessible six hours after its last change, or after the end of the last timer if that comes later, and is then deleted.",
 		"google_title": "Signing in with Google",
@@ -76,7 +76,7 @@
 	"retention": {
 		"title": "How long data is kept",
 		"account": "Account: as long as you do not delete it from the account page, which erases it immediately and for good.",
-		"content": "Inventory, shopping list and recipes: as long as their household exists. A household you are the only member of is deleted with your account. A shared household stays with its other members, with everything in it.",
+		"content": "Inventory, shopping list, purchases and recipes: as long as their household exists. A household you are the only member of is deleted with your account. A shared household stays with its other members, with everything in it.",
 		"links": "Address confirmation links: 24 hours. Password reset links: 1 hour.",
 		"cooking": "Shared cooking sessions: out of reach 6 hours after their last change, or at the end of the last timer if that comes later, then deleted when another session starts.",
 		"devices": "Notified devices: until they are removed, or until the browser cancels the subscription.",

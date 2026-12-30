@@ -18,5 +18,7 @@
 	"store_purchases": "Boodschappen opruimen",
 	"list_households": "Huishoudens bekijken",
 	"link_recipe_ingredients": "Een recept aan de voorraad koppelen",
-	"plan_recipe": "Een recept plannen"
+	"plan_recipe": "Een recept plannen",
+	"list_shopping_trips": "Winkelbezoeken tonen",
+	"record_trip_payment": "De kosten van een winkelbezoek noteren"
 }

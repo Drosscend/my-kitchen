@@ -22,6 +22,12 @@ const UpdateShoppingItemController = () => import('#app/inventory/controllers/up
 const RemoveShoppingItemController = () => import('#app/inventory/controllers/remove_shopping_item_controller');
 const RestoreShoppingItemController = () => import('#app/inventory/controllers/restore_shopping_item_controller');
 const StorePurchasesController = () => import('#app/inventory/controllers/store_purchases_controller');
+const MonthSpendingController = () => import('#app/inventory/controllers/month_spending_controller');
+const ShoppingTripsController = () => import('#app/inventory/controllers/shopping_trips_controller');
+const ShoppingTripController = () => import('#app/inventory/controllers/shopping_trip_controller');
+const SaveTripPaymentController = () => import('#app/inventory/controllers/save_trip_payment_controller');
+const RemoveShoppingTripController = () => import('#app/inventory/controllers/remove_shopping_trip_controller');
+const UpdateSpendingSettingsController = () => import('#app/inventory/controllers/update_spending_settings_controller');
 
 router
 	.group(() => {
@@ -45,6 +51,14 @@ router
 		router.post('shopping/restore', [RestoreShoppingItemController, 'execute']).as('shopping.restore');
 		router.patch('shopping/:id', [UpdateShoppingItemController, 'execute']).as('shopping.update');
 		router.delete('shopping/:id', [RemoveShoppingItemController, 'execute']).as('shopping.destroy');
+		router.get('shopping/spending', [MonthSpendingController, 'render']).as('spending.show');
+		router
+			.put('shopping/spending/settings', [UpdateSpendingSettingsController, 'execute'])
+			.as('spending.settings.update');
+		router.get('shopping/purchases', [ShoppingTripsController, 'render']).as('purchases.index');
+		router.get('shopping/purchases/:id', [ShoppingTripController, 'render']).as('purchases.show');
+		router.put('shopping/purchases/:id/payment', [SaveTripPaymentController, 'execute']).as('purchases.payment.update');
+		router.delete('shopping/purchases/:id', [RemoveShoppingTripController, 'execute']).as('purchases.destroy');
 	})
 	.prefix('households/:household')
 	.where('household', HOUSEHOLD_ID_PATTERN)

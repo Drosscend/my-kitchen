@@ -46,7 +46,7 @@
 		"deletion_title": "Suppression du compte",
 		"deletion": "Quand tu supprimes ton compte, tu peux dire pourquoi. Ta réponse est envoyée par e-mail à l’éditeur avec l’âge du compte, sans ton nom ni ton adresse, et la raison choisie est comptée dans la mesure d’audience. Elle ne sert qu’à améliorer l’application.",
 		"content_title": "Inventaire, courses et recettes",
-		"content": "Les ingrédients, leurs lots et dates de péremption, la liste de courses et les recettes sont rattachés à ton foyer. Seuls ses membres et les assistants qu’ils autorisent y ont accès, sauf ce que tu partages toi-même en mode cuisine.",
+		"content": "Les ingrédients, leurs lots et dates de péremption, la liste de courses, tes achats avec leur magasin et leur prix, et les recettes sont rattachés à ton foyer. Seuls ses membres et les assistants qu’ils autorisent y ont accès, sauf ce que tu partages toi-même en mode cuisine.",
 		"cooking_title": "Mode cuisine partagé",
 		"cooking": "Lancer une session de cuisine crée une copie de la recette, consultable sans compte par toute personne qui connaît son code à six chiffres. Elle cesse d’être accessible six heures après sa dernière modification, ou après la fin du dernier minuteur s’il se termine plus tard, puis est supprimée.",
 		"google_title": "Connexion avec Google",
@@ -76,7 +76,7 @@
 	"retention": {
 		"title": "Durées de conservation",
 		"account": "Compte : tant que tu ne le supprimes pas depuis la page compte, ce qui l’efface immédiatement et définitivement.",
-		"content": "Inventaire, liste de courses et recettes : tant que leur foyer existe. Un foyer dont tu es le seul membre est supprimé avec ton compte. Un foyer partagé reste à ses autres membres, avec tout ce qu’il contient.",
+		"content": "Inventaire, liste de courses, achats et recettes : tant que leur foyer existe. Un foyer dont tu es le seul membre est supprimé avec ton compte. Un foyer partagé reste à ses autres membres, avec tout ce qu’il contient.",
 		"links": "Liens de confirmation d’adresse : 24 heures. Liens de réinitialisation du mot de passe : 1 heure.",
 		"cooking": "Sessions de cuisine partagées : inaccessibles 6 heures après leur dernière modification, ou à la fin du dernier minuteur s’il se termine plus tard, puis supprimées au lancement d’une autre session.",
 		"devices": "Appareils notifiés : jusqu’à leur retrait, ou jusqu’à ce que le navigateur annule l’abonnement.",

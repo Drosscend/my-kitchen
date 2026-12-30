@@ -21,9 +21,11 @@ export default class StorePurchasesController {
 			return response.redirect().toRoute('shopping.index', { household: params.household });
 		}
 
-		if (result.value.length > 0) {
-			session.flash('purchased', { count: result.value.length });
-			session.flash('event', { name: 'purchases-store', data: { count: result.value.length } });
+		const { ingredients, tripId } = result.value;
+
+		if (tripId) {
+			session.flash('purchased', { tripId, count: ingredients.length });
+			session.flash('event', { name: 'purchases-store', data: { count: ingredients.length } });
 		}
 
 		return response.redirect().toRoute('shopping.index', { household: params.household });

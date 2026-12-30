@@ -169,6 +169,14 @@ export function parseCatalogValues(record: CatalogRecord) {
 	return { category, state };
 }
 
+export function parseCategory(category: string) {
+	if (!isIngredientCategory(category)) {
+		throw new Error(`Invalid category persisted: ${category}`);
+	}
+
+	return category;
+}
+
 export function parseUnit(unit: string) {
 	if (!isIngredientUnit(unit)) {
 		throw new Error(`Invalid unit persisted: ${unit}`);

@@ -46,7 +46,7 @@
 		"deletion_title": "Usunięcie konta",
 		"deletion": "Usuwając konto, możesz podać powód. Odpowiedź trafia e-mailem do wydawcy razem z wiekiem konta, bez twojego imienia i adresu, a wybrany powód jest liczony w statystykach odwiedzin. Służy to wyłącznie ulepszaniu aplikacji.",
 		"content_title": "Zapasy, zakupy i przepisy",
-		"content": "Produkty, ich opakowania i daty ważności, lista zakupów i przepisy są przypisane do twojego domu. Dostęp mają do nich tylko domownicy i asystenci, którym na to zezwolą, z wyjątkiem tego, co udostępnisz w trybie gotowania.",
+		"content": "Produkty, ich opakowania i daty ważności, lista zakupów, twoje zakupy ze sklepem i ceną oraz przepisy są przypisane do twojego domu. Dostęp mają do nich tylko domownicy i asystenci, którym na to zezwolą, z wyjątkiem tego, co udostępnisz w trybie gotowania.",
 		"cooking_title": "Udostępniony tryb gotowania",
 		"cooking": "Uruchomienie sesji gotowania tworzy kopię przepisu, którą bez konta może odczytać każdy, kto zna jej sześciocyfrowy kod. Kopia przestaje być dostępna sześć godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie jest usuwana.",
 		"google_title": "Logowanie przez Google",
@@ -76,7 +76,7 @@
 	"retention": {
 		"title": "Okresy przechowywania danych",
 		"account": "Konto: dopóki nie usuniesz go na stronie konta, co kasuje je natychmiast i bezpowrotnie.",
-		"content": "Zapasy, lista zakupów i przepisy: dopóki istnieje ich dom. Dom, w którym nie ma nikogo poza tobą, jest usuwany razem z kontem. Wspólny dom zostaje u pozostałych domowników, z całą zawartością.",
+		"content": "Zapasy, lista zakupów, zakupy i przepisy: dopóki istnieje ich dom. Dom, w którym nie ma nikogo poza tobą, jest usuwany razem z kontem. Wspólny dom zostaje u pozostałych domowników, z całą zawartością.",
 		"links": "Linki potwierdzające adres: 24 godziny. Linki do resetowania hasła: 1 godzina.",
 		"cooking": "Udostępnione sesje gotowania: niedostępne 6 godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie usuwane przy uruchomieniu innej sesji.",
 		"devices": "Urządzenia z powiadomieniami: do ich usunięcia albo do anulowania subskrypcji przez przeglądarkę.",

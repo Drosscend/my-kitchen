@@ -20,6 +20,12 @@ export type ScannedRoutes = {
     'shopping.restore': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'shopping.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'spending.settings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'purchases.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'purchases.payment.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'purchases.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.create': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -110,6 +116,9 @@ export type ScannedRoutes = {
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'purchases.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.create': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
@@ -159,6 +168,9 @@ export type ScannedRoutes = {
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'purchases.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.create': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
@@ -247,6 +259,7 @@ export type ScannedRoutes = {
     'inventory.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.batches.destroy': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
     'shopping.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'purchases.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'account.google.destroy': { paramsTuple?: []; params?: {} }
     'account.destroy': { paramsTuple?: []; params?: {} }
@@ -260,6 +273,8 @@ export type ScannedRoutes = {
   }
   PUT: {
     'expiry_warnings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'spending.settings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'purchases.payment.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.plan.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.links.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }

@@ -26,5 +26,7 @@
 	"password_changed": "Password modificata",
 	"password_set": "Password impostata",
 	"email_change_sent": "Abbiamo inviato un link di conferma a {email}, l’indirizzo cambierà dopo la conferma",
-	"recipe_taken_out": "Dispensa aggiornata"
+	"recipe_taken_out": "Dispensa aggiornata",
+	"trip_removed": "Spesa eliminata",
+	"spending_off": "Prezzi disattivati. Puoi riattivarli nella pagina della casa."
 }

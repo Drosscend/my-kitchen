@@ -104,6 +104,42 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"shopping"],[1,"id"]],
     types: placeholder as Registry['shopping.destroy']['types'],
   },
+  'spending.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/shopping/spending',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"spending"]],
+    types: placeholder as Registry['spending.show']['types'],
+  },
+  'spending.settings.update': {
+    methods: ["PUT"],
+    pattern: '/households/:household/shopping/spending/settings',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"spending"],[0,"settings"]],
+    types: placeholder as Registry['spending.settings.update']['types'],
+  },
+  'purchases.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/shopping/purchases',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"purchases"]],
+    types: placeholder as Registry['purchases.index']['types'],
+  },
+  'purchases.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/shopping/purchases/:id',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"purchases"],[1,"id"]],
+    types: placeholder as Registry['purchases.show']['types'],
+  },
+  'purchases.payment.update': {
+    methods: ["PUT"],
+    pattern: '/households/:household/shopping/purchases/:id/payment',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"purchases"],[1,"id"],[0,"payment"]],
+    types: placeholder as Registry['purchases.payment.update']['types'],
+  },
+  'purchases.destroy': {
+    methods: ["DELETE"],
+    pattern: '/households/:household/shopping/purchases/:id',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"purchases"],[1,"id"]],
+    types: placeholder as Registry['purchases.destroy']['types'],
+  },
   'recipes.index': {
     methods: ["GET","HEAD"],
     pattern: '/households/:household/recipes',

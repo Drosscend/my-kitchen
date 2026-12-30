@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
+import { today } from '#core/dates';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
@@ -14,8 +15,10 @@ import {
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
 import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
+import { ShoppingTripIdentifier } from '#inventory/domain/shopping_trip_identifier';
 import { StockChanged } from '#inventory/events/stock_changed';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
+import { ShoppingTripRepository } from '#inventory/repositories/shopping_trip_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
@@ -24,8 +27,16 @@ import type { Ingredient } from '#inventory/domain/ingredient';
 import type { MissingQuantityError, ShoppingItem, ShoppingItemNotFoundError } from '#inventory/domain/shopping_item';
 import type { InferInput } from '@vinejs/vine/types';
 
+interface StoredPurchases {
+	ingredients: Ingredient[];
+	/**
+	 * Null when there was nothing to put away.
+	 */
+	tripId: string | null;
+}
+
 type StorePurchasesResult = Result<
-	Ingredient[],
+	StoredPurchases,
 	HouseholdNotFoundError | ShoppingItemNotFoundError | InvalidPackError | MissingQuantityError | InvalidExpiryDateError
 >;
 
@@ -37,7 +48,7 @@ interface Purchase {
 }
 
 /**
- * A shop is put away in one go: a fresh product without a date is stored without one.
+ * A shop is put away in one go, and remembered: a fresh product without a date is stored without one.
  */
 @inject()
 export class StorePurchases {
@@ -72,6 +83,7 @@ export class StorePurchases {
 		private readonly household: HouseholdLock,
 		private readonly roles: HouseholdRoleQuery,
 		private readonly shoppingItems: ShoppingItemRepository,
+		private readonly trips: ShoppingTripRepository,
 		private readonly addIngredient: AddIngredient,
 		private readonly addIngredientBatch: AddIngredientBatch,
 		private readonly transactions: TransactionManager,
@@ -117,6 +129,7 @@ export class StorePurchases {
 				bought.push({ item, amount: said.value, expiresOn: date.value, expiryKind });
 			}
 
+			const left = listed.filter(({ id }) => discarded.includes(id));
 			const stored: Ingredient[] = [];
 
 			for (const purchase of bought) {
@@ -129,15 +142,49 @@ export class StorePurchases {
 				bought.map(({ item }) => item.id),
 			);
 
-			await this.shoppingItems.takeOff(
-				householdId,
-				listed.filter(({ id }) => discarded.includes(id)),
-			);
+			await this.shoppingItems.takeOff(householdId, left);
+			const tripId = await this.#remember(actor, householdId, { bought, stored, left });
 
 			await StockChanged.dispatch(actor, householdId);
 
-			return ok(stored);
+			return ok({ ingredients: stored, tripId });
 		});
+	}
+
+	async #remember(
+		actor: User,
+		householdId: HouseholdIdentifier,
+		{ bought, stored, left }: { bought: Purchase[]; stored: Ingredient[]; left: ShoppingItem[] },
+	) {
+		if (bought.length + left.length === 0) {
+			return null;
+		}
+
+		const id = ShoppingTripIdentifier.generate();
+
+		await this.trips.insert({
+			id,
+			householdId,
+			boughtOn: today(actor.timeZone),
+			items: [
+				...bought.map(({ item, amount }, index) => ({
+					ingredientId: stored[index].id,
+					name: item.name,
+					category: item.category,
+					isStored: true,
+					amount,
+				})),
+				...left.map((item) => ({
+					ingredientId: null,
+					name: item.name,
+					category: item.category,
+					isStored: false,
+					amount: item.taken ?? item.wanted,
+				})),
+			],
+		});
+
+		return id.toString();
 	}
 
 	/**

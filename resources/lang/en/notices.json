@@ -26,5 +26,7 @@
 	"password_changed": "Password changed",
 	"password_set": "Password set",
 	"email_change_sent": "A confirmation link has been sent to {email}, the address will change once confirmed",
-	"recipe_taken_out": "Pantry up to date"
+	"recipe_taken_out": "Pantry up to date",
+	"trip_removed": "Trip deleted",
+	"spending_off": "Prices turned off. You can turn them back on from the household page."
 }

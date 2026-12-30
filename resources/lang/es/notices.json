@@ -26,5 +26,7 @@
 	"password_changed": "Contraseña cambiada",
 	"password_set": "Contraseña creada",
 	"email_change_sent": "Hemos enviado un enlace de confirmación a {email}, la dirección cambiará cuando lo confirmes",
-	"recipe_taken_out": "Despensa al día"
+	"recipe_taken_out": "Despensa al día",
+	"trip_removed": "Compra eliminada",
+	"spending_off": "Precios desactivados. Puedes reactivarlos en la página del hogar."
 }

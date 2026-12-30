@@ -46,7 +46,7 @@
 		"deletion_title": "Eliminación de la cuenta",
 		"deletion": "Cuando eliminas tu cuenta, puedes decir por qué. Tu respuesta se envía por correo electrónico al titular con la antigüedad de la cuenta, sin tu nombre ni tu dirección, y el motivo elegido se contabiliza en la medición de audiencia. Solo sirve para mejorar la aplicación.",
 		"content_title": "Inventario, compra y recetas",
-		"content": "Los ingredientes, sus lotes y fechas de caducidad, la lista de la compra y las recetas están asociados a tu hogar. Solo tienen acceso sus miembros y los asistentes que estos autoricen, salvo lo que tú compartas en modo cocina.",
+		"content": "Los ingredientes, sus lotes y fechas de caducidad, la lista de la compra, tus compras con su tienda y su precio, y las recetas están asociados a tu hogar. Solo tienen acceso sus miembros y los asistentes que estos autoricen, salvo lo que tú compartas en modo cocina.",
 		"cooking_title": "Modo cocina compartido",
 		"cooking": "Iniciar una sesión de cocina crea una copia de la receta, que puede consultar sin cuenta cualquiera que conozca su código de seis cifras. Deja de estar accesible seis horas después de su última modificación, o al terminar el último temporizador si acaba más tarde, y después se elimina.",
 		"google_title": "Inicio de sesión con Google",
@@ -76,7 +76,7 @@
 	"retention": {
 		"title": "Plazos de conservación",
 		"account": "Cuenta: mientras no la elimines desde la página de la cuenta, lo que la borra de forma inmediata y definitiva.",
-		"content": "Inventario, lista de la compra y recetas: mientras exista su hogar. Un hogar del que eres el único miembro se elimina con tu cuenta. Un hogar compartido se queda con sus demás miembros, con todo lo que contiene.",
+		"content": "Inventario, lista de la compra, compras y recetas: mientras exista su hogar. Un hogar del que eres el único miembro se elimina con tu cuenta. Un hogar compartido se queda con sus demás miembros, con todo lo que contiene.",
 		"links": "Enlaces de confirmación de la dirección: 24 horas. Enlaces para restablecer la contraseña: 1 hora.",
 		"cooking": "Sesiones de cocina compartidas: inaccesibles 6 horas después de su última modificación, o al terminar el último temporizador si acaba más tarde, y eliminadas después al iniciarse otra sesión.",
 		"devices": "Dispositivos con notificaciones: hasta que se quiten, o hasta que el navegador cancele la suscripción.",

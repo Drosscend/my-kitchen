@@ -18,5 +18,7 @@
 	"store_purchases": "Colocar la compra",
 	"list_households": "Ver los hogares",
 	"link_recipe_ingredients": "Vincular una receta a la despensa",
-	"plan_recipe": "Prever una receta"
+	"plan_recipe": "Prever una receta",
+	"list_shopping_trips": "Listar las visitas a la tienda",
+	"record_trip_payment": "Anotar el precio de una compra"
 }

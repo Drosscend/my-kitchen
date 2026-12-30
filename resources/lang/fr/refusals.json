@@ -45,5 +45,7 @@
 	"signed_out": "Connecte-toi pour continuer",
 	"too_many_attempts": "Trop de tentatives, réessaie plus tard",
 	"missing_quantity": "Dis combien tu en as pris",
-	"already_taken_out": "Les ingrédients de cette recette ont déjà été retirés du garde-manger"
+	"already_taken_out": "Les ingrédients de cette recette ont déjà été retirés du garde-manger",
+	"shopping_trip_not_found": "Passage en magasin introuvable",
+	"non_food_over_total": "Le hors alimentaire dépasse le total"
 }

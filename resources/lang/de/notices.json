@@ -26,5 +26,7 @@
 	"password_changed": "Passwort geändert",
 	"password_set": "Passwort festgelegt",
 	"email_change_sent": "Ein Bestätigungslink ist unterwegs an {email}, die Adresse ändert sich nach der Bestätigung",
-	"recipe_taken_out": "Vorrat aktuell"
+	"recipe_taken_out": "Vorrat aktuell",
+	"trip_removed": "Einkauf gelöscht",
+	"spending_off": "Preise ausgeschaltet. Du kannst sie auf der Haushaltsseite wieder einschalten."
 }

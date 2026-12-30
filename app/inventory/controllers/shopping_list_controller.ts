@@ -4,11 +4,14 @@ import CatalogTransformer from '#app/inventory/transformers/catalog_transformer'
 import CommonProductTransformer from '#app/inventory/transformers/common_product_transformer';
 import PantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer';
 import ShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer';
+import SpendingSettingsTransformer from '#app/inventory/transformers/spending_settings_transformer';
 import PlannedRecipeTransformer from '#app/recipes/transformers/planned_recipe_transformer';
 import { catalogOptions } from '#inventory/domain/catalog';
 import { COMMON_PRODUCTS } from '#inventory/domain/common_products';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
+import { SpendingSettingsQuery } from '#inventory/queries/spending_settings_query';
+import { SuggestedShopsQuery } from '#inventory/queries/suggested_shops_query';
 import { PlannedRecipesQuery } from '#recipes/queries/planned_recipes_query';
 
 @inject()
@@ -17,6 +20,8 @@ export default class ShoppingListController {
 		private readonly shoppingList: ShoppingListQuery,
 		private readonly pantryProducts: PantryProductsQuery,
 		private readonly plannedRecipes: PlannedRecipesQuery,
+		private readonly spendingSettings: SpendingSettingsQuery,
+		private readonly suggestedShops: SuggestedShopsQuery,
 	) {}
 
 	async render({ auth, householdId, inertia }: HttpContext) {
@@ -29,10 +34,19 @@ export default class ShoppingListController {
 			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
+		const settings = await this.spendingSettings.execute(user, householdId);
+		const shops = await this.suggestedShops.execute(user, householdId);
+
+		if (!settings || !shops) {
+			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
+		}
+
 		return inertia.render('shopping/index', {
 			items: ShoppingItemTransformer.transform(items),
 			plannedRecipes: PlannedRecipeTransformer.transform(recipes),
 			pantry: PantryProductTransformer.transform(pantry),
+			settings: SpendingSettingsTransformer.transform(settings),
+			shops,
 			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS[user.locale]), {
 				key: `commonProducts.${user.locale}`,
 			}),

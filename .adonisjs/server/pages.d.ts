@@ -36,6 +36,9 @@ declare module '@adonisjs/inertia/types' {
     'notifications/unsubscribe': ExtractProps<(typeof import('../../inertia/pages/notifications/unsubscribe.tsx'))['default']>
     'oauth/authorize': ExtractProps<(typeof import('../../inertia/pages/oauth/authorize.tsx'))['default']>
     'oauth/error': ExtractProps<(typeof import('../../inertia/pages/oauth/error.tsx'))['default']>
+    'purchases/index': ExtractProps<(typeof import('../../inertia/pages/purchases/index.tsx'))['default']>
+    'purchases/month': ExtractProps<(typeof import('../../inertia/pages/purchases/month.tsx'))['default']>
+    'purchases/show': ExtractProps<(typeof import('../../inertia/pages/purchases/show.tsx'))['default']>
     'recipes/create': ExtractProps<(typeof import('../../inertia/pages/recipes/create.tsx'))['default']>
     'recipes/edit': ExtractProps<(typeof import('../../inertia/pages/recipes/edit.tsx'))['default']>
     'recipes/index': ExtractProps<(typeof import('../../inertia/pages/recipes/index.tsx'))['default']>

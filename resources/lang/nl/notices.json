@@ -26,5 +26,7 @@
 	"password_changed": "Wachtwoord gewijzigd",
 	"password_set": "Wachtwoord ingesteld",
 	"email_change_sent": "Er is een bevestigingslink verstuurd naar {email}, het adres verandert zodra je het bevestigt",
-	"recipe_taken_out": "Voorraad bijgewerkt"
+	"recipe_taken_out": "Voorraad bijgewerkt",
+	"trip_removed": "Winkelbezoek verwijderd",
+	"spending_off": "Prijzen uitgezet. Je kunt ze weer aanzetten op de pagina van het huishouden."
 }

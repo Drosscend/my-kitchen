@@ -45,5 +45,7 @@
 	"signed_out": "Accedi per continuare",
 	"too_many_attempts": "Troppi tentativi, riprova più tardi",
 	"missing_quantity": "Di’ quanto ne hai preso",
-	"already_taken_out": "Gli ingredienti di questa ricetta sono già stati tolti dalla dispensa"
+	"already_taken_out": "Gli ingredienti di questa ricetta sono già stati tolti dalla dispensa",
+	"shopping_trip_not_found": "Spesa non trovata",
+	"non_food_over_total": "I non alimentari superano il totale"
 }

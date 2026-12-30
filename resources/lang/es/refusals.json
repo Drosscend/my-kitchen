@@ -45,5 +45,7 @@
 	"signed_out": "Inicia sesión para continuar",
 	"too_many_attempts": "Demasiados intentos, prueba más tarde",
 	"missing_quantity": "Di cuánto has cogido",
-	"already_taken_out": "Los ingredientes de esta receta ya se han sacado de la despensa"
+	"already_taken_out": "Los ingredientes de esta receta ya se han sacado de la despensa",
+	"shopping_trip_not_found": "Compra no encontrada",
+	"non_food_over_total": "Lo no alimentario supera el total"
 }

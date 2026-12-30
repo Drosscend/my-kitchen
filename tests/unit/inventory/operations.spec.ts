@@ -551,7 +551,7 @@ test.group('Inventory operations', (group) => {
 			purchases: [{ id: item.id, amount: { quantity: 6, unit: 'piece' }, expiresOn: inDays(10) }],
 		});
 
-		const [{ id }] = valueOf(stored);
+		const [{ id }] = valueOf(stored).ingredients;
 		await addBatch.execute(ada, { householdId, id, quantity: 6, expiresOn: inDays(20) });
 		await addIngredient.execute(ada, {
 			householdId,

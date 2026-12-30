@@ -18,5 +18,7 @@
 	"store_purchases": "Einkauf einräumen",
 	"list_households": "Haushalte auflisten",
 	"link_recipe_ingredients": "Ein Rezept mit dem Vorrat verknüpfen",
-	"plan_recipe": "Ein Rezept planen"
+	"plan_recipe": "Ein Rezept planen",
+	"list_shopping_trips": "Einkäufe auflisten",
+	"record_trip_payment": "Kosten eines Einkaufs notieren"
 }

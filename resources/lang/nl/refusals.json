@@ -45,5 +45,7 @@
 	"signed_out": "Log in om verder te gaan",
 	"too_many_attempts": "Te veel pogingen, probeer het later opnieuw",
 	"missing_quantity": "Zeg hoeveel je hebt gepakt",
-	"already_taken_out": "De ingrediënten van dit recept zijn al uit de voorraad gehaald"
+	"already_taken_out": "De ingrediënten van dit recept zijn al uit de voorraad gehaald",
+	"shopping_trip_not_found": "Winkelbezoek niet gevonden",
+	"non_food_over_total": "Non-food is meer dan het totaal"
 }

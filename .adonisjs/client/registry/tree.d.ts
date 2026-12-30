@@ -28,6 +28,20 @@ export interface ApiDefinition {
     update: typeof routes['shopping.update']
     destroy: typeof routes['shopping.destroy']
   }
+  spending: {
+    show: typeof routes['spending.show']
+    settings: {
+      update: typeof routes['spending.settings.update']
+    }
+  }
+  purchases: {
+    index: typeof routes['purchases.index']
+    show: typeof routes['purchases.show']
+    payment: {
+      update: typeof routes['purchases.payment.update']
+    }
+    destroy: typeof routes['purchases.destroy']
+  }
   recipes: {
     index: typeof routes['recipes.index']
     create: typeof routes['recipes.create']

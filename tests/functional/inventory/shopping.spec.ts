@@ -319,7 +319,7 @@ test.group('Shopping list', (group) => {
 			});
 
 		assertRedirectedTo(stored, `${path}/shopping`);
-		stored.assertFlashMessage('purchased', { count: 2 });
+		assert.include(stored.flashMessages().purchased, { count: 2 });
 		stored.assertFlashMessage('event', { name: 'purchases-store', data: { count: 2 } });
 		const items = await storedItems(user);
 		assert.lengthOf(items, 0);

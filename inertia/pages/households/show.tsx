@@ -8,7 +8,9 @@ import { LeaveHousehold } from '~/components/leave_household';
 import { Page, PageHeader } from '~/components/page';
 import { RenameHouseholdDialog } from '~/components/rename_household_dialog';
 import { SettingsCard, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
+import { SpendingSettings } from '~/components/spending_settings';
 import { Switch } from '~/components/ui/switch';
+import { type SpendingSettings as Settings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
@@ -16,6 +18,8 @@ type PageProps = InertiaProps<{
 	details: Data.Households.HouseholdDetails;
 	canManage: boolean;
 	expiryWarnings: Data.Inventory.ExpiryWarning[];
+	spending: Settings;
+	currencies: Settings['currency'][];
 	isFollowed: boolean;
 	invitationLink?: string;
 }>;
@@ -48,7 +52,15 @@ function FollowSwitch({ details, isFollowed }: { details: Data.Households.Househ
 	);
 }
 
-export default function ShowHousehold({ details, canManage, expiryWarnings, isFollowed, invitationLink }: PageProps) {
+export default function ShowHousehold({
+	details,
+	canManage,
+	expiryWarnings,
+	spending,
+	currencies,
+	isFollowed,
+	invitationLink,
+}: PageProps) {
 	const t = useTranslate();
 	const { households = [] } = usePage().props;
 
@@ -82,6 +94,9 @@ export default function ShowHousehold({ details, canManage, expiryWarnings, isFo
 								<ExpiryWarningSettings warnings={expiryWarnings} isReadOnly={!canManage} />
 								{households.length > 1 && <FollowSwitch details={details} isFollowed={isFollowed} />}
 							</SettingsCard>
+						</SettingsSection>
+						<SettingsSection id="spending" title={t('spending.settings')}>
+							<SpendingSettings settings={spending} currencies={currencies} />
 						</SettingsSection>
 						<SettingsSection id="for-me" title={t('households.for_me')}>
 							<SettingsCard>

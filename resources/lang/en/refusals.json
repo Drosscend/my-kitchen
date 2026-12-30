@@ -45,5 +45,7 @@
 	"signed_out": "Sign in to continue",
 	"too_many_attempts": "Too many attempts, try again later",
 	"missing_quantity": "Say how much you took",
-	"already_taken_out": "The ingredients of this recipe already left the pantry"
+	"already_taken_out": "The ingredients of this recipe already left the pantry",
+	"shopping_trip_not_found": "Shopping trip not found",
+	"non_food_over_total": "Non-food is more than the total"
 }

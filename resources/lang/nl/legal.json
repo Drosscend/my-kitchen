@@ -46,7 +46,7 @@
 		"deletion_title": "Verwijdering van het account",
 		"deletion": "Als je je account verwijdert, kun je zeggen waarom. Je antwoord gaat per e-mail naar de uitgever, met hoe lang het account bestond, zonder je naam of adres, en de gekozen reden telt mee in de bezoekersstatistieken. Het wordt alleen gebruikt om de app te verbeteren.",
 		"content_title": "Voorraad, boodschappen en recepten",
-		"content": "De ingrediënten, hun verpakkingen en houdbaarheidsdatums, de boodschappenlijst en de recepten horen bij je huishouden. Alleen de leden en de assistenten die zij toestaan, hebben er toegang toe, behalve tot wat je zelf deelt in de kookmodus.",
+		"content": "De ingrediënten, hun verpakkingen en houdbaarheidsdatums, de boodschappenlijst, je aankopen met winkel en prijs, en de recepten horen bij je huishouden. Alleen de leden en de assistenten die zij toestaan, hebben er toegang toe, behalve tot wat je zelf deelt in de kookmodus.",
 		"cooking_title": "Gedeelde kookmodus",
 		"cooking": "Als je een kooksessie start, wordt er een kopie van het recept gemaakt die iedereen met de code van zes cijfers zonder account kan bekijken. Die is niet meer toegankelijk zes uur na de laatste wijziging, of na het einde van de laatste timer als die later afloopt, en wordt daarna verwijderd.",
 		"google_title": "Inloggen met Google",
@@ -76,7 +76,7 @@
 	"retention": {
 		"title": "Bewaartermijnen",
 		"account": "Account: zolang je het niet verwijdert op de accountpagina, waarna het meteen en definitief wordt gewist.",
-		"content": "Voorraad, boodschappenlijst en recepten: zolang het huishouden bestaat. Een huishouden waarvan je het enige lid bent, wordt samen met je account verwijderd. Een gedeeld huishouden blijft bestaan voor de andere leden, met alles wat erin staat.",
+		"content": "Voorraad, boodschappenlijst, aankopen en recepten: zolang het huishouden bestaat. Een huishouden waarvan je het enige lid bent, wordt samen met je account verwijderd. Een gedeeld huishouden blijft bestaan voor de andere leden, met alles wat erin staat.",
 		"links": "Links om een adres te bevestigen: 24 uur. Links om een nieuw wachtwoord in te stellen: 1 uur.",
 		"cooking": "Gedeelde kooksessies: niet meer toegankelijk 6 uur na de laatste wijziging, of aan het einde van de laatste timer als die later afloopt, en daarna verwijderd zodra er een andere sessie start.",
 		"devices": "Apparaten met meldingen: tot je ze verwijdert, of tot de browser het abonnement opzegt.",

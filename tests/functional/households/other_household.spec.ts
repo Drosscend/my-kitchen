@@ -16,6 +16,8 @@ async function storedKitchens() {
 		ingredients: await db.selectFrom('ingredients').selectAll().execute(),
 		batches: await db.selectFrom('ingredient_batches').selectAll().execute(),
 		shoppingItems: await db.selectFrom('shopping_items').selectAll().execute(),
+		shoppingTrips: await db.selectFrom('shopping_trips').selectAll().execute(),
+		spendingSettings: await db.selectFrom('spending_settings').selectAll().execute(),
 		recipes: await db.selectFrom('recipes').selectAll().execute(),
 		expiryWarnings: await db.selectFrom('expiry_warnings').selectAll().execute(),
 		cookingSessions: await db.selectFrom('cooking_sessions').selectAll().execute(),
@@ -55,7 +57,22 @@ test.group('Another household', (group) => {
 		const item = await db.selectFrom('shopping_items').select('id').executeTakeFirstOrThrow();
 		const batch = await db.selectFrom('ingredient_batches').select(['id', 'ingredient_id']).executeTakeFirstOrThrow();
 
+		await client.post(`${adaPath}/shopping`).loginAs(ada).form({ name: 'Lessive' });
+
+		const detergent = await db
+			.selectFrom('shopping_items')
+			.select('id')
+			.where('name', '=', 'Lessive')
+			.executeTakeFirstOrThrow();
+
+		await client
+			.post(`${adaPath}/shopping/purchases`)
+			.loginAs(ada)
+			.json({ purchases: [], discarded: [detergent.id] });
+		const trip = await db.selectFrom('shopping_trips').select('id').executeTakeFirstOrThrow();
+
 		const ids = new Map([
+			['purchases', trip.id],
 			['inventory', batch.ingredient_id],
 			['shopping', item.id],
 			['recipes', recipe.id],

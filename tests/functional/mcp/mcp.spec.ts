@@ -120,6 +120,8 @@ test.group('MCP', (group) => {
 			'update_shopping_item',
 			'remove_shopping_items',
 			'store_purchases',
+			'list_shopping_trips',
+			'record_trip_payment',
 			'list_recipes',
 			'get_recipe',
 			'add_recipe',

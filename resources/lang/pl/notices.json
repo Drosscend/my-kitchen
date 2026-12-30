@@ -26,5 +26,7 @@
 	"password_changed": "Hasło zmienione",
 	"password_set": "Hasło ustawione",
 	"email_change_sent": "Link potwierdzający wysłano na adres {email}, zmiana nastąpi po potwierdzeniu",
-	"recipe_taken_out": "Spiżarnia aktualna"
+	"recipe_taken_out": "Spiżarnia aktualna",
+	"trip_removed": "Zakupy usunięte",
+	"spending_off": "Ceny wyłączone. Możesz je włączyć na stronie domu."
 }

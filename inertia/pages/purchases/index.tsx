@@ -1,0 +1,164 @@
+import { Link, useRouter } from '@adonisjs/inertia/react';
+import { Head } from '@inertiajs/react';
+import { ArrowLeftIcon, ReceiptTextIcon, SearchIcon, SearchXIcon } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { type Data } from '@generated/data';
+import { CategoryMark } from '~/components/category_mark';
+import { Page, PageHeader } from '~/components/page';
+import { ShopMark } from '~/components/shop_mark';
+import { TripList } from '~/components/trip_list';
+import { Button } from '~/components/ui/button';
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
+import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
+import { useDateFormat } from '~/lib/dates';
+import { useMoneyFormat } from '~/lib/money';
+import { useQuantityFormat } from '~/lib/quantities';
+import { type SpendingSettings } from '~/lib/shopping_types';
+import { useTranslate } from '~/lib/translate';
+import { useHousehold } from '~/lib/use_household';
+import { type InertiaProps } from '~/types';
+
+type PageProps = InertiaProps<{
+	search: string;
+	months: Data.Inventory.TripMonth[];
+	products: Data.Inventory.PurchasedProduct[];
+	settings: SpendingSettings;
+}>;
+
+const SEARCH_DELAY_MS = 250;
+
+function PurchaseSearch({ search }: { search: string }) {
+	const t = useTranslate();
+	const household = useHousehold();
+	const router = useRouter();
+	const [value, setValue] = useState(search);
+	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+	function searchFor(text: string) {
+		setValue(text);
+		clearTimeout(timer.current);
+
+		timer.current = setTimeout(
+			() =>
+				router.visit(
+					{ route: 'purchases.index', routeParams: { household: household.id } },
+					{
+						data: text.trim() ? { search: text } : {},
+						only: ['products', 'search'],
+						replace: true,
+						preserveScroll: true,
+						preserveState: true,
+					},
+				),
+			SEARCH_DELAY_MS,
+		);
+	}
+
+	return (
+		<InputGroup className="mb-6 h-11 max-w-xl bg-card">
+			<InputGroupAddon align="inline-start">
+				<SearchIcon />
+			</InputGroupAddon>
+			<InputGroupInput
+				type="search"
+				maxLength={100}
+				aria-label={t('spending.search')}
+				placeholder={t('spending.search')}
+				value={value}
+				onChange={(event) => searchFor(event.target.value)}
+			/>
+		</InputGroup>
+	);
+}
+
+function PurchasedProductCard({ product }: { product: Data.Inventory.PurchasedProduct }) {
+	const t = useTranslate();
+	const household = useHousehold();
+	const dates = useDateFormat();
+	const quantities = useQuantityFormat();
+
+	return (
+		<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
+			<div className="mb-1 flex items-center gap-3">
+				<CategoryMark category={product.category} className="size-8.5" />
+				<div className="min-w-0">
+					<h2 className="truncate text-xl">{product.name}</h2>
+					<p className="text-muted-foreground">{t('spending.purchase_count', { count: product.purchases.length })}</p>
+				</div>
+			</div>
+			<ul className="divide-y divide-dashed">
+				{product.purchases.map((purchase, index) => (
+					<li key={`${purchase.tripId}-${index}`}>
+						<Link
+							route="purchases.show"
+							routeParams={{ household: household.id, id: purchase.tripId }}
+							className="flex min-h-13 items-center gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+						>
+							<ShopMark shop={purchase.shop} className="size-8.5" />
+							<span className="min-w-0 flex-1">
+								<span className="block truncate text-base font-semibold">
+									{purchase.shop ?? t('spending.some_shop')}
+								</span>
+								<span className="block text-muted-foreground">{dates.day(purchase.boughtOn)}</span>
+							</span>
+							{purchase.amount && (
+								<span className="shrink-0 text-base font-semibold tabular-nums">
+									{quantities.toBuy(purchase.amount)}
+								</span>
+							)}
+						</Link>
+					</li>
+				))}
+			</ul>
+		</section>
+	);
+}
+
+export default function Purchases({ search, months, products, settings }: PageProps) {
+	const t = useTranslate();
+	const household = useHousehold();
+	const dates = useDateFormat();
+	const { money } = useMoneyFormat(settings.currency);
+	const isSearching = search.trim() !== '';
+	const isEmpty = isSearching ? products.length === 0 : months.length === 0;
+
+	return (
+		<>
+			<Head title={t('spending.my_purchases')} />
+			<Page>
+				<Button
+					variant="ghost"
+					className="-mt-2 mb-4 -ml-2.5 text-muted-foreground"
+					render={<Link route="spending.show" routeParams={{ household: household.id }} />}
+				>
+					<ArrowLeftIcon data-icon="inline-start" />
+					{t('spending.by_month')}
+				</Button>
+				<PageHeader title={t('spending.my_purchases')} />
+				<PurchaseSearch search={search} />
+				{isEmpty ? (
+					<Empty className="rounded-[14px] border bg-card">
+						<EmptyHeader>
+							<EmptyMedia variant="icon">{isSearching ? <SearchXIcon /> : <ReceiptTextIcon />}</EmptyMedia>
+							<EmptyTitle>{t(isSearching ? 'spending.no_match' : 'spending.no_purchase')}</EmptyTitle>
+						</EmptyHeader>
+					</Empty>
+				) : (
+					<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
+						{isSearching
+							? products.map((product) => <PurchasedProductCard key={product.name} product={product} />)
+							: months.map(({ month, total, trips }) => (
+									<section key={month} className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
+										<div className="flex items-baseline justify-between gap-3">
+											<h2 className="text-xl">{dates.month(month)}</h2>
+											{settings.isTracked && total > 0 && <b className="text-[17px] tabular-nums">{money(total)}</b>}
+										</div>
+										<TripList trips={trips} settings={settings} />
+									</section>
+								))}
+					</div>
+				)}
+			</Page>
+		</>
+	);
+}

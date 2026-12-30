@@ -249,6 +249,35 @@ export interface ShoppingItems {
   unit: string | null;
 }
 
+export interface ShoppingTripItems {
+  category: string;
+  container: string | null;
+  id: Generated<Int8>;
+  ingredient_id: string | null;
+  is_stored: boolean;
+  name: string;
+  quantity: number | null;
+  size: number | null;
+  trip_id: string;
+  unit: string | null;
+}
+
+export interface ShoppingTrips {
+  bought_on: string;
+  created_at: Timestamp;
+  household_id: string;
+  id: string;
+  non_food_total: number | null;
+  shop: string | null;
+  total: number | null;
+}
+
+export interface SpendingSettings {
+  currency: string;
+  household_id: string;
+  is_tracked: boolean;
+}
+
 export interface Users {
   created_at: Generated<Timestamp>;
   email: string;
@@ -283,5 +312,8 @@ export interface DB {
   recipe_steps: RecipeSteps;
   recipes: Recipes;
   shopping_items: ShoppingItems;
+  shopping_trip_items: ShoppingTripItems;
+  shopping_trips: ShoppingTrips;
+  spending_settings: SpendingSettings;
   users: Users;
 }

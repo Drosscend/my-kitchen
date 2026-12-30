@@ -45,5 +45,7 @@
 	"signed_out": "Melde dich an, um weiterzumachen",
 	"too_many_attempts": "Zu viele Versuche, versuch es später noch einmal",
 	"missing_quantity": "Sag, wie viel du genommen hast",
-	"already_taken_out": "Die Zutaten dieses Rezepts sind schon aus dem Vorrat genommen"
+	"already_taken_out": "Die Zutaten dieses Rezepts sind schon aus dem Vorrat genommen",
+	"shopping_trip_not_found": "Einkauf nicht gefunden",
+	"non_food_over_total": "Non-Food übersteigt die Summe"
 }

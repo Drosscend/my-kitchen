@@ -1,0 +1,235 @@
+import app from '@adonisjs/core/services/app';
+import { test } from '@japa/runner';
+import { today } from '#core/dates';
+import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
+import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
+import { RemoveShoppingTrip } from '#inventory/actions/remove_shopping_trip';
+import { SaveTripPayment } from '#inventory/actions/save_trip_payment';
+import { StorePurchases } from '#inventory/actions/store_purchases';
+import { UpdateSpendingSettings } from '#inventory/actions/update_spending_settings';
+import { monthlySpending, suggestedShops } from '#inventory/domain/spending';
+import { MonthSpendingQuery } from '#inventory/queries/month_spending_query';
+import { PurchaseSearchQuery } from '#inventory/queries/purchase_search_query';
+import { ShoppingTripQuery } from '#inventory/queries/shopping_trip_query';
+import { ShoppingTripsQuery } from '#inventory/queries/shopping_trips_query';
+import { SpendingSettingsQuery } from '#inventory/queries/spending_settings_query';
+import { SuggestedShopsQuery } from '#inventory/queries/suggested_shops_query';
+import { db } from '#shared/services/db';
+import { joinHousehold, ownHousehold } from '#tests/helpers/households';
+import { valueOf } from '#tests/helpers/results';
+import { resetState } from '#tests/helpers/state';
+import { createUser } from '#tests/helpers/users';
+
+function trip(boughtOn: string, total: number | null, nonFoodTotal: number | null = null) {
+	return { boughtOn, total, nonFoodTotal };
+}
+
+/**
+ * A kilogram of chicken put away, and detergent that never reached the pantry.
+ */
+async function firstTrip() {
+	const ada = await createUser('ada@example.com');
+	const bob = await createUser('bob@example.com');
+	await joinHousehold(bob, ada);
+	const household = await ownHousehold(ada);
+	const householdId = household.toString();
+	const addItems = await app.container.make(AddShoppingItems);
+	const storePurchases = await app.container.make(StorePurchases);
+
+	const listed = await addItems.execute(ada, {
+		householdId,
+		items: [{ name: 'Poulet', state: 'frozen' }, { name: 'Lessive' }],
+	});
+
+	const [chicken, detergent] = valueOf(listed).added;
+
+	const stored = await storePurchases.execute(ada, {
+		householdId,
+		purchases: [{ id: chicken.id, amount: { quantity: 1000, unit: 'g', container: 'packet', size: 1000 } }],
+		discarded: [detergent.id],
+	});
+
+	const { tripId, ingredients } = valueOf(stored);
+
+	return { ada, bob, household, householdId, tripId: tripId ?? '', chickenId: ingredients[0].id };
+}
+
+test.group('Monthly spending', () => {
+	test('compares a month with the one before, food apart from the rest', ({ assert }) => {
+		const trips = [
+			trip('2026-12-30', 2995, 650),
+			trip('2026-12-05', 1005),
+			trip('2026-12-02', null),
+			trip('2026-11-28', 5000, 1000),
+		];
+
+		const december = monthlySpending(trips, '2026-12', '2026-12');
+
+		assert.deepEqual(december.spending, { total: 4000, food: 3350, nonFood: 650 });
+		assert.deepEqual(december.change, { total: -1000, food: -650, nonFood: -350 });
+		assert.lengthOf(december.trips, 3);
+		assert.isNull(december.nextMonth);
+		assert.deepEqual(
+			december.months.map(({ month, total }) => [month, total]),
+			[
+				['2026-07', 0],
+				['2026-08', 0],
+				['2026-09', 0],
+				['2026-10', 0],
+				['2026-11', 5000],
+				['2026-12', 4000],
+			],
+		);
+	});
+
+	test('compares nothing with a month that tells no price', ({ assert }) => {
+		const january = monthlySpending([trip('2027-01-03', 1000), trip('2026-12-30', null)], '2027-01', '2027-01');
+
+		assert.isNull(january.change);
+		assert.equal(january.previousMonth, '2026-12');
+	});
+
+	test('ends the six months at {asked} on {last}')
+		.with([
+			{ asked: '2026-07', last: '2026-12' },
+			{ asked: '2026-06', last: '2026-06' },
+			{ asked: '2027-03', last: '2026-12' },
+		])
+		.run(({ assert }, { asked, last }) => {
+			assert.equal(monthlySpending([], asked, '2026-12').months.at(-1)?.month, last);
+		});
+
+	test('suggests the shops of the household before those of the country', ({ assert }) => {
+		assert.deepEqual(suggestedShops(['Biocoop', 'Lidl'], 'fr'), ['Biocoop', 'Lidl', 'Carrefour']);
+	});
+});
+
+test.group('Shopping trips', (group) => {
+	group.each.setup(() => resetState());
+
+	test('remembers what was put away and what was not, even once the product is gone', async ({ assert }) => {
+		const { ada, bob, household, householdId, tripId, chickenId } = await firstTrip();
+		const tripQuery = await app.container.make(ShoppingTripQuery);
+		const removeIngredient = await app.container.make(RemoveIngredient);
+
+		await removeIngredient.execute(ada, { householdId, id: chickenId });
+
+		const remembered = await tripQuery.execute(bob, household, tripId);
+		assert.equal(remembered?.boughtOn, today(ada.timeZone));
+		assert.equal(remembered?.storedCount, 1);
+		assert.containsSubset(remembered?.items, [
+			{ name: 'Poulet', isStored: true, amount: { quantity: 1000, unit: 'g', container: 'packet', size: 1000 } },
+			{ name: 'Lessive', isStored: false, amount: null },
+		]);
+	});
+
+	test('remembers nothing when nothing was bought', async ({ assert }) => {
+		const { ada, householdId } = await firstTrip();
+		const storePurchases = await app.container.make(StorePurchases);
+
+		const stored = await storePurchases.execute(ada, { householdId, purchases: [] });
+
+		assert.isNull(valueOf(stored).tripId);
+	});
+
+	test('counts what a member paid, and refuses more non-food than the total', async ({ assert }) => {
+		const { ada, bob, household, householdId, tripId } = await firstTrip();
+		const savePayment = await app.container.make(SaveTripPayment);
+		const monthSpending = await app.container.make(MonthSpendingQuery);
+		const suggested = await app.container.make(SuggestedShopsQuery);
+		const payment = { householdId, id: tripId, shop: 'Biocoop', total: 2995 };
+
+		const refused = await savePayment.execute(bob, { ...payment, nonFoodTotal: 3000 });
+		const withoutTotal = await savePayment.execute(bob, { ...payment, total: null, nonFoodTotal: 100 });
+		const unknown = await savePayment.execute(bob, { ...payment, id: 'unknown', nonFoodTotal: 0 });
+		await savePayment.execute(bob, { ...payment, nonFoodTotal: 650 });
+
+		const month = await monthSpending.execute(ada, household, {});
+		const shops = await suggested.execute(ada, household);
+		assert.deepEqual(refused, { ok: false, error: { type: 'non_food_over_total' } });
+		assert.deepEqual(withoutTotal, { ok: false, error: { type: 'non_food_over_total' } });
+		assert.deepEqual(unknown, { ok: false, error: { type: 'shopping_trip_not_found' } });
+		assert.deepEqual(month?.spending, { total: 2995, food: 2345, nonFood: 650 });
+		assert.equal(shops?.[0], 'Biocoop');
+	});
+
+	test('finds when a product was bought, whatever its accents and plural', async ({ assert }) => {
+		const { ada, household, tripId } = await firstTrip();
+		const search = await app.container.make(PurchaseSearchQuery);
+
+		const found = await search.execute(ada, household, { search: 'POULÉ' });
+		const nothing = await search.execute(ada, household, { search: 'café' });
+		const blank = await search.execute(ada, household, {});
+
+		assert.lengthOf(found ?? [], 1);
+		assert.containsSubset(found, [{ name: 'Poulet', purchases: [{ tripId, amount: { quantity: 1000 } }] }]);
+		assert.deepEqual(nothing, []);
+		assert.deepEqual(blank, []);
+	});
+
+	test('keeps the stock and the currency of the household when a trip or the prices go', async ({ assert }) => {
+		const { ada, bob, household, householdId, tripId } = await firstTrip();
+		const removeTrip = await app.container.make(RemoveShoppingTrip);
+		const updateSettings = await app.container.make(UpdateSpendingSettings);
+		const settings = await app.container.make(SpendingSettingsQuery);
+		const before = await settings.execute(ada, household);
+
+		const refused = await updateSettings.execute(bob, { householdId, isTracked: false });
+		const untouched = await settings.execute(bob, household);
+		await updateSettings.execute(ada, { householdId, currency: 'CHF' });
+		await updateSettings.execute(ada, { householdId, isTracked: false });
+		await removeTrip.execute(bob, { householdId, id: tripId });
+
+		const after = await settings.execute(ada, household);
+		const batches = await db.selectFrom('ingredient_batches').select('quantity').execute();
+		const trips = await db.selectFrom('shopping_trips').select('id').execute();
+		assert.deepEqual(refused, { ok: false, error: { type: 'not_creator' } });
+		assert.deepEqual(before, { isTracked: true, currency: 'EUR', canManage: true });
+		assert.deepEqual(untouched, { isTracked: true, currency: 'EUR', canManage: false });
+		assert.deepEqual(after, { isTracked: false, currency: 'CHF', canManage: true });
+		assert.deepEqual(batches, [{ quantity: 1000 }]);
+		assert.lengthOf(trips, 0);
+	});
+
+	test('answers a stranger as if the household did not exist, and changes nothing', async ({ assert }) => {
+		const { household, householdId, tripId } = await firstTrip();
+		const eve = await createUser('eve@example.com');
+		const savePayment = await app.container.make(SaveTripPayment);
+		const removeTrip = await app.container.make(RemoveShoppingTrip);
+		const updateSettings = await app.container.make(UpdateSpendingSettings);
+		const trips = await app.container.make(ShoppingTripsQuery);
+		const tripQuery = await app.container.make(ShoppingTripQuery);
+		const month = await app.container.make(MonthSpendingQuery);
+		const search = await app.container.make(PurchaseSearchQuery);
+		const settings = await app.container.make(SpendingSettingsQuery);
+		const suggested = await app.container.make(SuggestedShopsQuery);
+
+		const refusals = [
+			await savePayment.execute(eve, { householdId, id: tripId, shop: 'Lidl', total: 100, nonFoodTotal: null }),
+			await removeTrip.execute(eve, { householdId, id: tripId }),
+		];
+
+		const settingsRefusal = await updateSettings.execute(eve, { householdId, isTracked: false });
+
+		const reads = [
+			await trips.execute(eve, household),
+			await tripQuery.execute(eve, household, tripId),
+			await month.execute(eve, household, {}),
+			await search.execute(eve, household, { search: 'poulet' }),
+			await settings.execute(eve, household),
+			await suggested.execute(eve, household),
+		];
+
+		const stored = await db.selectFrom('shopping_trips').select(['shop', 'total']).execute();
+		const storedSettings = await db.selectFrom('spending_settings').selectAll().execute();
+
+		for (const refusal of refusals) {
+			assert.deepEqual(refusal, { ok: false, error: { type: 'household_not_found' } });
+		}
+
+		assert.deepEqual(settingsRefusal, { ok: false, error: { type: 'not_creator' } });
+		assert.deepEqual(reads, [null, null, null, null, null, null]);
+		assert.deepEqual(stored, [{ shop: null, total: null }]);
+		assert.lengthOf(storedSettings, 0);
+	});
+});

@@ -76,6 +76,12 @@ Part of the inventory capability.
 
 **Storing the purchases** ("Ranger mes achats"): turning the basket into batches of the pantry, after a summary of the stock before and after. A fresh product may be stored without a date.
 
+**Shopping trip** ("Passage en magasin"): the purchases stored in one go, with their day, and what never reached the pantry. A member may add the shop and what it cost. Removing it changes nothing in the pantry.
+
+**Non-food** ("Le reste"): the part of a total that is not food. The rest of the total is food.
+
+**Spending settings** ("Achats et prix"): whether a household follows its prices, on by default, and its currency. Only the creator changes them. Off, the application asks and shows no price, and still remembers the trips.
+
 ## Recipes
 
 **Recipe**: a title, a description, base servings, notes, ingredients and steps, owned by a household and edited by any of its members. Nobody is credited for it.

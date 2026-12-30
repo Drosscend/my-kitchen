@@ -26,5 +26,7 @@
 	"password_changed": "Mot de passe modifié",
 	"password_set": "Mot de passe défini",
 	"email_change_sent": "Un lien de confirmation a été envoyé à {email}, l’adresse changera une fois confirmée",
-	"recipe_taken_out": "Garde-manger à jour"
+	"recipe_taken_out": "Garde-manger à jour",
+	"trip_removed": "Passage supprimé",
+	"spending_off": "Prix désactivés. Tu peux les réactiver sur la page du foyer."
 }

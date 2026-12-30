@@ -46,7 +46,7 @@
 		"deletion_title": "Exclusão da conta",
 		"deletion": "Ao excluir sua conta, você pode dizer o motivo. Sua resposta é enviada por e-mail ao responsável pelo site com a idade da conta, sem seu nome nem seu e-mail, e o motivo escolhido é contabilizado na medição de audiência. Ela serve apenas para melhorar o aplicativo.",
 		"content_title": "Estoque, compras e receitas",
-		"content": "Os ingredientes, seus lotes e datas de validade, a lista de compras e as receitas ficam ligados à sua casa. Somente os membros dela e os assistentes que eles autorizam têm acesso, exceto ao que você compartilha por conta própria no modo cozinha.",
+		"content": "Os ingredientes, seus lotes e datas de validade, a lista de compras, suas compras com a loja e o preço, e as receitas ficam ligados à sua casa. Somente os membros dela e os assistentes que eles autorizam têm acesso, exceto ao que você compartilha por conta própria no modo cozinha.",
 		"cooking_title": "Modo cozinha compartilhado",
 		"cooking": "Iniciar uma sessão de cozinha cria uma cópia da receita, que qualquer pessoa que conheça o código de seis dígitos pode consultar sem conta. Ela deixa de ficar acessível seis horas após a última alteração, ou após o fim do último timer, se ele terminar mais tarde, e depois é excluída.",
 		"google_title": "Login com o Google",
@@ -76,7 +76,7 @@
 	"retention": {
 		"title": "Prazos de conservação",
 		"account": "Conta: enquanto você não a excluir na página da conta, o que a apaga de forma imediata e definitiva.",
-		"content": "Estoque, lista de compras e receitas: enquanto a casa existir. Uma casa que só tem você como membro é excluída junto com sua conta. Uma casa compartilhada fica com os outros membros, com tudo o que ela contém.",
+		"content": "Estoque, lista de compras, compras e receitas: enquanto a casa existir. Uma casa que só tem você como membro é excluída junto com sua conta. Uma casa compartilhada fica com os outros membros, com tudo o que ela contém.",
 		"links": "Links de confirmação de e-mail: 24 horas. Links de redefinição de senha: 1 hora.",
 		"cooking": "Sessões de cozinha compartilhadas: inacessíveis 6 horas após a última alteração, ou ao fim do último timer, se ele terminar mais tarde, e excluídas quando outra sessão é iniciada.",
 		"devices": "Aparelhos com notificações: até serem removidos, ou até que o navegador cancele a inscrição.",

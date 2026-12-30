@@ -18,5 +18,7 @@
 	"store_purchases": "Ranger les achats",
 	"list_households": "Lister les foyers",
 	"link_recipe_ingredients": "Relier une recette au garde-manger",
-	"plan_recipe": "Prévoir une recette"
+	"plan_recipe": "Prévoir une recette",
+	"list_shopping_trips": "Lister les passages en magasin",
+	"record_trip_payment": "Noter le prix d’un passage"
 }

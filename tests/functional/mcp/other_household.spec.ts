@@ -18,6 +18,7 @@ async function storedKitchens() {
 		ingredients: await db.selectFrom('ingredients').selectAll().execute(),
 		batches: await db.selectFrom('ingredient_batches').selectAll().execute(),
 		shoppingItems: await db.selectFrom('shopping_items').selectAll().execute(),
+		shoppingTrips: await db.selectFrom('shopping_trips').selectAll().execute(),
 		recipes: await db.selectFrom('recipes').selectAll().execute(),
 		recipeIngredients: await db.selectFrom('recipe_ingredients').selectAll().execute(),
 		recipeSteps: await db.selectFrom('recipe_steps').selectAll().execute(),
@@ -45,14 +46,21 @@ test.group('MCP and another household', (group) => {
 
 		const bobItems = await rpc(client, bobToken, 'tools/call', {
 			name: 'add_shopping_items',
-			arguments: { items: [{ name: 'Lait' }] },
+			arguments: { items: [{ name: 'Lait' }, { name: 'Riz' }] },
 		});
 
 		const bobRecipe = await rpc(client, bobToken, 'tools/call', { name: 'add_recipe', arguments: { recipe: BREAD } });
 
 		const [adaIngredient] = structured<AddedIngredients>(adaYogurts).ingredients;
 		const [bobIngredient] = structured<AddedIngredients>(bobYogurts).ingredients;
-		const [bobItem] = structured<{ added: { id: string }[] }>(bobItems).added;
+		const [bobItem, bobRice] = structured<{ added: { id: string }[] }>(bobItems).added;
+
+		const bobPurchase = await rpc(client, bobToken, 'tools/call', {
+			name: 'store_purchases',
+			arguments: { purchases: [{ id: bobRice.id, amount: { quantity: 500, unit: 'g' } }] },
+		});
+
+		const { tripId } = structured<{ tripId: string }>(bobPurchase);
 		const recipeId = structured<{ recipe: { id: string } }>(bobRecipe).recipe.id;
 		const id = bobIngredient.id;
 		const batchId = bobIngredient.batches[0].id;
@@ -74,6 +82,7 @@ test.group('MCP and another household', (group) => {
 			{ name: 'consume_ingredients', arguments: { items: [{ id, quantity: 1 }] } },
 			{ name: 'remove_ingredient', arguments: { id } },
 			{ name: 'update_shopping_item', arguments: { id: bobItem.id, taken: { quantity: 5, unit: 'piece' } } },
+			{ name: 'record_trip_payment', arguments: { id: tripId, shop: 'Lidl', total: 100, nonFoodTotal: null } },
 			{ name: 'store_purchases', arguments: { purchases: [{ id: bobItem.id, expiresOn: null }] } },
 		];
 

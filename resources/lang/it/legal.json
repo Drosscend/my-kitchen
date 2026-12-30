@@ -46,7 +46,7 @@
 		"deletion_title": "Eliminazione dell’account",
 		"deletion": "Quando elimini il tuo account, puoi dire perché. La tua risposta è inviata via email al gestore con l’età dell’account, senza il tuo nome né il tuo indirizzo, e il motivo scelto è conteggiato nelle statistiche di utilizzo. Serve solo a migliorare l’applicazione.",
 		"content_title": "Inventario, spesa e ricette",
-		"content": "Gli ingredienti, le loro confezioni e date di scadenza, la lista della spesa e le ricette sono legati alla tua casa. Vi hanno accesso solo i suoi membri e gli assistenti che essi autorizzano, salvo ciò che condividi tu in modalità cucina.",
+		"content": "Gli ingredienti, le loro confezioni e date di scadenza, la lista della spesa, i tuoi acquisti con negozio e prezzo e le ricette sono legati alla tua casa. Vi hanno accesso solo i suoi membri e gli assistenti che essi autorizzano, salvo ciò che condividi tu in modalità cucina.",
 		"cooking_title": "Modalità cucina condivisa",
 		"cooking": "Avviare una sessione di cucina crea una copia della ricetta, consultabile senza account da chiunque ne conosca il codice a sei cifre. Smette di essere accessibile sei ore dopo l’ultima modifica, o dopo la fine dell’ultimo timer se termina più tardi, poi viene eliminata.",
 		"google_title": "Accesso con Google",
@@ -76,7 +76,7 @@
 	"retention": {
 		"title": "Periodi di conservazione",
 		"account": "Account: finché non lo elimini dalla pagina dell’account, cosa che lo cancella subito e definitivamente.",
-		"content": "Inventario, lista della spesa e ricette: finché esiste la loro casa. Una casa senza altri membri è eliminata insieme al tuo account. Una casa condivisa resta agli altri membri, con tutto ciò che contiene.",
+		"content": "Inventario, lista della spesa, acquisti e ricette: finché esiste la loro casa. Una casa senza altri membri è eliminata insieme al tuo account. Una casa condivisa resta agli altri membri, con tutto ciò che contiene.",
 		"links": "Link di conferma dell’indirizzo: 24 ore. Link di reimpostazione della password: 1 ora.",
 		"cooking": "Sessioni di cucina condivise: inaccessibili 6 ore dopo l’ultima modifica, o alla fine dell’ultimo timer se termina più tardi, poi eliminate all’avvio di un’altra sessione.",
 		"devices": "Dispositivi con notifiche: fino alla loro rimozione, o finché il browser non annulla l’iscrizione.",
