@@ -1,10 +1,12 @@
-import { PackageCheckIcon } from 'lucide-react';
+import { ChevronUpIcon, PackageCheckIcon } from 'lucide-react';
 import { useState } from 'react';
 import { BasketDrawing } from '~/components/basket_drawing';
 import { BasketRow } from '~/components/basket_row';
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { ScanReceipt } from '~/components/scan_receipt';
 import { StorePurchasesDialog } from '~/components/store_purchases_dialog';
 import { Button } from '~/components/ui/button';
+import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { type Catalog } from '~/lib/catalog';
 import { type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
@@ -17,73 +19,62 @@ interface BasketProps {
 
 export function Basket({ items, catalog, canScan }: BasketProps) {
 	const t = useTranslate();
-	const [isStoring, setStoring] = useState(false);
+	const [dialog, setDialog] = useState<'basket' | 'store' | null>(null);
 	const taken = items.filter((item) => item.taken);
-	const progress = t('shopping.basket.progress', { taken: taken.length, total: items.length });
+	const counts = { taken: taken.length, total: items.length };
 
 	return (
 		<>
-			<section
-				data-folded={taken.length > 0 ? undefined : ''}
-				aria-labelledby="basket-title"
-				className="foldable lg:sticky lg:top-6"
-			>
-				<div className="min-h-0 overflow-clip [overflow-clip-margin:0.5rem]">
-					<div className="rounded-xl bg-note-ok px-4 pt-4 pb-2 ring-[1.5px] ring-sage">
-						<div className="flex items-center gap-3">
-							<BasketDrawing items={taken} className="-my-2 max-lg:hidden" />
-							<h2 id="basket-title" className="flex-1 text-xl">
-								{t('shopping.in_basket')}
-							</h2>
-							<span className="hidden font-semibold tabular-nums lg:inline">{progress}</span>
-						</div>
-						<ul className="mt-1.5">
-							{items.map((item) => (
-								<BasketRow key={item.id} item={item} catalog={catalog} />
-							))}
-						</ul>
-						<Button onClick={() => setStoring(true)} className="my-2 hidden h-12 w-full text-base lg:inline-flex">
-							<PackageCheckIcon data-icon="inline-start" />
-							{t('shopping.basket.store')}
-						</Button>
-					</div>
-				</div>
-			</section>
-
-			{items.length > 0 && (
-				<div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 px-3 pb-4 md:bottom-0 md:pb-6 lg:hidden">
-					<div className="pointer-events-auto relative mx-auto flex w-full max-w-lg items-center gap-3 rounded-2xl bg-card p-2 shadow-[0_12px_28px_-10px_rgb(41_35_30/0.5)] ring-1 ring-foreground/10">
-						<BasketDrawing items={taken} className="-mt-6" />
-						<span className="min-w-0 flex-1 text-[15px] font-semibold tabular-nums">
-							{progress}
-							<progress
-								aria-hidden
-								value={taken.length}
-								max={items.length}
-								className="mt-1.5 block h-1.5 w-full appearance-none overflow-hidden rounded-full [&::-moz-progress-bar]:bg-sage-foreground [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:bg-sage-foreground [&::-webkit-progress-value]:transition-[width] [&::-webkit-progress-value]:duration-300"
-							/>
-						</span>
-						{canScan && taken.length === 0 ? (
-							<ScanReceipt className="h-11 rounded-xl px-4 text-[15px]" />
-						) : (
+			<div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 px-3 pb-4 md:bottom-0 md:pb-6">
+				<div className="pointer-events-auto mx-auto flex w-full max-w-lg items-center gap-3 rounded-2xl bg-card p-2 shadow-[0_12px_28px_-10px_rgb(41_35_30/0.5)] ring-1 ring-foreground/10">
+					<DialogSheet open={dialog === 'basket'} onOpenChange={(open) => setDialog(open ? 'basket' : null)}>
+						<DialogTrigger
+							disabled={taken.length === 0}
+							className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl text-left text-[15px] font-semibold tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-default"
+						>
+							<BasketDrawing items={taken} className="-mt-6" />
+							{t('shopping.basket.progress', counts)}
+							{taken.length > 0 && <ChevronUpIcon aria-hidden className="size-4.5 shrink-0" />}
+						</DialogTrigger>
+						<DialogSheetContent>
+							<DialogHeader>
+								<DialogTitle className="pr-8 text-xl font-extrabold">{t('shopping.basket.title')}</DialogTitle>
+							</DialogHeader>
+							<ul className="-mt-4">
+								{items.map((item) => (
+									<BasketRow key={item.id} item={item} catalog={catalog} />
+								))}
+							</ul>
 							<Button
 								disabled={taken.length === 0}
-								onClick={() => setStoring(true)}
-								className="h-11 rounded-xl px-4 text-[15px] after:absolute after:inset-0 after:rounded-2xl"
+								onClick={() => setDialog('store')}
+								className="h-12 w-full text-base"
 							>
+								<PackageCheckIcon data-icon="inline-start" />
 								{t('shopping.basket.store')}
 							</Button>
-						)}
-					</div>
+						</DialogSheetContent>
+					</DialogSheet>
+					{canScan && taken.length === 0 ? (
+						<ScanReceipt className="h-11 rounded-xl px-4 text-[15px]" />
+					) : (
+						<Button
+							disabled={taken.length === 0}
+							onClick={() => setDialog('store')}
+							className="h-11 rounded-xl px-4 text-[15px]"
+						>
+							{t('shopping.basket.store')}
+						</Button>
+					)}
 				</div>
-			)}
+			</div>
 
 			<StorePurchasesDialog
 				items={taken}
 				catalog={catalog}
 				canScan={canScan}
-				open={isStoring}
-				onOpenChange={setStoring}
+				open={dialog === 'store'}
+				onOpenChange={(open) => setDialog(open ? 'store' : null)}
 			/>
 		</>
 	);

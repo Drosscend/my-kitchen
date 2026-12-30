@@ -5,12 +5,15 @@ import { type ReactNode } from 'react';
 import { type Data } from '@generated/data';
 import { CategoryMark } from '~/components/category_mark';
 import { Page } from '~/components/page';
+import { ReceiptsToCheck } from '~/components/receipts_to_check';
+import { ShoppingHeader } from '~/components/shopping_header';
 import { TripList } from '~/components/trip_list';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { staggerDelay } from '~/lib/motion';
+import { type ReceiptToCheck } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
@@ -18,7 +21,7 @@ import { type InertiaProps } from '~/types';
 
 type MonthSpending = Data.Inventory.MonthSpending;
 
-type PageProps = InertiaProps<{ spending: MonthSpending }>;
+type PageProps = InertiaProps<{ spending: MonthSpending; receipts: ReceiptToCheck[] }>;
 
 function MonthLink({ month, label, className, children }: MonthLinkProps) {
 	const household = useHousehold();
@@ -115,7 +118,7 @@ function SpendingPart({
 	);
 }
 
-export default function MonthSpendingPage({ spending }: PageProps) {
+export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const dates = useDateFormat();
@@ -129,21 +132,15 @@ export default function MonthSpendingPage({ spending }: PageProps) {
 		<>
 			<Head title={title} />
 			<Page>
-				<Button
-					variant="ghost"
-					className="-mt-2 mb-4 -ml-2.5 text-muted-foreground"
-					render={<Link route="shopping.index" routeParams={params} />}
-				>
-					<ArrowLeftIcon data-icon="inline-start" />
-					{t('shopping.title')}
-				</Button>
+				<ShoppingHeader current="purchases" receiptCount={receipts.length} />
+				<ReceiptsToCheck receipts={receipts} />
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
 					<section className="rounded-[14px] border bg-card px-4 pt-1.5 pb-4 sm:px-6">
 						<div className="flex items-center justify-between">
 							<MonthArrow month={spending.previousMonth} label={t('spending.previous_month')}>
 								<ArrowLeftIcon aria-hidden className="size-4.5" />
 							</MonthArrow>
-							<h1 className="text-[17px] font-bold">{title}</h1>
+							<h2 className="text-[17px] font-bold">{title}</h2>
 							{spending.nextMonth ? (
 								<MonthArrow month={spending.nextMonth} label={t('spending.next_month')}>
 									<ArrowRightIcon aria-hidden className="size-4.5" />

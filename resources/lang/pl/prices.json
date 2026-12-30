@@ -19,5 +19,7 @@
 	"from_last_purchases": "{perServing}, według ostatnich zakupów",
 	"uncounted": "Nie wliczono: {names}",
 	"estimate": "około {amount}",
-	"partial_estimate": "około {amount} za {count, plural, one {# artykuł} few {# artykuły} many {# artykułów} other {# artykułu}}"
+	"partial_estimate": "około {amount} za {count, plural, one {# artykuł} few {# artykuły} many {# artykułów} other {# artykułu}}",
+	"best_estimate": "około {amount} w najlepszej cenie",
+	"partial_best_estimate": "około {amount} w najlepszej cenie za {count, plural, one {# artykuł} few {# artykuły} many {# artykułów} other {# artykułu}}"
 }

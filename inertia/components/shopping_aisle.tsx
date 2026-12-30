@@ -3,22 +3,14 @@ import { usePage } from '@inertiajs/react';
 import { Reorder } from 'motion/react-m';
 import { useState } from 'react';
 import { ShoppingRow } from '~/components/shopping_row';
+import { AISLE_SWATCHES } from '~/lib/aisles';
 import { fitRows } from '~/lib/card_columns';
 import { type Catalog } from '~/lib/catalog';
 import { withItemPlaced } from '~/lib/optimistic';
 import { type ShoppingPrices } from '~/lib/prices';
 import { type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
-import { type Swatch } from '~/lib/swatch';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
-
-const AISLE_SWATCHES = {
-	produce: 'sage',
-	chilled: 'cornflower',
-	grocery: 'mustard',
-	frozen: 'cornflower',
-	other: 'neutral',
-} satisfies Record<ShoppingItem['aisle'], Swatch>;
 
 /**
  * Inertia shows the optimistic list a moment after the drop: until then, the order stays over the items it was dropped on.

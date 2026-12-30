@@ -19,5 +19,7 @@
 	"from_last_purchases": "{perServing}, in base ai tuoi ultimi acquisti",
 	"uncounted": "Non contati: {names}",
 	"estimate": "circa {amount}",
-	"partial_estimate": "circa {amount} per {count, plural, one {# articolo} other {# articoli}}"
+	"partial_estimate": "circa {amount} per {count, plural, one {# articolo} other {# articoli}}",
+	"best_estimate": "circa {amount} al miglior prezzo",
+	"partial_best_estimate": "circa {amount} al miglior prezzo per {count, plural, one {# articolo} other {# articoli}}"
 }

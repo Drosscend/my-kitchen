@@ -19,5 +19,7 @@
 	"from_last_purchases": "{perServing}, según tus últimas compras",
 	"uncounted": "Sin contar: {names}",
 	"estimate": "unos {amount}",
-	"partial_estimate": "unos {amount} por {count, plural, one {# artículo} other {# artículos}}"
+	"partial_estimate": "unos {amount} por {count, plural, one {# artículo} other {# artículos}}",
+	"best_estimate": "unos {amount} al mejor precio",
+	"partial_best_estimate": "unos {amount} al mejor precio por {count, plural, one {# artículo} other {# artículos}}"
 }

@@ -19,5 +19,7 @@
 	"from_last_purchases": "{perServing}, segundo suas últimas compras",
 	"uncounted": "Não contados: {names}",
 	"estimate": "cerca de {amount}",
-	"partial_estimate": "cerca de {amount} por {count, plural, one {# item} other {# itens}}"
+	"partial_estimate": "cerca de {amount} por {count, plural, one {# item} other {# itens}}",
+	"best_estimate": "cerca de {amount} pelo melhor preço",
+	"partial_best_estimate": "cerca de {amount} pelo melhor preço por {count, plural, one {# item} other {# itens}}"
 }

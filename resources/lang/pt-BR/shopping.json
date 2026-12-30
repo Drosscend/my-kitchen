@@ -1,6 +1,7 @@
 {
 	"add_item": "Adicionar um item",
 	"basket": {
+		"title": "Carrinho",
 		"progress": "{taken} de {total} na cesta",
 		"store": "Guardar minhas compras"
 	},
@@ -44,5 +45,32 @@
 	"planned_recipes": "Receitas planejadas",
 	"unplan": "Remover {name}",
 	"planned_to_buy": "{count, plural, =0 {Nada para comprar} one {# produto para comprar} other {# produtos para comprar}}",
-	"for_recipes": "Para {recipes}"
+	"for_recipes": "Para {recipes}",
+	"tabs": {
+		"list": "Lista",
+		"purchases": "Histórico"
+	},
+	"shops": {
+		"all": "Todas as lojas",
+		"empty": {
+			"here": "Nada para comprar aqui",
+			"elsewhere": "Nada mais barato em outra loja",
+			"deals": "Nenhum bom preço fora da sua lista"
+		},
+		"best_count": "{count} com o melhor preço aqui",
+		"unknown_count": "{count} sem preço conhecido",
+		"unknown_price": "Preço desconhecido",
+		"price_at": "{shop}: {price}",
+		"gain": "{amount} de economia",
+		"not_listed": "Fora da sua lista",
+		"low_stock": "Restam só {amount}",
+		"old_price": "Preço: {month}",
+		"add_deal": "Adicionar {name} à lista",
+		"parts": {
+			"here": "Comprar aqui",
+			"elsewhere": "Melhor em outra",
+			"deals": "Bons preços"
+		},
+		"beside_here": "{price} · aqui {here}"
+	}
 }

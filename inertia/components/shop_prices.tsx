@@ -1,22 +1,30 @@
 import { ShopMark } from '~/components/shop_mark';
+import { Stamp } from '~/components/stamp';
+import { useDateFormat } from '~/lib/dates';
 import { type ShoppingPrices, usePriceFormat } from '~/lib/prices';
+import { useTranslate } from '~/lib/translate';
 
-export function ShopPrices({ prices }: { prices: ShoppingPrices['items'][number] }) {
+export function ShopPrices({ prices }: { prices: Omit<ShoppingPrices['items'][number], 'itemId'> }) {
+	const t = useTranslate();
+	const dates = useDateFormat();
 	const { perUnit } = usePriceFormat(prices);
 
 	return (
-		<ul className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-note-ok px-3 py-2.5">
-			{prices.shops.map(({ shop, cents, isCheapest }) => (
-				<li
-					key={shop}
-					data-cheapest={isCheapest ? '' : undefined}
-					className="flex items-center gap-2.5 text-base tabular-nums data-cheapest:font-bold data-cheapest:text-sage-foreground"
-				>
-					<ShopMark shop={shop} className="size-8" />
-					<span className="sr-only">{shop}</span>
-					{perUnit(cents)}
-				</li>
-			))}
-		</ul>
+		<section>
+			<h3 className="text-base font-bold">{t('prices.by_shop')}</h3>
+			<ul className="divide-y divide-dashed">
+				{prices.shops.map(({ shop, boughtOn, cents, isCheapest }) => (
+					<li key={shop} className="flex min-h-14 items-center gap-3">
+						<ShopMark shop={shop} />
+						<span className="min-w-0 flex-1">
+							<span className="block truncate text-base font-semibold">{shop}</span>
+							<span className="block text-muted-foreground">{dates.day(boughtOn)}</span>
+						</span>
+						{isCheapest && <Stamp tone="ok">{t('prices.cheapest')}</Stamp>}
+						<b className="shrink-0 text-base tabular-nums">{perUnit(cents)}</b>
+					</li>
+				))}
+			</ul>
+		</section>
 	);
 }

@@ -92,11 +92,13 @@ Part of the inventory capability.
 
 **Rise** ("Plus cher qu’avant"): a product that costs at least a tenth more than the time before in the same shop.
 
-**Estimate** ("environ …"): what the list would cost at the last prices. It says how many items it counts when some have no price.
+**Estimate** ("environ …"): what the list would cost, each item in its best shop once several are known, else at its last price. It says how many items it counts when some have no price.
 
-**Cost of a recipe** ("Coût de la recette"): its ingredients at their last price. Spoons, pinches and products without a price are left out and named.
+**Best shop** ("au meilleur prix"): among the shops where a product was bought over the last twelve months, the one whose last price is the lowest. It takes two shops to have one.
 
-**Followed prices** ("Suivre les prix"): whether a household follows its prices, on by default, with its currency. Only the creator changes them. Off, the application asks and shows no price, and still remembers the trips.
+**Chosen shop** ("Magasin"): the shop a member says they are in, which splits the list in two: what to get here ("À prendre ici"), at its best price or with nothing to compare, and what is cheaper in another shop ("Mieux ailleurs"). Offered once the household knows two shops.
+
+**Good price** ("Bon prix"): a product of the pantry that is not on the list and costs at least a tenth less in the chosen shop than in any other.
 
 ## Recipes
 

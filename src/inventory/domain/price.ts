@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon';
 import { normalizeText, productKey } from '#core/text';
 import { addAmounts, type Amount } from '#inventory/domain/amount';
 import { NO_PACK, quantityInUnit, type Pack } from '#inventory/domain/ingredient';
@@ -33,7 +34,7 @@ export interface PriceHistory extends UnitPrice {
 	 */
 	change: number | null;
 	/**
-	 * The last price of each shop, the cheapest first.
+	 * The last price of each shop over a year, the cheapest first.
 	 */
 	shops: { shop: string; boughtOn: string; cents: number; isCheapest: boolean }[];
 	/**
@@ -95,6 +96,18 @@ function comparablePurchases(purchases: PricedPurchase[]) {
 	return mergedByTrip(purchases.filter((purchase) => countingOf(purchase) === countingOf(last)));
 }
 
+const COMPARED_MONTHS = 12;
+
+const RECENT_MONTHS = 3;
+
+function monthsBefore(day: string, months: number) {
+	return DateTime.fromISO(day, { zone: 'utc' }).minus({ months }).toFormat('yyyy-MM-dd');
+}
+
+export function isOldPrice(boughtOn: string, today: string) {
+	return boughtOn < monthsBefore(today, RECENT_MONTHS);
+}
+
 function pricesByShop(purchases: PricedPurchase[]): PriceHistory['shops'] {
 	const known = purchases.flatMap((purchase) =>
 		purchase.shop === null ? [] : [{ shop: purchase.shop, boughtOn: purchase.boughtOn, cents: unitCents(purchase) }],
@@ -115,7 +128,39 @@ function pricesByShop(purchases: PricedPurchase[]): PriceHistory['shops'] {
 /**
  * Below this, a price moves without anybody noticing.
  */
-const NOTICED_RISE_PERCENT = 10;
+const NOTICED_PERCENT = 10;
+
+function percentAbove(cents: number, base: number) {
+	return base > 0 ? Math.round(((cents - base) / base) * 100) : 0;
+}
+
+/**
+ * Where a product stands in a shop: at its best price, cheaper elsewhere, or with nothing to compare.
+ */
+export function shopStanding(shops: PriceHistory['shops'], shop: string) {
+	const [best, ...others] = shops;
+
+	if (others.length === 0) {
+		return 'uncompared';
+	}
+
+	return shops.find((candidate) => candidate.shop === shop)?.cents === best.cents ? 'best' : 'elsewhere';
+}
+
+/**
+ * Null unless the shop is cheaper than every other one by enough to notice.
+ */
+export function dealIn(shops: PriceHistory['shops'], shop: string) {
+	const [best, next] = shops;
+
+	if (!next || best.shop !== shop) {
+		return null;
+	}
+
+	const percent = percentAbove(next.cents, best.cents);
+
+	return percent >= NOTICED_PERCENT ? { best, next, percent } : null;
+}
 
 export interface PriceRise {
 	cents: number;
@@ -127,7 +172,14 @@ export interface PriceRise {
 /**
  * The prices of a household, its purchases coming the last one first.
  */
-export function priceBook(purchases: PricedPurchase[], currency: Currency) {
+export function priceBook(purchases: PricedPurchase[], currency: Currency, today: string) {
+	const comparedSince = monthsBefore(today, COMPARED_MONTHS);
+
+	const recentByShop = Map.groupBy(
+		purchases.filter(({ shop, boughtOn }) => shop !== null && boughtOn >= comparedSince),
+		({ shop }) => shopKey(shop),
+	);
+
 	const ranks = new Map(purchases.map((purchase, index) => [purchase, index]));
 	const byIngredient = Map.groupBy(purchases, ({ ingredientId }) => ingredientId);
 	const byName = Map.groupBy(purchases, ({ name }) => productKey(name));
@@ -161,7 +213,14 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency) {
 			price && {
 				...price,
 				change: found.length > 1 ? unitCents(found[0]) - unitCents(found[1]) : null,
-				shops: pricesByShop(found),
+				shops: pricesByShop(
+					found
+						.filter(({ boughtOn }) => boughtOn >= comparedSince)
+						.map((purchase) => ({
+							...purchase,
+							shop: recentByShop.get(shopKey(purchase.shop))?.[0].shop ?? null,
+						})),
+				),
 				purchases: found.map((purchase) => ({
 					tripId: purchase.tripId,
 					boughtOn: purchase.boughtOn,
@@ -221,12 +280,17 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency) {
 
 		const cents = unitCents(purchase);
 		const previousCents = unitCents(previous);
-		const percent = previousCents > 0 ? Math.round(((cents - previousCents) / previousCents) * 100) : 0;
+		const percent = percentAbove(cents, previousCents);
 
-		return percent >= NOTICED_RISE_PERCENT ? { cents, previousCents, previousOn: previous.boughtOn, percent } : null;
+		return percent >= NOTICED_PERCENT ? { cents, previousCents, previousOn: previous.boughtOn, percent } : null;
 	}
 
-	return { currency, priceOf, historyOf, costOf, riseOf };
+	/**
+	 * The last one visited first, each under the name it was last given.
+	 */
+	const shops = [...recentByShop.values()].flatMap(([{ shop }]) => shop ?? []);
+
+	return { currency, shops, priceOf, historyOf, costOf, riseOf };
 }
 
 export type PriceBook = ReturnType<typeof priceBook>;

@@ -16,7 +16,7 @@ export function ShoppingList({ items, plannedRecipes, prices, catalog }: Shoppin
 	const aisles = Map.groupBy(items, (item) => item.aisle);
 
 	return (
-		<div className="card-columns grid-cols-1 gap-x-6 md:grid-cols-2 lg:in-data-basket:grid-cols-1 xl:grid-cols-3 xl:in-data-basket:grid-cols-2">
+		<div className="card-columns grid-cols-1 gap-x-6 md:grid-cols-2 xl:grid-cols-3">
 			{[...aisles].map(([aisle, aisleItems]) => (
 				<ShoppingAisle
 					key={aisle}

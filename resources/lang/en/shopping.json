@@ -1,6 +1,7 @@
 {
 	"add_item": "Add an item",
 	"basket": {
+		"title": "Basket",
 		"progress": "{taken} of {total} taken",
 		"store": "Put my shopping away"
 	},
@@ -44,5 +45,32 @@
 	"planned_recipes": "Planned recipes",
 	"unplan": "Remove {name}",
 	"planned_to_buy": "{count, plural, =0 {Nothing to buy} one {# product to buy} other {# products to buy}}",
-	"for_recipes": "For {recipes}"
+	"for_recipes": "For {recipes}",
+	"tabs": {
+		"list": "List",
+		"purchases": "Purchases"
+	},
+	"shops": {
+		"all": "All shops",
+		"empty": {
+			"here": "Nothing to get here",
+			"elsewhere": "Nothing cheaper elsewhere",
+			"deals": "No good price outside your list"
+		},
+		"best_count": "{count} at the best price here",
+		"unknown_count": "{count} with no known price",
+		"unknown_price": "Unknown price",
+		"price_at": "{shop}: {price}",
+		"gain": "{amount} to save",
+		"not_listed": "Not on your list",
+		"low_stock": "Only {amount} left",
+		"old_price": "Price: {month}",
+		"add_deal": "Add {name} to the list",
+		"parts": {
+			"here": "Get here",
+			"elsewhere": "Better elsewhere",
+			"deals": "Good prices"
+		},
+		"beside_here": "{price} · here {here}"
+	}
 }

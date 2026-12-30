@@ -119,7 +119,7 @@ export function AddItemForm(props: AddItemFormProps) {
 					add({ name });
 				}
 			}}
-			className="relative flex h-12 items-center rounded-xl border border-input bg-card shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 lg:w-md"
+			className="relative flex h-12 min-w-0 flex-1 items-center rounded-xl border border-input bg-card shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 lg:w-md lg:flex-none"
 		>
 			<Autocomplete
 				filter={false}

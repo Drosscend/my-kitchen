@@ -3,7 +3,7 @@ import { type ReactElement, useState } from 'react';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { PriceCurve } from '~/components/price_curve';
 import { ShopMark } from '~/components/shop_mark';
-import { Stamp } from '~/components/stamp';
+import { ShopPrices } from '~/components/shop_prices';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { useDateFormat } from '~/lib/dates';
 import { type PriceHistory, usePriceFormat } from '~/lib/prices';
@@ -41,24 +41,7 @@ function PriceDetails({ history }: { history: PriceHistory }) {
 				)}
 			</div>
 			{history.purchases.length > 1 && <PriceCurve history={history} />}
-			{history.shops.length > 1 && (
-				<section>
-					<h3 className="text-base font-bold">{t('prices.by_shop')}</h3>
-					<ul className="divide-y divide-dashed">
-						{history.shops.map(({ shop, boughtOn, cents, isCheapest }) => (
-							<li key={shop} className="flex min-h-14 items-center gap-3">
-								<ShopMark shop={shop} />
-								<span className="min-w-0 flex-1">
-									<span className="block truncate text-base font-semibold">{shop}</span>
-									<span className="block text-muted-foreground">{dates.day(boughtOn)}</span>
-								</span>
-								{isCheapest && <Stamp tone="ok">{t('prices.cheapest')}</Stamp>}
-								<b className="shrink-0 text-base tabular-nums">{perUnit(cents)}</b>
-							</li>
-						))}
-					</ul>
-				</section>
-			)}
+			{history.shops.length > 1 && <ShopPrices prices={history} />}
 			<section>
 				<h3 className="text-base font-bold">{t('prices.all_purchases')}</h3>
 				<ul className="divide-y divide-dashed">

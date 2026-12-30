@@ -15,19 +15,20 @@ import { type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { type ShoppingPrices } from '~/lib/prices';
 import { measureOf } from '~/lib/shopping_stock';
-import { type ShoppingItem } from '~/lib/shopping_types';
+import { type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useShoppingItemActions } from '~/lib/use_shopping_item_actions';
 
 interface ItemDialogProps {
 	item: ShoppingItem;
+	recipes: PlannedRecipe[];
 	prices: ShoppingPrices['items'][number] | undefined;
 	catalog: Catalog;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }
 
-function ItemForm({ item, prices, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
+function ItemForm({ item, recipes, prices, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
 	const { want, remove } = useShoppingItemActions(item);
 	const [choice, setChoice] = useState(() => choiceOf(item.wanted ?? item.usualAmount));
 	const [category, setCategory] = useState<string>(item.category);
@@ -50,6 +51,11 @@ function ItemForm({ item, prices, catalog, onOpenChange }: Omit<ItemDialogProps,
 				<p className="min-w-0 flex-1 text-muted-foreground">
 					<span className="block font-semibold text-foreground">{t(`catalog.categories.${item.category}`)}</span>
 					{isLinked ? <StockLevel item={item} /> : t('shopping.not_in_pantry')}
+					{recipes.length > 0 && (
+						<span className="block">
+							{t('shopping.for_recipes', { recipes: recipes.map(({ title }) => title).join(' · ') })}
+						</span>
+					)}
 				</p>
 				{!isLinked && (
 					<Button
@@ -71,7 +77,7 @@ function ItemForm({ item, prices, catalog, onOpenChange }: Omit<ItemDialogProps,
 					/>
 				</FormField>
 			)}
-			{prices && <ShopPrices prices={prices} />}
+			{prices && prices.shops.length > 0 && <ShopPrices prices={prices} />}
 			<b className="text-base">{t('shopping.wanted')}</b>
 			<AmountField choice={choice} catalog={catalog} measure={measureOf(item)} onChange={setChoice} />
 			<Button type="submit" size="lg" className="h-12 text-base">

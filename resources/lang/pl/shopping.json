@@ -1,6 +1,7 @@
 {
 	"add_item": "Dodaj produkt",
 	"basket": {
+		"title": "Koszyk",
 		"progress": "{taken} z {total} w koszyku",
 		"store": "Schowaj zakupy"
 	},
@@ -44,5 +45,32 @@
 	"planned_recipes": "Zaplanowane przepisy",
 	"unplan": "Usuń: {name}",
 	"planned_to_buy": "{count, plural, =0 {Nic do kupienia} one {# produkt do kupienia} few {# produkty do kupienia} many {# produktów do kupienia} other {# produktu do kupienia}}",
-	"for_recipes": "Na: {recipes}"
+	"for_recipes": "Na: {recipes}",
+	"tabs": {
+		"list": "Lista",
+		"purchases": "Historia"
+	},
+	"shops": {
+		"all": "Wszystkie sklepy",
+		"empty": {
+			"here": "Nic do kupienia tutaj",
+			"elsewhere": "Nic nie jest tańsze gdzie indziej",
+			"deals": "Brak dobrych cen spoza twojej listy"
+		},
+		"best_count": "W najlepszej cenie tutaj: {count}",
+		"unknown_count": "Bez znanej ceny: {count}",
+		"unknown_price": "Cena nieznana",
+		"price_at": "{shop}: {price}",
+		"gain": "Do zaoszczędzenia: {amount}",
+		"not_listed": "Spoza twojej listy",
+		"low_stock": "Zostało tylko {amount}",
+		"old_price": "Cena: {month}",
+		"add_deal": "Dodaj do listy: {name}",
+		"parts": {
+			"here": "Kup tutaj",
+			"elsewhere": "Taniej gdzie indziej",
+			"deals": "Okazje"
+		},
+		"beside_here": "{price} · tutaj {here}"
+	}
 }

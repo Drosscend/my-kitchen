@@ -19,5 +19,7 @@
 	"from_last_purchases": "{perServing}, op basis van je laatste aankopen",
 	"uncounted": "Niet meegeteld: {names}",
 	"estimate": "ongeveer {amount}",
-	"partial_estimate": "ongeveer {amount} voor {count, plural, one {# artikel} other {# artikelen}}"
+	"partial_estimate": "ongeveer {amount} voor {count, plural, one {# artikel} other {# artikelen}}",
+	"best_estimate": "ongeveer {amount} voor de beste prijs",
+	"partial_best_estimate": "ongeveer {amount} voor de beste prijs voor {count, plural, one {# artikel} other {# artikelen}}"
 }

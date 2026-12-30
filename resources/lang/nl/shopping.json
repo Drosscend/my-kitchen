@@ -1,6 +1,7 @@
 {
 	"add_item": "Artikel toevoegen",
 	"basket": {
+		"title": "Mandje",
 		"progress": "{taken} van {total} gepakt",
 		"store": "Boodschappen opbergen"
 	},
@@ -44,5 +45,32 @@
 	"planned_recipes": "Geplande recepten",
 	"unplan": "{name} verwijderen",
 	"planned_to_buy": "{count, plural, =0 {Niets te kopen} one {# product te kopen} other {# producten te kopen}}",
-	"for_recipes": "Voor {recipes}"
+	"for_recipes": "Voor {recipes}",
+	"tabs": {
+		"list": "Lijst",
+		"purchases": "Aankopen"
+	},
+	"shops": {
+		"all": "Alle winkels",
+		"empty": {
+			"here": "Hier hoef je niets te kopen",
+			"elsewhere": "Niets is elders goedkoper",
+			"deals": "Geen goede prijs buiten je lijst"
+		},
+		"best_count": "{count} hier voor de beste prijs",
+		"unknown_count": "{count} zonder bekende prijs",
+		"unknown_price": "Prijs onbekend",
+		"price_at": "{shop}: {price}",
+		"gain": "{amount} te besparen",
+		"not_listed": "Niet op je lijst",
+		"low_stock": "Nog maar {amount}",
+		"old_price": "Prijs: {month}",
+		"add_deal": "{name} op de lijst zetten",
+		"parts": {
+			"here": "Hier kopen",
+			"elsewhere": "Elders beter",
+			"deals": "Goede prijzen"
+		},
+		"beside_here": "{price} · hier {here}"
+	}
 }

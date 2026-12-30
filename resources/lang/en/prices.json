@@ -19,5 +19,7 @@
 	"from_last_purchases": "{perServing}, from your last purchases",
 	"uncounted": "Not counted: {names}",
 	"estimate": "about {amount}",
-	"partial_estimate": "about {amount} for {count, plural, one {# item} other {# items}}"
+	"partial_estimate": "about {amount} for {count, plural, one {# item} other {# items}}",
+	"best_estimate": "about {amount} at the best price",
+	"partial_best_estimate": "about {amount} at the best price for {count, plural, one {# item} other {# items}}"
 }

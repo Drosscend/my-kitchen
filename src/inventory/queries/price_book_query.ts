@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { today } from '#core/dates';
 import { parseAmount } from '#inventory/domain/amount';
 import { priceBook, type PriceBook } from '#inventory/domain/price';
 import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
@@ -24,7 +25,7 @@ export class PriceBookQuery {
 		}
 
 		if (!settings.tracksPrices) {
-			return priceBook([], settings.currency);
+			return priceBook([], settings.currency, today(actor.timeZone));
 		}
 
 		const records = await this.transactions
@@ -59,6 +60,7 @@ export class PriceBookQuery {
 				return amount ? [{ ...record, amount }] : [];
 			}),
 			settings.currency,
+			today(actor.timeZone),
 		);
 	}
 }

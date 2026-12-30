@@ -20,12 +20,17 @@ function keepPageStill(handle: HTMLElement | null) {
 
 /**
  * A finger takes the row after a moment, so a scroll that starts on the handle stays a scroll. A mouse takes it at once.
+ * React also hands over what happens in the dialogs a row opens, which are elsewhere in the page.
  */
 export function useHoldToDrag(controls: DragControls) {
 	const timer = useRef<number>(undefined);
 	const [isHeld, setHeld] = useState(false);
 
 	function onPointerDown(event: PointerEvent) {
+		if (!(event.target instanceof Node) || !event.currentTarget.contains(event.target)) {
+			return;
+		}
+
 		if (event.pointerType === 'mouse') {
 			controls.start(event);
 

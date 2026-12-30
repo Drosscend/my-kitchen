@@ -1,15 +1,17 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
+import { today } from '#core/dates';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { StoreReceipt } from '#inventory/actions/store_receipt';
 import { UpdateInventorySettings } from '#inventory/actions/update_inventory_settings';
-import { priceBook, type PricedPurchase } from '#inventory/domain/price';
+import { dealIn, priceBook, type PricedPurchase } from '#inventory/domain/price';
 import { PriceBookQuery } from '#inventory/queries/price_book_query';
 import { PriceHistoryQuery } from '#inventory/queries/price_history_query';
 import { ShoppingPricesQuery } from '#inventory/queries/shopping_prices_query';
 import { ShoppingTripQuery } from '#inventory/queries/shopping_trip_query';
 import { RecipeCostQuery } from '#recipes/queries/recipe_cost_query';
+import { inDays } from '#tests/helpers/dates';
 import { ownHousehold } from '#tests/helpers/households';
 import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
@@ -18,6 +20,8 @@ import type { User } from '#identity/domain/user';
 import type { Amount } from '#inventory/domain/amount';
 
 const KILOGRAM: Amount = { quantity: 1000, unit: 'g', container: 'packet', size: 1000 };
+
+const TODAY = '2026-12-30';
 
 const CHICKEN = { id: 'chicken', name: 'Poulet' };
 
@@ -37,7 +41,7 @@ function purchase(tripId: string, price: number, changes: Partial<PricedPurchase
 test.group('Prices', () => {
 	test('compares packs of different sizes, by the kilogram', ({ assert }) => {
 		const half = { ...KILOGRAM, quantity: 500, size: 500 };
-		const book = priceBook([purchase('b', 990), purchase('a', 445, { amount: half, shop: 'Lidl' })], 'EUR');
+		const book = priceBook([purchase('b', 990), purchase('a', 445, { amount: half, shop: 'Lidl' })], 'EUR', TODAY);
 
 		const history = book.historyOf(CHICKEN);
 
@@ -50,7 +54,7 @@ test.group('Prices', () => {
 	});
 
 	test('takes two lines of a receipt for one purchase', ({ assert }) => {
-		const book = priceBook([purchase('a', 1000), purchase('a', 800)], 'EUR');
+		const book = priceBook([purchase('a', 1000), purchase('a', 800)], 'EUR', TODAY);
 
 		const history = book.historyOf(CHICKEN);
 
@@ -62,7 +66,7 @@ test.group('Prices', () => {
 
 	test('never compares a kilogram with a jar', ({ assert }) => {
 		const jar: Amount = { quantity: 1, unit: 'piece', container: 'jar', size: null };
-		const book = priceBook([purchase('b', 990), purchase('a', 200, { amount: jar })], 'EUR');
+		const book = priceBook([purchase('b', 990), purchase('a', 200, { amount: jar })], 'EUR', TODAY);
 
 		assert.lengthOf(book.historyOf(CHICKEN)?.purchases ?? [], 1);
 	});
@@ -71,6 +75,7 @@ test.group('Prices', () => {
 		const book = priceBook(
 			[purchase('c', 990), purchase('b', 700, { ingredientId: 'frozen' }), purchase('a', 900, { ingredientId: null })],
 			'EUR',
+			TODAY,
 		);
 
 		assert.deepEqual(
@@ -86,12 +91,12 @@ test.group('Prices', () => {
 			{ amount: { quantity: 2, unit: 'piece', container: null, size: null } as const, cost: null },
 		])
 		.run(({ assert }, { amount, cost }) => {
-			assert.equal(priceBook([purchase('a', 990)], 'EUR').costOf(CHICKEN, amount), cost);
+			assert.equal(priceBook([purchase('a', 990)], 'EUR', TODAY).costOf(CHICKEN, amount), cost);
 		});
 
 	test('never prices a jar from a packet', ({ assert }) => {
 		const packs = (container: 'jar' | 'packet'): Amount => ({ quantity: 2, unit: 'piece', container, size: null });
-		const book = priceBook([purchase('a', 400, { amount: packs('packet') })], 'EUR');
+		const book = priceBook([purchase('a', 400, { amount: packs('packet') })], 'EUR', TODAY);
 
 		assert.equal(book.costOf(CHICKEN, packs('packet')), 400);
 		assert.isNull(book.costOf(CHICKEN, packs('jar')));
@@ -102,15 +107,47 @@ test.group('Prices', () => {
 		const bunch = purchase('b', 199, { amount: loose(1) });
 		const counted = purchase('a', 245, { amount: loose(5) });
 
-		assert.isNull(priceBook([bunch], 'EUR').costOf(CHICKEN, loose(5)));
-		assert.equal(priceBook([bunch, counted], 'EUR').costOf(CHICKEN, loose(4)), 196);
-		assert.isNull(priceBook([bunch, counted], 'EUR').riseOf(CHICKEN, 'b'));
+		assert.isNull(priceBook([bunch], 'EUR', TODAY).costOf(CHICKEN, loose(5)));
+		assert.equal(priceBook([bunch, counted], 'EUR', TODAY).costOf(CHICKEN, loose(4)), 196);
+		assert.isNull(priceBook([bunch, counted], 'EUR', TODAY).riseOf(CHICKEN, 'b'));
 	});
+
+	test('forgets the shops of more than a year ago, and keeps one name for each', ({ assert }) => {
+		const book = priceBook(
+			[
+				purchase('c', 990, { shop: 'LIDL' }),
+				purchase('b', 900, { shop: 'Lidl', boughtOn: '2026-11-01' }),
+				purchase('a', 500, { boughtOn: '2025-12-29' }),
+			],
+			'EUR',
+			TODAY,
+		);
+
+		assert.deepEqual(book.shops, ['LIDL']);
+		assert.deepEqual(
+			book.historyOf(CHICKEN)?.shops.map(({ shop, cents }) => [shop, cents]),
+			[['LIDL', 990]],
+		);
+		assert.lengthOf(book.historyOf(CHICKEN)?.purchases ?? [], 3);
+	});
+
+	test('takes {next} beside 1000 for a deal: {isDeal}')
+		.with([
+			{ next: 1100, isDeal: true },
+			{ next: 1090, isDeal: false },
+		])
+		.run(({ assert }, { next, isDeal }) => {
+			const book = priceBook([purchase('b', 1000, { shop: 'Lidl' }), purchase('a', next)], 'EUR', TODAY);
+			const shops = book.historyOf(CHICKEN)?.shops ?? [];
+
+			assert.equal(dealIn(shops, 'Lidl') !== null, isDeal);
+			assert.isNull(dealIn(shops, 'Carrefour'));
+		});
 
 	test('points out a rise in the same shop only', ({ assert }) => {
 		const before = purchase('a', 800, { boughtOn: '2026-11-19' });
-		const book = priceBook([purchase('c', 990), purchase('b', 500, { shop: 'Lidl' }), before], 'EUR');
-		const slight = priceBook([purchase('b', 850), before], 'EUR');
+		const book = priceBook([purchase('c', 990), purchase('b', 500, { shop: 'Lidl' }), before], 'EUR', TODAY);
+		const slight = priceBook([purchase('b', 850), before], 'EUR', TODAY);
 
 		assert.deepEqual(book.riseOf(CHICKEN, 'c'), {
 			cents: 990,
@@ -123,13 +160,18 @@ test.group('Prices', () => {
 	});
 });
 
-async function storeReceipt(user: User, boughtOn: string, price: number, name = 'Poulet') {
+async function storeReceipt(
+	user: User,
+	boughtOn: string,
+	price: number,
+	{ name = 'Poulet', shop = 'Lidl' }: { name?: string; shop?: string } = {},
+) {
 	const action = await app.container.make(StoreReceipt);
 	const householdId = await ownHousehold(user);
 
 	const stored = await action.execute(user, {
 		householdId: householdId.toString(),
-		shop: 'Lidl',
+		shop,
 		boughtOn,
 		total: price,
 		isStocked: false,
@@ -148,8 +190,8 @@ test.group('Prices of a household', (group) => {
 		const addItems = await app.container.make(AddShoppingItems);
 		const shoppingPrices = await app.container.make(ShoppingPricesQuery);
 		const shoppingTrip = await app.container.make(ShoppingTripQuery);
-		await storeReceipt(ada, '2026-11-19', 800);
-		const lastTrip = await storeReceipt(ada, '2026-12-17', 1000);
+		await storeReceipt(ada, inDays(-40), 800);
+		const lastTrip = await storeReceipt(ada, inDays(-10), 1000);
 
 		await addItems.execute(ada, {
 			householdId: household.toString(),
@@ -159,9 +201,68 @@ test.group('Prices of a household', (group) => {
 		const prices = await shoppingPrices.execute(ada, household);
 		const trip = await shoppingTrip.execute(ada, household, lastTrip);
 
-		assert.deepEqual(prices?.estimate, { cents: 500, currency: 'EUR', pricedCount: 1, isPartial: true });
+		assert.deepEqual(prices?.estimate, {
+			cents: 500,
+			currency: 'EUR',
+			pricedCount: 1,
+			isPartial: true,
+			isCompared: false,
+		});
 		assert.containsSubset(prices?.items, [{ unit: 'g', shops: [{ shop: 'Lidl', cents: 1000 }] }]);
 		assert.equal(trip?.items[0].rise?.percent, 25);
+	});
+
+	test('sorts the list by shop, with what to gain elsewhere and the deals nobody asked for', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const household = await ownHousehold(ada);
+		const householdId = household.toString();
+		const addItems = await app.container.make(AddShoppingItems);
+		const addIngredient = await app.container.make(AddIngredient);
+		const shoppingPrices = await app.container.make(ShoppingPricesQuery);
+		const day = today(ada.timeZone);
+		await storeReceipt(ada, day, 1000, { name: 'Poulet', shop: 'Super U' });
+		await storeReceipt(ada, day, 1200, { name: 'Poulet', shop: 'Lidl' });
+		await storeReceipt(ada, day, 200, { name: 'Riz basmati', shop: 'Lidl' });
+		await storeReceipt(ada, day, 300, { name: 'Riz basmati', shop: 'Super U' });
+		await storeReceipt(ada, day, 500, { name: 'Farine', shop: 'Super U' });
+
+		await addIngredient.execute(ada, {
+			householdId,
+			name: 'Riz basmati',
+			quantity: 1500,
+			unit: 'g',
+			category: 'starches',
+			state: 'dry',
+		});
+
+		const listed = await addItems.execute(ada, {
+			householdId,
+			items: [{ name: 'Poulet', amount: { quantity: 500, unit: 'g' } }, { name: 'Farine' }, { name: 'Lait' }],
+		});
+
+		const chicken = valueOf(listed).added[0].id;
+		const prices = await shoppingPrices.execute(ada, household);
+		const lidl = prices?.shops.find(({ shop }) => shop === 'Lidl');
+		const superU = prices?.shops.find(({ shop }) => shop === 'Super U');
+
+		assert.containsSubset(prices?.estimate, { cents: 1000, pricedCount: 2, isPartial: true, isCompared: true });
+		assert.containsSubset(lidl, { bestItemIds: [], elsewhereItemIds: [chicken], gain: 100 });
+		assert.containsSubset(lidl?.deals, [
+			{ name: 'Riz basmati', cents: 200, stock: { quantity: 1500, unit: 'g' }, next: { shop: 'Super U', cents: 300 } },
+		]);
+		assert.containsSubset(superU, { bestItemIds: [chicken], elsewhereItemIds: [], gain: 0 });
+		assert.lengthOf(superU?.deals ?? [], 0);
+	});
+
+	test('offers no shop to choose while only one is known', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const household = await ownHousehold(ada);
+		const shoppingPrices = await app.container.make(ShoppingPricesQuery);
+		await storeReceipt(ada, today(ada.timeZone), 1000);
+
+		const prices = await shoppingPrices.execute(ada, household);
+
+		assert.deepEqual(prices?.shops, []);
 	});
 
 	test('tells what a recipe costs once half of it has a price, a product only suggested having none', async ({
@@ -172,7 +273,7 @@ test.group('Prices of a household', (group) => {
 		const recipeCost = await app.container.make(RecipeCostQuery);
 		const addIngredient = await app.container.make(AddIngredient);
 		await storeReceipt(ada, '2026-12-17', 1000);
-		await storeReceipt(ada, '2026-12-18', 300, 'Riz basmati');
+		await storeReceipt(ada, '2026-12-18', 300, { name: 'Riz basmati' });
 
 		await addIngredient.execute(ada, {
 			householdId: household.toString(),

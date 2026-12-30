@@ -3,7 +3,6 @@ import { errors, type HttpContext } from '@adonisjs/core/http';
 import CatalogTransformer from '#app/inventory/transformers/catalog_transformer';
 import CommonProductTransformer from '#app/inventory/transformers/common_product_transformer';
 import PantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer';
-import ReceiptToCheckTransformer from '#app/inventory/transformers/receipt_to_check_transformer';
 import ShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer';
 import ShoppingPricesTransformer from '#app/inventory/transformers/shopping_prices_transformer';
 import PlannedRecipeTransformer from '#app/recipes/transformers/planned_recipe_transformer';
@@ -56,7 +55,7 @@ export default class ShoppingListController {
 			plannedRecipes: PlannedRecipeTransformer.transform(recipes),
 			pantry: PantryProductTransformer.transform(pantry),
 			canScan: ReceiptReader.isConfigured(),
-			receipts: ReceiptToCheckTransformer.transform(receipts),
+			receiptCount: receipts.length,
 			prices: ShoppingPricesTransformer.transform(prices),
 			shops,
 			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS[user.locale]), {
