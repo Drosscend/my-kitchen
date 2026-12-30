@@ -21,6 +21,7 @@
 	"name": "Nome",
 	"unit": "Unidade",
 	"state": "Conservação",
+	"search": "Buscar",
 	"sort": "Ordenar",
 	"or": "ou",
 	"remove": "Remover",

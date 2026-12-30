@@ -32,6 +32,11 @@
 		"action": "Eliminare questa spesa"
 	},
 	"month_total": "{month}: {amount}",
+	"sort": {
+		"category": "Per categoria",
+		"rise": "Aumenti più forti",
+		"recent": "Acquistati di recente"
+	},
 	"views": {
 		"month": "Mese",
 		"year": "Anno",

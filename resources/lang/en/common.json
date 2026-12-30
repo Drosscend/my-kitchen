@@ -21,6 +21,7 @@
 	"name": "Name",
 	"unit": "Unit",
 	"state": "Storage",
+	"search": "Search",
 	"sort": "Sort",
 	"or": "or",
 	"remove": "Remove",

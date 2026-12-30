@@ -32,6 +32,11 @@
 		"action": "Usuń te zakupy"
 	},
 	"month_total": "{month}: {amount}",
+	"sort": {
+		"category": "Według kategorii",
+		"rise": "Największe podwyżki",
+		"recent": "Ostatnio kupione"
+	},
 	"views": {
 		"month": "Miesiąc",
 		"year": "Rok",

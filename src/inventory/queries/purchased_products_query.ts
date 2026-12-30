@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { parseCategory, type IngredientCategory } from '#inventory/domain/catalog';
-import { groupByProduct, type UnitPrice } from '#inventory/domain/price';
+import { groupByProduct, percentAbove, type UnitPrice } from '#inventory/domain/price';
 import { PriceBookQuery } from '#inventory/queries/price_book_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -13,9 +13,9 @@ export interface PurchasedProductView {
 	purchaseCount: number;
 	lastPurchase: { tripId: string; boughtOn: string };
 	/**
-	 * With its change since the purchase before, in cents. Null for a product without a price.
+	 * With its change since the purchase before, whatever the shop. Null for a product without a price.
 	 */
-	price: (UnitPrice & { change: number | null }) | null;
+	price: (UnitPrice & { percent: number | null }) | null;
 }
 
 /**
@@ -69,7 +69,7 @@ export class PurchasedProductsQuery {
 						currency: history.currency,
 						unit: history.unit,
 						container: history.container,
-						change: history.change,
+						percent: history.change === null ? null : percentAbove(history.cents, history.cents - history.change),
 					},
 				};
 			})

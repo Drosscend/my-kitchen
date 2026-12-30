@@ -32,6 +32,11 @@
 		"action": "Eliminar esta compra"
 	},
 	"month_total": "{month}: {amount}",
+	"sort": {
+		"category": "Por categoría",
+		"rise": "Mayores subidas",
+		"recent": "Comprados hace poco"
+	},
 	"views": {
 		"month": "Mes",
 		"year": "Año",

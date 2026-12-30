@@ -6,7 +6,6 @@
 	"empty": "Nessuna ricetta",
 	"create": "Crea una ricetta",
 	"search": "Cerca una ricetta o un ingrediente",
-	"search_placeholder": "Cerca",
 	"no_match": "Nessuna ricetta corrisponde alla ricerca",
 	"step_done": "Passaggio {number} fatto",
 	"timer": {

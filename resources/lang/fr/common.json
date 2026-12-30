@@ -21,6 +21,7 @@
 	"name": "Nom",
 	"unit": "Unité",
 	"state": "Conservation",
+	"search": "Rechercher",
 	"sort": "Tri",
 	"or": "ou",
 	"remove": "Retirer",

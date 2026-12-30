@@ -32,6 +32,11 @@
 		"action": "Dit winkelbezoek verwijderen"
 	},
 	"month_total": "{month}: {amount}",
+	"sort": {
+		"category": "Op categorie",
+		"rise": "Sterkste stijgingen",
+		"recent": "Laatst gekocht"
+	},
 	"views": {
 		"month": "Maand",
 		"year": "Jaar",

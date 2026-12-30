@@ -21,6 +21,7 @@
 	"name": "Naam",
 	"unit": "Eenheid",
 	"state": "Bewaarwijze",
+	"search": "Zoeken",
 	"sort": "Sorteren",
 	"or": "of",
 	"remove": "Weghalen",

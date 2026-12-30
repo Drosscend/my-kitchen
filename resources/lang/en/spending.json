@@ -32,6 +32,11 @@
 		"action": "Delete this trip"
 	},
 	"month_total": "{month}: {amount}",
+	"sort": {
+		"category": "By category",
+		"rise": "Biggest rises",
+		"recent": "Recently bought"
+	},
 	"views": {
 		"month": "Month",
 		"year": "Year",

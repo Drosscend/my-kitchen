@@ -172,7 +172,7 @@ function pricesByShop(purchases: PricedPurchase[]): PriceComparison['shops'] {
  */
 const NOTICED_PERCENT = 10;
 
-function percentAbove(cents: number, base: number) {
+export function percentAbove(cents: number, base: number) {
 	return base > 0 ? Math.round(((cents - base) / base) * 100) : 0;
 }
 

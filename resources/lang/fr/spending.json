@@ -32,6 +32,11 @@
 		"action": "Supprimer ce passage"
 	},
 	"month_total": "{month} : {amount}",
+	"sort": {
+		"category": "Par catégorie",
+		"rise": "Plus fortes hausses",
+		"recent": "Achetés récemment"
+	},
 	"views": {
 		"month": "Mois",
 		"year": "Année",

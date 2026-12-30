@@ -331,9 +331,9 @@ test.group('Prices of a household', (group) => {
 		const unpriced = await purchasedProducts.execute(ada, household);
 
 		assert.deepEqual(
-			products?.map(({ name, purchaseCount, price }) => [name, purchaseCount, price?.cents, price?.change]),
+			products?.map(({ name, purchaseCount, price }) => [name, purchaseCount, price?.cents, price?.percent]),
 			[
-				['Bière blonde', 2, 1000, 200],
+				['Bière blonde', 2, 1000, 25],
 				['Farine', 1, 500, null],
 			],
 		);
@@ -369,7 +369,7 @@ test.group('Prices of a household', (group) => {
 
 		assert.lengthOf(products ?? [], 1);
 		assert.containsSubset(products, [
-			{ ingredientId: productId, purchaseCount: 2, price: { cents: 300, change: 100 } },
+			{ ingredientId: productId, purchaseCount: 2, price: { cents: 300, percent: 50 } },
 		]);
 	});
 

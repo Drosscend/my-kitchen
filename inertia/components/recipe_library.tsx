@@ -139,7 +139,7 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 					<InputGroupInput
 						type="search"
 						aria-label={t('recipes.search')}
-						placeholder={t('recipes.search_placeholder')}
+						placeholder={t('common.search')}
 						value={search}
 						onChange={(event) => setSearch(event.target.value)}
 					/>

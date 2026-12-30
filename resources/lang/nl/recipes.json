@@ -6,7 +6,6 @@
 	"empty": "Geen recepten",
 	"create": "Recept maken",
 	"search": "Zoek een recept of ingrediënt",
-	"search_placeholder": "Zoeken",
 	"no_match": "Geen recept gevonden voor deze zoekopdracht",
 	"step_done": "Stap {number} klaar",
 	"timer": {

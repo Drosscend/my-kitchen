@@ -32,6 +32,11 @@
 		"action": "Diesen Einkauf löschen"
 	},
 	"month_total": "{month}: {amount}",
+	"sort": {
+		"category": "Nach Kategorie",
+		"rise": "Stärkste Anstiege",
+		"recent": "Zuletzt gekauft"
+	},
 	"views": {
 		"month": "Monat",
 		"year": "Jahr",
