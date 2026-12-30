@@ -43,5 +43,9 @@
 	"receipts": {
 		"question": "¿Se puede escanear un tique de compra?",
 		"answer": "Sí, en foto, imagen o PDF, hasta 60 al mes. La app lee los productos, las cantidades y los precios, y tú lo revisas antes de guardar. El tique lo lee Claude, en Estados Unidos, y después se elimina el archivo."
+	},
+	"shop_prices": {
+		"question": "¿La app conoce los precios de las tiendas?",
+		"answer": "No. Compara los precios de tus propios tiques de los últimos doce meses. No conoce ni los precios de hoy en la tienda ni las ofertas del momento. Para comparar hacen falta tiques de al menos dos tiendas."
 	}
 }

@@ -11,21 +11,31 @@
 	},
 	"history": {
 		"title": "Il prezzo al chilo, da un acquisto all’altro.",
-		"text": "Una confezione da 75 g e una da 100 g non si confrontano in base al prezzo. Per questo l’app calcola il prezzo al chilo o al litro di ogni acquisto e lo mostra su una curva.",
-		"shops": "<strong>Il più economico dei tuoi negozi</strong> compare per ogni prodotto. Il dato viene dai tuoi scontrini, non da una rilevazione dei prezzi.",
+		"text": "Una confezione da 75 g e una da 100 g non si confrontano in base al prezzo. Per questo l’app calcola il prezzo al chilo o al litro di ogni acquisto e lo mostra su una curva di tre anni.",
+		"shops": "<strong>Il più economico dei tuoi negozi</strong> compare per i prodotti acquistati in almeno due di essi. Il dato viene dai tuoi scontrini, non dai prezzi di oggi sugli scaffali.",
+		"usual": "<strong>Il prezzo abituale</strong> degli ultimi dodici mesi compare accanto al più basso e al più alto. Un timbro segnala un prezzo basso.",
+		"season": "<strong>La stagione migliore</strong> di un frutto o di una verdura, quando ti costa meno, compare con scontrini di due anni.",
 		"rise": "<strong>Un aumento di almeno il 10%</strong> nello stesso negozio è segnalato quando apri il dettaglio della spesa.",
-		"alt": "Prezzo del pollo sul telefono: una curva con sei acquisti, il negozio più economico e ogni acquisto con il suo prezzo al chilo."
+		"alt": "Prezzo delle clementine sul telefono: una curva di tre anni, il prezzo abituale, il più basso, il più alto e la stagione migliore, da novembre a febbraio."
 	},
 	"month": {
 		"title": "Le tue spese, mese per mese.",
 		"text": "Vedi quanto hai speso in sei mesi, la parte degli alimentari e quella del resto, poi il dettaglio per categoria: carne, frutta, bevande.",
-		"search": "<strong>Cerca un prodotto</strong> per sapere quando l’hai comprato, dove e a che prezzo.",
+		"products": "<strong>Ogni prodotto acquistato</strong> ha la sua riga, con l’ultimo prezzo. Aprila per ritrovare i tuoi acquisti, o ordina per aumento per vedere che cosa è rincarato.",
 		"household": "<strong>Lo storico è comune alla <sharing>tua casa</sharing>.</strong> Chi l’ha creata può disattivare il monitoraggio dei prezzi.",
 		"alt": "Spese di dicembre sul telefono: il totale, gli ultimi sei mesi a barre e il dettaglio per categoria."
+	},
+	"year": {
+		"title": "Quanto ti è costato l’anno, e perché.",
+		"text": "Con gli scontrini di due anni, confronti l’ultimo con quello prima, fino alla stessa data finché non è finito. L’app separa quello che dipende dai prezzi e quello che dipende dai tuoi acquisti.",
+		"changes": "<strong>Gli aumenti e i ribassi più forti</strong> compaiono con il prezzo dell’anno prima.",
+		"dearest": "<strong>Quello che ti costa di più</strong> nell’anno è ordinato per importo.",
+		"alt": "Spese del 2026 sul telefono: il totale confrontato con il 2025, i dodici mesi a barre, la parte dovuta ai prezzi e gli aumenti più forti."
 	},
 	"cost": {
 		"title": "Il costo di una ricetta e della prossima lista.",
 		"text": "In base ai tuoi ultimi acquisti, l’app stima quanto costa una porzione delle <recipes>tue ricette</recipes> e quanto costerà la lista della spesa.",
+		"list": "<strong>Con più negozi</strong>, il totale della <shopping>tua lista della spesa</shopping> conta ogni articolo dove costa meno.",
 		"unknown": "<strong>Un prodotto senza prezzo noto</strong> è indicato a parte, mai indovinato.",
 		"alt": "Costo di un tabulè sul telefono: il totale, il prezzo a porzione e quello di ogni ingrediente."
 	},

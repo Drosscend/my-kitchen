@@ -6,6 +6,7 @@ const QUESTIONS = [
 	'free',
 	'install',
 	'receipts',
+	'shop_prices',
 	'assistants',
 	'actions',
 	'dates',

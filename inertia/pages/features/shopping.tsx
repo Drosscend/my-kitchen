@@ -87,6 +87,9 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 					<h2 className="text-4xl sm:text-5xl">{t('feature_shopping.store.title')}</h2>
 					<p className="text-lg text-muted-foreground">{t('feature_shopping.store.text')}</p>
 					<ul className="flex flex-col gap-3.5">
+						<Point swatch="mustard">
+							<RichText id="feature_shopping.store.move" />
+						</Point>
 						<Point swatch="sage">
 							<RichText id="feature_shopping.store.hesitate" />
 						</Point>
@@ -128,6 +131,48 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 			</section>
 
 			<section className="border-y bg-card py-16 sm:py-24">
+				<div className="page-width flex flex-col gap-10 sm:gap-14">
+					<div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
+						<div className="flex flex-col gap-5">
+							<h2 className="text-4xl sm:text-5xl">{t('feature_shopping.shops.title')}</h2>
+							<p className="text-lg text-muted-foreground">{t('feature_shopping.shops.text')}</p>
+						</div>
+						<ul className="flex flex-col gap-3.5 lg:pt-3">
+							<Point swatch="sage">
+								<RichText id="feature_shopping.shops.here" />
+							</Point>
+							<Point swatch="cornflower">
+								<RichText id="feature_shopping.shops.elsewhere" />
+							</Point>
+							<Point swatch="mustard">
+								<RichText id="feature_shopping.shops.deals" />
+							</Point>
+							<Point swatch="tomato">
+								<RichText
+									id="feature_shopping.shops.limit"
+									values={{
+										prices: (chunks) => (
+											<PublicLink page="features.prices" className="font-medium text-primary hover:underline">
+												{chunks}
+											</PublicLink>
+										),
+									}}
+								/>
+							</Point>
+						</ul>
+					</div>
+					<img
+						src={`/landing/${locale}/shopping-shops.webp`}
+						width={2560}
+						height={1800}
+						loading="lazy"
+						alt={t('feature_shopping.shops.alt')}
+						className="w-full rounded-xl paper-stack"
+					/>
+				</div>
+			</section>
+
+			<section className="py-16 sm:py-24">
 				<div className="page-width grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
 					<div className="flex justify-center gap-4 max-lg:order-last sm:gap-6">
 						<img
@@ -186,19 +231,19 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 				</div>
 			</section>
 
-			<section className="page-width flex flex-col gap-5 py-16 sm:py-20">
-				<h2 className="max-w-3xl text-4xl sm:text-5xl">{t('feature_shopping.assistant.title')}</h2>
-				<p className="max-w-3xl text-lg text-muted-foreground">{t('feature_shopping.assistant.text')}</p>
-				<PublicLink page="features.assistant" className="w-fit font-semibold text-primary hover:underline">
-					{t('marketing.connect_link')}
-				</PublicLink>
+			<section className="border-y bg-card py-16 sm:py-20">
+				<div className="page-width flex flex-col gap-5">
+					<h2 className="max-w-3xl text-4xl sm:text-5xl">{t('feature_shopping.assistant.title')}</h2>
+					<p className="max-w-3xl text-lg text-muted-foreground">{t('feature_shopping.assistant.text')}</p>
+					<PublicLink page="features.assistant" className="w-fit font-semibold text-primary hover:underline">
+						{t('marketing.connect_link')}
+					</PublicLink>
+				</div>
 			</section>
 
-			<section className="border-t bg-card py-20 sm:py-28">
-				<div className="page-width flex flex-col items-start gap-6">
-					<h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-7xl">{t('feature_shopping.start')}</h2>
-					<SignupActions location="footer" />
-				</div>
+			<section className="page-width flex flex-col items-start gap-6 py-20 sm:py-28">
+				<h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-7xl">{t('feature_shopping.start')}</h2>
+				<SignupActions location="footer" />
 			</section>
 		</main>
 	);

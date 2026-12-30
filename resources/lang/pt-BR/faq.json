@@ -43,5 +43,9 @@
 	"receipts": {
 		"question": "Dá para escanear um cupom fiscal?",
 		"answer": "Sim, em foto, imagem ou PDF, até 60 por mês. O aplicativo lê os produtos, as quantidades e os preços, e você confere antes de salvar. O cupom é lido pelo Claude, nos Estados Unidos, e o arquivo é apagado em seguida."
+	},
+	"shop_prices": {
+		"question": "O aplicativo conhece os preços das lojas?",
+		"answer": "Não. Ele compara os preços dos seus próprios cupons dos últimos doze meses. Não conhece os preços de hoje na prateleira nem as promoções do momento. Para comparar, são necessários cupons de pelo menos duas lojas."
 	}
 }

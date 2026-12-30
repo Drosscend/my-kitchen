@@ -17,7 +17,7 @@
 	},
 	"shopping": {
 		"title": "Lista zakupów: aplikacja połączona z twoją spiżarnią",
-		"description": "Darmowa aplikacja: produkty, które się skończyły, i składniki przepisu trafiają na listę zakupów według działów, a zakupy prosto do zapasów."
+		"description": "Darmowa aplikacja: lista zakupów sama uzupełnia się o to, czego brakuje, według działów, i pokazuje najtańszy sklep na podstawie twoich paragonów."
 	},
 	"home": {
 		"title": "Aplikacja do zapasów w spiżarni i przepisów, z Claude",
@@ -29,6 +29,6 @@
 	},
 	"prices": {
 		"title": "Śledzenie cen zakupów z paragonów",
-		"description": "Skanuj paragony jako zdjęcie lub PDF: cena za kilogram każdego produktu, najtańszy sklep według twoich zakupów i wydatki w miesiącu. Za darmo."
+		"description": "Skanuj paragony: cena za kilogram każdego produktu, porównanie twoich sklepów, wydatki w miesiącu i w roku. Za darmo."
 	}
 }

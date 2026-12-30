@@ -11,21 +11,31 @@
 	},
 	"history": {
 		"title": "O preço por quilo, de uma compra a outra.",
-		"text": "Um pacote de 75 g e outro de 100 g não se comparam pelo preço. Por isso o aplicativo calcula o preço por quilo ou por litro de cada compra e o mostra em uma curva.",
-		"shops": "<strong>A mais barata das suas lojas</strong> aparece em cada produto. O dado vem dos seus cupons, não de uma pesquisa de preços.",
+		"text": "Um pacote de 75 g e outro de 100 g não se comparam pelo preço. Por isso o aplicativo calcula o preço por quilo ou por litro de cada compra e o mostra em uma curva de três anos.",
+		"shops": "<strong>A mais barata das suas lojas</strong> aparece nos produtos comprados em pelo menos duas delas. O dado vem dos seus cupons, não dos preços de hoje na prateleira.",
+		"usual": "<strong>O preço habitual</strong> dos últimos doze meses aparece ao lado do mais baixo e do mais alto. Um carimbo indica um preço baixo.",
+		"season": "<strong>A melhor época</strong> de uma fruta ou de um legume, quando custa menos para você, aparece com cupons de dois anos.",
 		"rise": "<strong>Um aumento de pelo menos 10%</strong> na mesma loja é indicado quando você abre os detalhes das compras.",
-		"alt": "Preço do frango no celular: uma curva com seis compras, a loja mais barata e cada compra com seu preço por quilo."
+		"alt": "Preço dos limões no celular: uma curva de três anos, o preço habitual, o mais baixo, o mais alto e a melhor época, de dezembro a março."
 	},
 	"month": {
 		"title": "Seus gastos, mês a mês.",
 		"text": "Você vê quanto gastou em seis meses, a parte dos alimentos e a do resto, e depois o detalhe por categoria: carnes, frutas, bebidas.",
-		"search": "<strong>Busque um produto</strong> para saber quando o comprou, onde e por quanto.",
+		"products": "<strong>Cada produto comprado</strong> tem sua linha, com o último preço. Abra-a para encontrar suas compras, ou ordene por alta para ver o que aumentou.",
 		"household": "<strong>O histórico é comum à <sharing>sua casa</sharing>.</strong> Quem a criou pode desligar o acompanhamento de preços.",
 		"alt": "Gastos de dezembro no celular: o total, os últimos seis meses em barras e o detalhe por categoria."
+	},
+	"year": {
+		"title": "Quanto o ano custou, e por quê.",
+		"text": "Com cupons de dois anos, você compara o último com o anterior, até a mesma data enquanto ele não termina. O aplicativo separa o que vem dos preços e o que vem das suas compras.",
+		"changes": "<strong>As maiores altas e quedas</strong> aparecem com o preço do ano anterior.",
+		"dearest": "<strong>O que mais custa para você</strong> no ano está em ordem de valor.",
+		"alt": "Gastos de 2026 no celular: o total comparado com 2025, os doze meses em barras, a parte que vem dos preços e as maiores altas."
 	},
 	"cost": {
 		"title": "O custo de uma receita e da sua próxima lista.",
 		"text": "A partir das suas últimas compras, o aplicativo estima quanto custa uma porção das <recipes>suas receitas</recipes> e quanto vai custar sua lista de compras.",
+		"list": "<strong>Com várias lojas</strong>, o total da <shopping>sua lista de compras</shopping> conta cada item onde ele é mais barato.",
 		"unknown": "<strong>Um produto sem preço conhecido</strong> aparece à parte, nunca é adivinhado.",
 		"alt": "Custo de um tabule no celular: o total, o preço por porção e o de cada ingrediente."
 	},

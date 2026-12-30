@@ -1,7 +1,7 @@
 {
 	"title": "Een boodschappenlijst die je voorraadkast kent.",
 	"lead": "Is een product op, dan zet Mon Garde-Manger het op je lijst. Terug van de winkel gaat wat je hebt afgevinkt naar je voorraad: je hoeft niets dubbel in te voeren.",
-	"list_alt": "Lijst van 23 artikelen, gesorteerd per schap: groente en fruit, koeling, houdbaar, diepvries en overig.",
+	"list_alt": "Lijst van 23 artikelen, gesorteerd per schap, bijna overal met de goedkoopste winkel en de prijs daar, met rechts het geplande recept.",
 	"fills": {
 		"title": "Een lijst die zich vult voordat je gaat.",
 		"text": "Een deel van de lijst komt uit je voorraad en je recepten. De rest vul je aan door een paar letters te typen: bij alledaagse producten staat het schap al klaar.",
@@ -16,12 +16,22 @@
 	},
 	"store": {
 		"title": "In de winkel, schap voor schap.",
-		"text": "Groente en fruit, koeling, houdbaar en diepvries hebben elk een eigen kaart. Vink je een artikel af, dan gaat het van de lijst naar het mandje: op je scherm staat alleen nog wat je moet pakken.",
-		"hesitate": "<strong>Twijfel je of je nog hebt?</strong> De lijst laat zien hoeveel er thuis ligt.",
+		"text": "De lijst volgt de schappen: groente en fruit, koeling, houdbaar, diepvries. Vink je een artikel af, dan gaat het van de lijst naar het mandje: op je scherm staat alleen nog wat je moet pakken.",
+		"move": "<strong>Ligt een product in jouw winkel ergens anders?</strong> Houd het ingedrukt en sleep het naar het juiste schap: de lijst onthoudt het.",
+		"hesitate": "<strong>Twijfel je of je nog hebt?</strong> Open het artikel: daar staat hoeveel er thuis ligt.",
 		"mistake": "<strong>Per ongeluk iets afgevinkt?</strong> Vanuit het mandje zet je het terug op de lijst.",
 		"together": "<strong>Doen jullie samen boodschappen?</strong> <sharing>Deel de lijst met je gezin</sharing>: iedereen zet erop wat ontbreekt.",
-		"phone_alt": "Boodschappenlijst op een telefoon: nog 15 artikelen te kopen, schap voor schap, en 8 in het mandje.",
+		"phone_alt": "Boodschappenlijst op een telefoon: nog 15 artikelen te kopen, schap voor schap, met de goedkoopste winkel, en 8 in het mandje.",
 		"basket_alt": "Inhoud van het mandje: tomaten, komkommer, avocado’s, yoghurt, gerookte zalm, basmatirijst, couscous en sponsjes."
+	},
+	"shops": {
+		"title": "De goedkoopste winkel, artikel voor artikel.",
+		"text": "Zijn je kassabonnen gescand, dan laat de lijst zien in welke winkel een artikel het goedkoopst is. Kies de winkel waar je bent en de lijst splitst zich in drieën.",
+		"here": "<strong>Hier kopen</strong>: wat in deze winkel de beste prijs heeft en wat geen prijs heeft om mee te vergelijken.",
+		"elsewhere": "<strong>Elders beter</strong>: wat in een andere winkel van je minder kost, met wat je daar bespaart.",
+		"deals": "<strong>Goede prijzen</strong>: producten uit je voorraad die niet op je lijst staan en hier duidelijk goedkoper zijn, met hoeveel je nog hebt.",
+		"limit": "<strong>Deze prijzen komen van <prices>je eigen bonnen</prices></strong> van de laatste twaalf maanden, niet uit het schap van vandaag. Om te vergelijken zijn bonnen van minstens twee winkels nodig.",
+		"alt": "Boodschappenlijst in de supermarkt, in drie kolommen: 15 artikelen om hier te kopen, 8 goedkoper in een andere winkel en 7 goede prijzen die niet op de lijst staan."
 	},
 	"back": {
 		"store_alt": "Scherm “Datums van de verse producten”: de tomaten en de komkommer hebben een datum, de avocado’s nog niet.",

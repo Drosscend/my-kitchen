@@ -57,9 +57,9 @@
 	},
 	"prices": {
 		"title": "Der Preis deiner Einkäufe, Kassenbon für Kassenbon.",
-		"text": "Scanne deinen Kassenbon: Deine Einkäufe werden eingeräumt und ihr Preis wird gemerkt. Du verfolgst den Kilopreis jedes Produkts, das Geschäft, in dem du am wenigsten bezahlt hast, und deine Ausgaben im Monat.",
+		"text": "Scanne deinen Kassenbon: Deine Einkäufe werden eingeräumt und ihr Preis wird gemerkt. Du verfolgst den Kilopreis jedes Produkts und deine Ausgaben, pro Monat oder pro Jahr. Deine Einkaufsliste zeigt anhand deiner Kassenbons, in welchem Geschäft ein Artikel am günstigsten ist.",
 		"more": "Mehr zur Preisverfolgung",
-		"history_alt": "Preis für Hähnchen auf dem Handy: eine Kurve mit sechs Einkäufen, das günstigste Geschäft und jeder Einkauf mit seinem Kilopreis.",
+		"history_alt": "Preis für Clementinen auf dem Handy: eine Kurve über drei Jahre, der übliche, der niedrigste und der höchste Preis und die beste Saison, von November bis Februar.",
 		"spending_alt": "Ausgaben im Dezember auf dem Handy: die Summe, die letzten sechs Monate als Balken und die Aufteilung nach Kategorie."
 	}
 }

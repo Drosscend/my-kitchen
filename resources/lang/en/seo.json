@@ -17,7 +17,7 @@
 	},
 	"shopping": {
 		"title": "Shopping list app tied to your pantry",
-		"description": "Free app: finished products and the ingredients of a recipe join your shopping list, sorted by aisle, then your shopping goes into the inventory."
+		"description": "Free app: your shopping list fills up with what is missing, sorts itself by aisle and shows the cheapest shop according to your receipts."
 	},
 	"home": {
 		"title": "Pantry inventory and recipe app, with Claude",
@@ -29,6 +29,6 @@
 	},
 	"prices": {
 		"title": "Track grocery prices with your till receipts",
-		"description": "Scan your till receipts as a photo or a PDF: price per kilo of each product, cheapest shop from your own purchases and spending by month. Free."
+		"description": "Scan your till receipts: price per kilo of each product, comparison between your shops, spending by month and by year. Free."
 	}
 }

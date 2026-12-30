@@ -43,5 +43,9 @@
 	"receipts": {
 		"question": "Can I scan a till receipt?",
 		"answer": "Yes, as a photo, a picture or a PDF, up to 60 a month. The app reads the products, the quantities and the prices, then you check before saving. The receipt is read by Claude, in the United States, and the file is deleted afterwards."
+	},
+	"shop_prices": {
+		"question": "Does the app know the prices in shops?",
+		"answer": "No. It compares the prices on your own receipts, over the last twelve months. It knows neither today’s shelf prices nor current special offers. Comparing takes receipts from at least two shops."
 	}
 }

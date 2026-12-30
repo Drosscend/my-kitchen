@@ -11,21 +11,31 @@
 	},
 	"history": {
 		"title": "The price per kilo, from one purchase to the next.",
-		"text": "You cannot compare a 75 g pack and a 100 g pack by their price. So the app works out the price per kilo or per litre of each purchase, and shows it on a curve.",
-		"shops": "<strong>The cheapest of your shops</strong> is shown for each product. It comes from your receipts, not from a price survey.",
+		"text": "You cannot compare a 75 g pack and a 100 g pack by their price. So the app works out the price per kilo or per litre of each purchase, and shows it on a three-year curve.",
+		"shops": "<strong>The cheapest of your shops</strong> is shown for a product bought in at least two of them. It comes from your receipts, not from today’s shelf prices.",
+		"usual": "<strong>The usual price</strong> of the last twelve months stands next to the lowest and the highest. A stamp points out a low price.",
+		"season": "<strong>The best season</strong> of a fruit or a vegetable, when it costs you the least, appears once you have receipts over two years.",
 		"rise": "<strong>A rise of 10% or more</strong> in the same shop is pointed out when you open the details of your shopping.",
-		"alt": "Price of chicken on a phone: a curve of six purchases, the cheapest shop, then each purchase with its price per kilo."
+		"alt": "Price of clementines on a phone: a three-year curve, the usual price, the lowest, the highest and the best season, from November to February."
 	},
 	"month": {
 		"title": "Your spending, month by month.",
 		"text": "You see what you spent over six months, the share of food and the rest, then the detail by category: meat, fruit, drinks.",
-		"search": "<strong>Search for a product</strong> to find when you bought it, where and at what price.",
+		"products": "<strong>Each product you bought</strong> has its line, with its last price. Open it to find your purchases, or sort by rise to see what went up.",
 		"household": "<strong>The history is shared by <sharing>your household</sharing>.</strong> The person who created it can turn price tracking off.",
 		"alt": "December spending on a phone: the total, the last six months as bars and the detail by category."
+	},
+	"year": {
+		"title": "What the year cost you, and why.",
+		"text": "With receipts from two years, you compare the latest with the one before, up to the same date while it is not over. The app separates what comes from prices and what comes from your purchases.",
+		"changes": "<strong>The biggest rises and drops</strong> are shown with the price of the year before.",
+		"dearest": "<strong>What costs you the most</strong> over the year is sorted by amount.",
+		"alt": "Spending for 2026 on a phone: the total compared with 2025, the twelve months as bars, the share due to prices and the biggest rises."
 	},
 	"cost": {
 		"title": "The cost of a recipe and of your next list.",
 		"text": "From your last purchases, the app estimates what a serving of <recipes>your recipes</recipes> costs, and what your shopping list will cost.",
+		"list": "<strong>With several shops</strong>, the total of <shopping>your shopping list</shopping> counts each item where it is the cheapest.",
 		"unknown": "<strong>A product with no known price</strong> is listed apart, never guessed.",
 		"alt": "Cost of a tabbouleh on a phone: the total, the price per serving and that of each ingredient."
 	},

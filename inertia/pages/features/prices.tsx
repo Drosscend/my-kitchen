@@ -72,6 +72,12 @@ export default function PriceTracker({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							<Point swatch="sage">
 								<RichText id="feature_prices.history.shops" />
 							</Point>
+							<Point swatch="mustard">
+								<RichText id="feature_prices.history.usual" />
+							</Point>
+							<Point swatch="cornflower">
+								<RichText id="feature_prices.history.season" />
+							</Point>
 							<Point swatch="tomato">
 								<RichText id="feature_prices.history.rise" />
 							</Point>
@@ -91,11 +97,11 @@ export default function PriceTracker({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						className="h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
 					/>
 					<img
-						src={`/landing/${locale}/recipe-cost.webp`}
+						src={`/landing/${locale}/spending-year.webp`}
 						width={780}
 						height={1560}
 						loading="lazy"
-						alt={t('feature_prices.cost.alt')}
+						alt={t('feature_prices.year.alt')}
 						className="mt-10 h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
 					/>
 				</div>
@@ -105,7 +111,7 @@ export default function PriceTracker({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						<p className="text-lg text-muted-foreground">{t('feature_prices.month.text')}</p>
 						<ul className="flex flex-col gap-3.5">
 							<Point swatch="cornflower">
-								<RichText id="feature_prices.month.search" />
+								<RichText id="feature_prices.month.products" />
 							</Point>
 							<Point swatch="mustard">
 								<RichText
@@ -122,6 +128,23 @@ export default function PriceTracker({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						</ul>
 					</div>
 					<div className="flex flex-col gap-5">
+						<h2 className="text-4xl sm:text-5xl">{t('feature_prices.year.title')}</h2>
+						<p className="text-lg text-muted-foreground">{t('feature_prices.year.text')}</p>
+						<ul className="flex flex-col gap-3.5">
+							<Point swatch="tomato">
+								<RichText id="feature_prices.year.changes" />
+							</Point>
+							<Point swatch="sage">
+								<RichText id="feature_prices.year.dearest" />
+							</Point>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section className="border-y bg-card py-16 sm:py-24">
+				<div className="page-width grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+					<div className="flex flex-col gap-5">
 						<h2 className="text-4xl sm:text-5xl">{t('feature_prices.cost.title')}</h2>
 						<p className="text-lg text-muted-foreground">
 							<RichText
@@ -136,15 +159,35 @@ export default function PriceTracker({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							/>
 						</p>
 						<ul className="flex flex-col gap-3.5">
+							<Point swatch="sage">
+								<RichText
+									id="feature_prices.cost.list"
+									values={{
+										shopping: (chunks) => (
+											<PublicLink page="features.shopping" className="font-medium text-primary hover:underline">
+												{chunks}
+											</PublicLink>
+										),
+									}}
+								/>
+							</Point>
 							<Point swatch="cinnamon">
 								<RichText id="feature_prices.cost.unknown" />
 							</Point>
 						</ul>
 					</div>
+					<img
+						src={`/landing/${locale}/recipe-cost.webp`}
+						width={780}
+						height={1560}
+						loading="lazy"
+						alt={t('feature_prices.cost.alt')}
+						className="h-fit w-[calc(50%-0.5rem)] max-w-64 justify-self-center phone-frame"
+					/>
 				</div>
 			</section>
 
-			<section className="border-y bg-card py-16 sm:py-24">
+			<section className="py-16 sm:py-24">
 				<div className="page-width grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
 					<div className="flex flex-col gap-5">
 						<h2 className="text-4xl sm:text-5xl">{t('feature_prices.data.title')}</h2>
@@ -188,9 +231,11 @@ export default function PriceTracker({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 				</div>
 			</section>
 
-			<section className="page-width flex flex-col items-start gap-6 py-20 sm:py-28">
-				<h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-7xl">{t('feature_prices.start')}</h2>
-				<SignupActions location="footer" />
+			<section className="border-t bg-card py-20 sm:py-28">
+				<div className="page-width flex flex-col items-start gap-6">
+					<h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-7xl">{t('feature_prices.start')}</h2>
+					<SignupActions location="footer" />
+				</div>
 			</section>
 		</main>
 	);

@@ -1,7 +1,7 @@
 {
 	"title": "Eine Einkaufsliste, die deinen Vorrat kennt.",
 	"lead": "Ist etwas aufgebraucht, setzt Mon Garde-Manger es auf deine Liste. Nach dem Einkauf wandert alles, was du abgehakt hast, in deinen Vorrat: Du tippst nichts zweimal.",
-	"list_alt": "Liste mit 23 Artikeln, nach Abteilung sortiert: Obst und Gemüse, Kühlregal, Haltbares, Tiefkühlregal und Sonstiges.",
+	"list_alt": "Liste mit 23 Artikeln, nach Abteilung sortiert, fast überall mit dem günstigsten Geschäft und seinem Preis, rechts das geplante Rezept.",
 	"fills": {
 		"title": "Eine Liste, die sich vor dem Einkauf füllt.",
 		"text": "Ein Teil der Liste kommt aus deinem Vorrat und deinen Rezepten. Den Rest ergänzt du mit ein paar Buchstaben: Bei gängigen Produkten ist die Abteilung schon ausgefüllt.",
@@ -16,12 +16,22 @@
 	},
 	"store": {
 		"title": "Im Laden eine Abteilung nach der anderen.",
-		"text": "Obst und Gemüse, Kühlregal, Haltbares und Tiefkühlregal haben je eine eigene Karte. Du hakst einen Artikel ab, er verlässt die Liste und landet im Korb: Der Bildschirm zeigt nur noch, was dir fehlt.",
-		"hesitate": "<strong>Unsicher, ob du noch etwas brauchst?</strong> Die Liste zeigt, wie viel du davon zu Hause hast.",
+		"text": "Die Liste geht nach Abteilungen: Obst und Gemüse, Kühlregal, Haltbares, Tiefkühlregal. Du hakst einen Artikel ab, er verlässt die Liste und landet im Korb: Der Bildschirm zeigt nur noch, was dir fehlt.",
+		"move": "<strong>Steht ein Produkt in deinem Laden woanders?</strong> Halte es gedrückt und zieh es in die richtige Abteilung: Die Liste merkt es sich.",
+		"hesitate": "<strong>Unsicher, ob du noch etwas brauchst?</strong> Öffne den Artikel: Dort steht, wie viel du davon zu Hause hast.",
 		"mistake": "<strong>Aus Versehen abgehakt?</strong> Aus dem Korb geht der Artikel zurück auf die Liste.",
 		"together": "<strong>Ihr kauft zu mehreren ein?</strong> <sharing>Teilt die Liste in der Familie</sharing>: Alle setzen darauf, was fehlt.",
-		"phone_alt": "Einkaufsliste auf dem Handy: noch 15 Artikel zu kaufen, nach Abteilung sortiert, und 8 im Korb.",
+		"phone_alt": "Einkaufsliste auf dem Handy: noch 15 Artikel zu kaufen, nach Abteilung sortiert, mit dem günstigsten Geschäft, und 8 im Korb.",
 		"basket_alt": "Inhalt des Korbs: Tomaten, Gurke, Avocados, Joghurt, Räucherlachs, Basmatireis, Couscous und Schwämme."
+	},
+	"shops": {
+		"title": "Das günstigste Geschäft, Artikel für Artikel.",
+		"text": "Sind deine Kassenbons gescannt, zeigt die Liste, in welchem Geschäft ein Artikel am günstigsten ist. Wähle das Geschäft, in dem du bist, und sie teilt sich in drei.",
+		"here": "<strong>Hier kaufen</strong>: was in diesem Geschäft am günstigsten ist und was keinen Vergleichspreis hat.",
+		"elsewhere": "<strong>Woanders besser</strong>: was in einem anderen deiner Geschäfte weniger kostet, und wie viel du dort sparst.",
+		"deals": "<strong>Gute Preise</strong>: Produkte aus deinem Vorrat, die nicht auf der Liste stehen und hier deutlich weniger kosten, mit dem Rest, den du noch hast.",
+		"limit": "<strong>Die Preise stammen aus <prices>deinen Kassenbons</prices></strong> der letzten zwölf Monate, nicht aus dem Regal von heute. Zum Vergleichen braucht es Kassenbons aus mindestens zwei Geschäften.",
+		"alt": "Einkaufsliste im Supermarkt, in drei Spalten: 15 Artikel hier zu kaufen, 8 in einem anderen Geschäft günstiger und 7 gute Preise, die nicht auf der Liste stehen."
 	},
 	"back": {
 		"store_alt": "Bildschirm „Daten der frischen Produkte“: Tomaten und Gurke haben ihr Datum, bei den Avocados fehlt es noch.",

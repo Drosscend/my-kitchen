@@ -17,7 +17,7 @@
 	},
 	"shopping": {
 		"title": "Boodschappenlijst-app gekoppeld aan je voorraadkast",
-		"description": "Gratis app: wat op is en wat je voor een recept nodig hebt, komt op je boodschappenlijst, per schap. Na het winkelen gaat alles naar je voorraad."
+		"description": "Gratis app: je boodschappenlijst vult zich met wat ontbreekt, staat op volgorde van schap en toont de goedkoopste winkel volgens je bonnen."
 	},
 	"home": {
 		"title": "App voor je voorraadkast en recepten, met Claude",
@@ -29,6 +29,6 @@
 	},
 	"prices": {
 		"title": "Prijzen van je boodschappen volgen met je kassabonnen",
-		"description": "Scan je kassabonnen als foto of pdf: kiloprijs van elk product, goedkoopste winkel volgens je eigen aankopen en uitgaven per maand. Gratis."
+		"description": "Scan je kassabonnen: kiloprijs van elk product, vergelijking tussen je winkels, uitgaven per maand en per jaar. Gratis."
 	}
 }

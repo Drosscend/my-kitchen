@@ -43,5 +43,9 @@
 	"receipts": {
 		"question": "Si può scansionare uno scontrino?",
 		"answer": "Sì, come foto, immagine o PDF, fino a 60 al mese. L’app legge i prodotti, le quantità e i prezzi, poi controlli prima di salvare. Lo scontrino è letto da Claude, negli Stati Uniti, e il file viene eliminato subito dopo."
+	},
+	"shop_prices": {
+		"question": "L’app conosce i prezzi dei negozi?",
+		"answer": "No. Confronta i prezzi dei tuoi scontrini degli ultimi dodici mesi. Non conosce né i prezzi di oggi sugli scaffali né le offerte in corso. Per confrontare servono scontrini di almeno due negozi."
 	}
 }

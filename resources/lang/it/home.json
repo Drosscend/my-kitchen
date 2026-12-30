@@ -57,9 +57,9 @@
 	},
 	"prices": {
 		"title": "Il prezzo della tua spesa, scontrino dopo scontrino.",
-		"text": "Scansiona lo scontrino: la spesa va in dispensa e il prezzo viene ricordato. Segui il prezzo al chilo di ogni prodotto, il negozio in cui hai pagato meno e le spese del mese.",
+		"text": "Scansiona lo scontrino: la spesa va in dispensa e il prezzo viene ricordato. Segui il prezzo al chilo di ogni prodotto e le tue spese, per mese o per anno. La lista della spesa indica, in base ai tuoi scontrini, in quale negozio un articolo costa meno.",
 		"more": "Il monitoraggio dei prezzi in dettaglio",
-		"history_alt": "Prezzo del pollo sul telefono: una curva con sei acquisti, il negozio più economico e ogni acquisto con il suo prezzo al chilo.",
+		"history_alt": "Prezzo delle clementine sul telefono: una curva di tre anni, il prezzo abituale, il più basso, il più alto e la stagione migliore, da novembre a febbraio.",
 		"spending_alt": "Spese di dicembre sul telefono: il totale, gli ultimi sei mesi a barre e il dettaglio per categoria."
 	}
 }

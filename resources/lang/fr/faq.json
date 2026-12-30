@@ -43,5 +43,9 @@
 	"receipts": {
 		"question": "Peut-on scanner un ticket de caisse ?",
 		"answer": "Oui, en photo, en image ou en PDF, jusqu’à 60 par mois. L’application lit les produits, les quantités et les prix, puis tu vérifies avant d’enregistrer. Le ticket est lu par Claude, aux États-Unis, et le fichier est supprimé ensuite."
+	},
+	"shop_prices": {
+		"question": "L’application connaît-elle les prix des magasins ?",
+		"answer": "Non. Elle compare les prix de tes propres tickets, sur les douze derniers mois. Elle ne connaît ni les prix du jour en rayon, ni les promotions en cours. Il faut des tickets d’au moins deux magasins pour comparer."
 	}
 }

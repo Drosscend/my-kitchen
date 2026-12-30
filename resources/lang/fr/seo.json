@@ -17,7 +17,7 @@
 	},
 	"shopping": {
 		"title": "Application de liste de courses reliée à ton garde-manger",
-		"description": "Application gratuite : les produits terminés et les ingrédients d’une recette rejoignent ta liste de courses, triée par rayon, puis tes achats passent dans l’inventaire."
+		"description": "Application gratuite : ta liste de courses se remplit avec ce qui manque, se trie par rayon et indique le magasin le moins cher d’après tes tickets."
 	},
 	"home": {
 		"title": "Application d’inventaire garde-manger et recettes, avec Claude",
@@ -29,6 +29,6 @@
 	},
 	"prices": {
 		"title": "Suivi des prix des courses avec tes tickets de caisse",
-		"description": "Scanne tes tickets de caisse en photo ou en PDF : prix au kilo de chaque produit, magasin le moins cher selon tes achats et dépenses par mois. Gratuit."
+		"description": "Scanne tes tickets de caisse : prix au kilo de chaque produit, comparaison entre tes magasins, dépenses par mois et par année. Gratuit."
 	}
 }

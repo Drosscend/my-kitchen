@@ -43,5 +43,9 @@
 	"receipts": {
 		"question": "Kan ik een kassabon scannen?",
 		"answer": "Ja, als foto, afbeelding of pdf, tot 60 per maand. De app leest de producten, de hoeveelheden en de prijzen, en jij controleert voor je opslaat. De bon wordt gelezen door Claude, in de Verenigde Staten, en het bestand wordt daarna verwijderd."
+	},
+	"shop_prices": {
+		"question": "Kent de app de prijzen in de winkels?",
+		"answer": "Nee. De app vergelijkt de prijzen op je eigen bonnen van de laatste twaalf maanden. De prijzen van vandaag in het schap en lopende aanbiedingen kent hij niet. Om te vergelijken zijn bonnen van minstens twee winkels nodig."
 	}
 }

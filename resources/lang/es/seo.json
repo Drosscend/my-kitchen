@@ -17,7 +17,7 @@
 	},
 	"shopping": {
 		"title": "App de lista de la compra conectada a tu despensa",
-		"description": "App gratis: lo que se termina y los ingredientes de una receta van a tu lista de la compra, ordenada por secciones, y tu compra pasa al inventario."
+		"description": "App gratis: tu lista de la compra se llena con lo que falta, se ordena por secciones e indica la tienda más barata según tus tiques."
 	},
 	"home": {
 		"title": "App de inventario de despensa y recetas, con Claude",
@@ -29,6 +29,6 @@
 	},
 	"prices": {
 		"title": "Seguir los precios de la compra con tus tiques",
-		"description": "Escanea tus tiques en foto o en PDF: precio por kilo de cada producto, tienda más barata según tus compras y gastos por mes. Gratis."
+		"description": "Escanea tus tiques: precio por kilo de cada producto, comparación entre tus tiendas, gastos por mes y por año. Gratis."
 	}
 }

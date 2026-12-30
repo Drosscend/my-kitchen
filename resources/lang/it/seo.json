@@ -17,7 +17,7 @@
 	},
 	"shopping": {
 		"title": "App per la lista della spesa collegata alla dispensa",
-		"description": "App gratis: i prodotti finiti e gli ingredienti delle ricette vanno nella lista della spesa, per reparto, poi gli acquisti passano nell’inventario."
+		"description": "App gratis: la lista della spesa si riempie con quello che manca, si ordina per reparto e indica il negozio più economico secondo i tuoi scontrini."
 	},
 	"home": {
 		"title": "App per gestire la dispensa e le ricette, con Claude",
@@ -29,6 +29,6 @@
 	},
 	"prices": {
 		"title": "Seguire i prezzi della spesa con i tuoi scontrini",
-		"description": "Scansiona gli scontrini in foto o PDF: prezzo al chilo di ogni prodotto, negozio più economico in base ai tuoi acquisti e spese al mese. Gratis."
+		"description": "Scansiona gli scontrini: prezzo al chilo di ogni prodotto, confronto tra i tuoi negozi, spese per mese e per anno. Gratis."
 	}
 }

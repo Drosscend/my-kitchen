@@ -57,9 +57,9 @@
 	},
 	"prices": {
 		"title": "De prijs van je boodschappen, bon na bon.",
-		"text": "Scan je kassabon: je boodschappen worden opgeborgen en de prijs wordt onthouden. Je volgt de kiloprijs van elk product, de winkel waar je het minst betaalde en je uitgaven per maand.",
+		"text": "Scan je kassabon: je boodschappen worden opgeborgen en de prijs wordt onthouden. Je volgt de kiloprijs van elk product en je uitgaven, per maand of per jaar. Je boodschappenlijst laat op basis van je bonnen zien in welke winkel een artikel het goedkoopst is.",
 		"more": "Meer over het volgen van prijzen",
-		"history_alt": "Prijs van kip op de telefoon: een grafiek met zes aankopen, de goedkoopste winkel en elke aankoop met de kiloprijs.",
+		"history_alt": "Prijs van mandarijnen op de telefoon: een grafiek over drie jaar, de gewone, de laagste en de hoogste prijs en het beste seizoen, van november tot februari.",
 		"spending_alt": "Uitgaven van december op de telefoon: het totaal, de laatste zes maanden als staven en de verdeling per categorie."
 	}
 }

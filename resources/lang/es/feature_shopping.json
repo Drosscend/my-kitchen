@@ -1,7 +1,7 @@
 {
 	"title": "Una lista de la compra conectada a tu despensa.",
 	"lead": "Cuando terminas un producto, Mon Garde-Manger lo añade a tu lista. Al volver de la tienda, lo que has marcado pasa a tu inventario: no tienes que escribir nada dos veces.",
-	"list_alt": "Lista de 23 artículos ordenada por secciones: fruta y verdura, refrigerados, alimentación, congelados y otros.",
+	"list_alt": "Lista de 23 artículos ordenada por secciones, con la tienda más barata y su precio junto a casi todos, y a la derecha la receta prevista.",
 	"fills": {
 		"title": "Una lista que se rellena antes de ir a comprar.",
 		"text": "Una parte de la lista sale de tu stock y de tus recetas. La completas escribiendo unas letras: la sección de un producto habitual ya viene puesta.",
@@ -16,12 +16,22 @@
 	},
 	"store": {
 		"title": "En la tienda, sección a sección.",
-		"text": "La fruta y verdura, los refrigerados, la alimentación y los congelados tienen cada uno su tarjeta. Marcas un artículo, sale de la lista y pasa a la cesta: la pantalla solo muestra lo que te queda por coger.",
-		"hesitate": "<strong>¿Dudas si comprar más?</strong> La lista te dice cuánto te queda en casa.",
+		"text": "La lista va por secciones: fruta y verdura, refrigerados, alimentación, congelados. Marcas un artículo, sale de la lista y pasa a la cesta: la pantalla solo muestra lo que te queda por coger.",
+		"move": "<strong>¿Un producto está en otra sección en tu tienda?</strong> Mantenlo pulsado y arrástralo a la correcta: la lista lo recuerda.",
+		"hesitate": "<strong>¿Dudas si comprar más?</strong> Abre el artículo: su ficha te dice cuánto te queda en casa.",
 		"mistake": "<strong>Un artículo marcado por error</strong> vuelve a la lista desde la cesta.",
 		"together": "<strong>¿Hacéis la compra entre varios?</strong> <sharing>Comparte la lista en familia</sharing>: cada uno añade lo que falta.",
-		"phone_alt": "Lista de la compra en el móvil: 15 artículos por comprar, sección a sección, y 8 en la cesta.",
+		"phone_alt": "Lista de la compra en el móvil: 15 artículos por comprar, sección a sección, con la tienda más barata, y 8 en la cesta.",
 		"basket_alt": "Contenido de la cesta: tomates, pepino, aguacates, yogures, salmón ahumado, arroz basmati, cuscús y estropajos."
+	},
+	"shops": {
+		"title": "La tienda más barata, artículo por artículo.",
+		"text": "Una vez escaneados tus tiques, la lista indica en qué tienda es más barato un artículo. Elige aquella en la que estás y la lista se divide en tres.",
+		"here": "<strong>Comprar aquí</strong>: lo que tiene el mejor precio en esta tienda y lo que no tiene precio con el que comparar.",
+		"elsewhere": "<strong>Mejor en otra</strong>: lo que cuesta menos en otra de tus tiendas, con lo que ahorrarías allí.",
+		"deals": "<strong>Buenos precios</strong>: productos de tu despensa que no están en la lista y son claramente más baratos aquí, con lo que te queda.",
+		"limit": "<strong>Estos precios salen de <prices>tus tiques</prices></strong> de los últimos doce meses, no de las estanterías de hoy. Para comparar hacen falta tiques de al menos dos tiendas.",
+		"alt": "Lista de la compra en el supermercado, en tres columnas: 15 artículos para comprar aquí, 8 más baratos en otra tienda y 7 buenos precios fuera de la lista."
 	},
 	"back": {
 		"store_alt": "Pantalla «Fechas de los productos frescos»: los tomates y el pepino tienen su fecha, los aguacates esperan la suya.",

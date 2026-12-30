@@ -57,9 +57,9 @@
 	},
 	"prices": {
 		"title": "Ceny twoich zakupów, paragon po paragonie.",
-		"text": "Zeskanuj paragon: zakupy trafiają do spiżarni, a ich cena zostaje zapamiętana. Śledzisz cenę za kilogram każdego produktu, sklep, w którym płacisz najmniej, i wydatki w miesiącu.",
+		"text": "Zeskanuj paragon: zakupy trafiają do spiżarni, a ich cena zostaje zapamiętana. Śledzisz cenę za kilogram każdego produktu i swoje wydatki, w miesiącu lub w roku. Lista zakupów pokazuje na podstawie twoich paragonów, w którym sklepie produkt jest najtańszy.",
 		"more": "Więcej o śledzeniu cen",
-		"history_alt": "Cena kurczaka na telefonie: wykres sześciu zakupów, najtańszy sklep i każdy zakup z ceną za kilogram.",
+		"history_alt": "Cena klementynek na telefonie: wykres z trzech lat, zwykła cena, najniższa, najwyższa i najlepszy sezon, od listopada do lutego.",
 		"spending_alt": "Wydatki z grudnia na telefonie: suma, ostatnie sześć miesięcy na słupkach i podział na kategorie."
 	}
 }

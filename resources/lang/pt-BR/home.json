@@ -57,9 +57,9 @@
 	},
 	"prices": {
 		"title": "O preço das suas compras, cupom após cupom.",
-		"text": "Escaneie seu cupom: suas compras são guardadas, e o preço fica anotado. Você acompanha o preço por quilo de cada produto, a loja onde pagou menos e seus gastos do mês.",
+		"text": "Escaneie seu cupom: suas compras são guardadas, e o preço fica anotado. Você acompanha o preço por quilo de cada produto e seus gastos, por mês ou por ano. Sua lista de compras indica, com base nos seus cupons, em qual loja um item é mais barato.",
 		"more": "O acompanhamento de preços em detalhe",
-		"history_alt": "Preço do frango no celular: uma curva com seis compras, a loja mais barata e cada compra com seu preço por quilo.",
+		"history_alt": "Preço dos limões no celular: uma curva de três anos, o preço habitual, o mais baixo, o mais alto e a melhor época, de dezembro a março.",
 		"spending_alt": "Gastos de dezembro no celular: o total, os últimos seis meses em barras e o detalhe por categoria."
 	}
 }

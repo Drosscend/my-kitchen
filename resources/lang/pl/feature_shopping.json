@@ -1,7 +1,7 @@
 {
 	"title": "Lista zakupów połączona z twoją spiżarnią.",
 	"lead": "Gdy produkt się skończy, Mon Garde-Manger dopisze go do listy. Po powrocie ze sklepu odhaczone produkty trafiają do zapasów: niczego nie wpisujesz dwa razy.",
-	"list_alt": "Lista 23 produktów według działów: warzywa i owoce, chłodzone, spożywcze, mrożonki i inne.",
+	"list_alt": "Lista 23 produktów według działów, prawie wszędzie z najtańszym sklepem i jego ceną, a po prawej zaplanowany przepis.",
 	"fills": {
 		"title": "Lista, która wypełnia się przed zakupami.",
 		"text": "Część listy bierze się z zapasów i przepisów. Resztę dopisujesz, wpisując kilka liter: przy popularnych produktach dział jest już uzupełniony.",
@@ -16,12 +16,22 @@
 	},
 	"store": {
 		"title": "W sklepie, dział po dziale.",
-		"text": "Warzywa i owoce, chłodzone, spożywcze i mrożonki mają osobne karty. Odhaczasz produkt, a on znika z listy i trafia do koszyka: na ekranie widać tylko to, co zostało do wzięcia.",
-		"hesitate": "<strong>Nie wiesz, czy dokupić?</strong> Lista pokazuje, ile masz jeszcze w domu.",
+		"text": "Lista idzie według działów: warzywa i owoce, chłodzone, spożywcze, mrożonki. Odhaczasz produkt, a on znika z listy i trafia do koszyka: na ekranie widać tylko to, co zostało do wzięcia.",
+		"move": "<strong>W twoim sklepie produkt leży gdzie indziej?</strong> Przytrzymaj go i przeciągnij do właściwego działu: lista to zapamięta.",
+		"hesitate": "<strong>Nie wiesz, czy dokupić?</strong> Otwórz produkt: zobaczysz, ile masz jeszcze w domu.",
 		"mistake": "<strong>Produkt odhaczony przez pomyłkę</strong> wróci z koszyka na listę.",
 		"together": "<strong>Robicie zakupy razem?</strong> <sharing>Podziel się listą z rodziną</sharing>: każdy dopisze, czego brakuje.",
-		"phone_alt": "Lista zakupów na telefonie: jeszcze 15 produktów do kupienia, dział po dziale, i 8 w koszyku.",
+		"phone_alt": "Lista zakupów na telefonie: jeszcze 15 produktów do kupienia, dział po dziale, z najtańszym sklepem, i 8 w koszyku.",
 		"basket_alt": "Zawartość koszyka: pomidory, ogórek, awokado, jogurty, wędzony łosoś, ryż basmati, kuskus i gąbki."
+	},
+	"shops": {
+		"title": "Najtańszy sklep dla każdego produktu.",
+		"text": "Gdy zeskanujesz paragony, lista pokazuje, w którym sklepie produkt jest najtańszy. Wybierz sklep, w którym jesteś, a lista podzieli się na trzy części.",
+		"here": "<strong>Kup tutaj</strong>: to, co w tym sklepie ma najlepszą cenę, i to, czego nie ma z czym porównać.",
+		"elsewhere": "<strong>Taniej gdzie indziej</strong>: to, co kosztuje mniej w innym z twoich sklepów, razem z kwotą, którą tam oszczędzisz.",
+		"deals": "<strong>Okazje</strong>: produkty z twojej spiżarni, których nie ma na liście, a tutaj są wyraźnie tańsze, razem z ilością, jaka ci została.",
+		"limit": "<strong>Te ceny pochodzą z <prices>twoich paragonów</prices></strong> z ostatnich dwunastu miesięcy, a nie z dzisiejszych półek. Do porównania potrzeba paragonów z co najmniej dwóch sklepów.",
+		"alt": "Lista zakupów w supermarkecie, w trzech kolumnach: 15 produktów do kupienia tutaj, 8 tańszych w innym sklepie i 7 okazji spoza listy."
 	},
 	"back": {
 		"store_alt": "Ekran „Daty świeżych produktów”: pomidory i ogórek mają już datę, awokado na nią czeka.",

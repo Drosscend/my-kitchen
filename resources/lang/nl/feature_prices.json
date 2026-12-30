@@ -11,21 +11,31 @@
 	},
 	"history": {
 		"title": "De kiloprijs, van aankoop tot aankoop.",
-		"text": "Een zakje van 75 g en een van 100 g vergelijk je niet op prijs. Daarom berekent de app van elke aankoop de prijs per kilo of per liter en toont die in een grafiek.",
-		"shops": "<strong>De goedkoopste van je winkels</strong> staat bij elk product. Dat komt van je eigen bonnen, niet uit een prijsonderzoek.",
+		"text": "Een zakje van 75 g en een van 100 g vergelijk je niet op prijs. Daarom berekent de app van elke aankoop de prijs per kilo of per liter en toont die in een grafiek over drie jaar.",
+		"shops": "<strong>De goedkoopste van je winkels</strong> staat bij elk product dat je in minstens twee ervan kocht. Dat komt van je eigen bonnen, niet van de prijzen van vandaag in het schap.",
+		"usual": "<strong>De gewone prijs</strong> van de laatste twaalf maanden staat naast de laagste en de hoogste. Een stempel wijst op een lage prijs.",
+		"season": "<strong>Het beste seizoen</strong> van groente of fruit, wanneer het je het minst kost, verschijnt met bonnen uit twee jaren.",
 		"rise": "<strong>Een stijging van minstens 10%</strong> in dezelfde winkel wordt gemeld als je de details van je boodschappen opent.",
-		"alt": "Prijs van kip op de telefoon: een grafiek met zes aankopen, de goedkoopste winkel en elke aankoop met de kiloprijs."
+		"alt": "Prijs van mandarijnen op de telefoon: een grafiek over drie jaar, de gewone, de laagste en de hoogste prijs en het beste seizoen, van november tot februari."
 	},
 	"month": {
 		"title": "Je uitgaven, maand na maand.",
 		"text": "Je ziet wat je in zes maanden hebt uitgegeven, het deel voor eten en de rest, en daarna de verdeling per categorie: vlees, fruit, dranken.",
-		"search": "<strong>Zoek een product</strong> om te zien wanneer je het kocht, waar en voor welke prijs.",
+		"products": "<strong>Elk gekocht product</strong> heeft een regel met de laatste prijs. Open die om je aankopen terug te vinden, of sorteer op stijging om te zien wat duurder werd.",
 		"household": "<strong>De geschiedenis is van <sharing>je hele huishouden</sharing>.</strong> Wie het heeft aangemaakt, kan het volgen van prijzen uitzetten.",
 		"alt": "Uitgaven van december op de telefoon: het totaal, de laatste zes maanden als staven en de verdeling per categorie."
+	},
+	"year": {
+		"title": "Wat het jaar je kostte, en waarom.",
+		"text": "Met bonnen uit twee jaren vergelijk je het laatste met het jaar ervoor, tot dezelfde datum zolang het nog loopt. De app scheidt wat door de prijzen komt en wat door je aankopen komt.",
+		"changes": "<strong>De sterkste stijgingen en dalingen</strong> staan er met de prijs van het jaar ervoor.",
+		"dearest": "<strong>Wat je het meest kost</strong> in het jaar staat op volgorde van bedrag.",
+		"alt": "Uitgaven van 2026 op de telefoon: het totaal vergeleken met 2025, de twaalf maanden als staven, het deel door de prijzen en de sterkste stijgingen."
 	},
 	"cost": {
 		"title": "Wat een recept en je volgende lijst kosten.",
 		"text": "Op basis van je laatste aankopen schat de app wat een portie van <recipes>je recepten</recipes> kost, en wat je boodschappenlijst gaat kosten.",
+		"list": "<strong>Met meerdere winkels</strong> telt het totaal van <shopping>je boodschappenlijst</shopping> elk artikel waar het het goedkoopst is.",
 		"unknown": "<strong>Een product zonder bekende prijs</strong> staat apart vermeld en wordt nooit gegokt.",
 		"alt": "Kosten van tabouleh op de telefoon: het totaal, de prijs per portie en die van elk ingrediënt."
 	},

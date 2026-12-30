@@ -57,9 +57,9 @@
 	},
 	"prices": {
 		"title": "The price of your shopping, receipt after receipt.",
-		"text": "Scan your till receipt: your shopping is put away, and its price is remembered. You follow the price per kilo of each product, the shop where you paid the least and what you spend each month.",
+		"text": "Scan your till receipt: your shopping is put away, and its price is remembered. You follow the price per kilo of each product and what you spend, by month or by year. Your shopping list says, from your receipts, which shop is the cheapest for an item.",
 		"more": "More about price tracking",
-		"history_alt": "Price of chicken on a phone: a curve of six purchases, the cheapest shop, then each purchase with its price per kilo.",
+		"history_alt": "Price of clementines on a phone: a three-year curve, the usual price, the lowest, the highest and the best season, from November to February.",
 		"spending_alt": "December spending on a phone: the total, the last six months as bars and the detail by category."
 	}
 }

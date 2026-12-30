@@ -17,7 +17,7 @@
 	},
 	"shopping": {
 		"title": "App de lista de compras ligada à sua despensa",
-		"description": "App gratuito: o que acaba e os ingredientes das receitas entram na lista de compras, organizada por seção, e depois tudo vai para o estoque."
+		"description": "App gratuito: sua lista de compras se enche com o que falta, se organiza por seção e indica a loja mais barata segundo seus cupons."
 	},
 	"home": {
 		"title": "App de controle de despensa e receitas, com Claude",
@@ -29,6 +29,6 @@
 	},
 	"prices": {
 		"title": "Acompanhar os preços do mercado com seus cupons",
-		"description": "Escaneie seus cupons em foto ou PDF: preço por quilo de cada produto, loja mais barata segundo suas compras e gastos por mês. Grátis."
+		"description": "Escaneie seus cupons: preço por quilo de cada produto, comparação entre suas lojas, gastos por mês e por ano. Grátis."
 	}
 }

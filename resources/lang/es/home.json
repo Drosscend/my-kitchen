@@ -57,9 +57,9 @@
 	},
 	"prices": {
 		"title": "El precio de tu compra, tique a tique.",
-		"text": "Escanea tu tique: tu compra se guarda y su precio queda anotado. Sigues el precio por kilo de cada producto, la tienda donde pagaste menos y tus gastos del mes.",
+		"text": "Escanea tu tique: tu compra se guarda y su precio queda anotado. Sigues el precio por kilo de cada producto y tus gastos, por mes o por año. Tu lista de la compra indica, según tus tiques, en qué tienda es más barato un artículo.",
 		"more": "El seguimiento de precios en detalle",
-		"history_alt": "Precio del pollo en el móvil: una curva de seis compras, la tienda más barata y cada compra con su precio por kilo.",
+		"history_alt": "Precio de las mandarinas en el móvil: una curva de tres años, el precio habitual, el más bajo, el más alto y la mejor temporada, de noviembre a febrero.",
 		"spending_alt": "Gastos de diciembre en el móvil: el total, los últimos seis meses en barras y el detalle por categoría."
 	}
 }

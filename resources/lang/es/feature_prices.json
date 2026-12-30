@@ -11,21 +11,31 @@
 	},
 	"history": {
 		"title": "El precio por kilo, de una compra a otra.",
-		"text": "Un paquete de 75 g y otro de 100 g no se comparan por su precio. Por eso la app calcula el precio por kilo o por litro de cada compra y lo muestra en una curva.",
-		"shops": "<strong>La más barata de tus tiendas</strong> aparece en cada producto. El dato sale de tus tiques, no de un estudio de precios.",
+		"text": "Un paquete de 75 g y otro de 100 g no se comparan por su precio. Por eso la app calcula el precio por kilo o por litro de cada compra y lo muestra en una curva de tres años.",
+		"shops": "<strong>La más barata de tus tiendas</strong> aparece en los productos comprados en al menos dos de ellas. El dato sale de tus tiques, no de los precios de hoy en la tienda.",
+		"usual": "<strong>El precio habitual</strong> de los últimos doce meses aparece junto al más bajo y al más alto. Un sello señala un precio bajo.",
+		"season": "<strong>La mejor temporada</strong> de una fruta o una verdura, cuando menos te cuesta, aparece con tiques de dos años.",
 		"rise": "<strong>Una subida de al menos un 10 %</strong> en la misma tienda se señala cuando abres el detalle de tu compra.",
-		"alt": "Precio del pollo en el móvil: una curva de seis compras, la tienda más barata y cada compra con su precio por kilo."
+		"alt": "Precio de las mandarinas en el móvil: una curva de tres años, el precio habitual, el más bajo, el más alto y la mejor temporada, de noviembre a febrero."
 	},
 	"month": {
 		"title": "Tus gastos, mes a mes.",
 		"text": "Ves lo que has gastado en seis meses, la parte de alimentación y la del resto, y después el detalle por categoría: carnes, frutas, bebidas.",
-		"search": "<strong>Busca un producto</strong> para saber cuándo lo compraste, dónde y a qué precio.",
+		"products": "<strong>Cada producto comprado</strong> tiene su línea, con su último precio. Ábrela para encontrar tus compras, u ordena por subida para ver qué ha aumentado.",
 		"household": "<strong>El historial es común a <sharing>tu hogar</sharing>.</strong> Quien lo creó puede desactivar el seguimiento de precios.",
 		"alt": "Gastos de diciembre en el móvil: el total, los últimos seis meses en barras y el detalle por categoría."
+	},
+	"year": {
+		"title": "Lo que te ha costado el año, y por qué.",
+		"text": "Con tiques de dos años, comparas el último con el anterior, hasta la misma fecha mientras no haya terminado. La app separa lo que viene de los precios y lo que viene de tus compras.",
+		"changes": "<strong>Las mayores subidas y bajadas</strong> aparecen con el precio del año anterior.",
+		"dearest": "<strong>Lo que más te cuesta</strong> en el año está ordenado por importe.",
+		"alt": "Gastos de 2026 en el móvil: el total comparado con 2025, los doce meses en barras, la parte debida a los precios y las mayores subidas."
 	},
 	"cost": {
 		"title": "El coste de una receta y de tu próxima lista.",
 		"text": "A partir de tus últimas compras, la app estima cuánto cuesta una ración de <recipes>tus recetas</recipes> y cuánto costará tu lista de la compra.",
+		"list": "<strong>Con varias tiendas</strong>, el total de <shopping>tu lista de la compra</shopping> cuenta cada artículo donde es más barato.",
 		"unknown": "<strong>Un producto sin precio conocido</strong> se indica aparte, nunca se adivina.",
 		"alt": "Coste de un tabulé en el móvil: el total, el precio por ración y el de cada ingrediente."
 	},

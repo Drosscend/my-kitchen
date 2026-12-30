@@ -43,5 +43,9 @@
 	"receipts": {
 		"question": "Czy można zeskanować paragon?",
 		"answer": "Tak, jako zdjęcie, obraz lub PDF, do 60 miesięcznie. Aplikacja odczytuje produkty, ilości i ceny, a ty sprawdzasz je przed zapisaniem. Paragon odczytuje Claude w Stanach Zjednoczonych, a plik jest potem usuwany."
+	},
+	"shop_prices": {
+		"question": "Czy aplikacja zna ceny w sklepach?",
+		"answer": "Nie. Porównuje ceny z twoich własnych paragonów z ostatnich dwunastu miesięcy. Nie zna dzisiejszych cen na półkach ani bieżących promocji. Do porównania potrzeba paragonów z co najmniej dwóch sklepów."
 	}
 }

@@ -43,5 +43,9 @@
 	"receipts": {
 		"question": "Kann ich einen Kassenbon scannen?",
 		"answer": "Ja, als Foto, Bild oder PDF, bis zu 60 im Monat. Die App liest Produkte, Mengen und Preise, dann prüfst du vor dem Speichern. Der Kassenbon wird von Claude in den USA gelesen, und die Datei wird danach gelöscht."
+	},
+	"shop_prices": {
+		"question": "Kennt die App die Preise der Geschäfte?",
+		"answer": "Nein. Sie vergleicht die Preise deiner eigenen Kassenbons der letzten zwölf Monate. Die heutigen Preise im Regal und aktuelle Sonderangebote kennt sie nicht. Zum Vergleichen braucht es Kassenbons aus mindestens zwei Geschäften."
 	}
 }

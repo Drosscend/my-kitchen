@@ -57,9 +57,9 @@
 	},
 	"prices": {
 		"title": "Le prix de tes courses, ticket après ticket.",
-		"text": "Scanne ton ticket de caisse : tes achats se rangent, et leur prix est retenu. Tu suis le prix au kilo de chaque produit, le magasin où tu l’as payé le moins cher et tes dépenses du mois.",
+		"text": "Scanne ton ticket de caisse : tes achats se rangent, et leur prix est retenu. Tu suis le prix au kilo de chaque produit et tes dépenses, par mois ou par année. Ta liste de courses indique, d’après tes tickets, dans quel magasin un article est le moins cher.",
 		"more": "Le suivi des prix en détail",
-		"history_alt": "Prix du poulet sur téléphone : une courbe de six achats, le magasin le moins cher, puis chaque achat avec son prix au kilo.",
+		"history_alt": "Prix des clémentines sur téléphone : une courbe de trois ans, le prix habituel, le plus bas, le plus haut et la meilleure saison, de novembre à février.",
 		"spending_alt": "Dépenses de décembre sur téléphone : le total, les six derniers mois en barres et le détail par catégorie."
 	}
 }

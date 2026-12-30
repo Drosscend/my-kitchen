@@ -11,21 +11,31 @@
 	},
 	"history": {
 		"title": "Der Kilopreis, von Einkauf zu Einkauf.",
-		"text": "Eine Packung mit 75 g und eine mit 100 g lassen sich nicht am Preis vergleichen. Die App berechnet deshalb für jeden Einkauf den Preis pro Kilo oder Liter und zeigt ihn als Kurve.",
-		"shops": "<strong>Das günstigste deiner Geschäfte</strong> steht bei jedem Produkt. Die Angabe stammt aus deinen Kassenbons, nicht aus einer Preiserhebung.",
+		"text": "Eine Packung mit 75 g und eine mit 100 g lassen sich nicht am Preis vergleichen. Die App berechnet deshalb für jeden Einkauf den Preis pro Kilo oder Liter und zeigt ihn als Kurve über drei Jahre.",
+		"shops": "<strong>Das günstigste deiner Geschäfte</strong> steht bei jedem Produkt, das du in mindestens zwei davon gekauft hast. Die Angabe stammt aus deinen Kassenbons, nicht von den heutigen Preisen im Regal.",
+		"usual": "<strong>Der übliche Preis</strong> der letzten zwölf Monate steht neben dem niedrigsten und dem höchsten. Ein Stempel weist auf einen niedrigen Preis hin.",
+		"season": "<strong>Die beste Saison</strong> für Obst oder Gemüse, wenn es dich am wenigsten kostet, erscheint mit Kassenbons aus zwei Jahren.",
 		"rise": "<strong>Ein Anstieg von mindestens 10 %</strong> im selben Geschäft wird angezeigt, wenn du die Details deines Einkaufs öffnest.",
-		"alt": "Preis für Hähnchen auf dem Handy: eine Kurve mit sechs Einkäufen, das günstigste Geschäft und jeder Einkauf mit seinem Kilopreis."
+		"alt": "Preis für Clementinen auf dem Handy: eine Kurve über drei Jahre, der übliche, der niedrigste und der höchste Preis und die beste Saison, von November bis Februar."
 	},
 	"month": {
 		"title": "Deine Ausgaben, Monat für Monat.",
 		"text": "Du siehst, was du in sechs Monaten ausgegeben hast, den Anteil der Lebensmittel und des Rests, dann die Aufteilung nach Kategorie: Fleisch, Obst, Getränke.",
-		"search": "<strong>Such ein Produkt</strong>, um zu sehen, wann, wo und zu welchem Preis du es gekauft hast.",
+		"products": "<strong>Jedes gekaufte Produkt</strong> hat seine Zeile mit dem letzten Preis. Öffne sie, um deine Einkäufe zu finden, oder sortiere nach Anstieg, um zu sehen, was teurer wurde.",
 		"household": "<strong>Der Verlauf gehört <sharing>deinem Haushalt</sharing> gemeinsam.</strong> Wer ihn erstellt hat, kann die Preisverfolgung ausschalten.",
 		"alt": "Ausgaben im Dezember auf dem Handy: die Summe, die letzten sechs Monate als Balken und die Aufteilung nach Kategorie."
+	},
+	"year": {
+		"title": "Was das Jahr gekostet hat, und warum.",
+		"text": "Mit Kassenbons aus zwei Jahren vergleichst du das letzte mit dem davor, bis zum selben Tag, solange es noch läuft. Die App trennt, was an den Preisen liegt und was an deinen Einkäufen.",
+		"changes": "<strong>Die stärksten Anstiege und Rückgänge</strong> stehen neben dem Preis des Vorjahres.",
+		"dearest": "<strong>Was dich am meisten kostet</strong>, ist für das ganze Jahr nach Betrag sortiert.",
+		"alt": "Ausgaben 2026 auf dem Handy: die Summe im Vergleich zu 2025, die zwölf Monate als Balken, der Anteil der Preise und die stärksten Anstiege."
 	},
 	"cost": {
 		"title": "Was ein Rezept und deine nächste Liste kosten.",
 		"text": "Anhand deiner letzten Einkäufe schätzt die App, was eine Portion <recipes>deiner Rezepte</recipes> kostet und was deine Einkaufsliste kosten wird.",
+		"list": "<strong>Bei mehreren Geschäften</strong> zählt die Summe <shopping>deiner Einkaufsliste</shopping> jeden Artikel dort, wo er am günstigsten ist.",
 		"unknown": "<strong>Ein Produkt ohne bekannten Preis</strong> wird getrennt aufgeführt, nie geraten.",
 		"alt": "Kosten eines Taboulé auf dem Handy: die Summe, der Preis pro Portion und der jeder Zutat."
 	},

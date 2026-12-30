@@ -17,7 +17,7 @@
 	},
 	"shopping": {
 		"title": "Einkaufslisten-App, die deinen Vorrat kennt",
-		"description": "Kostenlose App: Was aufgebraucht ist oder für ein Rezept fehlt, kommt auf die Einkaufsliste, nach Abteilung sortiert, und nach dem Einkauf in den Vorrat."
+		"description": "Kostenlose App: Deine Einkaufsliste füllt sich mit dem, was fehlt, nach Abteilung sortiert, und zeigt das günstigste Geschäft laut deinen Kassenbons."
 	},
 	"home": {
 		"title": "Vorratsverwaltung und Rezepte in einer App, mit Claude",
@@ -29,6 +29,6 @@
 	},
 	"prices": {
 		"title": "Lebensmittelpreise verfolgen mit deinen Kassenbons",
-		"description": "Scanne deine Kassenbons als Foto oder PDF: Kilopreis jedes Produkts, günstigstes Geschäft nach deinen Einkäufen und Ausgaben pro Monat. Kostenlos."
+		"description": "Scanne deine Kassenbons: Kilopreis jedes Produkts, Vergleich zwischen deinen Geschäften, Ausgaben pro Monat und pro Jahr. Kostenlos."
 	}
 }
