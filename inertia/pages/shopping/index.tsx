@@ -17,7 +17,7 @@ import {
 	type PantryProduct,
 	type PlannedRecipe,
 	type ReceiptToCheck,
-	type SpendingSettings,
+	type InventorySettings,
 	type ShoppingItem,
 } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
@@ -27,7 +27,7 @@ import { type InertiaProps } from '~/types';
 type PageProps = InertiaProps<{
 	items: ShoppingItem[];
 	plannedRecipes: PlannedRecipe[];
-	settings: SpendingSettings;
+	settings: InventorySettings;
 	shops: string[];
 	canScan: boolean;
 	receipts: ReceiptToCheck[];

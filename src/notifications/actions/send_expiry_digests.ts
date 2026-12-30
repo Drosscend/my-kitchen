@@ -92,7 +92,13 @@ export class SendExpiryDigests {
 
 	async #tell({ userId, expiryMail, ...recipient }: ExpiryDigestRecipient) {
 		const notices = await this.notices.findForUser(userId);
-		const pantries = await this.#pantriesOf({ id: userId.toString(), timeZone: recipient.timeZone });
+
+		const pantries = await this.#pantriesOf({
+			id: userId.toString(),
+			locale: recipient.locale,
+			timeZone: recipient.timeZone,
+		});
+
 		const untold = keepAlerts(pantries, (alert) => notices.get(alert.batchId)?.key !== noticeKey(alert));
 		const isPushed = untold.length > 0 && (await this.#push(userId, untold));
 
@@ -150,7 +156,7 @@ export class SendExpiryDigests {
 		);
 	}
 
-	async #pantriesOf(actor: Pick<User, 'id' | 'timeZone'>) {
+	async #pantriesOf(actor: Pick<User, 'id' | 'locale' | 'timeZone'>) {
 		const households = await this.households.execute(actor);
 		const pantries: HouseholdExpiryAlerts[] = [];
 

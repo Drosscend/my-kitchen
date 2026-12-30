@@ -17,7 +17,7 @@ import { fitRows } from '~/lib/card_columns';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type ReceiptToCheck, type SpendingSettings } from '~/lib/shopping_types';
+import { type InventorySettings, type ReceiptToCheck } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
@@ -26,7 +26,7 @@ type PageProps = InertiaProps<{
 	search: string;
 	months: Data.Inventory.TripMonth[];
 	products: Data.Inventory.PurchasedProduct[];
-	settings: SpendingSettings;
+	settings: InventorySettings;
 	canScan: boolean;
 	receipts: ReceiptToCheck[];
 }>;
@@ -79,7 +79,7 @@ function PurchaseSearch({ search }: { search: string }) {
 
 interface PurchasedProductCardProps {
 	product: Data.Inventory.PurchasedProduct;
-	settings: SpendingSettings;
+	settings: InventorySettings;
 }
 
 function PurchasedProductCard({ product, settings }: PurchasedProductCardProps) {
@@ -88,7 +88,7 @@ function PurchasedProductCard({ product, settings }: PurchasedProductCardProps) 
 	const dates = useDateFormat();
 	const quantities = useQuantityFormat();
 	const { money } = useMoneyFormat(settings.currency);
-	const hasPrice = settings.isTracked && product.purchases.some(({ price }) => price !== null);
+	const hasPrice = settings.tracksPrices && product.purchases.some(({ price }) => price !== null);
 
 	return (
 		<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
@@ -129,7 +129,7 @@ function PurchasedProductCard({ product, settings }: PurchasedProductCardProps) 
 										.join(' · ')}
 								</span>
 							</span>
-							{settings.isTracked && purchase.price !== null && (
+							{settings.tracksPrices && purchase.price !== null && (
 								<span className="shrink-0 text-base font-bold tabular-nums">{money(purchase.price)}</span>
 							)}
 						</Link>
@@ -185,7 +185,7 @@ export default function Purchases({ search, months, products, settings, canScan,
 							<section key={month} className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
 								<div className="flex items-baseline justify-between gap-3">
 									<h2 className="text-xl">{dates.month(month)}</h2>
-									{settings.isTracked && total > 0 && <b className="text-[17px] tabular-nums">{money(total)}</b>}
+									{settings.tracksPrices && total > 0 && <b className="text-[17px] tabular-nums">{money(total)}</b>}
 								</div>
 								<TripList trips={trips} settings={settings} />
 							</section>

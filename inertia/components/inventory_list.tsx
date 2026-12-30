@@ -4,6 +4,7 @@ import { Button } from '~/components/ui/button';
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useTranslate } from '~/lib/translate';
+import { useHousehold } from '~/lib/use_household';
 
 interface InventoryListProps {
 	ingredients: Ingredient[];
@@ -13,9 +14,10 @@ interface InventoryListProps {
 	onAdd: () => void;
 }
 
-const COLUMNS = ['common.name', 'common.quantity', 'common.unit', 'common.category', 'common.state', 'expiry.label'];
+const COLUMNS = ['common.name', 'common.quantity', 'common.unit', 'common.category', 'common.state'];
 
 export function InventoryList({ ingredients, showsPrices, total, catalog, onAdd }: InventoryListProps) {
+	const household = useHousehold();
 	const t = useTranslate();
 
 	if (ingredients.length === 0) {
@@ -42,7 +44,8 @@ export function InventoryList({ ingredients, showsPrices, total, catalog, onAdd 
 	return (
 		<div
 			data-prices={showsPrices || undefined}
-			className="mb-2.5 overflow-hidden rounded-xl bg-card paper-stack [--row-columns:minmax(0,1fr)_8.5rem_4.5rem_10.5rem_10rem_8rem_2.25rem] xl:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem] xl:data-prices:[--row-columns:minmax(0,1fr)_8.5rem_5rem_10.5rem_10rem_8rem_8rem_2.25rem]"
+			data-undated={household.tracksExpiry ? undefined : ''}
+			className="mb-2.5 overflow-hidden rounded-xl bg-card paper-stack [--row-columns:minmax(0,1fr)_8.5rem_4.5rem_10.5rem_10rem_8rem_2.25rem] data-undated:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_2.25rem] xl:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem] xl:data-prices:[--row-columns:minmax(0,1fr)_8.5rem_5rem_10.5rem_10rem_8rem_8rem_2.25rem] xl:data-prices:data-undated:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem]"
 		>
 			<div
 				aria-hidden
@@ -51,6 +54,7 @@ export function InventoryList({ ingredients, showsPrices, total, catalog, onAdd 
 				{COLUMNS.map((column) => (
 					<span key={column}>{t(column)}</span>
 				))}
+				{household.tracksExpiry && <span>{t('expiry.label')}</span>}
 				{showsPrices && <span className="hidden xl:block">{t('prices.column')}</span>}
 			</div>
 			<ul className="divide-y divide-dashed">

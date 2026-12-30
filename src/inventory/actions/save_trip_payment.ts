@@ -4,7 +4,8 @@ import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
-import { defaultSpendingSettings } from '#inventory/domain/spending';
+import { defaultInventorySettings } from '#inventory/domain/inventory_settings';
+import { InventorySettingsRepository } from '#inventory/repositories/inventory_settings_repository';
 import { ShoppingTripRepository } from '#inventory/repositories/shopping_trip_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -31,6 +32,7 @@ export class SaveTripPayment {
 		private readonly household: HouseholdLock,
 		private readonly roles: HouseholdRoleQuery,
 		private readonly trips: ShoppingTripRepository,
+		private readonly settings: InventorySettingsRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -56,7 +58,7 @@ export class SaveTripPayment {
 			}
 
 			if (total !== null) {
-				await this.trips.settleSettings(householdId, defaultSpendingSettings(actor.locale));
+				await this.settings.settle(householdId, defaultInventorySettings(actor.locale));
 			}
 
 			return ok(undefined);

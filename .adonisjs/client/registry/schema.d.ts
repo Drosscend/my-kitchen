@@ -1009,6 +1009,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_ingredient_batch_controller').default['execute']>>>
     }
   }
+  'inventory.settings.update': {
+    methods: ["PUT"]
+    pattern: '/households/:household/inventory-settings'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/update_inventory_settings_controller').default)['validator']>>
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/update_inventory_settings_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_inventory_settings_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_inventory_settings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_inventory_settings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'expiry_warnings.update': {
     methods: ["PUT"]
     pattern: '/households/:household/expiry-warnings'
@@ -1124,19 +1137,6 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/month_spending_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/month_spending_controller').default['render']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/month_spending_controller').default['render']>>>
-    }
-  }
-  'spending.settings.update': {
-    methods: ["PUT"]
-    pattern: '/households/:household/shopping/spending/settings'
-    types: {
-      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/update_spending_settings_controller').default)['validator']>>
-      paramsTuple: [ParamValue]
-      params: { household: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/update_spending_settings_controller').default)['validator']>>
-      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_spending_settings_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_spending_settings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_spending_settings_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'receipts.read': {

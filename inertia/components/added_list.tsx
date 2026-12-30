@@ -7,6 +7,7 @@ import { type Amount } from '~/lib/amount_choice';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
+import { useHousehold } from '~/lib/use_household';
 
 export interface Addition {
 	ingredientId: string;
@@ -15,6 +16,7 @@ export interface Addition {
 }
 
 function AddedRow({ addition, ingredient, catalog }: { addition: Addition; ingredient: Ingredient; catalog: Catalog }) {
+	const household = useHousehold();
 	const t = useTranslate();
 	const format = useQuantityFormat();
 	const [isDialogOpen, setDialogOpen] = useState(false);
@@ -31,7 +33,7 @@ function AddedRow({ addition, ingredient, catalog }: { addition: Addition; ingre
 				<CategoryMark category={ingredient.category} className="size-6" />
 				<span className="min-w-0 flex-1 truncate text-base font-semibold">{ingredient.name}</span>
 				<span className="text-muted-foreground tabular-nums">{format.toBuy(addition.amount)}</span>
-				{batch && <ExpiryStamp {...batch} />}
+				{household.tracksExpiry && batch && <ExpiryStamp {...batch} />}
 			</button>
 			<IngredientDialog ingredient={ingredient} catalog={catalog} open={isDialogOpen} onOpenChange={setDialogOpen} />
 		</li>

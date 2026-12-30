@@ -7,6 +7,7 @@ export default class CookedRecipeTransformer extends BaseTransformer<CookedRecip
 		return {
 			baseServings: this.resource.baseServings,
 			ingredients: RecipePantryTransformer.transform(this.resource.ingredients),
+			tracksExpiry: this.resource.tracksExpiry,
 		};
 	}
 }

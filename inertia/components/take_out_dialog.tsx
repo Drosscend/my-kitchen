@@ -25,6 +25,7 @@ interface TakeOutFormProps {
 	baseServings: number;
 	ingredients: RecipePantryIngredient[];
 	catalog: Catalog;
+	tracksExpiry: boolean;
 	target: Target;
 	onDone: () => void;
 }
@@ -40,7 +41,13 @@ interface Boxes {
 	expiresOn: string | null;
 }
 
-function BoxesField({ boxes, onChange }: { boxes: Boxes; onChange: (changes: Partial<Boxes>) => void }) {
+interface BoxesFieldProps {
+	boxes: Boxes;
+	tracksExpiry: boolean;
+	onChange: (changes: Partial<Boxes>) => void;
+}
+
+function BoxesField({ boxes, tracksExpiry, onChange }: BoxesFieldProps) {
 	const t = useTranslate();
 	const { today } = usePage().props;
 	const [isDating, setDating] = useState(false);
@@ -50,7 +57,7 @@ function BoxesField({ boxes, onChange }: { boxes: Boxes; onChange: (changes: Par
 	return (
 		<div className="flex flex-col gap-2 py-1.5">
 			<CountStepper label={label} value={count} min={0} onChange={(value) => onChange({ count: value })} />
-			{count > 0 && (
+			{tracksExpiry && count > 0 && (
 				<Button
 					variant="ghost"
 					aria-expanded={isDating}
@@ -66,7 +73,7 @@ function BoxesField({ boxes, onChange }: { boxes: Boxes; onChange: (changes: Par
 					<PencilIcon className="text-muted-foreground" />
 				</Button>
 			)}
-			{count > 0 && isDating && (
+			{tracksExpiry && count > 0 && isDating && (
 				<ExpiryChoice
 					label={t('shopping.store.expiry_of', { name: label })}
 					state={state}
@@ -107,7 +114,7 @@ function AmountForm({ amount, catalog, onSave }: AmountFormProps) {
 	);
 }
 
-function TakeOutForm({ baseServings, ingredients, catalog, target, onDone }: TakeOutFormProps) {
+function TakeOutForm({ baseServings, ingredients, catalog, tracksExpiry, target, onDone }: TakeOutFormProps) {
 	const t = useTranslate();
 	const format = useQuantityFormat();
 	const router = useRouter();
@@ -119,8 +126,8 @@ function TakeOutForm({ baseServings, ingredients, catalog, target, onDone }: Tak
 	const [editedRef, setEditedRef] = useState<string | null>(null);
 
 	const [boxes, setBoxes] = useState<Boxes[]>(() => [
-		{ count: 0, state: 'fresh', expiresOn: dateIn({ days: 3 }, today) },
-		{ count: 0, state: 'frozen', expiresOn: dateIn({ months: 3 }, today) },
+		{ count: 0, state: 'fresh', expiresOn: tracksExpiry ? dateIn({ days: 3 }, today) : null },
+		{ count: 0, state: 'frozen', expiresOn: tracksExpiry ? dateIn({ months: 3 }, today) : null },
 	]);
 
 	const storedBoxes = boxes.filter(({ count }) => count > 0);
@@ -237,6 +244,7 @@ function TakeOutForm({ baseServings, ingredients, catalog, target, onDone }: Tak
 						<BoxesField
 							key={box.state}
 							boxes={box}
+							tracksExpiry={tracksExpiry}
 							onChange={(changes) =>
 								setBoxes((current) =>
 									current.map((item) => (item.state === box.state ? { ...item, ...changes } : item)),

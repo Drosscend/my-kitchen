@@ -14,15 +14,17 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 	share(ctx: HttpContext) {
 		// SAFETY: Adonis may invoke this hook before auth middleware hydrates the context,
 		// and the household middleware only runs on the pages of a household.
-		const { auth, householdId, memberHouseholds, receivedInvitations } = ctx as Partial<HttpContext>;
+		const { auth, householdId, tracksExpiry, memberHouseholds, receivedInvitations } = ctx as Partial<HttpContext>;
 		const households = memberHouseholds?.map(({ id, name, isOwn }) => ({ id, name, isOwn }));
+
+		const household = households?.find(({ id }) => id === householdId?.toString());
 
 		const page = publicPageOf(ctx.route?.name);
 
 		return {
 			errors: ctx.inertia.always(this.getValidationErrors(ctx)),
 			user: ctx.inertia.always(auth?.user ? UserTransformer.transform(auth.user) : undefined),
-			household: ctx.inertia.always(households?.find(({ id }) => id === householdId?.toString())),
+			household: ctx.inertia.always(household && { ...household, tracksExpiry: Boolean(tracksExpiry) }),
 			households: ctx.inertia.always(households),
 			invitations: ctx.inertia.always(
 				receivedInvitations && ReceivedInvitationTransformer.transform(receivedInvitations),

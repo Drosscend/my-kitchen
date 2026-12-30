@@ -28,6 +28,7 @@
 	"email_change_sent": "A confirmation link has been sent to {email}, the address will change once confirmed",
 	"recipe_taken_out": "Pantry up to date",
 	"trip_removed": "Trip deleted",
+	"expiry_off": "Dates turned off. You can turn them back on from the household page.",
 	"spending_off": "Prices turned off. You can turn them back on from the household page.",
 	"receipt_stored": "{count, plural, =0 {Receipt added to your purchases} one {# product put away} other {# products put away}}"
 }

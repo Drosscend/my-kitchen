@@ -3,6 +3,7 @@ import vine from '@vinejs/vine';
 import { sql } from 'kysely';
 import { SESSION_CODE_PATTERN } from '#cooking/domain/cooking_session';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { RecipePantryQuery, type RecipePantryView } from '#recipes/queries/recipe_pantry_query';
 import { RecipeQuery } from '#recipes/queries/recipe_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -12,6 +13,7 @@ import type { InferInput } from '@vinejs/vine/types';
 export interface CookedRecipeView {
 	baseServings: number;
 	ingredients: RecipePantryView[];
+	tracksExpiry: boolean;
 }
 
 /**
@@ -24,6 +26,7 @@ export class CookedRecipeQuery {
 	constructor(
 		private readonly recipes: RecipeQuery,
 		private readonly recipePantry: RecipePantryQuery,
+		private readonly settings: InventorySettingsQuery,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -47,6 +50,10 @@ export class CookedRecipeQuery {
 		const recipe = await this.recipes.execute(actor, householdId, session.recipe_id);
 		const ingredients = recipe && (await this.recipePantry.execute(actor, householdId, recipe.ingredients));
 
-		return recipe && ingredients ? { baseServings: recipe.baseServings, ingredients } : null;
+		const settings = await this.settings.execute(actor, householdId);
+
+		return recipe && ingredients && settings
+			? { baseServings: recipe.baseServings, ingredients, tracksExpiry: settings.tracksExpiry }
+			: null;
 	}
 }

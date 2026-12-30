@@ -53,6 +53,7 @@
 	},
 	"rename": "Cambiar el nombre del hogar",
 	"name": "Nombre del hogar",
+	"track_expiry": "Seguir las fechas",
 	"alerts_switch": "Avisos de este hogar",
 	"nobody": {
 		"title": "Ya nadie gestiona este hogar",

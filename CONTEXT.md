@@ -24,7 +24,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Member**: a user who belongs to a household. A person may belong to several. A member leaves, or is removed by the creator, taking nothing: what they added stays with the household, and the last one out deletes it. Once removed, they only come back with a new invitation.
 
-**Creator**: the member who created a household, who manages it and is never removed from it: its name, its invitations and its warning days. A household whose creator deleted their account has none, and nobody manages it.
+**Creator**: the member who created a household, who manages it and is never removed from it: its name, its invitations, its warning days, and whether it follows dates and prices. A household whose creator deleted their account has none, and nobody manages it.
 
 **Invitation**: a link its creator makes to join a household, open seven days to whoever holds it, mailed to an address or handed out. One mailed also waits on the account page of its address, signalled in the household menu of the header, until that address joins or declines it. Once expired, it is deleted the next night, with the address it holds. Removing a member ends the links and the invitation of their address. Joining needs a confirmed address.
 
@@ -45,6 +45,8 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 **Expiring soon**: a batch whose date is past or falls within the warning days of its category. A past best before date reads "to check". An ingredient takes the status of its most urgent batch; freezing suspends expiry.
 
 **Warning days**: how many days before its date a batch is expiring soon, set per category, for perishable batches and for the others. The creator of a household may override them for it ("Alertes de péremption").
+
+**Followed dates** ("Suivre les dates"): whether a household follows its expiry dates, on by default. Only the creator changes it. Off, the application asks and shows no date and alerts nobody. The dates said so far are kept, and come back with it.
 
 **Perishable**: a fresh ingredient of a category that spoils. A frozen or dry ingredient never is.
 
@@ -92,7 +94,7 @@ Part of the inventory capability.
 
 **Cost of a recipe** ("Coût de la recette"): its ingredients at their last price. Spoons, pinches and products without a price are left out and named.
 
-**Spending settings** ("Achats et prix"): whether a household follows its prices, on by default, and its currency. Only the creator changes them. Off, the application asks and shows no price, and still remembers the trips.
+**Followed prices** ("Suivre les prix"): whether a household follows its prices, on by default, with its currency. Only the creator changes them. Off, the application asks and shows no price, and still remembers the trips.
 
 ## Recipes
 

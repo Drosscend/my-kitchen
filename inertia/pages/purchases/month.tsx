@@ -10,14 +10,14 @@ import { Button } from '~/components/ui/button';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
-import { type SpendingSettings } from '~/lib/shopping_types';
+import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
 
 type MonthSpending = Data.Inventory.MonthSpending;
 
-type PageProps = InertiaProps<{ spending: MonthSpending; settings: SpendingSettings }>;
+type PageProps = InertiaProps<{ spending: MonthSpending; settings: InventorySettings }>;
 
 function MonthLink({ month, label, className, children }: MonthLinkProps) {
 	const household = useHousehold();
@@ -147,7 +147,7 @@ export default function MonthSpendingPage({ spending, settings }: PageProps) {
 								<span className="size-11" />
 							)}
 						</div>
-						{settings.isTracked && (
+						{settings.tracksPrices && (
 							<div className="flex flex-col gap-4">
 								<div className="text-center">
 									<p className="text-5xl leading-tight font-extrabold tracking-tight font-stretch-80%">
@@ -179,7 +179,7 @@ export default function MonthSpendingPage({ spending, settings }: PageProps) {
 								</div>
 							</div>
 						)}
-						{settings.isTracked && spending.categories.length > 0 && (
+						{settings.tracksPrices && spending.categories.length > 0 && (
 							<ul className="mt-3 border-t border-dashed pt-2">
 								{spending.categories.map(({ category, total: amount }) => (
 									<li key={category} className="flex min-h-10 items-center gap-3 text-base">

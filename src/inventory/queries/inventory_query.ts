@@ -4,7 +4,6 @@ import { sql } from 'kysely';
 import { daysUntil, today } from '#core/dates';
 import { roundQuantity } from '#core/quantity';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import {
 	INGREDIENT_CATEGORY_VALUES,
 	INGREDIENT_STATE_VALUES,
@@ -36,6 +35,7 @@ import {
 	usualAmount,
 } from '#inventory/domain/ingredient';
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
 import type { Amount } from '#inventory/domain/amount';
@@ -53,7 +53,8 @@ interface BatchView extends Amount {
 }
 
 /**
- * `expiryStatus`, `expiresOn` and `daysLeft` come from the most urgent dated batch.
+ * `expiryStatus`, `expiresOn` and `daysLeft` come from the most urgent dated batch. No batch shows a date once the
+ * household follows none.
  */
 export interface IngredientView {
 	id: string;
@@ -112,19 +113,19 @@ export class InventoryQuery {
 	});
 
 	constructor(
-		private readonly roles: HouseholdRoleQuery,
+		private readonly settings: InventorySettingsQuery,
 		private readonly transactions: TransactionManager,
 		private readonly expiryWarnings: ExpiryWarningsQuery,
 	) {}
 
 	async execute(
-		actor: Pick<User, 'id' | 'timeZone'>,
+		actor: Pick<User, 'id' | 'locale' | 'timeZone'>,
 		input: InferInput<typeof InventoryQuery.validator>,
 	): Promise<IngredientView[] | null> {
 		const { householdId, search, expiringWithinDays, ...filters } = await InventoryQuery.validator.validate(input);
-		const role = await this.roles.execute(actor, householdId);
+		const settings = await this.settings.execute(actor, householdId);
 
-		if (!role) {
+		if (!settings) {
 			return null;
 		}
 
@@ -198,7 +199,7 @@ export class InventoryQuery {
 				});
 
 				const batches = stock.map((batch): BatchView => {
-					const expiry = parseExpiry(batch);
+					const expiry = settings.tracksExpiry ? parseExpiry(batch) : null;
 
 					return {
 						id: batch.id,

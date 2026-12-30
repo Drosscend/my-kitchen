@@ -186,6 +186,33 @@ test.group('MCP', (group) => {
 		assert.include(errorText(unknown), 'Ingrédient introuvable');
 	});
 
+	test('gives no date of a household that follows none', async ({ client, assert }) => {
+		const ada = await createUser('ada@example.com');
+		const token = await issueToken(client, ada);
+		const path = await householdPath(ada);
+		const cream = { name: 'Crème', quantity: 2, unit: 'piece', category: 'dairy', expiresOn: inDays(1) };
+
+		const added = await rpc(client, token, 'tools/call', {
+			name: 'add_ingredients',
+			arguments: { ingredients: [cream] },
+		});
+
+		const { id } = structured<{ ingredients: { id: string }[] }>(added).ingredients[0];
+		await client.put(`${path}/inventory-settings`).loginAs(ada).form({ tracksExpiry: false });
+		const listed = await rpc(client, token, 'tools/call', { name: 'list_ingredients', arguments: {} });
+
+		const consumed = await rpc(client, token, 'tools/call', {
+			name: 'consume_ingredients',
+			arguments: { items: [{ id, quantity: 1 }] },
+		});
+
+		assert.containsSubset(structured(added), { ingredients: [{ batches: [{ expiresOn: cream.expiresOn }] }] });
+		assert.containsSubset(structured(listed), { tracksExpiry: false, ingredients: [{ expiresOn: null }] });
+		assert.containsSubset(structured(consumed), {
+			ingredients: [{ batches: [{ expiresOn: null, expiryKind: null }] }],
+		});
+	});
+
 	test('consumes nothing when one of the ingredients is unknown', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);

@@ -161,6 +161,7 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 				baseServings={recipe.baseServings}
 				ingredients={pantryIngredients}
 				catalog={catalog}
+				tracksExpiry={household.tracksExpiry}
 				target={{ route: 'recipes.take_out', routeParams: { household: household.id, id: recipe.id } }}
 				open={isTakingOut}
 				onOpenChange={setTakingOut}

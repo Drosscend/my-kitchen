@@ -7,6 +7,7 @@ import { type Batch, type Ingredient } from '~/lib/catalog';
 import { type UnitPrice, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
+import { useHousehold } from '~/lib/use_household';
 import { useIngredientActions } from '~/lib/use_ingredient_actions';
 
 function PricePill({ ingredient, price }: { ingredient: Ingredient; price: UnitPrice }) {
@@ -42,6 +43,7 @@ export function IngredientOverview({
 	onEditBatch,
 	onListed,
 }: IngredientOverviewProps) {
+	const household = useHousehold();
 	const { addToShoppingList } = useIngredientActions(ingredient);
 	const format = useQuantityFormat();
 	const t = useTranslate();
@@ -72,7 +74,7 @@ export function IngredientOverview({
 								<span className="min-w-0 flex-1 truncate text-base font-semibold tabular-nums">
 									{format.amount(batch)}
 								</span>
-								<ExpiryStamp {...batch} />
+								{household.tracksExpiry && <ExpiryStamp {...batch} />}
 								<ChevronRightIcon className="size-4.5 text-muted-foreground" />
 							</button>
 						</li>

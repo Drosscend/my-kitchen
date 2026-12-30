@@ -28,7 +28,10 @@ const ShoppingTripsController = () => import('#app/inventory/controllers/shoppin
 const ShoppingTripController = () => import('#app/inventory/controllers/shopping_trip_controller');
 const SaveTripPaymentController = () => import('#app/inventory/controllers/save_trip_payment_controller');
 const RemoveShoppingTripController = () => import('#app/inventory/controllers/remove_shopping_trip_controller');
-const UpdateSpendingSettingsController = () => import('#app/inventory/controllers/update_spending_settings_controller');
+
+const UpdateInventorySettingsController = () =>
+	import('#app/inventory/controllers/update_inventory_settings_controller');
+
 const PriceHistoryController = () => import('#app/inventory/controllers/price_history_controller');
 const ReadReceiptController = () => import('#app/inventory/controllers/read_receipt_controller');
 const ReceiptController = () => import('#app/inventory/controllers/receipt_controller');
@@ -50,6 +53,7 @@ router
 		router
 			.delete('inventory/:id/batches/:batchId', [RemoveIngredientBatchController, 'execute'])
 			.as('inventory.batches.destroy');
+		router.put('inventory-settings', [UpdateInventorySettingsController, 'execute']).as('inventory.settings.update');
 		router.put('expiry-warnings', [UpdateExpiryWarningsController, 'execute']).as('expiry_warnings.update');
 		router.get('shopping', [ShoppingListController, 'render']).as('shopping.index');
 		router.post('shopping', [AddShoppingItemController, 'execute']).as('shopping.store');
@@ -59,9 +63,6 @@ router
 		router.delete('shopping/:id', [RemoveShoppingItemController, 'execute']).as('shopping.destroy');
 		router.get('shopping/prices', [PriceHistoryController, 'execute']).as('prices.show');
 		router.get('shopping/spending', [MonthSpendingController, 'render']).as('spending.show');
-		router
-			.put('shopping/spending/settings', [UpdateSpendingSettingsController, 'execute'])
-			.as('spending.settings.update');
 		router.post('shopping/receipts', [ReadReceiptController, 'execute']).as('receipts.read').use(receiptThrottle);
 		router.get('shopping/receipts/:id', [ReceiptController, 'render']).as('receipts.show');
 		router.post('shopping/receipts/:id', [StoreReceiptController, 'execute']).as('receipts.store');

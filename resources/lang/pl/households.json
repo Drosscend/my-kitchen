@@ -53,6 +53,7 @@
 	},
 	"rename": "Zmień nazwę domu",
 	"name": "Nazwa domu",
+	"track_expiry": "Śledź daty",
 	"alerts_switch": "Alerty z tego domu",
 	"nobody": {
 		"title": "Nikt już nie zarządza tym domem",

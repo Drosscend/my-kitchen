@@ -15,13 +15,13 @@ import { type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { parseMoney, useMoneyFormat } from '~/lib/money';
 import { search } from '~/lib/search';
-import { type PantryProduct, type ReceiptLine, type SpendingSettings } from '~/lib/shopping_types';
+import { type InventorySettings, type PantryProduct, type ReceiptLine } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 
 interface ReceiptLineFormProps {
 	line: ReceiptLine;
 	pantry: PantryProduct[];
-	settings: SpendingSettings;
+	settings: InventorySettings;
 	catalog: Catalog;
 	onSave: (line: ReceiptLine) => void;
 	onRemove: () => void;

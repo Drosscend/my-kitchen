@@ -21,6 +21,7 @@ import { Ingredient, NO_PACK } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { findProduct } from '#inventory/domain/pantry_product';
 import { StockChanged } from '#inventory/events/stock_changed';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -59,6 +60,7 @@ export class AddIngredient {
 
 	constructor(
 		private readonly household: HouseholdLock,
+		private readonly settings: InventorySettingsQuery,
 		private readonly pantryProducts: PantryProductsQuery,
 		private readonly ingredients: IngredientRepository,
 		private readonly transactions: TransactionManager,
@@ -67,23 +69,25 @@ export class AddIngredient {
 	async execute(actor: User, input: InferInput<typeof AddIngredient.validator>): Promise<AddIngredientResult> {
 		const { householdId, name, category, lowStockThreshold, ...batch } = await AddIngredient.validator.validate(input);
 		const state = batch.state ?? defaultState(category);
-		const expiresOn = validateNewExpiryDate({ name, state }, batch.expiresOn);
 		const amount = amountOf(batch);
 
 		if (!amount.ok) {
 			return amount;
 		}
 
-		if (!expiresOn.ok) {
-			return expiresOn;
-		}
-
 		return this.transactions.run(async (): Promise<AddIngredientResult> => {
 			await this.household.acquire(householdId);
+			const settings = await this.settings.execute(actor, householdId);
 			const products = await this.pantryProducts.execute(actor, householdId);
 
-			if (!products) {
+			if (!settings || !products) {
 				return err({ type: 'household_not_found' });
+			}
+
+			const expiresOn = validateNewExpiryDate({ name, state }, batch.expiresOn, settings.tracksExpiry);
+
+			if (!expiresOn.ok) {
+				return expiresOn;
 			}
 
 			const { unit } = amount.value;

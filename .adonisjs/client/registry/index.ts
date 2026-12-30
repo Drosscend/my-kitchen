@@ -470,6 +470,12 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"inventory"],[1,"id"],[0,"batches"],[1,"batchId"]],
     types: placeholder as Registry['inventory.batches.destroy']['types'],
   },
+  'inventory.settings.update': {
+    methods: ["PUT"],
+    pattern: '/households/:household/inventory-settings',
+    tokens: [[0,"households"],[1,"household"],[0,"inventory-settings"]],
+    types: placeholder as Registry['inventory.settings.update']['types'],
+  },
   'expiry_warnings.update': {
     methods: ["PUT"],
     pattern: '/households/:household/expiry-warnings',
@@ -523,12 +529,6 @@ const routes = {
     pattern: '/households/:household/shopping/spending',
     tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"spending"]],
     types: placeholder as Registry['spending.show']['types'],
-  },
-  'spending.settings.update': {
-    methods: ["PUT"],
-    pattern: '/households/:household/shopping/spending/settings',
-    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"spending"],[0,"settings"]],
-    types: placeholder as Registry['spending.settings.update']['types'],
   },
   'receipts.read': {
     methods: ["POST"],

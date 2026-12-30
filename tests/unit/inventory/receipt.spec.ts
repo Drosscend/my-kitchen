@@ -293,9 +293,11 @@ test.group('Receipts', (group) => {
 		const storeReceipt = await app.container.make(StoreReceipt);
 		const receipt = { householdId, shop: 'Lidl', boughtOn: '2026-12-17', total: 899, isStocked: false };
 		await storeReceipt.execute(ada, { ...receipt, lines: [BOUGHT_CHICKEN] });
-		const settings = await db.selectFrom('spending_settings').selectAll().execute();
+		const settings = await db.selectFrom('inventory_settings').selectAll().execute();
 
-		assert.deepEqual(settings, [{ household_id: household.toString(), is_tracked: true, currency: 'EUR' }]);
+		assert.deepEqual(settings, [
+			{ household_id: household.toString(), tracks_expiry: true, tracks_prices: true, currency: 'EUR' },
+		]);
 	});
 
 	test('answers a stranger as if the household did not exist, and changes nothing', async ({ assert }) => {

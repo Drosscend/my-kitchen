@@ -16,6 +16,9 @@ import {
 } from '#inventory/domain/catalog';
 import { batchAmount } from '#inventory/domain/ingredient';
 import { InventoryQuery } from '#inventory/queries/inventory_query';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
+import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type { User } from '#identity/domain/user';
 import type { Ingredient } from '#inventory/domain/ingredient';
 import type { StockChange } from '#inventory/services/stock_writer';
 
@@ -75,6 +78,9 @@ function listedNames(changes: StockChange[]) {
 }
 
 const ingredientListOutput = vine.create({
+	tracksExpiry: vine
+		.boolean({ strict: true })
+		.meta({ description: 'false: the household follows no expiry date, never ask for one' }),
 	ingredients: vine.array(
 		vine.object({
 			...ingredientOutput.getProperties(),
@@ -91,8 +97,14 @@ const ingredientListOutput = vine.create({
 	),
 });
 
-export function toOutput(ingredient: Ingredient) {
-	return {
+/**
+ * Once the household follows no date, those said before stay out of the answers too.
+ */
+export async function describeIngredients(actor: User, householdId: HouseholdIdentifier, ingredients: Ingredient[]) {
+	const inventorySettings = await app.container.make(InventorySettingsQuery);
+	const settings = await inventorySettings.execute(actor, householdId);
+
+	return ingredients.map((ingredient) => ({
 		id: ingredient.id,
 		name: ingredient.name,
 		quantity: ingredient.quantity,
@@ -100,18 +112,23 @@ export function toOutput(ingredient: Ingredient) {
 		category: ingredient.category,
 		state: ingredient.state,
 		lowStockThreshold: ingredient.lowStockThreshold,
-		batches: ingredient.batches.map((batch) => ({
-			id: batch.id,
-			...batchAmount(batch, ingredient.unit),
-			expiresOn: batch.expiry?.on ?? null,
-			expiryKind: batch.expiry?.kind ?? null,
-		})),
-	};
+		batches: ingredient.batches.map((batch) => {
+			const expiry = settings?.tracksExpiry ? batch.expiry : null;
+
+			return {
+				id: batch.id,
+				...batchAmount(batch, ingredient.unit),
+				expiresOn: expiry?.on ?? null,
+				expiryKind: expiry?.kind ?? null,
+			};
+		}),
+	}));
 }
 
 export async function registerInventoryTools(toolbox: McpToolbox) {
 	const [
 		inventory,
+		inventorySettings,
 		addIngredients,
 		updateIngredient,
 		addIngredientBatch,
@@ -120,6 +137,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		removeIngredient,
 	] = await Promise.all([
 		app.container.make(InventoryQuery),
+		app.container.make(InventorySettingsQuery),
 		app.container.make(AddIngredients),
 		app.container.make(UpdateIngredient),
 		app.container.make(AddIngredientBatch),
@@ -150,12 +168,14 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		toolbox.guard(async ({ household, ...input }) =>
 			toolbox.inHousehold(household, async (householdId) => {
 				const ingredients = await inventory.execute(actor, { ...input, householdId: householdId.toString() });
+				const settings = await inventorySettings.execute(actor, householdId);
 
-				if (!ingredients) {
+				if (!ingredients || !settings) {
 					return toolbox.refusal({ type: 'household_not_found' });
 				}
 
 				return toolbox.result({
+					tracksExpiry: settings.tracksExpiry,
 					ingredients: ingredients.map((item) => ({
 						id: item.id,
 						name: item.name,
@@ -191,7 +211,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'add_ingredients',
 		{
 			title: toolbox.i18n.t('tools.add_ingredients'),
-			description: `Adds one or several ingredients to the pantry, all in a single call. If one is refused, none is added. An ingredient of the same name and state receives the quantity, in its batch of the same date and container or in a new one; if they cannot be counted together, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp}. A tinned product goes in canned, even a vegetable or a fish; fresh or frozen, it keeps its own family. Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none.`,
+			description: `Adds one or several ingredients to the pantry, all in a single call. If one is refused, none is added. An ingredient of the same name and state receives the quantity, in its batch of the same date and container or in a new one; if they cannot be counted together, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp}. A tinned product goes in canned, even a vegetable or a fish; fresh or frozen, it keeps its own family. Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none, unless tracksExpiry of list_ingredients is false.`,
 			inputSchema: operationInput(AddIngredients.validator, {
 				'ingredients': { minItems: 1 },
 				'ingredients.quantity': { exclusiveMinimum: 0 },
@@ -212,7 +232,11 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 			toolbox.inHousehold(household, async (householdId) => {
 				const result = await addIngredients.execute(actor, { ...input, householdId: householdId.toString() });
 
-				return result.ok ? toolbox.result({ ingredients: result.value.map(toOutput) }) : toolbox.refusal(result.error);
+				if (!result.ok) {
+					return toolbox.refusal(result.error);
+				}
+
+				return toolbox.result({ ingredients: await describeIngredients(actor, householdId, result.value) });
 			}),
 		),
 	);
@@ -239,12 +263,13 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 			toolbox.inHousehold(household, async (householdId) => {
 				const result = await updateIngredient.execute(actor, { ...input, householdId: householdId.toString() });
 
-				return result.ok
-					? toolbox.result({
-							ingredient: toOutput(result.value.ingredient),
-							addedToShoppingList: listedNames([result.value]),
-						})
-					: toolbox.refusal(result.error);
+				if (!result.ok) {
+					return toolbox.refusal(result.error);
+				}
+
+				const [ingredient] = await describeIngredients(actor, householdId, [result.value.ingredient]);
+
+				return toolbox.result({ ingredient, addedToShoppingList: listedNames([result.value]) });
 			}),
 		),
 	);
@@ -254,7 +279,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.add_ingredient_batch'),
 			description:
-				'Adds a batch to an existing ingredient, with its own expiry date, after shopping for instance. For an item of the shopping list, prefer store_purchases. A batch of the same date and container joins the existing one. An ingredient counted in pieces moves to grams once every batch has a size. A fresh product requires expiresOn: ask for the date, or pass null if it has none.',
+				'Adds a batch to an existing ingredient, with its own expiry date, after shopping for instance. For an item of the shopping list, prefer store_purchases. A batch of the same date and container joins the existing one. An ingredient counted in pieces moves to grams once every batch has a size. A fresh product requires expiresOn: ask for the date, or pass null if it has none, unless tracksExpiry of list_ingredients is false.',
 			inputSchema: operationInput(AddIngredientBatch.validator, {
 				quantity: { exclusiveMinimum: 0 },
 				unit: { description: 'The unit of the ingredient when left out' },
@@ -270,7 +295,13 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 			toolbox.inHousehold(household, async (householdId) => {
 				const result = await addIngredientBatch.execute(actor, { ...input, householdId: householdId.toString() });
 
-				return result.ok ? toolbox.result({ ingredient: toOutput(result.value) }) : toolbox.refusal(result.error);
+				if (!result.ok) {
+					return toolbox.refusal(result.error);
+				}
+
+				const [ingredient] = await describeIngredients(actor, householdId, [result.value]);
+
+				return toolbox.result({ ingredient });
 			}),
 		),
 	);
@@ -300,12 +331,13 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 			toolbox.inHousehold(household, async (householdId) => {
 				const result = await updateIngredientBatch.execute(actor, { ...input, householdId: householdId.toString() });
 
-				return result.ok
-					? toolbox.result({
-							ingredient: toOutput(result.value.ingredient),
-							addedToShoppingList: listedNames([result.value]),
-						})
-					: toolbox.refusal(result.error);
+				if (!result.ok) {
+					return toolbox.refusal(result.error);
+				}
+
+				const [ingredient] = await describeIngredients(actor, householdId, [result.value.ingredient]);
+
+				return toolbox.result({ ingredient, addedToShoppingList: listedNames([result.value]) });
 			}),
 		),
 	);
@@ -326,12 +358,16 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 			toolbox.inHousehold(household, async (householdId) => {
 				const result = await consumeIngredients.execute(actor, { ...input, householdId: householdId.toString() });
 
-				return result.ok
-					? toolbox.result({
-							ingredients: result.value.map(({ ingredient }) => toOutput(ingredient)),
-							addedToShoppingList: listedNames(result.value),
-						})
-					: toolbox.refusal(result.error);
+				if (!result.ok) {
+					return toolbox.refusal(result.error);
+				}
+
+				const consumed = result.value.map(({ ingredient }) => ingredient);
+
+				return toolbox.result({
+					ingredients: await describeIngredients(actor, householdId, consumed),
+					addedToShoppingList: listedNames(result.value),
+				});
 			}),
 		),
 	);

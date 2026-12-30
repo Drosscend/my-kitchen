@@ -19,7 +19,7 @@ async function storedKitchens() {
 		shoppingItems: await db.selectFrom('shopping_items').selectAll().execute(),
 		receiptReadings: await db.selectFrom('receipt_readings').selectAll().execute(),
 		shoppingTrips: await db.selectFrom('shopping_trips').selectAll().execute(),
-		spendingSettings: await db.selectFrom('spending_settings').selectAll().execute(),
+		inventorySettings: await db.selectFrom('inventory_settings').selectAll().execute(),
 		recipes: await db.selectFrom('recipes').selectAll().execute(),
 		expiryWarnings: await db.selectFrom('expiry_warnings').selectAll().execute(),
 		cookingSessions: await db.selectFrom('cooking_sessions').selectAll().execute(),

@@ -15,6 +15,7 @@ import { StorePurchases } from '#inventory/actions/store_purchases';
 import { UpdateExpiryWarnings } from '#inventory/actions/update_expiry_warnings';
 import { UpdateIngredient } from '#inventory/actions/update_ingredient';
 import { UpdateIngredientBatch } from '#inventory/actions/update_ingredient_batch';
+import { UpdateInventorySettings } from '#inventory/actions/update_inventory_settings';
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
 import { InventoryQuery } from '#inventory/queries/inventory_query';
@@ -468,6 +469,55 @@ test.group('Inventory operations', (group) => {
 			],
 		);
 		assert.containsSubset(valueOf(opened).ingredient, { quantity: 4, unit: 'piece' });
+	});
+
+	test('asks and shows no date in a household that follows none, and keeps those said before', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const addIngredients = await app.container.make(AddIngredients);
+		const addBatch = await app.container.make(AddIngredientBatch);
+		const updateBatch = await app.container.make(UpdateIngredientBatch);
+		const updateSettings = await app.container.make(UpdateInventorySettings);
+		const inventory = await app.container.make(InventoryQuery);
+		const cream = { name: 'Crème', quantity: 2, unit: 'piece', category: 'dairy', state: 'fresh' } as const;
+		const tomorrow = inDays(1);
+
+		const dated = await addIngredient.execute(ada, {
+			...cream,
+			householdId,
+			expiresOn: tomorrow,
+			expiryKind: 'use_by',
+		});
+
+		const { id, batches } = valueOf(dated);
+
+		await updateSettings.execute(ada, { householdId, tracksExpiry: false });
+		const added = await addIngredients.execute(ada, { householdId, ingredients: [{ ...cream, name: 'Skyr' }] });
+		const restocked = await addBatch.execute(ada, { householdId, id, quantity: 1 });
+		await updateBatch.execute(ada, { householdId, id, batchId: batches[0].id, quantity: 3 });
+		const [hidden] = (await inventory.execute(ada, { householdId, search: 'crème' })) ?? [];
+		const expiring = await inventory.execute(ada, { householdId, expiringWithinDays: 30 });
+		await updateSettings.execute(ada, { householdId, tracksExpiry: true });
+		const [shown] = (await inventory.execute(ada, { householdId, search: 'crème' })) ?? [];
+
+		assert.isTrue(added.ok);
+		assert.isTrue(restocked.ok);
+		assert.containsSubset(hidden, {
+			quantity: 4,
+			expiryStatus: 'none',
+			isUrgent: false,
+			expiresOn: null,
+			daysLeft: null,
+		});
+		assert.deepEqual(
+			hidden.batches.map(({ expiresOn, expiryKind }) => [expiresOn, expiryKind]),
+			[
+				[null, null],
+				[null, null],
+			],
+		);
+		assert.deepEqual(expiring, []);
+		assert.containsSubset(shown, { quantity: 4, expiryStatus: 'soon', isUrgent: true, expiresOn: tomorrow });
 	});
 
 	test('stores beside its ingredient a purchase that cannot be counted with it', async ({ assert }) => {

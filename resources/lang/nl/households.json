@@ -53,6 +53,7 @@
 	},
 	"rename": "Naam wijzigen",
 	"name": "Naam van het huishouden",
+	"track_expiry": "Datums bijhouden",
 	"alerts_switch": "Waarschuwingen van dit huishouden",
 	"nobody": {
 		"title": "Niemand beheert dit huishouden nog",

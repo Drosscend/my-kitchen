@@ -3,11 +3,11 @@ import { ChevronRightIcon } from 'lucide-react';
 import { ShopMark } from '~/components/shop_mark';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
-import { type ShoppingTripSummary, type SpendingSettings } from '~/lib/shopping_types';
+import { type InventorySettings, type ShoppingTripSummary } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
-export function TripList({ trips, settings }: { trips: ShoppingTripSummary[]; settings: SpendingSettings }) {
+export function TripList({ trips, settings }: { trips: ShoppingTripSummary[]; settings: InventorySettings }) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const dates = useDateFormat();
@@ -30,7 +30,7 @@ export function TripList({ trips, settings }: { trips: ShoppingTripSummary[]; se
 									{dates.weekday(trip.boughtOn)} · {t('spending.item_count', { count: trip.itemCount })}
 								</span>
 							</span>
-							{settings.isTracked && trip.total !== null && (
+							{settings.tracksPrices && trip.total !== null && (
 								<span className="shrink-0 text-base font-bold tabular-nums">{money(trip.total)}</span>
 							)}
 							<ChevronRightIcon aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />

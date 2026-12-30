@@ -3,7 +3,7 @@ import { test } from '@japa/runner';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { StoreReceipt } from '#inventory/actions/store_receipt';
-import { UpdateSpendingSettings } from '#inventory/actions/update_spending_settings';
+import { UpdateInventorySettings } from '#inventory/actions/update_inventory_settings';
 import { priceBook, type PricedPurchase } from '#inventory/domain/price';
 import { PriceBookQuery } from '#inventory/queries/price_book_query';
 import { PriceHistoryQuery } from '#inventory/queries/price_history_query';
@@ -210,7 +210,7 @@ test.group('Prices of a household', (group) => {
 		const history = await app.container.make(PriceHistoryQuery);
 		const book = await app.container.make(PriceBookQuery);
 		const shoppingPrices = await app.container.make(ShoppingPricesQuery);
-		const updateSettings = await app.container.make(UpdateSpendingSettings);
+		const updateSettings = await app.container.make(UpdateInventorySettings);
 		await storeReceipt(ada, '2026-12-17', 1000);
 
 		const known = await history.execute(ada, household, { name: 'poulets' });
@@ -221,7 +221,7 @@ test.group('Prices of a household', (group) => {
 			await shoppingPrices.execute(eve, household),
 		];
 
-		await updateSettings.execute(ada, { householdId: household.toString(), isTracked: false });
+		await updateSettings.execute(ada, { householdId: household.toString(), tracksPrices: false });
 		const untracked = await history.execute(ada, household, { name: 'Poulet' });
 
 		assert.equal(known?.cents, 1000);

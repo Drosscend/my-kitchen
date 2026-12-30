@@ -81,6 +81,7 @@ export type ScannedRoutes = {
     'inventory.batches.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.batches.update': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
     'inventory.batches.destroy': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
+    'inventory.settings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'expiry_warnings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -90,7 +91,6 @@ export type ScannedRoutes = {
     'shopping.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'spending.settings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.read': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'receipts.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
@@ -271,8 +271,8 @@ export type ScannedRoutes = {
     'recipes.plan.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.links.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'inventory.settings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'expiry_warnings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'spending.settings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.payment.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'account.notifications.update': { paramsTuple?: []; params?: {} }
     'account.notifications.households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }

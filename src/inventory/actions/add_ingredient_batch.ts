@@ -2,7 +2,6 @@ import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
 import { err, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { CONTAINER_VALUES, EXPIRY_KIND_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
 import {
@@ -11,6 +10,7 @@ import {
 	type MissingExpiryDateError,
 } from '#inventory/domain/expiry';
 import { StockChanged } from '#inventory/events/stock_changed';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -48,7 +48,7 @@ export class AddIngredientBatch {
 
 	constructor(
 		private readonly household: HouseholdLock,
-		private readonly roles: HouseholdRoleQuery,
+		private readonly settings: InventorySettingsQuery,
 		private readonly ingredients: IngredientRepository,
 		private readonly transactions: TransactionManager,
 	) {}
@@ -62,9 +62,9 @@ export class AddIngredientBatch {
 		return this.transactions.run(async (): Promise<AddIngredientBatchResult> => {
 			await this.household.acquire(householdId);
 			const ingredient = await this.ingredients.lock(householdId, id);
-			const role = await this.roles.execute(actor, householdId);
+			const settings = await this.settings.execute(actor, householdId);
 
-			if (!role) {
+			if (!settings) {
 				return err({ type: 'household_not_found' });
 			}
 
@@ -72,7 +72,7 @@ export class AddIngredientBatch {
 				return err({ type: 'ingredient_not_found' });
 			}
 
-			const expiresOn = validateNewExpiryDate(ingredient, batch.expiresOn);
+			const expiresOn = validateNewExpiryDate(ingredient, batch.expiresOn, settings.tracksExpiry);
 
 			if (!expiresOn.ok) {
 				return expiresOn;

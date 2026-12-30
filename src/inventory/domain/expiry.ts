@@ -43,13 +43,14 @@ export function validateExpiryDate(value: string): Result<string, InvalidExpiryD
 }
 
 /**
- * A fresh product has to say it has no date.
+ * A fresh product has to say it has no date, in a household that follows them.
  */
 export function validateNewExpiryDate(
 	{ name, state }: { name: string; state: IngredientState },
-	expiresOn?: string | null,
+	expiresOn: string | null | undefined,
+	tracksExpiry: boolean,
 ): Result<string | null, InvalidExpiryDateError | MissingExpiryDateError> {
-	if (state === 'fresh' && expiresOn === undefined) {
+	if (tracksExpiry && state === 'fresh' && expiresOn === undefined) {
 		return err({ type: 'missing_expiry_date', name });
 	}
 

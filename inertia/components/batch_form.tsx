@@ -96,22 +96,24 @@ export function BatchForm({
 						error={errors.quantity}
 						onChange={(choice) => change({ choice })}
 					/>
-					<div className="grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-3">
-						<TextField
-							label={t('expiry.label')}
-							error={errors.expiresOn}
-							type="date"
-							value={draft.expiresOn}
-							onChange={(event) => change({ expiresOn: event.target.value })}
-						/>
-						<FormField label={t('inventory.lot.date_kind')} error={errors.expiryKind}>
-							<CatalogSelect
-								options={options.expiryKinds}
-								value={draft.expiryKind}
-								onValueChange={(expiryKind) => change({ expiryKind })}
+					{household.tracksExpiry && (
+						<div className="grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-3">
+							<TextField
+								label={t('expiry.label')}
+								error={errors.expiresOn}
+								type="date"
+								value={draft.expiresOn}
+								onChange={(event) => change({ expiresOn: event.target.value })}
 							/>
-						</FormField>
-					</div>
+							<FormField label={t('inventory.lot.date_kind')} error={errors.expiryKind}>
+								<CatalogSelect
+									options={options.expiryKinds}
+									value={draft.expiryKind}
+									onValueChange={(expiryKind) => change({ expiryKind })}
+								/>
+							</FormField>
+						</div>
+					)}
 					<EditActions disabled={processing || Object.keys(changed).length === 0} onCancel={onCancel} />
 					<ConfirmDeleteDialog
 						title={t('inventory.lot.delete_title')}

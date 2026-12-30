@@ -53,6 +53,7 @@
 	},
 	"rename": "Haushalt umbenennen",
 	"name": "Name des Haushalts",
+	"track_expiry": "Haltbarkeitsdaten verfolgen",
 	"alerts_switch": "Warnungen dieses Haushalts",
 	"nobody": {
 		"title": "Niemand verwaltet diesen Haushalt mehr",

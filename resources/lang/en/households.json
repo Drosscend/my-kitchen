@@ -53,6 +53,7 @@
 	},
 	"rename": "Rename the household",
 	"name": "Name of the household",
+	"track_expiry": "Track dates",
 	"alerts_switch": "Alerts from this household",
 	"nobody": {
 		"title": "Nobody manages this household any more",

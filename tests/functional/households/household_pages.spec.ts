@@ -69,6 +69,7 @@ test.group('Household pages', (group) => {
 			id: adaHousehold,
 			name: 'Foyer de Ada Lovelace',
 			isOwn: false,
+			tracksExpiry: true,
 		});
 		assert.deepEqual(page.inertiaProps.households, [
 			{ id: bobHousehold, name: 'Foyer de Ada Lovelace', isOwn: true },

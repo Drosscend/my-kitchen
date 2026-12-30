@@ -19,6 +19,7 @@ import type InventoryCatalogTransformer from '#app/inventory/transformers/catalo
 import type InventoryCommonProductTransformer from '#app/inventory/transformers/common_product_transformer'
 import type InventoryExpiryWarningTransformer from '#app/inventory/transformers/expiry_warning_transformer'
 import type InventoryIngredientTransformer from '#app/inventory/transformers/ingredient_transformer'
+import type InventoryInventorySettingsTransformer from '#app/inventory/transformers/inventory_settings_transformer'
 import type InventoryMonthSpendingTransformer from '#app/inventory/transformers/month_spending_transformer'
 import type InventoryPantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer'
 import type InventoryPriceHistoryTransformer from '#app/inventory/transformers/price_history_transformer'
@@ -29,7 +30,6 @@ import type InventoryShoppingItemTransformer from '#app/inventory/transformers/s
 import type InventoryShoppingPricesTransformer from '#app/inventory/transformers/shopping_prices_transformer'
 import type InventoryShoppingTripSummaryTransformer from '#app/inventory/transformers/shopping_trip_summary_transformer'
 import type InventoryShoppingTripTransformer from '#app/inventory/transformers/shopping_trip_transformer'
-import type InventorySpendingSettingsTransformer from '#app/inventory/transformers/spending_settings_transformer'
 import type InventoryTripMonthTransformer from '#app/inventory/transformers/trip_month_transformer'
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
@@ -100,6 +100,10 @@ export namespace Data {
     export namespace Ingredient {
       export type Variants = InferVariants<InventoryIngredientTransformer>
     }
+    export type InventorySettings = InferData<InventoryInventorySettingsTransformer>
+    export namespace InventorySettings {
+      export type Variants = InferVariants<InventoryInventorySettingsTransformer>
+    }
     export type MonthSpending = InferData<InventoryMonthSpendingTransformer>
     export namespace MonthSpending {
       export type Variants = InferVariants<InventoryMonthSpendingTransformer>
@@ -139,10 +143,6 @@ export namespace Data {
     export type ShoppingTrip = InferData<InventoryShoppingTripTransformer>
     export namespace ShoppingTrip {
       export type Variants = InferVariants<InventoryShoppingTripTransformer>
-    }
-    export type SpendingSettings = InferData<InventorySpendingSettingsTransformer>
-    export namespace SpendingSettings {
-      export type Variants = InferVariants<InventorySpendingSettingsTransformer>
     }
     export type TripMonth = InferData<InventoryTripMonthTransformer>
     export namespace TripMonth {

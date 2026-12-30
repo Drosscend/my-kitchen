@@ -2,7 +2,6 @@ import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { amountOf, type InvalidPackError } from '#inventory/domain/amount';
@@ -12,6 +11,7 @@ import {
 	type InvalidExpiryDateError,
 	type MissingExpiryDateError,
 } from '#inventory/domain/expiry';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
@@ -35,7 +35,7 @@ export class AddIngredients {
 
 	constructor(
 		private readonly household: HouseholdLock,
-		private readonly roles: HouseholdRoleQuery,
+		private readonly settings: InventorySettingsQuery,
 		private readonly addIngredient: AddIngredient,
 		private readonly transactions: TransactionManager,
 	) {}
@@ -43,26 +43,28 @@ export class AddIngredients {
 	async execute(actor: User, input: InferInput<typeof AddIngredients.validator>): Promise<AddIngredientsResult> {
 		const { householdId, ingredients } = await AddIngredients.validator.validate(input);
 
-		const refused = ingredients.flatMap(({ name, category, state = defaultState(category), expiresOn, ...amount }) => {
-			const pack = amountOf(amount);
-			const date = validateNewExpiryDate({ name, state }, expiresOn);
-
-			return [pack, date].flatMap((result) => (result.ok ? [] : [{ ...result.error, name }]));
-		});
-
-		if (refused.length > 0) {
-			const [{ type }] = refused;
-			const names = refused.filter((error) => error.type === type).map(({ name }) => name);
-
-			return err({ type, name: names.join(', ') });
-		}
-
 		return this.transactions.run(async (): Promise<AddIngredientsResult> => {
 			await this.household.acquire(householdId);
-			const role = await this.roles.execute(actor, householdId);
+			const settings = await this.settings.execute(actor, householdId);
 
-			if (!role) {
+			if (!settings) {
 				return err({ type: 'household_not_found' });
+			}
+
+			const refused = ingredients.flatMap(
+				({ name, category, state = defaultState(category), expiresOn, ...amount }) => {
+					const pack = amountOf(amount);
+					const date = validateNewExpiryDate({ name, state }, expiresOn, settings.tracksExpiry);
+
+					return [pack, date].flatMap((result) => (result.ok ? [] : [{ ...result.error, name }]));
+				},
+			);
+
+			if (refused.length > 0) {
+				const [{ type }] = refused;
+				const names = refused.filter((error) => error.type === type).map(({ name }) => name);
+
+				return err({ type, name: names.join(', ') });
 			}
 
 			const added = new Map<string, Ingredient>();

@@ -3,6 +3,7 @@ import { errors, type HttpContext } from '@adonisjs/core/http';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { MemberHouseholdsQuery } from '#households/queries/member_households_query';
 import { ReceivedInvitationsQuery } from '#households/queries/received_invitations_query';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import type { MemberHousehold } from '#households/queries/member_households_query';
 import type { ReceivedInvitation } from '#households/queries/received_invitations_query';
 import type { NextFn } from '@adonisjs/core/types/http';
@@ -10,6 +11,7 @@ import type { NextFn } from '@adonisjs/core/types/http';
 declare module '@adonisjs/core/http' {
 	interface HttpContext {
 		householdId: HouseholdIdentifier;
+		tracksExpiry: boolean;
 		memberHouseholds: MemberHousehold[];
 		receivedInvitations: ReceivedInvitation[];
 	}
@@ -22,6 +24,7 @@ export default class HouseholdMiddleware {
 	constructor(
 		private readonly memberHouseholds: MemberHouseholdsQuery,
 		private readonly receivedInvitations: ReceivedInvitationsQuery,
+		private readonly inventorySettings: InventorySettingsQuery,
 	) {}
 
 	async handle(ctx: HttpContext, next: NextFn) {
@@ -48,7 +51,15 @@ export default class HouseholdMiddleware {
 			response.cookie(REMEMBERED_HOUSEHOLD_COOKIE, household.id, { maxAge: '400d' });
 		}
 
-		ctx.householdId = HouseholdIdentifier.fromString(household.id);
+		const householdId = HouseholdIdentifier.fromString(household.id);
+		const settings = await this.inventorySettings.execute(user, householdId);
+
+		if (!settings) {
+			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
+		}
+
+		ctx.householdId = householdId;
+		ctx.tracksExpiry = settings.tracksExpiry;
 		ctx.memberHouseholds = households;
 		ctx.receivedInvitations = invitations;
 

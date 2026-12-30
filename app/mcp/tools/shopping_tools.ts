@@ -3,12 +3,12 @@ import vine from '@vinejs/vine';
 import { operationInput, toolSchema, type McpToolbox } from '#app/mcp/toolbox';
 import {
 	containerHint,
+	describeIngredients,
 	expiresOnHint,
 	expiryKindHint,
 	ingredientOutput,
 	sizeHint,
 	stateHint,
-	toOutput,
 	unitHint,
 } from '#app/mcp/tools/inventory_tools';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
@@ -24,9 +24,9 @@ import {
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
 import { CURRENCY_VALUES } from '#inventory/domain/spending';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
 import { ShoppingTripsQuery } from '#inventory/queries/shopping_trips_query';
-import { SpendingSettingsQuery } from '#inventory/queries/spending_settings_query';
 import type { ShoppingItem } from '#inventory/domain/shopping_item';
 import type { ShoppingItemView } from '#inventory/queries/shopping_list_query';
 
@@ -73,7 +73,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		removeShoppingItems,
 		storePurchases,
 		shoppingTrips,
-		spendingSettings,
+		inventorySettings,
 		saveTripPayment,
 		storeReceipt,
 	] = await Promise.all([
@@ -83,7 +83,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		app.container.make(RemoveShoppingItems),
 		app.container.make(StorePurchases),
 		app.container.make(ShoppingTripsQuery),
-		app.container.make(SpendingSettingsQuery),
+		app.container.make(InventorySettingsQuery),
 		app.container.make(SaveTripPayment),
 		app.container.make(StoreReceipt),
 	]);
@@ -213,7 +213,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.store_purchases'),
 			description:
-				'Stores the items bought in the pantry and takes them off the list, at once. amount is what was bought: without it, the item counts what is in the basket, or else what was wanted, and is refused if neither is known. A fresh product without expiresOn is stored without a date: ask for the dates the user can read. The trip stays in the purchases of the household.',
+				'Stores the items bought in the pantry and takes them off the list, at once. amount is what was bought: without it, the item counts what is in the basket, or else what was wanted, and is refused if neither is known. A fresh product without expiresOn is stored without a date: ask for the dates the user can read, unless tracksExpiry of list_ingredients is false. The trip stays in the purchases of the household.',
 			inputSchema: operationInput(vine.create(StorePurchases.validator.schema.omit(['discarded'])), {
 				'purchases': { minItems: 1 },
 				'purchases.id': { description: 'The id of the item in the shopping list' },
@@ -240,9 +240,13 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 			toolbox.inHousehold(household, async (householdId) => {
 				const result = await storePurchases.execute(actor, { purchases, householdId: householdId.toString() });
 
-				return result.ok
-					? toolbox.result({ ingredients: result.value.ingredients.map(toOutput), tripId: result.value.tripId })
-					: toolbox.refusal(result.error);
+				if (!result.ok) {
+					return toolbox.refusal(result.error);
+				}
+
+				const { ingredients, tripId } = result.value;
+
+				return toolbox.result({ ingredients: await describeIngredients(actor, householdId, ingredients), tripId });
 			}),
 		),
 	);
@@ -274,7 +278,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		toolbox.guard(async ({ household }) =>
 			toolbox.inHousehold(household, async (householdId) => {
 				const trips = await shoppingTrips.execute(actor, householdId);
-				const settings = await spendingSettings.execute(actor, householdId);
+				const settings = await inventorySettings.execute(actor, householdId);
 
 				return trips && settings
 					? toolbox.result({ currency: settings.currency, trips })

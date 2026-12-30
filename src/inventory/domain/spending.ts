@@ -5,11 +5,6 @@ export const CURRENCY_VALUES = ['EUR', 'PLN', 'BRL', 'GBP', 'USD', 'CHF', 'CAD']
 
 export type Currency = (typeof CURRENCY_VALUES)[number];
 
-export interface SpendingSettings {
-	isTracked: boolean;
-	currency: Currency;
-}
-
 export interface ShoppingTripNotFoundError {
 	type: 'shopping_trip_not_found';
 }
@@ -19,15 +14,6 @@ export interface ShoppingTripNotFoundError {
  */
 export interface NonFoodOverTotalError {
 	type: 'non_food_over_total';
-}
-
-/**
- * Until a member chooses: spending is followed, in the currency most readers of the language pay with.
- */
-export function defaultSpendingSettings(locale: Locale): SpendingSettings {
-	const currencies: Partial<Record<Locale, Currency>> = { 'pl': 'PLN', 'pt-BR': 'BRL' };
-
-	return { isTracked: true, currency: currencies[locale] ?? 'EUR' };
 }
 
 export function parseCurrency(value: string): Currency {

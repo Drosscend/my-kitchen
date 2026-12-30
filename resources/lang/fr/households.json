@@ -53,6 +53,7 @@
 	},
 	"rename": "Renommer le foyer",
 	"name": "Nom du foyer",
+	"track_expiry": "Suivre les dates",
 	"alerts_switch": "Alertes de ce foyer",
 	"nobody": {
 		"title": "Plus personne ne gère ce foyer",

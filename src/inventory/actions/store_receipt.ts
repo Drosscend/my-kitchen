@@ -13,11 +13,12 @@ import {
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
 import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
+import { defaultInventorySettings } from '#inventory/domain/inventory_settings';
 import { findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingTripIdentifier } from '#inventory/domain/shopping_trip_identifier';
-import { defaultSpendingSettings } from '#inventory/domain/spending';
 import { StockChanged } from '#inventory/events/stock_changed';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
+import { InventorySettingsRepository } from '#inventory/repositories/inventory_settings_repository';
 import { ReceiptReadingRepository } from '#inventory/repositories/receipt_reading_repository';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { ShoppingTripRepository } from '#inventory/repositories/shopping_trip_repository';
@@ -88,6 +89,7 @@ export class StoreReceipt {
 		private readonly readings: ReceiptReadingRepository,
 		private readonly shoppingItems: ShoppingItemRepository,
 		private readonly trips: ShoppingTripRepository,
+		private readonly settings: InventorySettingsRepository,
 		private readonly purchases: PurchaseWriter,
 		private readonly transactions: TransactionManager,
 	) {}
@@ -178,7 +180,7 @@ export class StoreReceipt {
 				items,
 			});
 
-			await this.trips.settleSettings(householdId, defaultSpendingSettings(actor.locale));
+			await this.settings.settle(householdId, defaultInventorySettings(actor.locale));
 
 			if (isStocked) {
 				await StockChanged.dispatch(actor, householdId);

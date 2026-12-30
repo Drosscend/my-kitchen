@@ -4,13 +4,13 @@ import { useState } from 'react';
 import { TripPaymentDialog } from '~/components/trip_payment_dialog';
 import { Button } from '~/components/ui/button';
 import { useMoneyFormat } from '~/lib/money';
-import { type SpendingSettings } from '~/lib/shopping_types';
+import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 interface PurchasesStoredProps {
 	purchased: { tripId: string; count: number; payment?: { shop: string | null; total: number | null } };
-	settings: SpendingSettings;
+	settings: InventorySettings;
 	shops: string[];
 }
 
@@ -19,7 +19,7 @@ export function PurchasesStored({ purchased, settings, shops }: PurchasesStoredP
 	const t = useTranslate();
 	const household = useHousehold();
 	const { money } = useMoneyFormat(settings.currency);
-	const [isAsking, setAsking] = useState(settings.isTracked && !payment);
+	const [isAsking, setAsking] = useState(settings.tracksPrices && !payment);
 	const paid = [payment?.total && money(payment.total), payment?.shop].filter(Boolean).join(' · ');
 
 	return (

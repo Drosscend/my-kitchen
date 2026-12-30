@@ -3,6 +3,7 @@ import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
 import { DateTime } from 'luxon';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
+import { UpdateInventorySettings } from '#inventory/actions/update_inventory_settings';
 import { FollowHouseholdAlerts } from '#notifications/actions/follow_household_alerts';
 import { NotifyDevices, type NotifyDevicesParams } from '#notifications/actions/notify_devices';
 import { SendExpiryDigests } from '#notifications/actions/send_expiry_digests';
@@ -312,5 +313,18 @@ test.group('SendExpiryDigests', (group) => {
 		mailer.mails.assertSentCount(ExpiryDigestMail, 2);
 		const repeated = await sendDigests();
 		assert.deepEqual(repeated, { sent: 0, failed: 0 });
+	});
+
+	test('tells nothing of a household that follows no date', async ({ assert }) => {
+		const mailer = mail.fake();
+		const ada = await createUser('ada@example.com');
+		const householdId = await ownHousehold(ada);
+		await addIngredient(ada, { expiresOn: inDays(1) });
+		const updateSettings = await app.container.make(UpdateInventorySettings);
+		await updateSettings.execute(ada, { householdId: householdId.toString(), tracksExpiry: false });
+
+		const counts = await sendDigests();
+		assert.deepEqual(counts, { sent: 0, failed: 0 });
+		mailer.mails.assertNoneSent();
 	});
 });

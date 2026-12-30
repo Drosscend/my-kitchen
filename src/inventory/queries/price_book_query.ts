@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { parseAmount } from '#inventory/domain/amount';
 import { priceBook, type PriceBook } from '#inventory/domain/price';
-import { SpendingSettingsQuery } from '#inventory/queries/spending_settings_query';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
@@ -12,18 +12,18 @@ import type { User } from '#identity/domain/user';
 @inject()
 export class PriceBookQuery {
 	constructor(
-		private readonly spendingSettings: SpendingSettingsQuery,
+		private readonly inventorySettings: InventorySettingsQuery,
 		private readonly transactions: TransactionManager,
 	) {}
 
 	async execute(actor: User, householdId: HouseholdIdentifier): Promise<PriceBook | null> {
-		const settings = await this.spendingSettings.execute(actor, householdId);
+		const settings = await this.inventorySettings.execute(actor, householdId);
 
 		if (!settings) {
 			return null;
 		}
 
-		if (!settings.isTracked) {
+		if (!settings.tracksPrices) {
 			return priceBook([], settings.currency);
 		}
 

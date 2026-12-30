@@ -13,14 +13,14 @@ import { Button } from '~/components/ui/button';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type SpendingSettings } from '~/lib/shopping_types';
+import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
 
 type ShoppingTrip = Data.Inventory.ShoppingTrip;
 
-type PageProps = InertiaProps<{ trip: ShoppingTrip; settings: SpendingSettings; shops: string[] }>;
+type PageProps = InertiaProps<{ trip: ShoppingTrip; settings: InventorySettings; shops: string[] }>;
 
 interface TripItemsProps {
 	title: string;
@@ -69,7 +69,7 @@ export default function ShowPurchases({ trip, settings, shops }: PageProps) {
 	const shop = trip.shop ?? t('spending.some_shop');
 	const stored = trip.items.filter(({ isFood }) => isFood);
 	const others = trip.items.filter(({ isFood }) => !isFood);
-	const total = settings.isTracked ? trip.total : null;
+	const total = settings.tracksPrices ? trip.total : null;
 
 	return (
 		<>
@@ -114,7 +114,7 @@ export default function ShowPurchases({ trip, settings, shops }: PageProps) {
 							{money(total)}
 						</p>
 					)}
-					{settings.isTracked && total === null && (
+					{settings.tracksPrices && total === null && (
 						<Button variant="outline" onClick={() => setEditing(true)}>
 							<PlusIcon data-icon="inline-start" />
 							{t('spending.total')}
@@ -128,7 +128,7 @@ export default function ShowPurchases({ trip, settings, shops }: PageProps) {
 							title={t('spending.food')}
 							amount={total === null || trip.nonFoodTotal === null ? null : money(total - trip.nonFoodTotal)}
 							items={stored}
-							money={settings.isTracked ? money : null}
+							money={settings.tracksPrices ? money : null}
 						/>
 					)}
 					{(others.length > 0 || (total !== null && Boolean(trip.nonFoodTotal))) && (
@@ -136,7 +136,7 @@ export default function ShowPurchases({ trip, settings, shops }: PageProps) {
 							title={t('spending.non_food')}
 							amount={total === null || trip.nonFoodTotal === null ? null : money(trip.nonFoodTotal)}
 							items={others}
-							money={settings.isTracked ? money : null}
+							money={settings.tracksPrices ? money : null}
 						/>
 					)}
 				</div>

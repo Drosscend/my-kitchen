@@ -6,13 +6,13 @@ import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
 import { RemoveShoppingTrip } from '#inventory/actions/remove_shopping_trip';
 import { SaveTripPayment } from '#inventory/actions/save_trip_payment';
 import { StorePurchases } from '#inventory/actions/store_purchases';
-import { UpdateSpendingSettings } from '#inventory/actions/update_spending_settings';
+import { UpdateInventorySettings } from '#inventory/actions/update_inventory_settings';
 import { monthlySpending, suggestedShops } from '#inventory/domain/spending';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { MonthSpendingQuery } from '#inventory/queries/month_spending_query';
 import { PurchaseSearchQuery } from '#inventory/queries/purchase_search_query';
 import { ShoppingTripQuery } from '#inventory/queries/shopping_trip_query';
 import { ShoppingTripsQuery } from '#inventory/queries/shopping_trips_query';
-import { SpendingSettingsQuery } from '#inventory/queries/spending_settings_query';
 import { SuggestedShopsQuery } from '#inventory/queries/suggested_shops_query';
 import { db } from '#shared/services/db';
 import { joinHousehold, ownHousehold } from '#tests/helpers/households';
@@ -170,23 +170,23 @@ test.group('Shopping trips', (group) => {
 	test('keeps the stock and the currency of the household when a trip or the prices go', async ({ assert }) => {
 		const { ada, bob, household, householdId, tripId } = await firstTrip();
 		const removeTrip = await app.container.make(RemoveShoppingTrip);
-		const updateSettings = await app.container.make(UpdateSpendingSettings);
-		const settings = await app.container.make(SpendingSettingsQuery);
+		const updateSettings = await app.container.make(UpdateInventorySettings);
+		const settings = await app.container.make(InventorySettingsQuery);
 		const before = await settings.execute(ada, household);
 
-		const refused = await updateSettings.execute(bob, { householdId, isTracked: false });
+		const refused = await updateSettings.execute(bob, { householdId, tracksPrices: false });
 		const untouched = await settings.execute(bob, household);
 		await updateSettings.execute(ada, { householdId, currency: 'CHF' });
-		await updateSettings.execute(ada, { householdId, isTracked: false });
+		await updateSettings.execute(ada, { householdId, tracksPrices: false });
 		await removeTrip.execute(bob, { householdId, id: tripId });
 
 		const after = await settings.execute(ada, household);
 		const batches = await db.selectFrom('ingredient_batches').select('quantity').execute();
 		const trips = await db.selectFrom('shopping_trips').select('id').execute();
 		assert.deepEqual(refused, { ok: false, error: { type: 'not_creator' } });
-		assert.deepEqual(before, { isTracked: true, currency: 'EUR', canManage: true });
-		assert.deepEqual(untouched, { isTracked: true, currency: 'EUR', canManage: false });
-		assert.deepEqual(after, { isTracked: false, currency: 'CHF', canManage: true });
+		assert.deepEqual(before, { tracksExpiry: true, tracksPrices: true, currency: 'EUR', canManage: true });
+		assert.deepEqual(untouched, { tracksExpiry: true, tracksPrices: true, currency: 'EUR', canManage: false });
+		assert.deepEqual(after, { tracksExpiry: true, tracksPrices: false, currency: 'CHF', canManage: true });
 		assert.deepEqual(batches, [{ quantity: 1000 }]);
 		assert.lengthOf(trips, 0);
 	});
@@ -196,12 +196,12 @@ test.group('Shopping trips', (group) => {
 		const eve = await createUser('eve@example.com');
 		const savePayment = await app.container.make(SaveTripPayment);
 		const removeTrip = await app.container.make(RemoveShoppingTrip);
-		const updateSettings = await app.container.make(UpdateSpendingSettings);
+		const updateSettings = await app.container.make(UpdateInventorySettings);
 		const trips = await app.container.make(ShoppingTripsQuery);
 		const tripQuery = await app.container.make(ShoppingTripQuery);
 		const month = await app.container.make(MonthSpendingQuery);
 		const search = await app.container.make(PurchaseSearchQuery);
-		const settings = await app.container.make(SpendingSettingsQuery);
+		const settings = await app.container.make(InventorySettingsQuery);
 		const suggested = await app.container.make(SuggestedShopsQuery);
 
 		const refusals = [
@@ -209,7 +209,7 @@ test.group('Shopping trips', (group) => {
 			await removeTrip.execute(eve, { householdId, id: tripId }),
 		];
 
-		const settingsRefusal = await updateSettings.execute(eve, { householdId, isTracked: false });
+		const settingsRefusal = await updateSettings.execute(eve, { householdId, tracksPrices: false });
 
 		const reads = [
 			await trips.execute(eve, household),
@@ -221,7 +221,7 @@ test.group('Shopping trips', (group) => {
 		];
 
 		const stored = await db.selectFrom('shopping_trips').select(['shop', 'total']).execute();
-		const storedSettings = await db.selectFrom('spending_settings').selectAll().execute();
+		const storedSettings = await db.selectFrom('inventory_settings').selectAll().execute();
 
 		for (const refusal of refusals) {
 			assert.deepEqual(refusal, { ok: false, error: { type: 'household_not_found' } });

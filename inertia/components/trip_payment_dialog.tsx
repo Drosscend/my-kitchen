@@ -10,7 +10,7 @@ import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { readPayment, useMoneyFormat } from '~/lib/money';
-import { type SpendingSettings } from '~/lib/shopping_types';
+import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
@@ -21,7 +21,7 @@ interface TripPaymentFormProps {
 	 * Set right after the purchases were put away, when the question comes unasked.
 	 */
 	isJustStored?: boolean;
-	settings: SpendingSettings;
+	settings: InventorySettings;
 	shops: string[];
 	onDone: () => void;
 }
@@ -62,8 +62,8 @@ function TripPaymentForm({ tripId, payment, isJustStored = false, settings, shop
 
 	function stopAsking() {
 		router.visit(
-			{ route: 'spending.settings.update', routeParams: params },
-			{ method: 'put', data: { isTracked: false }, preserveScroll: true, preserveState: true, onSuccess: onDone },
+			{ route: 'inventory.settings.update', routeParams: params },
+			{ method: 'put', data: { tracksPrices: false }, preserveScroll: true, preserveState: true, onSuccess: onDone },
 		);
 	}
 
@@ -97,7 +97,7 @@ function TripPaymentForm({ tripId, payment, isJustStored = false, settings, shop
 					<Input maxLength={60} value={otherShop} onChange={(event) => setOtherShop(event.target.value)} />
 				</FormField>
 			)}
-			{settings.isTracked && (
+			{settings.tracksPrices && (
 				<>
 					<MoneyField
 						label={t('spending.total')}
@@ -154,7 +154,7 @@ export function TripPaymentDialog({ open, ...form }: TripPaymentFormProps & { op
 			<DialogSheetContent>
 				<DialogHeader>
 					<DialogTitle className="pr-8 text-xl font-extrabold">
-						{t(form.settings.isTracked ? 'spending.how_much' : 'spending.shop')}
+						{t(form.settings.tracksPrices ? 'spending.how_much' : 'spending.shop')}
 					</DialogTitle>
 				</DialogHeader>
 				<TripPaymentForm {...form} />

@@ -10,16 +10,17 @@ import { RenameHouseholdDialog } from '~/components/rename_household_dialog';
 import { SettingsCard, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
 import { SpendingSettings } from '~/components/spending_settings';
 import { Switch } from '~/components/ui/switch';
-import { type SpendingSettings as Settings } from '~/lib/shopping_types';
+import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
+import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
 	details: Data.Households.HouseholdDetails;
 	canManage: boolean;
 	expiryWarnings: Data.Inventory.ExpiryWarning[];
-	spending: Settings;
-	currencies: Settings['currency'][];
+	settings: InventorySettings;
+	currencies: InventorySettings['currency'][];
 	isFollowed: boolean;
 	invitationLink?: string;
 }>;
@@ -52,11 +53,38 @@ function FollowSwitch({ details, isFollowed }: { details: Data.Households.Househ
 	);
 }
 
+function ExpirySwitch({ settings }: { settings: InventorySettings }) {
+	const t = useTranslate();
+	const household = useHousehold();
+	const router = useRouter();
+
+	return (
+		<SettingsRow label={<label htmlFor="expiry-tracked">{t('households.track_expiry')}</label>}>
+			<Switch
+				id="expiry-tracked"
+				checked={settings.tracksExpiry}
+				disabled={!settings.canManage}
+				onCheckedChange={(tracksExpiry) =>
+					router.visit(
+						{ route: 'inventory.settings.update', routeParams: { household: household.id } },
+						{
+							data: { tracksExpiry },
+							preserveScroll: true,
+							preserveState: true,
+							optimistic: () => ({ settings: { ...settings, tracksExpiry } }),
+						},
+					)
+				}
+			/>
+		</SettingsRow>
+	);
+}
+
 export default function ShowHousehold({
 	details,
 	canManage,
 	expiryWarnings,
-	spending,
+	settings,
 	currencies,
 	isFollowed,
 	invitationLink,
@@ -91,12 +119,13 @@ export default function ShowHousehold({
 					<div className="grid items-start gap-x-8 gap-y-10 lg:grid-cols-2">
 						<SettingsSection id="alerts" title={t('households.alerts')}>
 							<SettingsCard>
-								<ExpiryWarningSettings warnings={expiryWarnings} isReadOnly={!canManage} />
+								<ExpirySwitch settings={settings} />
+								{settings.tracksExpiry && <ExpiryWarningSettings warnings={expiryWarnings} isReadOnly={!canManage} />}
 								{households.length > 1 && <FollowSwitch details={details} isFollowed={isFollowed} />}
 							</SettingsCard>
 						</SettingsSection>
 						<SettingsSection id="spending" title={t('spending.settings')}>
-							<SpendingSettings settings={spending} currencies={currencies} />
+							<SpendingSettings settings={settings} currencies={currencies} />
 						</SettingsSection>
 						<SettingsSection id="for-me" title={t('households.for_me')}>
 							<SettingsCard>

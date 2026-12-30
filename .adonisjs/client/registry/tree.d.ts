@@ -149,6 +149,9 @@ export interface ApiDefinition {
       update: typeof routes['inventory.batches.update']
       destroy: typeof routes['inventory.batches.destroy']
     }
+    settings: {
+      update: typeof routes['inventory.settings.update']
+    }
   }
   expiryWarnings: {
     update: typeof routes['expiry_warnings.update']
@@ -168,9 +171,6 @@ export interface ApiDefinition {
   }
   spending: {
     show: typeof routes['spending.show']
-    settings: {
-      update: typeof routes['spending.settings.update']
-    }
   }
   receipts: {
     read: typeof routes['receipts.read']

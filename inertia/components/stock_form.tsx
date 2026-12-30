@@ -51,16 +51,18 @@ export function StockForm({
 							onDirtyChange(!isSameChoice(next, initial));
 						}}
 					/>
-					<Field data-invalid={Boolean(errors.expiresOn)}>
-						<FieldTitle>{t('expiry.label')}</FieldTitle>
-						<ExpiryChoice
-							label={t('expiry.label')}
-							state={ingredient.state}
-							error={errors.expiresOn}
-							expiresOn={expiresOn}
-							onChange={setExpiresOn}
-						/>
-					</Field>
+					{household.tracksExpiry && (
+						<Field data-invalid={Boolean(errors.expiresOn)}>
+							<FieldTitle>{t('expiry.label')}</FieldTitle>
+							<ExpiryChoice
+								label={t('expiry.label')}
+								state={ingredient.state}
+								error={errors.expiresOn}
+								expiresOn={expiresOn}
+								onChange={setExpiresOn}
+							/>
+						</Field>
+					)}
 					<EditActions disabled={processing} onCancel={onCancel} />
 				</>
 			)}

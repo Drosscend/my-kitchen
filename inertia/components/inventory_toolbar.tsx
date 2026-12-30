@@ -9,6 +9,7 @@ import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useTranslate } from '~/lib/translate';
+import { useHousehold } from '~/lib/use_household';
 import { type InventoryFilters, type SortField } from '~/lib/use_inventory_filter';
 
 type Flag = 'expiringOnly' | 'perishableOnly' | 'lowStockOnly';
@@ -36,15 +37,20 @@ export function InventoryToolbar({
 	onSort,
 	onResetFilters,
 }: InventoryToolbarProps) {
+	const household = useHousehold();
 	const t = useTranslate();
 	const options = useCatalogOptions(catalog);
 
 	const flags: { value: Flag; label: string; count: number }[] = [
-		{
-			value: 'expiringOnly',
-			label: t('inventory.expiring'),
-			count: ingredients.filter((ingredient) => ingredient.isUrgent).length,
-		},
+		...(household.tracksExpiry
+			? [
+					{
+						value: 'expiringOnly' as const,
+						label: t('inventory.expiring'),
+						count: ingredients.filter((ingredient) => ingredient.isUrgent).length,
+					},
+				]
+			: []),
 		{
 			value: 'perishableOnly',
 			label: t('inventory.perishable'),
@@ -80,7 +86,9 @@ export function InventoryToolbar({
 				onValueChange={(state) => onUpdateFilters({ state })}
 			/>
 			<CatalogSelect
-				options={SORT_FIELDS.map((value) => ({ value, label: t(`inventory.sort.${value}`) }))}
+				options={SORT_FIELDS.flatMap((value) =>
+					value === 'expiry' && !household.tracksExpiry ? [] : [{ value, label: t(`inventory.sort.${value}`) }],
+				)}
 				value={sort}
 				ariaLabel={t('common.sort')}
 				triggerClassName="w-full bg-card"

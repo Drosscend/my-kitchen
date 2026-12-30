@@ -111,6 +111,13 @@ export interface Ingredients {
   updated_at: Generated<Timestamp>;
 }
 
+export interface InventorySettings {
+  currency: string;
+  household_id: string;
+  tracks_expiry: Generated<boolean>;
+  tracks_prices: boolean;
+}
+
 export interface MutedHouseholds {
   household_id: string;
   user_id: string;
@@ -281,12 +288,6 @@ export interface ShoppingTrips {
   total: number | null;
 }
 
-export interface SpendingSettings {
-  currency: string;
-  household_id: string;
-  is_tracked: boolean;
-}
-
 export interface Users {
   created_at: Generated<Timestamp>;
   email: string;
@@ -310,6 +311,7 @@ export interface DB {
   households: Households;
   ingredient_batches: IngredientBatches;
   ingredients: Ingredients;
+  inventory_settings: InventorySettings;
   muted_households: MutedHouseholds;
   notification_settings: NotificationSettings;
   oauth_models: OauthModels;
@@ -324,6 +326,5 @@ export interface DB {
   shopping_items: ShoppingItems;
   shopping_trip_items: ShoppingTripItems;
   shopping_trips: ShoppingTrips;
-  spending_settings: SpendingSettings;
   users: Users;
 }

@@ -19,7 +19,7 @@ import { Switch } from '~/components/ui/switch';
 import { type Catalog } from '~/lib/catalog';
 import { parseMoney, useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type PantryProduct, type Receipt, type ReceiptLine, type SpendingSettings } from '~/lib/shopping_types';
+import { type InventorySettings, type PantryProduct, type Receipt, type ReceiptLine } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
@@ -27,7 +27,7 @@ import { type InertiaProps } from '~/types';
 type PageProps = InertiaProps<{
 	receipt: Receipt;
 	pantry: PantryProduct[];
-	settings: SpendingSettings;
+	settings: InventorySettings;
 	catalog: Catalog;
 }>;
 
@@ -100,7 +100,7 @@ export default function CheckReceipt({ receipt, pantry, settings, catalog }: Pag
 	const edited = lines.find(({ key }) => key === editedKey) ?? null;
 	const isComplete = !isTotalInvalid && boughtOn !== '' && lines.length > 0;
 	const canStore = isComplete && !processing;
-	const asksForDates = isStocked && fresh.length > 0;
+	const asksForDates = household.tracksExpiry && isStocked && fresh.length > 0;
 
 	function store() {
 		router.visit(
@@ -185,7 +185,7 @@ export default function CheckReceipt({ receipt, pantry, settings, catalog }: Pag
 								className="h-11"
 							/>
 						</FormField>
-						{settings.isTracked && (
+						{settings.tracksPrices && (
 							<MoneyField
 								label={t('spending.total')}
 								value={total}
@@ -194,7 +194,7 @@ export default function CheckReceipt({ receipt, pantry, settings, catalog }: Pag
 								onChange={setTotal}
 							/>
 						)}
-						{settings.isTracked && !isTotalInvalid && cents !== sum && (
+						{settings.tracksPrices && !isTotalInvalid && cents !== sum && (
 							<p className="rounded-lg bg-note-soon px-3 py-2.5 text-warning-foreground">
 								{t('receipts.sum_differs', { sum: money(sum) })}
 							</p>

@@ -126,7 +126,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 			return false;
 		}
 
-		if (expiresOn === undefined) {
+		if (household.tracksExpiry && expiresOn === undefined) {
 			change({ missing: 'date' });
 
 			return false;
@@ -272,21 +272,23 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 									error={errors.quantity}
 									onChange={(next) => change({ choice: next })}
 								/>
-								<Field data-invalid={missing === 'date' || Boolean(errors.expiresOn)}>
-									<div className="flex h-6 items-center justify-between">
-										<FieldTitle>{t('expiry.label')}</FieldTitle>
-										{expiresOn && (
-											<ExpiryStamp expiryStatus="ok" expiresOn={expiresOn} daysLeft={daysUntil(expiresOn, today)} />
-										)}
-									</div>
-									<ExpiryChoice
-										label={t('expiry.label')}
-										state={product.state}
-										error={missing === 'date' ? t('expiry.missing') : errors.expiresOn}
-										expiresOn={expiresOn}
-										onChange={(date) => change({ expiresOn: date, missing: null })}
-									/>
-								</Field>
+								{household.tracksExpiry && (
+									<Field data-invalid={missing === 'date' || Boolean(errors.expiresOn)}>
+										<div className="flex h-6 items-center justify-between">
+											<FieldTitle>{t('expiry.label')}</FieldTitle>
+											{expiresOn && (
+												<ExpiryStamp expiryStatus="ok" expiresOn={expiresOn} daysLeft={daysUntil(expiresOn, today)} />
+											)}
+										</div>
+										<ExpiryChoice
+											label={t('expiry.label')}
+											state={product.state}
+											error={missing === 'date' ? t('expiry.missing') : errors.expiresOn}
+											expiresOn={expiresOn}
+											onChange={(date) => change({ expiresOn: date, missing: null })}
+										/>
+									</Field>
+								)}
 							</div>
 						)}
 

@@ -71,8 +71,8 @@ export const controllers = {
     UpdateExpiryWarnings: () => import('#app/inventory/controllers/update_expiry_warnings_controller'),
     UpdateIngredientBatch: () => import('#app/inventory/controllers/update_ingredient_batch_controller'),
     UpdateIngredient: () => import('#app/inventory/controllers/update_ingredient_controller'),
+    UpdateInventorySettings: () => import('#app/inventory/controllers/update_inventory_settings_controller'),
     UpdateShoppingItem: () => import('#app/inventory/controllers/update_shopping_item_controller'),
-    UpdateSpendingSettings: () => import('#app/inventory/controllers/update_spending_settings_controller'),
   },
   mcp: {
     Mcp: () => import('#app/mcp/controllers/mcp_controller'),

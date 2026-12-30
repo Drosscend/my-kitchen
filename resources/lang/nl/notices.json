@@ -28,6 +28,7 @@
 	"email_change_sent": "Er is een bevestigingslink verstuurd naar {email}, het adres verandert zodra je het bevestigt",
 	"recipe_taken_out": "Voorraad bijgewerkt",
 	"trip_removed": "Winkelbezoek verwijderd",
+	"expiry_off": "Datums uitgezet. Je kunt ze weer aanzetten op de pagina van het huishouden.",
 	"spending_off": "Prijzen uitgezet. Je kunt ze weer aanzetten op de pagina van het huishouden.",
 	"receipt_stored": "{count, plural, =0 {Kassabon toegevoegd aan je aankopen} one {# product opgeruimd} other {# producten opgeruimd}}"
 }

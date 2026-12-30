@@ -1,14 +1,14 @@
 import { inject } from '@adonisjs/core';
 import { errors, type HttpContext } from '@adonisjs/core/http';
+import InventorySettingsTransformer from '#app/inventory/transformers/inventory_settings_transformer';
 import PurchasedProductTransformer from '#app/inventory/transformers/purchased_product_transformer';
 import ReceiptToCheckTransformer from '#app/inventory/transformers/receipt_to_check_transformer';
-import SpendingSettingsTransformer from '#app/inventory/transformers/spending_settings_transformer';
 import TripMonthTransformer from '#app/inventory/transformers/trip_month_transformer';
 import { tripsByMonth } from '#inventory/domain/spending';
+import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { PurchaseSearchQuery } from '#inventory/queries/purchase_search_query';
 import { ReceiptsToCheckQuery } from '#inventory/queries/receipts_to_check_query';
 import { ShoppingTripsQuery } from '#inventory/queries/shopping_trips_query';
-import { SpendingSettingsQuery } from '#inventory/queries/spending_settings_query';
 import { ReceiptReader } from '#inventory/services/receipt_reader';
 
 @inject()
@@ -16,7 +16,7 @@ export default class ShoppingTripsController {
 	constructor(
 		private readonly shoppingTrips: ShoppingTripsQuery,
 		private readonly purchaseSearch: PurchaseSearchQuery,
-		private readonly spendingSettings: SpendingSettingsQuery,
+		private readonly inventorySettings: InventorySettingsQuery,
 		private readonly receiptsToCheck: ReceiptsToCheckQuery,
 	) {}
 
@@ -25,7 +25,7 @@ export default class ShoppingTripsController {
 		const search = String(request.input('search') ?? '');
 		const trips = await this.shoppingTrips.execute(user, householdId);
 		const products = await this.purchaseSearch.execute(user, householdId, { search });
-		const settings = await this.spendingSettings.execute(user, householdId);
+		const settings = await this.inventorySettings.execute(user, householdId);
 		const receipts = await this.receiptsToCheck.execute(user, householdId);
 
 		const isFound = trips && products && settings && receipts;
@@ -38,7 +38,7 @@ export default class ShoppingTripsController {
 			search,
 			months: TripMonthTransformer.transform(tripsByMonth(trips)),
 			products: PurchasedProductTransformer.transform(products),
-			settings: SpendingSettingsTransformer.transform(settings),
+			settings: InventorySettingsTransformer.transform(settings),
 			canScan: ReceiptReader.isConfigured(),
 			receipts: ReceiptToCheckTransformer.transform(receipts),
 		});

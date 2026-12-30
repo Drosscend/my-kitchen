@@ -53,6 +53,7 @@
 	},
 	"rename": "Rinomina la casa",
 	"name": "Nome della casa",
+	"track_expiry": "Seguire le scadenze",
 	"alerts_switch": "Avvisi di questa casa",
 	"nobody": {
 		"title": "Nessuno gestisce più questa casa",

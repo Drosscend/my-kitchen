@@ -77,6 +77,7 @@ export default function CookingSession({ session: initial, cookedRecipe, catalog
 					baseServings={cookedRecipe.baseServings}
 					ingredients={cookedRecipe.ingredients}
 					catalog={catalog}
+					tracksExpiry={cookedRecipe.tracksExpiry}
 					target={{ route: 'cooking.take_out', routeParams: { code: initial.code } }}
 					open={isTakingOut}
 					onOpenChange={exit}

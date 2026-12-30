@@ -36,7 +36,7 @@ export function StorePurchasesDialog({ items, catalog, canScan, open, onOpenChan
 	const [keptHouseholdIds, setKeptHouseholdIds] = useState<string[]>([]);
 
 	const stored = items.filter((item) => !item.isHousehold || keptHouseholdIds.includes(item.id));
-	const fresh = stored.filter((item) => item.state === 'fresh');
+	const fresh = household.tracksExpiry ? stored.filter((item) => item.state === 'fresh') : [];
 	const undated = fresh.filter((item) => !dates[item.id]).length;
 	const picked = view.name === 'pick' && items.find((item) => item.id === view.id);
 
