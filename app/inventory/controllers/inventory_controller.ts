@@ -6,10 +6,14 @@ import IngredientTransformer from '#app/inventory/transformers/ingredient_transf
 import { catalogOptions } from '#inventory/domain/catalog';
 import { COMMON_PRODUCTS } from '#inventory/domain/common_products';
 import { InventoryQuery } from '#inventory/queries/inventory_query';
+import { PriceBookQuery } from '#inventory/queries/price_book_query';
 
 @inject()
 export default class InventoryController {
-	constructor(private readonly inventory: InventoryQuery) {}
+	constructor(
+		private readonly inventory: InventoryQuery,
+		private readonly priceBook: PriceBookQuery,
+	) {}
 
 	/**
 	 * The browser writes the `pantry-welcome` cookie, in plain text, once the welcome dialog is closed.
@@ -18,12 +22,16 @@ export default class InventoryController {
 		const user = auth.getUserOrFail();
 		const ingredients = await this.inventory.execute(user, { householdId: householdId.toString() });
 
-		if (!ingredients) {
+		const prices = await this.priceBook.execute(user, householdId);
+
+		if (!ingredients || !prices) {
 			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
 		return inertia.render('inventory/index', {
-			ingredients: IngredientTransformer.transform(ingredients),
+			ingredients: IngredientTransformer.transform(
+				ingredients.map((ingredient) => ({ ...ingredient, price: prices.priceOf(ingredient) })),
+			),
 			catalog: CatalogTransformer.transform(catalogOptions()),
 			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS[user.locale]), {
 				key: `commonProducts.${user.locale}`,

@@ -1,10 +1,11 @@
 import { Link, useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
-import { ArrowLeftIcon, ReceiptTextIcon, SearchIcon, SearchXIcon } from 'lucide-react';
+import { ArrowLeftIcon, ReceiptTextIcon, SearchIcon, SearchXIcon, TrendingUpIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { type Data } from '@generated/data';
 import { CategoryMark } from '~/components/category_mark';
 import { Page, PageHeader } from '~/components/page';
+import { PriceDialog } from '~/components/price_dialog';
 import { ReceiptsToCheck } from '~/components/receipts_to_check';
 import { ScanReceipt } from '~/components/scan_receipt';
 import { ShopMark } from '~/components/shop_mark';
@@ -75,20 +76,38 @@ function PurchaseSearch({ search }: { search: string }) {
 	);
 }
 
-function PurchasedProductCard({ product }: { product: Data.Inventory.PurchasedProduct }) {
+interface PurchasedProductCardProps {
+	product: Data.Inventory.PurchasedProduct;
+	settings: SpendingSettings;
+}
+
+function PurchasedProductCard({ product, settings }: PurchasedProductCardProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const dates = useDateFormat();
 	const quantities = useQuantityFormat();
+	const { money } = useMoneyFormat(settings.currency);
+	const hasPrice = settings.isTracked && product.purchases.some(({ price }) => price !== null);
 
 	return (
 		<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
 			<div className="mb-1 flex items-center gap-3">
 				<CategoryMark category={product.category} className="size-8.5" />
-				<div className="min-w-0">
+				<div className="min-w-0 flex-1">
 					<h2 className="truncate text-xl">{product.name}</h2>
 					<p className="text-muted-foreground">{t('spending.purchase_count', { count: product.purchases.length })}</p>
 				</div>
+				{hasPrice && (
+					<PriceDialog
+						product={{ name: product.name }}
+						trigger={
+							<Button variant="outline" className="shrink-0">
+								<TrendingUpIcon data-icon="inline-start" />
+								{t('prices.see')}
+							</Button>
+						}
+					/>
+				)}
 			</div>
 			<ul className="divide-y divide-dashed">
 				{product.purchases.map((purchase, index) => (
@@ -103,12 +122,14 @@ function PurchasedProductCard({ product }: { product: Data.Inventory.PurchasedPr
 								<span className="block truncate text-base font-semibold">
 									{purchase.shop ?? t('spending.some_shop')}
 								</span>
-								<span className="block text-muted-foreground">{dates.day(purchase.boughtOn)}</span>
-							</span>
-							{purchase.amount && (
-								<span className="shrink-0 text-base font-semibold tabular-nums">
-									{quantities.toBuy(purchase.amount)}
+								<span className="block truncate text-muted-foreground">
+									{[dates.day(purchase.boughtOn), purchase.amount && quantities.toBuy(purchase.amount)]
+										.filter(Boolean)
+										.join(' · ')}
 								</span>
+							</span>
+							{settings.isTracked && purchase.price !== null && (
+								<span className="shrink-0 text-base font-bold tabular-nums">{money(purchase.price)}</span>
 							)}
 						</Link>
 					</li>
@@ -151,7 +172,9 @@ export default function Purchases({ search, months, products, settings, canScan,
 				) : (
 					<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
 						{isSearching
-							? products.map((product) => <PurchasedProductCard key={product.name} product={product} />)
+							? products.map((product) => (
+									<PurchasedProductCard key={product.name} product={product} settings={settings} />
+								))
 							: months.map(({ month, total, trips }) => (
 									<section key={month} className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
 										<div className="flex items-baseline justify-between gap-3">

@@ -86,6 +86,7 @@ export type ScannedRoutes = {
     'shopping.restore': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'shopping.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.settings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.read': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -156,6 +157,7 @@ export type ScannedRoutes = {
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -209,6 +211,7 @@ export type ScannedRoutes = {
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }

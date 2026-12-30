@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { PlannedRecipes } from '~/components/planned_recipes';
 import { ShoppingRow } from '~/components/shopping_row';
 import { type Catalog } from '~/lib/catalog';
+import { type ShoppingPrices } from '~/lib/prices';
 import { type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
 import { type Swatch } from '~/lib/swatch';
 import { useTranslate } from '~/lib/translate';
@@ -17,10 +18,11 @@ const AISLE_SWATCHES = {
 interface ShoppingListProps {
 	items: ShoppingItem[];
 	plannedRecipes: PlannedRecipe[];
+	prices: ShoppingPrices;
 	catalog: Catalog;
 }
 
-export function ShoppingList({ items, plannedRecipes, catalog }: ShoppingListProps) {
+export function ShoppingList({ items, plannedRecipes, prices, catalog }: ShoppingListProps) {
 	const { flash } = usePage();
 	const t = useTranslate();
 	const aisles = Map.groupBy(items, (item) => item.aisle);
@@ -43,6 +45,7 @@ export function ShoppingList({ items, plannedRecipes, catalog }: ShoppingListPro
 											key={item.id}
 											item={item}
 											recipes={plannedRecipes.filter(({ itemIds }) => itemIds.includes(item.id))}
+											prices={prices.items.find(({ itemId }) => itemId === item.id)}
 											catalog={catalog}
 											isJustAdded={flash.listed?.id === item.id}
 										/>

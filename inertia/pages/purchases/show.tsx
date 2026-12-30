@@ -6,6 +6,7 @@ import { type Data } from '@generated/data';
 import { CategoryMark } from '~/components/category_mark';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { Page } from '~/components/page';
+import { PriceRises } from '~/components/price_rises';
 import { ShopMark } from '~/components/shop_mark';
 import { TripPaymentDialog } from '~/components/trip_payment_dialog';
 import { Button } from '~/components/ui/button';
@@ -120,6 +121,7 @@ export default function ShowPurchases({ trip, settings, shops }: PageProps) {
 						</Button>
 					)}
 				</header>
+				<PriceRises items={trip.items} currency={settings.currency} />
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
 					{stored.length > 0 && (
 						<TripItems

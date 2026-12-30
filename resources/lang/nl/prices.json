@@ -1,0 +1,22 @@
+{
+	"title": "Prijs: {name}",
+	"per_unit": "{price}/{unit}",
+	"more": "{amount} meer dan de vorige keer",
+	"less": "{amount} minder dan de vorige keer",
+	"same": "Zelfde prijs als de vorige keer",
+	"by_shop": "Per winkel",
+	"cheapest": "Goedkoopst",
+	"all_purchases": "Al je aankopen",
+	"see": "Prijs bekijken",
+	"loading": "Prijzen zoeken",
+	"unavailable": "Geen prijs om te tonen",
+	"risen": "Duurder dan eerst",
+	"rise": "{name}: {price} in plaats van {previous} op {day} (+{percent}%)",
+	"per_serving": "{amount} per portie",
+	"at_least_per_serving": "Minstens {amount} per portie",
+	"recipe_cost": "Kosten van het recept",
+	"from_last_purchases": "{perServing}, op basis van je laatste aankopen",
+	"uncounted": "Niet meegeteld: {names}",
+	"estimate": "ongeveer {amount}",
+	"partial_estimate": "ongeveer {amount} voor {count, plural, one {# artikel} other {# artikelen}}"
+}

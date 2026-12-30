@@ -29,6 +29,7 @@ const ShoppingTripController = () => import('#app/inventory/controllers/shopping
 const SaveTripPaymentController = () => import('#app/inventory/controllers/save_trip_payment_controller');
 const RemoveShoppingTripController = () => import('#app/inventory/controllers/remove_shopping_trip_controller');
 const UpdateSpendingSettingsController = () => import('#app/inventory/controllers/update_spending_settings_controller');
+const PriceHistoryController = () => import('#app/inventory/controllers/price_history_controller');
 const ReadReceiptController = () => import('#app/inventory/controllers/read_receipt_controller');
 const ReceiptController = () => import('#app/inventory/controllers/receipt_controller');
 const StoreReceiptController = () => import('#app/inventory/controllers/store_receipt_controller');
@@ -56,6 +57,7 @@ router
 		router.post('shopping/restore', [RestoreShoppingItemController, 'execute']).as('shopping.restore');
 		router.patch('shopping/:id', [UpdateShoppingItemController, 'execute']).as('shopping.update');
 		router.delete('shopping/:id', [RemoveShoppingItemController, 'execute']).as('shopping.destroy');
+		router.get('shopping/prices', [PriceHistoryController, 'execute']).as('prices.show');
 		router.get('shopping/spending', [MonthSpendingController, 'render']).as('spending.show');
 		router
 			.put('shopping/spending/settings', [UpdateSpendingSettingsController, 'execute'])

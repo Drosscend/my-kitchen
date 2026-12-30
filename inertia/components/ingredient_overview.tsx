@@ -1,11 +1,29 @@
 import { CheckIcon, ChevronRightIcon, PencilIcon, PlusIcon, ShoppingBasketIcon } from 'lucide-react';
 import { CategoryMark } from '~/components/category_mark';
 import { ExpiryStamp } from '~/components/expiry_stamp';
+import { PriceDialog } from '~/components/price_dialog';
 import { Button } from '~/components/ui/button';
 import { type Batch, type Ingredient } from '~/lib/catalog';
+import { type UnitPrice, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useIngredientActions } from '~/lib/use_ingredient_actions';
+
+function PricePill({ ingredient, price }: { ingredient: Ingredient; price: UnitPrice }) {
+	const { perUnit } = usePriceFormat(price);
+
+	return (
+		<PriceDialog
+			product={{ name: ingredient.name, ingredientId: ingredient.id }}
+			trigger={
+				<Button variant="secondary" className="h-10 shrink-0 rounded-full px-4 text-[15px] font-bold tabular-nums">
+					{perUnit(price.cents)}
+					<ChevronRightIcon data-icon="inline-end" />
+				</Button>
+			}
+		/>
+	);
+}
 
 interface IngredientOverviewProps {
 	ingredient: Ingredient;
@@ -32,13 +50,14 @@ export function IngredientOverview({
 		<div className="flex flex-col gap-4">
 			<div className="flex items-center gap-3.5">
 				<CategoryMark category={ingredient.category} className="size-11.5" />
-				<p className="min-w-0 text-muted-foreground">
+				<p className="min-w-0 flex-1 text-muted-foreground">
 					<span className="block text-3xl leading-tight font-extrabold tracking-tight text-foreground font-stretch-80% tabular-nums">
 						{ingredient.quantity > 0 ? format.stock(ingredient) : t('inventory.out_of_stock')}
 					</span>
 					<span className="block">{t(`catalog.categories.${ingredient.category}`)}</span>
 					<span className="block">{t(`catalog.states.${ingredient.state}`)}</span>
 				</p>
+				{ingredient.price && <PricePill ingredient={ingredient} price={ingredient.price} />}
 			</div>
 
 			{ingredient.batches.length > 0 && (

@@ -6,12 +6,14 @@ import { CategoryMark } from '~/components/category_mark';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { FormField } from '~/components/form_field';
 import { categoryIcon } from '~/components/option_icons';
+import { ShopPrices } from '~/components/shop_prices';
 import { StockLevel } from '~/components/stock_level';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { amountOfChoice, choiceOf } from '~/lib/amount_choice';
 import { type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
+import { type ShoppingPrices } from '~/lib/prices';
 import { measureOf } from '~/lib/shopping_stock';
 import { type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
@@ -19,12 +21,13 @@ import { useShoppingItemActions } from '~/lib/use_shopping_item_actions';
 
 interface ItemDialogProps {
 	item: ShoppingItem;
+	prices: ShoppingPrices['items'][number] | undefined;
 	catalog: Catalog;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }
 
-function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
+function ItemForm({ item, prices, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
 	const { want, remove } = useShoppingItemActions(item);
 	const [choice, setChoice] = useState(() => choiceOf(item.wanted ?? item.usualAmount));
 	const [category, setCategory] = useState<string>(item.category);
@@ -68,6 +71,7 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 					/>
 				</FormField>
 			)}
+			{prices && <ShopPrices prices={prices} />}
 			<b className="text-base">{t('shopping.wanted')}</b>
 			<AmountField choice={choice} catalog={catalog} measure={measureOf(item)} onChange={setChoice} />
 			<Button type="submit" size="lg" className="h-12 text-base">

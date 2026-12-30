@@ -14,11 +14,16 @@ export function useMoneyFormat(currency: string) {
 	const { locale } = usePage().props;
 	const money = new Intl.NumberFormat(locale, { style: 'currency', currency });
 	const signed = new Intl.NumberFormat(locale, { style: 'currency', currency, signDisplay: 'exceptZero' });
+	const rounded = new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 0 });
 	const round = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
 
 	return {
 		money: (cents: number) => money.format(cents / 100),
 		change: (cents: number) => signed.format(cents / 100),
+		/**
+		 * An estimate says no cents, and never nothing.
+		 */
+		rounded: (cents: number) => rounded.format(Math.max(1, Math.round(cents / 100))),
 		round: (cents: number) => round.format(cents / 100),
 		field: (cents: number) =>
 			(cents / 100).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }),

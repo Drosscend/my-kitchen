@@ -7,11 +7,13 @@ import { CopyButton } from '~/components/copy_button';
 import { LinkRecipeDialog } from '~/components/link_recipe_dialog';
 import { NotesRenderer } from '~/components/notes_renderer';
 import { PlanRecipeButton } from '~/components/plan_recipe_button';
+import { RecipeCostDialog } from '~/components/recipe_cost_dialog';
 import { RecipeStepDisplay } from '~/components/recipe_step';
 import { Stamp } from '~/components/stamp';
 import { TakeOutDialog } from '~/components/take_out_dialog';
 import { Button } from '~/components/ui/button';
 import { type Catalog } from '~/lib/catalog';
+import { type RecipeCost } from '~/lib/prices';
 import { formatRecipeText, ingredientsByRef } from '~/lib/recipe_format';
 import { type Recipe } from '~/lib/recipe_types';
 import { type PantryProduct, type RecipePantryIngredient } from '~/lib/shopping_types';
@@ -34,10 +36,11 @@ interface RecipeDetailProps {
 	isPlanned: boolean;
 	pantryIngredients: RecipePantryIngredient[];
 	products: PantryProduct[];
+	cost: RecipeCost | null;
 	catalog: Catalog;
 }
 
-export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, catalog }: RecipeDetailProps) {
+export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, cost, catalog }: RecipeDetailProps) {
 	const t = useTranslate();
 	const { locale } = usePage().props;
 	const household = useHousehold();
@@ -56,6 +59,7 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 				<div className="max-w-3xl">
 					<h1 className="text-4xl leading-none sm:text-5xl">{recipe.title}</h1>
 					{recipe.description && <p className="mt-3 text-lg text-pretty text-muted-foreground">{recipe.description}</p>}
+					{cost && <RecipeCostDialog cost={cost} />}
 				</div>
 				<div className="flex flex-wrap gap-2">
 					{recipe.steps.length > 0 && (

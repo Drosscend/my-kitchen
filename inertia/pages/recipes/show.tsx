@@ -6,6 +6,7 @@ import { Page } from '~/components/page';
 import { RecipeDetail } from '~/components/recipe_detail';
 import { Button } from '~/components/ui/button';
 import { type Catalog } from '~/lib/catalog';
+import { type RecipeCost } from '~/lib/prices';
 import { type Recipe } from '~/lib/recipe_types';
 import { type PantryProduct, type RecipePantryIngredient } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
@@ -17,6 +18,10 @@ type PageProps = InertiaProps<{
 	isPlanned: boolean;
 	pantryIngredients: RecipePantryIngredient[];
 	products: PantryProduct[];
+	/**
+	 * Null until receipts tell enough prices.
+	 */
+	cost: RecipeCost | null;
 	catalog: Catalog;
 }>;
 
@@ -39,7 +44,7 @@ function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
 	);
 }
 
-export default function ShowRecipe({ recipe, isPlanned, pantryIngredients, products, catalog }: PageProps) {
+export default function ShowRecipe({ recipe, isPlanned, pantryIngredients, products, cost, catalog }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 
@@ -72,6 +77,7 @@ export default function ShowRecipe({ recipe, isPlanned, pantryIngredients, produ
 					recipe={recipe}
 					pantryIngredients={pantryIngredients}
 					products={products}
+					cost={cost}
 					catalog={catalog}
 				/>
 			</Page>

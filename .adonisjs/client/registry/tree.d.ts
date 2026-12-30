@@ -161,6 +161,9 @@ export interface ApiDefinition {
     update: typeof routes['shopping.update']
     destroy: typeof routes['shopping.destroy']
   }
+  prices: {
+    show: typeof routes['prices.show']
+  }
   spending: {
     show: typeof routes['spending.show']
     settings: {

@@ -500,6 +500,12 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"shopping"],[1,"id"]],
     types: placeholder as Registry['shopping.destroy']['types'],
   },
+  'prices.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/shopping/prices',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"prices"]],
+    types: placeholder as Registry['prices.show']['types'],
+  },
   'spending.show': {
     methods: ["GET","HEAD"],
     pattern: '/households/:household/shopping/spending',

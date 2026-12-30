@@ -4,6 +4,7 @@ import { PickDialog } from '~/components/pick_dialog';
 import { StockLevel } from '~/components/stock_level';
 import { Checkbox } from '~/components/ui/checkbox';
 import { type Catalog } from '~/lib/catalog';
+import { type ShoppingPrices } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
 import { type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
@@ -11,6 +12,7 @@ import { useTranslate } from '~/lib/translate';
 interface ShoppingRowProps {
 	item: ShoppingItem;
 	recipes: PlannedRecipe[];
+	prices: ShoppingPrices['items'][number] | undefined;
 	catalog: Catalog;
 	isJustAdded: boolean;
 }
@@ -19,7 +21,7 @@ function scrollToRow(row: HTMLLIElement | null) {
 	row?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
-export function ShoppingRow({ item, recipes, catalog, isJustAdded }: ShoppingRowProps) {
+export function ShoppingRow({ item, recipes, prices, catalog, isJustAdded }: ShoppingRowProps) {
 	const t = useTranslate();
 	const format = useQuantityFormat();
 	const [dialog, setDialog] = useState<'pick' | 'edit' | null>(null);
@@ -74,6 +76,7 @@ export function ShoppingRow({ item, recipes, catalog, isJustAdded }: ShoppingRow
 			/>
 			<ItemDialog
 				item={item}
+				prices={prices}
 				catalog={catalog}
 				open={dialog === 'edit'}
 				onOpenChange={(open) => setDialog(open ? 'edit' : null)}

@@ -21,10 +21,12 @@ import type InventoryExpiryWarningTransformer from '#app/inventory/transformers/
 import type InventoryIngredientTransformer from '#app/inventory/transformers/ingredient_transformer'
 import type InventoryMonthSpendingTransformer from '#app/inventory/transformers/month_spending_transformer'
 import type InventoryPantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer'
+import type InventoryPriceHistoryTransformer from '#app/inventory/transformers/price_history_transformer'
 import type InventoryPurchasedProductTransformer from '#app/inventory/transformers/purchased_product_transformer'
 import type InventoryReceiptToCheckTransformer from '#app/inventory/transformers/receipt_to_check_transformer'
 import type InventoryReceiptTransformer from '#app/inventory/transformers/receipt_transformer'
 import type InventoryShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer'
+import type InventoryShoppingPricesTransformer from '#app/inventory/transformers/shopping_prices_transformer'
 import type InventoryShoppingTripSummaryTransformer from '#app/inventory/transformers/shopping_trip_summary_transformer'
 import type InventoryShoppingTripTransformer from '#app/inventory/transformers/shopping_trip_transformer'
 import type InventorySpendingSettingsTransformer from '#app/inventory/transformers/spending_settings_transformer'
@@ -32,6 +34,7 @@ import type InventoryTripMonthTransformer from '#app/inventory/transformers/trip
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import type RecipesPlannedRecipeTransformer from '#app/recipes/transformers/planned_recipe_transformer'
+import type RecipesRecipeCostTransformer from '#app/recipes/transformers/recipe_cost_transformer'
 import type RecipesRecipePantryTransformer from '#app/recipes/transformers/recipe_pantry_transformer'
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
 import type RecipesRecipeTransformer from '#app/recipes/transformers/recipe_transformer'
@@ -105,6 +108,10 @@ export namespace Data {
     export namespace PantryProduct {
       export type Variants = InferVariants<InventoryPantryProductTransformer>
     }
+    export type PriceHistory = InferData<InventoryPriceHistoryTransformer>
+    export namespace PriceHistory {
+      export type Variants = InferVariants<InventoryPriceHistoryTransformer>
+    }
     export type PurchasedProduct = InferData<InventoryPurchasedProductTransformer>
     export namespace PurchasedProduct {
       export type Variants = InferVariants<InventoryPurchasedProductTransformer>
@@ -120,6 +127,10 @@ export namespace Data {
     export type ShoppingItem = InferData<InventoryShoppingItemTransformer>
     export namespace ShoppingItem {
       export type Variants = InferVariants<InventoryShoppingItemTransformer>
+    }
+    export type ShoppingPrices = InferData<InventoryShoppingPricesTransformer>
+    export namespace ShoppingPrices {
+      export type Variants = InferVariants<InventoryShoppingPricesTransformer>
     }
     export type ShoppingTripSummary = InferData<InventoryShoppingTripSummaryTransformer>
     export namespace ShoppingTripSummary {
@@ -152,6 +163,10 @@ export namespace Data {
     export type PlannedRecipe = InferData<RecipesPlannedRecipeTransformer>
     export namespace PlannedRecipe {
       export type Variants = InferVariants<RecipesPlannedRecipeTransformer>
+    }
+    export type RecipeCost = InferData<RecipesRecipeCostTransformer>
+    export namespace RecipeCost {
+      export type Variants = InferVariants<RecipesRecipeCostTransformer>
     }
     export type RecipePantry = InferData<RecipesRecipePantryTransformer>
     export namespace RecipePantry {

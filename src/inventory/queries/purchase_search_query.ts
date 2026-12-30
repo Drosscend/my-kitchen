@@ -12,7 +12,7 @@ import type { InferInput } from '@vinejs/vine/types';
 export interface PurchasedProductView {
 	name: string;
 	category: IngredientCategory;
-	purchases: { tripId: string; boughtOn: string; shop: string | null; amount: Amount | null }[];
+	purchases: { tripId: string; boughtOn: string; shop: string | null; amount: Amount | null; price: number | null }[];
 }
 
 const MAX_PRODUCTS = 20;
@@ -61,6 +61,7 @@ export class PurchaseSearchQuery {
 				'shopping_trip_items.unit',
 				'shopping_trip_items.container',
 				'shopping_trip_items.size',
+				'shopping_trip_items.price',
 			])
 			.where('shopping_trips.household_id', '=', householdId.toString())
 			.orderBy('shopping_trips.bought_on', 'desc')
@@ -79,6 +80,7 @@ export class PurchaseSearchQuery {
 				boughtOn: record.bought_on,
 				shop: record.shop,
 				amount: parseAmount(record),
+				price: record.price,
 			})),
 		}));
 	}

@@ -16,6 +16,7 @@ function ingredient(name: string, state: Ingredient['state'] = 'fresh'): Ingredi
 		step: 100,
 		usualAmount: { quantity: 250, unit: 'g', container: null, size: null },
 		updatedAt: '2026-12-12T08:00:00.000Z',
+		price: null,
 		isLowStock: false,
 		isPerishable: true,
 		expiresOn: null,

@@ -1,0 +1,22 @@
+{
+	"title": "Preis: {name}",
+	"per_unit": "{price}/{unit}",
+	"more": "{amount} mehr als beim letzten Mal",
+	"less": "{amount} weniger als beim letzten Mal",
+	"same": "Gleicher Preis wie beim letzten Mal",
+	"by_shop": "Nach Geschäft",
+	"cheapest": "Am günstigsten",
+	"all_purchases": "Alle deine Einkäufe",
+	"see": "Preis ansehen",
+	"loading": "Preise werden gesucht",
+	"unavailable": "Kein Preis vorhanden",
+	"risen": "Teurer als vorher",
+	"rise": "{name}: {price} statt {previous} am {day} (+{percent} %)",
+	"per_serving": "{amount} pro Portion",
+	"at_least_per_serving": "Mindestens {amount} pro Portion",
+	"recipe_cost": "Kosten des Rezepts",
+	"from_last_purchases": "{perServing}, nach deinen letzten Einkäufen",
+	"uncounted": "Nicht mitgezählt: {names}",
+	"estimate": "etwa {amount}",
+	"partial_estimate": "etwa {amount} für {count, plural, one {# Artikel} other {# Artikel}}"
+}

@@ -1074,6 +1074,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/remove_shopping_item_controller').default['execute']>>>
     }
   }
+  'prices.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/households/:household/shopping/prices'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: ExtractQueryForGet<InferInput<(typeof import('#app/inventory/controllers/price_history_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/price_history_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/price_history_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/price_history_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'spending.show': {
     methods: ["GET","HEAD"]
     pattern: '/households/:household/shopping/spending'

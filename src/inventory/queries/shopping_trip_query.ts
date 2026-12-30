@@ -2,9 +2,11 @@ import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { parseAmount, type Amount } from '#inventory/domain/amount';
 import { parseCategory, type IngredientCategory } from '#inventory/domain/catalog';
+import { PriceBookQuery } from '#inventory/queries/price_book_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
+import type { PriceRise } from '#inventory/domain/price';
 
 export interface ShoppingTripView {
 	id: string;
@@ -22,6 +24,10 @@ export interface ShoppingTripView {
 		 */
 		isFood: boolean;
 		price: number | null;
+		/**
+		 * Null unless it costs clearly more than the time before in the same shop.
+		 */
+		rise: PriceRise | null;
 	}[];
 }
 
@@ -29,6 +35,7 @@ export interface ShoppingTripView {
 export class ShoppingTripQuery {
 	constructor(
 		private readonly roles: HouseholdRoleQuery,
+		private readonly priceBook: PriceBookQuery,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -54,10 +61,12 @@ export class ShoppingTripQuery {
 		const items = await this.transactions
 			.currentDatabase()
 			.selectFrom('shopping_trip_items')
-			.select(['name', 'category', 'is_food', 'price', 'quantity', 'unit', 'container', 'size'])
+			.select(['name', 'ingredient_id', 'category', 'is_food', 'price', 'quantity', 'unit', 'container', 'size'])
 			.where('trip_id', '=', id)
 			.orderBy('id')
 			.execute();
+
+		const book = await this.priceBook.execute(actor, householdId);
 
 		return {
 			...trip,
@@ -68,6 +77,7 @@ export class ShoppingTripQuery {
 				amount: parseAmount(item),
 				isFood: item.is_food,
 				price: item.price,
+				rise: book?.riseOf({ id: item.ingredient_id, name: item.name }, id) ?? null,
 			})),
 		};
 	}

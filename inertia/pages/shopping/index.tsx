@@ -11,6 +11,8 @@ import { ShoppingList } from '~/components/shopping_list';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { type Catalog, type CommonProduct } from '~/lib/catalog';
+import { useMoneyFormat } from '~/lib/money';
+import { type ShoppingPrices } from '~/lib/prices';
 import {
 	type PantryProduct,
 	type PlannedRecipe,
@@ -29,10 +31,28 @@ type PageProps = InertiaProps<{
 	shops: string[];
 	canScan: boolean;
 	receipts: ReceiptToCheck[];
+	prices: ShoppingPrices;
 	pantry: PantryProduct[];
 	commonProducts: CommonProduct[];
 	catalog: Catalog;
 }>;
+
+function ShoppingEstimate({ estimate }: { estimate: NonNullable<ShoppingPrices['estimate']> }) {
+	const t = useTranslate();
+	const { rounded } = useMoneyFormat(estimate.currency);
+
+	return (
+		<>
+			{' · '}
+			<b className="text-foreground">
+				{t(estimate.isPartial ? 'prices.partial_estimate' : 'prices.estimate', {
+					amount: rounded(estimate.cents),
+					count: estimate.pricedCount,
+				})}
+			</b>
+		</>
+	);
+}
 
 export default function Shopping({
 	items,
@@ -41,6 +61,7 @@ export default function Shopping({
 	shops,
 	canScan,
 	receipts,
+	prices,
 	pantry,
 	commonProducts,
 	catalog,
@@ -56,11 +77,12 @@ export default function Shopping({
 			<Page>
 				<div className="mb-7 flex flex-col gap-5 sm:mb-9 lg:flex-row lg:items-end lg:justify-between">
 					<div className="flex items-center justify-between gap-3">
-						<div className="flex min-w-0 items-baseline gap-3">
+						<div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
 							<h1 className="text-4xl leading-none sm:text-[44px]">{t('shopping.title')}</h1>
 							{toBuy > 0 && (
 								<span className="text-sm text-muted-foreground tabular-nums">
 									{t('shopping.to_buy_count', { count: toBuy })}
+									{prices.estimate && <ShoppingEstimate estimate={prices.estimate} />}
 								</span>
 							)}
 						</div>
@@ -105,7 +127,7 @@ export default function Shopping({
 					data-listed={items.length > 0 ? '' : undefined}
 					className="grid grid-cols-1 items-start gap-x-6 gap-y-8 pt-1 data-listed:pb-24 lg:data-basket:grid-cols-[minmax(0,1fr)_22rem] lg:data-listed:pb-0"
 				>
-					<ShoppingList items={items} plannedRecipes={plannedRecipes} catalog={catalog} />
+					<ShoppingList items={items} plannedRecipes={plannedRecipes} prices={prices} catalog={catalog} />
 					<Basket items={items} catalog={catalog} canScan={canScan} />
 				</div>
 			</Page>

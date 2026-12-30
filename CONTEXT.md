@@ -84,6 +84,14 @@ Part of the inventory capability.
 
 **Non-food** ("Le reste"): the part of a total that is not food. The rest of the total is food. A receipt gives it from its lines.
 
+**Price** ("Prix"): what a kilogram, a litre, a piece or a container of a product cost, from the receipts. Only purchases that count alike are compared.
+
+**Rise** ("Plus cher qu’avant"): a product that costs at least a tenth more than the time before in the same shop.
+
+**Estimate** ("environ …"): what the list would cost at the last prices. It says how many items it counts when some have no price.
+
+**Cost of a recipe** ("Coût de la recette"): its ingredients at their last price. Spoons, pinches and products without a price are left out and named.
+
 **Spending settings** ("Achats et prix"): whether a household follows its prices, on by default, and its currency. Only the creator changes them. Off, the application asks and shows no price, and still remembers the trips.
 
 ## Recipes
