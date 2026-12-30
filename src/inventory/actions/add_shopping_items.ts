@@ -28,8 +28,8 @@ interface ListedItems {
 export type AddShoppingItemsResult = Result<ListedItems, HouseholdNotFoundError | InvalidPackError>;
 
 /**
- * An item already on the list keeps its quantity, if it has one, and leaves the basket. A product asked for twice at once, as a recipe
- * may, adds up.
+ * An item already on the list keeps its quantity, if it has one, and leaves the basket. A product asked for twice at
+ * once adds up.
  */
 @inject()
 export class AddShoppingItems {

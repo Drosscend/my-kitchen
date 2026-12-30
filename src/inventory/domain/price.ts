@@ -207,9 +207,9 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency) {
 	function riseOf(product: PricedProduct, tripId: string): PriceRise | null {
 		const found = purchasesOf(product);
 		const index = found.findIndex((purchase) => purchase.tripId === tripId);
-		const purchase = found.at(index);
+		const purchase = found[index];
 
-		if (index === -1 || !purchase || purchase.shop === null) {
+		if (index === -1 || purchase.shop === null) {
 			return null;
 		}
 

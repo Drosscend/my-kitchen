@@ -1,11 +1,10 @@
 import { useHttp } from '@adonisjs/inertia/react';
-import { cloneElement, type ComponentProps, type ReactElement, useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { PriceCurve } from '~/components/price_curve';
 import { ShopMark } from '~/components/shop_mark';
 import { Stamp } from '~/components/stamp';
-import { type Button } from '~/components/ui/button';
-import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { useDateFormat } from '~/lib/dates';
 import { type PriceHistory, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -86,7 +85,7 @@ function PriceDetails({ history }: { history: PriceHistory }) {
 
 interface PriceDialogProps {
 	product: { name: string; ingredientId?: string };
-	trigger: ReactElement<ComponentProps<typeof Button>>;
+	trigger: ReactElement;
 }
 
 export function PriceDialog({ product, trigger }: PriceDialogProps) {
@@ -96,30 +95,30 @@ export function PriceDialog({ product, trigger }: PriceDialogProps) {
 	const reading = useHttp({ route: 'prices.show', routeParams: { household: household.id }, qs: product });
 	const history = reading.response?.history;
 
-	function open() {
-		setOpen(true);
-		void reading.submit().catch(() => {});
-	}
-
 	return (
-		<>
-			{cloneElement(trigger, { onClick: open })}
-			<DialogSheet open={isOpen} onOpenChange={setOpen}>
-				<DialogSheetContent className="sm:max-w-lg">
-					<DialogHeader>
-						<DialogTitle className="pr-8 text-xl font-extrabold">
-							{t('prices.title', { name: product.name })}
-						</DialogTitle>
-					</DialogHeader>
-					{history ? (
-						<PriceDetails history={history} />
-					) : (
-						<output className="py-10 text-center text-base text-muted-foreground">
-							{t(reading.processing ? 'prices.loading' : 'prices.unavailable')}
-						</output>
-					)}
-				</DialogSheetContent>
-			</DialogSheet>
-		</>
+		<DialogSheet
+			open={isOpen}
+			onOpenChange={(willOpen) => {
+				setOpen(willOpen);
+
+				if (willOpen) {
+					void reading.submit().catch(() => {});
+				}
+			}}
+		>
+			<DialogTrigger render={trigger} />
+			<DialogSheetContent className="sm:max-w-lg">
+				<DialogHeader>
+					<DialogTitle className="pr-8 text-xl font-extrabold">{t('prices.title', { name: product.name })}</DialogTitle>
+				</DialogHeader>
+				{history ? (
+					<PriceDetails history={history} />
+				) : (
+					<output className="py-10 text-center text-base text-muted-foreground">
+						{t(reading.processing ? 'prices.loading' : 'prices.unavailable')}
+					</output>
+				)}
+			</DialogSheetContent>
+		</DialogSheet>
 	);
 }

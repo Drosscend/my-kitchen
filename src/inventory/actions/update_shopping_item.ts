@@ -81,7 +81,8 @@ export class UpdateShoppingItem {
 				return err({ type: 'household_not_found' });
 			}
 
-			const item = await this.shoppingItems.findInHousehold(householdId, id);
+			const listed = await this.shoppingItems.listForHousehold(householdId);
+			const item = listed.find((candidate) => candidate.id === id);
 
 			if (!item) {
 				return err({ type: 'shopping_item_not_found' });

@@ -26,10 +26,11 @@ export default class ShoppingTripsController {
 		const trips = await this.shoppingTrips.execute(user, householdId);
 		const products = await this.purchaseSearch.execute(user, householdId, { search });
 		const settings = await this.spendingSettings.execute(user, householdId);
-
 		const receipts = await this.receiptsToCheck.execute(user, householdId);
 
-		if (!trips || !products || !settings) {
+		const isFound = trips && products && settings && receipts;
+
+		if (!isFound) {
 			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
@@ -39,7 +40,7 @@ export default class ShoppingTripsController {
 			products: PurchasedProductTransformer.transform(products),
 			settings: SpendingSettingsTransformer.transform(settings),
 			canScan: ReceiptReader.isConfigured(),
-			receipts: ReceiptToCheckTransformer.transform(receipts ?? []),
+			receipts: ReceiptToCheckTransformer.transform(receipts),
 		});
 	}
 }

@@ -32,8 +32,8 @@ export type TakeOutRecipeResult = Result<
 >;
 
 /**
- * The recipe is cooked: what it used leaves the pantry, the portions kept for later may join it, and it is no longer planned. What is taken out
- * confirms the product of each ingredient for the next time.
+ * The recipe is cooked: what it used leaves the pantry, the portions kept may join it, and it is no longer planned.
+ * What is taken out confirms the product of each ingredient.
  */
 @inject()
 export class TakeOutRecipe {

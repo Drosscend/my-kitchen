@@ -18,13 +18,12 @@ const PRICED_UNITS = { g: 'kg', mL: 'L', piece: 'piece' } as const;
  */
 export function usePriceFormat({ currency, unit, container }: Omit<UnitPrice, 'cents'>) {
 	const t = useTranslate();
-	const { money, change } = useMoneyFormat(currency);
+	const { money } = useMoneyFormat(currency);
 	const { unitLabel } = useQuantityFormat();
 	const label = unitLabel({ unit: PRICED_UNITS[unit], container: unit === 'piece' ? container : null }, 1);
 
 	return {
 		money,
-		change,
 		unit: label,
 		perUnit: (cents: number) => t('prices.per_unit', { price: money(cents), unit: label }),
 	};

@@ -40,7 +40,8 @@ export class ShoppingItemRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * What a member declined is among them. A linked item reads the current name, category and state of its ingredient, and its own copy once the ingredient is gone.
+	 * What a member declined is among them. A linked item reads its name, category and state from its ingredient, and
+	 * from its own copy once the ingredient is gone.
 	 */
 	async listForHousehold(householdId: HouseholdIdentifier) {
 		const records = await this.transactions
@@ -89,53 +90,6 @@ export class ShoppingItemRepository {
 				createdAt: record.created_at,
 			}),
 		);
-	}
-
-	async findInHousehold(householdId: HouseholdIdentifier, id: string) {
-		const record = await this.transactions
-			.currentDatabase()
-			.selectFrom('shopping_items')
-			.leftJoin('ingredients', 'ingredients.id', 'shopping_items.ingredient_id')
-			.select(({ fn }) => [
-				'shopping_items.id',
-				'shopping_items.ingredient_id',
-				'shopping_items.quantity',
-				'shopping_items.taken_quantity',
-				'shopping_items.taken_unit',
-				'shopping_items.taken_container',
-				'shopping_items.taken_size',
-				'shopping_items.is_asked',
-				'shopping_items.is_needed',
-				'shopping_items.is_answered',
-				'shopping_items.needed_quantity',
-				'shopping_items.needed_unit',
-				'shopping_items.needed_container',
-				'shopping_items.created_at',
-				fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
-				'shopping_items.unit',
-				'shopping_items.container',
-				'shopping_items.size',
-				fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
-				fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
-			])
-			.where('shopping_items.household_id', '=', householdId.toString())
-			.where('shopping_items.id', '=', id)
-			.executeTakeFirst();
-
-		return record
-			? ShoppingItem.create({
-					id: ShoppingItemIdentifier.fromString(record.id),
-					householdId,
-					ingredientId: record.ingredient_id,
-					name: record.name,
-					...parseCatalogValues(record),
-					wanted: parseAmount(record),
-					taken: parseTakenAmount(record),
-					isAsked: record.is_asked,
-					need: record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
-					createdAt: record.created_at,
-				})
-			: null;
 	}
 
 	/**

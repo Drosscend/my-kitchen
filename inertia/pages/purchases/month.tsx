@@ -50,6 +50,7 @@ const ARROW =
 const BAR_HEIGHT_PX = 64;
 
 function MonthBars({ spending, currency }: { spending: MonthSpending; currency: string }) {
+	const t = useTranslate();
 	const dates = useDateFormat();
 	const { money, round } = useMoneyFormat(currency);
 	const highest = Math.max(...spending.months.map(({ total }) => total), 1);
@@ -60,7 +61,7 @@ function MonthBars({ spending, currency }: { spending: MonthSpending; currency: 
 				<li key={month} className="min-w-0 flex-1">
 					<MonthLink
 						month={month}
-						label={`${dates.month(month)} : ${money(total)}`}
+						label={t('spending.month_total', { month: dates.month(month), amount: money(total) })}
 						className="group/bar flex flex-col items-center gap-1 rounded-md text-xs text-muted-foreground tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-current:font-extrabold data-current:text-foreground"
 					>
 						<span data-current={month === spending.month ? '' : undefined} className="contents">

@@ -1,5 +1,6 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
+import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { StoreReceipt } from '#inventory/actions/store_receipt';
 import { UpdateSpendingSettings } from '#inventory/actions/update_spending_settings';
@@ -88,6 +89,14 @@ test.group('Prices', () => {
 			assert.equal(priceBook([purchase('a', 990)], 'EUR').costOf(CHICKEN, amount), cost);
 		});
 
+	test('never prices a jar from a packet', ({ assert }) => {
+		const packs = (container: 'jar' | 'packet'): Amount => ({ quantity: 2, unit: 'piece', container, size: null });
+		const book = priceBook([purchase('a', 400, { amount: packs('packet') })], 'EUR');
+
+		assert.equal(book.costOf(CHICKEN, packs('packet')), 400);
+		assert.isNull(book.costOf(CHICKEN, packs('jar')));
+	});
+
 	test('takes a lone loose piece for an unknown count', ({ assert }) => {
 		const loose = (quantity: number): Amount => ({ quantity, unit: 'piece', container: null, size: null });
 		const bunch = purchase('b', 199, { amount: loose(1) });
@@ -114,7 +123,7 @@ test.group('Prices', () => {
 	});
 });
 
-async function storeReceipt(user: User, boughtOn: string, price: number) {
+async function storeReceipt(user: User, boughtOn: string, price: number, name = 'Poulet') {
 	const action = await app.container.make(StoreReceipt);
 	const householdId = await ownHousehold(user);
 
@@ -124,7 +133,7 @@ async function storeReceipt(user: User, boughtOn: string, price: number) {
 		boughtOn,
 		total: price,
 		isStocked: false,
-		lines: [{ name: 'Poulet', category: 'meat', state: 'fresh', isFood: true, amount: KILOGRAM, price }],
+		lines: [{ name, category: 'meat', state: 'fresh', isFood: true, amount: KILOGRAM, price }],
 	});
 
 	return valueOf(stored).tripId;
@@ -155,11 +164,25 @@ test.group('Prices of a household', (group) => {
 		assert.equal(trip?.items[0].rise?.percent, 25);
 	});
 
-	test('tells what a recipe costs once half of it has a price', async ({ assert }) => {
+	test('tells what a recipe costs once half of it has a price, a product only suggested having none', async ({
+		assert,
+	}) => {
 		const ada = await createUser('ada@example.com');
 		const household = await ownHousehold(ada);
 		const recipeCost = await app.container.make(RecipeCostQuery);
+		const addIngredient = await app.container.make(AddIngredient);
 		await storeReceipt(ada, '2026-12-17', 1000);
+		await storeReceipt(ada, '2026-12-18', 300, 'Riz basmati');
+
+		await addIngredient.execute(ada, {
+			householdId: household.toString(),
+			name: 'Riz basmati',
+			quantity: 1000,
+			unit: 'g',
+			category: 'starches',
+			state: 'dry',
+		});
+
 		const chicken = { ref: 'chicken', name: 'Poulet', amount: 500, unit: 'g', ingredientId: null };
 		const rice = { ref: 'rice', name: 'Riz', amount: 200, unit: 'g', ingredientId: null };
 		const salt = { ref: 'salt', name: 'Sel', amount: 1, unit: 'pincée', ingredientId: null };
