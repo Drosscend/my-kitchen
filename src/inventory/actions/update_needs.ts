@@ -81,7 +81,7 @@ export class UpdateNeeds {
 
 				const added = product
 					? ShoppingItem.forProduct(householdId, product)
-					: ShoppingItem.unlinked(householdId, { name }, actor.locale);
+					: ShoppingItem.unlinked(householdId, { name }, actor.locale, products);
 
 				await this.shoppingItems.insertUnlessListed(added.neededOnly(amount.value));
 			}

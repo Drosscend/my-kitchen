@@ -54,7 +54,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Catalog**: the fixed categories, units, states and expiry kinds, with the defaults of each category. Constants of the code.
 
-**Common product**: a product most kitchens buy, with its usual unit, category, state and quantity. It fills in a new ingredient or shopping item. Those of the "other" category are household products, which never reach the pantry unless asked.
+**Common product**: a product most kitchens buy, with its usual unit, category, state and quantity. It fills in a new ingredient or shopping item. Those of the "other" category are household products, which never reach the pantry unless asked. A shopping item that is not common takes the category of the pantry product its name starts with.
 
 ## Shopping list
 

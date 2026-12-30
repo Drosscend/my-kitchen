@@ -5,6 +5,7 @@ import { addAmounts, amountOf, changedAmount } from '#inventory/domain/amount';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
 import { placesAfterMove, placesWith } from '#inventory/domain/shopping_place';
 import { recipeAmount } from '#recipes/domain/recipe_amount';
+import type { IngredientCategory } from '#inventory/domain/catalog';
 
 const FLOUR = {
 	id: 'flour',
@@ -18,7 +19,7 @@ test.group('Shopping item', () => {
 		const householdId = HouseholdIdentifier.generate();
 		const three = { quantity: 3, unit: 'piece', container: null, size: null } as const;
 		const flour = ShoppingItem.forProduct(householdId, FLOUR);
-		const milk = ShoppingItem.unlinked(householdId, { name: 'Lait' }, 'fr');
+		const milk = ShoppingItem.unlinked(householdId, { name: 'Lait' }, 'fr', []);
 
 		assert.isNull(flour.wanted);
 		assert.isNull(milk.wanted);
@@ -38,18 +39,48 @@ test.group('Shopping item', () => {
 	test('keeps the state of a common product in its own category only', ({ assert }) => {
 		const householdId = HouseholdIdentifier.generate();
 
-		const canned = ShoppingItem.unlinked(householdId, { name: 'Haricots verts', category: 'canned' }, 'fr');
-		const frozen = ShoppingItem.unlinked(householdId, { name: 'Épinards surgelés', category: 'vegetables' }, 'fr');
+		const canned = ShoppingItem.unlinked(householdId, { name: 'Haricots verts', category: 'canned' }, 'fr', []);
+		const frozen = ShoppingItem.unlinked(householdId, { name: 'Épinards surgelés', category: 'vegetables' }, 'fr', []);
 
 		const asked = ShoppingItem.unlinked(
 			householdId,
 			{ name: 'Haricots verts', category: 'canned', state: 'fresh' },
 			'fr',
+			[],
 		);
 
 		assert.equal(canned.state, 'dry');
 		assert.equal(frozen.state, 'frozen');
 		assert.equal(asked.state, 'fresh');
+	});
+
+	test('files an uncommon product with the closest one of the pantry', ({ assert }) => {
+		const householdId = HouseholdIdentifier.generate();
+
+		const products: { name: string; category: IngredientCategory }[] = [
+			{ name: 'Gomasio', category: 'spices' },
+			{ name: 'Champignons', category: 'vegetables' },
+			{ name: 'Lait', category: 'drinks' },
+		];
+
+		const gomasio = ShoppingItem.unlinked(householdId, { name: 'gomasio aux algues' }, 'fr', products);
+		const mushrooms = ShoppingItem.unlinked(householdId, { name: 'champignons des champs' }, 'fr', products);
+		const soup = ShoppingItem.unlinked(householdId, { name: 'Soupe de champignons' }, 'fr', products);
+		const asked = ShoppingItem.unlinked(householdId, { name: 'Gomasio', category: 'other' }, 'fr', products);
+		const milk = ShoppingItem.unlinked(householdId, { name: 'Lait de coco bio' }, 'fr', products);
+		const yuzu = ShoppingItem.unlinked(householdId, { name: 'Yuzu' }, 'fr', products);
+
+		assert.containsSubset(gomasio, {
+			name: 'Gomasio aux algues',
+			category: 'spices',
+			state: 'dry',
+			ingredientId: null,
+		});
+		assert.equal(mushrooms.category, 'vegetables');
+		assert.equal(soup.category, 'other');
+		assert.equal(asked.category, 'other');
+		assert.equal(milk.category, 'canned');
+		assert.equal(yuzu.category, 'other');
 	});
 
 	test('adds up the amounts that measure the same thing', ({ assert }) => {
@@ -64,7 +95,7 @@ test.group('Shopping item', () => {
 	});
 
 	test('brings the default state along with a new category only', ({ assert }) => {
-		const basil = ShoppingItem.unlinked(HouseholdIdentifier.generate(), { name: 'basilic' }, 'fr');
+		const basil = ShoppingItem.unlinked(HouseholdIdentifier.generate(), { name: 'basilic' }, 'fr', []);
 
 		assert.equal(basil.state, 'fresh');
 		assert.containsSubset(basil.with({ category: 'spices' }), { state: 'fresh' });

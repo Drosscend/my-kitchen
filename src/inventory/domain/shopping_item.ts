@@ -2,6 +2,7 @@ import { Entity } from '#core/domain/entity';
 import { capitalize } from '#core/text';
 import { defaultState, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
 import { findCommonProduct } from '#inventory/domain/common_products';
+import { findClosestProduct } from '#inventory/domain/pantry_product';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -151,12 +152,18 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * The state of a common product goes with its category: green beans asked for in a can are no longer fresh.
+	 * The state of a common product goes with its category: green beans asked for in a can are no longer fresh. A product
+	 * that is not common only takes the category of the closest one in the pantry.
 	 */
-	static unlinked(householdId: HouseholdIdentifier, input: NewShoppingItem, locale: Locale) {
+	static unlinked(
+		householdId: HouseholdIdentifier,
+		input: NewShoppingItem,
+		locale: Locale,
+		products: Pick<PantryProduct, 'name' | 'category'>[],
+	) {
 		const name = input.name.trim();
 		const common = findCommonProduct(name, locale);
-		const category = input.category ?? common?.category ?? 'other';
+		const category = input.category ?? (common ?? findClosestProduct(products, name))?.category ?? 'other';
 
 		return new ShoppingItem({
 			id: ShoppingItemIdentifier.generate(),

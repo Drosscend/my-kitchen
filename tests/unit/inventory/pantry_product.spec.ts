@@ -38,6 +38,7 @@ test.group('Pantry product', () => {
 		assert.equal(findCommonProduct('pâté', 'fr')?.category, 'meat');
 		assert.equal(findCommonProduct('pâtes', 'fr')?.category, 'starches');
 		assert.equal(findCommonProduct('beurre', 'fr')?.name, 'Beurre doux');
+		assert.equal(findCommonProduct('champignons', 'fr')?.name, 'Champignons de Paris');
 		assert.equal(findCommonProduct('tomatoes', 'en')?.name, 'Tomatoes');
 		assert.equal(findCommonProduct('zucchini', 'en')?.name, 'Courgettes');
 	});

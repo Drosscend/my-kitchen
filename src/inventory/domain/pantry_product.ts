@@ -1,4 +1,4 @@
-import { findByName } from '#core/text';
+import { findByName, productKey } from '#core/text';
 import type { IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog';
 import type { Pack } from '#inventory/domain/ingredient';
 
@@ -21,4 +21,16 @@ export function findProduct<TProduct extends Pick<PantryProduct, 'name' | 'state
 	state?: IngredientState,
 ) {
 	return findByName(state === undefined ? products : products.filter((product) => product.state === state), name);
+}
+
+/**
+ * The longest name the other one starts with: "Champignons des champs" are "Champignons", but a mushroom soup is not.
+ */
+export function findClosestProduct<TProduct extends Pick<PantryProduct, 'name'>>(products: TProduct[], name: string) {
+	const words = `${productKey(name)} `;
+
+	return products
+		.filter((product) => words.startsWith(`${productKey(product.name)} `))
+		.toSorted((a, b) => b.name.length - a.name.length)
+		.at(0);
 }

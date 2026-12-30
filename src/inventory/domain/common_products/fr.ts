@@ -13,7 +13,7 @@ export const frenchProducts: CommonProductList = {
 		{ name: 'Carottes', quantity: 1000, unit: 'g' },
 		{ name: 'Céleri branche', quantity: 1, unit: 'piece', aliases: ['céleri'] },
 		{ name: 'Céleri-rave', quantity: 1, unit: 'piece' },
-		{ name: 'Champignons de Paris', quantity: 250, unit: 'g' },
+		{ name: 'Champignons de Paris', quantity: 250, unit: 'g', aliases: ['champignons'] },
 		{ name: 'Chou blanc', quantity: 1, unit: 'piece', aliases: ['chou'] },
 		{ name: 'Chou kale', quantity: 200, unit: 'g' },
 		{ name: 'Chou rouge', quantity: 1, unit: 'piece' },
