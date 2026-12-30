@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "Skąd będę wiedzieć, że produkt zaraz straci ważność?",
-		"answer": "To, co najpilniejsze, trafia na górę zapasów. Rano dostajesz e-mail, gdy jakieś produkty zbliżają się do swojej daty lub są już po niej, a ten sam alert może przyjść jako powiadomienie. Na stronie domu ustawisz dla każdej kategorii, ile dni wcześniej ma się pojawiać."
+		"answer": "To, co najpilniejsze, trafia na górę zapasów. Rano dostajesz e-mail, gdy jakieś produkty zbliżają się do swojej daty lub są już po niej, a ten sam alert może przyjść jako powiadomienie. Na stronie domu ustawisz dla każdej kategorii, ile dni wcześniej ma się pojawiać. Osoba, która utworzyła dom, może też całkiem wyłączyć śledzenie dat."
 	},
 	"guests": {
 		"question": "Czy bliscy muszą mieć konto, żeby ze mną gotować?",

@@ -74,6 +74,9 @@ export default function ExpiryDates({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						<Point swatch="mustard">
 							<RichText id="feature_expiry.digest.off" />
 						</Point>
+						<Point swatch="cinnamon">
+							<RichText id="feature_expiry.digest.untracked" />
+						</Point>
 						<Point swatch="sage">
 							<RichText
 								id="feature_expiry.digest.household"

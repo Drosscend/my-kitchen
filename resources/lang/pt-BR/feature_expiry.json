@@ -18,6 +18,7 @@
 		"title": "O resumo da manhã.",
 		"text": "Às 8h, você recebe um e-mail com os produtos que chegaram perto da data, ou passaram dela, desde o último resumo. O mesmo alerta pode chegar por notificação no celular ou no computador. Em dia sem novidade, você não recebe nada.",
 		"off": "<strong>Dá para desligar o resumo da manhã</strong> na sua conta, tanto por e-mail quanto por notificação.",
+		"untracked": "<strong>Dá para desligar o acompanhamento das datas</strong> para a casa toda. O aplicativo não pede mais nenhuma data e guarda as que já foram anotadas.",
 		"household": "<strong>A casa toda recebe o aviso</strong> quando você <sharing>compartilha sua despensa</sharing>.",
 		"iphone": "<strong>No iPhone</strong>, as notificações exigem que o aplicativo esteja na Tela de Início."
 	},

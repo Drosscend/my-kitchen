@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "¿Cómo me entero antes de que caduque un producto?",
-		"answer": "Lo que antes caduca sube al principio del inventario. Por la mañana recibes un correo cuando hay productos cerca de su fecha o que ya la han pasado, y el mismo aviso puede llegarte como notificación. Los días de antelación se ajustan por categoría en la página de tu hogar."
+		"answer": "Lo que antes caduca sube al principio del inventario. Por la mañana recibes un correo cuando hay productos cerca de su fecha o que ya la han pasado, y el mismo aviso puede llegarte como notificación. Los días de antelación se ajustan por categoría en la página de tu hogar. Quien creó el hogar también puede desactivar por completo el seguimiento de fechas."
 	},
 	"guests": {
 		"question": "¿Mis amigos necesitan una cuenta para cocinar conmigo?",

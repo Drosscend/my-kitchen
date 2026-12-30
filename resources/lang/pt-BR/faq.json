@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "Como fico sabendo que um produto vai vencer?",
-		"answer": "O que vence primeiro sobe para o topo do estoque. De manhã, você recebe um e-mail quando há produtos perto da data ou já vencidos, e o mesmo alerta pode chegar por notificação. A antecedência, em dias, é definida por categoria na página da sua casa."
+		"answer": "O que vence primeiro sobe para o topo do estoque. De manhã, você recebe um e-mail quando há produtos perto da data ou já vencidos, e o mesmo alerta pode chegar por notificação. A antecedência, em dias, é definida por categoria na página da sua casa. Quem criou a casa também pode desligar por completo o acompanhamento das datas."
 	},
 	"guests": {
 		"question": "Meus amigos precisam criar uma conta para cozinhar comigo?",

@@ -18,6 +18,7 @@
 		"title": "El aviso de la mañana.",
 		"text": "A las 8:00 recibes un correo con los productos que se han acercado a su fecha, o la han pasado, desde el aviso anterior. El mismo aviso puede llegarte como notificación al móvil o al ordenador. El día que no hay novedades, no recibes nada.",
 		"off": "<strong>El aviso de la mañana se desactiva</strong> desde tu cuenta, tanto por correo como por notificación.",
+		"untracked": "<strong>El seguimiento de fechas se desactiva</strong> para todo el hogar. La app deja de pedir fechas y conserva las que ya se han apuntado.",
 		"household": "<strong>Se entera todo tu hogar</strong> cuando <sharing>compartes tu despensa</sharing>.",
 		"iphone": "<strong>En iPhone</strong>, para recibir notificaciones hay que añadir la app a la pantalla de inicio."
 	},

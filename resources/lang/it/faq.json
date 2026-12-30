@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "Come vengo a sapere che un prodotto sta per scadere?",
-		"answer": "Quello che scade prima sale in cima all’inventario. La mattina ricevi un’email quando ci sono prodotti vicini alla data o già oltre, e lo stesso avviso può arrivare come notifica. I giorni di preavviso si scelgono per categoria nella pagina della tua casa."
+		"answer": "Quello che scade prima sale in cima all’inventario. La mattina ricevi un’email quando ci sono prodotti vicini alla data o già oltre, e lo stesso avviso può arrivare come notifica. I giorni di preavviso si scelgono per categoria nella pagina della tua casa. Chi ha creato la casa può anche disattivare del tutto il monitoraggio delle date."
 	},
 	"guests": {
 		"question": "Chi cucina con me deve creare un account?",

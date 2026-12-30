@@ -18,6 +18,7 @@
 		"title": "Der Überblick am Morgen.",
 		"text": "Um 8 Uhr bekommst du eine E-Mail mit den Produkten, die seit dem letzten Überblick kurz vor ihr Datum oder darüber hinaus gerückt sind. Dieselbe Warnung kann als Mitteilung auf deinem Handy oder Computer ankommen. Gibt es nichts Neues, bekommst du nichts.",
 		"off": "<strong>Der Überblick lässt sich abschalten</strong>, über dein Konto, per E-Mail genauso wie als Mitteilung.",
+		"untracked": "<strong>Die Datumsverfolgung lässt sich abschalten</strong>, für den ganzen Haushalt. Die App fragt dann nach keinem Datum mehr und behält die bereits eingetragenen.",
 		"household": "<strong>Dein ganzer Haushalt weiß Bescheid</strong>, wenn du <sharing>deinen Vorrat teilst</sharing>.",
 		"iphone": "<strong>Auf dem iPhone</strong> musst du die App für Mitteilungen zum Home-Bildschirm hinzufügen."
 	},

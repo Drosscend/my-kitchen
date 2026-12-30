@@ -18,6 +18,7 @@
 		"title": "Poranny przegląd.",
 		"text": "O 8:00 dostajesz e-mail z listą produktów, które od ostatniego przeglądu zbliżyły się do swojej daty lub ją przekroczyły. Ten sam alert może przyjść jako powiadomienie na telefon lub komputer. Gdy nic się nie zmieniło, nie dostajesz nic.",
 		"off": "<strong>Poranny przegląd możesz wyłączyć</strong> na swoim koncie, zarówno e-mail, jak i powiadomienie.",
+		"untracked": "<strong>Śledzenie dat można wyłączyć</strong> dla całego domu. Aplikacja nie pyta wtedy o żadną datę i zachowuje te już wpisane.",
 		"household": "<strong>Wiedzą wszyscy domownicy</strong>, gdy <sharing>dzielicie jedną spiżarnię</sharing>.",
 		"iphone": "<strong>Na iPhonie</strong> powiadomienia wymagają dodania aplikacji do ekranu początkowego."
 	},

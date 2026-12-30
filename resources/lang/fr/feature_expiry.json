@@ -18,6 +18,7 @@
 		"title": "Le point du matin.",
 		"text": "À 8 h, tu reçois un e-mail qui liste les produits arrivés près de leur date, ou au-delà, depuis le point précédent. La même alerte peut arriver en notification sur ton téléphone ou ton ordinateur. Un jour sans nouveauté, tu ne reçois rien.",
 		"off": "<strong>Le point du matin se coupe</strong> depuis ton compte, par e-mail comme en notification.",
+		"untracked": "<strong>Le suivi des dates se coupe</strong> pour tout le foyer. L’application ne demande plus aucune date, et garde celles déjà saisies.",
 		"household": "<strong>Tout ton foyer est prévenu</strong> quand tu <sharing>partages ton garde-manger</sharing>.",
 		"iphone": "<strong>Sur iPhone</strong>, les notifications demandent d’ajouter l’application à l’écran d’accueil."
 	},

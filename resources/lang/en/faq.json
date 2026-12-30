@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "How am I warned before a product expires?",
-		"answer": "What expires first moves to the top of the inventory. In the morning, you get an email when products are close to their date or past it, and the same alert can arrive as a notification. You choose how many days ahead for each category on the page of your household."
+		"answer": "What expires first moves to the top of the inventory. In the morning, you get an email when products are close to their date or past it, and the same alert can arrive as a notification. You choose how many days ahead for each category on the page of your household. The person who created the household can also turn date tracking off altogether."
 	},
 	"guests": {
 		"question": "Do my friends need an account to cook with me?",
