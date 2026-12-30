@@ -14,10 +14,10 @@ export function TripList({ trips, settings }: { trips: ShoppingTripSummary[]; se
 	const { money } = useMoneyFormat(settings.currency);
 
 	return (
-		<div className="@container -mx-1 overflow-hidden px-1">
-			<ul className="-mt-px grid grid-cols-1 gap-x-12 @3xl:grid-cols-2">
+		<div className="@container">
+			<ul className="grid grid-cols-1 gap-x-12 @3xl:grid-cols-2">
 				{trips.map((trip) => (
-					<li key={trip.id} className="min-w-0 border-t border-dashed">
+					<li key={trip.id} className="min-w-0 border-dashed not-first:border-t @3xl:nth-2:border-t-0">
 						<Link
 							route="purchases.show"
 							routeParams={{ household: household.id, id: trip.id }}
