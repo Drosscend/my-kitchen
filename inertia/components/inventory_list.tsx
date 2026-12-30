@@ -45,7 +45,7 @@ export function InventoryList({ ingredients, showsPrices, total, catalog, onAdd 
 		<div
 			data-prices={showsPrices || undefined}
 			data-undated={settings.tracksExpiry ? undefined : ''}
-			className="mb-2.5 overflow-hidden rounded-xl bg-card paper-stack [--row-columns:minmax(0,1fr)_8.5rem_4.5rem_10.5rem_10rem_8rem_2.25rem] data-undated:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_2.25rem] xl:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem] xl:data-prices:[--row-columns:minmax(0,1fr)_8.5rem_5rem_10.5rem_10rem_8rem_8rem_2.25rem] xl:data-prices:data-undated:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem]"
+			className="mb-2.5 overflow-hidden rounded-xl bg-card paper-stack [--row-columns:minmax(0,1fr)_8.5rem_4.5rem_10.5rem_10rem_8rem_2.25rem] data-undated:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_2.25rem] min-[75rem]:data-prices:[--row-columns:minmax(0,1fr)_8.5rem_5rem_10.5rem_10rem_8rem_8rem_2.25rem] min-[75rem]:data-prices:data-undated:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem] xl:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem]"
 		>
 			<div
 				aria-hidden
@@ -55,7 +55,7 @@ export function InventoryList({ ingredients, showsPrices, total, catalog, onAdd 
 					<span key={column}>{t(column)}</span>
 				))}
 				{settings.tracksExpiry && <span>{t('expiry.label')}</span>}
-				{showsPrices && <span className="hidden xl:block">{t('prices.column')}</span>}
+				{showsPrices && <span className="hidden min-[75rem]:block">{t('prices.column')}</span>}
 			</div>
 			<ul className="divide-y divide-dashed">
 				{ingredients.map((ingredient) => (

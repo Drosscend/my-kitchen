@@ -327,7 +327,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 				</button>
 			)}
 			{showsPrices && (
-				<div className="hidden min-w-0 xl:block">
+				<div className="hidden min-w-0 min-[75rem]:block">
 					{ingredient.price && <PriceButton ingredient={ingredient} price={ingredient.price} />}
 				</div>
 			)}
