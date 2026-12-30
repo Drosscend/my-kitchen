@@ -220,6 +220,13 @@ input[type='number'] {
 	}
 }
 
+/* Each card goes under the shortest column. `fitRows` counts on the height of these rows. */
+@utility card-columns {
+	display: grid;
+	grid-auto-rows: 4px;
+	align-items: start;
+}
+
 @utility ruled {
 	background-image: repeating-linear-gradient(
 		to bottom,

@@ -13,6 +13,7 @@ import { TripList } from '~/components/trip_list';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
+import { fitRows } from '~/lib/card_columns';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -162,28 +163,33 @@ export default function Purchases({ search, months, products, settings, canScan,
 				<PageHeader title={t('spending.my_purchases')} actions={canScan && <ScanReceipt size="lg" />} />
 				<ReceiptsToCheck receipts={receipts} />
 				<PurchaseSearch search={search} />
-				{isEmpty ? (
+				{isEmpty && (
 					<Empty className="rounded-[14px] border bg-card">
 						<EmptyHeader>
 							<EmptyMedia variant="icon">{isSearching ? <SearchXIcon /> : <ReceiptTextIcon />}</EmptyMedia>
 							<EmptyTitle>{t(isSearching ? 'spending.no_match' : 'spending.no_purchase')}</EmptyTitle>
 						</EmptyHeader>
 					</Empty>
+				)}
+				{isSearching ? (
+					<div className="card-columns grid-cols-1 gap-x-5.5 lg:grid-cols-2">
+						{products.map((product) => (
+							<div key={product.name} ref={fitRows} className="pb-5.5">
+								<PurchasedProductCard product={product} settings={settings} />
+							</div>
+						))}
+					</div>
 				) : (
-					<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
-						{isSearching
-							? products.map((product) => (
-									<PurchasedProductCard key={product.name} product={product} settings={settings} />
-								))
-							: months.map(({ month, total, trips }) => (
-									<section key={month} className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
-										<div className="flex items-baseline justify-between gap-3">
-											<h2 className="text-xl">{dates.month(month)}</h2>
-											{settings.isTracked && total > 0 && <b className="text-[17px] tabular-nums">{money(total)}</b>}
-										</div>
-										<TripList trips={trips} settings={settings} />
-									</section>
-								))}
+					<div className="flex flex-col gap-5.5">
+						{months.map(({ month, total, trips }) => (
+							<section key={month} className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
+								<div className="flex items-baseline justify-between gap-3">
+									<h2 className="text-xl">{dates.month(month)}</h2>
+									{settings.isTracked && total > 0 && <b className="text-[17px] tabular-nums">{money(total)}</b>}
+								</div>
+								<TripList trips={trips} settings={settings} />
+							</section>
+						))}
 					</div>
 				)}
 			</Page>

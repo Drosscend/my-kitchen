@@ -14,28 +14,30 @@ export function TripList({ trips, settings }: { trips: ShoppingTripSummary[]; se
 	const { money } = useMoneyFormat(settings.currency);
 
 	return (
-		<ul className="divide-y divide-dashed">
-			{trips.map((trip) => (
-				<li key={trip.id}>
-					<Link
-						route="purchases.show"
-						routeParams={{ household: household.id, id: trip.id }}
-						className="flex min-h-15.5 items-center gap-3 rounded-md py-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-					>
-						<ShopMark shop={trip.shop} />
-						<span className="min-w-0 flex-1">
-							<span className="block truncate text-base font-semibold">{trip.shop ?? t('spending.some_shop')}</span>
-							<span className="block truncate text-muted-foreground">
-								{dates.weekday(trip.boughtOn)} · {t('spending.item_count', { count: trip.itemCount })}
+		<div className="@container -mx-1 overflow-hidden px-1">
+			<ul className="-mt-px grid grid-cols-1 gap-x-12 @3xl:grid-cols-2">
+				{trips.map((trip) => (
+					<li key={trip.id} className="min-w-0 border-t border-dashed">
+						<Link
+							route="purchases.show"
+							routeParams={{ household: household.id, id: trip.id }}
+							className="flex min-h-15.5 items-center gap-3 rounded-md py-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+						>
+							<ShopMark shop={trip.shop} />
+							<span className="min-w-0 flex-1">
+								<span className="block truncate text-base font-semibold">{trip.shop ?? t('spending.some_shop')}</span>
+								<span className="block truncate text-muted-foreground">
+									{dates.weekday(trip.boughtOn)} · {t('spending.item_count', { count: trip.itemCount })}
+								</span>
 							</span>
-						</span>
-						{settings.isTracked && trip.total !== null && (
-							<span className="shrink-0 text-base font-bold tabular-nums">{money(trip.total)}</span>
-						)}
-						<ChevronRightIcon aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
-					</Link>
-				</li>
-			))}
-		</ul>
+							{settings.isTracked && trip.total !== null && (
+								<span className="shrink-0 text-base font-bold tabular-nums">{money(trip.total)}</span>
+							)}
+							<ChevronRightIcon aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
+						</Link>
+					</li>
+				))}
+			</ul>
+		</div>
 	);
 }
