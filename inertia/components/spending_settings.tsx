@@ -7,16 +7,12 @@ import { Switch } from '~/components/ui/switch';
 import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
-export function SpendingSettings({
-	settings,
-	currencies,
-}: {
-	settings: InventorySettings;
-	currencies: InventorySettings['currency'][];
-}) {
+export function SpendingSettings({ currencies }: { currencies: InventorySettings['currency'][] }) {
 	const t = useTranslate();
 	const household = useHousehold();
+	const settings = useInventorySettings();
 	const router = useRouter();
 	const { locale } = usePage().props;
 	const names = new Intl.DisplayNames(locale, { type: 'currency' });
@@ -33,7 +29,7 @@ export function SpendingSettings({
 				data: changes,
 				preserveScroll: true,
 				preserveState: true,
-				optimistic: () => ({ settings: { ...settings, ...changes } }),
+				optimistic: () => ({ inventorySettings: { ...settings, ...changes } }),
 			},
 		);
 	}

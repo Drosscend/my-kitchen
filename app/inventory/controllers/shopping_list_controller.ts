@@ -2,7 +2,6 @@ import { inject } from '@adonisjs/core';
 import { errors, type HttpContext } from '@adonisjs/core/http';
 import CatalogTransformer from '#app/inventory/transformers/catalog_transformer';
 import CommonProductTransformer from '#app/inventory/transformers/common_product_transformer';
-import InventorySettingsTransformer from '#app/inventory/transformers/inventory_settings_transformer';
 import PantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer';
 import ReceiptToCheckTransformer from '#app/inventory/transformers/receipt_to_check_transformer';
 import ShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer';
@@ -10,7 +9,6 @@ import ShoppingPricesTransformer from '#app/inventory/transformers/shopping_pric
 import PlannedRecipeTransformer from '#app/recipes/transformers/planned_recipe_transformer';
 import { catalogOptions } from '#inventory/domain/catalog';
 import { COMMON_PRODUCTS } from '#inventory/domain/common_products';
-import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ReceiptsToCheckQuery } from '#inventory/queries/receipts_to_check_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
@@ -25,7 +23,6 @@ export default class ShoppingListController {
 		private readonly shoppingList: ShoppingListQuery,
 		private readonly pantryProducts: PantryProductsQuery,
 		private readonly plannedRecipes: PlannedRecipesQuery,
-		private readonly inventorySettings: InventorySettingsQuery,
 		private readonly receiptsToCheck: ReceiptsToCheckQuery,
 		private readonly suggestedShops: SuggestedShopsQuery,
 		private readonly shoppingPrices: ShoppingPricesQuery,
@@ -41,10 +38,9 @@ export default class ShoppingListController {
 			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
-		const settings = await this.inventorySettings.execute(user, householdId);
 		const shops = await this.suggestedShops.execute(user, householdId);
 
-		if (!settings || !shops) {
+		if (!shops) {
 			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
@@ -59,7 +55,6 @@ export default class ShoppingListController {
 			items: ShoppingItemTransformer.transform(items),
 			plannedRecipes: PlannedRecipeTransformer.transform(recipes),
 			pantry: PantryProductTransformer.transform(pantry),
-			settings: InventorySettingsTransformer.transform(settings),
 			canScan: ReceiptReader.isConfigured(),
 			receipts: ReceiptToCheckTransformer.transform(receipts),
 			prices: ShoppingPricesTransformer.transform(prices),

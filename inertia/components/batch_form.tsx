@@ -14,6 +14,7 @@ import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 interface BatchDraft {
 	choice: AmountChoice;
@@ -34,6 +35,7 @@ export function BatchForm({
 	onSaved,
 }: EditFormProps & { batch: Batch; catalog: Catalog }) {
 	const household = useHousehold();
+	const settings = useInventorySettings();
 	const router = useRouter();
 	const options = useCatalogOptions(catalog);
 	const format = useQuantityFormat();
@@ -96,7 +98,7 @@ export function BatchForm({
 						error={errors.quantity}
 						onChange={(choice) => change({ choice })}
 					/>
-					{household.tracksExpiry && (
+					{settings.tracksExpiry && (
 						<div className="grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-3">
 							<TextField
 								label={t('expiry.label')}

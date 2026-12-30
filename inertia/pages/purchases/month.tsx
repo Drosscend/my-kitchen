@@ -10,14 +10,14 @@ import { Button } from '~/components/ui/button';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
-import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 import { type InertiaProps } from '~/types';
 
 type MonthSpending = Data.Inventory.MonthSpending;
 
-type PageProps = InertiaProps<{ spending: MonthSpending; settings: InventorySettings }>;
+type PageProps = InertiaProps<{ spending: MonthSpending }>;
 
 function MonthLink({ month, label, className, children }: MonthLinkProps) {
 	const household = useHousehold();
@@ -111,10 +111,11 @@ function SpendingPart({
 	);
 }
 
-export default function MonthSpendingPage({ spending, settings }: PageProps) {
+export default function MonthSpendingPage({ spending }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const dates = useDateFormat();
+	const settings = useInventorySettings();
 	const { money, change } = useMoneyFormat(settings.currency);
 	const params = { household: household.id };
 	const { total, food, nonFood } = spending.spending;
@@ -195,7 +196,7 @@ export default function MonthSpendingPage({ spending, settings }: PageProps) {
 					{spending.trips.length > 0 ? (
 						<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
 							<h2 className="mb-1 text-xl">{t('spending.trips')}</h2>
-							<TripList trips={spending.trips} settings={settings} />
+							<TripList trips={spending.trips} />
 							<div className="border-t border-dashed py-1 text-center">
 								<Button variant="link" render={<Link route="purchases.index" routeParams={params} />}>
 									{t('spending.all_purchases')}

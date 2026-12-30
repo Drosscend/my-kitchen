@@ -3,14 +3,16 @@ import { ChevronRightIcon } from 'lucide-react';
 import { ShopMark } from '~/components/shop_mark';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
-import { type InventorySettings, type ShoppingTripSummary } from '~/lib/shopping_types';
+import { type ShoppingTripSummary } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
-export function TripList({ trips, settings }: { trips: ShoppingTripSummary[]; settings: InventorySettings }) {
+export function TripList({ trips }: { trips: ShoppingTripSummary[] }) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const dates = useDateFormat();
+	const settings = useInventorySettings();
 	const { money } = useMoneyFormat(settings.currency);
 
 	return (

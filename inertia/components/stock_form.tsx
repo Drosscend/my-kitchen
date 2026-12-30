@@ -9,6 +9,7 @@ import { type Catalog } from '~/lib/catalog';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 export function StockForm({
 	ingredient,
@@ -19,6 +20,7 @@ export function StockForm({
 	catalog,
 }: EditFormProps & { catalog: Catalog }) {
 	const household = useHousehold();
+	const settings = useInventorySettings();
 	const t = useTranslate();
 
 	const [initial] = useState(() => choiceOf(ingredient.usualAmount));
@@ -51,7 +53,7 @@ export function StockForm({
 							onDirtyChange(!isSameChoice(next, initial));
 						}}
 					/>
-					{household.tracksExpiry && (
+					{settings.tracksExpiry && (
 						<Field data-invalid={Boolean(errors.expiresOn)}>
 							<FieldTitle>{t('expiry.label')}</FieldTitle>
 							<ExpiryChoice

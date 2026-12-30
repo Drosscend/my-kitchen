@@ -25,6 +25,7 @@ import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 interface Draft {
 	name: string;
@@ -69,6 +70,7 @@ interface IngredientFormProps {
 
 export function IngredientForm({ ingredients, catalog, commonProducts }: IngredientFormProps) {
 	const household = useHousehold();
+	const settings = useInventorySettings();
 	const { today } = usePage().props;
 	const options = useCatalogOptions(catalog);
 	const format = useQuantityFormat();
@@ -126,7 +128,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 			return false;
 		}
 
-		if (household.tracksExpiry && expiresOn === undefined) {
+		if (settings.tracksExpiry && expiresOn === undefined) {
 			change({ missing: 'date' });
 
 			return false;
@@ -272,7 +274,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 									error={errors.quantity}
 									onChange={(next) => change({ choice: next })}
 								/>
-								{household.tracksExpiry && (
+								{settings.tracksExpiry && (
 									<Field data-invalid={missing === 'date' || Boolean(errors.expiresOn)}>
 										<div className="flex h-6 items-center justify-between">
 											<FieldTitle>{t('expiry.label')}</FieldTitle>

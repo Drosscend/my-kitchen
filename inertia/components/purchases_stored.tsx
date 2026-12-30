@@ -4,20 +4,20 @@ import { useState } from 'react';
 import { TripPaymentDialog } from '~/components/trip_payment_dialog';
 import { Button } from '~/components/ui/button';
 import { useMoneyFormat } from '~/lib/money';
-import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 interface PurchasesStoredProps {
 	purchased: { tripId: string; count: number; payment?: { shop: string | null; total: number | null } };
-	settings: InventorySettings;
 	shops: string[];
 }
 
-export function PurchasesStored({ purchased, settings, shops }: PurchasesStoredProps) {
+export function PurchasesStored({ purchased, shops }: PurchasesStoredProps) {
 	const { tripId, count, payment } = purchased;
 	const t = useTranslate();
 	const household = useHousehold();
+	const settings = useInventorySettings();
 	const { money } = useMoneyFormat(settings.currency);
 	const [isAsking, setAsking] = useState(settings.tracksPrices && !payment);
 	const paid = [payment?.total && money(payment.total), payment?.shop].filter(Boolean).join(' · ');
@@ -48,14 +48,7 @@ export function PurchasesStored({ purchased, settings, shops }: PurchasesStoredP
 				<ReceiptTextIcon data-icon="inline-start" />
 				{t('spending.my_purchases')}
 			</Button>
-			<TripPaymentDialog
-				tripId={tripId}
-				isJustStored
-				settings={settings}
-				shops={shops}
-				open={isAsking}
-				onDone={() => setAsking(false)}
-			/>
+			<TripPaymentDialog tripId={tripId} isJustStored shops={shops} open={isAsking} onDone={() => setAsking(false)} />
 		</output>
 	);
 }

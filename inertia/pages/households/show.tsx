@@ -13,13 +13,13 @@ import { Switch } from '~/components/ui/switch';
 import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
 	details: Data.Households.HouseholdDetails;
 	canManage: boolean;
 	expiryWarnings: Data.Inventory.ExpiryWarning[];
-	settings: InventorySettings;
 	currencies: InventorySettings['currency'][];
 	isFollowed: boolean;
 	invitationLink?: string;
@@ -53,9 +53,10 @@ function FollowSwitch({ details, isFollowed }: { details: Data.Households.Househ
 	);
 }
 
-function ExpirySwitch({ settings }: { settings: InventorySettings }) {
+function ExpirySwitch() {
 	const t = useTranslate();
 	const household = useHousehold();
+	const settings = useInventorySettings();
 	const router = useRouter();
 
 	return (
@@ -71,7 +72,7 @@ function ExpirySwitch({ settings }: { settings: InventorySettings }) {
 							data: { tracksExpiry },
 							preserveScroll: true,
 							preserveState: true,
-							optimistic: () => ({ settings: { ...settings, tracksExpiry } }),
+							optimistic: () => ({ inventorySettings: { ...settings, tracksExpiry } }),
 						},
 					)
 				}
@@ -84,12 +85,12 @@ export default function ShowHousehold({
 	details,
 	canManage,
 	expiryWarnings,
-	settings,
 	currencies,
 	isFollowed,
 	invitationLink,
 }: PageProps) {
 	const t = useTranslate();
+	const settings = useInventorySettings();
 	const { households = [] } = usePage().props;
 
 	return (
@@ -119,13 +120,13 @@ export default function ShowHousehold({
 					<div className="grid items-start gap-x-8 gap-y-10 lg:grid-cols-2">
 						<SettingsSection id="alerts" title={t('households.alerts')}>
 							<SettingsCard>
-								<ExpirySwitch settings={settings} />
+								<ExpirySwitch />
 								{settings.tracksExpiry && <ExpiryWarningSettings warnings={expiryWarnings} isReadOnly={!canManage} />}
 								{households.length > 1 && <FollowSwitch details={details} isFollowed={isFollowed} />}
 							</SettingsCard>
 						</SettingsSection>
 						<SettingsSection id="spending" title={t('spending.settings')}>
-							<SpendingSettings settings={settings} currencies={currencies} />
+							<SpendingSettings currencies={currencies} />
 						</SettingsSection>
 						<SettingsSection id="for-me" title={t('households.for_me')}>
 							<SettingsCard>

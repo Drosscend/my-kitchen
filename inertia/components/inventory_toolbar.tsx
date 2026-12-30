@@ -9,8 +9,8 @@ import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useTranslate } from '~/lib/translate';
-import { useHousehold } from '~/lib/use_household';
 import { type InventoryFilters, type SortField } from '~/lib/use_inventory_filter';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 type Flag = 'expiringOnly' | 'perishableOnly' | 'lowStockOnly';
 
@@ -37,12 +37,12 @@ export function InventoryToolbar({
 	onSort,
 	onResetFilters,
 }: InventoryToolbarProps) {
-	const household = useHousehold();
+	const settings = useInventorySettings();
 	const t = useTranslate();
 	const options = useCatalogOptions(catalog);
 
 	const flags: { value: Flag; label: string; count: number }[] = [
-		...(household.tracksExpiry
+		...(settings.tracksExpiry
 			? [
 					{
 						value: 'expiringOnly' as const,
@@ -87,7 +87,7 @@ export function InventoryToolbar({
 			/>
 			<CatalogSelect
 				options={SORT_FIELDS.flatMap((value) =>
-					value === 'expiry' && !household.tracksExpiry ? [] : [{ value, label: t(`inventory.sort.${value}`) }],
+					value === 'expiry' && !settings.tracksExpiry ? [] : [{ value, label: t(`inventory.sort.${value}`) }],
 				)}
 				value={sort}
 				ariaLabel={t('common.sort')}

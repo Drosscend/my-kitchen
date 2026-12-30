@@ -10,9 +10,9 @@ import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { readPayment, useMoneyFormat } from '~/lib/money';
-import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 interface TripPaymentFormProps {
 	tripId: string;
@@ -21,17 +21,17 @@ interface TripPaymentFormProps {
 	 * Set right after the purchases were put away, when the question comes unasked.
 	 */
 	isJustStored?: boolean;
-	settings: InventorySettings;
 	shops: string[];
 	onDone: () => void;
 }
 
 const OTHER = 'other';
 
-function TripPaymentForm({ tripId, payment, isJustStored = false, settings, shops, onDone }: TripPaymentFormProps) {
+function TripPaymentForm({ tripId, payment, isJustStored = false, shops, onDone }: TripPaymentFormProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const router = useRouter();
+	const settings = useInventorySettings();
 	const format = useMoneyFormat(settings.currency);
 	const known = payment?.shop ? [...new Set([payment.shop, ...shops])].slice(0, 3) : shops;
 	const [choice, setChoice] = useState<string | null>(payment?.shop ?? null);
@@ -148,13 +148,14 @@ function nonFoodError(
 
 export function TripPaymentDialog({ open, ...form }: TripPaymentFormProps & { open: boolean }) {
 	const t = useTranslate();
+	const settings = useInventorySettings();
 
 	return (
 		<DialogSheet open={open} onOpenChange={(isOpen) => isOpen || form.onDone()}>
 			<DialogSheetContent>
 				<DialogHeader>
 					<DialogTitle className="pr-8 text-xl font-extrabold">
-						{t(form.settings.tracksPrices ? 'spending.how_much' : 'spending.shop')}
+						{t(settings.tracksPrices ? 'spending.how_much' : 'spending.shop')}
 					</DialogTitle>
 				</DialogHeader>
 				<TripPaymentForm {...form} />

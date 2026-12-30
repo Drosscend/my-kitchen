@@ -15,13 +15,13 @@ import { type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { parseMoney, useMoneyFormat } from '~/lib/money';
 import { search } from '~/lib/search';
-import { type InventorySettings, type PantryProduct, type ReceiptLine } from '~/lib/shopping_types';
+import { type PantryProduct, type ReceiptLine } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 interface ReceiptLineFormProps {
 	line: ReceiptLine;
 	pantry: PantryProduct[];
-	settings: InventorySettings;
 	catalog: Catalog;
 	onSave: (line: ReceiptLine) => void;
 	onRemove: () => void;
@@ -29,9 +29,10 @@ interface ReceiptLineFormProps {
 
 const MAX_SUGGESTIONS = 5;
 
-function ReceiptLineForm({ line, pantry, settings, catalog, onSave, onRemove }: ReceiptLineFormProps) {
+function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLineFormProps) {
 	const t = useTranslate();
 	const options = useCatalogOptions(catalog);
+	const settings = useInventorySettings();
 	const format = useMoneyFormat(settings.currency);
 	const [draft, setDraft] = useState(line);
 	const [choice, setChoice] = useState(() => choiceOf(line.amount));

@@ -17,16 +17,16 @@ import { fitRows } from '~/lib/card_columns';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type InventorySettings, type ReceiptToCheck } from '~/lib/shopping_types';
+import { type ReceiptToCheck } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
 	search: string;
 	months: Data.Inventory.TripMonth[];
 	products: Data.Inventory.PurchasedProduct[];
-	settings: InventorySettings;
 	canScan: boolean;
 	receipts: ReceiptToCheck[];
 }>;
@@ -79,14 +79,14 @@ function PurchaseSearch({ search }: { search: string }) {
 
 interface PurchasedProductCardProps {
 	product: Data.Inventory.PurchasedProduct;
-	settings: InventorySettings;
 }
 
-function PurchasedProductCard({ product, settings }: PurchasedProductCardProps) {
+function PurchasedProductCard({ product }: PurchasedProductCardProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const dates = useDateFormat();
 	const quantities = useQuantityFormat();
+	const settings = useInventorySettings();
 	const { money } = useMoneyFormat(settings.currency);
 	const hasPrice = settings.tracksPrices && product.purchases.some(({ price }) => price !== null);
 
@@ -140,10 +140,11 @@ function PurchasedProductCard({ product, settings }: PurchasedProductCardProps) 
 	);
 }
 
-export default function Purchases({ search, months, products, settings, canScan, receipts }: PageProps) {
+export default function Purchases({ search, months, products, canScan, receipts }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const dates = useDateFormat();
+	const settings = useInventorySettings();
 	const { money } = useMoneyFormat(settings.currency);
 	const isSearching = search.trim() !== '';
 	const isEmpty = isSearching ? products.length === 0 : months.length === 0;
@@ -175,7 +176,7 @@ export default function Purchases({ search, months, products, settings, canScan,
 					<div className="card-columns grid-cols-1 gap-x-5.5 lg:grid-cols-2">
 						{products.map((product) => (
 							<div key={product.name} ref={fitRows} className="pb-5.5">
-								<PurchasedProductCard product={product} settings={settings} />
+								<PurchasedProductCard product={product} />
 							</div>
 						))}
 					</div>
@@ -187,7 +188,7 @@ export default function Purchases({ search, months, products, settings, canScan,
 									<h2 className="text-xl">{dates.month(month)}</h2>
 									{settings.tracksPrices && total > 0 && <b className="text-[17px] tabular-nums">{money(total)}</b>}
 								</div>
-								<TripList trips={trips} settings={settings} />
+								<TripList trips={trips} />
 							</section>
 						))}
 					</div>

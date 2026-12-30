@@ -19,6 +19,7 @@ import { type Recipe } from '~/lib/recipe_types';
 import { type PantryProduct, type RecipePantryIngredient } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 import { usePushSubscription } from '~/lib/use_push_subscription';
 
 function stampOf(isInStock: boolean, isListed: boolean) {
@@ -44,6 +45,7 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 	const t = useTranslate();
 	const { locale } = usePage().props;
 	const household = useHousehold();
+	const settings = useInventorySettings();
 	const [completedSteps, setCompleted] = useState<string[]>([]);
 	const [isTakingOut, setTakingOut] = useState(false);
 	const push = usePushSubscription();
@@ -161,7 +163,7 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 				baseServings={recipe.baseServings}
 				ingredients={pantryIngredients}
 				catalog={catalog}
-				tracksExpiry={household.tracksExpiry}
+				tracksExpiry={settings.tracksExpiry}
 				target={{ route: 'recipes.take_out', routeParams: { household: household.id, id: recipe.id } }}
 				open={isTakingOut}
 				onOpenChange={setTakingOut}

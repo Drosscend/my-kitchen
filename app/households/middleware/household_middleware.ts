@@ -6,12 +6,13 @@ import { ReceivedInvitationsQuery } from '#households/queries/received_invitatio
 import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import type { MemberHousehold } from '#households/queries/member_households_query';
 import type { ReceivedInvitation } from '#households/queries/received_invitations_query';
+import type { InventorySettingsView } from '#inventory/queries/inventory_settings_query';
 import type { NextFn } from '@adonisjs/core/types/http';
 
 declare module '@adonisjs/core/http' {
 	interface HttpContext {
 		householdId: HouseholdIdentifier;
-		tracksExpiry: boolean;
+		inventorySettings: InventorySettingsView;
 		memberHouseholds: MemberHousehold[];
 		receivedInvitations: ReceivedInvitation[];
 	}
@@ -59,7 +60,7 @@ export default class HouseholdMiddleware {
 		}
 
 		ctx.householdId = householdId;
-		ctx.tracksExpiry = settings.tracksExpiry;
+		ctx.inventorySettings = settings;
 		ctx.memberHouseholds = households;
 		ctx.receivedInvitations = invitations;
 

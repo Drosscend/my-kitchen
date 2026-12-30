@@ -19,15 +19,15 @@ import { Switch } from '~/components/ui/switch';
 import { type Catalog } from '~/lib/catalog';
 import { parseMoney, useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type InventorySettings, type PantryProduct, type Receipt, type ReceiptLine } from '~/lib/shopping_types';
+import { type PantryProduct, type Receipt, type ReceiptLine } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
 	receipt: Receipt;
 	pantry: PantryProduct[];
-	settings: InventorySettings;
 	catalog: Catalog;
 }>;
 
@@ -68,9 +68,10 @@ function LineRow({ line, currency, onEdit }: LineRowProps) {
 	);
 }
 
-export default function CheckReceipt({ receipt, pantry, settings, catalog }: PageProps) {
+export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
+	const settings = useInventorySettings();
 	const router = useRouter();
 	const { today } = usePage().props;
 
@@ -100,7 +101,7 @@ export default function CheckReceipt({ receipt, pantry, settings, catalog }: Pag
 	const edited = lines.find(({ key }) => key === editedKey) ?? null;
 	const isComplete = !isTotalInvalid && boughtOn !== '' && lines.length > 0;
 	const canStore = isComplete && !processing;
-	const asksForDates = household.tracksExpiry && isStocked && fresh.length > 0;
+	const asksForDates = settings.tracksExpiry && isStocked && fresh.length > 0;
 
 	function store() {
 		router.visit(
@@ -247,7 +248,6 @@ export default function CheckReceipt({ receipt, pantry, settings, catalog }: Pag
 					key={editedKey}
 					line={edited}
 					pantry={pantry}
-					settings={settings}
 					catalog={catalog}
 					onClose={() => setEditedKey(null)}
 					onSave={(line) => {

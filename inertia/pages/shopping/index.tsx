@@ -13,13 +13,7 @@ import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empt
 import { type Catalog, type CommonProduct } from '~/lib/catalog';
 import { useMoneyFormat } from '~/lib/money';
 import { type ShoppingPrices } from '~/lib/prices';
-import {
-	type PantryProduct,
-	type PlannedRecipe,
-	type ReceiptToCheck,
-	type InventorySettings,
-	type ShoppingItem,
-} from '~/lib/shopping_types';
+import { type PantryProduct, type PlannedRecipe, type ReceiptToCheck, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
@@ -27,7 +21,6 @@ import { type InertiaProps } from '~/types';
 type PageProps = InertiaProps<{
 	items: ShoppingItem[];
 	plannedRecipes: PlannedRecipe[];
-	settings: InventorySettings;
 	shops: string[];
 	canScan: boolean;
 	receipts: ReceiptToCheck[];
@@ -57,7 +50,6 @@ function ShoppingEstimate({ estimate }: { estimate: NonNullable<ShoppingPrices['
 export default function Shopping({
 	items,
 	plannedRecipes,
-	settings,
 	shops,
 	canScan,
 	receipts,
@@ -110,7 +102,6 @@ export default function Shopping({
 					<PurchasesStored
 						key={flash.purchased.payment ? 'paid' : flash.purchased.tripId}
 						purchased={flash.purchased}
-						settings={settings}
 						shops={shops}
 					/>
 				)}

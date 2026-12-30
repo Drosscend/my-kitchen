@@ -18,8 +18,8 @@ import { useCatalogOptions } from '~/lib/catalog_options';
 import { type UnitPrice, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
-import { useHousehold } from '~/lib/use_household';
 import { useIngredientActions } from '~/lib/use_ingredient_actions';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 interface InventoryRowProps {
 	ingredient: Ingredient;
@@ -54,7 +54,7 @@ function PriceButton({ ingredient, price }: { ingredient: Ingredient; price: Uni
 }
 
 export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowProps) {
-	const household = useHousehold();
+	const settings = useInventorySettings();
 	const { errors, update, updateField, adjust } = useIngredientActions(ingredient);
 	const catalogOptions = useCatalogOptions(catalog);
 	const t = useTranslate();
@@ -157,7 +157,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 
 	const expiry = (
 		<>
-			{household.tracksExpiry && <ExpiryStamp {...ingredient} />}
+			{settings.tracksExpiry && <ExpiryStamp {...ingredient} />}
 			{ingredient.batches.length > 1 && (
 				<span className="text-xs text-muted-foreground">
 					{t('inventory.lot.count', { count: ingredient.batches.length })}
@@ -294,7 +294,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 					icon: stateIcon,
 				})}
 			</div>
-			{household.tracksExpiry && (
+			{settings.tracksExpiry && (
 				<button
 					type="button"
 					onClick={() => setDialogOpen(true)}

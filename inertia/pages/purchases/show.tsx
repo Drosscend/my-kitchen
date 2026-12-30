@@ -13,14 +13,14 @@ import { Button } from '~/components/ui/button';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type InventorySettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
+import { useInventorySettings } from '~/lib/use_inventory_settings';
 import { type InertiaProps } from '~/types';
 
 type ShoppingTrip = Data.Inventory.ShoppingTrip;
 
-type PageProps = InertiaProps<{ trip: ShoppingTrip; settings: InventorySettings; shops: string[] }>;
+type PageProps = InertiaProps<{ trip: ShoppingTrip; shops: string[] }>;
 
 interface TripItemsProps {
 	title: string;
@@ -59,11 +59,12 @@ function TripItems({ title, amount, items, money }: TripItemsProps) {
 	);
 }
 
-export default function ShowPurchases({ trip, settings, shops }: PageProps) {
+export default function ShowPurchases({ trip, shops }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const router = useRouter();
 	const dates = useDateFormat();
+	const settings = useInventorySettings();
 	const { money } = useMoneyFormat(settings.currency);
 	const [isEditing, setEditing] = useState(false);
 	const shop = trip.shop ?? t('spending.some_shop');
@@ -143,7 +144,6 @@ export default function ShowPurchases({ trip, settings, shops }: PageProps) {
 				<TripPaymentDialog
 					tripId={trip.id}
 					payment={trip}
-					settings={settings}
 					shops={shops}
 					open={isEditing}
 					onDone={() => setEditing(false)}
