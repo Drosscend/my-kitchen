@@ -32,10 +32,14 @@ export interface MissingExpiryDateError {
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const URGENCY = { expired: 4, soon: 3, check: 2, ok: 1, none: 0 } satisfies Record<ExpiryStatus, number>;
 
+/**
+ * A year out of this century is a slip, such as 0026, or 9999 for what never expires: that has no date.
+ */
 export function validateExpiryDate(value: string): Result<string, InvalidExpiryDateError> {
-	const valid = ISO_DATE.test(value) && DateTime.fromISO(value).isValid;
+	const { isValid, year } = DateTime.fromISO(value);
+	const isPlausible = year >= 2000 && year < 2100;
 
-	return valid ? ok(value) : err({ type: 'invalid_expiry_date' });
+	return ISO_DATE.test(value) && isValid && isPlausible ? ok(value) : err({ type: 'invalid_expiry_date' });
 }
 
 /**

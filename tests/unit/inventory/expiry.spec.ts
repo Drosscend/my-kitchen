@@ -17,6 +17,13 @@ test.group('Expiry', () => {
 		assert.isFalse(validateExpiryDate('10/03/2026').ok);
 	});
 
+	test('refuses a year out of this century', ({ assert }) => {
+		assert.isFalse(validateExpiryDate('0026-12-31').ok);
+		assert.isFalse(validateExpiryDate('2206-12-31').ok);
+		assert.isTrue(validateExpiryDate('2019-12-31').ok);
+		assert.isFalse(validateExpiryDate('9999-12-31').ok);
+	});
+
 	test('grades a date against the warning days of the category', ({ assert }) => {
 		const dairy = {
 			category: 'dairy',
