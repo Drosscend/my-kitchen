@@ -1,19 +1,19 @@
 {
 	"add_item": "Ajouter un article",
 	"basket": {
-		"title": "Panier",
-		"store": "Ranger les achats"
+		"progress": "{taken} sur {total} pris",
+		"store": "Ranger mes achats"
 	},
 	"in_basket": "Dans le panier",
-	"stock_left": "Il t’en reste {amount}.",
 	"listed": "Dans la liste",
 	"stocked": "En stock",
-	"remove_item": "Retirer {name} de la liste",
 	"store": {
-		"expiry_of": "Péremption : {name}",
-		"to_date": "À dater",
-		"discard": "Retirer de la liste",
-		"count": "{count, plural, one {Ranger # produit} other {Ranger # produits}}"
+		"next": "Continuer",
+		"dates": "Dates des produits frais",
+		"confirm": "Ranger",
+		"confirm_undated": "{count, plural, one {Ranger, # sans date} other {Ranger, # sans date}}",
+		"keep": "Garder en stock",
+		"expiry_of": "Péremption : {name}"
 	},
 	"title": "Courses",
 	"all_in_basket": "Tout est dans le panier",
@@ -23,5 +23,23 @@
 	"already_listed": "{name} : déjà dans les courses",
 	"removed_from_list": "{name} : retiré des courses",
 	"to_buy_count": "{count} à acheter",
-	"add_count": "{count, plural, one {Ajouter # article} other {Ajouter # articles}}"
+	"add_count": "{count, plural, one {Ajouter # article} other {Ajouter # articles}}",
+	"wanted": "Combien en acheter ?",
+	"taken": "Combien en as-tu pris ?",
+	"i_wanted": "Tu en voulais {amount}",
+	"put_in_basket": "Mettre dans le panier",
+	"in_stock": "{amount} en stock",
+	"how_many": "Combien ?",
+	"remove": "Retirer de la liste",
+	"not_in_pantry": "Pas encore dans le garde-manger",
+	"stock": "Stock",
+	"bought": "Acheté : {amount}",
+	"stored": "{count, plural, one {# produit rangé} other {# produits rangés}}",
+	"see_pantry": "Voir mon garde-manger",
+	"out_of_stock": "Rien en stock",
+	"to_buy": "{amount} à acheter",
+	"picked": "{amount} pris",
+	"instead_of": "au lieu de {amount}",
+	"take": "{name} : j’en ai pris",
+	"put_back": "{name} : remettre dans la liste"
 }

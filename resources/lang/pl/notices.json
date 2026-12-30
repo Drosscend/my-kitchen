@@ -26,6 +26,5 @@
 	"password_changed": "Hasło zmienione",
 	"password_set": "Hasło ustawione",
 	"email_change_sent": "Link potwierdzający wysłano na adres {email}, zmiana nastąpi po potwierdzeniu",
-	"purchases_stored": "{count, plural, one {# produkt trafił do zapasów} few {# produkty trafiły do zapasów} many {# produktów trafiło do zapasów} other {# produktu trafiło do zapasów}}",
 	"recipe_listed": "{count, plural, =0 {Wszystko jest już na liście zakupów} one {Dodano # produkt do zakupów} few {Dodano # produkty do zakupów} many {Dodano # produktów do zakupów} other {Dodano # produktu do zakupów}}"
 }

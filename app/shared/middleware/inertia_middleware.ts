@@ -42,7 +42,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 		// SAFETY: This application only flashes strings under the `error` and `success` keys,
 		// an analytics event under the `event` key, the item that just joined the shopping list,
 		// or was there already, under the `listed` key, the item that just left it under `unlisted`,
-		// and the stored ingredient under `stored`.
+		// the stored ingredient under `stored`, and the number of purchases put away under `purchased`.
 		return {
 			error: session?.flashMessages.get('error') as string | undefined,
 			success: session?.flashMessages.get('success') as string | undefined,
@@ -54,6 +54,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 				| (Omit<RemovedShoppingItem, 'createdAt'> & { createdAt: string })
 				| undefined,
 			stored: session?.flashMessages.get('stored') as { id: string } | undefined,
+			purchased: session?.flashMessages.get('purchased') as { count: number } | undefined,
 		};
 	}
 

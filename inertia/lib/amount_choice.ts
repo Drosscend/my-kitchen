@@ -1,7 +1,7 @@
 import { containerCount, roundQuantity } from '#core/quantity';
 import { type ShoppingItem } from '~/lib/shopping_types';
 
-export type Amount = Pick<ShoppingItem, 'quantity' | 'unit' | 'container' | 'size'>;
+export type Amount = ShoppingItem['usualAmount'];
 
 type Container = NonNullable<Amount['container']>;
 

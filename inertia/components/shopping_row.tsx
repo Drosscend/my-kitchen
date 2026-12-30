@@ -1,71 +1,77 @@
-import { XIcon } from 'lucide-react';
 import { useState } from 'react';
 import { ItemDialog } from '~/components/item_dialog';
-import { Button } from '~/components/ui/button';
+import { PickDialog } from '~/components/pick_dialog';
+import { StockLevel } from '~/components/stock_level';
 import { Checkbox } from '~/components/ui/checkbox';
 import { type Catalog } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
 import { type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
-import { useShoppingItemActions } from '~/lib/use_shopping_item_actions';
 
 interface ShoppingRowProps {
 	item: ShoppingItem;
 	catalog: Catalog;
-	isShown: boolean;
-	isJustAdded?: boolean;
+	isJustAdded: boolean;
 }
 
 function scrollToRow(row: HTMLLIElement | null) {
 	row?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
-export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: ShoppingRowProps) {
+export function ShoppingRow({ item, catalog, isJustAdded }: ShoppingRowProps) {
 	const t = useTranslate();
-	const { toggle, remove } = useShoppingItemActions(item);
 	const format = useQuantityFormat();
-	const [isEditing, setEditing] = useState(false);
+	const [dialog, setDialog] = useState<'pick' | 'edit' | null>(null);
 
 	return (
 		<li
 			ref={isJustAdded ? scrollToRow : undefined}
-			data-folded={isShown ? undefined : ''}
+			data-folded={item.taken ? '' : undefined}
 			data-just-added={isJustAdded ? '' : undefined}
 			className="foldable rounded-md px-2 data-just-added:animate-just-added"
 		>
 			<div className="min-h-0 overflow-hidden">
-				<div className="flex items-center gap-2 border-t border-dashed">
-					<label className="flex min-h-13 min-w-0 flex-1 cursor-pointer items-center gap-3.5">
+				<div className="flex items-center gap-1 border-t border-dashed">
+					<label className="-ml-2 grid size-11 shrink-0 cursor-pointer place-items-center">
 						<Checkbox
-							checked={item.isInBasket}
-							onCheckedChange={toggle}
-							className="size-6.5 cursor-pointer rounded-full border-2 shadow-none transition-colors duration-200 hover:border-primary"
+							checked={item.taken !== null}
+							onCheckedChange={() => setDialog('pick')}
+							className="size-7 cursor-pointer rounded-full border-2 border-input shadow-none hover:border-primary"
 						/>
-						<span className="truncate text-[17px] font-semibold transition-colors duration-200 peer-data-checked:text-muted-foreground peer-data-checked:line-through">
-							{item.name}
-						</span>
+						<span className="sr-only">{t('shopping.take', { name: item.name })}</span>
 					</label>
-					<Button
-						variant="secondary"
-						size="sm"
-						aria-label={t('common.edit_name', { name: item.name })}
-						onClick={() => setEditing(true)}
-						className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
+					<button
+						type="button"
+						onClick={() => setDialog('edit')}
+						className="min-h-15 min-w-0 flex-1 cursor-pointer rounded-md py-2 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 					>
-						{format.toBuy(item)}
-					</Button>
-					<Button
-						variant="ghost"
-						size="icon-sm"
-						aria-label={t('shopping.remove_item', { name: item.name })}
-						onClick={remove}
-						className="rounded-full text-muted-foreground hover:text-destructive"
-					>
-						<XIcon />
-					</Button>
+						<span className="block truncate text-[17px] leading-snug font-semibold">{item.name}</span>
+						<span className="flex flex-wrap gap-x-1.5 text-[15px] text-muted-foreground">
+							<span className="font-semibold text-primary">
+								{item.wanted ? t('shopping.to_buy', { amount: format.short(item.wanted) }) : t('shopping.how_many')}
+							</span>
+							{item.ingredientId && (
+								<>
+									<span aria-hidden>·</span>
+									<StockLevel item={item} />
+								</>
+							)}
+						</span>
+					</button>
 				</div>
 			</div>
-			<ItemDialog item={item} catalog={catalog} open={isEditing} onOpenChange={setEditing} />
+			<PickDialog
+				item={item}
+				catalog={catalog}
+				open={dialog === 'pick'}
+				onOpenChange={(open) => setDialog(open ? 'pick' : null)}
+			/>
+			<ItemDialog
+				item={item}
+				catalog={catalog}
+				open={dialog === 'edit'}
+				onOpenChange={(open) => setDialog(open ? 'edit' : null)}
+			/>
 		</li>
 	);
 }

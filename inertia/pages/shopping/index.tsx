@@ -1,8 +1,9 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { ShoppingBasketIcon } from 'lucide-react';
 import { AddItemForm } from '~/components/add_item_form';
 import { Basket } from '~/components/basket';
 import { Page } from '~/components/page';
+import { PurchasesStored } from '~/components/purchases_stored';
 import { ShoppingList } from '~/components/shopping_list';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { type Catalog, type CommonProduct } from '~/lib/catalog';
@@ -19,7 +20,8 @@ type PageProps = InertiaProps<{
 
 export default function Shopping({ items, pantry, commonProducts, catalog }: PageProps) {
 	const t = useTranslate();
-	const toBuy = items.filter((item) => !item.isInBasket).length;
+	const { flash } = usePage();
+	const toBuy = items.filter((item) => !item.taken).length;
 
 	return (
 		<>
@@ -37,7 +39,9 @@ export default function Shopping({ items, pantry, commonProducts, catalog }: Pag
 					<AddItemForm items={items} pantry={pantry} commonProducts={commonProducts} />
 				</div>
 
-				{toBuy === 0 && (
+				{flash.purchased && <PurchasesStored count={flash.purchased.count} />}
+
+				{toBuy === 0 && !flash.purchased && (
 					<Empty className="rounded-xl border bg-card">
 						<EmptyHeader>
 							<EmptyMedia variant="icon">
@@ -48,10 +52,14 @@ export default function Shopping({ items, pantry, commonProducts, catalog }: Pag
 					</Empty>
 				)}
 
-				<div data-basket={items.length > toBuy ? '' : undefined} className="pt-1 data-basket:pb-20">
+				<div
+					data-basket={items.length > toBuy ? '' : undefined}
+					data-listed={items.length > 0 ? '' : undefined}
+					className="grid items-start gap-x-6 gap-y-8 pt-1 data-listed:pb-24 lg:data-basket:grid-cols-[minmax(0,1fr)_22rem] lg:data-listed:pb-0"
+				>
 					<ShoppingList items={items} catalog={catalog} />
+					<Basket items={items} catalog={catalog} />
 				</div>
-				<Basket items={items} catalog={catalog} />
 			</Page>
 		</>
 	);

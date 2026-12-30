@@ -26,6 +26,5 @@
 	"password_changed": "Wachtwoord gewijzigd",
 	"password_set": "Wachtwoord ingesteld",
 	"email_change_sent": "Er is een bevestigingslink verstuurd naar {email}, het adres verandert zodra je het bevestigt",
-	"purchases_stored": "{count, plural, one {# product naar de voorraad verplaatst} other {# producten naar de voorraad verplaatst}}",
 	"recipe_listed": "{count, plural, =0 {Alles staat al op de boodschappenlijst} one {# artikel op de boodschappenlijst gezet} other {# artikelen op de boodschappenlijst gezet}}"
 }

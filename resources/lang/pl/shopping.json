@@ -1,19 +1,19 @@
 {
 	"add_item": "Dodaj produkt",
 	"basket": {
-		"title": "Koszyk",
-		"store": "Rozpakuj zakupy"
+		"progress": "{taken} z {total} w koszyku",
+		"store": "Schowaj zakupy"
 	},
 	"in_basket": "W koszyku",
-	"stock_left": "Masz jeszcze {amount}.",
 	"listed": "Na liście",
 	"stocked": "W zapasach",
-	"remove_item": "Usuń z listy: {name}",
 	"store": {
-		"expiry_of": "Data ważności: {name}",
-		"to_date": "Podaj datę",
-		"discard": "Usuń z listy",
-		"count": "{count, plural, one {Rozpakuj # produkt} few {Rozpakuj # produkty} many {Rozpakuj # produktów} other {Rozpakuj # produktu}}"
+		"next": "Dalej",
+		"dates": "Daty świeżych produktów",
+		"confirm": "Schowaj",
+		"confirm_undated": "{count, plural, one {Schowaj, # bez daty} few {Schowaj, # bez daty} many {Schowaj, # bez daty} other {Schowaj, # bez daty}}",
+		"keep": "Trzymaj w zapasach",
+		"expiry_of": "Data ważności: {name}"
 	},
 	"title": "Zakupy",
 	"all_in_basket": "Wszystko jest w koszyku",
@@ -23,5 +23,23 @@
 	"already_listed": "{name}: już jest w zakupach",
 	"removed_from_list": "{name}: usunięto z zakupów",
 	"to_buy_count": "{count} do kupienia",
-	"add_count": "{count, plural, one {Dodaj # produkt} few {Dodaj # produkty} many {Dodaj # produktów} other {Dodaj # produktu}}"
+	"add_count": "{count, plural, one {Dodaj # produkt} few {Dodaj # produkty} many {Dodaj # produktów} other {Dodaj # produktu}}",
+	"wanted": "Ile kupić?",
+	"taken": "Ile masz w koszyku?",
+	"i_wanted": "Potrzeba było: {amount}",
+	"put_in_basket": "Włóż do koszyka",
+	"in_stock": "W zapasach: {amount}",
+	"how_many": "Ile?",
+	"remove": "Usuń z listy",
+	"not_in_pantry": "Jeszcze nie ma w spiżarni",
+	"stock": "Zapas",
+	"bought": "Kupiono: {amount}",
+	"stored": "{count, plural, one {Schowano # produkt} few {Schowano # produkty} many {Schowano # produktów} other {Schowano # produktu}}",
+	"see_pantry": "Zobacz moją spiżarnię",
+	"out_of_stock": "Brak w zapasach",
+	"to_buy": "{amount} do kupienia",
+	"picked": "{amount} w koszyku",
+	"instead_of": "zamiast {amount}",
+	"take": "{name}: mam w koszyku",
+	"put_back": "{name}: wróć na listę"
 }

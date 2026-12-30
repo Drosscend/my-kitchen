@@ -22,7 +22,7 @@ export default class StorePurchasesController {
 		}
 
 		if (result.value.length > 0) {
-			session.flash('success', i18n.t('notices.purchases_stored', { count: result.value.length }));
+			session.flash('purchased', { count: result.value.length });
 			session.flash('event', { name: 'purchases-store', data: { count: result.value.length } });
 		}
 

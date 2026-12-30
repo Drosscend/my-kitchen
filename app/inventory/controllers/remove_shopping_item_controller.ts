@@ -25,13 +25,10 @@ export default class RemoveShoppingItemController {
 			session.flash('unlisted', {
 				ingredientId: removed.ingredientId,
 				name: removed.name,
-				quantity: removed.quantity,
-				unit: removed.unit,
-				container: removed.container,
-				size: removed.size,
+				wanted: removed.wanted,
+				taken: removed.taken,
 				category: removed.category,
 				state: removed.state,
-				isInBasket: removed.isInBasket,
 				createdAt: removed.createdAt.toISOString(),
 			});
 		}

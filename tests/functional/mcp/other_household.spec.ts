@@ -68,7 +68,7 @@ test.group('MCP and another household', (group) => {
 			{ name: 'update_ingredient', arguments: { id, quantity: 0 } },
 			{ name: 'consume_ingredients', arguments: { items: [{ id, quantity: 1 }] } },
 			{ name: 'remove_ingredient', arguments: { id } },
-			{ name: 'update_shopping_item', arguments: { id: bobItem.id, quantity: 5, isInBasket: true } },
+			{ name: 'update_shopping_item', arguments: { id: bobItem.id, taken: { quantity: 5, unit: 'piece' } } },
 			{ name: 'store_purchases', arguments: { purchases: [{ id: bobItem.id, expiresOn: null }] } },
 		];
 

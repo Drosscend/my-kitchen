@@ -43,5 +43,6 @@
 	"wrong_sign_in": "E-mailadres of wachtwoord is onjuist",
 	"authorization_expired": "Het koppelverzoek is verlopen: start het opnieuw vanuit de assistent",
 	"signed_out": "Log in om verder te gaan",
-	"too_many_attempts": "Te veel pogingen, probeer het later opnieuw"
+	"too_many_attempts": "Te veel pogingen, probeer het later opnieuw",
+	"missing_quantity": "Zeg hoeveel je hebt gepakt"
 }

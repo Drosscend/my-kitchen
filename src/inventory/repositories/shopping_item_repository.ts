@@ -1,9 +1,23 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { parseCatalogValues, parseContainer } from '#inventory/domain/catalog';
+import { parseAmount, parseTakenAmount } from '#inventory/domain/amount';
+import { parseCatalogValues } from '#inventory/domain/catalog';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
+
+function amountColumns({ wanted, taken }: ShoppingItem) {
+	return {
+		quantity: wanted?.quantity ?? null,
+		unit: wanted?.unit ?? null,
+		container: wanted?.container ?? null,
+		size: wanted?.size ?? null,
+		taken_quantity: taken?.quantity ?? null,
+		taken_unit: taken?.unit ?? null,
+		taken_container: taken?.container ?? null,
+		taken_size: taken?.size ?? null,
+	};
+}
 
 @inject()
 export class ShoppingItemRepository {
@@ -22,7 +36,10 @@ export class ShoppingItemRepository {
 				'shopping_items.household_id',
 				'shopping_items.ingredient_id',
 				'shopping_items.quantity',
-				'shopping_items.in_basket',
+				'shopping_items.taken_quantity',
+				'shopping_items.taken_unit',
+				'shopping_items.taken_container',
+				'shopping_items.taken_size',
 				'shopping_items.created_at',
 				fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
 				'shopping_items.unit',
@@ -42,11 +59,9 @@ export class ShoppingItemRepository {
 				householdId: HouseholdIdentifier.fromString(record.household_id),
 				ingredientId: record.ingredient_id,
 				name: record.name,
-				quantity: record.quantity,
-				container: parseContainer(record.container),
-				size: record.size,
 				...parseCatalogValues(record),
-				isInBasket: record.in_basket,
+				wanted: parseAmount(record),
+				taken: parseTakenAmount(record),
 				createdAt: record.created_at,
 			}),
 		);
@@ -61,7 +76,10 @@ export class ShoppingItemRepository {
 				'shopping_items.id',
 				'shopping_items.ingredient_id',
 				'shopping_items.quantity',
-				'shopping_items.in_basket',
+				'shopping_items.taken_quantity',
+				'shopping_items.taken_unit',
+				'shopping_items.taken_container',
+				'shopping_items.taken_size',
 				'shopping_items.created_at',
 				fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
 				'shopping_items.unit',
@@ -80,11 +98,9 @@ export class ShoppingItemRepository {
 					householdId,
 					ingredientId: record.ingredient_id,
 					name: record.name,
-					quantity: record.quantity,
-					container: parseContainer(record.container),
-					size: record.size,
 					...parseCatalogValues(record),
-					isInBasket: record.in_basket,
+					wanted: parseAmount(record),
+					taken: parseTakenAmount(record),
 					createdAt: record.created_at,
 				})
 			: null;
@@ -102,13 +118,9 @@ export class ShoppingItemRepository {
 				household_id: item.householdId.toString(),
 				ingredient_id: item.ingredientId,
 				name: item.name,
-				quantity: item.quantity,
-				unit: item.unit,
-				container: item.container,
-				size: item.size,
+				...amountColumns(item),
 				category: item.category,
 				state: item.state,
-				in_basket: item.isInBasket,
 				created_at: item.createdAt,
 			})
 			.onConflict((conflict) => conflict.column('ingredient_id').doNothing())
@@ -134,13 +146,9 @@ export class ShoppingItemRepository {
 			.currentDatabase()
 			.updateTable('shopping_items')
 			.set({
-				quantity: item.quantity,
-				unit: item.unit,
-				container: item.container,
-				size: item.size,
+				...amountColumns(item),
 				category: item.category,
 				state: item.state,
-				in_basket: item.isInBasket,
 			})
 			.where('id', '=', item.id)
 			.where('household_id', '=', item.householdId.toString())

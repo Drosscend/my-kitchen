@@ -9,8 +9,6 @@ export interface PantryProduct {
 	category: IngredientCategory;
 	state: IngredientState;
 	quantity: number;
-	lowStockThreshold: number;
-	lastBatchQuantity: number | null;
 	lastPack: Pack;
 }
 

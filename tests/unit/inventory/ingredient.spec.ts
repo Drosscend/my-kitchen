@@ -4,6 +4,7 @@ import {
 	batchAmount,
 	NO_PACK,
 	stockStep,
+	usualAmount,
 	Ingredient,
 	isLowStock,
 	type IngredientBatchProperties,
@@ -30,7 +31,6 @@ function makeIngredient(batches: IngredientBatchProperties[]) {
 		category: 'dairy',
 		state: 'fresh',
 		lowStockThreshold: 0,
-		lastBatchQuantity: null,
 		lastPack: NO_PACK,
 		batches,
 		createdAt: CREATED_AT,
@@ -69,13 +69,14 @@ test.group('Ingredient', () => {
 		assert.isFalse(empty.ranOutSince(empty));
 	});
 
-	test('remembers the quantity of the last purchase, not of a correction', ({ assert }) => {
+	test('starts from one of what was bought last, not from a correction', ({ assert }) => {
 		const at = new Date();
-		const bought = valueOf(makeIngredient([]).withBatch({ unit: 'piece', quantity: 6 }, at));
+		const jars = { quantity: 840, unit: 'g', container: 'jar', size: 420 } as const;
+		const bought = valueOf(makeIngredient([]).withBatch(jars, at));
+		const emptied = bought.adjustedBy(-840, at);
 
-		assert.equal(bought.lastBatchQuantity, 6);
-		assert.equal(bought.adjustedBy(1, at).lastBatchQuantity, 6);
-		assert.isNull(makeIngredient([]).adjustedBy(1, at).lastBatchQuantity);
+		assert.deepEqual(usualAmount(emptied.unit, emptied.lastPack), { ...jars, quantity: 420 });
+		assert.deepEqual(makeIngredient([]).adjustedBy(1, at).lastPack, NO_PACK);
 	});
 
 	test('consumes the batches that expire first, undated ones last', ({ assert }) => {
@@ -163,7 +164,7 @@ test.group('Ingredient', () => {
 		const mixed = valueOf(two.withBatch({ ...jar, quantity: 1000, size: 1000 }, at));
 
 		assert.lengthOf(two.batches, 1);
-		assert.deepEqual([mixed.quantity, mixed.batches.length, mixed.lastBatchQuantity], [1840, 2, 1000]);
+		assert.deepEqual([mixed.quantity, mixed.batches.length, mixed.lastPack.size], [1840, 2, 1000]);
 	});
 
 	test('steps by a whole pack when they are all alike', ({ assert }) => {

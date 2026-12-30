@@ -43,5 +43,6 @@
 	"wrong_sign_in": "Indirizzo email o password errati",
 	"authorization_expired": "La richiesta di collegamento è scaduta: riavviala dall’assistente",
 	"signed_out": "Accedi per continuare",
-	"too_many_attempts": "Troppi tentativi, riprova più tardi"
+	"too_many_attempts": "Troppi tentativi, riprova più tardi",
+	"missing_quantity": "Di’ quanto ne hai preso"
 }

@@ -46,3 +46,31 @@ export function readableUnit(quantity: number, unit: string, locale: string) {
 
 	return unit === 'mL' && isRound && CENTILITRE_LOCALES.has(locale) ? { unit: 'cL', scale: 10 } : { unit, scale: 1 };
 }
+
+/**
+ * What several amounts make together. A weight or a volume wins over a count as soon as every amount has one: a packet
+ * of 1 kg is a piece beside three packets of unknown size, and a kilogram beside 500 g. Null when nothing links them,
+ * as three onions and 500 g.
+ */
+export function totalAmount<TAmount extends PackedQuantity>(
+	amounts: TAmount[],
+): { quantity: number; unit: TAmount['unit'] | 'piece'; container: TAmount['container'] } | null {
+	const [first] = amounts;
+	const measured = amounts.every(({ unit }) => unit === first?.unit);
+	const counted = amounts.every(({ unit, size }) => unit === 'piece' || size !== null);
+
+	if (!first || !(measured || counted)) {
+		return null;
+	}
+
+	const unit = measured ? first.unit : 'piece';
+	const container = amounts.every((amount) => amount.container === first.container) ? first.container : null;
+
+	return {
+		unit,
+		quantity: roundQuantity(
+			amounts.reduce((total, amount) => total + (measured ? amount.quantity : amount.quantity / (amount.size ?? 1)), 0),
+		),
+		container: unit === 'piece' ? container : null,
+	};
+}

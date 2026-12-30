@@ -334,7 +334,7 @@ test.group('MCP', (group) => {
 		const [flour, leeks, sponges] = structured<{ added: { id: string }[] }>(added).added;
 		await rpc(client, token, 'tools/call', {
 			name: 'update_shopping_item',
-			arguments: { id: leeks.id, quantity: 4, isInBasket: true },
+			arguments: { id: leeks.id, taken: { quantity: 4, unit: 'piece' } },
 		});
 
 		const listed = await rpc(client, token, 'tools/call', {
@@ -342,9 +342,9 @@ test.group('MCP', (group) => {
 			arguments: {},
 		});
 
-		const undated = await rpc(client, token, 'tools/call', {
+		const unknown = await rpc(client, token, 'tools/call', {
 			name: 'store_purchases',
-			arguments: { purchases: [{ id: leeks.id }] },
+			arguments: { purchases: [{ id: leeks.id }, { id: sponges.id }] },
 		});
 
 		const stored = await rpc(client, token, 'tools/call', {
@@ -363,13 +363,16 @@ test.group('MCP', (group) => {
 		});
 
 		assert.containsSubset(structured(added), {
-			added: [{ name: 'Farine', quantity: 1000, unit: 'g' }, { name: 'Poireaux' }],
+			added: [
+				{ name: 'Farine', wanted: { quantity: 1000, unit: 'g' }, taken: null },
+				{ name: 'Poireaux', wanted: null },
+			],
 			alreadyListed: [],
 		});
 		assert.containsSubset(structured(listed), {
-			items: [{ name: 'Poireaux', quantity: 4, aisle: 'Fruits et légumes', isInBasket: true }],
+			items: [{ name: 'Poireaux', wanted: null, taken: { quantity: 4 }, aisle: 'Fruits et légumes' }],
 		});
-		assert.equal(errorText(undated), 'Un produit frais demande une date de péremption, ou « Sans date » (Poireaux)');
+		assert.equal(errorText(unknown), 'Dis combien tu en as pris (Éponges)');
 		assert.containsSubset(structured(stored), {
 			ingredients: [
 				{ name: 'Farine', quantity: 1500 },

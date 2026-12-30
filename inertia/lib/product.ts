@@ -24,12 +24,7 @@ function toProduct(ingredient: Ingredient, recognize: (name: string) => CommonPr
 		name: ingredient.name,
 		category: ingredient.category,
 		state: ingredient.state,
-		amount: ingredient.lastAmount ?? {
-			quantity: ingredient.unit === 'piece' ? 1 : 500,
-			unit: ingredient.unit,
-			container: ingredient.container,
-			size: null,
-		},
+		amount: ingredient.usualAmount,
 		expiryKind: recognize(ingredient.name)?.expiryKind ?? null,
 		ingredient,
 	};

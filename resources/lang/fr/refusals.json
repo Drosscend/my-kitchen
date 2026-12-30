@@ -43,5 +43,6 @@
 	"wrong_sign_in": "Identifiants incorrects",
 	"authorization_expired": "La demande de connexion a expiré : relance-la depuis l’assistant",
 	"signed_out": "Connecte-toi pour continuer",
-	"too_many_attempts": "Trop de tentatives, réessaie plus tard"
+	"too_many_attempts": "Trop de tentatives, réessaie plus tard",
+	"missing_quantity": "Dis combien tu en as pris"
 }

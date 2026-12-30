@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { parseCatalogValues } from '#inventory/domain/catalog';
+import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
 import { parseExpiry } from '#inventory/domain/expiry';
 import { Ingredient, parsePack } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
@@ -26,7 +26,6 @@ export class IngredientRepository {
 				category: ingredient.category,
 				state: ingredient.state,
 				low_stock_threshold: ingredient.lowStockThreshold,
-				last_batch_quantity: ingredient.lastBatchQuantity,
 				last_batch_container: ingredient.lastPack.container,
 				last_batch_size: ingredient.lastPack.size,
 				last_batch_size_unit: ingredient.lastPack.sizeUnit,
@@ -62,9 +61,9 @@ export class IngredientRepository {
 			id: IngredientIdentifier.fromString(record.id),
 			householdId: HouseholdIdentifier.fromString(record.household_id),
 			name: record.name,
+			unit: parseUnit(record.unit),
 			...parseCatalogValues(record),
 			lowStockThreshold: record.low_stock_threshold,
-			lastBatchQuantity: record.last_batch_quantity,
 			lastPack: parsePack({
 				container: record.last_batch_container,
 				size: record.last_batch_size,
@@ -96,7 +95,6 @@ export class IngredientRepository {
 				category: ingredient.category,
 				state: ingredient.state,
 				low_stock_threshold: ingredient.lowStockThreshold,
-				last_batch_quantity: ingredient.lastBatchQuantity,
 				last_batch_container: ingredient.lastPack.container,
 				last_batch_size: ingredient.lastPack.size,
 				last_batch_size_unit: ingredient.lastPack.sizeUnit,

@@ -11,7 +11,7 @@ export default class UpdateShoppingItemController {
 
 	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
 		const result = await this.updateShoppingItem.execute(auth.getUserOrFail(), {
-			...request.only(['quantity', 'unit', 'container', 'size', 'category', 'state', 'isInBasket']),
+			...request.only(['wanted', 'taken', 'category', 'state']),
 			householdId: householdId.toString(),
 			id: params.id,
 		});

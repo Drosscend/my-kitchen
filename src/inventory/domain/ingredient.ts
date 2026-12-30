@@ -1,6 +1,6 @@
 import { createId } from '@paralleldrive/cuid2';
 import { Entity } from '#core/domain/entity';
-import { roundQuantity } from '#core/quantity';
+import { roundQuantity, totalAmount } from '#core/quantity';
 import { err, ok, type Result } from '#core/result';
 import {
 	amountOf,
@@ -55,7 +55,6 @@ interface IngredientProperties {
 	category: IngredientCategory;
 	state: IngredientState;
 	lowStockThreshold: number;
-	lastBatchQuantity: number | null;
 	lastPack: Pack;
 	batches: IngredientBatchProperties[];
 	createdAt: Date;
@@ -205,6 +204,13 @@ export function stockStep(quantity: number, unit: IngredientUnit, batches: Pack[
 	return quantity >= 50 ? 10 : 1;
 }
 
+/**
+ * One of what was bought last: where a choice starts, never what to buy.
+ */
+export function usualAmount(unit: IngredientUnit, lastPack: Pack): Amount {
+	return batchAmount({ ...lastPack, quantity: unit === 'piece' ? 1 : (lastPack.size ?? 500) }, unit);
+}
+
 export class Ingredient extends Entity<IngredientProperties> {
 	get id() {
 		return this.getIdentifier().toString();
@@ -236,10 +242,6 @@ export class Ingredient extends Entity<IngredientProperties> {
 
 	get lowStockThreshold() {
 		return this.props.lowStockThreshold;
-	}
-
-	get lastBatchQuantity() {
-		return this.props.lastBatchQuantity;
 	}
 
 	get lastPack() {
@@ -278,7 +280,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 	 * between the batches, so each keeps its date.
 	 */
 	with({ quantity, ...changes }: IngredientChanges, at: Date) {
-		const { unit, lowStockThreshold, lastBatchQuantity, lastPack, batches } = this.props;
+		const { unit, lowStockThreshold, lastPack, batches } = this.props;
 		const newUnit = changes.unit ?? unit;
 		const isComparable = batches.every((batch) => expressed(batch.quantity, unit, newUnit, batch) !== null);
 		const share = !isComparable && quantity && this.quantity > 0 ? quantity / this.quantity : 1;
@@ -296,14 +298,12 @@ export class Ingredient extends Entity<IngredientProperties> {
 		});
 
 		const reference = this.#sizedPack(batches);
-		const last = lastBatchQuantity === null ? null : expressed(lastBatchQuantity, unit, newUnit, lastPack);
 
 		const changed = this.#withBatches(recounted, at, {
 			lowStockThreshold: roundQuantity(
 				expressed(lowStockThreshold, unit, newUnit, reference) ?? lowStockThreshold * share,
 			),
-			lastBatchQuantity: last === null ? null : roundQuantity(last),
-			lastPack: last === null ? NO_PACK : lastPack,
+			lastPack: lastPack.size === null ? NO_PACK : lastPack,
 			...changes,
 		});
 
@@ -362,7 +362,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 						})
 					: batches,
 				at,
-				{ lastBatchQuantity: stored.quantity, lastPack: packOf(amount.value) },
+				{ lastPack: packOf(amount.value) },
 			),
 		);
 	}
@@ -418,16 +418,16 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	/**
-	 * A weight or a volume wins over a count as soon as every batch has one. An empty shelf follows what arrives.
+	 * An empty shelf follows what arrives.
 	 */
 	#countedTogether(counted: CountedBatch[], at: Date): Result<Ingredient, IncompatibleUnitError> {
-		const newUnit = (['g', 'mL', 'piece'] as const).find((unit) =>
-			counted.every((batch) => expressed(batch.quantity, batch.unit, unit, batch) !== null),
-		);
+		const total = totalAmount(counted.map((batch) => batchAmount(batch, batch.unit)));
 
-		if (!newUnit) {
+		if (!total) {
 			return err({ type: 'incompatible_unit' });
 		}
+
+		const newUnit = total.unit;
 
 		const batches = counted.map(({ unit, ...batch }) => ({
 			...batch,
@@ -438,15 +438,14 @@ export class Ingredient extends Entity<IngredientProperties> {
 			return ok(this.#withBatches(batches, at));
 		}
 
-		const { lowStockThreshold, lastBatchQuantity, lastPack } = this.props;
+		const { lowStockThreshold, lastPack } = this.props;
 		const threshold = expressed(lowStockThreshold, this.unit, newUnit, this.#sizedPack(batches));
-		const last = lastBatchQuantity === null ? null : expressed(lastBatchQuantity, this.unit, newUnit, lastPack);
 
 		return ok(
 			this.#withBatches(batches, at, {
 				unit: newUnit,
 				lowStockThreshold: roundQuantity(threshold ?? 0),
-				lastBatchQuantity: last === null ? null : roundQuantity(last),
+				lastPack: lastPack.size === null ? NO_PACK : lastPack,
 			}),
 		);
 	}

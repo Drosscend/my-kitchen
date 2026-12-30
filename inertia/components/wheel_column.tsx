@@ -25,17 +25,29 @@ export function WheelColumn<TValue extends string | number | null>({
 	const name = useId();
 	const [values] = useState(initialValues);
 	const column = useRef<HTMLFieldSetElement>(null);
+	const isPlaced = useRef(false);
 	const chosen = values.indexOf(value);
 
 	function rowHeight(list: HTMLElement) {
 		return list.scrollHeight / (values.length + 2);
 	}
 
-	function attach(list: HTMLFieldSetElement | null) {
-		if (list && column.current !== list) {
-			column.current = list;
-			list.scrollTop = chosen * rowHeight(list);
-		}
+	/**
+	 * A dialog that opens lays its content out after it is mounted: until then, the column cannot turn.
+	 */
+	function attach(list: HTMLFieldSetElement) {
+		column.current = list;
+
+		const layouts = new ResizeObserver(() => {
+			if (!isPlaced.current && list.clientHeight > 0) {
+				list.scrollTop = chosen * rowHeight(list);
+				isPlaced.current = true;
+			}
+		});
+
+		layouts.observe(list);
+
+		return () => layouts.disconnect();
 	}
 
 	function rollTo(index: number) {
@@ -46,7 +58,7 @@ export function WheelColumn<TValue extends string | number | null>({
 	function settle(list: HTMLElement) {
 		const index = Math.round(list.scrollTop / rowHeight(list));
 
-		if (index !== chosen && index < values.length) {
+		if (isPlaced.current && index !== chosen && index < values.length) {
 			onChange(values[index]);
 		}
 	}

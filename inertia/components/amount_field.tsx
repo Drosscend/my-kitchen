@@ -70,7 +70,7 @@ export function AmountField({ choice, catalog, measure, error, onChange }: Amoun
 				))}
 			</Columns>
 			{isTouch && !isTyping ? (
-				<div data-drawer-no-drag className="relative rounded-xl bg-muted">
+				<div data-drawer-no-drag className="relative rounded-xl bg-muted in-data-picking:bg-note-ok">
 					<div
 						aria-hidden
 						className="absolute inset-x-0 top-11 h-11 rounded-[10px] bg-card shadow-[0_0_0_1.5px_var(--color-input)]"

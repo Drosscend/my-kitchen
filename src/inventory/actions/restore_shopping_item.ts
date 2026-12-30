@@ -29,13 +29,24 @@ export class RestoreShoppingItem {
 		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
 		ingredientId: vine.string().nullable(),
 		name: vine.string().trim().minLength(1).maxLength(100),
-		quantity: vine.number().positive(),
-		unit: vine.enum(INGREDIENT_UNIT_VALUES),
-		container: vine.enum(CONTAINER_VALUES).nullable(),
-		size: vine.number().positive().nullable(),
+		wanted: vine
+			.object({
+				quantity: vine.number().positive(),
+				unit: vine.enum(INGREDIENT_UNIT_VALUES),
+				container: vine.enum(CONTAINER_VALUES).nullable(),
+				size: vine.number().positive().nullable(),
+			})
+			.nullable(),
+		taken: vine
+			.object({
+				quantity: vine.number().positive(),
+				unit: vine.enum(INGREDIENT_UNIT_VALUES),
+				container: vine.enum(CONTAINER_VALUES).nullable(),
+				size: vine.number().positive().nullable(),
+			})
+			.nullable(),
 		category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 		state: vine.enum(INGREDIENT_STATE_VALUES),
-		isInBasket: vine.boolean(),
 		createdAt: vine.date({ formats: ['iso8601'] }),
 	});
 

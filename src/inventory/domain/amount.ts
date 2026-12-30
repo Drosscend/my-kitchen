@@ -1,6 +1,6 @@
 import { roundQuantity } from '#core/quantity';
 import { err, ok, type Result } from '#core/result';
-import type { Container, IngredientUnit } from '#inventory/domain/catalog';
+import { parseContainer, parseUnit, type Container, type IngredientUnit } from '#inventory/domain/catalog';
 
 /**
  * Two jars of 420 g are 840 g, in a jar, of size 420. Without a size, three packets are 3 pieces in a packet.
@@ -61,4 +61,33 @@ export function addAmounts(first?: Amount, second?: Amount): Amount | undefined 
 		container: isSamePack ? first.container : null,
 		size: isSamePack ? first.size : null,
 	};
+}
+
+interface AmountRecord {
+	quantity: number | null;
+	unit: string | null;
+	container: string | null;
+	size: number | null;
+}
+
+export function parseAmount({ quantity, unit, container, size }: AmountRecord): Amount | null {
+	return quantity === null || unit === null
+		? null
+		: { quantity, unit: parseUnit(unit), container: parseContainer(container), size };
+}
+
+interface TakenRecord {
+	taken_quantity: number | null;
+	taken_unit: string | null;
+	taken_container: string | null;
+	taken_size: number | null;
+}
+
+export function parseTakenAmount(record: TakenRecord) {
+	return parseAmount({
+		quantity: record.taken_quantity,
+		unit: record.taken_unit,
+		container: record.taken_container,
+		size: record.taken_size,
+	});
 }

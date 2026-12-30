@@ -1,19 +1,19 @@
 {
 	"add_item": "Add an item",
 	"basket": {
-		"title": "Basket",
-		"store": "Put the shopping away"
+		"progress": "{taken} of {total} taken",
+		"store": "Put my shopping away"
 	},
 	"in_basket": "In the basket",
-	"stock_left": "You have {amount} left.",
 	"listed": "On the list",
 	"stocked": "In stock",
-	"remove_item": "Remove {name} from the list",
 	"store": {
-		"expiry_of": "Expiry: {name}",
-		"to_date": "Needs a date",
-		"discard": "Remove from the list",
-		"count": "{count, plural, one {Put # product away} other {Put # products away}}"
+		"next": "Continue",
+		"dates": "Dates of the fresh products",
+		"confirm": "Put away",
+		"confirm_undated": "{count, plural, one {Put away, # without a date} other {Put away, # without a date}}",
+		"keep": "Keep in stock",
+		"expiry_of": "Expiry: {name}"
 	},
 	"title": "Shopping",
 	"all_in_basket": "Everything is in the basket",
@@ -23,5 +23,23 @@
 	"already_listed": "{name}: already on the shopping list",
 	"removed_from_list": "{name}: removed from the shopping list",
 	"to_buy_count": "{count} to buy",
-	"add_count": "{count, plural, one {Add # item} other {Add # items}}"
+	"add_count": "{count, plural, one {Add # item} other {Add # items}}",
+	"wanted": "How much to buy?",
+	"taken": "How much did you take?",
+	"i_wanted": "You wanted {amount}",
+	"put_in_basket": "Put in the basket",
+	"in_stock": "{amount} in stock",
+	"how_many": "How much?",
+	"remove": "Remove from the list",
+	"not_in_pantry": "Not in the pantry yet",
+	"stock": "Stock",
+	"bought": "Bought: {amount}",
+	"stored": "{count, plural, one {# product put away} other {# products put away}}",
+	"see_pantry": "See my pantry",
+	"out_of_stock": "None in stock",
+	"to_buy": "{amount} to buy",
+	"picked": "{amount} taken",
+	"instead_of": "instead of {amount}",
+	"take": "{name}: I took some",
+	"put_back": "{name}: put back on the list"
 }

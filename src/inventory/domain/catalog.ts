@@ -152,7 +152,6 @@ export function isExpiryKind(value: string): value is ExpiryKind {
 
 interface CatalogRecord {
 	id: string;
-	unit: string;
 	category: string;
 	state: string;
 }
@@ -161,13 +160,13 @@ interface CatalogRecord {
  * A stored value outside the catalog is corrupt data, not an input error.
  */
 export function parseCatalogValues(record: CatalogRecord) {
-	const { unit, category, state } = record;
+	const { category, state } = record;
 
-	if (!isIngredientUnit(unit) || !isIngredientCategory(category) || !isIngredientState(state)) {
+	if (!isIngredientCategory(category) || !isIngredientState(state)) {
 		throw new Error(`Invalid catalog value persisted for ingredient ${record.id}`);
 	}
 
-	return { unit, category, state };
+	return { category, state };
 }
 
 export function parseUnit(unit: string) {

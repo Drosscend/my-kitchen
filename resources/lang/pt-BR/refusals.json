@@ -43,5 +43,6 @@
 	"wrong_sign_in": "E-mail ou senha incorretos",
 	"authorization_expired": "O pedido de conexão expirou: inicie de novo a partir do assistente",
 	"signed_out": "Entre na sua conta para continuar",
-	"too_many_attempts": "Muitas tentativas, tente de novo mais tarde"
+	"too_many_attempts": "Muitas tentativas, tente de novo mais tarde",
+	"missing_quantity": "Diga quanto você pegou"
 }

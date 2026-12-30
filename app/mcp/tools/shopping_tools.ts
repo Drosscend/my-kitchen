@@ -25,6 +25,13 @@ import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
 import type { ShoppingItem } from '#inventory/domain/shopping_item';
 import type { ShoppingItemView } from '#inventory/queries/shopping_list_query';
 
+const amountOutput = vine.object({
+	quantity: vine.number(),
+	unit: vine.enum(INGREDIENT_UNIT_VALUES),
+	container: vine.enum(CONTAINER_VALUES).nullable().meta(containerHint),
+	size: vine.number().nullable().meta(sizeHint),
+});
+
 const itemOutput = vine.object({
 	id: vine.string(),
 	ingredientId: vine
@@ -32,13 +39,13 @@ const itemOutput = vine.object({
 		.nullable()
 		.meta({ description: 'The ingredient of the pantry to buy again, null if it is not in there yet' }),
 	name: vine.string(),
-	quantity: vine.number(),
-	unit: vine.enum(INGREDIENT_UNIT_VALUES),
-	container: vine.enum(CONTAINER_VALUES).nullable().meta(containerHint),
-	size: vine.number().nullable().meta(sizeHint),
+	wanted: amountOutput.clone().nullable().meta({ description: 'How much to buy, null until somebody says it' }),
+	taken: amountOutput
+		.clone()
+		.nullable()
+		.meta({ description: 'What went in the basket in the shop, not stored yet; null while it is still to buy' }),
 	category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 	state: vine.enum(INGREDIENT_STATE_VALUES).meta(stateHint),
-	isInBasket: vine.boolean({ strict: true }).meta({ description: 'Already picked in the shop, not stored yet' }),
 });
 
 function toItemOutput(item: ShoppingItem | ShoppingItemView) {
@@ -46,13 +53,10 @@ function toItemOutput(item: ShoppingItem | ShoppingItemView) {
 		id: item.id,
 		ingredientId: item.ingredientId,
 		name: item.name,
-		quantity: item.quantity,
-		unit: item.unit,
-		container: item.container,
-		size: item.size,
+		wanted: item.wanted,
+		taken: item.taken,
 		category: item.category,
 		state: item.state,
-		isInBasket: item.isInBasket,
 	};
 }
 
@@ -101,7 +105,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		'add_shopping_items',
 		{
 			title: toolbox.i18n.t('tools.add_shopping_items'),
-			description: `Adds items to the shopping list. A name the pantry knows takes its category; without amount, or if its unit is not the one of the pantry, it takes the usual quantity, the one bought last when it is known. An item already on the list is not added twice: it keeps its quantity and leaves the basket if it was in it. For a recipe, first compare with list_ingredients and add only what is missing. Categories: ${toolbox.categoryHelp}.`,
+			description: `Adds items to the shopping list. A name the pantry knows takes its category. Without amount, the item says no quantity: give one only when the user does. An item already on the list is not added twice: it keeps its quantity, if it has one, and leaves the basket if it was in it. For a recipe, first compare with list_ingredients and add only what is missing. Categories: ${toolbox.categoryHelp}.`,
 			inputSchema: operationInput(AddShoppingItems.validator, {
 				'items': { minItems: 1 },
 				'items.amount': { description: 'Quantity to buy, not the one of the recipe when that is smaller' },
@@ -133,20 +137,18 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.update_shopping_item'),
 			description:
-				'Changes the quantity, unit, container, size, category or state of an item, or puts it in the basket and takes it out. The category and state of an item tied to an ingredient (ingredientId) come from the pantry and do not change here.',
-			inputSchema: operationInput(
-				vine.create({
-					...UpdateShoppingItem.validator.schema.getProperties(),
-					isInBasket: vine.boolean({ strict: true }).optional(),
-				}),
-				{
-					quantity: { exclusiveMinimum: 0 },
-					unit: unitHint,
-					container: containerHint,
-					size: sizeHint,
-					state: stateHint,
-				},
-			),
+				'Changes how much of an item is wanted, or its category or state. taken puts it in the basket with what was picked in the shop, and null takes it out. The category and state of an item tied to an ingredient (ingredientId) come from the pantry and do not change here.',
+			inputSchema: operationInput(UpdateShoppingItem.validator, {
+				'wanted.quantity': { exclusiveMinimum: 0 },
+				'wanted.unit': unitHint,
+				'wanted.container': containerHint,
+				'wanted.size': sizeHint,
+				'taken.quantity': { exclusiveMinimum: 0 },
+				'taken.unit': unitHint,
+				'taken.container': containerHint,
+				'taken.size': sizeHint,
+				'state': stateHint,
+			}),
 			outputSchema: toolSchema(vine.create({ item: itemOutput })),
 			annotations: {
 				readOnlyHint: false,
@@ -192,14 +194,15 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.store_purchases'),
 			description:
-				'Stores the items bought in the pantry and takes them off the list, at once. quantity, unit, container and size replace those of the list if the purchase differs. A fresh product requires expiresOn: ask for the date, or pass null if it has none.',
+				'Stores the items bought in the pantry and takes them off the list, at once. amount is what was bought: without it, the item counts what is in the basket, or else what was wanted, and is refused if neither is known. A fresh product without expiresOn is stored without a date: ask for the dates the user can read.',
 			inputSchema: operationInput(vine.create(StorePurchases.validator.schema.omit(['discarded'])), {
 				'purchases': { minItems: 1 },
 				'purchases.id': { description: 'The id of the item in the shopping list' },
-				'purchases.quantity': { exclusiveMinimum: 0 },
-				'purchases.unit': unitHint,
-				'purchases.container': containerHint,
-				'purchases.size': sizeHint,
+				'purchases.amount': { description: 'What was bought, when the list does not say it' },
+				'purchases.amount.quantity': { exclusiveMinimum: 0 },
+				'purchases.amount.unit': unitHint,
+				'purchases.amount.container': containerHint,
+				'purchases.amount.size': sizeHint,
 				'purchases.expiresOn': expiresOnHint,
 				'purchases.expiryKind': expiryKindHint,
 			}),

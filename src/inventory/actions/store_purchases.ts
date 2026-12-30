@@ -6,42 +6,38 @@ import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
+import { amountOf, type Amount, type InvalidPackError } from '#inventory/domain/amount';
 import {
 	CONTAINER_VALUES,
 	EXPIRY_KIND_VALUES,
 	INGREDIENT_CATEGORY_VALUES,
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
-import {
-	validateNewExpiryDate,
-	type InvalidExpiryDateError,
-	type MissingExpiryDateError,
-} from '#inventory/domain/expiry';
+import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
-import type { InvalidPackError } from '#inventory/domain/amount';
 import type { ExpiryKind } from '#inventory/domain/catalog';
 import type { Ingredient } from '#inventory/domain/ingredient';
-import type { ShoppingItem, ShoppingItemNotFoundError } from '#inventory/domain/shopping_item';
+import type { MissingQuantityError, ShoppingItem, ShoppingItemNotFoundError } from '#inventory/domain/shopping_item';
 import type { InferInput } from '@vinejs/vine/types';
 
 type StorePurchasesResult = Result<
 	Ingredient[],
-	| HouseholdNotFoundError
-	| ShoppingItemNotFoundError
-	| InvalidPackError
-	| MissingExpiryDateError
-	| InvalidExpiryDateError
+	HouseholdNotFoundError | ShoppingItemNotFoundError | InvalidPackError | MissingQuantityError | InvalidExpiryDateError
 >;
 
 interface Purchase {
 	item: ShoppingItem;
+	amount: Amount;
 	expiresOn: string | null;
 	expiryKind?: ExpiryKind;
 }
 
+/**
+ * A shop is put away in one go: a fresh product without a date is stored without one.
+ */
 @inject()
 export class StorePurchases {
 	static readonly validator = vine.create({
@@ -50,10 +46,14 @@ export class StorePurchases {
 			.array(
 				vine.object({
 					id: vine.string(),
-					quantity: vine.number().positive().optional(),
-					unit: vine.enum(INGREDIENT_UNIT_VALUES).optional(),
-					container: vine.enum(CONTAINER_VALUES).nullable().optional(),
-					size: vine.number().positive().nullable().optional(),
+					amount: vine
+						.object({
+							quantity: vine.number().positive(),
+							unit: vine.enum(INGREDIENT_UNIT_VALUES),
+							container: vine.enum(CONTAINER_VALUES).nullable().optional(),
+							size: vine.number().positive().nullable().optional(),
+						})
+						.optional(),
 					category: vine.enum(INGREDIENT_CATEGORY_VALUES).optional(),
 					expiresOn: vine
 						.string()
@@ -90,24 +90,30 @@ export class StorePurchases {
 			const listed = await this.shoppingItems.listForHousehold(householdId);
 			const bought: Purchase[] = [];
 
-			for (const { id, expiresOn, expiryKind, ...changes } of purchases) {
-				const item = listed.find((candidate) => candidate.id === id)?.with(changes);
+			for (const { id, amount, category, expiresOn = null, expiryKind } of purchases) {
+				const item = listed.find((candidate) => candidate.id === id)?.with({ category });
 
 				if (!item) {
 					return err({ type: 'shopping_item_not_found' });
 				}
 
-				if (!item.ok) {
-					return item;
+				const said = amount ? amountOf(amount) : ok(item.taken ?? item.wanted);
+
+				if (!said.ok) {
+					return said;
 				}
 
-				const date = validateNewExpiryDate(item.value, expiresOn);
+				if (!said.value) {
+					return err({ type: 'missing_quantity', name: item.name });
+				}
+
+				const date = expiresOn ? validateExpiryDate(expiresOn) : ok(null);
 
 				if (!date.ok) {
 					return date;
 				}
 
-				bought.push({ item: item.value, expiresOn: date.value, expiryKind });
+				bought.push({ item, amount: said.value, expiresOn: date.value, expiryKind });
 			}
 
 			const stored: Ingredient[] = [];
@@ -126,8 +132,8 @@ export class StorePurchases {
 	/**
 	 * A purchase that cannot be counted with its ingredient, three onions beside 500 g, becomes another ingredient.
 	 */
-	async #store(actor: User, { item, expiresOn, expiryKind }: Purchase) {
-		const batch = { householdId: item.householdId.toString(), ...item.amount, expiresOn, expiryKind };
+	async #store(actor: User, { item, amount, expiresOn, expiryKind }: Purchase) {
+		const batch = { householdId: item.householdId.toString(), ...amount, expiresOn, expiryKind };
 
 		const restocked = item.ingredientId
 			? await this.addIngredientBatch.execute(actor, { ...batch, id: item.ingredientId })

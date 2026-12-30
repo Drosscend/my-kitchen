@@ -14,7 +14,7 @@ function ingredient(name: string, state: Ingredient['state'] = 'fresh'): Ingredi
 		lowStockThreshold: 0,
 		container: null,
 		step: 100,
-		lastAmount: { quantity: 250, unit: 'g', container: null, size: null },
+		usualAmount: { quantity: 250, unit: 'g', container: null, size: null },
 		updatedAt: '2026-12-12T08:00:00.000Z',
 		isLowStock: false,
 		isPerishable: true,

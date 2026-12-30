@@ -10,6 +10,7 @@ import {
 	INGREDIENT_STATE_VALUES,
 	isPerishable,
 	parseCatalogValues,
+	parseUnit,
 	type Container,
 	type ExpiryKind,
 	type IngredientCategory,
@@ -26,7 +27,14 @@ import {
 	warningDaysFor,
 	type ExpiryStatus,
 } from '#inventory/domain/expiry';
-import { batchAmount, isLowStock, parsePack, stockContainer, stockStep } from '#inventory/domain/ingredient';
+import {
+	batchAmount,
+	isLowStock,
+	parsePack,
+	stockContainer,
+	stockStep,
+	usualAmount,
+} from '#inventory/domain/ingredient';
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
@@ -58,7 +66,7 @@ export interface IngredientView {
 	state: IngredientState;
 	lowStockThreshold: number;
 	isLowStock: boolean;
-	lastAmount: Amount | null;
+	usualAmount: Amount;
 	isPerishable: boolean;
 	batches: BatchView[];
 	expiryStatus: ExpiryStatus;
@@ -131,7 +139,6 @@ export class InventoryQuery {
 				'category',
 				'state',
 				'low_stock_threshold',
-				'last_batch_quantity',
 				'last_batch_container',
 				'last_batch_size',
 				'last_batch_size_unit',
@@ -179,7 +186,8 @@ export class InventoryQuery {
 
 		return records
 			.map((record): IngredientView => {
-				const { unit, category, state } = parseCatalogValues(record);
+				const unit = parseUnit(record.unit);
+				const { category, state } = parseCatalogValues(record);
 
 				const stock = (batchesByIngredient.get(record.id) ?? []).map((batch) => ({ ...batch, ...parsePack(batch) }));
 
@@ -221,10 +229,7 @@ export class InventoryQuery {
 					state,
 					lowStockThreshold: record.low_stock_threshold,
 					isLowStock: isLowStock(quantity, record.low_stock_threshold),
-					lastAmount:
-						record.last_batch_quantity === null
-							? null
-							: batchAmount({ ...lastPack, quantity: record.last_batch_quantity }, unit),
+					usualAmount: usualAmount(unit, lastPack),
 					isPerishable: isPerishable(state, category),
 					batches,
 					expiryStatus: urgent?.expiryStatus ?? 'none',

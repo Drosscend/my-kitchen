@@ -24,13 +24,9 @@ export function ShoppingList({ items, catalog }: ShoppingListProps) {
 	const aisles = Map.groupBy(items, (item) => item.aisle);
 
 	return (
-		<div className="grid items-start gap-x-6 gap-y-8 md:grid-cols-2 xl:grid-cols-3">
+		<div className="grid items-start gap-x-6 gap-y-8 md:grid-cols-2 lg:in-data-basket:grid-cols-1 xl:grid-cols-3 xl:in-data-basket:grid-cols-2">
 			{[...aisles].map(([aisle, aisleItems]) => (
-				<div
-					key={aisle}
-					data-folded={aisleItems.every((item) => item.isInBasket) ? '' : undefined}
-					className="foldable"
-				>
+				<div key={aisle} data-folded={aisleItems.every((item) => item.taken) ? '' : undefined} className="foldable">
 					<div className="min-h-0 overflow-clip [overflow-clip-margin:1.5rem]">
 						<section
 							data-swatch={AISLE_SWATCHES[aisle]}
@@ -45,7 +41,6 @@ export function ShoppingList({ items, catalog }: ShoppingListProps) {
 											key={item.id}
 											item={item}
 											catalog={catalog}
-											isShown={!item.isInBasket}
 											isJustAdded={flash.listed?.id === item.id}
 										/>
 									))}

@@ -101,7 +101,6 @@ export interface Ingredients {
   household_id: string;
   id: string;
   last_batch_container: string | null;
-  last_batch_quantity: number | null;
   last_batch_size: number | null;
   last_batch_size_unit: string | null;
   low_stock_threshold: Generated<number>;
@@ -229,13 +228,16 @@ export interface ShoppingItems {
   created_at: Generated<Timestamp>;
   household_id: string;
   id: string;
-  in_basket: Generated<boolean>;
   ingredient_id: string | null;
   name: string;
-  quantity: number;
+  quantity: number | null;
   size: number | null;
   state: string;
-  unit: string;
+  taken_container: string | null;
+  taken_quantity: number | null;
+  taken_size: number | null;
+  taken_unit: string | null;
+  unit: string | null;
 }
 
 export interface Users {

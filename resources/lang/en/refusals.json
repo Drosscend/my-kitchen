@@ -43,5 +43,6 @@
 	"wrong_sign_in": "Wrong email address or password",
 	"authorization_expired": "The connection request has expired: start it again from the assistant",
 	"signed_out": "Sign in to continue",
-	"too_many_attempts": "Too many attempts, try again later"
+	"too_many_attempts": "Too many attempts, try again later",
+	"missing_quantity": "Say how much you took"
 }

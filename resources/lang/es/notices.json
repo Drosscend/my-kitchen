@@ -26,6 +26,5 @@
 	"password_changed": "Contraseña cambiada",
 	"password_set": "Contraseña creada",
 	"email_change_sent": "Hemos enviado un enlace de confirmación a {email}, la dirección cambiará cuando lo confirmes",
-	"purchases_stored": "{count, plural, one {# producto colocado en el inventario} other {# productos colocados en el inventario}}",
 	"recipe_listed": "{count, plural, =0 {Todo está ya en la lista de la compra} one {# artículo añadido a la compra} other {# artículos añadidos a la compra}}"
 }

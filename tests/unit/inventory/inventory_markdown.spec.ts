@@ -15,7 +15,7 @@ function view(overrides: Partial<IngredientView>): IngredientView {
 		isLowStock: false,
 		container: null,
 		step: 1,
-		lastAmount: null,
+		usualAmount: { quantity: 500, unit: 'g', container: null, size: null },
 		isPerishable: true,
 		batches: [],
 		expiryStatus: 'none',

@@ -43,5 +43,6 @@
 	"wrong_sign_in": "Correo o contraseña incorrectos",
 	"authorization_expired": "La solicitud de conexión ha caducado: vuelve a iniciarla desde el asistente",
 	"signed_out": "Inicia sesión para continuar",
-	"too_many_attempts": "Demasiados intentos, prueba más tarde"
+	"too_many_attempts": "Demasiados intentos, prueba más tarde",
+	"missing_quantity": "Di cuánto has cogido"
 }

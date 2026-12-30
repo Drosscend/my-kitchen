@@ -1,19 +1,19 @@
 {
 	"add_item": "Aggiungi un articolo",
 	"basket": {
-		"title": "Carrello",
-		"store": "Metti via la spesa"
+		"progress": "{taken} di {total} presi",
+		"store": "Riponi la spesa"
 	},
 	"in_basket": "Nel carrello",
-	"stock_left": "A casa ne hai {amount}.",
 	"listed": "Nella lista",
 	"stocked": "In dispensa",
-	"remove_item": "Rimuovi {name} dalla lista",
 	"store": {
-		"expiry_of": "Scadenza: {name}",
-		"to_date": "Da datare",
-		"discard": "Rimuovi dalla lista",
-		"count": "{count, plural, one {Metti via # prodotto} other {Metti via # prodotti}}"
+		"next": "Continua",
+		"dates": "Date dei prodotti freschi",
+		"confirm": "Riponi",
+		"confirm_undated": "{count, plural, one {Riponi, # senza data} other {Riponi, # senza data}}",
+		"keep": "Tieni in dispensa",
+		"expiry_of": "Scadenza: {name}"
 	},
 	"title": "Spesa",
 	"all_in_basket": "È tutto nel carrello",
@@ -23,5 +23,23 @@
 	"already_listed": "Già nella spesa: {name}",
 	"removed_from_list": "Rimosso dalla spesa: {name}",
 	"to_buy_count": "{count} da comprare",
-	"add_count": "{count, plural, one {Aggiungi # articolo} other {Aggiungi # articoli}}"
+	"add_count": "{count, plural, one {Aggiungi # articolo} other {Aggiungi # articoli}}",
+	"wanted": "Quanto comprarne?",
+	"taken": "Quanto ne hai preso?",
+	"i_wanted": "Ne volevi {amount}",
+	"put_in_basket": "Metti nel cestino",
+	"in_stock": "{amount} in dispensa",
+	"how_many": "Quanto?",
+	"remove": "Togli dalla lista",
+	"not_in_pantry": "Non ancora in dispensa",
+	"stock": "Scorta",
+	"bought": "Comprato: {amount}",
+	"stored": "{count, plural, one {# prodotto riposto} other {# prodotti riposti}}",
+	"see_pantry": "Vedi la mia dispensa",
+	"out_of_stock": "Niente in dispensa",
+	"to_buy": "{amount} da comprare",
+	"picked": "{amount} nel cestino",
+	"instead_of": "invece di {amount}",
+	"take": "{name}: ne ho preso",
+	"put_back": "{name}: rimetti nella lista"
 }

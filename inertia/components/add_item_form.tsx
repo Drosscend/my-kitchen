@@ -34,11 +34,11 @@ function suggestionsFor(
 	format: ReturnType<typeof useQuantityFormat>,
 	t: Translate,
 ): Suggestion[] {
-	const listed = items.map(({ name, category, state, isInBasket }) => ({
+	const listed = items.map(({ name, category, state, taken }) => ({
 		name,
 		category,
 		state,
-		note: t(isInBasket ? 'shopping.in_basket' : 'shopping.listed'),
+		note: t(taken ? 'shopping.in_basket' : 'shopping.listed'),
 	}));
 
 	const stocked = pantry

@@ -1,19 +1,19 @@
 {
 	"add_item": "Adicionar um item",
 	"basket": {
-		"title": "Carrinho",
-		"store": "Guardar as compras"
+		"progress": "{taken} de {total} na cesta",
+		"store": "Guardar minhas compras"
 	},
 	"in_basket": "No carrinho",
-	"stock_left": "Você ainda tem {amount}.",
 	"listed": "Na lista",
 	"stocked": "Em estoque",
-	"remove_item": "Remover {name} da lista",
 	"store": {
-		"expiry_of": "Validade: {name}",
-		"to_date": "Falta a data",
-		"discard": "Remover da lista",
-		"count": "{count, plural, one {Guardar # produto} other {Guardar # produtos}}"
+		"next": "Continuar",
+		"dates": "Datas dos produtos frescos",
+		"confirm": "Guardar",
+		"confirm_undated": "{count, plural, one {Guardar, # sem data} other {Guardar, # sem data}}",
+		"keep": "Manter em estoque",
+		"expiry_of": "Validade: {name}"
 	},
 	"title": "Compras",
 	"all_in_basket": "Está tudo no carrinho",
@@ -23,5 +23,23 @@
 	"already_listed": "{name}: já está na lista de compras",
 	"removed_from_list": "{name}: fora da lista de compras",
 	"to_buy_count": "{count} para comprar",
-	"add_count": "{count, plural, one {Adicionar # item} other {Adicionar # itens}}"
+	"add_count": "{count, plural, one {Adicionar # item} other {Adicionar # itens}}",
+	"wanted": "Quanto comprar?",
+	"taken": "Quanto você pegou?",
+	"i_wanted": "Você queria {amount}",
+	"put_in_basket": "Colocar na cesta",
+	"in_stock": "{amount} em estoque",
+	"how_many": "Quanto?",
+	"remove": "Tirar da lista",
+	"not_in_pantry": "Ainda não está na despensa",
+	"stock": "Estoque",
+	"bought": "Comprado: {amount}",
+	"stored": "{count, plural, one {# produto guardado} other {# produtos guardados}}",
+	"see_pantry": "Ver minha despensa",
+	"out_of_stock": "Nada em estoque",
+	"to_buy": "{amount} para comprar",
+	"picked": "{amount} na cesta",
+	"instead_of": "em vez de {amount}",
+	"take": "{name}: já peguei",
+	"put_back": "{name}: devolver à lista"
 }

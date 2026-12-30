@@ -21,16 +21,7 @@ export function StockForm({
 	const household = useHousehold();
 	const t = useTranslate();
 
-	const [initial] = useState(() =>
-		choiceOf(
-			ingredient.lastAmount ?? {
-				quantity: ingredient.unit === 'piece' ? 1 : 500,
-				unit: ingredient.unit,
-				container: ingredient.container,
-				size: null,
-			},
-		),
-	);
+	const [initial] = useState(() => choiceOf(ingredient.usualAmount));
 
 	const [choice, setChoice] = useState(initial);
 

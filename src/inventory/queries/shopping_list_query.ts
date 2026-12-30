@@ -1,25 +1,37 @@
 import { inject } from '@adonisjs/core';
-import { roundQuantity } from '#core/quantity';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { AISLE_VALUES, aisleOf, type Aisle } from '#inventory/domain/aisle';
-import { parseCatalogValues, parseContainer, parseUnit } from '#inventory/domain/catalog';
-import { isHouseholdProduct } from '#inventory/domain/common_products';
+import { parseAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
+import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
+import { findCommonProduct, isHouseholdProduct } from '#inventory/domain/common_products';
+import { batchAmount, parsePack, usualAmount } from '#inventory/domain/ingredient';
 import { TransactionManager } from '#shared/services/transaction_manager';
+import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
-import type { Amount } from '#inventory/domain/amount';
 import type { IngredientCategory, IngredientState } from '#inventory/domain/catalog';
 
-export interface ShoppingItemView extends Amount {
+export interface ShoppingItemView {
 	id: string;
 	ingredientId: string | null;
 	name: string;
 	category: IngredientCategory;
 	state: IngredientState;
 	aisle: Aisle;
-	isInBasket: boolean;
+	wanted: Amount | null;
+	taken: Amount | null;
+	/**
+	 * Where the choice of a quantity starts, never what to buy.
+	 */
+	usualAmount: Amount;
 	isHousehold: boolean;
-	stock: Pick<Amount, 'quantity' | 'unit'> | null;
+	stock: Amount[];
+}
+
+function commonAmount(name: string, locale: Locale): Amount {
+	const { quantity = 1, unit = 'piece', container = null, size = null } = findCommonProduct(name, locale) ?? {};
+
+	return { quantity, unit, container, size };
 }
 
 @inject()
@@ -44,7 +56,13 @@ export class ShoppingListQuery {
 				'shopping_items.id',
 				'shopping_items.ingredient_id',
 				'shopping_items.quantity',
-				'shopping_items.in_basket',
+				'shopping_items.taken_quantity',
+				'shopping_items.taken_unit',
+				'shopping_items.taken_container',
+				'shopping_items.taken_size',
+				'ingredients.last_batch_container',
+				'ingredients.last_batch_size',
+				'ingredients.last_batch_size_unit',
 				eb.fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
 				'shopping_items.unit',
 				'shopping_items.container',
@@ -52,37 +70,57 @@ export class ShoppingListQuery {
 				'ingredients.unit as stock_unit',
 				eb.fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
 				eb.fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
-				eb
-					.selectFrom('ingredient_batches')
-					.select((batches) => batches.fn.sum<number>('ingredient_batches.quantity').as('stock'))
-					.whereRef('ingredient_batches.ingredient_id', '=', 'shopping_items.ingredient_id')
-					.as('stock'),
 			])
 			.where('shopping_items.household_id', '=', householdId.toString())
 			.orderBy('shopping_items.created_at')
 			.orderBy('shopping_items.id')
 			.execute();
 
+		const batches = await this.transactions
+			.currentDatabase()
+			.selectFrom('ingredient_batches')
+			.innerJoin('shopping_items', 'shopping_items.ingredient_id', 'ingredient_batches.ingredient_id')
+			.select([
+				'ingredient_batches.ingredient_id',
+				'ingredient_batches.quantity',
+				'ingredient_batches.container',
+				'ingredient_batches.size',
+				'ingredient_batches.size_unit',
+			])
+			.where('shopping_items.household_id', '=', householdId.toString())
+			.orderBy('ingredient_batches.created_at')
+			.execute();
+
+		const batchesByIngredient = Map.groupBy(batches, (batch) => batch.ingredient_id);
+
 		return records
 			.map((record) => {
-				const { unit, category, state } = parseCatalogValues(record);
+				const { category, state } = parseCatalogValues(record);
 				const aisle = aisleOf(category, state);
 				const stockUnit = record.stock_unit === null ? null : parseUnit(record.stock_unit);
+
+				const lastPack = parsePack({
+					container: record.last_batch_container,
+					size: record.last_batch_size,
+					size_unit: record.last_batch_size_unit,
+				});
 
 				return {
 					id: record.id,
 					ingredientId: record.ingredient_id,
 					name: record.name,
-					quantity: record.quantity,
-					unit,
-					container: parseContainer(record.container),
-					size: record.size,
 					category,
 					state,
 					aisle,
-					isInBasket: record.in_basket,
+					wanted: parseAmount(record),
+					taken: parseTakenAmount(record),
+					usualAmount: stockUnit ? usualAmount(stockUnit, lastPack) : commonAmount(record.name, actor.locale),
 					isHousehold: record.ingredient_id === null && isHouseholdProduct(record.name),
-					stock: record.stock && stockUnit ? { quantity: roundQuantity(record.stock), unit: stockUnit } : null,
+					stock: stockUnit
+						? (batchesByIngredient.get(record.ingredient_id ?? '') ?? []).map((batch) =>
+								batchAmount({ quantity: batch.quantity, ...parsePack(batch) }, stockUnit),
+							)
+						: [],
 				};
 			})
 			.sort((a, b) => AISLE_VALUES.indexOf(a.aisle) - AISLE_VALUES.indexOf(b.aisle));

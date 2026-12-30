@@ -104,7 +104,15 @@ export default function Layout({ children }: { children: ReactElement }) {
 					onAction: () =>
 						router.visit(
 							{ route: 'shopping.restore', routeParams: { household: household.id } },
-							{ data: removed, preserveScroll: true, preserveState: true },
+							{
+								data: {
+									...removed,
+									wanted: removed.wanted && { ...removed.wanted },
+									taken: removed.taken && { ...removed.taken },
+								},
+								preserveScroll: true,
+								preserveState: true,
+							},
 						),
 				},
 			});

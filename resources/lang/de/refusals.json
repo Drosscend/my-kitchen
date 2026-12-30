@@ -43,5 +43,6 @@
 	"wrong_sign_in": "E-Mail-Adresse oder Passwort falsch",
 	"authorization_expired": "Die Verbindungsanfrage ist abgelaufen: Starte sie im Assistenten noch einmal",
 	"signed_out": "Melde dich an, um weiterzumachen",
-	"too_many_attempts": "Zu viele Versuche, versuch es später noch einmal"
+	"too_many_attempts": "Zu viele Versuche, versuch es später noch einmal",
+	"missing_quantity": "Sag, wie viel du genommen hast"
 }

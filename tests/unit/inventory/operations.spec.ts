@@ -120,12 +120,11 @@ test.group('Inventory operations', (group) => {
 			await restoreItem.execute(eve, {
 				...flour,
 				ingredientId: null,
-				container: null,
-				size: null,
-				isInBasket: false,
+				wanted: null,
+				taken: null,
 				createdAt: new Date().toISOString(),
 			}),
-			await updateItem.execute(eve, { householdId, id: itemId, isInBasket: true }),
+			await updateItem.execute(eve, { householdId, id: itemId, taken: null }),
 			await store.execute(eve, { householdId, purchases: [{ id: itemId, expiresOn: null }] }),
 			await addIngredient.execute(eve, { ...flour, householdId: 'unknown' }),
 		];
@@ -316,7 +315,7 @@ test.group('Inventory operations', (group) => {
 	test('stores the same purchases once when two members put them away together', async ({ assert }) => {
 		const { ada, bob, householdId, itemId } = await sharedKitchen();
 		const store = await app.container.make(StorePurchases);
-		const purchases = [{ id: itemId, quantity: 2000, unit: 'mL', expiresOn: null } as const];
+		const purchases = [{ id: itemId, amount: { quantity: 2000, unit: 'mL' }, expiresOn: null } as const];
 
 		const second = await overlap(
 			() => store.execute(ada, { householdId, purchases }),
@@ -357,15 +356,15 @@ test.group('Inventory operations', (group) => {
 		const { added, alreadyListed } = valueOf(result);
 
 		assert.deepEqual(
-			added.map(({ name, quantity, unit }) => [name, quantity, unit]),
+			added.map(({ name, wanted }) => [name, wanted?.quantity]),
 			[
-				['Farine', 700, 'g'],
-				['Beurre', 250, 'g'],
+				['Farine', 700],
+				['Beurre', undefined],
 			],
 		);
 		assert.deepEqual(
-			alreadyListed.map(({ name, quantity }) => [name, quantity]),
-			[['Lait', 1000]],
+			alreadyListed.map(({ name, wanted }) => [name, wanted?.quantity]),
+			[['Lait', 9000]],
 		);
 	});
 
@@ -401,13 +400,10 @@ test.group('Inventory operations', (group) => {
 					householdId,
 					ingredientId: id,
 					name: removed.name,
-					quantity: removed.quantity,
-					unit: removed.unit,
-					container: removed.container,
-					size: removed.size,
+					wanted: removed.wanted,
+					taken: removed.taken,
 					category: removed.category,
 					state: removed.state,
-					isInBasket: false,
 					createdAt: removed.createdAt.toISOString(),
 				}),
 		);
@@ -432,7 +428,7 @@ test.group('Inventory operations', (group) => {
 		await removeBatch.execute(ada, { householdId, id, batchId: valueOf(restocked).batches[0].id });
 		const removed = await listed();
 
-		assert.deepEqual(emptied, [{ quantity: 4, unit: 'piece' }]);
+		assert.deepEqual(emptied, [{ quantity: null, unit: null }]);
 		assert.deepEqual(removed, emptied);
 	});
 
@@ -489,7 +485,7 @@ test.group('Inventory operations', (group) => {
 		const listed = await addItems.execute(ada, { householdId, items: [{ name: 'Oignons' }] });
 		const [{ id }] = valueOf(listed).added;
 
-		await store.execute(ada, { householdId, purchases: [{ id, quantity: 3, unit: 'piece', expiresOn: null }] });
+		await store.execute(ada, { householdId, purchases: [{ id, amount: { quantity: 3, unit: 'piece' } }] });
 
 		const onions = await inventory.execute(ada, { householdId, search: 'oignons' });
 		assert.sameDeepMembers(onions?.map(({ quantity, unit }) => [quantity, unit]) ?? [], [
@@ -547,7 +543,12 @@ test.group('Inventory operations', (group) => {
 
 		const listed = await addItems.execute(ada, { householdId, items: [{ name: 'Œufs' }] });
 		const [item] = valueOf(listed).added;
-		const stored = await store.execute(ada, { householdId, purchases: [{ id: item.id, expiresOn: inDays(10) }] });
+
+		const stored = await store.execute(ada, {
+			householdId,
+			purchases: [{ id: item.id, amount: { quantity: 6, unit: 'piece' }, expiresOn: inDays(10) }],
+		});
+
 		const [{ id }] = valueOf(stored);
 		await addBatch.execute(ada, { householdId, id, quantity: 6, expiresOn: inDays(20) });
 		await addIngredient.execute(ada, {

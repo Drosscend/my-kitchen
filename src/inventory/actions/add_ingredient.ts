@@ -107,7 +107,6 @@ export class AddIngredient {
 				category,
 				state,
 				lowStockThreshold: 0,
-				lastBatchQuantity: null,
 				lastPack: NO_PACK,
 				batches: [],
 				createdAt: now,
