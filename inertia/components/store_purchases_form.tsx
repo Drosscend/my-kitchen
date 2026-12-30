@@ -155,6 +155,21 @@ interface StorePurchasesFormProps {
 	onDone: () => void;
 }
 
+function stateOf({ item, category }: Purchase, catalog: Catalog) {
+	return category === item.category ? item.state : defaultState(catalog, category);
+}
+
+/**
+ * Outside the component: React Compiler defines the functions of a component after its first states, which need this one.
+ */
+function findUndated(purchases: Purchase[], catalog: Catalog) {
+	return purchases.find((purchase) => isUndated(purchase, catalog));
+}
+
+function isUndated(purchase: Purchase, catalog: Catalog) {
+	return purchase.kept && stateOf(purchase, catalog) === 'fresh' && purchase.expiresOn === undefined;
+}
+
 export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFormProps) {
 	const t = useTranslate();
 	const household = useHousehold();
@@ -172,30 +187,22 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 			})),
 	);
 
-	const [openId, setOpenId] = useState(() => purchases.find(isUndated)?.item.id ?? null);
+	const [openId, setOpenId] = useState(() => findUndated(purchases, catalog)?.item.id ?? null);
 	const [submitted, setSubmitted] = useState(false);
 	const kept = purchases.filter((purchase) => purchase.kept);
-
-	function stateOf({ item, category }: Purchase) {
-		return category === item.category ? item.state : defaultState(catalog, category);
-	}
-
-	function isUndated(purchase: Purchase) {
-		return purchase.kept && stateOf(purchase) === 'fresh' && purchase.expiresOn === undefined;
-	}
 
 	function change(id: string, changes: Partial<Purchase>) {
 		const next = purchases.map((purchase) => (purchase.item.id === id ? { ...purchase, ...changes } : purchase));
 		setPurchases(next);
 
 		if ('expiresOn' in changes || 'kept' in changes) {
-			setOpenId(next.find(isUndated)?.item.id ?? null);
+			setOpenId(findUndated(next, catalog)?.item.id ?? null);
 			setSubmitted(false);
 		}
 	}
 
 	function askForDate() {
-		const undated = kept.find(isUndated);
+		const undated = findUndated(kept, catalog);
 
 		if (undated) {
 			setOpenId(undated.item.id);
@@ -237,11 +244,11 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 							<PurchaseRow
 								key={purchase.item.id}
 								purchase={purchase}
-								state={stateOf(purchase)}
-								undated={isUndated(purchase)}
+								state={stateOf(purchase, catalog)}
+								undated={isUndated(purchase, catalog)}
 								open={purchase.kept && openId === purchase.item.id}
 								dateError={
-									submitted && openId === purchase.item.id && isUndated(purchase)
+									submitted && openId === purchase.item.id && isUndated(purchase, catalog)
 										? t('expiry.missing')
 										: errors[`purchases.${kept.indexOf(purchase)}.expiresOn`]
 								}
