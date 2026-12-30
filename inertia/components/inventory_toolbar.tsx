@@ -49,13 +49,13 @@ export function InventoryToolbar({
 						label: t('inventory.expiring'),
 						count: ingredients.filter((ingredient) => ingredient.isUrgent).length,
 					},
+					{
+						value: 'perishableOnly' as const,
+						label: t('inventory.perishable'),
+						count: ingredients.filter((ingredient) => ingredient.isPerishable).length,
+					},
 				]
 			: []),
-		{
-			value: 'perishableOnly',
-			label: t('inventory.perishable'),
-			count: ingredients.filter((ingredient) => ingredient.isPerishable).length,
-		},
 		{
 			value: 'lowStockOnly',
 			label: t('inventory.low_stock'),
