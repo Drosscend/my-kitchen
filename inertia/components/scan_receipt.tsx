@@ -1,6 +1,7 @@
 import { useRouter } from '@adonisjs/inertia/react';
-import { CameraIcon, ReceiptTextIcon } from 'lucide-react';
+import { CameraIcon } from 'lucide-react';
 import { type ComponentProps, useRef, useState } from 'react';
+import { ReceiptReading } from '~/components/receipt_reading';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { toast } from '~/components/ui/toast';
@@ -94,8 +95,8 @@ export function ScanReceipt(props: ScanReceiptProps) {
 					<DialogHeader>
 						<DialogTitle className="text-xl font-extrabold">{t('receipts.reading')}</DialogTitle>
 					</DialogHeader>
-					<output className="flex flex-col items-center gap-4 py-6 text-base text-muted-foreground">
-						<ReceiptTextIcon aria-hidden className="size-14 animate-pulse text-primary motion-reduce:animate-none" />
+					<output className="flex flex-col items-center gap-4 text-base text-muted-foreground">
+						<ReceiptReading />
 						{progress && progress.total > 1
 							? t('receipts.progress', { current: progress.current, total: progress.total })
 							: t('receipts.wait')}

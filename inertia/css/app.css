@@ -15,6 +15,7 @@
 	--ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
 	--animate-slam: slam 200ms ease-in;
 	--animate-just-added: just-added 1.6s ease-out;
+	--animate-reading: reading 1s ease-in-out infinite alternate;
 	--animate-fridge-nudge: fridge-nudge 2.6s 0.7s ease-in-out both;
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -258,6 +259,12 @@ input[type='number'] {
 	0%,
 	50% {
 		background-color: var(--accent);
+	}
+}
+
+@keyframes reading {
+	from {
+		transform: translateY(-90%);
 	}
 }
 
