@@ -1,4 +1,5 @@
-import { useHttp } from '@adonisjs/inertia/react';
+import { Link, useHttp } from '@adonisjs/inertia/react';
+import { ChevronRightIcon } from 'lucide-react';
 import { type ReactElement, useState } from 'react';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { PriceCurve } from '~/components/price_curve';
@@ -43,12 +44,13 @@ function PriceFact({ label, price, detail }: { label: string; price: string; det
 
 function PriceDetails({ history }: { history: PriceHistory }) {
 	const t = useTranslate();
+	const household = useHousehold();
 	const dates = useDateFormat();
 	const quantities = useQuantityFormat();
 	const { money, perUnit, unit } = usePriceFormat(history);
 
 	return (
-		<div className="flex flex-col gap-5">
+		<div className="flex min-w-0 flex-col gap-5">
 			<div>
 				<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
 					<b className="text-4xl leading-none font-extrabold tracking-tight text-foreground font-stretch-80% tabular-nums">
@@ -89,18 +91,25 @@ function PriceDetails({ history }: { history: PriceHistory }) {
 				<h3 className="text-base font-bold">{t('prices.all_purchases')}</h3>
 				<ul className="divide-y divide-dashed">
 					{history.purchases.map(({ tripId, shop, boughtOn, amount, price, cents }) => (
-						<li key={tripId} className="flex min-h-14 items-center gap-3">
-							<ShopMark shop={shop} />
-							<span className="min-w-0 flex-1">
-								<span className="block truncate text-base font-semibold">{shop ?? t('spending.some_shop')}</span>
-								<span className="block truncate text-muted-foreground">
-									{dates.day(boughtOn)} · {quantities.toBuy(amount)}
+						<li key={tripId}>
+							<Link
+								route="purchases.show"
+								routeParams={{ household: household.id, id: tripId }}
+								className="flex min-h-14 items-center gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+							>
+								<ShopMark shop={shop} />
+								<span className="min-w-0 flex-1">
+									<span className="block truncate text-base font-semibold">{shop ?? t('spending.some_shop')}</span>
+									<span className="block truncate text-muted-foreground">
+										{dates.day(boughtOn)} · {quantities.toBuy(amount)}
+									</span>
 								</span>
-							</span>
-							<span className="shrink-0 text-right tabular-nums">
-								<b className="block text-base">{money(price)}</b>
-								<span className="block text-muted-foreground">{perUnit(cents)}</span>
-							</span>
+								<span className="shrink-0 text-right tabular-nums">
+									<b className="block text-base">{money(price)}</b>
+									<span className="block text-muted-foreground">{perUnit(cents)}</span>
+								</span>
+								<ChevronRightIcon aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
+							</Link>
 						</li>
 					))}
 				</ul>

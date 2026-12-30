@@ -1,6 +1,5 @@
 {
 	"my_purchases": "Mes achats",
-	"by_month": "Par mois",
 	"track": "Suivre les prix",
 	"currency": "Monnaie",
 	"settings": "Achats et prix",
@@ -17,7 +16,6 @@
 	"food": "Alimentaire",
 	"non_food": "Le reste",
 	"trips": "Passages en magasin",
-	"all_purchases": "Tous mes achats",
 	"no_trip": "Aucun achat ce mois-ci",
 	"no_purchase": "Tes achats apparaîtront ici une fois rangés",
 	"no_match": "Aucun achat trouvé",
@@ -28,17 +26,17 @@
 	"more_than": "{amount} de plus qu’en {month}",
 	"same_as": "Autant qu’en {month}",
 	"item_count": "{count, plural, one {# article} other {# articles}}",
-	"purchase_count": "{count, plural, one {# achat} other {# achats}}",
 	"remove": {
 		"title": "Supprimer ce passage ?",
 		"description": "Il quitte l’historique et les totaux. Ton garde-manger ne change pas.",
 		"action": "Supprimer ce passage"
 	},
 	"month_total": "{month} : {amount}",
-	"period": "Période",
-	"periods": {
+	"views": {
 		"month": "Mois",
-		"year": "Année"
+		"year": "Année",
+		"products": "Produits",
+		"trips": "Passages"
 	},
 	"year": {
 		"previous": "Année précédente",

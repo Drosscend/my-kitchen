@@ -1,6 +1,5 @@
 {
 	"my_purchases": "Meine Einkäufe",
-	"by_month": "Nach Monat",
 	"track": "Preise verfolgen",
 	"currency": "Währung",
 	"settings": "Einkäufe und Preise",
@@ -17,7 +16,6 @@
 	"food": "Lebensmittel",
 	"non_food": "Der Rest",
 	"trips": "Einkäufe im Geschäft",
-	"all_purchases": "Alle meine Einkäufe",
 	"no_trip": "Kein Einkauf in diesem Monat",
 	"no_purchase": "Deine Einkäufe erscheinen hier, sobald sie eingeräumt sind",
 	"no_match": "Kein Einkauf gefunden",
@@ -28,17 +26,17 @@
 	"more_than": "{amount} mehr als im {month}",
 	"same_as": "So viel wie im {month}",
 	"item_count": "{count, plural, one {# Artikel} other {# Artikel}}",
-	"purchase_count": "{count, plural, one {# Kauf} other {# Käufe}}",
 	"remove": {
 		"title": "Diesen Einkauf löschen?",
 		"description": "Er verschwindet aus dem Verlauf und den Summen. Dein Vorrat bleibt unverändert.",
 		"action": "Diesen Einkauf löschen"
 	},
 	"month_total": "{month}: {amount}",
-	"period": "Zeitraum",
-	"periods": {
+	"views": {
 		"month": "Monat",
-		"year": "Jahr"
+		"year": "Jahr",
+		"products": "Produkte",
+		"trips": "Einkäufe"
 	},
 	"year": {
 		"previous": "Vorheriges Jahr",

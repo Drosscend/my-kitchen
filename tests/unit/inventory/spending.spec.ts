@@ -10,7 +10,7 @@ import { UpdateInventorySettings } from '#inventory/actions/update_inventory_set
 import { monthlySpending, suggestedShops, yearlySpending } from '#inventory/domain/spending';
 import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { MonthSpendingQuery } from '#inventory/queries/month_spending_query';
-import { PurchaseSearchQuery } from '#inventory/queries/purchase_search_query';
+import { PurchasedProductsQuery } from '#inventory/queries/purchased_products_query';
 import { ShoppingTripQuery } from '#inventory/queries/shopping_trip_query';
 import { ShoppingTripsQuery } from '#inventory/queries/shopping_trips_query';
 import { SuggestedShopsQuery } from '#inventory/queries/suggested_shops_query';
@@ -182,18 +182,23 @@ test.group('Shopping trips', (group) => {
 		assert.equal(shops?.[0], 'Biocoop');
 	});
 
-	test('finds when a product was bought, whatever its accents and plural', async ({ assert }) => {
-		const { ada, household, tripId } = await firstTrip();
-		const search = await app.container.make(PurchaseSearchQuery);
+	test('lists a product without a price, even once it left the pantry', async ({ assert }) => {
+		const { ada, bob, household, householdId, tripId, chickenId } = await firstTrip();
+		const purchasedProducts = await app.container.make(PurchasedProductsQuery);
+		const removeIngredient = await app.container.make(RemoveIngredient);
+		const lastPurchase = { tripId, boughtOn: today(ada.timeZone) };
 
-		const found = await search.execute(ada, household, { search: 'POULÉ' });
-		const nothing = await search.execute(ada, household, { search: 'café' });
-		const blank = await search.execute(ada, household, {});
+		const before = await purchasedProducts.execute(bob, household);
+		await removeIngredient.execute(ada, { householdId, id: chickenId });
+		const after = await purchasedProducts.execute(bob, household);
 
-		assert.lengthOf(found ?? [], 1);
-		assert.containsSubset(found, [{ name: 'Poulet', purchases: [{ tripId, amount: { quantity: 1000 } }] }]);
-		assert.deepEqual(nothing, []);
-		assert.deepEqual(blank, []);
+		assert.lengthOf(before ?? [], 2);
+		assert.containsSubset(before, [{ name: 'Poulet', ingredientId: chickenId }]);
+		assert.lengthOf(after ?? [], 2);
+		assert.containsSubset(after, [
+			{ name: 'Poulet', ingredientId: null, purchaseCount: 1, lastPurchase, price: null },
+			{ name: 'Lessive', ingredientId: null, purchaseCount: 1, lastPurchase, price: null },
+		]);
 	});
 
 	test('keeps the stock and the currency of the household when a trip or the prices go', async ({ assert }) => {
@@ -229,7 +234,7 @@ test.group('Shopping trips', (group) => {
 		const trips = await app.container.make(ShoppingTripsQuery);
 		const tripQuery = await app.container.make(ShoppingTripQuery);
 		const month = await app.container.make(MonthSpendingQuery);
-		const search = await app.container.make(PurchaseSearchQuery);
+		const products = await app.container.make(PurchasedProductsQuery);
 		const settings = await app.container.make(InventorySettingsQuery);
 		const suggested = await app.container.make(SuggestedShopsQuery);
 
@@ -244,7 +249,7 @@ test.group('Shopping trips', (group) => {
 			await trips.execute(eve, household),
 			await tripQuery.execute(eve, household, tripId),
 			await month.execute(eve, household, {}),
-			await search.execute(eve, household, { search: 'poulet' }),
+			await products.execute(eve, household),
 			await settings.execute(eve, household),
 			await suggested.execute(eve, household),
 		];

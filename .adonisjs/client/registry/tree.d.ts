@@ -181,6 +181,7 @@ export interface ApiDefinition {
     destroy: typeof routes['receipts.destroy']
   }
   purchases: {
+    products: typeof routes['purchases.products']
     index: typeof routes['purchases.index']
     show: typeof routes['purchases.show']
     payment: {

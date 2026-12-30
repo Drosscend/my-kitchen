@@ -43,12 +43,16 @@ function TripItems({ title, amount, items, money }: TripItemsProps) {
 			</div>
 			<ul className="divide-y divide-dashed">
 				{items.map((item, index) => (
-					<li key={`${item.name}-${index}`} className="flex min-h-12.5 items-center gap-3 text-base">
+					<li key={`${item.name}-${index}`} className="flex min-h-12.5 items-center gap-3 py-1.5 text-base">
 						<CategoryMark category={item.category} className="size-7" />
-						<span className="min-w-0 flex-1 truncate font-semibold">{item.name}</span>
-						{item.amount && (
-							<span className="shrink-0 text-muted-foreground tabular-nums">{quantities.toBuy(item.amount)}</span>
-						)}
+						<span className="min-w-0 flex-1">
+							<span className="block font-semibold">{item.name}</span>
+							{item.amount && (
+								<span className="block text-sm text-muted-foreground tabular-nums">
+									{quantities.toBuy(item.amount)}
+								</span>
+							)}
+						</span>
 						{money && item.price !== null && (
 							<span className="min-w-16 shrink-0 text-right font-bold tabular-nums">{money(item.price)}</span>
 						)}

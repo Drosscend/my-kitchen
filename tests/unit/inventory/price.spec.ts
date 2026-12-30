@@ -8,6 +8,7 @@ import { UpdateInventorySettings } from '#inventory/actions/update_inventory_set
 import { dealIn, priceBook, type PricedPurchase } from '#inventory/domain/price';
 import { PriceBookQuery } from '#inventory/queries/price_book_query';
 import { PriceHistoryQuery } from '#inventory/queries/price_history_query';
+import { PurchasedProductsQuery } from '#inventory/queries/purchased_products_query';
 import { ShoppingPricesQuery } from '#inventory/queries/shopping_prices_query';
 import { ShoppingTripQuery } from '#inventory/queries/shopping_trip_query';
 import { RecipeCostQuery } from '#recipes/queries/recipe_cost_query';
@@ -249,11 +250,18 @@ test.group('Prices', () => {
 	});
 });
 
+interface ReceiptOptions {
+	name?: string;
+	shop?: string;
+	productId?: string;
+	lineCount?: number;
+}
+
 async function storeReceipt(
 	user: User,
 	boughtOn: string,
 	price: number,
-	{ name = 'Poulet', shop = 'Lidl' }: { name?: string; shop?: string } = {},
+	{ name = 'Poulet', shop = 'Lidl', productId, lineCount = 1 }: ReceiptOptions = {},
 ) {
 	const action = await app.container.make(StoreReceipt);
 	const householdId = await ownHousehold(user);
@@ -264,7 +272,15 @@ async function storeReceipt(
 		boughtOn,
 		total: price,
 		isStocked: false,
-		lines: [{ name, category: 'meat', state: 'fresh', isFood: true, amount: KILOGRAM, price }],
+		lines: Array.from({ length: lineCount }, () => ({
+			name,
+			productId,
+			category: 'meat' as const,
+			state: 'fresh' as const,
+			isFood: true,
+			amount: KILOGRAM,
+			price,
+		})),
 	});
 
 	return valueOf(stored).tripId;
@@ -299,6 +315,62 @@ test.group('Prices of a household', (group) => {
 		});
 		assert.containsSubset(prices?.items, [{ unit: 'g', shops: [{ shop: 'Lidl', cents: 1000 }] }]);
 		assert.equal(trip?.items[0].rise?.percent, 25);
+	});
+
+	test('lists every product bought, the most often first, with what its price did', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const household = await ownHousehold(ada);
+		const purchasedProducts = await app.container.make(PurchasedProductsQuery);
+		const updateSettings = await app.container.make(UpdateInventorySettings);
+		await storeReceipt(ada, inDays(-40), 800, { name: 'Bières blondes' });
+		await storeReceipt(ada, inDays(-20), 1000, { name: 'Bière blonde' });
+		await storeReceipt(ada, inDays(-10), 500, { name: 'Farine' });
+
+		const products = await purchasedProducts.execute(ada, household);
+		await updateSettings.execute(ada, { householdId: household.toString(), tracksPrices: false });
+		const unpriced = await purchasedProducts.execute(ada, household);
+
+		assert.deepEqual(
+			products?.map(({ name, purchaseCount, price }) => [name, purchaseCount, price?.cents, price?.change]),
+			[
+				['Bière blonde', 2, 1000, 200],
+				['Farine', 1, 500, null],
+			],
+		);
+		assert.deepEqual(
+			unpriced?.map(({ name, price }) => [name, price]),
+			[
+				['Bière blonde', null],
+				['Farine', null],
+			],
+		);
+	});
+
+	test('joins the purchases from before a product was in the pantry, a receipt counting once', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const household = await ownHousehold(ada);
+		const purchasedProducts = await app.container.make(PurchasedProductsQuery);
+		const addIngredient = await app.container.make(AddIngredient);
+		await storeReceipt(ada, inDays(-20), 200, { name: 'Farine' });
+
+		const added = await addIngredient.execute(ada, {
+			householdId: household.toString(),
+			name: 'Farine',
+			quantity: 1000,
+			unit: 'g',
+			category: 'starches',
+			state: 'dry',
+		});
+
+		const productId = valueOf(added).id;
+		await storeReceipt(ada, inDays(-10), 300, { name: 'Farine', productId, lineCount: 2 });
+
+		const products = await purchasedProducts.execute(ada, household);
+
+		assert.lengthOf(products ?? [], 1);
+		assert.containsSubset(products, [
+			{ ingredientId: productId, purchaseCount: 2, price: { cents: 300, change: 100 } },
+		]);
 	});
 
 	test('sorts the list by shop, with what to gain elsewhere and the deals nobody asked for', async ({ assert }) => {

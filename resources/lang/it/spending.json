@@ -1,6 +1,5 @@
 {
 	"my_purchases": "I miei acquisti",
-	"by_month": "Per mese",
 	"track": "Seguire i prezzi",
 	"currency": "Valuta",
 	"settings": "Acquisti e prezzi",
@@ -17,7 +16,6 @@
 	"food": "Alimentari",
 	"non_food": "Il resto",
 	"trips": "Spese in negozio",
-	"all_purchases": "Tutti i miei acquisti",
 	"no_trip": "Nessun acquisto questo mese",
 	"no_purchase": "I tuoi acquisti appariranno qui una volta riposti",
 	"no_match": "Nessun acquisto trovato",
@@ -28,17 +26,17 @@
 	"more_than": "{amount} in più rispetto a {month}",
 	"same_as": "Come a {month}",
 	"item_count": "{count, plural, one {# articolo} other {# articoli}}",
-	"purchase_count": "{count, plural, one {# acquisto} other {# acquisti}}",
 	"remove": {
 		"title": "Eliminare questa spesa?",
 		"description": "Esce dallo storico e dai totali. La tua dispensa non cambia.",
 		"action": "Eliminare questa spesa"
 	},
 	"month_total": "{month}: {amount}",
-	"period": "Periodo",
-	"periods": {
+	"views": {
 		"month": "Mese",
-		"year": "Anno"
+		"year": "Anno",
+		"products": "Prodotti",
+		"trips": "Spese"
 	},
 	"year": {
 		"previous": "Anno precedente",

@@ -90,6 +90,8 @@ Part of the inventory capability.
 
 **Price** ("Prix"): what a kilogram, a litre, a piece or a container of a product cost, from the receipts. Only purchases that count alike are compared.
 
+**Purchased product** ("Produits"): a product found in a shopping trip, still in the pantry or not, with its last price. Its purchases go together by the ingredient they fed, else by their name.
+
 **Rise** ("Plus cher qu’avant"): a product that costs at least a tenth more than the time before in the same shop.
 
 **Estimate** ("environ …"): what the list would cost, each item in its best shop once several are known, else at its last price. It says how many items it counts when some have no price.

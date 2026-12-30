@@ -39,6 +39,7 @@ declare module '@adonisjs/inertia/types' {
     'oauth/error': ExtractProps<(typeof import('../../inertia/pages/oauth/error.tsx'))['default']>
     'purchases/index': ExtractProps<(typeof import('../../inertia/pages/purchases/index.tsx'))['default']>
     'purchases/month': ExtractProps<(typeof import('../../inertia/pages/purchases/month.tsx'))['default']>
+    'purchases/products': ExtractProps<(typeof import('../../inertia/pages/purchases/products.tsx'))['default']>
     'purchases/receipt': ExtractProps<(typeof import('../../inertia/pages/purchases/receipt.tsx'))['default']>
     'purchases/show': ExtractProps<(typeof import('../../inertia/pages/purchases/show.tsx'))['default']>
     'purchases/year': ExtractProps<(typeof import('../../inertia/pages/purchases/year.tsx'))['default']>

@@ -1,6 +1,5 @@
 {
 	"my_purchases": "Moje zakupy",
-	"by_month": "Według miesiąca",
 	"track": "Śledź ceny",
 	"currency": "Waluta",
 	"settings": "Zakupy i ceny",
@@ -17,7 +16,6 @@
 	"food": "Żywność",
 	"non_food": "Reszta",
 	"trips": "Wizyty w sklepie",
-	"all_purchases": "Wszystkie moje zakupy",
 	"no_trip": "Brak zakupów w tym miesiącu",
 	"no_purchase": "Twoje zakupy pojawią się tutaj po odłożeniu",
 	"no_match": "Nie znaleziono zakupów",
@@ -28,17 +26,17 @@
 	"more_than": "{amount} więcej niż: {month}",
 	"same_as": "Tyle samo co: {month}",
 	"item_count": "{count, plural, one {# artykuł} few {# artykuły} many {# artykułów} other {# artykułu}}",
-	"purchase_count": "{count, plural, one {# zakup} few {# zakupy} many {# zakupów} other {# zakupu}}",
 	"remove": {
 		"title": "Usunąć te zakupy?",
 		"description": "Znikną z historii i z sum. Twoja spiżarnia się nie zmieni.",
 		"action": "Usuń te zakupy"
 	},
 	"month_total": "{month}: {amount}",
-	"period": "Okres",
-	"periods": {
+	"views": {
 		"month": "Miesiąc",
-		"year": "Rok"
+		"year": "Rok",
+		"products": "Produkty",
+		"trips": "Wizyty"
 	},
 	"year": {
 		"previous": "Poprzedni rok",

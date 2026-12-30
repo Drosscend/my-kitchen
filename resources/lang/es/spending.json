@@ -1,6 +1,5 @@
 {
 	"my_purchases": "Mis compras",
-	"by_month": "Por mes",
 	"track": "Seguir los precios",
 	"currency": "Moneda",
 	"settings": "Compras y precios",
@@ -17,7 +16,6 @@
 	"food": "Alimentación",
 	"non_food": "El resto",
 	"trips": "Visitas a la tienda",
-	"all_purchases": "Todas mis compras",
 	"no_trip": "Ninguna compra este mes",
 	"no_purchase": "Tus compras aparecerán aquí cuando las guardes",
 	"no_match": "Ninguna compra encontrada",
@@ -28,17 +26,17 @@
 	"more_than": "{amount} más que en {month}",
 	"same_as": "Igual que en {month}",
 	"item_count": "{count, plural, one {# artículo} other {# artículos}}",
-	"purchase_count": "{count, plural, one {# compra} other {# compras}}",
 	"remove": {
 		"title": "¿Eliminar esta compra?",
 		"description": "Sale del historial y de los totales. Tu despensa no cambia.",
 		"action": "Eliminar esta compra"
 	},
 	"month_total": "{month}: {amount}",
-	"period": "Periodo",
-	"periods": {
+	"views": {
 		"month": "Mes",
-		"year": "Año"
+		"year": "Año",
+		"products": "Productos",
+		"trips": "Visitas"
 	},
 	"year": {
 		"previous": "Año anterior",

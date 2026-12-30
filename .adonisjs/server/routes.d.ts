@@ -97,6 +97,7 @@ export type ScannedRoutes = {
     'receipts.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'receipts.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'receipts.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'purchases.products': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'purchases.payment.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
@@ -167,6 +168,7 @@ export type ScannedRoutes = {
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.year': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'purchases.products': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'cooking.join': { paramsTuple?: []; params?: {} }
@@ -224,6 +226,7 @@ export type ScannedRoutes = {
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.year': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'purchases.products': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'cooking.join': { paramsTuple?: []; params?: {} }

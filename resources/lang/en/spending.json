@@ -1,6 +1,5 @@
 {
 	"my_purchases": "My purchases",
-	"by_month": "By month",
 	"track": "Track prices",
 	"currency": "Currency",
 	"settings": "Purchases and prices",
@@ -17,7 +16,6 @@
 	"food": "Food",
 	"non_food": "The rest",
 	"trips": "Shopping trips",
-	"all_purchases": "All my purchases",
 	"no_trip": "No purchase this month",
 	"no_purchase": "Your purchases will show here once put away",
 	"no_match": "No purchase found",
@@ -28,17 +26,17 @@
 	"more_than": "{amount} more than in {month}",
 	"same_as": "Same as in {month}",
 	"item_count": "{count, plural, one {# item} other {# items}}",
-	"purchase_count": "{count, plural, one {# purchase} other {# purchases}}",
 	"remove": {
 		"title": "Delete this trip?",
 		"description": "It leaves the history and the totals. Your pantry does not change.",
 		"action": "Delete this trip"
 	},
 	"month_total": "{month}: {amount}",
-	"period": "Period",
-	"periods": {
+	"views": {
 		"month": "Month",
-		"year": "Year"
+		"year": "Year",
+		"products": "Products",
+		"trips": "Trips"
 	},
 	"year": {
 		"previous": "Previous year",

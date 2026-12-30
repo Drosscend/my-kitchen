@@ -5,11 +5,10 @@ import { type ReactNode } from 'react';
 import { type Data } from '@generated/data';
 import { CategoryMark } from '~/components/category_mark';
 import { Page } from '~/components/page';
+import { PurchaseViews } from '~/components/purchase_views';
 import { ReceiptsToCheck } from '~/components/receipts_to_check';
 import { ShoppingHeader } from '~/components/shopping_header';
-import { SpendingPeriods } from '~/components/spending_periods';
 import { TripList } from '~/components/trip_list';
-import { Button } from '~/components/ui/button';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
@@ -121,11 +120,9 @@ function SpendingPart({
 
 export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 	const t = useTranslate();
-	const household = useHousehold();
 	const dates = useDateFormat();
 	const settings = useInventorySettings();
 	const { money, change } = useMoneyFormat(settings.currency);
-	const params = { household: household.id };
 	const { total, food, nonFood } = spending.spending;
 	const title = dates.month(spending.month);
 
@@ -135,7 +132,7 @@ export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 			<Page>
 				<ShoppingHeader current="purchases" receiptCount={receipts.length} />
 				<ReceiptsToCheck receipts={receipts} />
-				{settings.tracksPrices && <SpendingPeriods current="month" />}
+				<PurchaseViews current="month" />
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
 					<section className="rounded-[14px] border bg-card px-4 pt-1.5 pb-4 sm:px-6">
 						<div className="flex items-center justify-between">
@@ -200,11 +197,6 @@ export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 						<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
 							<h2 className="mb-1 text-xl">{t('spending.trips')}</h2>
 							<TripList trips={spending.trips} />
-							<div className="border-t border-dashed py-1 text-center">
-								<Button variant="link" render={<Link route="purchases.index" routeParams={params} />}>
-									{t('spending.all_purchases')}
-								</Button>
-							</div>
 						</section>
 					) : (
 						<Empty className="rounded-[14px] border bg-card">
@@ -214,9 +206,6 @@ export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 								</EmptyMedia>
 								<EmptyTitle>{t('spending.no_trip')}</EmptyTitle>
 							</EmptyHeader>
-							<Button variant="link" render={<Link route="purchases.index" routeParams={params} />}>
-								{t('spending.all_purchases')}
-							</Button>
 						</Empty>
 					)}
 				</div>

@@ -320,6 +320,24 @@ function averageOf(purchases: PricedPurchase[]) {
 }
 
 /**
+ * A purchase from before the product joined the pantry goes with it by its name.
+ */
+export function groupByProduct<TPurchase extends Pick<PricedPurchase, 'ingredientId' | 'name'>>(
+	purchases: TPurchase[],
+) {
+	const linkedByName = new Map(
+		purchases.flatMap(({ ingredientId, name }) => (ingredientId === null ? [] : [[productKey(name), ingredientId]])),
+	);
+
+	const groups = Map.groupBy(
+		purchases,
+		({ ingredientId, name }) => ingredientId ?? linkedByName.get(productKey(name)) ?? productKey(name),
+	);
+
+	return [...groups.values()];
+}
+
+/**
  * The prices of a household, its purchases coming the last one first.
  */
 export function priceBook(purchases: PricedPurchase[], currency: Currency, today: string) {
@@ -458,16 +476,7 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency, today
 	 * Every product bought, with its whole purchases and those that can be compared, the last one first.
 	 */
 	function products() {
-		const linkedByName = new Map(
-			purchases.flatMap(({ ingredientId, name }) => (ingredientId === null ? [] : [[productKey(name), ingredientId]])),
-		);
-
-		const groups = Map.groupBy(
-			purchases,
-			({ ingredientId, name }) => ingredientId ?? linkedByName.get(productKey(name)) ?? productKey(name),
-		);
-
-		return [...groups.values()].map((bought) => ({ bought, compared: comparablePurchases(bought) }));
+		return groupByProduct(purchases).map((bought) => ({ bought, compared: comparablePurchases(bought) }));
 	}
 
 	/**

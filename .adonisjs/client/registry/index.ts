@@ -566,6 +566,12 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"receipts"],[1,"id"]],
     types: placeholder as Registry['receipts.destroy']['types'],
   },
+  'purchases.products': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/shopping/products',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"products"]],
+    types: placeholder as Registry['purchases.products']['types'],
+  },
   'purchases.index': {
     methods: ["GET","HEAD"],
     pattern: '/households/:household/shopping/purchases',

@@ -5,9 +5,9 @@ import { type ReactNode } from 'react';
 import { type Data } from '@generated/data';
 import { CategoryMark } from '~/components/category_mark';
 import { Page } from '~/components/page';
+import { PurchaseViews } from '~/components/purchase_views';
 import { ReceiptsToCheck } from '~/components/receipts_to_check';
 import { ShoppingHeader } from '~/components/shopping_header';
-import { SpendingPeriods } from '~/components/spending_periods';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { staggerDelay } from '~/lib/motion';
@@ -155,7 +155,7 @@ export default function YearSpendingPage({ spending, receipts }: PageProps) {
 			<Page>
 				<ShoppingHeader current="purchases" receiptCount={receipts.length} />
 				<ReceiptsToCheck receipts={receipts} />
-				<SpendingPeriods current="year" />
+				<PurchaseViews current="year" />
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
 					<div className="flex flex-col gap-5.5">
 						<section className="rounded-[14px] border bg-card px-4 pt-1.5 pb-4 sm:px-6">

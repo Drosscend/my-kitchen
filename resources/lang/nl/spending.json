@@ -1,6 +1,5 @@
 {
 	"my_purchases": "Mijn aankopen",
-	"by_month": "Per maand",
 	"track": "Prijzen bijhouden",
 	"currency": "Valuta",
 	"settings": "Aankopen en prijzen",
@@ -17,7 +16,6 @@
 	"food": "Eten en drinken",
 	"non_food": "De rest",
 	"trips": "Winkelbezoeken",
-	"all_purchases": "Al mijn aankopen",
 	"no_trip": "Geen aankoop deze maand",
 	"no_purchase": "Je aankopen verschijnen hier zodra ze zijn opgeruimd",
 	"no_match": "Geen aankoop gevonden",
@@ -28,17 +26,17 @@
 	"more_than": "{amount} meer dan in {month}",
 	"same_as": "Evenveel als in {month}",
 	"item_count": "{count, plural, one {# artikel} other {# artikelen}}",
-	"purchase_count": "{count, plural, one {# aankoop} other {# aankopen}}",
 	"remove": {
 		"title": "Dit winkelbezoek verwijderen?",
 		"description": "Het verdwijnt uit de geschiedenis en de totalen. Je voorraad verandert niet.",
 		"action": "Dit winkelbezoek verwijderen"
 	},
 	"month_total": "{month}: {amount}",
-	"period": "Periode",
-	"periods": {
+	"views": {
 		"month": "Maand",
-		"year": "Jaar"
+		"year": "Jaar",
+		"products": "Producten",
+		"trips": "Bezoeken"
 	},
 	"year": {
 		"previous": "Vorig jaar",

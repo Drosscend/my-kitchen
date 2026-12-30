@@ -1217,6 +1217,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/discard_receipt_controller').default['execute']>>>
     }
   }
+  'purchases.products': {
+    methods: ["GET","HEAD"]
+    pattern: '/households/:household/shopping/products'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/purchased_products_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/purchased_products_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/purchased_products_controller').default['render']>>>
+    }
+  }
   'purchases.index': {
     methods: ["GET","HEAD"]
     pattern: '/households/:household/shopping/purchases'
