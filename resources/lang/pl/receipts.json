@@ -1,0 +1,25 @@
+{
+	"scan": "Skanuj paragon",
+	"reading": "Odczytywanie paragonu",
+	"wait": "Mniej niż minuta",
+	"progress": "Paragon {current} z {total}",
+	"bad_photo": "Tego pliku nie da się otworzyć",
+	"to_check": "{count, plural, one {# paragon do sprawdzenia} few {# paragony do sprawdzenia} many {# paragonów do sprawdzenia} other {# paragonu do sprawdzenia}}",
+	"check": "Sprawdź paragon",
+	"lines_to_check": "{count, plural, one {# pozycja do sprawdzenia} few {# pozycje do sprawdzenia} many {# pozycji do sprawdzenia} other {# pozycji do sprawdzenia}}",
+	"bought_on": "Data zakupu",
+	"add_to_pantry": "Dodaj do spiżarni",
+	"sum_differs": "Pozycje dają razem {sum}",
+	"edit_line": "Pozycja z paragonu",
+	"is_food": "Żywność",
+	"price": "Zapłacona cena",
+	"remove_line": "Usuń tę pozycję",
+	"discard": {
+		"title": "Odrzucić ten odczyt?",
+		"description": "Nic nie zostanie odłożone ani zapisane. Paragon trzeba będzie zeskanować ponownie.",
+		"action": "Odrzuć ten odczyt"
+	},
+	"title": "Paragony",
+	"scanned_this_month": "Zeskanowane w tym miesiącu",
+	"usage": "{count} z {limit}"
+}

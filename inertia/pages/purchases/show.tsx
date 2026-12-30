@@ -21,7 +21,17 @@ type ShoppingTrip = Data.Inventory.ShoppingTrip;
 
 type PageProps = InertiaProps<{ trip: ShoppingTrip; settings: SpendingSettings; shops: string[] }>;
 
-function TripItems({ title, amount, items }: { title: string; amount: string | null; items: ShoppingTrip['items'] }) {
+interface TripItemsProps {
+	title: string;
+	amount: string | null;
+	items: ShoppingTrip['items'];
+	/**
+	 * Null once the household follows no price.
+	 */
+	money: ((cents: number) => string) | null;
+}
+
+function TripItems({ title, amount, items, money }: TripItemsProps) {
 	const quantities = useQuantityFormat();
 
 	return (
@@ -38,6 +48,9 @@ function TripItems({ title, amount, items }: { title: string; amount: string | n
 						{item.amount && (
 							<span className="shrink-0 text-muted-foreground tabular-nums">{quantities.toBuy(item.amount)}</span>
 						)}
+						{money && item.price !== null && (
+							<span className="min-w-16 shrink-0 text-right font-bold tabular-nums">{money(item.price)}</span>
+						)}
 					</li>
 				))}
 			</ul>
@@ -53,8 +66,8 @@ export default function ShowPurchases({ trip, settings, shops }: PageProps) {
 	const { money } = useMoneyFormat(settings.currency);
 	const [isEditing, setEditing] = useState(false);
 	const shop = trip.shop ?? t('spending.some_shop');
-	const stored = trip.items.filter(({ isStored }) => isStored);
-	const others = trip.items.filter(({ isStored }) => !isStored);
+	const stored = trip.items.filter(({ isFood }) => isFood);
+	const others = trip.items.filter(({ isFood }) => !isFood);
 	const total = settings.isTracked ? trip.total : null;
 
 	return (
@@ -110,9 +123,10 @@ export default function ShowPurchases({ trip, settings, shops }: PageProps) {
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
 					{stored.length > 0 && (
 						<TripItems
-							title={t('spending.stored')}
+							title={t('spending.food')}
 							amount={total === null || trip.nonFoodTotal === null ? null : money(total - trip.nonFoodTotal)}
 							items={stored}
+							money={settings.isTracked ? money : null}
 						/>
 					)}
 					{(others.length > 0 || (total !== null && Boolean(trip.nonFoodTotal))) && (
@@ -120,6 +134,7 @@ export default function ShowPurchases({ trip, settings, shops }: PageProps) {
 							title={t('spending.non_food')}
 							amount={total === null || trip.nonFoodTotal === null ? null : money(trip.nonFoodTotal)}
 							items={others}
+							money={settings.isTracked ? money : null}
 						/>
 					)}
 				</div>

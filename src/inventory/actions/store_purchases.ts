@@ -5,8 +5,6 @@ import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
-import { AddIngredient } from '#inventory/actions/add_ingredient';
-import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
 import { amountOf, type Amount, type InvalidPackError } from '#inventory/domain/amount';
 import {
 	CONTAINER_VALUES,
@@ -19,6 +17,7 @@ import { ShoppingTripIdentifier } from '#inventory/domain/shopping_trip_identifi
 import { StockChanged } from '#inventory/events/stock_changed';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { ShoppingTripRepository } from '#inventory/repositories/shopping_trip_repository';
+import { PurchaseWriter } from '#inventory/services/purchase_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
@@ -84,8 +83,7 @@ export class StorePurchases {
 		private readonly roles: HouseholdRoleQuery,
 		private readonly shoppingItems: ShoppingItemRepository,
 		private readonly trips: ShoppingTripRepository,
-		private readonly addIngredient: AddIngredient,
-		private readonly addIngredientBatch: AddIngredientBatch,
+		private readonly purchases: PurchaseWriter,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -133,7 +131,17 @@ export class StorePurchases {
 			const stored: Ingredient[] = [];
 
 			for (const purchase of bought) {
-				const ingredient = await this.#store(actor, purchase);
+				const { item } = purchase;
+				const { ingredientId, name, category, state } = item;
+
+				const ingredient = await this.purchases.store(actor, householdId, {
+					...purchase,
+					ingredientId,
+					name,
+					category,
+					state,
+				});
+
 				stored.push(ingredient);
 			}
 
@@ -171,46 +179,21 @@ export class StorePurchases {
 					ingredientId: stored[index].id,
 					name: item.name,
 					category: item.category,
-					isStored: true,
+					isFood: true,
 					amount,
+					price: null,
 				})),
 				...left.map((item) => ({
 					ingredientId: null,
 					name: item.name,
 					category: item.category,
-					isStored: false,
+					isFood: false,
 					amount: item.taken ?? item.wanted,
+					price: null,
 				})),
 			],
 		});
 
 		return id.toString();
-	}
-
-	/**
-	 * A purchase that cannot be counted with its ingredient, three onions beside 500 g, becomes another ingredient.
-	 */
-	async #store(actor: User, { item, amount, expiresOn, expiryKind }: Purchase) {
-		const batch = { householdId: item.householdId.toString(), ...amount, expiresOn, expiryKind };
-
-		const restocked = item.ingredientId
-			? await this.addIngredientBatch.execute(actor, { ...batch, id: item.ingredientId })
-			: null;
-
-		const result =
-			restocked && (restocked.ok || restocked.error.type !== 'incompatible_unit')
-				? restocked
-				: await this.addIngredient.execute(actor, {
-						...batch,
-						name: item.name,
-						category: item.category,
-						state: item.state,
-					});
-
-		if (!result.ok) {
-			throw new Error(`Cannot store the validated purchase ${item.id}: ${result.error.type}`);
-		}
-
-		return result.value;
 	}
 }

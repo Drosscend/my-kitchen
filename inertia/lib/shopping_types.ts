@@ -11,3 +11,9 @@ export type PlannedRecipe = Data.Recipes.PlannedRecipe;
 export type SpendingSettings = Data.Inventory.SpendingSettings;
 
 export type ShoppingTripSummary = Data.Inventory.ShoppingTripSummary;
+
+export type Receipt = Data.Inventory.Receipt;
+
+export type ReceiptLine = Receipt['lines'][number];
+
+export type ReceiptToCheck = Data.Inventory.ReceiptToCheck;

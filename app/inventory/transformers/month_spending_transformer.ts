@@ -5,7 +5,15 @@ import type { MonthSpendingView } from '#inventory/queries/month_spending_query'
 export default class MonthSpendingTransformer extends BaseTransformer<MonthSpendingView> {
 	toObject() {
 		return {
-			...this.pick(this.resource, ['month', 'previousMonth', 'nextMonth', 'spending', 'change', 'months']),
+			...this.pick(this.resource, [
+				'month',
+				'previousMonth',
+				'nextMonth',
+				'spending',
+				'change',
+				'months',
+				'categories',
+			]),
 			trips: ShoppingTripSummaryTransformer.transform(this.resource.trips),
 		};
 	}

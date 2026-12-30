@@ -118,8 +118,8 @@ test.group('Shopping trips', (group) => {
 		assert.equal(remembered?.boughtOn, today(ada.timeZone));
 		assert.equal(remembered?.storedCount, 1);
 		assert.containsSubset(remembered?.items, [
-			{ name: 'Poulet', isStored: true, amount: { quantity: 1000, unit: 'g', container: 'packet', size: 1000 } },
-			{ name: 'Lessive', isStored: false, amount: null },
+			{ name: 'Poulet', isFood: true, amount: { quantity: 1000, unit: 'g', container: 'packet', size: 1000 } },
+			{ name: 'Lessive', isFood: false, amount: null },
 		]);
 	});
 

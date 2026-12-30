@@ -1,7 +1,7 @@
 {
 	"translation": "Esta página es una traducción: solo la versión francesa es vinculante.",
 	"title": "Aviso legal",
-	"updated": "Actualizado el 25 de diciembre de 2026",
+	"updated": "Actualizado el 30 de diciembre de 2026",
 	"publisher": {
 		"title": "Titular del sitio",
 		"text": "Mon Garde-Manger es un sitio editado a título personal por Kévin Véronési, que es también responsable de la publicación.",
@@ -41,7 +41,7 @@
 	"account_title": "Cuenta",
 	"privacy": {
 		"title": "Política de privacidad",
-		"text": "El responsable del tratamiento es Kévin Véronési. Los datos solo se utilizan para hacer funcionar la aplicación: no se venden, no se usan con fines publicitarios ni se transfieren fuera de la Unión Europea, salvo a los servicios que tú decides utilizar (Google, asistentes conectados, notificaciones).",
+		"text": "El responsable del tratamiento es Kévin Véronési. Los datos solo se utilizan para hacer funcionar la aplicación: no se venden, no se usan con fines publicitarios ni se transfieren fuera de la Unión Europea, salvo a los servicios que tú decides utilizar (Google, asistentes conectados, notificaciones, lectura de tiques).",
 		"account": "Tu cuenta conserva tu correo electrónico, tu nombre, tu idioma, tu zona horaria y tu contraseña, guardada en forma de hash y nunca en claro. Estos datos son necesarios para el servicio que solicitas al crear una cuenta. Los demás miembros de tus hogares ven tu nombre y tu correo.",
 		"deletion_title": "Eliminación de la cuenta",
 		"deletion": "Cuando eliminas tu cuenta, puedes decir por qué. Tu respuesta se envía por correo electrónico al titular con la antigüedad de la cuenta, sin tu nombre ni tu dirección, y el motivo elegido se contabiliza en la medición de audiencia. Solo sirve para mejorar la aplicación.",
@@ -53,6 +53,8 @@
 		"google": "Si decides iniciar sesión con Google o vincular tu cuenta de Google, Google transmite tu nombre, tu correo electrónico, la indicación de que está verificado y tu identificador de Google. El identificador se conserva para reconocerte en los siguientes inicios de sesión, hasta que lo desvincules o elimines tu cuenta, al igual que tu correo y tu nombre si ese inicio de sesión crea tu cuenta. La aplicación nunca recibe tu contraseña de Google ni accede a ningún otro dato de tu cuenta de Google. Google trata esta información según su <policy>política de privacidad</policy>.",
 		"assistants_title": "Asistentes conectados",
 		"assistants": "Cuando autorizas a un asistente (Claude, ChatGPT…) en la página de consentimiento, puede leer y modificar en tu nombre el inventario, la lista de la compra y las recetas de todos tus hogares. La aplicación conserva esta autorización, el nombre del asistente, sus fechas de autorización y de último uso, y sus tokens en forma de hash. Lo que el asistente lee lo trata después la empresa que lo ofrece, según su propia política de privacidad, a veces fuera de la Unión Europea. Puedes revocar este acceso en cualquier momento desde tu cuenta.",
+		"receipts_title": "Lectura de los tiques",
+		"receipts": "Cuando escaneas un tique, la imagen o el PDF y los nombres de los productos de tu hogar se envían a Anthropic, en Estados Unidos, cuyo modelo Claude lee las líneas. Tu nombre y tu dirección no se adjuntan, pero lo impreso en el tique es visible: tapa un número de tarjeta si no quieres enviarlo. La aplicación elimina el archivo en cuanto se lee y solo guarda las líneas. Anthropic puede conservar lo enviado 30 días, y más tiempo si detecta un abuso. Puedes anotar tus compras sin escanear un tique.",
 		"mails_title": "Correos electrónicos",
 		"mails": "Tu dirección solo se usa para los correos relacionados con tu cuenta: confirmación de la dirección, restablecimiento de la contraseña, avisos de seguridad, invitaciones a un hogar y recordatorios de caducidad. Estos recordatorios están activados por defecto y se desactivan desde tu cuenta o con la baja en un clic de tu servicio de correo. No se te envía ningún boletín ni mensaje comercial.",
 		"mails_memory": "Para no enviarte dos veces el mismo recordatorio, la aplicación recuerda los lotes ya señalados y la fecha de envío.",

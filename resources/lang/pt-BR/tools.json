@@ -20,5 +20,6 @@
 	"link_recipe_ingredients": "Vincular uma receita à despensa",
 	"plan_recipe": "Planejar uma receita",
 	"list_shopping_trips": "Listar as idas ao mercado",
-	"record_trip_payment": "Anotar quanto custou uma compra"
+	"record_trip_payment": "Anotar quanto custou uma compra",
+	"add_shopping_trip": "Adicionar uma ida ao mercado"
 }

@@ -94,7 +94,8 @@ const SHOP_LOGOS = new Map([
 ]);
 
 export function ShopMark({ shop, className }: { shop: string | null; className?: string }) {
-	const logo = SHOP_LOGOS.get(normalizeText(shop ?? ''));
+	const name = normalizeText(shop ?? '');
+	const logo = SHOP_LOGOS.entries().find(([chain]) => name === chain || name.startsWith(`${chain} `))?.[1];
 
 	return (
 		<span

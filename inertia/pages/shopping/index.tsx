@@ -5,11 +5,19 @@ import { AddItemForm } from '~/components/add_item_form';
 import { Basket } from '~/components/basket';
 import { Page } from '~/components/page';
 import { PurchasesStored } from '~/components/purchases_stored';
+import { ReceiptsToCheck } from '~/components/receipts_to_check';
+import { ScanReceipt } from '~/components/scan_receipt';
 import { ShoppingList } from '~/components/shopping_list';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { type Catalog, type CommonProduct } from '~/lib/catalog';
-import { type PantryProduct, type PlannedRecipe, type SpendingSettings, type ShoppingItem } from '~/lib/shopping_types';
+import {
+	type PantryProduct,
+	type PlannedRecipe,
+	type ReceiptToCheck,
+	type SpendingSettings,
+	type ShoppingItem,
+} from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
@@ -19,6 +27,8 @@ type PageProps = InertiaProps<{
 	plannedRecipes: PlannedRecipe[];
 	settings: SpendingSettings;
 	shops: string[];
+	canScan: boolean;
+	receipts: ReceiptToCheck[];
 	pantry: PantryProduct[];
 	commonProducts: CommonProduct[];
 	catalog: Catalog;
@@ -29,6 +39,8 @@ export default function Shopping({
 	plannedRecipes,
 	settings,
 	shops,
+	canScan,
+	receipts,
 	pantry,
 	commonProducts,
 	catalog,
@@ -65,6 +77,8 @@ export default function Shopping({
 					<AddItemForm items={items} pantry={pantry} commonProducts={commonProducts} />
 				</div>
 
+				<ReceiptsToCheck receipts={receipts} />
+
 				{flash.purchased && (
 					<PurchasesStored
 						key={flash.purchased.payment ? 'paid' : flash.purchased.tripId}
@@ -82,6 +96,7 @@ export default function Shopping({
 							</EmptyMedia>
 							<EmptyTitle>{items.length > 0 ? t('shopping.all_in_basket') : t('shopping.empty')}</EmptyTitle>
 						</EmptyHeader>
+						{canScan && items.length === 0 && <ScanReceipt size="lg" className="h-12 px-6 text-base" />}
 					</Empty>
 				)}
 
@@ -91,7 +106,7 @@ export default function Shopping({
 					className="grid grid-cols-1 items-start gap-x-6 gap-y-8 pt-1 data-listed:pb-24 lg:data-basket:grid-cols-[minmax(0,1fr)_22rem] lg:data-listed:pb-0"
 				>
 					<ShoppingList items={items} plannedRecipes={plannedRecipes} catalog={catalog} />
-					<Basket items={items} catalog={catalog} />
+					<Basket items={items} catalog={catalog} canScan={canScan} />
 				</div>
 			</Page>
 		</>

@@ -1,0 +1,25 @@
+{
+	"scan": "Escanear um cupom",
+	"reading": "Lendo o cupom",
+	"wait": "Menos de um minuto",
+	"progress": "Cupom {current} de {total}",
+	"bad_photo": "Este arquivo não abre",
+	"to_check": "{count, plural, one {# cupom para conferir} other {# cupons para conferir}}",
+	"check": "Conferir o cupom",
+	"lines_to_check": "{count, plural, one {# linha para conferir} other {# linhas para conferir}}",
+	"bought_on": "Data da compra",
+	"add_to_pantry": "Adicionar à despensa",
+	"sum_differs": "As linhas somam {sum}",
+	"edit_line": "Linha do cupom",
+	"is_food": "Alimentos",
+	"price": "Preço pago",
+	"remove_line": "Remover esta linha",
+	"discard": {
+		"title": "Descartar esta leitura?",
+		"description": "Nada é guardado nem anotado. Será preciso escanear o cupom de novo.",
+		"action": "Descartar esta leitura"
+	},
+	"title": "Cupons fiscais",
+	"scanned_this_month": "Escaneados neste mês",
+	"usage": "{count} de {limit}"
+}

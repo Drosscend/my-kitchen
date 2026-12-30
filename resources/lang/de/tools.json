@@ -20,5 +20,6 @@
 	"link_recipe_ingredients": "Ein Rezept mit dem Vorrat verknüpfen",
 	"plan_recipe": "Ein Rezept planen",
 	"list_shopping_trips": "Einkäufe auflisten",
-	"record_trip_payment": "Kosten eines Einkaufs notieren"
+	"record_trip_payment": "Kosten eines Einkaufs notieren",
+	"add_shopping_trip": "Einen Einkauf hinzufügen"
 }

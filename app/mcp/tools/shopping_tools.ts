@@ -15,6 +15,7 @@ import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items';
 import { SaveTripPayment } from '#inventory/actions/save_trip_payment';
 import { StorePurchases } from '#inventory/actions/store_purchases';
+import { StoreReceipt } from '#inventory/actions/store_receipt';
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
 import {
 	CONTAINER_VALUES,
@@ -74,6 +75,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		shoppingTrips,
 		spendingSettings,
 		saveTripPayment,
+		storeReceipt,
 	] = await Promise.all([
 		app.container.make(ShoppingListQuery),
 		app.container.make(AddShoppingItems),
@@ -83,6 +85,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		app.container.make(ShoppingTripsQuery),
 		app.container.make(SpendingSettingsQuery),
 		app.container.make(SaveTripPayment),
+		app.container.make(StoreReceipt),
 	]);
 
 	const actor = toolbox.ctx.tokenOwner;
@@ -276,6 +279,37 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 				return trips && settings
 					? toolbox.result({ currency: settings.currency, trips })
 					: toolbox.refusal({ type: 'household_not_found' });
+			}),
+		),
+	);
+
+	toolbox.server.registerTool(
+		'add_shopping_trip',
+		{
+			title: toolbox.i18n.t('tools.add_shopping_trip'),
+			description: `Adds a shopping trip from a receipt the user gives you, with the price of each line. For an old receipt, isStocked is false: the trip joins the history and changes neither the stock nor the list. With isStocked, the food is also stored in the pantry, and what was bought leaves the list. Read list_shopping_trips first: a receipt already there must not be added twice. Name the products as list_ingredients does, and take each discount off its product. Categories: ${toolbox.categoryHelp}.`,
+			inputSchema: operationInput(vine.create(StoreReceipt.validator.schema.omit(['readingId'])), {
+				'shop': { description: 'The name of the chain, null when unknown' },
+				'boughtOn': { description: 'The day printed, as yyyy-MM-dd' },
+				'total': { description: 'What was paid, in cents: 2995 is 29.95' },
+				'lines.productId': { description: 'The id of the ingredient it is, from list_ingredients' },
+				'lines.isFood': { description: 'false for detergent, hygiene, bags or deposits' },
+				'lines.state': stateHint,
+				'lines.amount': { description: 'All that was bought on the line' },
+				'lines.amount.unit': unitHint,
+				'lines.amount.container': containerHint,
+				'lines.amount.size': sizeHint,
+				'lines.price': { description: 'What was paid for the whole line, in cents' },
+				'lines.expiresOn': expiresOnHint,
+			}),
+			outputSchema: toolSchema(vine.create({ tripId: vine.string(), storedCount: vine.number() })),
+			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+		},
+		toolbox.guard(async ({ household, ...input }) =>
+			toolbox.inHousehold(household, async (householdId) => {
+				const result = await storeReceipt.execute(actor, { ...input, householdId: householdId.toString() });
+
+				return result.ok ? toolbox.result(result.value) : toolbox.refusal(result.error);
 			}),
 		),
 	);

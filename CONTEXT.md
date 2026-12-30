@@ -78,7 +78,11 @@ Part of the inventory capability.
 
 **Shopping trip** ("Passage en magasin"): the purchases stored in one go, with their day, and what never reached the pantry. A member may add the shop and what it cost. Removing it changes nothing in the pantry.
 
-**Non-food** ("Le reste"): the part of a total that is not food. The rest of the total is food.
+**Receipt** ("Ticket"): what a shop printed, read by the application from a photo or a file, or by an assistant. It has the last word on what was bought and paid. An old one joins the history and changes neither the stock nor the list.
+
+**Receipt to check** ("Ticket à vérifier"): a receipt read, waiting for a member to store it or to throw it away. A line the reading is not sure of comes first.
+
+**Non-food** ("Le reste"): the part of a total that is not food. The rest of the total is food. A receipt gives it from its lines.
 
 **Spending settings** ("Achats et prix"): whether a household follows its prices, on by default, and its currency. Only the creator changes them. Off, the application asks and shows no price, and still remembers the trips.
 

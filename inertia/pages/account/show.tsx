@@ -10,7 +10,7 @@ import { AccountProfile } from '~/components/account_profile';
 import { DeleteAccount } from '~/components/delete_account';
 import { Page, PageHeader } from '~/components/page';
 import { ReceivedInvitations } from '~/components/received_invitations';
-import { SettingsCard, SettingsLinkRow, SettingsSection } from '~/components/settings';
+import { SettingsCard, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { useTranslate } from '~/lib/translate';
 import { usePushSubscription } from '~/lib/use_push_subscription';
@@ -22,6 +22,10 @@ type PageProps = InertiaProps<{
 	notifications: Data.Notifications.NotificationSettings;
 	pushDevices: Data.Notifications.PushDevice[];
 	isSharingKitchen: boolean;
+	/**
+	 * Null when no receipt can be read.
+	 */
+	receiptUsage: { count: number; limit: number } | null;
 	vapidPublicKey: string | null;
 	mcpUrl: string;
 	canSignInWithGoogle: boolean;
@@ -34,6 +38,7 @@ export default function ShowAccount({
 	notifications,
 	pushDevices,
 	isSharingKitchen,
+	receiptUsage,
 	vapidPublicKey,
 	mcpUrl,
 	canSignInWithGoogle,
@@ -72,6 +77,17 @@ export default function ShowAccount({
 							<SettingsSection id="assistants" title={t('account.assistants.title')}>
 								<AccountAssistants oauthConnections={oauthConnections} mcpUrl={mcpUrl} />
 							</SettingsSection>
+							{receiptUsage && (
+								<SettingsSection id="receipts" title={t('receipts.title')}>
+									<SettingsCard>
+										<SettingsRow label={t('receipts.scanned_this_month')}>
+											<span className="text-base font-bold tabular-nums">
+												{t('receipts.usage', { ...receiptUsage })}
+											</span>
+										</SettingsRow>
+									</SettingsCard>
+								</SettingsSection>
+							)}
 						</div>
 						<SettingsSection id="notifications" title={t('account.notifications.title')}>
 							<AccountNotifications

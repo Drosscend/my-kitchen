@@ -123,3 +123,7 @@ export function networkOf(address: string) {
 
 	return groups.slice(0, 4).join(':');
 }
+
+export const receiptThrottle = limiter.define('receipt', ({ auth }) =>
+	limiter.allowRequests(30).every('10 minutes').usingKey(`receipt_${auth.getUserOrFail().id}`),
+);

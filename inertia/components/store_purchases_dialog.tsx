@@ -1,13 +1,10 @@
 import { Form } from '@adonisjs/inertia/react';
-import { usePage } from '@inertiajs/react';
 import { PackageCheckIcon } from 'lucide-react';
 import { useState } from 'react';
-import { daysUntil } from '#core/dates';
-import { CategoryMark } from '~/components/category_mark';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
-import { ExpiryChoice } from '~/components/expiry_choice';
-import { ExpiryStamp } from '~/components/expiry_stamp';
+import { FreshDates } from '~/components/fresh_dates';
 import { PickForm } from '~/components/pick_form';
+import { ScanReceipt } from '~/components/scan_receipt';
 import { StockChange } from '~/components/stock_change';
 import { Button } from '~/components/ui/button';
 import { Checkbox } from '~/components/ui/checkbox';
@@ -21,6 +18,7 @@ import { useHousehold } from '~/lib/use_household';
 interface StorePurchasesDialogProps {
 	items: ShoppingItem[];
 	catalog: Catalog;
+	canScan: boolean;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }
@@ -29,31 +27,18 @@ type View = { name: 'summary' } | { name: 'dates' } | { name: 'pick'; id: Shoppi
 
 const SUMMARY: View = { name: 'summary' };
 
-export function StorePurchasesDialog({ items, catalog, open, onOpenChange }: StorePurchasesDialogProps) {
+export function StorePurchasesDialog({ items, catalog, canScan, open, onOpenChange }: StorePurchasesDialogProps) {
 	const t = useTranslate();
 	const format = useQuantityFormat();
 	const household = useHousehold();
-	const { today } = usePage().props;
 	const [view, setView] = useState(SUMMARY);
 	const [dates, setDates] = useState<Record<string, string | null>>({});
-	const [openId, setOpenId] = useState<string | null>(null);
 	const [keptHouseholdIds, setKeptHouseholdIds] = useState<string[]>([]);
 
 	const stored = items.filter((item) => !item.isHousehold || keptHouseholdIds.includes(item.id));
 	const fresh = stored.filter((item) => item.state === 'fresh');
 	const undated = fresh.filter((item) => !dates[item.id]).length;
 	const picked = view.name === 'pick' && items.find((item) => item.id === view.id);
-
-	function askForDates() {
-		setOpenId(fresh.find((item) => !(item.id in dates))?.id ?? null);
-		setView({ name: 'dates' });
-	}
-
-	function date(id: string, expiresOn: string | null) {
-		const next = { ...dates, [id]: expiresOn };
-		setDates(next);
-		setOpenId(fresh.find((item) => !(item.id in next))?.id ?? null);
-	}
 
 	function titleOf() {
 		if (picked) {
@@ -135,38 +120,9 @@ export function StorePurchasesDialog({ items, catalog, open, onOpenChange }: Sto
 										))}
 									</ul>
 								)}
-								{view.name === 'dates' && (
-									<ul className="-mt-2 divide-y divide-dashed">
-										{fresh.map((item) => (
-											<li key={item.id} data-open={openId === item.id ? '' : undefined} className="data-open:pb-3">
-												<button
-													type="button"
-													aria-expanded={openId === item.id}
-													onClick={() => setOpenId(openId === item.id ? null : item.id)}
-													className="flex min-h-12.5 w-full cursor-pointer items-center gap-3 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-												>
-													<CategoryMark category={item.category} className="size-7" />
-													<span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{item.name}</span>
-													<ExpiryStamp
-														expiryStatus="ok"
-														expiresOn={dates[item.id] ?? null}
-														daysLeft={dates[item.id] ? daysUntil(dates[item.id] ?? today, today) : null}
-													/>
-												</button>
-												{openId === item.id && (
-													<ExpiryChoice
-														label={t('shopping.store.expiry_of', { name: item.name })}
-														state={item.state}
-														expiresOn={dates[item.id] ?? null}
-														onChange={(expiresOn) => date(item.id, expiresOn)}
-													/>
-												)}
-											</li>
-										))}
-									</ul>
-								)}
+								{view.name === 'dates' && <FreshDates items={fresh} dates={dates} onChange={setDates} />}
 								{view.name === 'summary' && fresh.length > 0 ? (
-									<Button key="next" size="lg" className="h-12 text-base" onClick={askForDates}>
+									<Button key="next" size="lg" className="h-12 text-base" onClick={() => setView({ name: 'dates' })}>
 										{t('shopping.store.next')}
 									</Button>
 								) : (
@@ -176,6 +132,9 @@ export function StorePurchasesDialog({ items, catalog, open, onOpenChange }: Sto
 											? t('shopping.store.confirm_undated', { count: undated })
 											: t('shopping.store.confirm')}
 									</Button>
+								)}
+								{view.name === 'summary' && canScan && (
+									<ScanReceipt variant="outline" size="lg" className="h-12 text-base" />
 								)}
 							</>
 						)}

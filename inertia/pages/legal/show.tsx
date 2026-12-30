@@ -148,6 +148,10 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							<p>{t('legal.privacy.assistants')}</p>
 						</Subsection>
 
+						<Subsection title={t('legal.privacy.receipts_title')}>
+							<p>{t('legal.privacy.receipts')}</p>
+						</Subsection>
+
 						<Subsection title={t('legal.privacy.mails_title')}>
 							<p>{t('legal.privacy.mails')}</p>
 							<p>{t('legal.privacy.mails_memory')}</p>

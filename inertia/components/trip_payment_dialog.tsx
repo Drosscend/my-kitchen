@@ -3,11 +3,11 @@ import { CheckIcon } from 'lucide-react';
 import { useState } from 'react';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { FormField } from '~/components/form_field';
+import { MoneyField } from '~/components/money_field';
 import { ShopMark } from '~/components/shop_mark';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { readPayment, useMoneyFormat } from '~/lib/money';
 import { type SpendingSettings } from '~/lib/shopping_types';
@@ -27,35 +27,6 @@ interface TripPaymentFormProps {
 }
 
 const OTHER = 'other';
-
-function MoneyField({
-	label,
-	value,
-	symbol,
-	error,
-	onChange,
-}: {
-	label: string;
-	value: string;
-	symbol: string;
-	error?: string;
-	onChange: (value: string) => void;
-}) {
-	return (
-		<FormField label={label} error={error}>
-			<InputGroup className="h-12">
-				<InputGroupInput
-					inputMode="decimal"
-					autoComplete="off"
-					value={value}
-					onChange={(event) => onChange(event.target.value)}
-					className="text-lg tabular-nums"
-				/>
-				<InputGroupAddon align="inline-end">{symbol}</InputGroupAddon>
-			</InputGroup>
-		</FormField>
-	);
-}
 
 function TripPaymentForm({ tripId, payment, isJustStored = false, settings, shops, onDone }: TripPaymentFormProps) {
 	const t = useTranslate();

@@ -47,5 +47,9 @@
 	"missing_quantity": "Dis combien tu en as pris",
 	"already_taken_out": "Les ingrédients de cette recette ont déjà été retirés du garde-manger",
 	"shopping_trip_not_found": "Passage en magasin introuvable",
-	"non_food_over_total": "Le hors alimentaire dépasse le total"
+	"non_food_over_total": "Le hors alimentaire dépasse le total",
+	"receipt_unreadable": "Je n’arrive pas à lire ce ticket. Pose-le à plat, bien éclairé, et prends-le en entier.",
+	"receipt_reader_unavailable": "La lecture des tickets n’est pas disponible pour le moment. Tu peux ranger tes achats sans ticket.",
+	"receipt_quota_reached": "Tu as scanné {limit} tickets ce mois-ci, c’est le maximum. La lecture reprend le mois prochain.",
+	"receipt_not_found": "Ce ticket a déjà été rangé ou jeté"
 }

@@ -1,0 +1,25 @@
+{
+	"scan": "Escanear un tique",
+	"reading": "Leyendo el tique",
+	"wait": "Menos de un minuto",
+	"progress": "Tique {current} de {total}",
+	"bad_photo": "Este archivo no se abre",
+	"to_check": "{count, plural, one {# tique por revisar} other {# tiques por revisar}}",
+	"check": "Revisar el tique",
+	"lines_to_check": "{count, plural, one {# línea por revisar} other {# líneas por revisar}}",
+	"bought_on": "Fecha de compra",
+	"add_to_pantry": "Añadir a la despensa",
+	"sum_differs": "Las líneas suman {sum}",
+	"edit_line": "Línea del tique",
+	"is_food": "Alimentación",
+	"price": "Precio pagado",
+	"remove_line": "Quitar esta línea",
+	"discard": {
+		"title": "¿Descartar esta lectura?",
+		"description": "No se guarda ni se anota nada. Habrá que escanear el tique de nuevo.",
+		"action": "Descartar esta lectura"
+	},
+	"title": "Tiques de compra",
+	"scanned_this_month": "Escaneados este mes",
+	"usage": "{count} de {limit}"
+}

@@ -192,6 +192,14 @@ export interface QueueSchedules {
   to_date: Int8 | null;
 }
 
+export interface ReceiptReadings {
+  content: Json | null;
+  created_at: Timestamp;
+  household_id: string;
+  id: string;
+  user_id: string | null;
+}
+
 export interface RecipeIngredients {
   amount: number | null;
   id: string;
@@ -254,8 +262,9 @@ export interface ShoppingTripItems {
   container: string | null;
   id: Generated<Int8>;
   ingredient_id: string | null;
-  is_stored: boolean;
+  is_food: boolean;
   name: string;
+  price: number | null;
   quantity: number | null;
   size: number | null;
   trip_id: string;
@@ -308,6 +317,7 @@ export interface DB {
   push_subscriptions: PushSubscriptions;
   queue_jobs: QueueJobs;
   queue_schedules: QueueSchedules;
+  receipt_readings: ReceiptReadings;
   recipe_ingredients: RecipeIngredients;
   recipe_steps: RecipeSteps;
   recipes: Recipes;

@@ -1,0 +1,25 @@
+{
+	"scan": "Scan a receipt",
+	"reading": "Reading the receipt",
+	"wait": "Less than a minute",
+	"progress": "Receipt {current} of {total}",
+	"bad_photo": "This file does not open",
+	"to_check": "{count, plural, one {# receipt to check} other {# receipts to check}}",
+	"check": "Check the receipt",
+	"lines_to_check": "{count, plural, one {# line to check} other {# lines to check}}",
+	"bought_on": "Bought on",
+	"add_to_pantry": "Add to the pantry",
+	"sum_differs": "The lines add up to {sum}",
+	"edit_line": "Receipt line",
+	"is_food": "Food",
+	"price": "Price paid",
+	"remove_line": "Remove this line",
+	"discard": {
+		"title": "Throw this reading away?",
+		"description": "Nothing is stored nor recorded. The receipt will have to be scanned again.",
+		"action": "Throw this reading away"
+	},
+	"title": "Receipts",
+	"scanned_this_month": "Scanned this month",
+	"usage": "{count} of {limit}"
+}

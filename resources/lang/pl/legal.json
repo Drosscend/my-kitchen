@@ -1,7 +1,7 @@
 {
 	"translation": "Ta strona jest tłumaczeniem: wiążąca jest wyłącznie wersja francuska.",
 	"title": "Informacje prawne",
-	"updated": "Aktualizacja: 25 grudnia 2026",
+	"updated": "Aktualizacja: 30 grudnia 2026",
 	"publisher": {
 		"title": "Wydawca serwisu",
 		"text": "Wydawcą serwisu Mon Garde-Manger jest osoba prywatna, Kévin Véronési, odpowiedzialna także za publikację treści.",
@@ -41,7 +41,7 @@
 	"account_title": "Konto",
 	"privacy": {
 		"title": "Dane osobowe",
-		"text": "Administratorem danych jest Kévin Véronési. Dane służą wyłącznie do działania aplikacji: nie są sprzedawane, wykorzystywane do celów reklamowych ani przekazywane poza Unię Europejską, z wyjątkiem usług, z których korzystasz z własnego wyboru (Google, połączeni asystenci, powiadomienia).",
+		"text": "Administratorem danych jest Kévin Véronési. Dane służą wyłącznie do działania aplikacji: nie są sprzedawane, wykorzystywane do celów reklamowych ani przekazywane poza Unię Europejską, z wyjątkiem usług, z których korzystasz z własnego wyboru (Google, połączeni asystenci, powiadomienia, odczyt paragonów).",
 		"account": "Konto przechowuje twój adres e-mail, imię, język, strefę czasową i hasło, zapisane w postaci skrótu, nigdy jawnie. Dane te są niezbędne do świadczenia usługi, o którą prosisz, zakładając konto. Pozostali domownicy twoich domów widzą twoje imię i adres.",
 		"deletion_title": "Usunięcie konta",
 		"deletion": "Usuwając konto, możesz podać powód. Odpowiedź trafia e-mailem do wydawcy razem z wiekiem konta, bez twojego imienia i adresu, a wybrany powód jest liczony w statystykach odwiedzin. Służy to wyłącznie ulepszaniu aplikacji.",
@@ -53,6 +53,8 @@
 		"google": "Jeśli logujesz się przez Google lub łączysz swoje konto Google, Google przekazuje twoje imię i nazwisko, adres e-mail, informację o jego zweryfikowaniu oraz twój identyfikator Google. Identyfikator jest przechowywany, aby rozpoznać cię przy kolejnych logowaniach, do czasu odłączenia go lub usunięcia konta, podobnie jak adres i imię, jeśli takie logowanie tworzy konto. Aplikacja nigdy nie otrzymuje twojego hasła Google i nie ma dostępu do żadnych innych danych z konta Google. Google przetwarza te informacje zgodnie ze swoją <policy>polityką prywatności</policy>.",
 		"assistants_title": "Połączeni asystenci",
 		"assistants": "Gdy na stronie zgody zezwolisz asystentowi (Claude, ChatGPT…) na dostęp, może on w twoim imieniu odczytywać i zmieniać zapasy, listę zakupów i przepisy wszystkich twoich domów. Aplikacja przechowuje tę zgodę, nazwę asystenta, daty udzielenia zgody i ostatniego użycia oraz jego tokeny w postaci skrótu. To, co asystent odczyta, przetwarza następnie jego dostawca, zgodnie z własną polityką prywatności, czasem poza Unią Europejską. Ten dostęp możesz cofnąć w każdej chwili na swoim koncie.",
+		"receipts_title": "Odczyt paragonów",
+		"receipts": "Gdy skanujesz paragon, obraz lub plik PDF oraz nazwy produktów twojego domu są wysyłane do firmy Anthropic w Stanach Zjednoczonych, której model Claude odczytuje pozycje. Twoje imię i adres nie są dołączane, ale to, co wydrukowano na paragonie, jest widoczne: zakryj numer karty, jeśli nie chcesz go wysyłać. Aplikacja usuwa plik zaraz po odczytaniu i zachowuje tylko pozycje. Anthropic może przechowywać wysłane dane przez 30 dni, a dłużej, jeśli wykryje nadużycie. Możesz zapisywać zakupy bez skanowania paragonu.",
 		"mails_title": "E-maile",
 		"mails": "Twój adres służy wyłącznie do wiadomości związanych z kontem: potwierdzenia adresu, resetowania hasła, alertów bezpieczeństwa, zaproszeń do domu i przypomnień o datach ważności. Przypomnienia są domyślnie włączone, a wyłączysz je na swoim koncie lub jednym kliknięciem w swojej poczcie. Nie wysyłamy newslettera ani żadnych informacji handlowych.",
 		"mails_memory": "Aby nie wysyłać ci dwa razy tego samego przypomnienia, aplikacja zapamiętuje zgłoszone już opakowania i datę wysyłki.",

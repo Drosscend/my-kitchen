@@ -4,6 +4,7 @@ import { test } from '@japa/runner';
 import { db } from '#shared/services/db';
 import { inDays } from '#tests/helpers/dates';
 import { householdPath, joinHousehold, ownHousehold } from '#tests/helpers/households';
+import { addReading } from '#tests/helpers/receipts';
 import { addRecipe, BREAD } from '#tests/helpers/recipes';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
@@ -16,6 +17,7 @@ async function storedKitchens() {
 		ingredients: await db.selectFrom('ingredients').selectAll().execute(),
 		batches: await db.selectFrom('ingredient_batches').selectAll().execute(),
 		shoppingItems: await db.selectFrom('shopping_items').selectAll().execute(),
+		receiptReadings: await db.selectFrom('receipt_readings').selectAll().execute(),
 		shoppingTrips: await db.selectFrom('shopping_trips').selectAll().execute(),
 		spendingSettings: await db.selectFrom('spending_settings').selectAll().execute(),
 		recipes: await db.selectFrom('recipes').selectAll().execute(),
@@ -71,7 +73,10 @@ test.group('Another household', (group) => {
 			.json({ purchases: [], discarded: [detergent.id] });
 		const trip = await db.selectFrom('shopping_trips').select('id').executeTakeFirstOrThrow();
 
+		const reading = await addReading(ada, adaHouseholdId);
+
 		const ids = new Map([
+			['receipts', reading],
 			['purchases', trip.id],
 			['inventory', batch.ingredient_id],
 			['shopping', item.id],

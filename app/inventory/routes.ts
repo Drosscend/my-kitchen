@@ -1,6 +1,7 @@
 import router from '@adonisjs/core/services/router';
 import { HOUSEHOLD_ID_PATTERN } from '#households/domain/household_identifier';
 import { middleware } from '#start/kernel';
+import { receiptThrottle } from '#start/limiter';
 
 const InventoryController = () => import('#app/inventory/controllers/inventory_controller');
 const AddIngredientController = () => import('#app/inventory/controllers/add_ingredient_controller');
@@ -28,6 +29,10 @@ const ShoppingTripController = () => import('#app/inventory/controllers/shopping
 const SaveTripPaymentController = () => import('#app/inventory/controllers/save_trip_payment_controller');
 const RemoveShoppingTripController = () => import('#app/inventory/controllers/remove_shopping_trip_controller');
 const UpdateSpendingSettingsController = () => import('#app/inventory/controllers/update_spending_settings_controller');
+const ReadReceiptController = () => import('#app/inventory/controllers/read_receipt_controller');
+const ReceiptController = () => import('#app/inventory/controllers/receipt_controller');
+const StoreReceiptController = () => import('#app/inventory/controllers/store_receipt_controller');
+const DiscardReceiptController = () => import('#app/inventory/controllers/discard_receipt_controller');
 
 router
 	.group(() => {
@@ -55,6 +60,10 @@ router
 		router
 			.put('shopping/spending/settings', [UpdateSpendingSettingsController, 'execute'])
 			.as('spending.settings.update');
+		router.post('shopping/receipts', [ReadReceiptController, 'execute']).as('receipts.read').use(receiptThrottle);
+		router.get('shopping/receipts/:id', [ReceiptController, 'render']).as('receipts.show');
+		router.post('shopping/receipts/:id', [StoreReceiptController, 'execute']).as('receipts.store');
+		router.delete('shopping/receipts/:id', [DiscardReceiptController, 'execute']).as('receipts.destroy');
 		router.get('shopping/purchases', [ShoppingTripsController, 'render']).as('purchases.index');
 		router.get('shopping/purchases/:id', [ShoppingTripController, 'render']).as('purchases.show');
 		router.put('shopping/purchases/:id/payment', [SaveTripPaymentController, 'execute']).as('purchases.payment.update');

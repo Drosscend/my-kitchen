@@ -1,7 +1,7 @@
 {
 	"translation": "This page is a translation: only the French version is binding.",
 	"title": "Legal notice",
-	"updated": "Updated on 25 December 2026",
+	"updated": "Updated on 30 December 2026",
 	"publisher": {
 		"title": "Publisher",
 		"text": "Mon Garde-Manger is published on a personal basis by Kévin Véronési, who is also its publication director.",
@@ -41,7 +41,7 @@
 	"account_title": "Account",
 	"privacy": {
 		"title": "Personal data",
-		"text": "The data controller is Kévin Véronési. The data is only used to run the application: it is neither sold, nor used for advertising, nor transferred outside the European Union, except to the services you choose to use yourself (Google, connected assistants, notifications).",
+		"text": "The data controller is Kévin Véronési. The data is only used to run the application: it is neither sold, nor used for advertising, nor transferred outside the European Union, except to the services you choose to use yourself (Google, connected assistants, notifications, reading receipts).",
 		"account": "Your account keeps your email address, your first name, your language, your time zone and your password, stored as a hash and never in clear. This data is needed for the service you ask for when you create an account. The other members of your households see your first name and your address.",
 		"deletion_title": "Deleting the account",
 		"deletion": "When you delete your account, you can say why. Your answer is sent by email to the publisher with the age of the account, without your name or address, and the reason you chose is counted in the audience measurement. It is only used to improve the application.",
@@ -53,6 +53,8 @@
 		"google": "If you choose to sign in with Google or to link your Google account, Google passes on your name, your email address, the fact that it is verified and your Google identifier. The identifier is kept to recognise you the next times you sign in, until you unlink it or delete your account, along with your address and first name if signing in creates your account. The application never receives your Google password and accesses no other data of your Google account. Google handles this information according to its <policy>privacy policy</policy>.",
 		"assistants_title": "Connected assistants",
 		"assistants": "When you allow an assistant (Claude, ChatGPT…) on the consent page, it can read and change, on your behalf, the inventory, the shopping list and the recipes of all your households. The application keeps this authorisation, the name of the assistant, the dates it was allowed and last used, and its tokens as hashes. What the assistant reads is then processed by its publisher, according to its own privacy policy, sometimes outside the European Union. You can revoke this access at any time from your account.",
+		"receipts_title": "Reading receipts",
+		"receipts": "When you scan a receipt, the picture or the PDF and the names of the products of your household are sent to Anthropic, in the United States, whose Claude model reads the lines. Your name and address are not attached, but what is printed on the receipt can be seen: hide a card number if you do not want to send it. The application deletes the file as soon as it is read and only keeps the lines. Anthropic may keep what was sent for 30 days, and longer if it detects abuse. You can record your purchases without scanning a receipt.",
 		"mails_title": "Emails",
 		"mails": "Your address is only used for emails about your account: address confirmation, password reset, security alerts, household invitations and expiry reminders. These reminders are on by default and can be turned off from your account or with the one-click unsubscribe of your mailbox. You are sent no newsletter and no commercial message.",
 		"mails_memory": "So as not to send you the same reminder twice, the application remembers the packs already mentioned and the date of sending.",

@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/react';
 import { ArrowLeftIcon, ArrowRightIcon, ReceiptTextIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { type Data } from '@generated/data';
+import { CategoryMark } from '~/components/category_mark';
 import { Page } from '~/components/page';
 import { TripList } from '~/components/trip_list';
 import { Button } from '~/components/ui/button';
@@ -167,6 +168,17 @@ export default function MonthSpendingPage({ spending, settings }: PageProps) {
 									/>
 								</div>
 							</div>
+						)}
+						{settings.isTracked && spending.categories.length > 0 && (
+							<ul className="mt-3 border-t border-dashed pt-2">
+								{spending.categories.map(({ category, total: amount }) => (
+									<li key={category} className="flex min-h-10 items-center gap-3 text-base">
+										<CategoryMark category={category} className="size-7" />
+										<span className="min-w-0 flex-1 truncate">{t(`catalog.categories.${category}`)}</span>
+										<span className="tabular-nums">{money(amount)}</span>
+									</li>
+								))}
+							</ul>
 						)}
 					</section>
 

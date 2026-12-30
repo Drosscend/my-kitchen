@@ -1,0 +1,25 @@
+{
+	"scan": "Kassenbon scannen",
+	"reading": "Kassenbon wird gelesen",
+	"wait": "Weniger als eine Minute",
+	"progress": "Kassenbon {current} von {total}",
+	"bad_photo": "Diese Datei lässt sich nicht öffnen",
+	"to_check": "{count, plural, one {# Kassenbon zu prüfen} other {# Kassenbons zu prüfen}}",
+	"check": "Kassenbon prüfen",
+	"lines_to_check": "{count, plural, one {# Zeile zu prüfen} other {# Zeilen zu prüfen}}",
+	"bought_on": "Gekauft am",
+	"add_to_pantry": "In den Vorrat aufnehmen",
+	"sum_differs": "Die Zeilen ergeben {sum}",
+	"edit_line": "Zeile des Kassenbons",
+	"is_food": "Lebensmittel",
+	"price": "Bezahlter Preis",
+	"remove_line": "Diese Zeile entfernen",
+	"discard": {
+		"title": "Diese Lesung verwerfen?",
+		"description": "Nichts wird eingeräumt oder notiert. Der Kassenbon muss neu gescannt werden.",
+		"action": "Diese Lesung verwerfen"
+	},
+	"title": "Kassenbons",
+	"scanned_this_month": "Diesen Monat gescannt",
+	"usage": "{count} von {limit}"
+}

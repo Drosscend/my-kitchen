@@ -47,5 +47,9 @@
 	"missing_quantity": "Di cuánto has cogido",
 	"already_taken_out": "Los ingredientes de esta receta ya se han sacado de la despensa",
 	"shopping_trip_not_found": "Compra no encontrada",
-	"non_food_over_total": "Lo no alimentario supera el total"
+	"non_food_over_total": "Lo no alimentario supera el total",
+	"receipt_unreadable": "No consigo leer este tique. Ponlo plano, bien iluminado, y fotografíalo entero.",
+	"receipt_reader_unavailable": "La lectura de tiques no está disponible por ahora. Puedes guardar tus compras sin tique.",
+	"receipt_quota_reached": "Has escaneado {limit} tiques este mes, el máximo. La lectura vuelve el mes que viene.",
+	"receipt_not_found": "Este tique ya se guardó o se descartó"
 }

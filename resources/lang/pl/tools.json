@@ -20,5 +20,6 @@
 	"link_recipe_ingredients": "Połącz przepis ze spiżarnią",
 	"plan_recipe": "Zaplanuj przepis",
 	"list_shopping_trips": "Pokaż wizyty w sklepie",
-	"record_trip_payment": "Zapisz koszt zakupów"
+	"record_trip_payment": "Zapisz koszt zakupów",
+	"add_shopping_trip": "Dodaj wizytę w sklepie"
 }

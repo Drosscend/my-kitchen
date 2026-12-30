@@ -22,6 +22,7 @@ const env = await Env.create(new URL('../', import.meta.url), {
 	GOOGLE_CLIENT_SECRET: Env.schema.secret.optional(),
 	VAPID_PUBLIC_KEY: Env.schema.string.optional(),
 	VAPID_PRIVATE_KEY: Env.schema.secret.optional(),
+	ANTHROPIC_API_KEY: Env.schema.secret.optional(),
 });
 
 try {

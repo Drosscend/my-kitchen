@@ -10,12 +10,14 @@ interface NewShoppingTrip {
 	id: ShoppingTripIdentifier;
 	householdId: HouseholdIdentifier;
 	boughtOn: string;
+	payment?: TripPayment;
 	items: {
 		ingredientId: string | null;
 		name: string;
 		category: IngredientCategory;
-		isStored: boolean;
+		isFood: boolean;
 		amount: Amount | null;
+		price: number | null;
 	}[];
 }
 
@@ -29,7 +31,7 @@ export interface TripPayment {
 export class ShoppingTripRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	async insert({ id, householdId, boughtOn, items }: NewShoppingTrip) {
+	async insert({ id, householdId, boughtOn, payment, items }: NewShoppingTrip) {
 		const database = this.transactions.currentDatabase();
 
 		await database
@@ -38,6 +40,9 @@ export class ShoppingTripRepository {
 				id: id.toString(),
 				household_id: householdId.toString(),
 				bought_on: boughtOn,
+				shop: payment?.shop,
+				total: payment?.total,
+				non_food_total: payment?.nonFoodTotal,
 				created_at: new Date(),
 			})
 			.execute();
@@ -45,12 +50,13 @@ export class ShoppingTripRepository {
 		await database
 			.insertInto('shopping_trip_items')
 			.values(
-				items.map(({ ingredientId, name, category, isStored, amount }) => ({
+				items.map(({ ingredientId, name, category, isFood, amount, price }) => ({
 					trip_id: id.toString(),
 					ingredient_id: ingredientId,
 					name,
 					category,
-					is_stored: isStored,
+					is_food: isFood,
+					price,
 					quantity: amount?.quantity,
 					unit: amount?.unit,
 					container: amount?.container,

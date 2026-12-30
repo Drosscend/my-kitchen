@@ -1,0 +1,25 @@
+{
+	"scan": "Scanner un ticket",
+	"reading": "Lecture du ticket",
+	"wait": "Moins d’une minute",
+	"progress": "Ticket {current} sur {total}",
+	"bad_photo": "Ce fichier ne s’ouvre pas",
+	"to_check": "{count, plural, one {# ticket à vérifier} other {# tickets à vérifier}}",
+	"check": "Vérifier le ticket",
+	"lines_to_check": "{count, plural, one {# ligne à vérifier} other {# lignes à vérifier}}",
+	"bought_on": "Date d’achat",
+	"add_to_pantry": "Ajouter au garde-manger",
+	"sum_differs": "Les lignes font {sum} en tout",
+	"edit_line": "Ligne du ticket",
+	"is_food": "Alimentaire",
+	"price": "Prix payé",
+	"remove_line": "Retirer cette ligne",
+	"discard": {
+		"title": "Jeter cette lecture ?",
+		"description": "Rien n’est rangé ni noté. Il faudra scanner le ticket à nouveau.",
+		"action": "Jeter cette lecture"
+	},
+	"title": "Tickets de caisse",
+	"scanned_this_month": "Scannés ce mois-ci",
+	"usage": "{count} sur {limit}"
+}

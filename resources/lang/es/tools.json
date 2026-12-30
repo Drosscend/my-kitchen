@@ -20,5 +20,6 @@
 	"link_recipe_ingredients": "Vincular una receta a la despensa",
 	"plan_recipe": "Prever una receta",
 	"list_shopping_trips": "Listar las visitas a la tienda",
-	"record_trip_payment": "Anotar el precio de una compra"
+	"record_trip_payment": "Anotar el precio de una compra",
+	"add_shopping_trip": "Añadir una visita a la tienda"
 }

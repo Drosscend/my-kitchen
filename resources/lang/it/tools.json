@@ -20,5 +20,6 @@
 	"link_recipe_ingredients": "Collegare una ricetta alla dispensa",
 	"plan_recipe": "Prevedere una ricetta",
 	"list_shopping_trips": "Elencare le spese in negozio",
-	"record_trip_payment": "Annotare il costo di una spesa"
+	"record_trip_payment": "Annotare il costo di una spesa",
+	"add_shopping_trip": "Aggiungi una spesa in negozio"
 }

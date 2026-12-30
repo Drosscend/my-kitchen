@@ -54,6 +54,7 @@
     "@adonisjs/shield": "^9.0.1",
     "@adonisjs/static": "^2.0.2",
     "@adonisjs/vite": "^6.0.5",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@fontsource-variable/bricolage-grotesque": "^6.0.1",
     "@fontsource-variable/caveat": "^6.0.1",
     "@inertiajs/react": "^3.12.0",

@@ -1,7 +1,7 @@
 {
 	"translation": "Diese Seite ist eine Übersetzung: Rechtlich verbindlich ist allein die französische Fassung.",
 	"title": "Impressum",
-	"updated": "Stand: 25. Dezember 2026",
+	"updated": "Stand: 30. Dezember 2026",
 	"publisher": {
 		"title": "Anbieter der Website",
 		"text": "Mon Garde-Manger wird privat von Kévin Véronési betrieben, zugleich verantwortlich für den Inhalt.",
@@ -41,7 +41,7 @@
 	"account_title": "Konto",
 	"privacy": {
 		"title": "Datenschutz",
-		"text": "Verantwortlich für die Datenverarbeitung ist Kévin Véronési. Die Daten dienen allein dem Betrieb der Anwendung: Sie werden weder verkauft noch für Werbung genutzt noch außerhalb der Europäischen Union übermittelt, außer an Dienste, für die du dich selbst entscheidest (Google, verbundene Assistenten, Mitteilungen).",
+		"text": "Verantwortlich für die Datenverarbeitung ist Kévin Véronési. Die Daten dienen allein dem Betrieb der Anwendung: Sie werden weder verkauft noch für Werbung genutzt noch außerhalb der Europäischen Union übermittelt, außer an Dienste, für die du dich selbst entscheidest (Google, verbundene Assistenten, Mitteilungen, Lesen der Kassenbons).",
 		"account": "In deinem Konto werden deine E-Mail-Adresse, dein Vorname, deine Sprache, deine Zeitzone und dein Passwort gespeichert, letzteres nur als Hash und nie im Klartext. Diese Daten sind für den Dienst erforderlich, den du mit dem Erstellen eines Kontos anforderst. Die anderen Mitglieder deiner Haushalte sehen deinen Vornamen und deine Adresse.",
 		"deletion_title": "Löschung des Kontos",
 		"deletion": "Wenn du dein Konto löschst, kannst du sagen, warum. Deine Antwort geht per E-Mail an den Anbieter, zusammen mit dem Alter des Kontos, aber ohne deinen Namen und deine Adresse, und der gewählte Grund wird in der Reichweitenmessung gezählt. Sie dient nur dazu, die Anwendung zu verbessern.",
@@ -53,6 +53,8 @@
 		"google": "Wenn du dich mit Google anmeldest oder dein Google-Konto verknüpfst, übermittelt Google deinen Namen, deine E-Mail-Adresse, die Angabe, dass sie bestätigt ist, und deine Google-Kennung. Die Kennung wird gespeichert, um dich bei späteren Anmeldungen zu erkennen, bis du die Verknüpfung trennst oder dein Konto löschst, ebenso deine Adresse und dein Vorname, falls bei der Anmeldung dein Konto erstellt wird. Die Anwendung erhält nie dein Google-Passwort und greift auf keine anderen Daten deines Google-Kontos zu. Google verarbeitet diese Informationen gemäß seiner <policy>Datenschutzerklärung</policy>.",
 		"assistants_title": "Verbundene Assistenten",
 		"assistants": "Wenn du einem Assistenten (Claude, ChatGPT…) auf der Freigabeseite den Zugriff erlaubst, kann er in deinem Namen Vorrat, Einkaufsliste und Rezepte aller deiner Haushalte lesen und ändern. Die Anwendung speichert diese Freigabe, den Namen des Assistenten, das Datum der Freigabe und der letzten Nutzung sowie seine Tokens als Hash. Was der Assistent liest, verarbeitet anschließend sein Anbieter gemäß seiner eigenen Datenschutzerklärung, teils außerhalb der Europäischen Union. Du kannst diesen Zugriff jederzeit über dein Konto widerrufen.",
+		"receipts_title": "Lesen der Kassenbons",
+		"receipts": "Wenn du einen Kassenbon scannst, werden das Bild oder die PDF-Datei und die Namen der Produkte deines Haushalts an Anthropic in den USA gesendet, dessen Modell Claude die Zeilen liest. Dein Name und deine Adresse werden nicht mitgeschickt, aber alles auf dem Bon Gedruckte ist sichtbar: Verdecke eine Kartennummer, wenn du sie nicht senden möchtest. Die Anwendung löscht die Datei, sobald sie gelesen ist, und behält nur die Zeilen. Anthropic kann das Gesendete 30 Tage aufbewahren, bei erkanntem Missbrauch länger. Du kannst deine Einkäufe auch ohne Scan notieren.",
 		"mails_title": "E-Mails",
 		"mails": "Deine Adresse wird nur für E-Mails zu deinem Konto verwendet: Bestätigung der Adresse, Zurücksetzen des Passworts, Sicherheitshinweise, Einladungen in einen Haushalt und Ablaufwarnungen. Diese Warnungen sind standardmäßig eingeschaltet und lassen sich über dein Konto oder die Ein-Klick-Abmeldung deines E-Mail-Programms abschalten. Du bekommst weder Newsletter noch Werbung.",
 		"mails_memory": "Damit du dieselbe Warnung nicht zweimal bekommst, merkt sich die Anwendung die bereits gemeldeten Packungen und das Versanddatum.",

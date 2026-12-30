@@ -22,6 +22,8 @@ import type InventoryIngredientTransformer from '#app/inventory/transformers/ing
 import type InventoryMonthSpendingTransformer from '#app/inventory/transformers/month_spending_transformer'
 import type InventoryPantryProductTransformer from '#app/inventory/transformers/pantry_product_transformer'
 import type InventoryPurchasedProductTransformer from '#app/inventory/transformers/purchased_product_transformer'
+import type InventoryReceiptToCheckTransformer from '#app/inventory/transformers/receipt_to_check_transformer'
+import type InventoryReceiptTransformer from '#app/inventory/transformers/receipt_transformer'
 import type InventoryShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer'
 import type InventoryShoppingTripSummaryTransformer from '#app/inventory/transformers/shopping_trip_summary_transformer'
 import type InventoryShoppingTripTransformer from '#app/inventory/transformers/shopping_trip_transformer'
@@ -106,6 +108,14 @@ export namespace Data {
     export type PurchasedProduct = InferData<InventoryPurchasedProductTransformer>
     export namespace PurchasedProduct {
       export type Variants = InferVariants<InventoryPurchasedProductTransformer>
+    }
+    export type ReceiptToCheck = InferData<InventoryReceiptToCheckTransformer>
+    export namespace ReceiptToCheck {
+      export type Variants = InferVariants<InventoryReceiptToCheckTransformer>
+    }
+    export type Receipt = InferData<InventoryReceiptTransformer>
+    export namespace Receipt {
+      export type Variants = InferVariants<InventoryReceiptTransformer>
     }
     export type ShoppingItem = InferData<InventoryShoppingItemTransformer>
     export namespace ShoppingItem {

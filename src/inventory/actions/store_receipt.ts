@@ -1,0 +1,173 @@
+import { inject } from '@adonisjs/core';
+import vine from '@vinejs/vine';
+import { DateTime } from 'luxon';
+import { today } from '#core/dates';
+import { err, ok, type Result } from '#core/result';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { HouseholdLock } from '#households/services/household_lock';
+import { amountOf, type Amount, type InvalidPackError } from '#inventory/domain/amount';
+import {
+	CONTAINER_VALUES,
+	INGREDIENT_CATEGORY_VALUES,
+	INGREDIENT_STATE_VALUES,
+	INGREDIENT_UNIT_VALUES,
+} from '#inventory/domain/catalog';
+import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
+import { findProduct } from '#inventory/domain/pantry_product';
+import { ShoppingTripIdentifier } from '#inventory/domain/shopping_trip_identifier';
+import { StockChanged } from '#inventory/events/stock_changed';
+import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
+import { ReceiptReadingRepository } from '#inventory/repositories/receipt_reading_repository';
+import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
+import { ShoppingTripRepository } from '#inventory/repositories/shopping_trip_repository';
+import { PurchaseWriter } from '#inventory/services/purchase_writer';
+import { TransactionManager } from '#shared/services/transaction_manager';
+import type { HouseholdNotFoundError } from '#households/domain/household';
+import type { User } from '#identity/domain/user';
+import type { ReceiptNotFoundError } from '#inventory/domain/receipt';
+import type { InferInput } from '@vinejs/vine/types';
+
+type StoreReceiptResult = Result<
+	{ tripId: string; storedCount: number },
+	HouseholdNotFoundError | ReceiptNotFoundError | InvalidPackError | InvalidExpiryDateError
+>;
+
+/**
+ * A receipt says what was bought, whatever the list wanted: what it names leaves the list. An old one is only
+ * remembered, and changes neither the stock nor the list.
+ */
+@inject()
+export class StoreReceipt {
+	static readonly validator = vine.create({
+		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
+		readingId: vine.string().optional(),
+		shop: vine.string().trim().minLength(1).maxLength(60).nullable(),
+		boughtOn: vine.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+		total: vine.number().withoutDecimals().min(1).max(100_000_000).nullable(),
+		isStocked: vine.boolean(),
+		lines: vine
+			.array(
+				vine.object({
+					name: vine.string().trim().minLength(1).maxLength(100),
+					productId: vine.string().nullable().optional(),
+					category: vine.enum(INGREDIENT_CATEGORY_VALUES),
+					state: vine.enum(INGREDIENT_STATE_VALUES),
+					isFood: vine.boolean(),
+					amount: vine.object({
+						quantity: vine.number().positive(),
+						unit: vine.enum(INGREDIENT_UNIT_VALUES),
+						container: vine.enum(CONTAINER_VALUES).nullable().optional(),
+						size: vine.number().positive().nullable().optional(),
+					}),
+					price: vine.number().withoutDecimals().min(0).max(100_000_000).nullable(),
+					expiresOn: vine
+						.string()
+						.regex(/^\d{4}-\d{2}-\d{2}$/)
+						.nullable()
+						.optional(),
+				}),
+			)
+			.minLength(1)
+			.maxLength(200),
+	});
+
+	constructor(
+		private readonly household: HouseholdLock,
+		private readonly roles: HouseholdRoleQuery,
+		private readonly pantryProducts: PantryProductsQuery,
+		private readonly readings: ReceiptReadingRepository,
+		private readonly shoppingItems: ShoppingItemRepository,
+		private readonly trips: ShoppingTripRepository,
+		private readonly purchases: PurchaseWriter,
+		private readonly transactions: TransactionManager,
+	) {}
+
+	async execute(actor: User, input: InferInput<typeof StoreReceipt.validator>): Promise<StoreReceiptResult> {
+		const receipt = await StoreReceipt.validator.validate(input);
+		const { householdId, readingId, shop, boughtOn, isStocked } = receipt;
+		const total = receipt.total ?? (receipt.lines.reduce((sum, { price }) => sum + (price ?? 0), 0) || null);
+		const lines: ((typeof receipt.lines)[number] & { amount: Amount })[] = [];
+
+		if (!DateTime.fromISO(boughtOn).isValid || boughtOn > today(actor.timeZone)) {
+			return err({ type: 'invalid_expiry_date' });
+		}
+
+		for (const line of receipt.lines) {
+			const amount = amountOf(line.amount);
+			const date = line.expiresOn ? validateExpiryDate(line.expiresOn) : ok(null);
+
+			if (!amount.ok) {
+				return amount;
+			}
+
+			if (!date.ok) {
+				return date;
+			}
+
+			lines.push({ ...line, amount: amount.value });
+		}
+
+		return this.transactions.run(async (): Promise<StoreReceiptResult> => {
+			await this.household.acquire(householdId);
+			const role = await this.roles.execute(actor, householdId);
+
+			if (!role) {
+				return err({ type: 'household_not_found' });
+			}
+
+			const isKnown = readingId === undefined || (await this.readings.clear(householdId, readingId));
+
+			if (!isKnown) {
+				return err({ type: 'receipt_not_found' });
+			}
+
+			const products = (await this.pantryProducts.execute(actor, householdId)) ?? [];
+			const listed = await this.shoppingItems.listForHousehold(householdId);
+			const items = [];
+
+			for (const line of lines) {
+				const { name, category, state, isFood, amount, price, expiresOn = null } = line;
+				const product = isFood ? products.find(({ id }) => id === line.productId) : undefined;
+				let ingredientId = product?.id ?? null;
+
+				if (isStocked && isFood) {
+					const purchase = { ingredientId, name, category, state, amount, expiresOn };
+					const ingredient = await this.purchases.store(actor, householdId, purchase);
+					ingredientId = ingredient.id;
+				}
+
+				if (isStocked) {
+					const bought = listed.filter(
+						(item) =>
+							(ingredientId !== null && item.ingredientId === ingredientId) || item === findProduct(listed, name),
+					);
+
+					await this.shoppingItems.delete(
+						householdId,
+						bought.map((item) => item.id),
+					);
+				}
+
+				items.push({ ingredientId, name: product?.name ?? name, category, isFood, amount, price });
+			}
+
+			const nonFood = items.filter(({ isFood }) => !isFood).reduce((sum, { price }) => sum + (price ?? 0), 0);
+			const id = ShoppingTripIdentifier.generate();
+
+			await this.trips.insert({
+				id,
+				householdId,
+				boughtOn,
+				payment: { shop, total, nonFoodTotal: total === null ? null : Math.min(nonFood, total) },
+				items,
+			});
+
+			if (isStocked) {
+				await StockChanged.dispatch(actor, householdId);
+			}
+
+			return ok({ tripId: id.toString(), storedCount: isStocked ? items.filter(({ isFood }) => isFood).length : 0 });
+		});
+	}
+}

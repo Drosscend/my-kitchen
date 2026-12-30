@@ -5,6 +5,8 @@ import { useRef, useState } from 'react';
 import { type Data } from '@generated/data';
 import { CategoryMark } from '~/components/category_mark';
 import { Page, PageHeader } from '~/components/page';
+import { ReceiptsToCheck } from '~/components/receipts_to_check';
+import { ScanReceipt } from '~/components/scan_receipt';
 import { ShopMark } from '~/components/shop_mark';
 import { TripList } from '~/components/trip_list';
 import { Button } from '~/components/ui/button';
@@ -13,7 +15,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/in
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type SpendingSettings } from '~/lib/shopping_types';
+import { type ReceiptToCheck, type SpendingSettings } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
@@ -23,6 +25,8 @@ type PageProps = InertiaProps<{
 	months: Data.Inventory.TripMonth[];
 	products: Data.Inventory.PurchasedProduct[];
 	settings: SpendingSettings;
+	canScan: boolean;
+	receipts: ReceiptToCheck[];
 }>;
 
 const SEARCH_DELAY_MS = 250;
@@ -114,7 +118,7 @@ function PurchasedProductCard({ product }: { product: Data.Inventory.PurchasedPr
 	);
 }
 
-export default function Purchases({ search, months, products, settings }: PageProps) {
+export default function Purchases({ search, months, products, settings, canScan, receipts }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const dates = useDateFormat();
@@ -134,7 +138,8 @@ export default function Purchases({ search, months, products, settings }: PagePr
 					<ArrowLeftIcon data-icon="inline-start" />
 					{t('spending.by_month')}
 				</Button>
-				<PageHeader title={t('spending.my_purchases')} />
+				<PageHeader title={t('spending.my_purchases')} actions={canScan && <ScanReceipt size="lg" />} />
+				<ReceiptsToCheck receipts={receipts} />
 				<PurchaseSearch search={search} />
 				{isEmpty ? (
 					<Empty className="rounded-[14px] border bg-card">

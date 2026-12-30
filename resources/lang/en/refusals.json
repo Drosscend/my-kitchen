@@ -47,5 +47,9 @@
 	"missing_quantity": "Say how much you took",
 	"already_taken_out": "The ingredients of this recipe already left the pantry",
 	"shopping_trip_not_found": "Shopping trip not found",
-	"non_food_over_total": "Non-food is more than the total"
+	"non_food_over_total": "Non-food is more than the total",
+	"receipt_unreadable": "This receipt cannot be read. Lay it flat, well lit, and take it whole.",
+	"receipt_reader_unavailable": "Receipts cannot be read for now. You can put your purchases away without one.",
+	"receipt_quota_reached": "You scanned {limit} receipts this month, the most allowed. Reading resumes next month.",
+	"receipt_not_found": "This receipt was already stored or thrown away"
 }

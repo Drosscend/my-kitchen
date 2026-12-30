@@ -12,7 +12,10 @@ const bodyParserConfig = defineConfig({
 		types: ['application/json', 'application/json-patch+json', 'application/vnd.api+json', 'application/csp-report'],
 	},
 	multipart: {
-		types: [],
+		types: ['multipart/form-data'],
+		autoProcess: ['/households/:household/shopping/receipts'],
+		limit: '6mb',
+		maxFields: 5,
 	},
 });
 

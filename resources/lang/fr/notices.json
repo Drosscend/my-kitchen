@@ -28,5 +28,6 @@
 	"email_change_sent": "Un lien de confirmation a été envoyé à {email}, l’adresse changera une fois confirmée",
 	"recipe_taken_out": "Garde-manger à jour",
 	"trip_removed": "Passage supprimé",
-	"spending_off": "Prix désactivés. Tu peux les réactiver sur la page du foyer."
+	"spending_off": "Prix désactivés. Tu peux les réactiver sur la page du foyer.",
+	"receipt_stored": "{count, plural, =0 {Ticket ajouté à tes achats} one {# produit rangé} other {# produits rangés}}"
 }

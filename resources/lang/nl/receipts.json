@@ -1,0 +1,25 @@
+{
+	"scan": "Kassabon scannen",
+	"reading": "Kassabon wordt gelezen",
+	"wait": "Minder dan een minuut",
+	"progress": "Kassabon {current} van {total}",
+	"bad_photo": "Dit bestand gaat niet open",
+	"to_check": "{count, plural, one {# kassabon te controleren} other {# kassabonnen te controleren}}",
+	"check": "Kassabon controleren",
+	"lines_to_check": "{count, plural, one {# regel te controleren} other {# regels te controleren}}",
+	"bought_on": "Gekocht op",
+	"add_to_pantry": "Aan de voorraad toevoegen",
+	"sum_differs": "De regels zijn samen {sum}",
+	"edit_line": "Regel van de kassabon",
+	"is_food": "Eten en drinken",
+	"price": "Betaalde prijs",
+	"remove_line": "Deze regel verwijderen",
+	"discard": {
+		"title": "Deze lezing weggooien?",
+		"description": "Er wordt niets opgeruimd of genoteerd. De kassabon moet opnieuw worden gescand.",
+		"action": "Deze lezing weggooien"
+	},
+	"title": "Kassabonnen",
+	"scanned_this_month": "Deze maand gescand",
+	"usage": "{count} van {limit}"
+}

@@ -2,46 +2,6 @@
 import type { routes } from './index.ts'
 
 export interface ApiDefinition {
-  inventory: {
-    index: typeof routes['inventory.index']
-    store: typeof routes['inventory.store']
-    markdown: typeof routes['inventory.markdown']
-    update: typeof routes['inventory.update']
-    adjust: typeof routes['inventory.adjust']
-    destroy: typeof routes['inventory.destroy']
-    batches: {
-      store: typeof routes['inventory.batches.store']
-      update: typeof routes['inventory.batches.update']
-      destroy: typeof routes['inventory.batches.destroy']
-    }
-  }
-  expiryWarnings: {
-    update: typeof routes['expiry_warnings.update']
-  }
-  shopping: {
-    index: typeof routes['shopping.index']
-    store: typeof routes['shopping.store']
-    purchases: {
-      store: typeof routes['shopping.purchases.store']
-    }
-    restore: typeof routes['shopping.restore']
-    update: typeof routes['shopping.update']
-    destroy: typeof routes['shopping.destroy']
-  }
-  spending: {
-    show: typeof routes['spending.show']
-    settings: {
-      update: typeof routes['spending.settings.update']
-    }
-  }
-  purchases: {
-    index: typeof routes['purchases.index']
-    show: typeof routes['purchases.show']
-    payment: {
-      update: typeof routes['purchases.payment.update']
-    }
-    destroy: typeof routes['purchases.destroy']
-  }
   recipes: {
     index: typeof routes['recipes.index']
     create: typeof routes['recipes.create']
@@ -174,6 +134,52 @@ export interface ApiDefinition {
   invitations: {
     show: typeof routes['invitations.show']
     accept: typeof routes['invitations.accept']
+  }
+  inventory: {
+    index: typeof routes['inventory.index']
+    store: typeof routes['inventory.store']
+    markdown: typeof routes['inventory.markdown']
+    update: typeof routes['inventory.update']
+    adjust: typeof routes['inventory.adjust']
+    destroy: typeof routes['inventory.destroy']
+    batches: {
+      store: typeof routes['inventory.batches.store']
+      update: typeof routes['inventory.batches.update']
+      destroy: typeof routes['inventory.batches.destroy']
+    }
+  }
+  expiryWarnings: {
+    update: typeof routes['expiry_warnings.update']
+  }
+  shopping: {
+    index: typeof routes['shopping.index']
+    store: typeof routes['shopping.store']
+    purchases: {
+      store: typeof routes['shopping.purchases.store']
+    }
+    restore: typeof routes['shopping.restore']
+    update: typeof routes['shopping.update']
+    destroy: typeof routes['shopping.destroy']
+  }
+  spending: {
+    show: typeof routes['spending.show']
+    settings: {
+      update: typeof routes['spending.settings.update']
+    }
+  }
+  receipts: {
+    read: typeof routes['receipts.read']
+    show: typeof routes['receipts.show']
+    store: typeof routes['receipts.store']
+    destroy: typeof routes['receipts.destroy']
+  }
+  purchases: {
+    index: typeof routes['purchases.index']
+    show: typeof routes['purchases.show']
+    payment: {
+      update: typeof routes['purchases.payment.update']
+    }
+    destroy: typeof routes['purchases.destroy']
   }
   cooking: {
     start: typeof routes['cooking.start']

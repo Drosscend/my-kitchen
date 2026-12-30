@@ -20,5 +20,6 @@
 	"link_recipe_ingredients": "Relier une recette au garde-manger",
 	"plan_recipe": "Prévoir une recette",
 	"list_shopping_trips": "Lister les passages en magasin",
-	"record_trip_payment": "Noter le prix d’un passage"
+	"record_trip_payment": "Noter le prix d’un passage",
+	"add_shopping_trip": "Ajouter un passage en magasin"
 }

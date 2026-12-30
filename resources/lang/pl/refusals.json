@@ -47,5 +47,9 @@
 	"missing_quantity": "Podaj, ile wzięto",
 	"already_taken_out": "Składniki tego przepisu zostały już wyjęte ze spiżarni",
 	"shopping_trip_not_found": "Nie znaleziono zakupów",
-	"non_food_over_total": "Artykuły nieżywnościowe przekraczają sumę"
+	"non_food_over_total": "Artykuły nieżywnościowe przekraczają sumę",
+	"receipt_unreadable": "Nie udało się odczytać paragonu. Połóż go płasko, w dobrym świetle, i sfotografuj w całości.",
+	"receipt_reader_unavailable": "Odczyt paragonów jest teraz niedostępny. Możesz odłożyć zakupy bez paragonu.",
+	"receipt_quota_reached": "Limit {limit} paragonów w tym miesiącu został wykorzystany. Odczyt wróci w przyszłym miesiącu.",
+	"receipt_not_found": "Ten paragon został już odłożony lub odrzucony"
 }

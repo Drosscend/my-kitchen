@@ -20,5 +20,6 @@
 	"link_recipe_ingredients": "Een recept aan de voorraad koppelen",
 	"plan_recipe": "Een recept plannen",
 	"list_shopping_trips": "Winkelbezoeken tonen",
-	"record_trip_payment": "De kosten van een winkelbezoek noteren"
+	"record_trip_payment": "De kosten van een winkelbezoek noteren",
+	"add_shopping_trip": "Een winkelbezoek toevoegen"
 }

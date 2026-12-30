@@ -18,9 +18,10 @@ export interface ShoppingTripView {
 		category: IngredientCategory;
 		amount: Amount | null;
 		/**
-		 * False for what never reached the pantry, such as detergent.
+		 * False for what nobody eats, such as detergent.
 		 */
-		isStored: boolean;
+		isFood: boolean;
+		price: number | null;
 	}[];
 }
 
@@ -53,19 +54,20 @@ export class ShoppingTripQuery {
 		const items = await this.transactions
 			.currentDatabase()
 			.selectFrom('shopping_trip_items')
-			.select(['name', 'category', 'is_stored', 'quantity', 'unit', 'container', 'size'])
+			.select(['name', 'category', 'is_food', 'price', 'quantity', 'unit', 'container', 'size'])
 			.where('trip_id', '=', id)
 			.orderBy('id')
 			.execute();
 
 		return {
 			...trip,
-			storedCount: items.filter((item) => item.is_stored).length,
+			storedCount: items.filter((item) => item.is_food).length,
 			items: items.map((item) => ({
 				name: item.name,
 				category: parseCategory(item.category),
 				amount: parseAmount(item),
-				isStored: item.is_stored,
+				isFood: item.is_food,
+				price: item.price,
 			})),
 		};
 	}
