@@ -1,4 +1,5 @@
 {
+	"column": "Preis",
 	"title": "Preis: {name}",
 	"per_unit": "{price}/{unit}",
 	"more": "{amount} mehr als beim letzten Mal",

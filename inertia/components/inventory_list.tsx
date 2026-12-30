@@ -7,6 +7,7 @@ import { useTranslate } from '~/lib/translate';
 
 interface InventoryListProps {
 	ingredients: Ingredient[];
+	showsPrices: boolean;
 	total: number;
 	catalog: Catalog;
 	onAdd: () => void;
@@ -14,7 +15,7 @@ interface InventoryListProps {
 
 const COLUMNS = ['common.name', 'common.quantity', 'common.unit', 'common.category', 'common.state', 'expiry.label'];
 
-export function InventoryList({ ingredients, total, catalog, onAdd }: InventoryListProps) {
+export function InventoryList({ ingredients, showsPrices, total, catalog, onAdd }: InventoryListProps) {
 	const t = useTranslate();
 
 	if (ingredients.length === 0) {
@@ -39,7 +40,10 @@ export function InventoryList({ ingredients, total, catalog, onAdd }: InventoryL
 	}
 
 	return (
-		<div className="mb-2.5 overflow-hidden rounded-xl bg-card paper-stack [--row-columns:minmax(0,1fr)_8.5rem_4.5rem_10.5rem_10rem_8rem_2.25rem] xl:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem]">
+		<div
+			data-prices={showsPrices || undefined}
+			className="mb-2.5 overflow-hidden rounded-xl bg-card paper-stack [--row-columns:minmax(0,1fr)_8.5rem_4.5rem_10.5rem_10rem_8rem_2.25rem] xl:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem] xl:data-prices:[--row-columns:minmax(0,1fr)_8.5rem_5rem_10.5rem_10rem_8rem_8rem_2.25rem]"
+		>
 			<div
 				aria-hidden
 				className="hidden border-b-[1.5px] px-5 py-2.75 text-xs font-semibold text-muted-foreground lg:grid lg:grid-cols-(--row-columns) lg:items-center lg:gap-x-2 xl:gap-x-4"
@@ -47,10 +51,11 @@ export function InventoryList({ ingredients, total, catalog, onAdd }: InventoryL
 				{COLUMNS.map((column) => (
 					<span key={column}>{t(column)}</span>
 				))}
+				{showsPrices && <span className="hidden xl:block">{t('prices.column')}</span>}
 			</div>
 			<ul className="divide-y divide-dashed">
 				{ingredients.map((ingredient) => (
-					<InventoryRow key={ingredient.id} ingredient={ingredient} catalog={catalog} />
+					<InventoryRow key={ingredient.id} ingredient={ingredient} showsPrices={showsPrices} catalog={catalog} />
 				))}
 			</ul>
 		</div>

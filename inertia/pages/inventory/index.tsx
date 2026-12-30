@@ -69,6 +69,7 @@ export default function Inventory({ ingredients, catalog, commonProducts, showWe
 					)}
 					<InventoryList
 						ingredients={filtered}
+						showsPrices={ingredients.some(({ price }) => price !== null)}
 						total={ingredients.length}
 						catalog={catalog}
 						onAdd={() => setAdding(true)}

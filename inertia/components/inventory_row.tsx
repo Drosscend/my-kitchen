@@ -7,6 +7,7 @@ import { CategoryMark } from '~/components/category_mark';
 import { ExpiryStamp } from '~/components/expiry_stamp';
 import { IngredientDialog } from '~/components/ingredient_dialog';
 import { categoryIcon, stateIcon } from '~/components/option_icons';
+import { PriceDialog } from '~/components/price_dialog';
 import { StateMark } from '~/components/state_mark';
 import { Button } from '~/components/ui/button';
 import { FieldError } from '~/components/ui/field';
@@ -14,12 +15,14 @@ import { Input } from '~/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '~/components/ui/input-group';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
+import { type UnitPrice, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useIngredientActions } from '~/lib/use_ingredient_actions';
 
 interface InventoryRowProps {
 	ingredient: Ingredient;
+	showsPrices: boolean;
 	catalog: Catalog;
 }
 
@@ -29,7 +32,27 @@ function focus(button: HTMLButtonElement | null) {
 	button?.focus();
 }
 
-export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
+function PriceButton({ ingredient, price }: { ingredient: Ingredient; price: UnitPrice }) {
+	const t = useTranslate();
+	const label = usePriceFormat(price).perUnit(price.cents);
+
+	return (
+		<PriceDialog
+			product={{ name: ingredient.name, ingredientId: ingredient.id }}
+			trigger={
+				<button
+					type="button"
+					aria-label={`${t('common.labelled', { label: t('prices.see'), value: ingredient.name })}, ${label}`}
+					className="block h-9 max-w-full cursor-pointer truncate text-left text-sm font-semibold tabular-nums underline-offset-4 hover:underline"
+				>
+					{label}
+				</button>
+			}
+		/>
+	);
+}
+
+export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowProps) {
 	const { errors, update, updateField, adjust } = useIngredientActions(ingredient);
 	const catalogOptions = useCatalogOptions(catalog);
 	const t = useTranslate();
@@ -277,6 +300,11 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 			>
 				{expiry}
 			</button>
+			{showsPrices && (
+				<div className="hidden min-w-0 xl:block">
+					{ingredient.price && <PriceButton ingredient={ingredient} price={ingredient.price} />}
+				</div>
+			)}
 			<Button
 				variant="ghost"
 				size="icon"
