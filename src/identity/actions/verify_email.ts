@@ -66,6 +66,14 @@ export class VerifyEmail {
 			// A reset link waits in the mailbox the account just left.
 			if (previous.email !== user.email) {
 				await this.resetTokens.deleteForUser(userId);
+
+				await mail.sendLater(
+					new EmailChangedMail(
+						{ email: previous.email, locale: user.locale, timeZone: user.timeZone },
+						user.email,
+						new Date(),
+					),
+				);
 			}
 
 			return ok({ user, previousEmail: previous.email });
@@ -78,13 +86,6 @@ export class VerifyEmail {
 		const { user, previousEmail } = outcome.value;
 
 		if (previousEmail !== user.email) {
-			await mail.sendLater(
-				new EmailChangedMail(
-					{ email: previousEmail, locale: user.locale, timeZone: user.timeZone },
-					user.email,
-					new Date(),
-				),
-			);
 			await AccountAlert.dispatch(user, { type: 'email_changed' });
 		}
 

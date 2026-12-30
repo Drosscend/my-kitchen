@@ -23,12 +23,12 @@ export class PasswordWriter {
 		const user = await this.users.updatePassword(userId, passwordHash);
 		await this.resetTokens.deleteForUser(userId);
 		await this.verificationTokens.deleteAddressChangesForUser(userId, user.emailAddress);
+		await mail.sendLater(new PasswordChangedMail(user, new Date()));
 
 		return user;
 	}
 
 	async announce(user: User) {
-		await mail.sendLater(new PasswordChangedMail(user, new Date()));
 		await AccountAlert.dispatch(user, { type: 'password_changed' });
 	}
 }

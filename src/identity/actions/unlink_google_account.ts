@@ -40,12 +40,12 @@ export class UnlinkGoogleAccount {
 			}
 
 			const updated = await this.users.updateGoogleId(user.getIdentifier(), null);
+			await mail.sendLater(new GoogleLinkMail(updated, 'unlinked', new Date()));
 
 			return ok(updated);
 		});
 
 		if (unlinked.ok) {
-			await mail.sendLater(new GoogleLinkMail(unlinked.value, 'unlinked', new Date()));
 			await AccountAlert.dispatch(unlinked.value, { type: 'google_unlinked' });
 		}
 

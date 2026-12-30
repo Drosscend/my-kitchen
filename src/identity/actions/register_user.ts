@@ -4,7 +4,6 @@ import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import { defaultLocale, locales } from '#core/domain/locale';
 import { defaultTimeZone, knownTimeZone } from '#core/domain/time_zone';
-import { ok, type Result } from '#core/result';
 import { EmailAddress, MAX_EMAIL_LENGTH, type InvalidEmailAddressError } from '#identity/domain/email_address';
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '#identity/domain/password';
 import { MAX_NAME_LENGTH, validateFirstName, type InvalidFirstNameError, type User } from '#identity/domain/user';
@@ -13,6 +12,7 @@ import { AccountCreated } from '#identity/events/account_created';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
 import { EmailVerificationLink } from '#identity/services/email_verification_link';
 import { TransactionManager } from '#shared/services/transaction_manager';
+import type { Result } from '#core/result';
 import type { InferInput } from '@vinejs/vine/types';
 
 export type RegisterUserError = EmailAlreadyTakenError | InvalidEmailAddressError | InvalidFirstNameError;
@@ -57,7 +57,7 @@ export class RegisterUser {
 
 		const passwordHash = await hash.make(validated.password);
 
-		const registered = await this.transactions.run(async () => {
+		return this.transactions.run(async (): Promise<Result<User, RegisterUserError>> => {
 			const created = await this.users.createUser({
 				id: UserIdentifier.generate(),
 				name: name.value,
@@ -74,21 +74,13 @@ export class RegisterUser {
 			}
 
 			await AccountCreated.dispatch(created.value);
-			const verificationMail = isEmailVerified ? null : await this.verificationLink.issue(created.value);
 
-			return ok({ user: created.value, verificationMail });
+			if (!isEmailVerified) {
+				const verificationMail = await this.verificationLink.issue(created.value);
+				await mail.sendLater(verificationMail);
+			}
+
+			return created;
 		});
-
-		if (!registered.ok) {
-			return registered;
-		}
-
-		const { user, verificationMail } = registered.value;
-
-		if (verificationMail) {
-			await mail.sendLater(verificationMail);
-		}
-
-		return ok(user);
 	}
 }

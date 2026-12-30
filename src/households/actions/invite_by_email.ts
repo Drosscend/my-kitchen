@@ -50,7 +50,7 @@ export class InviteByEmail {
 
 		const token = generateSecureToken();
 
-		const invited = await this.transactions.run(async (): Promise<Result<{ name: string }, NotCreatorError>> => {
+		return this.transactions.run(async (): Promise<InviteByEmailResult> => {
 			const household = await this.households.lock(householdId);
 			const role = await this.roles.execute(actor, householdId);
 
@@ -67,24 +67,18 @@ export class InviteByEmail {
 				expiresAt: DateTime.now().plus({ days: INVITATION_VALIDITY_DAYS }).toJSDate(),
 			});
 
-			return ok(household);
+			await mail.sendLater(
+				new HouseholdInvitationMail(
+					{ email: email.value.toString(), locale: actor.locale, timeZone: actor.timeZone },
+					{
+						inviterName: actor.name,
+						householdName: household.name,
+						url: `${appUrl}${invitationPath(token.value)}`,
+					},
+				),
+			);
+
+			return ok(undefined);
 		});
-
-		if (!invited.ok) {
-			return invited;
-		}
-
-		await mail.sendLater(
-			new HouseholdInvitationMail(
-				{ email: email.value.toString(), locale: actor.locale, timeZone: actor.timeZone },
-				{
-					inviterName: actor.name,
-					householdName: invited.value.name,
-					url: `${appUrl}${invitationPath(token.value)}`,
-				},
-			),
-		);
-
-		return ok(undefined);
 	}
 }

@@ -106,15 +106,13 @@ export class SignInWithGoogle {
 				return err({ type: 'email_already_taken' });
 			}
 
-			return ok({
-				user: await this.users.updateGoogleId(existing.getIdentifier(), profile.googleId),
-				isNewAccount: false,
-				isNewLink: true,
-			});
+			const user = await this.users.updateGoogleId(existing.getIdentifier(), profile.googleId);
+			await mail.sendLater(new GoogleLinkMail(user, 'linked', new Date()));
+
+			return ok({ user, isNewAccount: false, isNewLink: true });
 		});
 
 		if (signedIn.ok && signedIn.value.isNewLink) {
-			await mail.sendLater(new GoogleLinkMail(signedIn.value.user, 'linked', new Date()));
 			await AccountAlert.dispatch(signedIn.value.user, { type: 'google_linked' });
 		}
 

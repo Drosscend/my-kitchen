@@ -17,18 +17,17 @@ export class SendEmailVerification {
 	) {}
 
 	async execute(actor: User): Promise<SendEmailVerificationResult> {
-		const verificationMail = await this.transactions.run(async () => {
+		return this.transactions.run(async (): Promise<SendEmailVerificationResult> => {
 			const user = await this.users.lockUserById(actor.getIdentifier());
 
-			return user && !user.isEmailVerified ? this.verificationLink.issue(user) : null;
+			if (!user || user.isEmailVerified) {
+				return err({ type: 'email_already_verified' });
+			}
+
+			const verificationMail = await this.verificationLink.issue(user);
+			await mail.sendLater(verificationMail);
+
+			return ok(undefined);
 		});
-
-		if (!verificationMail) {
-			return err({ type: 'email_already_verified' });
-		}
-
-		await mail.sendLater(verificationMail);
-
-		return ok(undefined);
 	}
 }

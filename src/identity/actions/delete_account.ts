@@ -44,11 +44,11 @@ export class DeleteAccount {
 	): Promise<Result<void, DeleteAccountError>> {
 		const validated = await DeleteAccount.validator.validate(input);
 
-		const deleted = await this.transactions.run(async (): Promise<Result<Date | null, DeleteAccountError>> => {
+		return this.transactions.run(async (): Promise<Result<void, DeleteAccountError>> => {
 			const user = await this.users.lockUserById(actor.getIdentifier());
 
 			if (!user) {
-				return ok(null);
+				return ok(undefined);
 			}
 
 			const confirmation = await this.#confirm(user, validated);
@@ -60,21 +60,14 @@ export class DeleteAccount {
 			await AccountDeleted.dispatch(user);
 			const createdAt = await this.users.deleteUser(user.getIdentifier());
 
-			return ok(createdAt);
+			const { reason, comment } = validated;
+
+			if (createdAt && reason) {
+				await mail.sendLater(new DepartureMail({ reason, comment, createdAt, deletedAt: new Date() }));
+			}
+
+			return ok(undefined);
 		});
-
-		if (!deleted.ok) {
-			return deleted;
-		}
-
-		const createdAt = deleted.value;
-		const { reason, comment } = validated;
-
-		if (createdAt && reason) {
-			await mail.sendLater(new DepartureMail({ reason, comment, createdAt, deletedAt: new Date() }));
-		}
-
-		return ok(undefined);
 	}
 
 	async #confirm(

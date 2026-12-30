@@ -35,11 +35,11 @@ export class AuthorizeClient {
 		const grantId = await this.transactions.run(async () => {
 			const id = await grant.save();
 			await this.models.nameGrant(id, clientName);
+			await mail.sendLater(new ConnectedApplicationMail(actor, clientName, new Date()));
 
 			return id;
 		});
 
-		await mail.sendLater(new ConnectedApplicationMail(actor, clientName, new Date()));
 		await AccountAlert.dispatch(actor, { type: 'application_connected', clientName });
 
 		return grantId;

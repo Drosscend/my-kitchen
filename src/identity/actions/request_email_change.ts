@@ -1,14 +1,13 @@
 import { inject } from '@adonisjs/core';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
-import { err, ok, type Result } from '#core/result';
+import { err, type Result } from '#core/result';
 import { EmailAddress, MAX_EMAIL_LENGTH, type InvalidEmailAddressError } from '#identity/domain/email_address';
 import { confirmCurrentPassword, type InvalidCredentialsError } from '#identity/domain/password';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
 import { EmailVerificationLink } from '#identity/services/email_verification_link';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
-import type { BaseMail } from '@adonisjs/mail';
 import type { InferInput } from '@vinejs/vine/types';
 
 export interface SameEmailError {
@@ -45,7 +44,7 @@ export class RequestEmailChange {
 			return email;
 		}
 
-		const requested = await this.transactions.run(async (): Promise<Result<BaseMail, RequestEmailChangeError>> => {
+		return this.transactions.run(async (): Promise<Result<EmailAddress, RequestEmailChangeError>> => {
 			const user = await this.users.lockUserById(actor.getIdentifier());
 
 			if (!user) {
@@ -70,15 +69,9 @@ export class RequestEmailChange {
 
 			const verificationMail = await this.verificationLink.issue(user, email.value);
 
-			return ok(verificationMail);
+			await mail.sendLater(verificationMail);
+
+			return email;
 		});
-
-		if (!requested.ok) {
-			return requested;
-		}
-
-		await mail.sendLater(requested.value);
-
-		return email;
 	}
 }

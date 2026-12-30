@@ -49,12 +49,12 @@ export class LinkGoogleAccount {
 			}
 
 			const updated = await this.users.updateGoogleId(actor.getIdentifier(), googleId);
+			await mail.sendLater(new GoogleLinkMail(updated, 'linked', new Date()));
 
 			return ok(updated);
 		});
 
 		if (linked.ok) {
-			await mail.sendLater(new GoogleLinkMail(linked.value, 'linked', new Date()));
 			await AccountAlert.dispatch(linked.value, { type: 'google_linked' });
 		}
 

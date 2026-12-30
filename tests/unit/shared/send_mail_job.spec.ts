@@ -3,11 +3,13 @@ import emitter from '@adonisjs/core/services/emitter';
 import logger from '@adonisjs/core/services/logger';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { RegisterUser } from '#identity/actions/register_user';
 import { RequestPasswordReset } from '#identity/actions/request_password_reset';
 import { db } from '#shared/services/db';
 import { queueWorker } from '#shared/services/queue_worker';
+import { TransactionManager } from '#shared/services/transaction_manager';
 import { resetState } from '#tests/helpers/state';
-import { createUser } from '#tests/helpers/users';
+import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
 import type { NodeMailerMessage } from '@adonisjs/mail/types';
 
 async function queueResetMail(email: string) {
@@ -108,5 +110,25 @@ test.group('SendMailJob', (group) => {
 		assert.lengthOf(logged, 1);
 		assert.include(JSON.stringify(logged), 'EENVELOPE');
 		assert.notInclude(JSON.stringify(logged), 'ada@example.com');
+	});
+
+	test('keeps a mail with what it tells, or neither', async ({ assert }) => {
+		const register = await app.container.make(RegisterUser);
+		const transactions = await app.container.make(TransactionManager);
+		const form = { name: 'Ada', password: TEST_PASSWORD, passwordConfirmation: TEST_PASSWORD };
+
+		await assert.rejects(() =>
+			transactions.run(async () => {
+				await register.execute({ ...form, email: 'ada@example.com' });
+				throw new Error('The rest of the transaction fails');
+			}),
+		);
+
+		const afterFailure = await queuedJobs();
+		await register.execute({ ...form, email: 'ada@example.com' });
+		const afterSuccess = await queuedJobs();
+
+		assert.lengthOf(afterFailure, 0);
+		assert.lengthOf(afterSuccess, 1);
 	});
 });

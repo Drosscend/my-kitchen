@@ -35,11 +35,11 @@ export class RequestPasswordReset {
 			return;
 		}
 
-		const resetMail = await this.transactions.run(async () => {
+		await this.transactions.run(async () => {
 			const user = await this.users.lockUserByEmail(email.value);
 
 			if (!user) {
-				return null;
+				return;
 			}
 
 			const token = generateSecureToken();
@@ -51,11 +51,7 @@ export class RequestPasswordReset {
 				expiresAt: DateTime.now().plus({ hours: 1 }).toJSDate(),
 			});
 
-			return new PasswordResetMail(user, `${appUrl}/reset-password/${token.value}`);
+			await mail.sendLater(new PasswordResetMail(user, `${appUrl}/reset-password/${token.value}`));
 		});
-
-		if (resetMail) {
-			await mail.sendLater(resetMail);
-		}
 	}
 }

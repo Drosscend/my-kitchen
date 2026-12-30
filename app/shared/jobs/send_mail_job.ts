@@ -2,8 +2,13 @@ import encryption from '@adonisjs/core/services/encryption';
 import logger from '@adonisjs/core/services/logger';
 import mail from '@adonisjs/mail/services/main';
 import { exponentialBackoff, Job } from '@adonisjs/queue';
+import { kysely } from '@adonisjs/queue/drivers/kysely_adapter';
+import { TransactionManager } from '#shared/services/transaction_manager';
+import type { DB } from '#types/db';
 import type { MailerContract } from '@adonisjs/mail/types';
 import type { JobOptions } from '@adonisjs/queue/types';
+
+const transactions = new TransactionManager();
 
 type CompiledMail = Parameters<MailerContract<never>['sendCompiled']>[0];
 
@@ -24,7 +29,9 @@ export default class SendMailJob extends Job<string> {
 	};
 
 	static queue(compiledMail: CompiledMail) {
-		return this.dispatch(encryption.encrypt(compiledMail)).run();
+		return this.dispatch(encryption.encrypt(compiledMail))
+			.with(kysely<DB>(transactions.currentDatabase(), { dialect: 'postgres' }))
+			.run();
 	}
 
 	async execute() {
