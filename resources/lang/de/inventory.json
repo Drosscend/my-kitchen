@@ -7,6 +7,8 @@
 		"finish": "Leer",
 		"finished": "{name}, {amount}: leer",
 		"finished_and_listed": "{name}, {amount}: leer, auf die Einkaufsliste gesetzt",
+		"removed": "{name}, {amount}: entfernt",
+		"removed_and_listed": "{name}, {amount}: entfernt, auf die Einkaufsliste gesetzt",
 		"count": "{count, plural, one {# Packung} other {# Packungen}}"
 	},
 	"low_stock_threshold": "Sag mir Bescheid bei weniger als",

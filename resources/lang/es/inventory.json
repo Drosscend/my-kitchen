@@ -7,6 +7,8 @@
 		"finish": "Terminado",
 		"finished": "Terminado: {name}, {amount}",
 		"finished_and_listed": "Terminado y añadido a la compra: {name}, {amount}",
+		"removed": "Quitado: {name}, {amount}",
+		"removed_and_listed": "Quitado y añadido a la compra: {name}, {amount}",
 		"count": "{count, plural, one {# lote} other {# lotes}}"
 	},
 	"low_stock_threshold": "Avísame cuando quede menos de",

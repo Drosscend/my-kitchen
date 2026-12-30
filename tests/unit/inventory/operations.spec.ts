@@ -520,6 +520,29 @@ test.group('Inventory operations', (group) => {
 		assert.containsSubset(shown, { quantity: 4, expiryStatus: 'soon', isUrgent: true, expiresOn: tomorrow });
 	});
 
+	test('tells which batches are urgent, not only their ingredient', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const inventory = await app.container.make(InventoryQuery);
+		const milk = { householdId, name: 'Lait', quantity: 1, unit: 'piece', category: 'dairy', state: 'fresh' } as const;
+
+		for (const expiresOn of [inDays(1), inDays(60), null]) {
+			await addIngredient.execute(ada, { ...milk, expiresOn });
+		}
+
+		const [view] = (await inventory.execute(ada, { householdId, search: 'lait' })) ?? [];
+
+		assert.isTrue(view.isUrgent);
+		assert.deepEqual(
+			view.batches.map(({ expiresOn, isUrgent }) => [expiresOn, isUrgent]),
+			[
+				[inDays(1), true],
+				[inDays(60), false],
+				[null, false],
+			],
+		);
+	});
+
 	test('stores beside its ingredient a purchase that cannot be counted with it', async ({ assert }) => {
 		const { ada, householdId } = await sharedKitchen();
 		const addIngredient = await app.container.make(AddIngredient);

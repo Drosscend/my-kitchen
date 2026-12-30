@@ -44,7 +44,7 @@ const SECTIONS: {
 	},
 ];
 
-type FinishedBatch = NonNullable<Data.FlashMessages['finished']>;
+type RemovedBatch = NonNullable<Data.FlashMessages['removedBatch']>;
 
 function sectionUrl(section: (typeof SECTIONS)[number]['section'], household?: { id: string }) {
 	if (section === 'account') {
@@ -97,7 +97,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 		document.documentElement.lang = props.locale;
 	}, [props.locale]);
 
-	function putBack(householdId: string, { ingredientId, batch }: FinishedBatch, listedId?: string) {
+	function putBack(householdId: string, { ingredientId, batch }: RemovedBatch, listedId?: string) {
 		const options = { preserveScroll: true, preserveState: true };
 
 		router.visit(
@@ -126,15 +126,16 @@ export default function Layout({ children }: { children: ReactElement }) {
 			toast.success(flash.success);
 		}
 
-		if (flash.finished && household) {
-			const { finished, listed } = flash;
-			const names = { name: finished.name, amount: quantities.short(finished.batch) };
+		if (flash.removedBatch && household) {
+			const { removedBatch, listed } = flash;
+			const names = { name: removedBatch.name, amount: quantities.short(removedBatch.batch) };
+			const outcome = removedBatch.isFinished ? 'finished' : 'removed';
 
-			toast.success(t(listed ? 'inventory.lot.finished_and_listed' : 'inventory.lot.finished', names), {
+			toast.success(t(listed ? `inventory.lot.${outcome}_and_listed` : `inventory.lot.${outcome}`, names), {
 				duration: 6000,
 				action: {
 					label: t('common.undo'),
-					onAction: () => putBack(household.id, finished, listed?.id),
+					onAction: () => putBack(household.id, removedBatch, listed?.id),
 				},
 			});
 		} else if (flash.listed && household && !isOnShoppingList) {

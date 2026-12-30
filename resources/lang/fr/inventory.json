@@ -7,6 +7,8 @@
 		"finish": "Fini",
 		"finished": "{name}, {amount} : fini",
 		"finished_and_listed": "{name}, {amount} : fini, ajouté aux courses",
+		"removed": "{name}, {amount} : retiré",
+		"removed_and_listed": "{name}, {amount} : retiré, ajouté aux courses",
 		"count": "{count, plural, one {# lot} other {# lots}}"
 	},
 	"low_stock_threshold": "Me prévenir quand il en reste moins de",

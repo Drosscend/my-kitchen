@@ -7,6 +7,8 @@
 		"finish": "Op",
 		"finished": "{name}, {amount}: op",
 		"finished_and_listed": "{name}, {amount}: op en op de lijst gezet",
+		"removed": "{name}, {amount}: weggehaald",
+		"removed_and_listed": "{name}, {amount}: weggehaald en op de lijst gezet",
 		"count": "{count, plural, one {# verpakking} other {# verpakkingen}}"
 	},
 	"low_stock_threshold": "Waarschuw me bij minder dan",

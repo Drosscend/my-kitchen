@@ -43,6 +43,7 @@ test.group('Inventory markdown', () => {
 						expiresOn: '2026-03-12',
 						expiryKind: 'use_by',
 						expiryStatus: 'soon',
+						isUrgent: true,
 						daysLeft: 2,
 					},
 					{
@@ -54,6 +55,7 @@ test.group('Inventory markdown', () => {
 						expiresOn: null,
 						expiryKind: null,
 						expiryStatus: 'none',
+						isUrgent: false,
 						daysLeft: null,
 					},
 				],

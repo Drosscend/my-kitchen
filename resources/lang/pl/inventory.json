@@ -7,6 +7,8 @@
 		"finish": "Zużyte",
 		"finished": "{name}, {amount}: zużyte",
 		"finished_and_listed": "{name}, {amount}: zużyte, dodano do zakupów",
+		"removed": "{name}, {amount}: usunięto",
+		"removed_and_listed": "{name}, {amount}: usunięto, dodano do zakupów",
 		"count": "{count, plural, one {# opakowanie} few {# opakowania} many {# opakowań} other {# opakowania}}"
 	},
 	"low_stock_threshold": "Powiadom mnie, gdy zostanie mniej niż",

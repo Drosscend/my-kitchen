@@ -62,7 +62,7 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 		if (batch) {
 			return {
 				title: format.amount(batch),
-				body: <BatchForm {...form} batch={batch} catalog={catalog} />,
+				body: <BatchForm {...form} batch={batch} catalog={catalog} onRemoved={() => onOpenChange(false)} />,
 			};
 		}
 

@@ -44,7 +44,7 @@ export function IngredientOverview({
 	onDone,
 }: IngredientOverviewProps) {
 	const settings = useInventorySettings();
-	const { addToShoppingList, finishBatch } = useIngredientActions(ingredient);
+	const { addToShoppingList, removeBatch } = useIngredientActions(ingredient);
 	const format = useQuantityFormat();
 	const t = useTranslate();
 
@@ -77,18 +77,20 @@ export function IngredientOverview({
 								{settings.tracksExpiry && <ExpiryStamp {...batch} />}
 								<ChevronRightIcon className="size-4.5 text-muted-foreground" />
 							</button>
-							<Button
-								variant="outline"
-								aria-label={t('common.labelled', { label: t('inventory.lot.finish'), value: format.amount(batch) })}
-								onClick={() => {
-									finishBatch(batch.id);
-									onDone();
-								}}
-								className="h-11 rounded-full bg-card px-4 text-[15px]"
-							>
-								<CheckIcon data-icon="inline-start" />
-								{t('inventory.lot.finish')}
-							</Button>
+							{batch.isUrgent && (
+								<Button
+									variant="outline"
+									aria-label={t('common.labelled', { label: t('inventory.lot.finish'), value: format.amount(batch) })}
+									onClick={() => {
+										removeBatch(batch.id, true);
+										onDone();
+									}}
+									className="h-11 rounded-full bg-card px-4 text-[15px]"
+								>
+									<CheckIcon data-icon="inline-start" />
+									{t('inventory.lot.finish')}
+								</Button>
+							)}
 						</li>
 					))}
 				</ul>

@@ -344,12 +344,17 @@ test.group('Inventory', (group) => {
 		await client.post(batches).loginAs(user).json(jars);
 		const [batch] = await storedBatches(ingredient.id);
 
-		const finished = await client.delete(`${batches}/${batch.id}`).loginAs(user);
+		const finished = await client.delete(`${batches}/${batch.id}`).loginAs(user).json({ isFinished: true });
 		const left = await storedBatches(ingredient.id);
 		await client.post(batches).loginAs(user).json(jars);
 		const restored = await storedBatches(ingredient.id);
 
-		finished.assertFlashMessage('finished', { ingredientId: ingredient.id, name: 'Yaourts', batch: jars });
+		finished.assertFlashMessage('removedBatch', {
+			isFinished: true,
+			ingredientId: ingredient.id,
+			name: 'Yaourts',
+			batch: jars,
+		});
 		assert.isEmpty(left);
 		assert.deepEqual(restored, [{ ...batch, id: restored[0].id }]);
 	});

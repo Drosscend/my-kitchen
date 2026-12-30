@@ -57,11 +57,12 @@ export function useIngredientActions(ingredient: Ingredient) {
 		);
 	}
 
-	function finishBatch(batchId: Batch['id']) {
+	function removeBatch(batchId: Batch['id'], isFinished: boolean) {
 		router.visit(
 			{ route: 'inventory.batches.destroy', routeParams: { ...routeParams, batchId } },
 			{
 				...VISIT_OPTIONS,
+				data: { isFinished },
 				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({
 					...current,
 					batches: current.batches.filter(({ id }) => id !== batchId),
@@ -84,5 +85,5 @@ export function useIngredientActions(ingredient: Ingredient) {
 		);
 	}
 
-	return { errors, update, updateField, adjust, finishBatch, addToShoppingList, destroy };
+	return { errors, update, updateField, adjust, removeBatch, addToShoppingList, destroy };
 }

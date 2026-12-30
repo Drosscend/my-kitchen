@@ -7,6 +7,8 @@
 		"finish": "Acabou",
 		"finished": "Acabou: {name}, {amount}",
 		"finished_and_listed": "Acabou e foi para a lista de compras: {name}, {amount}",
+		"removed": "Removido: {name}, {amount}",
+		"removed_and_listed": "Removido e adicionado à lista de compras: {name}, {amount}",
 		"count": "{count, plural, one {# lote} other {# lotes}}"
 	},
 	"low_stock_threshold": "Avise quando restar menos de",

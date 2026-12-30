@@ -7,6 +7,8 @@
 		"finish": "Finito",
 		"finished": "Finito: {name}, {amount}",
 		"finished_and_listed": "Finito e aggiunto alla spesa: {name}, {amount}",
+		"removed": "Rimosso: {name}, {amount}",
+		"removed_and_listed": "Rimosso e aggiunto alla spesa: {name}, {amount}",
 		"count": "{count, plural, one {# confezione} other {# confezioni}}"
 	},
 	"low_stock_threshold": "Avvisami quando ne resta meno di",

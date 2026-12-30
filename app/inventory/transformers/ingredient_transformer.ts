@@ -36,6 +36,7 @@ export default class IngredientTransformer extends BaseTransformer<IngredientVie
 					'expiresOn',
 					'expiryKind',
 					'expiryStatus',
+					'isUrgent',
 					'daysLeft',
 				]),
 			),

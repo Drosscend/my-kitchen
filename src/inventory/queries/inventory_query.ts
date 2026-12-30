@@ -42,6 +42,7 @@ interface BatchView extends Amount {
 	expiresOn: string | null;
 	expiryKind: ExpiryKind | null;
 	expiryStatus: ExpiryStatus;
+	isUrgent: boolean;
 	daysLeft: number | null;
 }
 
@@ -193,17 +194,20 @@ export class InventoryQuery {
 				const batches = stock.map((batch): BatchView => {
 					const expiry = settings.tracksExpiry ? parseExpiry(batch) : null;
 
+					const status = expiryStatus(expiry, {
+						category,
+						state,
+						today: currentDay,
+						warningDays: warningDays.get(category) ?? warningDaysFor(category),
+					});
+
 					return {
 						id: batch.id,
 						...batchAmount(batch, unit),
 						expiresOn: expiry?.on ?? null,
 						expiryKind: expiry?.kind ?? null,
-						expiryStatus: expiryStatus(expiry, {
-							category,
-							state,
-							today: currentDay,
-							warningDays: warningDays.get(category) ?? warningDaysFor(category),
-						}),
+						expiryStatus: status,
+						isUrgent: isUrgent(status),
 						daysLeft: expiry ? daysUntil(expiry.on, currentDay) : null,
 					};
 				});
@@ -225,7 +229,7 @@ export class InventoryQuery {
 					isPerishable: isPerishable(state, category),
 					batches,
 					expiryStatus: urgent?.expiryStatus ?? 'none',
-					isUrgent: isUrgent(urgent?.expiryStatus ?? 'none'),
+					isUrgent: urgent?.isUrgent ?? false,
 					urgency: urgencyOf(urgent?.expiryStatus ?? 'none'),
 					expiresOn: urgent?.expiresOn ?? null,
 					daysLeft: urgent?.daysLeft ?? null,

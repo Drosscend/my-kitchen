@@ -4,12 +4,13 @@ import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
 import { EditActions, type EditFormProps } from '~/components/edit_actions';
 import { FormField, TextField } from '~/components/form_field';
+import { Button } from '~/components/ui/button';
 import { amountOfChoice, choiceOf, isSameChoice, type AmountChoice } from '~/lib/amount_choice';
 import { type Batch, type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
-import { VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
+import { useIngredientActions, VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 interface BatchDraft {
@@ -29,10 +30,12 @@ export function BatchForm({
 	onDirtyChange,
 	onCancel,
 	onSaved,
-}: EditFormProps & { batch: Batch; catalog: Catalog }) {
+	onRemoved,
+}: EditFormProps & { batch: Batch; catalog: Catalog; onRemoved: () => void }) {
 	const household = useHousehold();
 	const settings = useInventorySettings();
 	const options = useCatalogOptions(catalog);
+	const { removeBatch } = useIngredientActions(ingredient);
 	const t = useTranslate();
 	const routeParams = { household: household.id, id: ingredient.id, batchId: batch.id };
 
@@ -97,6 +100,16 @@ export function BatchForm({
 						</div>
 					)}
 					<EditActions disabled={processing || Object.keys(changed).length === 0} onCancel={onCancel} />
+					<Button
+						variant="link"
+						className="h-11 self-center text-destructive"
+						onClick={() => {
+							removeBatch(batch.id, false);
+							onRemoved();
+						}}
+					>
+						{t('common.remove')}
+					</Button>
 				</>
 			)}
 		</Form>
