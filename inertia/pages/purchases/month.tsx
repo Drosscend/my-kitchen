@@ -10,6 +10,7 @@ import { Button } from '~/components/ui/button';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
+import { staggerDelay } from '~/lib/motion';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
@@ -66,7 +67,7 @@ function MonthBars({ spending, currency }: { spending: MonthSpending; currency: 
 
 	return (
 		<ul className="flex items-end gap-2">
-			{spending.months.map(({ month, total }) => (
+			{spending.months.map(({ month, total }, index) => (
 				<li key={month} className="min-w-0 flex-1">
 					<MonthLink
 						month={month}
@@ -77,8 +78,11 @@ function MonthBars({ spending, currency }: { spending: MonthSpending; currency: 
 							<span className="flex h-22 w-full flex-col items-center justify-end gap-1">
 								{total > 0 && round(total)}
 								<span
-									style={{ height: `${(total / highest) * BAR_HEIGHT_PX}px` }}
-									className="min-h-0.75 w-full shrink-0 rounded-sm bg-primary/25 in-data-current:bg-primary"
+									style={{
+										height: `${(total / highest) * BAR_HEIGHT_PX}px`,
+										animationDelay: `${staggerDelay(index, spending.months.length)}s`,
+									}}
+									className="min-h-0.75 w-full shrink-0 origin-bottom rounded-sm bg-primary/25 in-data-current:bg-primary motion-safe:animate-grow"
 								/>
 							</span>
 							{dates.shortMonth(month)}

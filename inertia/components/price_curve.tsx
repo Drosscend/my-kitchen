@@ -8,6 +8,11 @@ const PADDING = { side: 28, top: 28, bottom: 62 };
 const SHOWN_PURCHASES = 6;
 
 /**
+ * The time the `draw` animation of the line takes, which each point waits for.
+ */
+const DRAWING_SECONDS = 0.6;
+
+/**
  * Filled and hollow points tell two shops apart, never three.
  */
 export function PriceCurve({ history }: { history: PriceHistory }) {
@@ -50,9 +55,15 @@ export function PriceCurve({ history }: { history: PriceHistory }) {
 					stroke="currentColor"
 					strokeWidth={2}
 					strokeLinejoin="round"
+					pathLength={1}
+					className="[stroke-dasharray:1] motion-safe:animate-draw"
 				/>
-				{points.map((point) => (
-					<g key={point.tripId}>
+				{points.map((point, index) => (
+					<g
+						key={point.tripId}
+						style={{ animationDelay: `${(index * DRAWING_SECONDS) / points.length}s` }}
+						className="motion-safe:animate-appear"
+					>
 						<circle
 							cx={point.x}
 							cy={point.y}

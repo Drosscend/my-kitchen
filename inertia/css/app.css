@@ -16,6 +16,9 @@
 	--animate-slam: slam 200ms ease-in;
 	--animate-just-added: just-added 1.6s ease-out;
 	--animate-reading: reading 1s ease-in-out infinite alternate;
+	--animate-grow: grow 400ms var(--ease-settle) backwards;
+	--animate-appear: appear 200ms ease-out backwards;
+	--animate-draw: draw 600ms linear backwards;
 	--animate-fridge-nudge: fridge-nudge 2.6s 0.7s ease-in-out both;
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -265,6 +268,25 @@ input[type='number'] {
 @keyframes reading {
 	from {
 		transform: translateY(-90%);
+	}
+}
+
+@keyframes grow {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}
+
+/* A line whose `pathLength` is 1. */
+@keyframes draw {
+	from {
+		stroke-dashoffset: 1;
 	}
 }
 
