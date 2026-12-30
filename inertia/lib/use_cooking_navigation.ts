@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useRef, type TouchEvent } from 'react';
+import { type PanInfo } from 'motion/react';
+import { useEffect, useEffectEvent } from 'react';
 
 interface CookingNavigationOptions {
 	onPrevious: () => void;
@@ -9,7 +10,8 @@ interface CookingNavigationOptions {
 	isPaused: boolean;
 }
 
-const SWIPE_THRESHOLD = 50;
+const SWIPE_DISTANCE_PX = 90;
+const SWIPE_SPEED_PX_PER_SECOND = 400;
 
 export function useCookingNavigation({
 	onPrevious,
@@ -19,8 +21,6 @@ export function useCookingNavigation({
 	canGoNext,
 	isPaused,
 }: CookingNavigationOptions) {
-	const touchStart = useRef<{ x: number; y: number } | null>(null);
-
 	const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
 		const isBrowserShortcut = event.altKey || event.ctrlKey || event.metaKey;
 
@@ -53,29 +53,15 @@ export function useCookingNavigation({
 		return () => window.removeEventListener('keydown', onKeyDown, { capture: true });
 	}, []);
 
-	function handleTouchStart(event: TouchEvent) {
-		touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
-	}
+	function onSwipeEnd({ offset, velocity }: PanInfo) {
+		const isSwipe = Math.abs(offset.x) > SWIPE_DISTANCE_PX || Math.abs(velocity.x) > SWIPE_SPEED_PX_PER_SECOND;
 
-	function handleTouchEnd(event: TouchEvent) {
-		if (!touchStart.current) {
-			return;
-		}
-
-		const deltaX = event.changedTouches[0].clientX - touchStart.current.x;
-		const deltaY = event.changedTouches[0].clientY - touchStart.current.y;
-		touchStart.current = null;
-
-		if (Math.abs(deltaX) < SWIPE_THRESHOLD || Math.abs(deltaY) > Math.abs(deltaX)) {
-			return;
-		}
-
-		if (deltaX < 0 && canGoNext) {
+		if (isSwipe && offset.x < 0 && canGoNext) {
 			onNext();
-		} else if (deltaX > 0 && canGoPrevious) {
+		} else if (isSwipe && offset.x > 0 && canGoPrevious) {
 			onPrevious();
 		}
 	}
 
-	return { handleTouchStart, handleTouchEnd };
+	return { onSwipeEnd };
 }

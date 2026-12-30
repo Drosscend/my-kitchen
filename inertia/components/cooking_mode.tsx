@@ -1,5 +1,7 @@
 import { usePage } from '@inertiajs/react';
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, QrCodeIcon, TimerIcon, XIcon } from 'lucide-react';
+import * as m from 'motion/react-m';
+import { type ReactNode } from 'react';
 import { RecipeTimer } from '~/components/recipe_timer';
 import { Button } from '~/components/ui/button';
 import { type ActiveTimers } from '~/lib/cooking_types';
@@ -41,6 +43,25 @@ function coverPage() {
 	return () => setInert(false);
 }
 
+interface CookingSheetProps {
+	isCurrent: boolean;
+	title: string | null;
+	children: ReactNode;
+}
+
+function CookingSheet({ isCurrent, title, children }: CookingSheetProps) {
+	return (
+		<div inert={!isCurrent} className="w-full shrink-0 overflow-y-auto">
+			<div className="flex min-h-full items-center justify-center px-6 py-8 sm:px-8">
+				<div className="w-full max-w-3xl">
+					{title && <h2 className="mb-6 text-3xl sm:text-4xl lg:text-5xl">{title}</h2>}
+					{children}
+				</div>
+			</div>
+		</div>
+	);
+}
+
 export function CookingMode({
 	recipe,
 	currentStepIndex,
@@ -64,7 +85,7 @@ export function CookingMode({
 	const ingredients = ingredientsByRef(recipe.ingredients);
 	const isLastStep = currentStepIndex >= totalSteps - 1;
 
-	const { handleTouchStart, handleTouchEnd } = useCookingNavigation({
+	const { onSwipeEnd } = useCookingNavigation({
 		onPrevious: onPreviousStep,
 		onNext: onNextStep,
 		onExit,
@@ -87,7 +108,7 @@ export function CookingMode({
 	return (
 		<main
 			ref={coverPage}
-			className="fixed inset-0 z-50 flex flex-col bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+			className="fixed inset-0 z-50 flex flex-col overflow-x-clip bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
 		>
 			<h1 className="sr-only">{recipe.title}</h1>
 			<p role="alert" className="sr-only">
@@ -116,34 +137,48 @@ export function CookingMode({
 				/>
 			</div>
 
-			<div className="flex-1 overflow-auto" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-				<div className="flex min-h-full items-center justify-center px-6 py-8 sm:px-8">
-					<div aria-live="polite" aria-atomic className="w-full max-w-3xl">
-						{!isOnIngredients && (
-							<p className="sr-only">{t('cooking.step_out_of', { number: currentStepIndex + 1, total: totalSteps })}</p>
-						)}
-						{isOnIngredients && (
-							<>
-								<h2 className="mb-8 text-3xl sm:text-4xl lg:text-5xl">{t('common.ingredients')}</h2>
-								<ul className="divide-y divide-ruling text-xl sm:text-2xl lg:text-3xl">
-									{recipe.ingredients.map((ingredient) => (
-										<li key={ingredient.ref} className="py-3 sm:py-4">
-											{formatIngredient(ingredient, locale)}
-										</li>
-									))}
-								</ul>
-							</>
-						)}
-						{!isOnIngredients && currentStep && (
-							<>
-								{currentStep.title && <h2 className="mb-6 text-3xl sm:text-4xl lg:text-5xl">{currentStep.title}</h2>}
-								<p className="text-2xl leading-snug text-pretty sm:text-3xl sm:leading-snug lg:text-4xl lg:leading-snug">
-									{resolveStep(currentStep, ingredients, locale)}
-								</p>
-							</>
-						)}
-					</div>
-				</div>
+			<output className="sr-only">
+				{[
+					currentStep
+						? t('cooking.step_out_of', { number: currentStepIndex + 1, total: totalSteps })
+						: t('common.ingredients'),
+					currentStep?.title,
+					currentStep && resolveStep(currentStep, ingredients, locale),
+				]
+					.filter(Boolean)
+					.join('. ')}
+			</output>
+
+			<div
+				style={{ translate: `${(currentStepIndex + 1) * -100}%` }}
+				className="min-h-0 flex-1 transition-[translate] duration-300 ease-settle motion-reduce:transition-none"
+			>
+				<m.div
+					drag="x"
+					dragDirectionLock
+					dragSnapToOrigin
+					dragConstraints={{ left: isLastStep ? 0 : undefined, right: isOnIngredients ? 0 : undefined }}
+					dragElastic={0.2}
+					onDragEnd={(_, pan) => onSwipeEnd(pan)}
+					className="flex h-full"
+				>
+					<CookingSheet isCurrent={isOnIngredients} title={t('common.ingredients')}>
+						<ul className="divide-y divide-ruling text-xl sm:text-2xl lg:text-3xl">
+							{recipe.ingredients.map((ingredient) => (
+								<li key={ingredient.ref} className="py-3 sm:py-4">
+									{formatIngredient(ingredient, locale)}
+								</li>
+							))}
+						</ul>
+					</CookingSheet>
+					{recipe.steps.map((step, index) => (
+						<CookingSheet key={step.ref} isCurrent={index === currentStepIndex} title={step.title}>
+							<p className="text-2xl leading-snug text-pretty sm:text-3xl sm:leading-snug lg:text-4xl lg:leading-snug">
+								{resolveStep(step, ingredients, locale)}
+							</p>
+						</CookingSheet>
+					))}
+				</m.div>
 			</div>
 
 			{currentStep?.timerSeconds && (
