@@ -296,6 +296,24 @@ test.group('Shopping list', (group) => {
 		);
 	});
 
+	test('moves an item in its aisle', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+
+		const [milk, steaks] = await listItems(user, [
+			{ name: 'Lait', category: 'dairy' },
+			{ name: 'Steaks', category: 'meat' },
+		]);
+
+		const path = await householdPath(user);
+
+		const moved = await client.put(`${path}/shopping/${milk.id}/place`).loginAs(user).json({ previousId: null });
+
+		const page = await client.get(`${path}/shopping`).loginAs(user).withInertia();
+
+		assertRedirectedTo(moved, `${path}/shopping`);
+		page.assertInertiaPropsContains({ items: [{ id: milk.id }, { id: steaks.id }] });
+	});
+
 	test('counts an item in what it is bought in, whatever the unit of its ingredient', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		await addMilk(user);

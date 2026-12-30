@@ -95,7 +95,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.list_shopping_items'),
 			description:
-				'Lists the items of the shopping list, aisle by aisle, including those already in the basket. An ingredient that runs out or falls below its threshold joins it on its own, and so does what the planned recipes lack.',
+				'Lists the items of the shopping list, aisle by aisle, in the order the household keeps, including those already in the basket. An ingredient that runs out or falls below its threshold joins it on its own, and so does what the planned recipes lack.',
 			inputSchema: operationInput(vine.create({ householdId: vine.string() })),
 			outputSchema: toolSchema(
 				vine.create({ items: vine.array(vine.object({ ...itemOutput.getProperties(), aisle: vine.string() })) }),

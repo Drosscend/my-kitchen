@@ -164,6 +164,7 @@ export interface ApiDefinition {
     }
     restore: typeof routes['shopping.restore']
     update: typeof routes['shopping.update']
+    move: typeof routes['shopping.move']
     destroy: typeof routes['shopping.destroy']
   }
   prices: {

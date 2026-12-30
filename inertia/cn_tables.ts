@@ -25,7 +25,7 @@ const DZ = (s: string): Int32Array => {
     }
     return out
 }
-const GROUP_COUNT = 201
+const GROUP_COUNT = 202
 const customValidatorNames: string[] = []
 const edgeStart = PS(U("E030003200130002140000022220000030100040010021200212000012002200210082010020000000302000600000022003014100001052022000200000301020300120010000"))
 const labelStart = PS(U(":11114111511111119311658111;31566441111115152434957233338211112214411111522263131111111711616341111111132451111111511365351211443121524541117"))
@@ -62,7 +62,7 @@ const nodeVlist = (() => {
     for (let i = 0; i < A.length; i++) out[A[i]!] = V[i]!
     return out
 })()
-const SETS = "container |break-inside-a uto void void-column void-page| block contents flow-root hidden inline inline-block inline-flex inline-grid inline-table table table-caption table-cell table-column table-column-group table-footer-group table-header-group table-row table-row-group| not-sr-only sr-only|isolat e ion-auto|overflow- auto clip hidden scroll visible|overflow-x- auto clip hidden scroll visible|overflow-y- auto clip hidden scroll visible|overscroll- auto contain none| absolute fixed relative static sticky| collapse invisible visible|justify- around baseline between center center-safe end end-safe evenly normal start stretch|justify-items- center center-safe end end-safe normal start stretch|justify-self- auto center center-safe end end-safe start stretch|items- baseline baseline-last center center-safe end end-safe start stretch|self- auto baseline baseline-last center center-safe end end-safe start stretch|place-content- around baseline between center center-safe end end-safe evenly start stretch|place-items- baseline center center-safe end end-safe start stretch| proportional-nums tabular-nums| no-underline overline| capitalize lowercase normal-case uppercase|truncate |whitespace- break-spaces normal nowrap pre pre-line pre-wrap|break- all keep normal words|wrap- anywhere break-word normal|hyphens- auto manual none|appearance- auto none|field-sizing- content fixed|pointer-events- auto none|resize  -none -x -y|snap- align-none center end start|snap- both none x y|snap- mandatory proximity|touch-pan- down up y|select- all auto none text| normal size| accordion-down accordion-up appear bounce caret-blink collapsible-down collapsible-up draw fridge-nudge grow in just-added none out ping pulse reading ring slam spin| auto square video| auto fr max min px|none | auto full px| fixed local scroll|clip- border content padding text|to- b bl br l r t tl tr| dashed dotted double hidden none solid|auto |full | alias all-scroll auto cell col-resize context-menu copy crosshair default e-resize ew-resize grab grabbing help move n-resize ne-resize nesw-resize no-drop none not-allowed ns-resize nw-resize nwse-resize pointer progress row-resize s-resize se-resize sw-resize text vertical-text w-resize wait zoom-in zoom-out| auto from-font|initial | in in-out initial linear out settle| col col-reverse row row-reverse| nowrap wrap wrap-reverse| auto initial none| black bold extrabold extralight light medium normal semibold thin| condensed expanded extra-condensed extra-expanded normal semi-condensed semi-expanded ultra-condensed ultra-expanded|px |flow- col col-dense dense row row-dense| none subgrid| auto dvh dvw fit full lh lvh lvw max min px screen svh svw| loose none normal px relaxed snug tight|through |item | decimal disc none| auto px| auto dvh dvw fit full lh lvh lvw max min none px screen svh svw| auto dvh dvw fit full lvh lvw max min none prose px svh svw| auto dvh dvw fit full lvh lvw max min none px screen svh svw| first last none| bottom bottom-left bottom-right center left left-bottom left-top right right-bottom right-top top top-left top-right| 2xl 3xl 4xl full lg md none sm xl| inner none| auto dvh dvw fit full lvh lvw max min px svh svw|base | center end justify left right start| clip ellipsis| balance nowrap pretty wrap| normal tight tighter wide wider widest| cpu gpu none| all colors none opacity shadow transform| full px| auto dvh dvw fit full lvh lvw max min px screen svh svw".split('|').map((s) => {
+const SETS = "container |break-inside-a uto void void-column void-page| block contents flow-root hidden inline inline-block inline-flex inline-grid inline-table table table-caption table-cell table-column table-column-group table-footer-group table-header-group table-row table-row-group| not-sr-only sr-only|isolat e ion-auto|overflow- auto clip hidden scroll visible|overflow-x- auto clip hidden scroll visible|overflow-y- auto clip hidden scroll visible|overscroll- auto contain none| absolute fixed relative static sticky| collapse invisible visible|justify- around baseline between center center-safe end end-safe evenly normal start stretch|justify-items- center center-safe end end-safe normal start stretch|justify-self- auto center center-safe end end-safe start stretch|items- baseline baseline-last center center-safe end end-safe start stretch|self- auto baseline baseline-last center center-safe end end-safe start stretch|place-content- around baseline between center center-safe end end-safe evenly start stretch|place-items- baseline center center-safe end end-safe start stretch| proportional-nums tabular-nums| no-underline overline| capitalize lowercase normal-case uppercase|truncate |whitespace- break-spaces normal nowrap pre pre-line pre-wrap|break- all keep normal words|wrap- anywhere break-word normal|hyphens- auto manual none|appearance- auto none|field-sizing- content fixed|pointer-events- auto none|resize  -none -x -y|snap- align-none center end start|snap- both none x y|snap- mandatory proximity|touch-pan- down up y|select- all auto none text| normal size| accordion-down accordion-up appear bounce caret-blink collapsible-down collapsible-up draw fridge-nudge grow in just-added none out ping pulse reading ring slam spin| auto square video| auto fr max min px|none | auto full px| fixed local scroll|clip- border content padding text|to- b bl br l r t tl tr| dashed dotted double hidden none solid|auto |full | alias all-scroll auto cell col-resize context-menu copy crosshair default e-resize ew-resize grab grabbing help move n-resize ne-resize nesw-resize no-drop none not-allowed ns-resize nw-resize nwse-resize pointer progress row-resize s-resize se-resize sw-resize text vertical-text w-resize wait zoom-in zoom-out| auto from-font|initial | in in-out initial linear out settle| col col-reverse row row-reverse| nowrap wrap wrap-reverse| auto initial none| black bold extrabold extralight light medium normal semibold thin| condensed expanded extra-condensed extra-expanded normal semi-condensed semi-expanded ultra-condensed ultra-expanded|px |flow- col col-dense dense row row-dense| none subgrid| auto dvh dvw fit full lh lvh lvw max min px screen svh svw| loose none normal px relaxed snug tight|through |item | decimal disc none| auto px| auto dvh dvw fit full lh lvh lvw max min none px screen svh svw| auto dvh dvw fit full lvh lvw max min none prose px svh svw| auto dvh dvw fit full lvh lvw max min none px screen svh svw| first last none| bottom bottom-left bottom-right center left left-bottom left-top right right-bottom right-top top top-left top-right|inset | 2xl 3xl 4xl full lg md none sm xl| inner none| auto dvh dvw fit full lvh lvw max min px svh svw|base | center end justify left right start| clip ellipsis| balance nowrap pretty wrap| normal tight tighter wide wider widest| cpu gpu none| all colors none opacity shadow transform| full px| auto dvh dvw fit full lvh lvw max min px screen svh svw".split('|').map((s) => {
     const tails = s.split(' ')
     const prefix = tails.shift()!
     for (let i = 0; i < tails.length; i++) {
@@ -70,14 +70,14 @@ const SETS = "container |break-inside-a uto void void-column void-page| block co
     }
     return tails
 })
-const AA = DZ("0000000000000000000000000000000000024226220066<64222242424200226424424242624220242442222228222222222662422222266224422400044422042442")
-const AG = DZ("Ą2222222222222222222222222222222222Ņ222222ļ2Ľŀį2022222Ħĝ22Ĝ2ě24622Ďċ2422222ÐÍ¬©2222222222242ÞÙ2222222622222220222224222¦[^22222262")
-const AS = DZ("02222222222222222222222222222222222222222142227:210;@27:2EH22222002202U00XWZ[^22223245000082aH000000O1n00000a2=R00N2OQt222wz2200uxw")
-const litAnchor = new Int32Array(593)
-const litGroup = new Int32Array(593)
-const litPool = new Int32Array(593)
+const AA = DZ("0000000000000000000000000000000000024226220066<642222424242002264244242426242202424422222282222222226242422222266224422400044422042442")
+const AG = DZ("Ą2222222222222222222222222222222222Ņ222222ļ2Ľŀį2022222Ħĝ22Ĝ2ě24622Ďċ2422222ÐÍ¬©2222222222242ÞÙ2222222ÎÇ22222220222224222¨]`¡22222262")
+const AS = DZ("02222222222222222222222222222222222222222142227:210;@27:2EH22222002202U00XWZ[^22223245000082aH000000Olmp00000c2=R00P2QQv222y|2200wzy")
+const litAnchor = new Int32Array(594)
+const litGroup = new Int32Array(594)
+const litPool = new Int32Array(594)
 let poolText = ''
-const poolOffsets = new Int32Array(680)
+const poolOffsets = new Int32Array(682)
 {
     const tailRef = new Map()
     let nextRef = 0
@@ -100,9 +100,9 @@ const poolOffsets = new Int32Array(680)
     }
 }
 // conflict adjacency (engine builds claim bitmask CSR at init)
-const adjGid = DZ("0B28L<>2264B2::2:24228266@J6DNH")
+const adjGid = DZ("0B28L<>2264B2::2:24228266@J6DNJ")
 const adjStart = PS(U("1::432:442:44:44>22224421322114"))
-const adjTgt = DZ("2ƎųŶ222Žƀƃ2Ƅ222222222G2Ž39r2<2Ď222­_lĎ2ÝaĊ2©Íê62Ā222ĉ176Ĉ2ć1Č2ĉ9R2â222ë132ê2é1î2ë5þ2á154è22222óöõö341óò2V2ďĒ2222í¯82}2~2Jtû22è")
+const adjTgt = DZ("2ƐŵŸ222ſƂƅ2Ɔ222222222G2ſ39r2<2Đ222¯_lĐ2ßaČ2«Íê62Ă222ċ176Ċ2ĉ1Ď2ċ9R2ä222í132ì2ë1ð2í5Ā2ã154ê22222õø÷ø341õô2V2đĔ2222ï¯8222Jtý22ê")
 const patGid = U("")
 const patTgt = U("\\")
 const postfixLookupGroups = U("1")

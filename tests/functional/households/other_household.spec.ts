@@ -17,6 +17,7 @@ async function storedKitchens() {
 		ingredients: await db.selectFrom('ingredients').selectAll().execute(),
 		batches: await db.selectFrom('ingredient_batches').selectAll().execute(),
 		shoppingItems: await db.selectFrom('shopping_items').selectAll().execute(),
+		shoppingPlaces: await db.selectFrom('shopping_places').selectAll().execute(),
 		receiptReadings: await db.selectFrom('receipt_readings').selectAll().execute(),
 		shoppingTrips: await db.selectFrom('shopping_trips').selectAll().execute(),
 		inventorySettings: await db.selectFrom('inventory_settings').selectAll().execute(),

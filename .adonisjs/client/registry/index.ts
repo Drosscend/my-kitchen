@@ -512,6 +512,12 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"shopping"],[1,"id"]],
     types: placeholder as Registry['shopping.update']['types'],
   },
+  'shopping.move': {
+    methods: ["PUT"],
+    pattern: '/households/:household/shopping/:id/place',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[1,"id"],[0,"place"]],
+    types: placeholder as Registry['shopping.move']['types'],
+  },
   'shopping.destroy': {
     methods: ["DELETE"],
     pattern: '/households/:household/shopping/:id',

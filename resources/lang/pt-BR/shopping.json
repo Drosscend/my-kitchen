@@ -40,6 +40,7 @@
 	"instead_of": "em vez de {amount}",
 	"take": "{name}: já peguei",
 	"put_back": "{name}: devolver à lista",
+	"move": "{name}: mover com Espaço e as setas",
 	"planned_recipes": "Receitas planejadas",
 	"unplan": "Remover {name}",
 	"planned_to_buy": "{count, plural, =0 {Nada para comprar} one {# produto para comprar} other {# produtos para comprar}}",

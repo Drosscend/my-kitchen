@@ -1100,6 +1100,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/update_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'shopping.move': {
+    methods: ["PUT"]
+    pattern: '/households/:household/shopping/:id/place'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/move_shopping_item_controller').default)['validator']>>
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/move_shopping_item_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/move_shopping_item_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/move_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/move_shopping_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'shopping.destroy': {
     methods: ["DELETE"]
     pattern: '/households/:household/shopping/:id'

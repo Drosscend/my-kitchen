@@ -54,6 +54,7 @@ export const controllers = {
     Inventory: () => import('#app/inventory/controllers/inventory_controller'),
     InventoryMarkdown: () => import('#app/inventory/controllers/inventory_markdown_controller'),
     MonthSpending: () => import('#app/inventory/controllers/month_spending_controller'),
+    MoveShoppingItem: () => import('#app/inventory/controllers/move_shopping_item_controller'),
     PriceHistory: () => import('#app/inventory/controllers/price_history_controller'),
     ReadReceipt: () => import('#app/inventory/controllers/read_receipt_controller'),
     Receipt: () => import('#app/inventory/controllers/receipt_controller'),

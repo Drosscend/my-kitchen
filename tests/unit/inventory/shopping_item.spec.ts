@@ -3,6 +3,7 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
 import { addAmounts, amountOf, changedAmount } from '#inventory/domain/amount';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
+import { placesAfterMove, placesWith } from '#inventory/domain/shopping_place';
 import { recipeAmount } from '#recipes/domain/recipe_amount';
 
 const FLOUR = {
@@ -89,6 +90,56 @@ test.group('Shopping item', () => {
 		assert.equal(aisleOf('vegetables', 'frozen'), 'frozen');
 		assert.equal(aisleOf('fruits', 'dry'), 'grocery');
 		assert.equal(aisleOf('fish', 'fresh'), 'chilled');
+	});
+
+	test('places a new product after its category, even one off the list', ({ assert }) => {
+		const chicken = { productKey: 'poulet', category: 'meat' } as const;
+		const butter = { productKey: 'beurre', category: 'dairy' } as const;
+
+		const places = placesWith(
+			[butter, chicken],
+			[
+				{ name: 'Saumon', category: 'fish' },
+				{ name: 'Merguez', category: 'meat' },
+				{ name: 'Œufs', category: 'dairy' },
+			],
+		);
+
+		assert.deepEqual(
+			places.map(({ productKey }) => productKey),
+			['beurre', 'oeuf', 'poulet', 'merguez', 'saumon'],
+		);
+	});
+
+	test('places a new product by the category the others have now', ({ assert }) => {
+		const salmonOnceMeat = { productKey: 'saumon', category: 'meat' } as const;
+
+		const places = placesWith(
+			[salmonOnceMeat],
+			[
+				{ name: 'Saumon', category: 'fish' },
+				{ name: 'Merguez', category: 'meat' },
+			],
+		);
+
+		assert.deepEqual(places, [
+			{ productKey: 'merguez', category: 'meat' },
+			{ productKey: 'saumon', category: 'fish' },
+		]);
+	});
+
+	test('leaves together two products whose names are read alike', ({ assert }) => {
+		const places = placesWith(
+			[],
+			[
+				{ name: 'Pain', category: 'bakery' },
+				{ name: 'Pâtes', category: 'starches' },
+				{ name: 'Pâté', category: 'canned' },
+			],
+		);
+
+		assert.lengthOf(places, 2);
+		assert.deepEqual(placesAfterMove(places, 'Pâté', 'Pâtes'), places);
 	});
 
 	test('reads what to buy in the amounts of a recipe', ({ assert }) => {

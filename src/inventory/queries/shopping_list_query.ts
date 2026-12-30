@@ -2,10 +2,11 @@ import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { AISLE_VALUES, aisleOf, type Aisle } from '#inventory/domain/aisle';
 import { parseAmount, parseNeededAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
-import { INGREDIENT_CATEGORY_VALUES, parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
+import { parseCatalogValues, parseCategory, parseUnit } from '#inventory/domain/catalog';
 import { findCommonProduct, isHouseholdProduct } from '#inventory/domain/common_products';
 import { batchAmount, parsePack, usualAmount } from '#inventory/domain/ingredient';
 import { amountToBuy } from '#inventory/domain/shopping_item';
+import { sortedByPlace } from '#inventory/domain/shopping_place';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -108,46 +109,57 @@ export class ShoppingListQuery {
 			.orderBy('ingredient_batches.created_at')
 			.execute();
 
+		const places = await this.transactions
+			.currentDatabase()
+			.selectFrom('shopping_places')
+			.select(['aisle', 'product_key', 'category'])
+			.where('household_id', '=', householdId.toString())
+			.orderBy('position')
+			.execute();
+
 		const batchesByIngredient = Map.groupBy(batches, (batch) => batch.ingredient_id);
 
-		return records
-			.map((record) => {
-				const { category, state } = parseCatalogValues(record);
-				const aisle = aisleOf(category, state);
-				const stockUnit = record.stock_unit === null ? null : parseUnit(record.stock_unit);
+		const items = records.map((record) => {
+			const { category, state } = parseCatalogValues(record);
+			const aisle = aisleOf(category, state);
+			const stockUnit = record.stock_unit === null ? null : parseUnit(record.stock_unit);
 
-				const lastPack = parsePack({
-					container: record.last_batch_container,
-					size: record.last_batch_size,
-					size_unit: record.last_batch_size_unit,
-				});
+			const lastPack = parsePack({
+				container: record.last_batch_container,
+				size: record.last_batch_size,
+				size_unit: record.last_batch_size_unit,
+			});
 
-				return {
-					id: record.id,
-					ingredientId: record.ingredient_id,
-					name: record.name,
-					category,
-					state,
-					aisle,
-					wanted: amountToBuy(
-						parseAmount(record),
-						record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
-					),
-					taken: parseTakenAmount(record),
-					usualAmount: stockUnit ? usualAmount(stockUnit, lastPack) : commonAmount(record.name, actor.locale),
-					isNeeded: record.is_needed,
-					isHousehold: record.ingredient_id === null && isHouseholdProduct(record.name),
-					stock: stockUnit
-						? (batchesByIngredient.get(record.ingredient_id ?? '') ?? []).map((batch) =>
-								batchAmount({ quantity: batch.quantity, ...parsePack(batch) }, stockUnit),
-							)
-						: [],
-				};
-			})
-			.sort(
-				(a, b) =>
-					AISLE_VALUES.indexOf(a.aisle) - AISLE_VALUES.indexOf(b.aisle) ||
-					INGREDIENT_CATEGORY_VALUES.indexOf(a.category) - INGREDIENT_CATEGORY_VALUES.indexOf(b.category),
-			);
+			return {
+				id: record.id,
+				ingredientId: record.ingredient_id,
+				name: record.name,
+				category,
+				state,
+				aisle,
+				wanted: amountToBuy(
+					parseAmount(record),
+					record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
+				),
+				taken: parseTakenAmount(record),
+				usualAmount: stockUnit ? usualAmount(stockUnit, lastPack) : commonAmount(record.name, actor.locale),
+				isNeeded: record.is_needed,
+				isHousehold: record.ingredient_id === null && isHouseholdProduct(record.name),
+				stock: stockUnit
+					? (batchesByIngredient.get(record.ingredient_id ?? '') ?? []).map((batch) =>
+							batchAmount({ quantity: batch.quantity, ...parsePack(batch) }, stockUnit),
+						)
+					: [],
+			};
+		});
+
+		return AISLE_VALUES.flatMap((aisle) =>
+			sortedByPlace(
+				items.filter((item) => item.aisle === aisle),
+				places
+					.filter((place) => place.aisle === aisle)
+					.map((place) => ({ productKey: place.product_key, category: parseCategory(place.category) })),
+			),
+		);
 	}
 }

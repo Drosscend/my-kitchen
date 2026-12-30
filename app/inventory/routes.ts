@@ -20,6 +20,7 @@ const UpdateExpiryWarningsController = () => import('#app/inventory/controllers/
 const ShoppingListController = () => import('#app/inventory/controllers/shopping_list_controller');
 const AddShoppingItemController = () => import('#app/inventory/controllers/add_shopping_item_controller');
 const UpdateShoppingItemController = () => import('#app/inventory/controllers/update_shopping_item_controller');
+const MoveShoppingItemController = () => import('#app/inventory/controllers/move_shopping_item_controller');
 const RemoveShoppingItemController = () => import('#app/inventory/controllers/remove_shopping_item_controller');
 const RestoreShoppingItemController = () => import('#app/inventory/controllers/restore_shopping_item_controller');
 const StorePurchasesController = () => import('#app/inventory/controllers/store_purchases_controller');
@@ -60,6 +61,7 @@ router
 		router.post('shopping/purchases', [StorePurchasesController, 'execute']).as('shopping.purchases.store');
 		router.post('shopping/restore', [RestoreShoppingItemController, 'execute']).as('shopping.restore');
 		router.patch('shopping/:id', [UpdateShoppingItemController, 'execute']).as('shopping.update');
+		router.put('shopping/:id/place', [MoveShoppingItemController, 'execute']).as('shopping.move');
 		router.delete('shopping/:id', [RemoveShoppingItemController, 'execute']).as('shopping.destroy');
 		router.get('shopping/prices', [PriceHistoryController, 'execute']).as('prices.show');
 		router.get('shopping/spending', [MonthSpendingController, 'render']).as('spending.show');

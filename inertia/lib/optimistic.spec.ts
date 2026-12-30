@@ -1,6 +1,6 @@
 import '@japa/assert';
 import { test } from '@japa/runner';
-import { withItemChanged, withItemRemoved } from './optimistic.js';
+import { withItemChanged, withItemPlaced, withItemRemoved } from './optimistic.js';
 
 const items = [
 	{ id: 'milk', taken: null },
@@ -16,5 +16,15 @@ test.group('Optimistic lists', () => {
 
 		assert.deepEqual(ticked, { items: [{ id: 'milk', taken: AMOUNT }, items[1]] });
 		assert.deepEqual(removed, { items: [items[1]] });
+	});
+
+	test('places an item after another, or first in its own aisle', ({ assert }) => {
+		const tomatoes = { id: 'tomatoes', aisle: 'produce' };
+		const steaks = { id: 'steaks', aisle: 'chilled' };
+		const milk = { id: 'milk', aisle: 'chilled' };
+		const props = { items: [tomatoes, steaks, milk] };
+
+		assert.deepEqual(withItemPlaced('milk', null)(props), { items: [tomatoes, milk, steaks] });
+		assert.deepEqual(withItemPlaced('steaks', 'milk')(props), { items: [tomatoes, milk, steaks] });
 	});
 });

@@ -264,6 +264,14 @@ export interface ShoppingItems {
   unit: string | null;
 }
 
+export interface ShoppingPlaces {
+  aisle: string;
+  category: string;
+  household_id: string;
+  position: number;
+  product_key: string;
+}
+
 export interface ShoppingTripItems {
   category: string;
   container: string | null;
@@ -324,6 +332,7 @@ export interface DB {
   recipe_steps: RecipeSteps;
   recipes: Recipes;
   shopping_items: ShoppingItems;
+  shopping_places: ShoppingPlaces;
   shopping_trip_items: ShoppingTripItems;
   shopping_trips: ShoppingTrips;
   users: Users;

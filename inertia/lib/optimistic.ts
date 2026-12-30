@@ -29,6 +29,23 @@ export function withItemChanged<TList extends keyof PageLists>(
 	});
 }
 
+/**
+ * Without an item to follow, it comes first in its aisle, not in the whole list.
+ */
+export function withItemPlaced(id: string, previousId: string | null) {
+	return (props: PageProps) => {
+		const items = listOf(props, 'items');
+		const placed = items.filter((item) => item.id === id);
+		const others = items.filter((item) => item.id !== id);
+
+		const index = previousId
+			? others.findIndex((item) => item.id === previousId) + 1
+			: others.findIndex((item) => item.aisle === placed[0]?.aisle);
+
+		return { items: others.toSpliced(index, 0, ...placed) };
+	};
+}
+
 export function withItemRemoved(list: keyof PageLists, id: string) {
 	return (props: PageProps) => ({ [list]: listOf(props, list).filter((item) => item.id !== id) });
 }
