@@ -4,7 +4,8 @@ import { type PointerEvent, useRef, useState } from 'react';
 const HOLD_MS = 200;
 
 /**
- * React only listens passively to `touchmove`, which could not stop the page from scrolling under a row in hand.
+ * React only listens passively to `touchmove`, which could not stop the page from scrolling under a row in hand. The
+ * listener outlives the handle: a row that enters another aisle is mounted again, while the touch stays on the old one.
  */
 function keepPageStill(handle: HTMLElement | null) {
 	function onTouchMove(event: TouchEvent) {
@@ -14,8 +15,6 @@ function keepPageStill(handle: HTMLElement | null) {
 	}
 
 	handle?.addEventListener('touchmove', onTouchMove, { passive: false });
-
-	return () => handle?.removeEventListener('touchmove', onTouchMove);
 }
 
 /**

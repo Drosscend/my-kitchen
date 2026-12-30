@@ -24,13 +24,17 @@ export function findProduct<TProduct extends Pick<PantryProduct, 'name' | 'state
 }
 
 /**
- * The longest name the other one starts with: "Champignons des champs" are "Champignons", but a mushroom soup is not.
+ * The longest name the other one starts with, among those with a category: "Champignons des champs" are "Champignons",
+ * but a mushroom soup is not.
  */
-export function findClosestProduct<TProduct extends Pick<PantryProduct, 'name'>>(products: TProduct[], name: string) {
+export function findClosestProduct<TProduct extends Pick<PantryProduct, 'name' | 'category'>>(
+	products: TProduct[],
+	name: string,
+) {
 	const words = `${productKey(name)} `;
 
 	return products
-		.filter((product) => words.startsWith(`${productKey(product.name)} `))
+		.filter((product) => product.category !== 'other' && words.startsWith(`${productKey(product.name)} `))
 		.toSorted((a, b) => b.name.length - a.name.length)
 		.at(0);
 }

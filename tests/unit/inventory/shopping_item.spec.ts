@@ -3,7 +3,7 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
 import { addAmounts, amountOf, changedAmount } from '#inventory/domain/amount';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
-import { placesAfterMove, placesWith } from '#inventory/domain/shopping_place';
+import { placesWith, type ShoppingPlace } from '#inventory/domain/shopping_place';
 import { recipeAmount } from '#recipes/domain/recipe_amount';
 import type { IngredientCategory } from '#inventory/domain/catalog';
 
@@ -13,6 +13,10 @@ const FLOUR = {
 	category: 'starches',
 	state: 'dry',
 } as const;
+
+function placed(name: string, category: IngredientCategory): ShoppingPlace {
+	return { name, category, usualAisle: 'chilled', aisle: 'chilled' };
+}
 
 test.group('Shopping item', () => {
 	test('never guesses a quantity, and keeps the one it is given', ({ assert }) => {
@@ -124,53 +128,57 @@ test.group('Shopping item', () => {
 	});
 
 	test('places a new product after its category, even one off the list', ({ assert }) => {
-		const chicken = { productKey: 'poulet', category: 'meat' } as const;
-		const butter = { productKey: 'beurre', category: 'dairy' } as const;
-
-		const places = placesWith(
-			[butter, chicken],
+		const { places } = placesWith(
+			[placed('beurre', 'dairy'), placed('poulet', 'meat')],
 			[
-				{ name: 'Saumon', category: 'fish' },
-				{ name: 'Merguez', category: 'meat' },
-				{ name: 'Œufs', category: 'dairy' },
+				{ name: 'Saumon', category: 'fish', state: 'fresh' },
+				{ name: 'Merguez', category: 'meat', state: 'fresh' },
+				{ name: 'Œufs', category: 'dairy', state: 'fresh' },
 			],
 		);
 
 		assert.deepEqual(
-			places.map(({ productKey }) => productKey),
-			['beurre', 'oeuf', 'poulet', 'merguez', 'saumon'],
+			places.map(({ name }) => name),
+			['beurre', 'œufs', 'poulet', 'merguez', 'saumon'],
 		);
 	});
 
 	test('places a new product by the category the others have now', ({ assert }) => {
-		const salmonOnceMeat = { productKey: 'saumon', category: 'meat' } as const;
-
-		const places = placesWith(
-			[salmonOnceMeat],
+		const { places } = placesWith(
+			[placed('saumon', 'meat')],
 			[
-				{ name: 'Saumon', category: 'fish' },
-				{ name: 'Merguez', category: 'meat' },
+				{ name: 'Saumon', category: 'fish', state: 'fresh' },
+				{ name: 'Merguez', category: 'meat', state: 'fresh' },
 			],
 		);
 
-		assert.deepEqual(places, [
-			{ productKey: 'merguez', category: 'meat' },
-			{ productKey: 'saumon', category: 'fish' },
-		]);
+		assert.deepEqual(places, [placed('merguez', 'meat'), placed('saumon', 'fish')]);
 	});
 
-	test('leaves together two products whose names are read alike', ({ assert }) => {
-		const places = placesWith(
-			[],
-			[
-				{ name: 'Pain', category: 'bakery' },
-				{ name: 'Pâtes', category: 'starches' },
-				{ name: 'Pâté', category: 'canned' },
-			],
-		);
+	test('takes the place of a close name, unless another product bears it', ({ assert }) => {
+		const pasta = { name: 'Pâtes', category: 'starches', state: 'dry' } as const;
+		const spread = { name: 'Pâté', category: 'canned', state: 'dry' } as const;
+		const remembered = [{ ...placed('pates', 'starches'), usualAisle: 'grocery', aisle: 'other' } as const];
 
+		const alone = placesWith(remembered, [pasta]);
+		const { places, placeOf } = placesWith(alone.places, [spread, pasta]);
+
+		assert.deepEqual(alone.places, [{ ...remembered[0], name: 'pâtes' }]);
+		assert.equal(placeOf.get(pasta)?.aisle, 'other');
+		assert.equal(placeOf.get(spread)?.aisle, 'grocery');
 		assert.lengthOf(places, 2);
-		assert.deepEqual(placesAfterMove(places, 'Pâté', 'Pâtes'), places);
+	});
+
+	test('forgets where a product was moved once its category sends it elsewhere', ({ assert }) => {
+		const tofu = { name: 'Tofu', category: 'dairy', state: 'fresh' } as const;
+		const remembered = [{ ...placed('tofu', 'dairy'), aisle: 'produce' } as const];
+
+		const same = placesWith(remembered, [tofu]);
+		const canned = { ...tofu, category: 'canned', state: 'dry' } as const;
+		const changed = placesWith<typeof tofu | typeof canned>(remembered, [canned]);
+
+		assert.equal(same.placeOf.get(tofu)?.aisle, 'produce');
+		assert.equal(changed.placeOf.get(canned)?.aisle, 'grocery');
 	});
 
 	test('reads what to buy in the amounts of a recipe', ({ assert }) => {

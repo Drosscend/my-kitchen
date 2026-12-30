@@ -34,6 +34,15 @@ test.group('Pantry product', () => {
 		assert.isUndefined(findProduct([...peas], 'petits pois', 'dry'));
 	});
 
+	test('tells two names apart by their final accent, unless one is typed without any', ({ assert }) => {
+		const pasta = [{ name: 'Pâtes', state: 'dry' }] as const;
+
+		assert.isUndefined(findProduct([...pasta], 'Pâté'));
+		assert.equal(findProduct([...pasta], 'pate')?.name, 'Pâtes');
+		assert.equal(findProduct([{ name: 'Café', state: 'dry' }], 'cafes')?.name, 'Café');
+		assert.equal(findProduct([{ name: 'Crème fraîche', state: 'fresh' }], 'crème fraiche')?.name, 'Crème fraîche');
+	});
+
 	test('prefers the very spelling over a close one', ({ assert }) => {
 		assert.equal(findCommonProduct('pâté', 'fr')?.category, 'meat');
 		assert.equal(findCommonProduct('pâtes', 'fr')?.category, 'starches');

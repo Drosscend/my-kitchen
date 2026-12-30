@@ -1,4 +1,4 @@
-import { findByName, productKey } from '#core/text';
+import { areAccentsApart, findByName, productKey } from '#core/text';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 
 /**
@@ -61,7 +61,10 @@ export function productMatcher(products: PantryProduct[]) {
 		 * The product that bears the very name, brackets aside: no need to ask.
 		 */
 		named(name: string) {
-			const namesakes = (byName.get(wordsOf(name).join(' ')) ?? []).map(({ product }) => product);
+			const namesakes = (byName.get(wordsOf(name).join(' ')) ?? []).flatMap(({ product }) =>
+				areAccentsApart(plainName(product.name), plainName(name)) ? [] : product,
+			);
+
 			const inStock = namesakes.filter((product) => product.quantity > 0);
 
 			return findByName(inStock, name) ?? inStock[0] ?? findByName(namesakes, name) ?? namesakes[0];

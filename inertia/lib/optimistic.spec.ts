@@ -18,13 +18,19 @@ test.group('Optimistic lists', () => {
 		assert.deepEqual(removed, { items: [items[1]] });
 	});
 
-	test('places an item after another, or first in its own aisle', ({ assert }) => {
+	test('places an item after another, or first in an aisle', ({ assert }) => {
 		const tomatoes = { id: 'tomatoes', aisle: 'produce' };
 		const steaks = { id: 'steaks', aisle: 'chilled' };
 		const milk = { id: 'milk', aisle: 'chilled' };
 		const props = { items: [tomatoes, steaks, milk] };
 
-		assert.deepEqual(withItemPlaced('milk', null)(props), { items: [tomatoes, milk, steaks] });
-		assert.deepEqual(withItemPlaced('steaks', 'milk')(props), { items: [tomatoes, milk, steaks] });
+		assert.deepEqual(withItemPlaced('milk', 'chilled', null)(props), { items: [tomatoes, milk, steaks] });
+		assert.deepEqual(withItemPlaced('steaks', 'chilled', 'milk')(props), { items: [tomatoes, milk, steaks] });
+		assert.deepEqual(withItemPlaced('milk', 'produce', 'tomatoes')(props), {
+			items: [tomatoes, { ...milk, aisle: 'produce' }, steaks],
+		});
+		assert.deepEqual(withItemPlaced('tomatoes', 'frozen', null)(props), {
+			items: [steaks, milk, { ...tomatoes, aisle: 'frozen' }],
+		});
 	});
 });

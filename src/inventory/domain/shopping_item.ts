@@ -153,7 +153,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	/**
 	 * The state of a common product goes with its category: green beans asked for in a can are no longer fresh. A product
-	 * that is not common only takes the category of the closest one in the pantry.
+	 * that is not common only takes the category of the closest one the household knows.
 	 */
 	static unlinked(
 		householdId: HouseholdIdentifier,

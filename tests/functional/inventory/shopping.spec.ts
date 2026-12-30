@@ -296,7 +296,20 @@ test.group('Shopping list', (group) => {
 		);
 	});
 
-	test('moves an item in its aisle', async ({ client }) => {
+	test('lists apart two products only an accent tells apart', async ({ assert }) => {
+		const user = await createUser('ada@example.com');
+
+		await listItems(user, [{ name: 'Pâtes' }, { name: 'Pâté' }]);
+		await listItems(user, [{ name: 'pâté' }]);
+
+		const items = await storedItems(user);
+		assert.sameMembers(
+			items.map(({ name }) => name),
+			['Pâtes', 'Pâté'],
+		);
+	});
+
+	test('moves an item to another aisle', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 
 		const [milk, steaks] = await listItems(user, [
@@ -306,12 +319,20 @@ test.group('Shopping list', (group) => {
 
 		const path = await householdPath(user);
 
-		const moved = await client.put(`${path}/shopping/${milk.id}/place`).loginAs(user).json({ previousId: null });
+		const moved = await client
+			.put(`${path}/shopping/${milk.id}/place`)
+			.loginAs(user)
+			.json({ aisle: 'grocery', previousId: null });
 
 		const page = await client.get(`${path}/shopping`).loginAs(user).withInertia();
 
 		assertRedirectedTo(moved, `${path}/shopping`);
-		page.assertInertiaPropsContains({ items: [{ id: milk.id }, { id: steaks.id }] });
+		page.assertInertiaPropsContains({
+			items: [
+				{ id: steaks.id, aisle: 'chilled' },
+				{ id: milk.id, aisle: 'grocery', category: 'dairy' },
+			],
+		});
 	});
 
 	test('counts an item in what it is bought in, whatever the unit of its ingredient', async ({ client, assert }) => {

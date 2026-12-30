@@ -4,6 +4,16 @@ export const AISLE_VALUES = ['produce', 'chilled', 'grocery', 'frozen', 'other']
 
 export type Aisle = (typeof AISLE_VALUES)[number];
 
+export function parseAisle(aisle: string) {
+	const known = AISLE_VALUES.find((value) => value === aisle);
+
+	if (!known) {
+		throw new Error(`Invalid aisle persisted: ${aisle}`);
+	}
+
+	return known;
+}
+
 const CATEGORY_AISLES = {
 	vegetables: 'produce',
 	fruits: 'produce',

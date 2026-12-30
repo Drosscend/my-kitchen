@@ -34,11 +34,32 @@ export function capitalize(text: string) {
 }
 
 /**
- * The very spelling wins over a close one: "Pâté" is not "Pâtes".
+ * "Pâté" is not "Pâtes", though both have the key "pate". A name typed without any accent may be either.
+ */
+export function areAccentsApart(first: string, second: string) {
+	const [firstEnds, secondEnds] = [first, second].map((name) =>
+		/\p{Diacritic}/u.test(name.normalize('NFD'))
+			? (
+					name
+						.toLowerCase()
+						.normalize('NFC')
+						.match(/é(?=[sx]?(?!\p{L}))/gu) ?? []
+				).length
+			: null,
+	);
+
+	return firstEnds !== null && secondEnds !== null && firstEnds !== secondEnds;
+}
+
+export function isSameName(first: string, second: string) {
+	return productKey(first) === productKey(second) && !areAccentsApart(first, second);
+}
+
+/**
+ * The very spelling wins over a close one: "Steak" is "Steaks" only when nothing else is "Steak".
  */
 export function findByName<TItem extends { name: string }>(items: TItem[], name: string): TItem | undefined {
-	const key = productKey(name);
-	const matches = items.filter((item) => productKey(item.name) === key);
+	const matches = items.filter((item) => isSameName(item.name, name));
 	const spelling = name.trim().toLowerCase();
 
 	return matches.find((item) => item.name.toLowerCase() === spelling) ?? matches[0];

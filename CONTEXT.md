@@ -72,9 +72,9 @@ Part of the inventory capability.
 
 **Running out**: an ingredient reaching zero or falling under its threshold. It then joins the list, without a quantity.
 
-**Aisle** ("Rayon"): where an item is found in a shop, from its category and state. Its items are grouped by category, until a member places them otherwise.
+**Aisle** ("Rayon"): where an item is found in a shop, from its category and state, until a member moves it to another one. Its items are grouped by category, until a member places them otherwise.
 
-**Place** ("Place dans le rayon"): where the household wants a product in its aisle, for every member and every shop. It is kept by name once the item is bought, and a renamed product loses it. A product nobody placed comes after the last one of its category.
+**Place** ("Place dans le rayon"): the aisle where the household finds a product and its rank there, for every member and every shop. It is kept by name once the item is bought: a product renamed, or whose category sends it to another aisle, loses it. A product nobody placed comes after the last one of its category. Moving a product leaves its category as it is, except for one of no known category, which takes the category of its closest neighbour.
 
 **Basket** ("Panier"): the items taken in the shop, still on the list.
 

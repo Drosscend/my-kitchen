@@ -4,8 +4,9 @@ import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
-import { aisleOf } from '#inventory/domain/aisle';
-import { placesAfterMove, placesWith } from '#inventory/domain/shopping_place';
+import { AISLE_VALUES, aisleOf } from '#inventory/domain/aisle';
+import { isHouseholdProduct } from '#inventory/domain/common_products';
+import { neighbourCategory, placesAfterMove, placesWith } from '#inventory/domain/shopping_place';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -16,11 +17,15 @@ import type { InferInput } from '@vinejs/vine/types';
 
 type MoveShoppingItemResult = Result<null, HouseholdNotFoundError | ShoppingItemNotFoundError>;
 
+/**
+ * The aisle of an item is where the household finds it: its category stays, unless nobody ever gave it one.
+ */
 @inject()
 export class MoveShoppingItem {
 	static readonly validator = vine.create({
 		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
 		id: vine.string(),
+		aisle: vine.enum(AISLE_VALUES),
 		previousId: vine.string().nullable(),
 	});
 
@@ -33,7 +38,7 @@ export class MoveShoppingItem {
 	) {}
 
 	async execute(actor: User, input: InferInput<typeof MoveShoppingItem.validator>): Promise<MoveShoppingItemResult> {
-		const { householdId, id, previousId } = await MoveShoppingItem.validator.validate(input);
+		const { householdId, id, aisle, previousId } = await MoveShoppingItem.validator.validate(input);
 
 		return this.transactions.run(async (): Promise<MoveShoppingItemResult> => {
 			await this.household.acquire(householdId);
@@ -44,27 +49,28 @@ export class MoveShoppingItem {
 			}
 
 			const listed = await this.shoppingItems.listForHousehold(householdId);
-			const moved = listed.find((item) => item.id === id);
+			const remembered = await this.shoppingPlaces.listForHousehold(householdId);
+			const { places, placeOf } = placesWith(remembered, listed);
+			const item = listed.find((candidate) => candidate.id === id);
+			const from = item && placeOf.get(item);
+			const previousItem = listed.find((candidate) => candidate.id === previousId);
+			const previous = (previousItem && placeOf.get(previousItem)) ?? null;
 
-			if (!moved) {
+			const isPreviousElsewhere = previousId !== null && previous?.aisle !== aisle;
+
+			if (!item || !from || isPreviousElsewhere) {
 				return err({ type: 'shopping_item_not_found' });
 			}
 
-			const aisle = aisleOf(moved.category, moved.state);
-			const neighbours = listed.filter((item) => aisleOf(item.category, item.state) === aisle);
-			const previous = neighbours.find((item) => item.id === previousId);
+			const isUnknown = item.ingredientId === null && item.category === 'other' && !isHouseholdProduct(item.name);
+			const moved = isUnknown ? item.with({ category: neighbourCategory(places, aisle, previous) }) : item;
 
-			if (previousId !== null && !previous) {
-				return err({ type: 'shopping_item_not_found' });
+			if (moved.category !== item.category) {
+				await this.shoppingItems.update(moved);
 			}
 
-			const places = await this.shoppingPlaces.listForAisle(householdId, aisle);
-
-			await this.shoppingPlaces.replaceAisle(
-				householdId,
-				aisle,
-				placesAfterMove(placesWith(places, neighbours), moved.name, previous?.name ?? null),
-			);
+			const to = { ...from, category: moved.category, usualAisle: aisleOf(moved.category, moved.state), aisle };
+			await this.shoppingPlaces.replace(householdId, placesAfterMove(places, from, to, previous));
 
 			return ok(null);
 		});

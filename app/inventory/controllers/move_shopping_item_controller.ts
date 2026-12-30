@@ -11,7 +11,7 @@ export default class MoveShoppingItemController {
 
 	async execute({ request, response, auth, householdId, params }: HttpContext) {
 		const result = await this.moveShoppingItem.execute(auth.getUserOrFail(), {
-			...request.only(['previousId']),
+			...request.only(['aisle', 'previousId']),
 			householdId: householdId.toString(),
 			id: params.id,
 		});

@@ -33,7 +33,7 @@ export function ShoppingLine({ item, recipes, prices, catalog, isCompact, childr
 		<div className="min-h-0 overflow-hidden">
 			<div
 				data-compact={isCompact ? '' : undefined}
-				className="group/line flex items-center gap-1 border-t border-dashed"
+				className="group/line flex items-center gap-1 border-t border-dashed in-[li:first-child]:border-transparent"
 			>
 				<label ref={drawing} className="-ml-2 grid size-11 shrink-0 cursor-pointer place-items-center">
 					<Checkbox

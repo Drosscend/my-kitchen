@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
-import { productKey } from '#core/text';
+import { isSameName } from '#core/text';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdLock } from '#households/services/household_lock';
 import { addAmounts, amountOf, type InvalidPackError } from '#inventory/domain/amount';
@@ -15,6 +15,7 @@ import { findProduct, type PantryProduct } from '#inventory/domain/pantry_produc
 import { ShoppingItem, type NewShoppingItem } from '#inventory/domain/shopping_item';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
+import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
@@ -56,6 +57,7 @@ export class AddShoppingItems {
 		private readonly household: HouseholdLock,
 		private readonly pantryProducts: PantryProductsQuery,
 		private readonly shoppingItems: ShoppingItemRepository,
+		private readonly shoppingPlaces: ShoppingPlaceRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -70,7 +72,7 @@ export class AddShoppingItems {
 				return err({ type: 'household_not_found' });
 			}
 
-			const wanted = new Map<string, { product?: PantryProduct; request: NewShoppingItem }>();
+			const wanted: { product?: PantryProduct; request: NewShoppingItem }[] = [];
 
 			for (const { amount, ...request } of items) {
 				const asked = amount && amountOf(amount);
@@ -80,17 +82,26 @@ export class AddShoppingItems {
 				}
 
 				const product = findProduct(products, request.name, request.state);
-				const key = product?.id ?? `${productKey(request.name)} ${request.state}`;
-				const same = wanted.get(key)?.request;
-				const total = addAmounts(same?.amount, asked?.value);
-				wanted.set(key, { product, request: { ...(same ?? request), amount: total } });
+
+				const same = wanted.find((other) =>
+					product
+						? other.product === product
+						: !other.product && other.request.state === request.state && isSameName(other.request.name, request.name),
+				);
+
+				if (same) {
+					same.request.amount = addAmounts(same.request.amount, asked?.value);
+				} else {
+					wanted.push({ product, request: { ...request, amount: asked?.value } });
+				}
 			}
 
 			const listed = await this.shoppingItems.listForHousehold(householdId);
+			const places = await this.shoppingPlaces.listForHousehold(householdId);
 			const added: ShoppingItem[] = [];
 			const alreadyListed: ShoppingItem[] = [];
 
-			for (const { product, request } of wanted.values()) {
+			for (const { product, request } of wanted) {
 				const twin =
 					listed.find((item) => item.ingredientId !== null && item.ingredientId === product?.id) ??
 					findProduct(listed, request.name, request.state);
@@ -104,7 +115,7 @@ export class AddShoppingItems {
 
 				const item = product
 					? ShoppingItem.forProduct(householdId, product, request.amount)
-					: ShoppingItem.unlinked(householdId, request, actor.locale, products);
+					: ShoppingItem.unlinked(householdId, request, actor.locale, [...products, ...places]);
 
 				const onList = await this.shoppingItems.insertUnlessListed(item);
 				listed.push(onList);

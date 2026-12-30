@@ -268,8 +268,9 @@ export interface ShoppingPlaces {
   aisle: string;
   category: string;
   household_id: string;
+  name: string;
   position: number;
-  product_key: string;
+  usual_aisle: string;
 }
 
 export interface ShoppingTripItems {

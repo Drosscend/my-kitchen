@@ -1,12 +1,13 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
-import { AISLE_VALUES, aisleOf, type Aisle } from '#inventory/domain/aisle';
+import { AISLE_VALUES, type Aisle } from '#inventory/domain/aisle';
 import { parseAmount, parseNeededAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
-import { parseCatalogValues, parseCategory, parseUnit } from '#inventory/domain/catalog';
+import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
 import { findCommonProduct, isHouseholdProduct } from '#inventory/domain/common_products';
 import { batchAmount, parsePack, usualAmount } from '#inventory/domain/ingredient';
 import { amountToBuy } from '#inventory/domain/shopping_item';
-import { sortedByPlace } from '#inventory/domain/shopping_place';
+import { placesWith } from '#inventory/domain/shopping_place';
+import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -44,6 +45,7 @@ function commonAmount(name: string, locale: Locale): Amount {
 export class ShoppingListQuery {
 	constructor(
 		private readonly roles: HouseholdRoleQuery,
+		private readonly shoppingPlaces: ShoppingPlaceRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -109,19 +111,10 @@ export class ShoppingListQuery {
 			.orderBy('ingredient_batches.created_at')
 			.execute();
 
-		const places = await this.transactions
-			.currentDatabase()
-			.selectFrom('shopping_places')
-			.select(['aisle', 'product_key', 'category'])
-			.where('household_id', '=', householdId.toString())
-			.orderBy('position')
-			.execute();
-
 		const batchesByIngredient = Map.groupBy(batches, (batch) => batch.ingredient_id);
 
 		const items = records.map((record) => {
 			const { category, state } = parseCatalogValues(record);
-			const aisle = aisleOf(category, state);
 			const stockUnit = record.stock_unit === null ? null : parseUnit(record.stock_unit);
 
 			const lastPack = parsePack({
@@ -136,7 +129,6 @@ export class ShoppingListQuery {
 				name: record.name,
 				category,
 				state,
-				aisle,
 				wanted: amountToBuy(
 					parseAmount(record),
 					record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
@@ -153,13 +145,14 @@ export class ShoppingListQuery {
 			};
 		});
 
+		const remembered = await this.shoppingPlaces.listForHousehold(householdId);
+		const { places, placeOf } = placesWith(remembered, items);
+		const itemsByPlace = Map.groupBy(items, (item) => placeOf.get(item));
+
 		return AISLE_VALUES.flatMap((aisle) =>
-			sortedByPlace(
-				items.filter((item) => item.aisle === aisle),
-				places
-					.filter((place) => place.aisle === aisle)
-					.map((place) => ({ productKey: place.product_key, category: parseCategory(place.category) })),
-			),
+			places
+				.filter((place) => place.aisle === aisle)
+				.flatMap((place) => (itemsByPlace.get(place) ?? []).map((item) => ({ ...item, aisle }))),
 		);
 	}
 }

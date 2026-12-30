@@ -1,47 +1,48 @@
 import { inject } from '@adonisjs/core';
+import { parseAisle } from '#inventory/domain/aisle';
 import { parseCategory } from '#inventory/domain/catalog';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
-import type { Aisle } from '#inventory/domain/aisle';
 import type { ShoppingPlace } from '#inventory/domain/shopping_place';
 
 @inject()
 export class ShoppingPlaceRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	async listForAisle(householdId: HouseholdIdentifier, aisle: Aisle): Promise<ShoppingPlace[]> {
+	async listForHousehold(householdId: HouseholdIdentifier): Promise<ShoppingPlace[]> {
 		const records = await this.transactions
 			.currentDatabase()
 			.selectFrom('shopping_places')
-			.select(['product_key', 'category'])
+			.select(['name', 'category', 'usual_aisle', 'aisle'])
 			.where('household_id', '=', householdId.toString())
-			.where('aisle', '=', aisle)
 			.orderBy('position')
 			.execute();
 
 		return records.map((record) => ({
-			productKey: record.product_key,
+			name: record.name,
 			category: parseCategory(record.category),
+			usualAisle: parseAisle(record.usual_aisle),
+			aisle: parseAisle(record.aisle),
 		}));
 	}
 
-	async replaceAisle(householdId: HouseholdIdentifier, aisle: Aisle, places: ShoppingPlace[]) {
+	async replace(householdId: HouseholdIdentifier, places: ShoppingPlace[]) {
 		await this.transactions
 			.currentDatabase()
 			.deleteFrom('shopping_places')
 			.where('household_id', '=', householdId.toString())
-			.where('aisle', '=', aisle)
 			.execute();
 
 		await this.transactions
 			.currentDatabase()
 			.insertInto('shopping_places')
 			.values(
-				places.map(({ productKey, category }, position) => ({
+				places.map(({ name, category, usualAisle, aisle }, position) => ({
 					household_id: householdId.toString(),
-					aisle,
-					product_key: productKey,
+					name,
 					category,
+					usual_aisle: usualAisle,
+					aisle,
 					position,
 				})),
 			)

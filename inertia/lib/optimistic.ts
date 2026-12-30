@@ -32,17 +32,17 @@ export function withItemChanged<TList extends keyof PageLists>(
 /**
  * Without an item to follow, it comes first in its aisle, not in the whole list.
  */
-export function withItemPlaced(id: string, previousId: string | null) {
+export function withItemPlaced(id: string, aisle: ShoppingItem['aisle'], previousId: string | null) {
 	return (props: PageProps) => {
 		const items = listOf(props, 'items');
-		const placed = items.filter((item) => item.id === id);
+		const placed = items.filter((item) => item.id === id).map((item) => ({ ...item, aisle }));
 		const others = items.filter((item) => item.id !== id);
 
 		const index = previousId
 			? others.findIndex((item) => item.id === previousId) + 1
-			: others.findIndex((item) => item.aisle === placed[0]?.aisle);
+			: others.findIndex((item) => item.aisle === aisle);
 
-		return { items: others.toSpliced(index, 0, ...placed) };
+		return { items: others.toSpliced(index === -1 ? others.length : index, 0, ...placed) };
 	};
 }
 

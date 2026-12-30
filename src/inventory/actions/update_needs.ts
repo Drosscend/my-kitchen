@@ -9,6 +9,7 @@ import { findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
+import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
@@ -43,6 +44,7 @@ export class UpdateNeeds {
 		private readonly household: HouseholdLock,
 		private readonly pantryProducts: PantryProductsQuery,
 		private readonly shoppingItems: ShoppingItemRepository,
+		private readonly shoppingPlaces: ShoppingPlaceRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -58,6 +60,7 @@ export class UpdateNeeds {
 			}
 
 			const listed = await this.shoppingItems.listForHousehold(householdId);
+			const places = await this.shoppingPlaces.listForHousehold(householdId);
 			const needed = new Set<string>();
 
 			for (const { ingredientId, name, amount: said } of needs) {
@@ -81,7 +84,7 @@ export class UpdateNeeds {
 
 				const added = product
 					? ShoppingItem.forProduct(householdId, product)
-					: ShoppingItem.unlinked(householdId, { name }, actor.locale, products);
+					: ShoppingItem.unlinked(householdId, { name }, actor.locale, [...products, ...places]);
 
 				await this.shoppingItems.insertUnlessListed(added.neededOnly(amount.value));
 			}

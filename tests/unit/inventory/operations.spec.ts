@@ -30,6 +30,7 @@ import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
+import type { Aisle } from '#inventory/domain/aisle';
 
 async function sharedKitchen() {
 	const ada = await createUser('ada@example.com');
@@ -130,7 +131,7 @@ test.group('Inventory operations', (group) => {
 				createdAt: new Date().toISOString(),
 			}),
 			await updateItem.execute(eve, { householdId, id: itemId, taken: null }),
-			await moveItem.execute(eve, { householdId, id: itemId, previousId: null }),
+			await moveItem.execute(eve, { householdId, id: itemId, aisle: 'chilled', previousId: null }),
 			await store.execute(eve, { householdId, purchases: [{ id: itemId, expiresOn: null }] }),
 			await addIngredient.execute(eve, { ...flour, householdId: 'unknown' }),
 		];
@@ -219,11 +220,11 @@ test.group('Inventory operations', (group) => {
 		});
 
 		const [steaks, butter, tomatoes] = valueOf(added).added;
-		await moveItem.execute(ada, { householdId, id: steaks.id, previousId: milkId });
+		await moveItem.execute(ada, { householdId, id: steaks.id, aisle: 'chilled', previousId: milkId });
 		const afterMilk = await listedNames(bob);
 		assert.deepEqual(afterMilk, ['Tomates', 'Lait', 'Steaks', 'Beurre']);
 
-		await moveItem.execute(bob, { householdId, id: butter.id, previousId: null });
+		await moveItem.execute(bob, { householdId, id: butter.id, aisle: 'chilled', previousId: null });
 		const butterFirst = await listedNames(ada);
 		assert.deepEqual(butterFirst, ['Tomates', 'Beurre', 'Lait', 'Steaks']);
 
@@ -245,9 +246,68 @@ test.group('Inventory operations', (group) => {
 		const chilled = items?.find(({ aisle }) => aisle === 'chilled');
 
 		for (const previousId of [steaks.id, chilled?.id ?? '']) {
-			const refused = await moveItem.execute(ada, { householdId, id: tomatoes.id, previousId });
+			const refused = await moveItem.execute(ada, { householdId, id: tomatoes.id, aisle: 'produce', previousId });
 			assert.deepEqual(refused, { ok: false, error: { type: 'shopping_item_not_found' } });
 		}
+	});
+
+	test('keeps a product in the aisle it was moved to, and gives an unknown one the category found there', async ({
+		assert,
+	}) => {
+		const { ada, household, householdId } = await sharedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const moveItem = await app.container.make(MoveShoppingItem);
+		const removeItems = await app.container.make(RemoveShoppingItems);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+
+		const names = ['Tomates', 'Pâtes', 'Yuzu', 'Gyozas', 'Éponges', 'Steaks', 'Gomasio'];
+
+		async function addAll() {
+			const result = await addItems.execute(ada, { householdId, items: names.map((name) => ({ name })) });
+
+			return new Map(valueOf(result).added.map((item) => [item.name, item.id]));
+		}
+
+		const ids = await addAll();
+
+		const move = (name: string, aisle: Aisle, previous?: string) =>
+			moveItem.execute(ada, {
+				householdId,
+				id: ids.get(name) ?? '',
+				aisle,
+				previousId: previous ? (ids.get(previous) ?? '') : null,
+			});
+
+		await move('Steaks', 'grocery');
+		await move('Gomasio', 'grocery', 'Steaks');
+		await move('Yuzu', 'produce', 'Tomates');
+		await move('Gyozas', 'frozen');
+		await move('Éponges', 'grocery', 'Pâtes');
+
+		const listed = async () => {
+			const items = await shoppingList.execute(ada, household);
+
+			return items?.map(({ name, category, aisle }) => [name, category, aisle]);
+		};
+
+		const expected = [
+			['Tomates', 'vegetables', 'produce'],
+			['Yuzu', 'vegetables', 'produce'],
+			['Lait', 'dairy', 'chilled'],
+			['Steaks', 'meat', 'grocery'],
+			['Gomasio', 'starches', 'grocery'],
+			['Pâtes', 'starches', 'grocery'],
+			['Éponges', 'other', 'grocery'],
+			['Gyozas', 'other', 'frozen'],
+		];
+
+		const moved = await listed();
+		assert.deepEqual(moved, expected);
+
+		await removeItems.execute(ada, { householdId, ids: [...ids.values()] });
+		await addAll();
+		const nextShop = await listed();
+		assert.deepEqual(nextShop, expected);
 	});
 
 	test('applies one rule to a name and a quantity, whichever door they come through', async ({ assert }) => {

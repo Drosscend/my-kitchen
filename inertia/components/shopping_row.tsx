@@ -12,9 +12,9 @@ const RESTING = { scale: 1, boxShadow: '0 0px 0px 0px rgb(74 55 40 / 0)' };
 
 interface ShoppingRowProps extends Omit<ShoppingLineProps, 'isCompact' | 'children'> {
 	isJustAdded: boolean;
-	isMovable: boolean;
+	isDragged: boolean;
 	onDragStart: () => void;
-	onDragEnd: () => void;
+	onDrop: () => void;
 }
 
 function scrollToRow(row: HTMLLIElement | null) {
@@ -35,7 +35,7 @@ function BestShop({ prices }: { prices: ShoppingPrices['items'][number] }) {
 	);
 }
 
-export function ShoppingRow({ isJustAdded, isMovable, onDragStart, onDragEnd, ...line }: ShoppingRowProps) {
+export function ShoppingRow({ isJustAdded, isDragged, onDragStart, onDrop, ...line }: ShoppingRowProps) {
 	const { item, prices } = line;
 	const t = useTranslate();
 	const controls = useDragControls();
@@ -58,23 +58,31 @@ export function ShoppingRow({ isJustAdded, isMovable, onDragStart, onDragEnd, ..
 				wasDragged.current = true;
 				onDragStart();
 			}}
-			onDragEnd={onDragEnd}
+			onDragEnd={onDrop}
+			onKeyUp={({ key }) => {
+				if (key === ' ' || key === 'Escape') {
+					onDrop();
+				}
+			}}
+			onBlur={({ target, currentTarget }) => {
+				if (target === currentTarget) {
+					onDrop();
+				}
+			}}
 			onClickCapture={(event) => {
 				if (wasDragged.current) {
 					event.preventDefault();
 					event.stopPropagation();
 				}
 			}}
-			aria-label={isMovable ? t('shopping.move', { name: item.name }) : undefined}
+			aria-label={t('shopping.move', { name: item.name })}
 			ref={isJustAdded ? scrollToRow : undefined}
 			data-folded={item.taken ? '' : undefined}
 			data-just-added={isJustAdded ? '' : undefined}
-			className="relative foldable rounded-md bg-card px-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset data-just-added:animate-just-added"
+			data-dragged={isDragged ? '' : undefined}
+			className="relative foldable bg-card px-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset data-dragged:z-2! data-dragged:rounded-md data-just-added:animate-just-added sm:px-5"
 		>
-			<div
-				{...(isMovable ? handleProps : undefined)}
-				className="min-h-0 touch-pan-y overflow-hidden select-none [-webkit-touch-callout:none]"
-			>
+			<div {...handleProps} className="min-h-0 touch-pan-y overflow-hidden select-none [-webkit-touch-callout:none]">
 				<ShoppingLine {...line}>{prices && <BestShop prices={prices} />}</ShoppingLine>
 			</div>
 		</Reorder.Item>
