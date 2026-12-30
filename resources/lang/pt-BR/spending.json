@@ -33,5 +33,6 @@
 		"title": "Excluir esta compra?",
 		"description": "Ela sai do histórico e dos totais. Sua despensa não muda.",
 		"action": "Excluir esta compra"
-	}
+	},
+	"month_total": "{month}: {amount}"
 }

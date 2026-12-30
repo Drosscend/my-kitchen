@@ -21,5 +21,6 @@
 	},
 	"title": "Kassabonnen",
 	"scanned_this_month": "Deze maand gescand",
-	"usage": "{count} van {limit}"
+	"usage": "{count} van {limit}",
+	"too_large": "Dit bestand is te groot: hoogstens 6 MB"
 }

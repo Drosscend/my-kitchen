@@ -15,8 +15,7 @@ import type { InferInput } from '@vinejs/vine/types';
 type SaveTripPaymentResult = Result<void, HouseholdNotFoundError | ShoppingTripNotFoundError | NonFoodOverTotalError>;
 
 /**
- * Where a shop was made and what it cost, both optional. The first payment settles the currency of the household: a
- * member who reads another language must not see it change.
+ * Where a shop was made and what it cost, both optional.
  */
 @inject()
 export class SaveTripPayment {
@@ -56,10 +55,8 @@ export class SaveTripPayment {
 				return err({ type: 'shopping_trip_not_found' });
 			}
 
-			const settings = await this.trips.findSettings(householdId);
-
-			if (!settings && total !== null) {
-				await this.trips.saveSettings(householdId, defaultSpendingSettings(actor.locale));
+			if (total !== null) {
+				await this.trips.settleSettings(householdId, defaultSpendingSettings(actor.locale));
 			}
 
 			return ok(undefined);

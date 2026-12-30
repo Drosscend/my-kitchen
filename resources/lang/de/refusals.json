@@ -51,5 +51,7 @@
 	"receipt_unreadable": "Dieser Kassenbon ist nicht lesbar. Leg ihn flach und gut beleuchtet hin und fotografiere ihn ganz.",
 	"receipt_reader_unavailable": "Kassenbons können gerade nicht gelesen werden. Du kannst deine Einkäufe ohne einräumen.",
 	"receipt_quota_reached": "Du hast diesen Monat {limit} Kassenbons gelesen, mehr geht nicht. Nächsten Monat geht es weiter.",
-	"receipt_not_found": "Dieser Kassenbon wurde schon eingeräumt oder verworfen"
+	"receipt_not_found": "Dieser Kassenbon wurde schon eingeräumt oder verworfen",
+	"invalid_purchase_date": "Das Kaufdatum ist ungültig",
+	"receipt_already_stored": "Dieser Kassenbon ist schon in deinen Einkäufen: gleiches Geschäft, gleicher Tag, gleicher Betrag."
 }

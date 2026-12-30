@@ -29,7 +29,6 @@
 	"remove_one": "Eén eraf: {name}",
 	"quantity_of": "Hoeveelheid van {name}, in {unit}",
 	"add_one": "Eén erbij: {name}",
-	"edit_unit": "Eenheid wijzigen",
 	"edit_category": "Categorie wijzigen",
 	"edit_state": "Bewaarwijze wijzigen",
 	"manage_lots": "Verpakkingen beheren: {name}",

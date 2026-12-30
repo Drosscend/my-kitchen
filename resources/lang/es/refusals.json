@@ -51,5 +51,7 @@
 	"receipt_unreadable": "No consigo leer este tique. Ponlo plano, bien iluminado, y fotografíalo entero.",
 	"receipt_reader_unavailable": "La lectura de tiques no está disponible por ahora. Puedes guardar tus compras sin tique.",
 	"receipt_quota_reached": "Has escaneado {limit} tiques este mes, el máximo. La lectura vuelve el mes que viene.",
-	"receipt_not_found": "Este tique ya se guardó o se descartó"
+	"receipt_not_found": "Este tique ya se guardó o se descartó",
+	"invalid_purchase_date": "La fecha de compra no es válida",
+	"receipt_already_stored": "Este tique ya está en tus compras: misma tienda, mismo día, mismo total."
 }

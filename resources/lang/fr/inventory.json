@@ -29,7 +29,6 @@
 	"remove_one": "Retirer une unité : {name}",
 	"quantity_of": "Quantité de {name}, en {unit}",
 	"add_one": "Ajouter une unité : {name}",
-	"edit_unit": "Modifier l’unité",
 	"edit_category": "Modifier la catégorie",
 	"edit_state": "Modifier la conservation",
 	"manage_lots": "Gérer les lots : {name}",

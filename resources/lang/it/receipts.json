@@ -21,5 +21,6 @@
 	},
 	"title": "Scontrini",
 	"scanned_this_month": "Scansionati questo mese",
-	"usage": "{count} su {limit}"
+	"usage": "{count} su {limit}",
+	"too_large": "Questo file è troppo pesante: al massimo 6 MB"
 }

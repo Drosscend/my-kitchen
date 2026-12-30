@@ -51,5 +51,7 @@
 	"receipt_unreadable": "Deze kassabon is niet te lezen. Leg hem plat en goed verlicht neer en fotografeer hem helemaal.",
 	"receipt_reader_unavailable": "Kassabonnen kunnen nu niet worden gelezen. Je kunt je aankopen zonder kassabon opruimen.",
 	"receipt_quota_reached": "Je hebt deze maand {limit} kassabonnen gelezen, het maximum. Volgende maand kan het weer.",
-	"receipt_not_found": "Deze kassabon is al opgeruimd of weggegooid"
+	"receipt_not_found": "Deze kassabon is al opgeruimd of weggegooid",
+	"invalid_purchase_date": "De aankoopdatum is ongeldig",
+	"receipt_already_stored": "Deze kassabon staat al bij je aankopen: zelfde winkel, zelfde dag, zelfde totaal."
 }

@@ -33,5 +33,6 @@
 		"title": "Dit winkelbezoek verwijderen?",
 		"description": "Het verdwijnt uit de geschiedenis en de totalen. Je voorraad verandert niet.",
 		"action": "Dit winkelbezoek verwijderen"
-	}
+	},
+	"month_total": "{month}: {amount}"
 }

@@ -21,5 +21,6 @@
 	},
 	"title": "Cupons fiscais",
 	"scanned_this_month": "Escaneados neste mês",
-	"usage": "{count} de {limit}"
+	"usage": "{count} de {limit}",
+	"too_large": "Este arquivo é grande demais: no máximo 6 MB"
 }

@@ -29,7 +29,6 @@
 	"remove_one": "Take one out: {name}",
 	"quantity_of": "Quantity of {name}, in {unit}",
 	"add_one": "Add one: {name}",
-	"edit_unit": "Edit the unit",
 	"edit_category": "Edit the category",
 	"edit_state": "Edit the storage",
 	"manage_lots": "Manage the packs: {name}",

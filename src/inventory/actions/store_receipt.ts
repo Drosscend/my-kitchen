@@ -1,6 +1,5 @@
 import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
-import { DateTime } from 'luxon';
 import { today } from '#core/dates';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -16,6 +15,7 @@ import {
 import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
 import { findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingTripIdentifier } from '#inventory/domain/shopping_trip_identifier';
+import { defaultSpendingSettings } from '#inventory/domain/spending';
 import { StockChanged } from '#inventory/events/stock_changed';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ReceiptReadingRepository } from '#inventory/repositories/receipt_reading_repository';
@@ -25,12 +25,21 @@ import { PurchaseWriter } from '#inventory/services/purchase_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
-import type { ReceiptNotFoundError } from '#inventory/domain/receipt';
+import type {
+	InvalidPurchaseDateError,
+	ReceiptAlreadyStoredError,
+	ReceiptNotFoundError,
+} from '#inventory/domain/receipt';
 import type { InferInput } from '@vinejs/vine/types';
 
 type StoreReceiptResult = Result<
 	{ tripId: string; storedCount: number },
-	HouseholdNotFoundError | ReceiptNotFoundError | InvalidPackError | InvalidExpiryDateError
+	| HouseholdNotFoundError
+	| ReceiptNotFoundError
+	| ReceiptAlreadyStoredError
+	| InvalidPurchaseDateError
+	| InvalidPackError
+	| InvalidExpiryDateError
 >;
 
 /**
@@ -89,8 +98,8 @@ export class StoreReceipt {
 		const total = receipt.total ?? (receipt.lines.reduce((sum, { price }) => sum + (price ?? 0), 0) || null);
 		const lines: ((typeof receipt.lines)[number] & { amount: Amount })[] = [];
 
-		if (!DateTime.fromISO(boughtOn).isValid || boughtOn > today(actor.timeZone)) {
-			return err({ type: 'invalid_expiry_date' });
+		if (!validateExpiryDate(boughtOn).ok || boughtOn > today(actor.timeZone)) {
+			return err({ type: 'invalid_purchase_date' });
 		}
 
 		for (const line of receipt.lines) {
@@ -114,6 +123,12 @@ export class StoreReceipt {
 
 			if (!role) {
 				return err({ type: 'household_not_found' });
+			}
+
+			const isStored = await this.trips.isRecorded(householdId, { shop, boughtOn, total });
+
+			if (isStored) {
+				return err({ type: 'receipt_already_stored' });
 			}
 
 			const isKnown = readingId === undefined || (await this.readings.clear(householdId, readingId));
@@ -162,6 +177,8 @@ export class StoreReceipt {
 				payment: { shop, total, nonFoodTotal: total === null ? null : Math.min(nonFood, total) },
 				items,
 			});
+
+			await this.trips.settleSettings(householdId, defaultSpendingSettings(actor.locale));
 
 			if (isStocked) {
 				await StockChanged.dispatch(actor, householdId);

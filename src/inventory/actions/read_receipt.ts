@@ -7,6 +7,7 @@ import { HouseholdLock } from '#households/services/household_lock';
 import {
 	checkedReceipt,
 	MONTHLY_RECEIPTS_PER_ACCOUNT,
+	type ReceiptAlreadyStoredError,
 	type ReceiptQuotaReachedError,
 	type ReceiptReaderUnavailableError,
 	type ReceiptUnreadableError,
@@ -16,6 +17,7 @@ import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ReceiptUsageQuery } from '#inventory/queries/receipt_usage_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
 import { ReceiptReadingRepository } from '#inventory/repositories/receipt_reading_repository';
+import { ShoppingTripRepository } from '#inventory/repositories/shopping_trip_repository';
 import { RECEIPT_FILE_TYPES, ReceiptReader } from '#inventory/services/receipt_reader';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -24,14 +26,21 @@ import type { InferInput } from '@vinejs/vine/types';
 
 type ReadReceiptResult = Result<
 	{ id: string },
-	HouseholdNotFoundError | ReceiptQuotaReachedError | ReceiptUnreadableError | ReceiptReaderUnavailableError
+	| HouseholdNotFoundError
+	| ReceiptQuotaReachedError
+	| ReceiptUnreadableError
+	| ReceiptReaderUnavailableError
+	| ReceiptAlreadyStoredError
 >;
 
-const MAX_BASE64_LENGTH = 8_000_000;
+/**
+ * The 6 MB the upload lets through, a third longer once in base64.
+ */
+const MAX_BASE64_LENGTH = 8_388_608;
 
 /**
- * The reading takes its place among those of the account this month, in any household, before the model works, out of any transaction: two receipts sent
- * together cannot both be the last one. A service that does not answer gives the place back.
+ * The reading takes its place among those of the month before the model works, out of any transaction. The lock is the
+ * one of the household: an account that reads in two at once may pass its limit by one.
  */
 @inject()
 export class ReadReceipt {
@@ -49,6 +58,7 @@ export class ReadReceipt {
 		private readonly shoppingList: ShoppingListQuery,
 		private readonly usage: ReceiptUsageQuery,
 		private readonly readings: ReceiptReadingRepository,
+		private readonly trips: ShoppingTripRepository,
 		private readonly reader: ReceiptReader,
 		private readonly transactions: TransactionManager,
 	) {}
@@ -92,7 +102,16 @@ export class ReadReceipt {
 			return raw;
 		}
 
-		await this.readings.saveContent(id, checkedReceipt(raw.value, products, today(actor.timeZone)));
+		const receipt = checkedReceipt(raw.value, products, today(actor.timeZone));
+		const { shop, boughtOn, total } = receipt;
+
+		const isStored = await this.trips.isRecorded(householdId, { shop, boughtOn, total });
+
+		if (isStored) {
+			return err({ type: 'receipt_already_stored' });
+		}
+
+		await this.readings.saveContent(id, receipt);
 
 		return ok({ id: id.toString() });
 	}

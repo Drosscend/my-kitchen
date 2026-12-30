@@ -33,5 +33,6 @@
 		"title": "Usunąć te zakupy?",
 		"description": "Znikną z historii i z sum. Twoja spiżarnia się nie zmieni.",
 		"action": "Usuń te zakupy"
-	}
+	},
+	"month_total": "{month}: {amount}"
 }

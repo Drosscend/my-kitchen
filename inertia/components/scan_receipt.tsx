@@ -8,6 +8,11 @@ import { shrinkPhoto } from '~/lib/receipt_photo';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
+/**
+ * A little under the 6 MB the server lets through, which count the whole form.
+ */
+const MAX_FILE_BYTES = 6_000_000;
+
 type ScanReceiptProps = Omit<ComponentProps<typeof Button>, 'onClick' | 'children'>;
 
 /**
@@ -47,6 +52,11 @@ export function ScanReceipt(props: ScanReceiptProps) {
 
 			if (!photo) {
 				toast.error(t('receipts.bad_photo'));
+				break;
+			}
+
+			if (photo.size > MAX_FILE_BYTES) {
+				toast.error(t('receipts.too_large'));
 				break;
 			}
 

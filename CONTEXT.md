@@ -78,7 +78,7 @@ Part of the inventory capability.
 
 **Shopping trip** ("Passage en magasin"): the purchases stored in one go, with their day, and what never reached the pantry. A member may add the shop and what it cost. Removing it changes nothing in the pantry.
 
-**Receipt** ("Ticket"): what a shop printed, read by the application from a photo or a file, or by an assistant. It has the last word on what was bought and paid. An old one joins the history and changes neither the stock nor the list.
+**Receipt** ("Ticket"): what a shop printed, read by the application from a photo or a file, or by an assistant. It has the last word on what was bought and paid. An old one joins the history and changes neither the stock nor the list. One of the same shop, day and total as a trip is refused: it would count twice.
 
 **Receipt to check** ("Ticket à vérifier"): a receipt read, waiting for a member to store it or to throw it away. A line the reading is not sure of comes first.
 

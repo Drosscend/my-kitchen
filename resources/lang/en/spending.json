@@ -33,5 +33,6 @@
 		"title": "Delete this trip?",
 		"description": "It leaves the history and the totals. Your pantry does not change.",
 		"action": "Delete this trip"
-	}
+	},
+	"month_total": "{month}: {amount}"
 }

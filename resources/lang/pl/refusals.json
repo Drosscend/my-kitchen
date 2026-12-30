@@ -51,5 +51,7 @@
 	"receipt_unreadable": "Nie udało się odczytać paragonu. Połóż go płasko, w dobrym świetle, i sfotografuj w całości.",
 	"receipt_reader_unavailable": "Odczyt paragonów jest teraz niedostępny. Możesz odłożyć zakupy bez paragonu.",
 	"receipt_quota_reached": "Limit {limit} paragonów w tym miesiącu został wykorzystany. Odczyt wróci w przyszłym miesiącu.",
-	"receipt_not_found": "Ten paragon został już odłożony lub odrzucony"
+	"receipt_not_found": "Ten paragon został już odłożony lub odrzucony",
+	"invalid_purchase_date": "Data zakupu jest nieprawidłowa",
+	"receipt_already_stored": "Ten paragon jest już w twoich zakupach: ten sam sklep, dzień i suma."
 }

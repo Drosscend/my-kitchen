@@ -46,6 +46,20 @@ export interface ReceiptQuotaReachedError {
 	limit: number;
 }
 
+/**
+ * To come, or of a year that is a slip.
+ */
+export interface InvalidPurchaseDateError {
+	type: 'invalid_purchase_date';
+}
+
+/**
+ * A trip already has this shop, this day and this total: the same receipt would count twice.
+ */
+export interface ReceiptAlreadyStoredError {
+	type: 'receipt_already_stored';
+}
+
 export interface ReceiptNotFoundError {
 	type: 'receipt_not_found';
 }

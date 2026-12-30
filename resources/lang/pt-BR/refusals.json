@@ -51,5 +51,7 @@
 	"receipt_unreadable": "Não consigo ler este cupom. Coloque-o esticado, bem iluminado, e fotografe-o inteiro.",
 	"receipt_reader_unavailable": "A leitura de cupons não está disponível no momento. Você pode guardar suas compras sem cupom.",
 	"receipt_quota_reached": "Você escaneou {limit} cupons neste mês, o máximo. A leitura volta no mês que vem.",
-	"receipt_not_found": "Este cupom já foi guardado ou descartado"
+	"receipt_not_found": "Este cupom já foi guardado ou descartado",
+	"invalid_purchase_date": "A data da compra não é válida",
+	"receipt_already_stored": "Este cupom já está nas suas compras: mesma loja, mesmo dia, mesmo total."
 }

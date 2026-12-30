@@ -21,5 +21,6 @@
 	},
 	"title": "Receipts",
 	"scanned_this_month": "Scanned this month",
-	"usage": "{count} of {limit}"
+	"usage": "{count} of {limit}",
+	"too_large": "This file is too large: 6 MB at most"
 }

@@ -33,5 +33,6 @@
 		"title": "Supprimer ce passage ?",
 		"description": "Il quitte l’historique et les totaux. Ton garde-manger ne change pas.",
 		"action": "Supprimer ce passage"
-	}
+	},
+	"month_total": "{month} : {amount}"
 }

@@ -51,5 +51,7 @@
 	"receipt_unreadable": "Non riesco a leggere questo scontrino. Appoggialo in piano, ben illuminato, e fotografalo intero.",
 	"receipt_reader_unavailable": "La lettura degli scontrini non è disponibile al momento. Puoi riporre gli acquisti senza scontrino.",
 	"receipt_quota_reached": "Hai scansionato {limit} scontrini questo mese, il massimo. La lettura riprende il mese prossimo.",
-	"receipt_not_found": "Questo scontrino è già stato riposto o buttato"
+	"receipt_not_found": "Questo scontrino è già stato riposto o buttato",
+	"invalid_purchase_date": "La data di acquisto non è valida",
+	"receipt_already_stored": "Questo scontrino è già nei tuoi acquisti: stesso negozio, stesso giorno, stesso totale."
 }

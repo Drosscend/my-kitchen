@@ -287,7 +287,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		'add_shopping_trip',
 		{
 			title: toolbox.i18n.t('tools.add_shopping_trip'),
-			description: `Adds a shopping trip from a receipt the user gives you, with the price of each line. For an old receipt, isStocked is false: the trip joins the history and changes neither the stock nor the list. With isStocked, the food is also stored in the pantry, and what was bought leaves the list. Read list_shopping_trips first: a receipt already there must not be added twice. Name the products as list_ingredients does, and take each discount off its product. Categories: ${toolbox.categoryHelp}.`,
+			description: `Adds a shopping trip from a receipt the user gives you, with the price of each line. For an old receipt, isStocked is false: the trip joins the history and changes neither the stock nor the list. With isStocked, the food is also stored in the pantry, and what was bought leaves the list. A receipt already stored, of the same shop, day and total, is refused. Name the products as list_ingredients does, and take each discount off its product. Categories: ${toolbox.categoryHelp}.`,
 			inputSchema: operationInput(vine.create(StoreReceipt.validator.schema.omit(['readingId'])), {
 				'shop': { description: 'The name of the chain, null when unknown' },
 				'boughtOn': { description: 'The day printed, as yyyy-MM-dd' },

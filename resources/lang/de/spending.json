@@ -33,5 +33,6 @@
 		"title": "Diesen Einkauf löschen?",
 		"description": "Er verschwindet aus dem Verlauf und den Summen. Dein Vorrat bleibt unverändert.",
 		"action": "Diesen Einkauf löschen"
-	}
+	},
+	"month_total": "{month}: {amount}"
 }

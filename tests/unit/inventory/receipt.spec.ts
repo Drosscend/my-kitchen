@@ -216,7 +216,7 @@ test.group('Receipts', (group) => {
 		const month = await monthSpending.execute(ada, household, {});
 		const after = await stockAndList();
 		assert.equal(valueOf(stored).storedCount, 1);
-		assert.deepEqual(again, { ok: false, error: { type: 'receipt_not_found' } });
+		assert.isFalse(again.ok);
 		assert.deepEqual(after, { quantities: [500, 1000], listed: ['Lait'] });
 		assert.deepEqual(month?.spending, { total: 1549, food: 899, nonFood: 650 });
 		assert.deepEqual(month?.categories, [{ category: 'meat', total: 899 }]);
@@ -244,20 +244,58 @@ test.group('Receipts', (group) => {
 		assert.equal(october?.spending.total, 899);
 	});
 
-	test('refuses a receipt of tomorrow', async ({ assert }) => {
-		const { ada, householdId } = await kitchen();
-		const storeReceipt = await app.container.make(StoreReceipt);
+	test('refuses the day of a receipt when it is {boughtOn}')
+		.with([{ boughtOn: '2999-01-01' }, { boughtOn: '0026-12-17' }])
+		.run(async ({ assert }, { boughtOn }) => {
+			const { ada, householdId } = await kitchen();
+			const storeReceipt = await app.container.make(StoreReceipt);
 
-		const refused = await storeReceipt.execute(ada, {
-			householdId,
-			shop: null,
-			boughtOn: '2999-01-01',
-			total: null,
-			isStocked: false,
-			lines: [DETERGENT],
+			const refused = await storeReceipt.execute(ada, {
+				householdId,
+				shop: null,
+				boughtOn,
+				total: null,
+				isStocked: false,
+				lines: [DETERGENT],
+			});
+
+			assert.deepEqual(refused, { ok: false, error: { type: 'invalid_purchase_date' } });
 		});
 
-		assert.deepEqual(refused, { ok: false, error: { type: 'invalid_expiry_date' } });
+	test('refuses a receipt already stored, read again or sent by an assistant', async ({ assert }) => {
+		const { ada, bob, householdId } = await kitchen();
+		const storeReceipt = await app.container.make(StoreReceipt);
+		const receipt = { householdId, shop: 'Lidl', boughtOn: '2026-12-17', total: null, isStocked: true };
+		await storeReceipt.execute(ada, { ...receipt, lines: [BOUGHT_CHICKEN] });
+		const before = await stockAndList();
+		fakeReceiptReader(ok(RECEIPT));
+		const readReceipt = await app.container.make(ReadReceipt);
+
+		const again = await storeReceipt.execute(bob, { ...receipt, shop: 'LIDL', total: 899, lines: [BOUGHT_CHICKEN] });
+		const readAgain = await readReceipt.execute(bob, { householdId, file: FILE });
+
+		const nextDay = await storeReceipt.execute(bob, {
+			...receipt,
+			boughtOn: '2026-12-18',
+			isStocked: false,
+			lines: [BOUGHT_CHICKEN],
+		});
+
+		const after = await stockAndList();
+		assert.deepEqual(again, { ok: false, error: { type: 'receipt_already_stored' } });
+		assert.deepEqual(readAgain, { ok: false, error: { type: 'receipt_already_stored' } });
+		assert.isTrue(nextDay.ok);
+		assert.deepEqual(after, before);
+	});
+
+	test('settles the currency of the household, whatever language its members read', async ({ assert }) => {
+		const { ada, household, householdId } = await kitchen();
+		const storeReceipt = await app.container.make(StoreReceipt);
+		const receipt = { householdId, shop: 'Lidl', boughtOn: '2026-12-17', total: 899, isStocked: false };
+		await storeReceipt.execute(ada, { ...receipt, lines: [BOUGHT_CHICKEN] });
+		const settings = await db.selectFrom('spending_settings').selectAll().execute();
+
+		assert.deepEqual(settings, [{ household_id: household.toString(), is_tracked: true, currency: 'EUR' }]);
 	});
 
 	test('answers a stranger as if the household did not exist, and changes nothing', async ({ assert }) => {

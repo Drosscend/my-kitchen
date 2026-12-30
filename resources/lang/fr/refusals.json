@@ -51,5 +51,7 @@
 	"receipt_unreadable": "Je n’arrive pas à lire ce ticket. Pose-le à plat, bien éclairé, et prends-le en entier.",
 	"receipt_reader_unavailable": "La lecture des tickets n’est pas disponible pour le moment. Tu peux ranger tes achats sans ticket.",
 	"receipt_quota_reached": "Tu as scanné {limit} tickets ce mois-ci, c’est le maximum. La lecture reprend le mois prochain.",
-	"receipt_not_found": "Ce ticket a déjà été rangé ou jeté"
+	"receipt_not_found": "Ce ticket a déjà été rangé ou jeté",
+	"invalid_purchase_date": "La date d’achat n’est pas valide",
+	"receipt_already_stored": "Ce ticket est déjà dans tes achats : même magasin, même jour, même total."
 }

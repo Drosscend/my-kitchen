@@ -21,5 +21,6 @@
 	},
 	"title": "Paragony",
 	"scanned_this_month": "Zeskanowane w tym miesiącu",
-	"usage": "{count} z {limit}"
+	"usage": "{count} z {limit}",
+	"too_large": "Ten plik jest za duży: najwyżej 6 MB"
 }

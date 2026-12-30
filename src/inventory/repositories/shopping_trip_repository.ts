@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { normalizeText } from '#core/text';
 import { parseCurrency, type SpendingSettings } from '#inventory/domain/spending';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -66,6 +67,26 @@ export class ShoppingTripRepository {
 			.execute();
 	}
 
+	async isRecorded(
+		householdId: HouseholdIdentifier,
+		{ shop, boughtOn, total }: { shop: string | null; boughtOn: string; total: number | null },
+	) {
+		if (total === null) {
+			return false;
+		}
+
+		const trips = await this.transactions
+			.currentDatabase()
+			.selectFrom('shopping_trips')
+			.select('shop')
+			.where('household_id', '=', householdId.toString())
+			.where('bought_on', '=', boughtOn)
+			.where('total', '=', total)
+			.execute();
+
+		return trips.some((trip) => normalizeText(trip.shop ?? '') === normalizeText(shop ?? ''));
+	}
+
 	async savePayment(householdId: HouseholdIdentifier, id: string, { shop, total, nonFoodTotal }: TripPayment) {
 		const result = await this.transactions
 			.currentDatabase()
@@ -98,6 +119,18 @@ export class ShoppingTripRepository {
 			.executeTakeFirst();
 
 		return record ? { isTracked: record.is_tracked, currency: parseCurrency(record.currency) } : null;
+	}
+
+	/**
+	 * The first payment settles the currency: a member who reads another language must not see it change.
+	 */
+	async settleSettings(householdId: HouseholdIdentifier, { isTracked, currency }: SpendingSettings) {
+		await this.transactions
+			.currentDatabase()
+			.insertInto('spending_settings')
+			.values({ household_id: householdId.toString(), is_tracked: isTracked, currency })
+			.onConflict((conflict) => conflict.column('household_id').doNothing())
+			.execute();
 	}
 
 	async saveSettings(householdId: HouseholdIdentifier, { isTracked, currency }: SpendingSettings) {

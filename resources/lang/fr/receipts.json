@@ -21,5 +21,6 @@
 	},
 	"title": "Tickets de caisse",
 	"scanned_this_month": "Scannés ce mois-ci",
-	"usage": "{count} sur {limit}"
+	"usage": "{count} sur {limit}",
+	"too_large": "Ce fichier est trop lourd : 6 Mo au plus"
 }

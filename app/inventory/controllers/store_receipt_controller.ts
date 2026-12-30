@@ -19,7 +19,7 @@ export default class StoreReceiptController {
 		if (!result.ok) {
 			session.flash('error', refusalText(i18n, result.error));
 
-			return result.error.type === 'receipt_not_found'
+			return ['receipt_not_found', 'receipt_already_stored'].includes(result.error.type)
 				? response.redirect().toRoute('purchases.index', { household: params.household })
 				: response.redirect().back();
 		}

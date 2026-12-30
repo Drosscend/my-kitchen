@@ -21,5 +21,6 @@
 	},
 	"title": "Kassenbons",
 	"scanned_this_month": "Diesen Monat gescannt",
-	"usage": "{count} von {limit}"
+	"usage": "{count} von {limit}",
+	"too_large": "Diese Datei ist zu groß: höchstens 6 MB"
 }

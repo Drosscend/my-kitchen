@@ -33,5 +33,6 @@
 		"title": "Eliminare questa spesa?",
 		"description": "Esce dallo storico e dai totali. La tua dispensa non cambia.",
 		"action": "Eliminare questa spesa"
-	}
+	},
+	"month_total": "{month}: {amount}"
 }

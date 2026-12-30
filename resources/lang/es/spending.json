@@ -33,5 +33,6 @@
 		"title": "¿Eliminar esta compra?",
 		"description": "Sale del historial y de los totales. Tu despensa no cambia.",
 		"action": "Eliminar esta compra"
-	}
+	},
+	"month_total": "{month}: {amount}"
 }
