@@ -2,7 +2,7 @@ import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { AISLE_VALUES, aisleOf, type Aisle } from '#inventory/domain/aisle';
 import { parseAmount, parseNeededAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
-import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
+import { INGREDIENT_CATEGORY_VALUES, parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
 import { findCommonProduct, isHouseholdProduct } from '#inventory/domain/common_products';
 import { batchAmount, parsePack, usualAmount } from '#inventory/domain/ingredient';
 import { amountToBuy } from '#inventory/domain/shopping_item';
@@ -144,6 +144,10 @@ export class ShoppingListQuery {
 						: [],
 				};
 			})
-			.sort((a, b) => AISLE_VALUES.indexOf(a.aisle) - AISLE_VALUES.indexOf(b.aisle));
+			.sort(
+				(a, b) =>
+					AISLE_VALUES.indexOf(a.aisle) - AISLE_VALUES.indexOf(b.aisle) ||
+					INGREDIENT_CATEGORY_VALUES.indexOf(a.category) - INGREDIENT_CATEGORY_VALUES.indexOf(b.category),
+			);
 	}
 }

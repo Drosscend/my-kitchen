@@ -170,6 +170,28 @@ test.group('Inventory operations', (group) => {
 		assert.deepEqual(loaves, ['a', 'b', 'c']);
 	});
 
+	test('groups the items of an aisle by category', async ({ assert }) => {
+		const { ada, household, householdId } = await sharedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+
+		await addItems.execute(ada, {
+			householdId,
+			items: [
+				{ name: 'Steaks', category: 'meat' },
+				{ name: 'Beurre', category: 'dairy' },
+				{ name: 'Lardons', category: 'meat' },
+				{ name: 'Tomates', category: 'vegetables' },
+			],
+		});
+
+		const items = await shoppingList.execute(ada, household);
+		assert.deepEqual(
+			items?.map(({ name }) => name),
+			['Tomates', 'Steaks', 'Lardons', 'Lait', 'Beurre'],
+		);
+	});
+
 	test('applies one rule to a name and a quantity, whichever door they come through', async ({ assert }) => {
 		const { ada, householdId, id } = await sharedKitchen();
 		const addIngredient = await app.container.make(AddIngredient);

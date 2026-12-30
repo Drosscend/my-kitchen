@@ -72,7 +72,7 @@ Part of the inventory capability.
 
 **Running out**: an ingredient reaching zero or falling under its threshold. It then joins the list, without a quantity.
 
-**Aisle** ("Rayon"): where an item is found in a shop, from its category and state.
+**Aisle** ("Rayon"): where an item is found in a shop, from its category and state. Its items are grouped by category.
 
 **Basket** ("Panier"): the items taken in the shop, still on the list.
 
