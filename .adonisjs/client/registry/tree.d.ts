@@ -172,6 +172,7 @@ export interface ApiDefinition {
   }
   spending: {
     show: typeof routes['spending.show']
+    year: typeof routes['spending.year']
   }
   receipts: {
     read: typeof routes['receipts.read']

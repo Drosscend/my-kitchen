@@ -92,6 +92,7 @@ export type ScannedRoutes = {
     'shopping.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'spending.year': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.read': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'receipts.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
@@ -164,6 +165,7 @@ export type ScannedRoutes = {
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'spending.year': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
@@ -220,6 +222,7 @@ export type ScannedRoutes = {
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'spending.year': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }

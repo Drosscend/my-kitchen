@@ -123,3 +123,46 @@ export function monthlySpending<TTrip extends PaidTrip>(trips: TTrip[], asked: s
 		trips: byMonth.get(month) ?? [],
 	};
 }
+
+/**
+ * A year not over yet only compares with the same days of the year before.
+ */
+export function isComparedWith(year: number, boughtOn: string, today: string) {
+	const sameDay = DateTime.fromISO(today, { zone: 'utc' }).minus({ years: 1 }).toFormat('yyyy-MM-dd');
+
+	return boughtOn.startsWith(`${year - 1}-`) && (!today.startsWith(`${year}-`) || boughtOn <= sameDay);
+}
+
+/**
+ * A year beside the one before, up to the same day while it is not over. A year the household only began to follow
+ * after its first month compares with nothing.
+ */
+export function yearlySpending(trips: PaidTrip[], asked: number, today: string) {
+	const currentYear = Number(today.slice(0, 4));
+	const year = Math.min(asked, currentYear);
+	const isOngoing = year === currentYear;
+	const yearTrips = trips.filter(({ boughtOn }) => boughtOn.startsWith(`${year}-`));
+	const firstDay = trips.reduce((first, { boughtOn }) => (boughtOn < first ? boughtOn : first), today);
+
+	const previousTrips = trips.filter(({ boughtOn }) => isComparedWith(year, boughtOn, today));
+
+	const { total } = spendingOf(yearTrips);
+	const previousTotal = spendingOf(previousTrips).total;
+	const isComparable = total > 0 && previousTotal > 0 && firstDay < `${year - 1}-02-01`;
+
+	return {
+		year,
+		isOngoing,
+		previousYear: Number(firstDay.slice(0, 4)) < year ? year - 1 : null,
+		nextYear: isOngoing ? null : year + 1,
+		total,
+		change: isComparable ? total - previousTotal : null,
+		tripCount: yearTrips.length,
+		previousTripCount: previousTrips.length,
+		months: Array.from({ length: 12 }, (_, index) => {
+			const month = `${year}-${String(index + 1).padStart(2, '0')}`;
+
+			return { month, total: spendingOf(yearTrips.filter(({ boughtOn }) => boughtOn.startsWith(month))).total };
+		}),
+	};
+}

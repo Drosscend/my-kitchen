@@ -34,5 +34,30 @@
 		"description": "Esce dallo storico e dai totali. La tua dispensa non cambia.",
 		"action": "Eliminare questa spesa"
 	},
-	"month_total": "{month}: {amount}"
+	"month_total": "{month}: {amount}",
+	"period": "Periodo",
+	"periods": {
+		"month": "Mese",
+		"year": "Anno"
+	},
+	"year": {
+		"previous": "Anno precedente",
+		"next": "Anno successivo",
+		"more_so_far": "{amount} in più rispetto alla stessa data del {year}",
+		"less_so_far": "{amount} in meno rispetto alla stessa data del {year}",
+		"same_as": "Come nel {year}",
+		"causes": "Da dove viene la differenza",
+		"higher_prices": "Prezzi più alti",
+		"lower_prices": "Prezzi più bassi",
+		"more_purchases": "Più acquisti",
+		"fewer_purchases": "Meno acquisti",
+		"compared": "su {count, plural, one {# prodotto} other {# prodotti}}",
+		"trips": "{count, plural, one {# spesa} other {# spese}}, {previous} nel {year}",
+		"rises": "Gli aumenti più forti",
+		"falls": "I ribassi più forti",
+		"dearest": "Quello che ti costa di più",
+		"price_before": "{price} nel {year}",
+		"more_than": "{amount} in più rispetto al {year}",
+		"less_than": "{amount} in meno rispetto al {year}"
+	}
 }

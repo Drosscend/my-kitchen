@@ -25,6 +25,7 @@ const RemoveShoppingItemController = () => import('#app/inventory/controllers/re
 const RestoreShoppingItemController = () => import('#app/inventory/controllers/restore_shopping_item_controller');
 const StorePurchasesController = () => import('#app/inventory/controllers/store_purchases_controller');
 const MonthSpendingController = () => import('#app/inventory/controllers/month_spending_controller');
+const YearSpendingController = () => import('#app/inventory/controllers/year_spending_controller');
 const ShoppingTripsController = () => import('#app/inventory/controllers/shopping_trips_controller');
 const ShoppingTripController = () => import('#app/inventory/controllers/shopping_trip_controller');
 const SaveTripPaymentController = () => import('#app/inventory/controllers/save_trip_payment_controller');
@@ -65,6 +66,7 @@ router
 		router.delete('shopping/:id', [RemoveShoppingItemController, 'execute']).as('shopping.destroy');
 		router.get('shopping/prices', [PriceHistoryController, 'execute']).as('prices.show');
 		router.get('shopping/spending', [MonthSpendingController, 'render']).as('spending.show');
+		router.get('shopping/spending/year', [YearSpendingController, 'render']).as('spending.year');
 		router.post('shopping/receipts', [ReadReceiptController, 'execute']).as('receipts.read').use(receiptThrottle);
 		router.get('shopping/receipts/:id', [ReceiptController, 'render']).as('receipts.show');
 		router.post('shopping/receipts/:id', [StoreReceiptController, 'execute']).as('receipts.store');

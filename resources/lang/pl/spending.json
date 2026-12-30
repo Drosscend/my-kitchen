@@ -34,5 +34,30 @@
 		"description": "Znikną z historii i z sum. Twoja spiżarnia się nie zmieni.",
 		"action": "Usuń te zakupy"
 	},
-	"month_total": "{month}: {amount}"
+	"month_total": "{month}: {amount}",
+	"period": "Okres",
+	"periods": {
+		"month": "Miesiąc",
+		"year": "Rok"
+	},
+	"year": {
+		"previous": "Poprzedni rok",
+		"next": "Następny rok",
+		"more_so_far": "{amount} więcej niż w tym samym czasie w {year} roku",
+		"less_so_far": "{amount} mniej niż w tym samym czasie w {year} roku",
+		"same_as": "Tyle samo co w {year} roku",
+		"causes": "Skąd ta różnica",
+		"higher_prices": "Wyższe ceny",
+		"lower_prices": "Niższe ceny",
+		"more_purchases": "Więcej zakupów",
+		"fewer_purchases": "Mniej zakupów",
+		"compared": "dla {count, plural, one {# produktu} few {# produktów} many {# produktów} other {# produktu}}",
+		"trips": "{count, plural, one {# wizyta} few {# wizyty} many {# wizyt} other {# wizyty}}, {previous} w {year} roku",
+		"rises": "Największe podwyżki",
+		"falls": "Największe spadki",
+		"dearest": "Na co wydajesz najwięcej",
+		"price_before": "{price} w {year} roku",
+		"more_than": "{amount} więcej niż w {year} roku",
+		"less_than": "{amount} mniej niż w {year} roku"
+	}
 }

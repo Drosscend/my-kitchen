@@ -34,5 +34,30 @@
 		"description": "Ela sai do histórico e dos totais. Sua despensa não muda.",
 		"action": "Excluir esta compra"
 	},
-	"month_total": "{month}: {amount}"
+	"month_total": "{month}: {amount}",
+	"period": "Período",
+	"periods": {
+		"month": "Mês",
+		"year": "Ano"
+	},
+	"year": {
+		"previous": "Ano anterior",
+		"next": "Próximo ano",
+		"more_so_far": "{amount} a mais que na mesma data de {year}",
+		"less_so_far": "{amount} a menos que na mesma data de {year}",
+		"same_as": "O mesmo que em {year}",
+		"causes": "De onde vem a diferença",
+		"higher_prices": "Preços mais altos",
+		"lower_prices": "Preços mais baixos",
+		"more_purchases": "Mais compras",
+		"fewer_purchases": "Menos compras",
+		"compared": "em {count, plural, one {# produto} other {# produtos}}",
+		"trips": "{count, plural, one {# ida} other {# idas}}, {previous} em {year}",
+		"rises": "As maiores altas",
+		"falls": "As maiores quedas",
+		"dearest": "O que mais custa para você",
+		"price_before": "{price} em {year}",
+		"more_than": "{amount} a mais que em {year}",
+		"less_than": "{amount} a menos que em {year}"
+	}
 }

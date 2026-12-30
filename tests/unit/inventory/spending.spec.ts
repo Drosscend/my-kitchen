@@ -7,13 +7,14 @@ import { RemoveShoppingTrip } from '#inventory/actions/remove_shopping_trip';
 import { SaveTripPayment } from '#inventory/actions/save_trip_payment';
 import { StorePurchases } from '#inventory/actions/store_purchases';
 import { UpdateInventorySettings } from '#inventory/actions/update_inventory_settings';
-import { monthlySpending, suggestedShops } from '#inventory/domain/spending';
+import { monthlySpending, suggestedShops, yearlySpending } from '#inventory/domain/spending';
 import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { MonthSpendingQuery } from '#inventory/queries/month_spending_query';
 import { PurchaseSearchQuery } from '#inventory/queries/purchase_search_query';
 import { ShoppingTripQuery } from '#inventory/queries/shopping_trip_query';
 import { ShoppingTripsQuery } from '#inventory/queries/shopping_trips_query';
 import { SuggestedShopsQuery } from '#inventory/queries/suggested_shops_query';
+import { YearSpendingQuery } from '#inventory/queries/year_spending_query';
 import { db } from '#shared/services/db';
 import { joinHousehold, ownHousehold } from '#tests/helpers/households';
 import { valueOf } from '#tests/helpers/results';
@@ -99,6 +100,31 @@ test.group('Monthly spending', () => {
 			assert.equal(monthlySpending([], asked, '2026-12').months.at(-1)?.month, last);
 		});
 
+	test('compares a year not over yet with the one before up to the same day', ({ assert }) => {
+		const trips = [
+			trip('2026-05-02', 3000),
+			trip('2025-09-01', 9000),
+			trip('2025-05-01', 1000),
+			trip('2025-01-10', 1000),
+		];
+
+		const ongoing = yearlySpending(trips, 2026, '2026-05-10');
+		const over = yearlySpending(trips, 2026, '2027-01-01');
+
+		assert.containsSubset(ongoing, { change: 1000, previousTripCount: 2, previousYear: 2025, nextYear: null });
+		assert.containsSubset(over, { change: -8000, nextYear: 2027 });
+		assert.equal(ongoing.months[4].total, 3000);
+	});
+
+	test('compares nothing with a year the household did not follow from its start', ({ assert }) => {
+		const trips = [trip('2026-05-02', 3000), trip('2025-09-01', 9000)];
+
+		const year = yearlySpending(trips, 2026, '2026-12-30');
+
+		assert.isNull(year.change);
+		assert.isNull(yearlySpending(trips, 2025, '2026-12-30').previousYear);
+	});
+
 	test('suggests the shops of the household before those of the country', ({ assert }) => {
 		assert.deepEqual(suggestedShops(['Biocoop', 'Lidl'], 'fr'), ['Biocoop', 'Lidl', 'Carrefour']);
 	});
@@ -136,6 +162,7 @@ test.group('Shopping trips', (group) => {
 		const { ada, bob, household, householdId, tripId } = await firstTrip();
 		const savePayment = await app.container.make(SaveTripPayment);
 		const monthSpending = await app.container.make(MonthSpendingQuery);
+		const yearSpending = await app.container.make(YearSpendingQuery);
 		const suggested = await app.container.make(SuggestedShopsQuery);
 		const payment = { householdId, id: tripId, shop: 'Biocoop', total: 2995 };
 
@@ -145,7 +172,9 @@ test.group('Shopping trips', (group) => {
 		await savePayment.execute(bob, { ...payment, nonFoodTotal: 650 });
 
 		const month = await monthSpending.execute(ada, household, {});
+		const year = await yearSpending.execute(ada, household, {});
 		const shops = await suggested.execute(ada, household);
+		assert.equal(year?.total, 2995);
 		assert.deepEqual(refused, { ok: false, error: { type: 'non_food_over_total' } });
 		assert.deepEqual(withoutTotal, { ok: false, error: { type: 'non_food_over_total' } });
 		assert.deepEqual(unknown, { ok: false, error: { type: 'shopping_trip_not_found' } });

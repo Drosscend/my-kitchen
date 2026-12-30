@@ -34,5 +34,30 @@
 		"description": "Er verschwindet aus dem Verlauf und den Summen. Dein Vorrat bleibt unverändert.",
 		"action": "Diesen Einkauf löschen"
 	},
-	"month_total": "{month}: {amount}"
+	"month_total": "{month}: {amount}",
+	"period": "Zeitraum",
+	"periods": {
+		"month": "Monat",
+		"year": "Jahr"
+	},
+	"year": {
+		"previous": "Vorheriges Jahr",
+		"next": "Nächstes Jahr",
+		"more_so_far": "{amount} mehr als zum gleichen Zeitpunkt {year}",
+		"less_so_far": "{amount} weniger als zum gleichen Zeitpunkt {year}",
+		"same_as": "Genauso viel wie {year}",
+		"causes": "Woher der Unterschied kommt",
+		"higher_prices": "Höhere Preise",
+		"lower_prices": "Niedrigere Preise",
+		"more_purchases": "Mehr Einkäufe",
+		"fewer_purchases": "Weniger Einkäufe",
+		"compared": "bei {count, plural, one {# Produkt} other {# Produkten}}",
+		"trips": "{count, plural, one {# Einkauf} other {# Einkäufe}}, {previous} im Jahr {year}",
+		"rises": "Die stärksten Anstiege",
+		"falls": "Die stärksten Rückgänge",
+		"dearest": "Was dich am meisten kostet",
+		"price_before": "{price} im Jahr {year}",
+		"more_than": "{amount} mehr als {year}",
+		"less_than": "{amount} weniger als {year}"
+	}
 }

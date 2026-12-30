@@ -34,5 +34,30 @@
 		"description": "Sale del historial y de los totales. Tu despensa no cambia.",
 		"action": "Eliminar esta compra"
 	},
-	"month_total": "{month}: {amount}"
+	"month_total": "{month}: {amount}",
+	"period": "Periodo",
+	"periods": {
+		"month": "Mes",
+		"year": "Año"
+	},
+	"year": {
+		"previous": "Año anterior",
+		"next": "Año siguiente",
+		"more_so_far": "{amount} más que en la misma fecha de {year}",
+		"less_so_far": "{amount} menos que en la misma fecha de {year}",
+		"same_as": "Lo mismo que en {year}",
+		"causes": "De dónde viene la diferencia",
+		"higher_prices": "Precios más altos",
+		"lower_prices": "Precios más bajos",
+		"more_purchases": "Más compras",
+		"fewer_purchases": "Menos compras",
+		"compared": "en {count, plural, one {# producto} other {# productos}}",
+		"trips": "{count, plural, one {# visita} other {# visitas}}, {previous} en {year}",
+		"rises": "Las mayores subidas",
+		"falls": "Las mayores bajadas",
+		"dearest": "Lo que más te cuesta",
+		"price_before": "{price} en {year}",
+		"more_than": "{amount} más que en {year}",
+		"less_than": "{amount} menos que en {year}"
+	}
 }

@@ -536,6 +536,12 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"spending"]],
     types: placeholder as Registry['spending.show']['types'],
   },
+  'spending.year': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/shopping/spending/year',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"spending"],[0,"year"]],
+    types: placeholder as Registry['spending.year']['types'],
+  },
   'receipts.read': {
     methods: ["POST"],
     pattern: '/households/:household/shopping/receipts',

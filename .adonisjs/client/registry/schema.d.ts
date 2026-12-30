@@ -1152,6 +1152,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/month_spending_controller').default['render']>>>
     }
   }
+  'spending.year': {
+    methods: ["GET","HEAD"]
+    pattern: '/households/:household/shopping/spending/year'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/year_spending_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/year_spending_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/year_spending_controller').default['render']>>>
+    }
+  }
   'receipts.read': {
     methods: ["POST"]
     pattern: '/households/:household/shopping/receipts'

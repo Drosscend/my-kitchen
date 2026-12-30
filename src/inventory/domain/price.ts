@@ -2,8 +2,8 @@ import { DateTime } from 'luxon';
 import { normalizeText, productKey } from '#core/text';
 import { addAmounts, type Amount } from '#inventory/domain/amount';
 import { NO_PACK, quantityInUnit, type Pack } from '#inventory/domain/ingredient';
-import type { Container, IngredientUnit } from '#inventory/domain/catalog';
-import type { Currency } from '#inventory/domain/spending';
+import { isComparedWith, type Currency } from '#inventory/domain/spending';
+import type { Container, IngredientCategory, IngredientUnit } from '#inventory/domain/catalog';
 
 export interface PricedPurchase {
 	tripId: string;
@@ -11,6 +11,7 @@ export interface PricedPurchase {
 	shop: string | null;
 	ingredientId: string | null;
 	name: string;
+	category: IngredientCategory;
 	amount: Amount;
 	/**
 	 * Of the whole amount, in cents.
@@ -169,6 +170,47 @@ export interface PriceRise {
 	percent: number;
 }
 
+const SHOWN_CHANGES = 3;
+
+const SHOWN_PRODUCTS = 5;
+
+interface PriceChange extends UnitPrice {
+	name: string;
+	category: IngredientCategory;
+	previousCents: number;
+	percent: number;
+}
+
+export interface YearPrices {
+	/**
+	 * What the purchases of the year cost beyond the prices of the year before, in cents. Negative once prices fell.
+	 */
+	effect: number;
+	comparedCount: number;
+	rises: PriceChange[];
+	falls: PriceChange[];
+	/**
+	 * The products most was paid for.
+	 */
+	dearest: { name: string; category: IngredientCategory; paid: number }[];
+}
+
+function boughtIn(purchases: PricedPurchase[], year: number) {
+	return purchases.filter(({ boughtOn }) => boughtOn.startsWith(`${year}-`));
+}
+
+function averageOf(purchases: PricedPurchase[]) {
+	if (purchases.length === 0) {
+		return null;
+	}
+
+	const price = purchases.reduce((sum, purchase) => sum + purchase.price, 0);
+	const quantity = purchases.reduce((sum, { amount }) => sum + amount.quantity, 0);
+	const cents = unitCents({ amount: { ...purchases[0].amount, quantity }, price });
+
+	return cents > 0 ? { price, cents } : null;
+}
+
 /**
  * The prices of a household, its purchases coming the last one first.
  */
@@ -286,11 +328,77 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency, today
 	}
 
 	/**
+	 * Every product bought, with its whole purchases and those that can be compared, the last one first.
+	 */
+	function products() {
+		const linkedByName = new Map(
+			purchases.flatMap(({ ingredientId, name }) => (ingredientId === null ? [] : [[productKey(name), ingredientId]])),
+		);
+
+		const groups = Map.groupBy(
+			purchases,
+			({ ingredientId, name }) => ingredientId ?? linkedByName.get(productKey(name)) ?? productKey(name),
+		);
+
+		return [...groups.values()].map((bought) => ({ bought, compared: comparablePurchases(bought) }));
+	}
+
+	/**
+	 * What the prices did from one year to the next, each product at its average price of the year.
+	 */
+	function yearOf(year: number): YearPrices {
+		const known = products().map(({ bought, compared }) => ({
+			name: bought[0].name,
+			category: bought[0].category,
+			paid: boughtIn(bought, year).reduce((sum, { price }) => sum + price, 0),
+			unit: compared[0].amount.unit,
+			container: compared[0].amount.container,
+			current: averageOf(boughtIn(compared, year)),
+			previous: averageOf(compared.filter(({ boughtOn }) => isComparedWith(year, boughtOn, today))),
+		}));
+
+		const changes = known.flatMap(({ current, previous, name, category, unit, container }) =>
+			current && previous
+				? [
+						{
+							name,
+							category,
+							unit,
+							container,
+							currency,
+							cents: current.cents,
+							previousCents: previous.cents,
+							percent: percentAbove(current.cents, previous.cents),
+							effect: current.price - (current.price * previous.cents) / current.cents,
+						},
+					]
+				: [],
+		);
+
+		const byPercent = changes.toSorted((a, b) => b.percent - a.percent);
+
+		return {
+			effect: Math.round(changes.reduce((sum, { effect }) => sum + effect, 0)),
+			comparedCount: changes.length,
+			rises: byPercent.filter(({ percent }) => percent >= NOTICED_PERCENT).slice(0, SHOWN_CHANGES),
+			falls: byPercent
+				.filter(({ percent }) => percent <= -NOTICED_PERCENT)
+				.toReversed()
+				.slice(0, SHOWN_CHANGES),
+			dearest: known
+				.filter(({ paid }) => paid > 0)
+				.toSorted((a, b) => b.paid - a.paid)
+				.slice(0, SHOWN_PRODUCTS)
+				.map(({ name, category, paid }) => ({ name, category, paid })),
+		};
+	}
+
+	/**
 	 * The last one visited first, each under the name it was last given.
 	 */
 	const shops = [...recentByShop.values()].flatMap(([{ shop }]) => shop ?? []);
 
-	return { currency, shops, priceOf, historyOf, costOf, riseOf };
+	return { currency, shops, priceOf, historyOf, costOf, riseOf, yearOf };
 }
 
 export type PriceBook = ReturnType<typeof priceBook>;

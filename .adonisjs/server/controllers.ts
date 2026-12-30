@@ -74,6 +74,7 @@ export const controllers = {
     UpdateIngredient: () => import('#app/inventory/controllers/update_ingredient_controller'),
     UpdateInventorySettings: () => import('#app/inventory/controllers/update_inventory_settings_controller'),
     UpdateShoppingItem: () => import('#app/inventory/controllers/update_shopping_item_controller'),
+    YearSpending: () => import('#app/inventory/controllers/year_spending_controller'),
   },
   mcp: {
     Mcp: () => import('#app/mcp/controllers/mcp_controller'),

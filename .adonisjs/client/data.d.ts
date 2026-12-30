@@ -31,6 +31,7 @@ import type InventoryShoppingPricesTransformer from '#app/inventory/transformers
 import type InventoryShoppingTripSummaryTransformer from '#app/inventory/transformers/shopping_trip_summary_transformer'
 import type InventoryShoppingTripTransformer from '#app/inventory/transformers/shopping_trip_transformer'
 import type InventoryTripMonthTransformer from '#app/inventory/transformers/trip_month_transformer'
+import type InventoryYearSpendingTransformer from '#app/inventory/transformers/year_spending_transformer'
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import type RecipesPlannedRecipeTransformer from '#app/recipes/transformers/planned_recipe_transformer'
@@ -147,6 +148,10 @@ export namespace Data {
     export type TripMonth = InferData<InventoryTripMonthTransformer>
     export namespace TripMonth {
       export type Variants = InferVariants<InventoryTripMonthTransformer>
+    }
+    export type YearSpending = InferData<InventoryYearSpendingTransformer>
+    export namespace YearSpending {
+      export type Variants = InferVariants<InventoryYearSpendingTransformer>
     }
   }
   export namespace Notifications {

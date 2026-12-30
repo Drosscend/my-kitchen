@@ -7,6 +7,7 @@ import { CategoryMark } from '~/components/category_mark';
 import { Page } from '~/components/page';
 import { ReceiptsToCheck } from '~/components/receipts_to_check';
 import { ShoppingHeader } from '~/components/shopping_header';
+import { SpendingPeriods } from '~/components/spending_periods';
 import { TripList } from '~/components/trip_list';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
@@ -134,6 +135,7 @@ export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 			<Page>
 				<ShoppingHeader current="purchases" receiptCount={receipts.length} />
 				<ReceiptsToCheck receipts={receipts} />
+				{settings.tracksPrices && <SpendingPeriods current="month" />}
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
 					<section className="rounded-[14px] border bg-card px-4 pt-1.5 pb-4 sm:px-6">
 						<div className="flex items-center justify-between">

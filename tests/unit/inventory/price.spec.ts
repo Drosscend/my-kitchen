@@ -32,6 +32,7 @@ function purchase(tripId: string, price: number, changes: Partial<PricedPurchase
 		shop: 'Carrefour',
 		ingredientId: 'chicken',
 		name: 'Poulet',
+		category: 'meat',
 		amount: KILOGRAM,
 		price,
 		...changes,
@@ -143,6 +144,47 @@ test.group('Prices', () => {
 			assert.equal(dealIn(shops, 'Lidl') !== null, isDeal);
 			assert.isNull(dealIn(shops, 'Carrefour'));
 		});
+
+	test('tells what the prices did over a year, each product at its average price', ({ assert }) => {
+		const rice = { ingredientId: null, name: 'Riz' };
+
+		const book = priceBook(
+			[
+				purchase('e', 1200),
+				purchase('d', 1000, { boughtOn: '2026-02-01' }),
+				purchase('c', 160, { ...rice, boughtOn: '2026-03-01' }),
+				purchase('b', 200, { ...rice, boughtOn: '2025-03-01' }),
+				purchase('a', 1000, { boughtOn: '2025-02-01' }),
+			],
+			'EUR',
+			TODAY,
+		);
+
+		const year = book.yearOf(2026);
+
+		assert.equal(year.effect, 160);
+		assert.equal(year.comparedCount, 2);
+		assert.containsSubset(year.rises, [{ name: 'Poulet', cents: 1100, previousCents: 1000, percent: 10 }]);
+		assert.containsSubset(year.falls, [{ name: 'Riz', cents: 160, previousCents: 200, percent: -20 }]);
+		assert.deepEqual(
+			year.dearest.map(({ name, paid }) => [name, paid]),
+			[
+				['Poulet', 2200],
+				['Riz', 160],
+			],
+		);
+	});
+
+	test('compares the prices of a year not over yet up to the same day', ({ assert }) => {
+		const purchases = [
+			purchase('c', 400, { boughtOn: '2026-02-10' }),
+			purchase('b', 200, { boughtOn: '2025-07-10' }),
+			purchase('a', 400, { boughtOn: '2025-02-10' }),
+		];
+
+		assert.lengthOf(priceBook(purchases, 'EUR', '2026-02-20').yearOf(2026).rises, 0);
+		assert.equal(priceBook(purchases, 'EUR', '2027-01-01').yearOf(2026).rises[0].percent, 33);
+	});
 
 	test('points out a rise in the same shop only', ({ assert }) => {
 		const before = purchase('a', 800, { boughtOn: '2026-11-19' });

@@ -34,5 +34,30 @@
 		"description": "It leaves the history and the totals. Your pantry does not change.",
 		"action": "Delete this trip"
 	},
-	"month_total": "{month}: {amount}"
+	"month_total": "{month}: {amount}",
+	"period": "Period",
+	"periods": {
+		"month": "Month",
+		"year": "Year"
+	},
+	"year": {
+		"previous": "Previous year",
+		"next": "Next year",
+		"more_so_far": "{amount} more than at the same date in {year}",
+		"less_so_far": "{amount} less than at the same date in {year}",
+		"same_as": "As much as in {year}",
+		"causes": "Where the difference comes from",
+		"higher_prices": "Higher prices",
+		"lower_prices": "Lower prices",
+		"more_purchases": "More purchases",
+		"fewer_purchases": "Fewer purchases",
+		"compared": "over {count, plural, one {# product} other {# products}}",
+		"trips": "{count, plural, one {# trip} other {# trips}}, {previous} in {year}",
+		"rises": "The biggest rises",
+		"falls": "The biggest drops",
+		"dearest": "What costs you the most",
+		"price_before": "{price} in {year}",
+		"more_than": "{amount} more than in {year}",
+		"less_than": "{amount} less than in {year}"
+	}
 }

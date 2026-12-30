@@ -100,6 +100,12 @@ Part of the inventory capability.
 
 **Good price** ("Bon prix"): a product of the pantry that is not on the list and costs at least a tenth less in the chosen shop than in any other.
 
+**Year of purchases** ("Année"): what a year cost beside the one before, up to the same day while it is not over, with the part the prices explain: the products bought both years, at their average price.
+
+**Cost of a recipe** ("Coût de la recette"): its ingredients at their last price. Spoons, pinches and products without a price are left out and named.
+
+**Followed prices** ("Suivre les prix"): whether a household follows its prices, on by default, with its currency. Only the creator changes them. Off, the application asks and shows no price, and still remembers the trips.
+
 ## Recipes
 
 **Recipe**: a title, a description, base servings, notes, ingredients and steps, owned by a household and edited by any of its members. Nobody is credited for it.

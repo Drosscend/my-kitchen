@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { today } from '#core/dates';
 import { parseAmount } from '#inventory/domain/amount';
+import { parseCategory } from '#inventory/domain/catalog';
 import { priceBook, type PriceBook } from '#inventory/domain/price';
 import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -38,6 +39,7 @@ export class PriceBookQuery {
 				'shopping_trips.shop',
 				'shopping_trip_items.ingredient_id as ingredientId',
 				'shopping_trip_items.name',
+				'shopping_trip_items.category',
 				'shopping_trip_items.price',
 				'shopping_trip_items.quantity',
 				'shopping_trip_items.unit',
@@ -54,10 +56,10 @@ export class PriceBookQuery {
 			.execute();
 
 		return priceBook(
-			records.flatMap(({ quantity, unit, container, size, ...record }) => {
+			records.flatMap(({ quantity, unit, container, size, category, ...record }) => {
 				const amount = parseAmount({ quantity, unit, container, size });
 
-				return amount ? [{ ...record, amount }] : [];
+				return amount ? [{ ...record, category: parseCategory(category), amount }] : [];
 			}),
 			settings.currency,
 			today(actor.timeZone),

@@ -34,5 +34,30 @@
 		"description": "Het verdwijnt uit de geschiedenis en de totalen. Je voorraad verandert niet.",
 		"action": "Dit winkelbezoek verwijderen"
 	},
-	"month_total": "{month}: {amount}"
+	"month_total": "{month}: {amount}",
+	"period": "Periode",
+	"periods": {
+		"month": "Maand",
+		"year": "Jaar"
+	},
+	"year": {
+		"previous": "Vorig jaar",
+		"next": "Volgend jaar",
+		"more_so_far": "{amount} meer dan op dezelfde datum in {year}",
+		"less_so_far": "{amount} minder dan op dezelfde datum in {year}",
+		"same_as": "Evenveel als in {year}",
+		"causes": "Waar het verschil vandaan komt",
+		"higher_prices": "Hogere prijzen",
+		"lower_prices": "Lagere prijzen",
+		"more_purchases": "Meer aankopen",
+		"fewer_purchases": "Minder aankopen",
+		"compared": "bij {count, plural, one {# product} other {# producten}}",
+		"trips": "{count, plural, one {# winkelbezoek} other {# winkelbezoeken}}, {previous} in {year}",
+		"rises": "De sterkste stijgingen",
+		"falls": "De sterkste dalingen",
+		"dearest": "Wat je het meest kost",
+		"price_before": "{price} in {year}",
+		"more_than": "{amount} meer dan in {year}",
+		"less_than": "{amount} minder dan in {year}"
+	}
 }

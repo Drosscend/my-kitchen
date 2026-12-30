@@ -13,6 +13,7 @@ export function useDateFormat() {
 		month: (value: string) => capitalize(read(value).toLocaleString({ month: 'long', year: 'numeric' })),
 		monthName: (value: string) => read(value).toLocaleString({ month: 'long' }),
 		shortMonth: (value: string) => read(value).toLocaleString({ month: 'short' }),
+		narrowMonth: (value: string) => read(value).toLocaleString({ month: 'narrow' }),
 		longDay: (value: string) => read(value).toLocaleString({ day: 'numeric', month: 'long', year: 'numeric' }),
 	};
 }

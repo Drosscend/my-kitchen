@@ -34,5 +34,30 @@
 		"description": "Il quitte l’historique et les totaux. Ton garde-manger ne change pas.",
 		"action": "Supprimer ce passage"
 	},
-	"month_total": "{month} : {amount}"
+	"month_total": "{month} : {amount}",
+	"period": "Période",
+	"periods": {
+		"month": "Mois",
+		"year": "Année"
+	},
+	"year": {
+		"previous": "Année précédente",
+		"next": "Année suivante",
+		"more_so_far": "{amount} de plus qu’à la même date en {year}",
+		"less_so_far": "{amount} de moins qu’à la même date en {year}",
+		"same_as": "Autant qu’en {year}",
+		"causes": "D’où vient la différence",
+		"higher_prices": "Des prix plus élevés",
+		"lower_prices": "Des prix plus bas",
+		"more_purchases": "Plus d’achats",
+		"fewer_purchases": "Moins d’achats",
+		"compared": "sur {count, plural, one {# produit} other {# produits}}",
+		"trips": "{count, plural, one {# passage} other {# passages}}, {previous} en {year}",
+		"rises": "Les plus fortes hausses",
+		"falls": "Les plus fortes baisses",
+		"dearest": "Ce qui te coûte le plus",
+		"price_before": "{price} en {year}",
+		"more_than": "{amount} de plus qu’en {year}",
+		"less_than": "{amount} de moins qu’en {year}"
+	}
 }
