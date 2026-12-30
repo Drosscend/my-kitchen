@@ -4,6 +4,7 @@ import {
 	defaultExpiryKind,
 	defaultState,
 	INGREDIENT_CATEGORY_VALUES,
+	type Container,
 	type ExpiryKind,
 	type IngredientCategory,
 	type IngredientState,
@@ -29,6 +30,8 @@ export interface CommonProduct {
 	state: IngredientState;
 	quantity: number;
 	unit: IngredientUnit;
+	container: Container | null;
+	size: number | null;
 	expiryKind: ExpiryKind | null;
 }
 
@@ -37,6 +40,8 @@ function productsOf(list: CommonProductList) {
 		list[category].map((product): CommonProduct => ({
 			...product,
 			aliases: product.aliases ?? [],
+			container: product.container ?? null,
+			size: null,
 			category,
 			state: product.state ?? defaultState(category),
 			expiryKind: product.expiryKind ?? null,

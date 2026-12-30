@@ -5,7 +5,6 @@
 		"store": "Metti via la spesa"
 	},
 	"in_basket": "Nel carrello",
-	"quantity_in": "Quantità, in {unit}",
 	"stock_left": "A casa ne hai {amount}.",
 	"listed": "Nella lista",
 	"stocked": "In dispensa",

@@ -1,5 +1,3 @@
-import { roundQuantity } from '#core/quantity';
-
 /**
  * A batch that truly spoils warns `perishableWarningDays` ahead, any other one `shelfStableWarningDays`.
  */
@@ -104,7 +102,9 @@ export const INGREDIENT_CATEGORIES = {
 	},
 } as const;
 
-export const INGREDIENT_UNIT_VALUES = ['g', 'kg', 'mL', 'L', 'unit', 'piece', 'packet', 'box'] as const;
+export const INGREDIENT_UNIT_VALUES = ['g', 'mL', 'piece'] as const;
+
+export const CONTAINER_VALUES = ['jar', 'packet', 'box', 'bottle', 'carton'] as const;
 
 export const INGREDIENT_STATE_VALUES = ['fresh', 'frozen', 'dry'] as const;
 
@@ -116,6 +116,8 @@ export const EXPIRY_KIND_VALUES = ['use_by', 'best_before'] as const;
 export type IngredientCategory = keyof typeof INGREDIENT_CATEGORIES;
 
 export type IngredientUnit = (typeof INGREDIENT_UNIT_VALUES)[number];
+
+export type Container = (typeof CONTAINER_VALUES)[number];
 
 export type IngredientState = (typeof INGREDIENT_STATE_VALUES)[number];
 
@@ -138,6 +140,10 @@ function isIngredientUnit(value: string): value is IngredientUnit {
 
 function isIngredientState(value: string): value is IngredientState {
 	return INGREDIENT_STATE_VALUES.some((state) => state === value);
+}
+
+function isContainer(value: string): value is Container {
+	return CONTAINER_VALUES.some((container) => container === value);
 }
 
 export function isExpiryKind(value: string): value is ExpiryKind {
@@ -164,6 +170,22 @@ export function parseCatalogValues(record: CatalogRecord) {
 	return { unit, category, state };
 }
 
+export function parseUnit(unit: string) {
+	if (!isIngredientUnit(unit)) {
+		throw new Error(`Invalid unit persisted: ${unit}`);
+	}
+
+	return unit;
+}
+
+export function parseContainer(container: string | null) {
+	if (container !== null && !isContainer(container)) {
+		throw new Error(`Invalid container persisted: ${container}`);
+	}
+
+	return container;
+}
+
 /**
  * Freezing suspends perishability, and a dry product keeps at room temperature whatever its category.
  */
@@ -182,33 +204,13 @@ export function defaultState(category: IngredientCategory): IngredientState {
 	return INGREDIENT_CATEGORIES[category].defaultState;
 }
 
-const UNIT_SCALES = {
-	g: { measure: 'weight', scale: 1 },
-	kg: { measure: 'weight', scale: 1000 },
-	mL: { measure: 'volume', scale: 1 },
-	L: { measure: 'volume', scale: 1000 },
-	unit: { measure: 'count', scale: 1 },
-	piece: { measure: 'count', scale: 1 },
-	packet: { measure: 'packet', scale: 1 },
-	box: { measure: 'box', scale: 1 },
-} satisfies Record<IngredientUnit, { measure: string; scale: number }>;
-
-/**
- * Null when the units do not measure the same thing.
- */
-export function convertQuantity(quantity: number, from: IngredientUnit, to: IngredientUnit) {
-	return UNIT_SCALES[from].measure === UNIT_SCALES[to].measure
-		? roundQuantity((quantity * UNIT_SCALES[from].scale) / UNIT_SCALES[to].scale)
-		: null;
-}
-
 export function catalogOptions() {
 	return {
 		categories: INGREDIENT_CATEGORY_VALUES.map((value) => ({
 			value,
 			defaultState: INGREDIENT_CATEGORIES[value].defaultState,
 		})),
-		units: [...INGREDIENT_UNIT_VALUES],
+		containers: [...CONTAINER_VALUES],
 		states: [...INGREDIENT_STATE_VALUES],
 		expiryKinds: [...EXPIRY_KIND_VALUES],
 	};

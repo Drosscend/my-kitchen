@@ -92,7 +92,7 @@ test.group('Household pages', (group) => {
 		const strangerWrite = await client
 			.post(`${adaPath}/inventory`)
 			.loginAs(eve)
-			.form({ name: 'Lait', quantity: 1, unit: 'L', category: 'dairy', state: 'fresh' });
+			.form({ name: 'Lait', quantity: 1000, unit: 'mL', category: 'dairy', state: 'fresh' });
 
 		member.assertStatus(200);
 		member.assertInertiaPropsContains({ recipe: { title: 'Pain maison' } });

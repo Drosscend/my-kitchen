@@ -1,6 +1,7 @@
 import i18nManager from '@adonisjs/i18n/services/main';
 import { BaseMail } from '@adonisjs/mail';
 import { appUrl } from '#config/app';
+import { amountText } from '#core/amount_text';
 import { capitalize } from '#core/text';
 import {
 	groupExpiryAlerts,
@@ -25,12 +26,11 @@ function relativeDay(i18n: I18n, daysLeft: number) {
 }
 
 function describe(i18n: I18n, alert: ExpiryAlert) {
-	const quantity = i18n.formatNumber(alert.quantity, { maximumFractionDigits: 2 });
-	const unit = i18n.t(`catalog.units.${alert.unit}`, { count: alert.quantity });
+	const amount = amountText(alert, i18n.locale, (identifier, values) => i18n.t(identifier, values));
 
 	return {
 		name: alert.ingredientName,
-		detail: `${quantity} ${unit} · ${relativeDay(i18n, alert.daysLeft)}`,
+		detail: `${amount} · ${relativeDay(i18n, alert.daysLeft)}`,
 		stamp: `${i18n.t(`catalog.expiry_kinds.${alert.expiryKind}`)} ${i18n.formatDate(alert.expiresOn, { day: '2-digit', month: '2-digit', timeZone: 'utc' })}`,
 	};
 }

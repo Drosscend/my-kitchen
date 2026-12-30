@@ -25,7 +25,7 @@ export function ProductSummary({ product, state, isEditing, onToggleEditing }: P
 		return ingredient.quantity > 0
 			? t('inventory.state_in_stock', {
 					state: stateName,
-					amount: format.withUnit(ingredient.quantity, ingredient.unit),
+					amount: format.stock(ingredient),
 				})
 			: t('inventory.state_out_of_stock', { state: stateName });
 	}

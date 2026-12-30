@@ -1,4 +1,5 @@
 import { findByName, nameRecognizer, normalizeText } from '#core/text';
+import { type Amount } from '~/lib/amount_choice';
 import { type CommonProduct, type Ingredient } from '~/lib/catalog';
 import { search } from './search.js';
 
@@ -6,8 +7,7 @@ export interface Product {
 	name: string;
 	category: string;
 	state: string;
-	unit: string;
-	quantity: number | null;
+	amount: Amount;
 	expiryKind: string | null;
 	ingredient: Ingredient | null;
 }
@@ -24,11 +24,19 @@ function toProduct(ingredient: Ingredient, recognize: (name: string) => CommonPr
 		name: ingredient.name,
 		category: ingredient.category,
 		state: ingredient.state,
-		unit: ingredient.unit,
-		quantity: ingredient.lastBatchQuantity,
+		amount: ingredient.lastAmount ?? {
+			quantity: ingredient.unit === 'piece' ? 1 : 500,
+			unit: ingredient.unit,
+			container: ingredient.container,
+			size: null,
+		},
 		expiryKind: recognize(ingredient.name)?.expiryKind ?? null,
 		ingredient,
 	};
+}
+
+function fromCommon({ name, category, state, expiryKind, quantity, unit, container, size }: CommonProduct): Product {
+	return { name, category, state, expiryKind, amount: { quantity, unit, container, size }, ingredient: null };
 }
 
 export function suggestProducts(name: string, ingredients: Ingredient[], commonProducts: CommonProduct[]): Product[] {
@@ -44,7 +52,7 @@ export function suggestProducts(name: string, ingredients: Ingredient[], commonP
 			.map((ingredient) => toProduct(ingredient, recognize)),
 		...search(commonProducts, name, (product) => [product.name, ...product.aliases])
 			.filter((product) => !findIngredient(ingredients, product.name, product.state))
-			.map((product) => ({ ...product, ingredient: null })),
+			.map(fromCommon),
 	].slice(0, 5);
 }
 
@@ -57,14 +65,16 @@ export function recognizeProduct(name: string, ingredients: Ingredient[], common
 		return toProduct(ingredient, recognize);
 	}
 
+	if (common) {
+		return { ...fromCommon(common), name: name.trim() };
+	}
+
 	return {
+		name: name.trim(),
 		category: '',
 		state: 'fresh',
-		unit: 'piece',
-		quantity: null,
+		amount: { quantity: 1, unit: 'piece', container: null, size: null },
 		expiryKind: null,
-		...common,
-		name: name.trim(),
 		ingredient: null,
 	};
 }

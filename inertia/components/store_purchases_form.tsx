@@ -1,15 +1,15 @@
 import { Form } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { daysUntil } from '#core/dates';
+import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
 import { CheckRow } from '~/components/check_row';
 import { ExpiryChoice } from '~/components/expiry_choice';
 import { ExpiryStamp } from '~/components/expiry_stamp';
 import { categoryIcon } from '~/components/option_icons';
 import { Button } from '~/components/ui/button';
-import { FieldError } from '~/components/ui/field';
-import { Input } from '~/components/ui/input';
+import { amountOfChoice, choiceOf, type AmountChoice } from '~/lib/amount_choice';
 import { defaultState, type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -20,8 +20,7 @@ import { useHousehold } from '~/lib/use_household';
 interface Purchase {
 	item: ShoppingItem;
 	kept: boolean;
-	quantity: string;
-	unit: string;
+	choice: AmountChoice;
 	category: string;
 	/**
 	 * Undefined until chosen, null for no date.
@@ -53,12 +52,11 @@ function PurchaseRow({
 	onToggle,
 }: PurchaseRowProps) {
 	const t = useTranslate();
-	const { item, kept, quantity, unit, category, expiresOn } = purchase;
+	const { item, kept, choice, category, expiresOn } = purchase;
 	const { today } = usePage().props;
 	const options = useCatalogOptions(catalog);
 	const format = useQuantityFormat();
 	const [isEditing, setEditing] = useState(false);
-	const quantityErrorId = useId();
 
 	return (
 		<li
@@ -97,45 +95,31 @@ function PurchaseRow({
 							onClick={() => setEditing(!isEditing)}
 							className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
 						>
-							{format.toBuy(Number(quantity), unit)}
+							{format.toBuy(amountOfChoice(choice))}
 						</Button>
 					</>
 				)}
 			</div>
 			{kept && (isEditing || quantityError) && (
-				<div className="grid grid-cols-[4.5rem_6.5rem_minmax(0,1fr)] gap-2">
-					<Input
-						type="number"
-						inputMode="decimal"
-						min={0}
-						step="any"
-						aria-label={t('common.quantity')}
-						aria-invalid={Boolean(quantityError)}
-						aria-describedby={quantityError && quantityErrorId}
-						value={quantity}
-						onChange={(event) => onChange({ quantity: event.target.value })}
-						className="tabular-nums"
+				<div className="flex flex-col gap-3 pb-2">
+					<AmountField
+						choice={choice}
+						catalog={catalog}
+						measure={null}
+						error={quantityError}
+						onChange={(next) => onChange({ choice: next })}
 					/>
 					{item.ingredientId === null && (
-						<>
-							<CatalogSelect
-								ariaLabel={t('common.unit')}
-								options={options.units}
-								value={unit}
-								onValueChange={(value) => onChange({ unit: value })}
-							/>
-							<CatalogSelect
-								ariaLabel={t('common.category')}
-								options={options.categories}
-								value={category}
-								icon={categoryIcon}
-								onValueChange={(value) => onChange({ category: value })}
-							/>
-						</>
+						<CatalogSelect
+							ariaLabel={t('common.category')}
+							options={options.categories}
+							value={category}
+							icon={categoryIcon}
+							onValueChange={(value) => onChange({ category: value })}
+						/>
 					)}
 				</div>
 			)}
-			{quantityError && <FieldError id={quantityErrorId}>{quantityError}</FieldError>}
 			{open && (
 				<ExpiryChoice
 					label={t('shopping.store.expiry_of', { name: item.name })}
@@ -180,8 +164,7 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 			.map((item) => ({
 				item,
 				kept: !item.isHousehold,
-				quantity: String(item.quantity),
-				unit: item.unit,
+				choice: choiceOf(item),
 				category: item.category,
 				expiresOn: undefined,
 			})),
@@ -218,10 +201,9 @@ export function StorePurchasesForm({ items, catalog, onDone }: StorePurchasesFor
 			routeParams={{ household: household.id }}
 			options={{ preserveScroll: true, preserveState: true }}
 			transform={() => ({
-				purchases: kept.map(({ item, quantity, unit, category, expiresOn }) => ({
+				purchases: kept.map(({ item, choice, category, expiresOn }) => ({
 					id: item.id,
-					quantity: quantity === '' ? item.quantity : Number(quantity),
-					unit,
+					...amountOfChoice(choice),
 					category,
 					expiresOn,
 				})),

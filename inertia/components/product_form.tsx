@@ -11,6 +11,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/in
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
+import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useIngredientActions, VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
@@ -19,7 +20,6 @@ interface ProductDraft {
 	name: string;
 	category: string;
 	state: string;
-	unit: string;
 	lowStockThreshold: string;
 }
 
@@ -34,13 +34,13 @@ export function ProductForm({
 	const household = useHousehold();
 	const { destroy } = useIngredientActions(ingredient);
 	const options = useCatalogOptions(catalog);
+	const { unitLabel } = useQuantityFormat();
 	const t = useTranslate();
 
 	const [initial] = useState<ProductDraft>({
 		name: ingredient.name,
 		category: ingredient.category,
 		state: ingredient.state,
-		unit: ingredient.unit,
 		lowStockThreshold: String(ingredient.lowStockThreshold),
 	});
 
@@ -50,12 +50,11 @@ export function ProductForm({
 	/**
 	 * A change only says what it touches, or it would undo what another member changed meanwhile.
 	 */
-	function changesOf({ name, category, state, unit, lowStockThreshold }: ProductDraft) {
+	function changesOf({ name, category, state, lowStockThreshold }: ProductDraft) {
 		return {
 			...(name.trim() !== initial.name && { name: name.trim() }),
 			...(category !== initial.category && { category }),
 			...(state !== initial.state && { state }),
-			...(unit !== initial.unit && { unit }),
 			...(lowStockThreshold !== initial.lowStockThreshold && { lowStockThreshold: Number(lowStockThreshold) }),
 		};
 	}
@@ -86,24 +85,14 @@ export function ProductForm({
 						maxLength={100}
 						required
 					/>
-					<div className="grid grid-cols-[minmax(0,1fr)_7rem] gap-3">
-						<FormField label={t('common.category')} error={errors.category}>
-							<CatalogSelect
-								options={options.categories}
-								value={draft.category}
-								icon={categoryIcon}
-								onValueChange={(category) => change({ category })}
-							/>
-						</FormField>
-						<FormField label={t('common.unit')} error={errors.unit}>
-							<CatalogSelect
-								options={options.units}
-								value={draft.unit}
-								// The server converts the threshold to the new unit.
-								onValueChange={(unit) => change({ unit, lowStockThreshold: initial.lowStockThreshold })}
-							/>
-						</FormField>
-					</div>
+					<FormField label={t('common.category')} error={errors.category}>
+						<CatalogSelect
+							options={options.categories}
+							value={draft.category}
+							icon={categoryIcon}
+							onValueChange={(category) => change({ category })}
+						/>
+					</FormField>
 					<Field>
 						<FieldTitle id={`${formId}-state`}>{t('common.state')}</FieldTitle>
 						<ToggleGroup
@@ -133,13 +122,12 @@ export function ProductForm({
 								min={0}
 								step="any"
 								required
-								disabled={draft.unit !== initial.unit}
 								value={draft.lowStockThreshold}
 								onChange={(event) => change({ lowStockThreshold: event.target.value })}
 								className="tabular-nums"
 							/>
 							<InputGroupAddon align="inline-end">
-								{t(`catalog.units.${ingredient.unit}`, { count: Number(draft.lowStockThreshold) })}
+								{unitLabel(ingredient, Number(draft.lowStockThreshold))}
 							</InputGroupAddon>
 						</InputGroup>
 					</FormField>

@@ -20,8 +20,6 @@
 	"unsaved": "Je wijzigingen opslaan?",
 	"discard": "Niet opslaan",
 	"choose_category": "Kies een categorie",
-	"decrease": "Hoeveelheid verlagen",
-	"increase": "Hoeveelheid verhogen",
 	"added": "{name}: toegevoegd",
 	"empty": "De voorraadkast is leeg",
 	"no_match": "Geen ingrediënt past bij de filters",
@@ -57,5 +55,14 @@
 	},
 	"count": "{count, plural, one {# ingrediënt} other {# ingrediënten}}",
 	"state_in_stock": "{state}, {amount} in huis",
-	"state_out_of_stock": "{state}, op"
+	"state_out_of_stock": "{state}, op",
+	"amount": {
+		"count": "Aantal",
+		"container": "Verpakking",
+		"size": "Inhoud",
+		"no_size": "Geen inhoud",
+		"type": "Typen",
+		"wheel": "Terug naar het wiel"
+	},
+	"add_amount": "{amount} toevoegen"
 }

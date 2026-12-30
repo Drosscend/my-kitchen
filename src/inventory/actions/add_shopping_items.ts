@@ -4,9 +4,15 @@ import { err, ok, type Result } from '#core/result';
 import { productKey } from '#core/text';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdLock } from '#households/services/household_lock';
-import { INGREDIENT_CATEGORY_VALUES, INGREDIENT_STATE_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
+import { addAmounts, amountOf, type InvalidPackError } from '#inventory/domain/amount';
+import {
+	CONTAINER_VALUES,
+	INGREDIENT_CATEGORY_VALUES,
+	INGREDIENT_STATE_VALUES,
+	INGREDIENT_UNIT_VALUES,
+} from '#inventory/domain/catalog';
 import { findProduct, type PantryProduct } from '#inventory/domain/pantry_product';
-import { addAmounts, ShoppingItem, type NewShoppingItem } from '#inventory/domain/shopping_item';
+import { ShoppingItem, type NewShoppingItem } from '#inventory/domain/shopping_item';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -19,7 +25,7 @@ interface ListedItems {
 	alreadyListed: ShoppingItem[];
 }
 
-export type AddShoppingItemsResult = Result<ListedItems, HouseholdNotFoundError>;
+export type AddShoppingItemsResult = Result<ListedItems, HouseholdNotFoundError | InvalidPackError>;
 
 /**
  * An item already on the list keeps its quantity and leaves the basket. A product asked for twice at once, as a recipe
@@ -32,7 +38,14 @@ export class AddShoppingItems {
 		items: vine.array(
 			vine.object({
 				name: vine.string().trim().minLength(1).maxLength(100),
-				amount: vine.object({ quantity: vine.number().positive(), unit: vine.enum(INGREDIENT_UNIT_VALUES) }).optional(),
+				amount: vine
+					.object({
+						quantity: vine.number().positive(),
+						unit: vine.enum(INGREDIENT_UNIT_VALUES),
+						container: vine.enum(CONTAINER_VALUES).nullable().optional(),
+						size: vine.number().positive().nullable().optional(),
+					})
+					.optional(),
 				category: vine.enum(INGREDIENT_CATEGORY_VALUES).optional(),
 				state: vine.enum(INGREDIENT_STATE_VALUES).optional(),
 			}),
@@ -59,12 +72,18 @@ export class AddShoppingItems {
 
 			const wanted = new Map<string, { product?: PantryProduct; request: NewShoppingItem }>();
 
-			for (const request of items) {
+			for (const { amount, ...request } of items) {
+				const asked = amount && amountOf(amount);
+
+				if (asked && !asked.ok) {
+					return asked;
+				}
+
 				const product = findProduct(products, request.name, request.state);
 				const key = product?.id ?? `${productKey(request.name)} ${request.state}`;
 				const same = wanted.get(key)?.request;
-				const amount = addAmounts(same?.amount, request.amount);
-				wanted.set(key, { product, request: { ...(same ?? request), amount } });
+				const total = addAmounts(same?.amount, asked?.value);
+				wanted.set(key, { product, request: { ...(same ?? request), amount: total } });
 			}
 
 			const listed = await this.shoppingItems.listForHousehold(householdId);

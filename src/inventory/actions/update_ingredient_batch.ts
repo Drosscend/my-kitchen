@@ -4,19 +4,25 @@ import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
-import { EXPIRY_KIND_VALUES } from '#inventory/domain/catalog';
+import { CONTAINER_VALUES, EXPIRY_KIND_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
 import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
-import type { BatchNotFoundError, IngredientNotFoundError } from '#inventory/domain/ingredient';
+import type { InvalidPackError } from '#inventory/domain/amount';
+import type { BatchNotFoundError, IncompatibleUnitError, IngredientNotFoundError } from '#inventory/domain/ingredient';
 import type { InferInput } from '@vinejs/vine/types';
 
 type UpdateIngredientBatchResult = Result<
 	StockChange,
-	HouseholdNotFoundError | IngredientNotFoundError | BatchNotFoundError | InvalidExpiryDateError
+	| HouseholdNotFoundError
+	| IngredientNotFoundError
+	| BatchNotFoundError
+	| InvalidExpiryDateError
+	| InvalidPackError
+	| IncompatibleUnitError
 >;
 
 @inject()
@@ -26,6 +32,9 @@ export class UpdateIngredientBatch {
 		id: vine.string(),
 		batchId: vine.string(),
 		quantity: vine.number().positive().optional(),
+		unit: vine.enum(INGREDIENT_UNIT_VALUES).optional(),
+		container: vine.enum(CONTAINER_VALUES).nullable().optional(),
+		size: vine.number().positive().nullable().optional(),
 		expiresOn: vine
 			.string()
 			.regex(/^\d{4}-\d{2}-\d{2}$/)

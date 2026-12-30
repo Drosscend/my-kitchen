@@ -34,9 +34,7 @@ export function IngredientOverview({
 				<CategoryMark category={ingredient.category} className="size-11.5" />
 				<p className="min-w-0 text-muted-foreground">
 					<span className="block text-3xl leading-tight font-extrabold tracking-tight text-foreground font-stretch-80% tabular-nums">
-						{ingredient.quantity > 0
-							? format.withUnit(ingredient.quantity, ingredient.unit)
-							: t('inventory.out_of_stock')}
+						{ingredient.quantity > 0 ? format.stock(ingredient) : t('inventory.out_of_stock')}
 					</span>
 					<span className="block">{t(`catalog.categories.${ingredient.category}`)}</span>
 					<span className="block">{t(`catalog.states.${ingredient.state}`)}</span>
@@ -53,7 +51,7 @@ export function IngredientOverview({
 								className="flex min-h-13 w-full cursor-pointer items-center gap-2 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 							>
 								<span className="min-w-0 flex-1 truncate text-base font-semibold tabular-nums">
-									{format.withUnit(batch.quantity, ingredient.unit)}
+									{format.amount(batch)}
 								</span>
 								<ExpiryStamp {...batch} />
 								<ChevronRightIcon className="size-4.5 text-muted-foreground" />

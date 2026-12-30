@@ -5,7 +5,6 @@
 		"store": "Colocar la compra"
 	},
 	"in_basket": "En la cesta",
-	"quantity_in": "Cantidad, en {unit}",
 	"stock_left": "Te queda en casa: {amount}.",
 	"listed": "En la lista",
 	"stocked": "En stock",

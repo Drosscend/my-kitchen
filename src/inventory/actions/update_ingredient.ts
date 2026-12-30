@@ -5,14 +5,12 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { INGREDIENT_CATEGORY_VALUES, INGREDIENT_STATE_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
-import { ShoppingItem } from '#inventory/domain/shopping_item';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
-import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { StockWriter, type StockChange } from '#inventory/services/stock_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
-import type { Ingredient, IngredientNotFoundError } from '#inventory/domain/ingredient';
+import type { IngredientNotFoundError } from '#inventory/domain/ingredient';
 import type { InferInput } from '@vinejs/vine/types';
 
 type UpdateIngredientResult = Result<StockChange, HouseholdNotFoundError | IngredientNotFoundError>;
@@ -35,7 +33,6 @@ export class UpdateIngredient {
 		private readonly roles: HouseholdRoleQuery,
 		private readonly ingredients: IngredientRepository,
 		private readonly stock: StockWriter,
-		private readonly shoppingItems: ShoppingItemRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -57,31 +54,7 @@ export class UpdateIngredient {
 
 			const change = await this.stock.save(ingredient, ingredient.with(changes, new Date()));
 
-			if (change.ingredient.unit !== ingredient.unit && !change.listed) {
-				await this.#convertListed(ingredient, change.ingredient);
-			}
-
 			return ok(change);
 		});
-	}
-
-	/**
-	 * The quantity left to buy follows a new unit, or starts from the usual one when it does not convert.
-	 */
-	async #convertListed(before: Ingredient, after: Ingredient) {
-		const listed = await this.shoppingItems.listForHousehold(before.householdId);
-		const item = listed.find(({ ingredientId }) => ingredientId === before.id);
-
-		if (!item) {
-			return;
-		}
-
-		const converted = item.with({ quantity: item.quantity, unit: before.unit });
-		const usual = ShoppingItem.forProduct(after.householdId, after);
-		const recounted = converted.ok ? converted : item.with({ quantity: usual.quantity });
-
-		if (recounted.ok) {
-			await this.shoppingItems.update(recounted.value);
-		}
 	}
 }

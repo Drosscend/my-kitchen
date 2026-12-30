@@ -1,4 +1,4 @@
-import type { Amount } from '#inventory/domain/shopping_item';
+import type { AmountInput } from '#inventory/domain/amount';
 
 /**
  * A recipe keeps the words of whoever wrote it, in any language.
@@ -35,7 +35,7 @@ const PIECE_WORDS = new Set([
 /**
  * Null when the amount says nothing of what to buy: two spoons of oil, a pinch of salt.
  */
-export function purchaseAmount(amount: number | null, unit: string | null): Amount | null {
+export function purchaseAmount(amount: number | null, unit: string | null): AmountInput | null {
 	if (!amount) {
 		return null;
 	}
@@ -48,7 +48,7 @@ export function purchaseAmount(amount: number | null, unit: string | null): Amou
 		case 'dag':
 			return { quantity: amount * 10, unit: 'g' };
 		case 'kg':
-			return { quantity: amount, unit: 'kg' };
+			return { quantity: amount * 1000, unit: 'g' };
 		case 'ml':
 			return { quantity: amount, unit: 'mL' };
 		case 'cl':
@@ -56,7 +56,7 @@ export function purchaseAmount(amount: number | null, unit: string | null): Amou
 		case 'dl':
 			return { quantity: amount * 100, unit: 'mL' };
 		case 'l':
-			return { quantity: amount, unit: 'L' };
+			return { quantity: amount * 1000, unit: 'mL' };
 		case '':
 			return { quantity: Math.ceil(amount), unit: 'piece' };
 		default:

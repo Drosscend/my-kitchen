@@ -12,7 +12,9 @@ function ingredient(name: string, state: Ingredient['state'] = 'fresh'): Ingredi
 		category: 'dairy',
 		state,
 		lowStockThreshold: 0,
-		lastBatchQuantity: 250,
+		container: null,
+		step: 100,
+		lastAmount: { quantity: 250, unit: 'g', container: null, size: null },
 		updatedAt: '2026-12-12T08:00:00.000Z',
 		isLowStock: false,
 		isPerishable: true,
@@ -34,6 +36,8 @@ function common(name: string, changes: Partial<CommonProduct> = {}): CommonProdu
 		state: 'fresh',
 		quantity: 250,
 		unit: 'g',
+		container: null,
+		size: null,
 		expiryKind: null,
 		...changes,
 	};
@@ -74,7 +78,7 @@ test.group('Product', () => {
 			assert.containsSubset(recognizeProduct(name, [], COMMON_PRODUCTS), {
 				name,
 				category,
-				quantity,
+				amount: { quantity },
 				ingredient: null,
 			});
 		});
@@ -83,7 +87,7 @@ test.group('Product', () => {
 		assert.containsSubset(recognizeProduct(' Gomasio ', [], COMMON_PRODUCTS), {
 			name: 'Gomasio',
 			category: '',
-			quantity: null,
+			amount: { quantity: 1, unit: 'piece' },
 		});
 	});
 
@@ -92,7 +96,7 @@ test.group('Product', () => {
 		const butter = recognizeProduct('beurre doux', pantry, COMMON_PRODUCTS);
 
 		assert.equal(butter.ingredient?.id, 'Beurre doux:fresh');
-		assert.equal(butter.quantity, 250);
+		assert.equal(butter.amount.quantity, 250);
 		assert.equal(recognizeProduct('beurre doux', pantry.slice(0, 1), COMMON_PRODUCTS).state, 'frozen');
 	});
 

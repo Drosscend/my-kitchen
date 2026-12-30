@@ -11,7 +11,18 @@ export default class RestoreShoppingItemController {
 
 	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
 		const result = await this.restoreShoppingItem.execute(auth.getUserOrFail(), {
-			...request.only(['ingredientId', 'name', 'quantity', 'unit', 'category', 'state', 'isInBasket', 'createdAt']),
+			...request.only([
+				'ingredientId',
+				'name',
+				'quantity',
+				'unit',
+				'container',
+				'size',
+				'category',
+				'state',
+				'isInBasket',
+				'createdAt',
+			]),
 			householdId: householdId.toString(),
 		});
 

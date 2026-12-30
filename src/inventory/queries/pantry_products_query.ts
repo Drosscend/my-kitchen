@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { parseCatalogValues } from '#inventory/domain/catalog';
+import { parsePack } from '#inventory/domain/ingredient';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
@@ -32,6 +33,9 @@ export class PantryProductsQuery {
 				'ingredients.state',
 				'ingredients.low_stock_threshold',
 				'ingredients.last_batch_quantity',
+				'ingredients.last_batch_container',
+				'ingredients.last_batch_size',
+				'ingredients.last_batch_size_unit',
 				column.fn.coalesce(column.fn.sum<number>('ingredient_batches.quantity'), column.val(0)).as('quantity'),
 			])
 			.where('ingredients.household_id', '=', householdId.toString())
@@ -46,6 +50,11 @@ export class PantryProductsQuery {
 			quantity: record.quantity,
 			lowStockThreshold: record.low_stock_threshold,
 			lastBatchQuantity: record.last_batch_quantity,
+			lastPack: parsePack({
+				container: record.last_batch_container,
+				size: record.last_batch_size,
+				size_unit: record.last_batch_size_unit,
+			}),
 		}));
 	}
 }

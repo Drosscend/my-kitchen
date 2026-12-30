@@ -5,6 +5,7 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
+import { amountOf, type InvalidPackError } from '#inventory/domain/amount';
 import { defaultState } from '#inventory/domain/catalog';
 import {
 	validateNewExpiryDate,
@@ -19,7 +20,7 @@ import type { InferInput } from '@vinejs/vine/types';
 
 type AddIngredientsResult = Result<
 	Ingredient[],
-	HouseholdNotFoundError | MissingExpiryDateError | (InvalidExpiryDateError & { name: string })
+	HouseholdNotFoundError | MissingExpiryDateError | ((InvalidExpiryDateError | InvalidPackError) & { name: string })
 >;
 
 /**
@@ -42,10 +43,11 @@ export class AddIngredients {
 	async execute(actor: User, input: InferInput<typeof AddIngredients.validator>): Promise<AddIngredientsResult> {
 		const { householdId, ingredients } = await AddIngredients.validator.validate(input);
 
-		const refused = ingredients.flatMap(({ name, category, state = defaultState(category), expiresOn }) => {
+		const refused = ingredients.flatMap(({ name, category, state = defaultState(category), expiresOn, ...amount }) => {
+			const pack = amountOf(amount);
 			const date = validateNewExpiryDate({ name, state }, expiresOn);
 
-			return date.ok ? [] : [{ ...date.error, name }];
+			return [pack, date].flatMap((result) => (result.ok ? [] : [{ ...result.error, name }]));
 		});
 
 		if (refused.length > 0) {

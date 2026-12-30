@@ -1,5 +1,7 @@
+import { usePage } from '@inertiajs/react';
 import { MinusIcon, PlusIcon, SlidersHorizontalIcon } from 'lucide-react';
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { readableUnit, roundQuantity } from '#core/quantity';
 import { CatalogSelect } from '~/components/catalog_select';
 import { CategoryMark } from '~/components/category_mark';
 import { ExpiryStamp } from '~/components/expiry_stamp';
@@ -12,6 +14,7 @@ import { Input } from '~/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '~/components/ui/input-group';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
+import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useIngredientActions } from '~/lib/use_ingredient_actions';
 
@@ -20,7 +23,7 @@ interface InventoryRowProps {
 	catalog: Catalog;
 }
 
-type EditableField = 'name' | 'quantity' | 'unit' | 'category' | 'state' | null;
+type EditableField = 'name' | 'quantity' | 'category' | 'state' | null;
 
 function focus(button: HTMLButtonElement | null) {
 	button?.focus();
@@ -30,18 +33,22 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 	const { errors, update, updateField, adjust } = useIngredientActions(ingredient);
 	const catalogOptions = useCatalogOptions(catalog);
 	const t = useTranslate();
-	const unitLabel = t(`catalog.units.${ingredient.unit}`, { count: ingredient.quantity });
+	const { locale } = usePage().props;
+	const format = useQuantityFormat();
+	const readable = readableUnit(ingredient.quantity, ingredient.unit, locale);
+	const shownQuantity = roundQuantity(ingredient.quantity / readable.scale);
+	const unitLabel = format.unitLabel({ ...ingredient, unit: readable.unit }, shownQuantity);
 	const [isDialogOpen, setDialogOpen] = useState(false);
 	const [editedField, setEditing] = useState<EditableField>(null);
 	const [leftField, setLeftField] = useState<EditableField>(null);
 	const quantityErrorId = useId();
 	const [draftName, setDraftName] = useState(ingredient.name);
-	const [draftQuantity, setDraftQuantity] = useState(String(ingredient.quantity));
+	const [draftQuantity, setDraftQuantity] = useState(String(shownQuantity));
 	const isFrozen = ingredient.state === 'frozen';
 
 	function startEditing(field: EditableField) {
 		setDraftName(ingredient.name);
-		setDraftQuantity(String(ingredient.quantity));
+		setDraftQuantity(String(shownQuantity));
 		setLeftField(null);
 		setEditing(field);
 	}
@@ -57,7 +64,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 	}
 
 	function commitQuantity() {
-		const quantity = Number(draftQuantity);
+		const quantity = roundQuantity(Number(draftQuantity) * readable.scale);
 
 		if (draftQuantity !== '' && quantity !== ingredient.quantity) {
 			update({ quantity });
@@ -83,7 +90,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 		label,
 		icon,
 	}: {
-		field: 'unit' | 'category' | 'state';
+		field: 'category' | 'state';
 		options: { value: string; label: string }[];
 		editLabel: string;
 		label: ReactNode;
@@ -201,7 +208,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 							size="icon-sm"
 							className="rounded-full text-muted-foreground max-lg:size-7"
 							aria-label={t('inventory.remove_one', { name: ingredient.name })}
-							onClick={() => adjust(-1)}
+							onClick={() => adjust(-ingredient.step)}
 							disabled={ingredient.quantity <= 0}
 						>
 							<MinusIcon />
@@ -214,14 +221,14 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 						aria-label={t('inventory.quantity_of', { name: ingredient.name, unit: unitLabel })}
 						aria-invalid={Boolean(errors.quantity)}
 						aria-describedby={errors.quantity && quantityErrorId}
-						value={editedField === 'quantity' ? draftQuantity : String(ingredient.quantity)}
+						value={editedField === 'quantity' ? draftQuantity : String(shownQuantity)}
 						onFocus={() => startEditing('quantity')}
 						onChange={(event) => {
 							setEditing('quantity');
 							setDraftQuantity(event.target.value);
 						}}
 						onBlur={commitQuantity}
-						onKeyDown={(event) => onKeyDown(event, commitQuantity, () => setDraftQuantity(String(ingredient.quantity)))}
+						onKeyDown={(event) => onKeyDown(event, commitQuantity, () => setDraftQuantity(String(shownQuantity)))}
 						className="text-center font-semibold tabular-nums max-lg:w-11 max-lg:flex-none max-lg:px-0! max-lg:text-base max-lg:font-bold"
 					/>
 					<InputGroupAddon align="inline-end" className="max-lg:pr-0">
@@ -229,7 +236,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 							size="icon-sm"
 							className="rounded-full bg-muted max-lg:size-7"
 							aria-label={t('inventory.add_one', { name: ingredient.name })}
-							onClick={() => adjust(1)}
+							onClick={() => adjust(ingredient.step)}
 						>
 							<PlusIcon />
 						</InputGroupButton>
@@ -238,14 +245,7 @@ export function InventoryRow({ ingredient, catalog }: InventoryRowProps) {
 				<span className="-mt-0.5 text-[11px] leading-none text-muted-foreground lg:hidden">{unitLabel}</span>
 			</div>
 
-			<div className="hidden lg:block">
-				{selectCell({
-					field: 'unit',
-					options: catalogOptions.units,
-					editLabel: t('inventory.edit_unit'),
-					label: unitLabel,
-				})}
-			</div>
+			<span className="hidden truncate text-sm text-muted-foreground lg:block">{unitLabel}</span>
 			<div className="hidden min-w-0 lg:block">
 				{selectCell({
 					field: 'category',

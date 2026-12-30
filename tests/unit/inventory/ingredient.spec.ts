@@ -1,12 +1,24 @@
 import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { Ingredient, isLowStock, type IngredientBatchProperties } from '#inventory/domain/ingredient';
+import {
+	batchAmount,
+	NO_PACK,
+	stockStep,
+	Ingredient,
+	isLowStock,
+	type IngredientBatchProperties,
+} from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
+import { valueOf } from '#tests/helpers/results';
 
 const CREATED_AT = new Date('2026-01-01T00:00:00Z');
 
 function batch(id: string, quantity: number, on: string | null, createdAt = CREATED_AT): IngredientBatchProperties {
-	return { id, quantity, expiry: on ? { on, kind: 'use_by' } : null, createdAt };
+	return { id, quantity, ...NO_PACK, expiry: on ? { on, kind: 'use_by' } : null, createdAt };
+}
+
+function packets(id: string, quantity: number): IngredientBatchProperties {
+	return { ...batch(id, quantity, id === 'a' ? '2026-03-12' : '2026-03-20'), container: 'packet' };
 }
 
 function makeIngredient(batches: IngredientBatchProperties[]) {
@@ -19,6 +31,7 @@ function makeIngredient(batches: IngredientBatchProperties[]) {
 		state: 'fresh',
 		lowStockThreshold: 0,
 		lastBatchQuantity: null,
+		lastPack: NO_PACK,
 		batches,
 		createdAt: CREATED_AT,
 		updatedAt: CREATED_AT,
@@ -58,7 +71,7 @@ test.group('Ingredient', () => {
 
 	test('remembers the quantity of the last purchase, not of a correction', ({ assert }) => {
 		const at = new Date();
-		const bought = makeIngredient([]).withBatch({ quantity: 6 }, at);
+		const bought = valueOf(makeIngredient([]).withBatch({ unit: 'piece', quantity: 6 }, at));
 
 		assert.equal(bought.lastBatchQuantity, 6);
 		assert.equal(bought.adjustedBy(1, at).lastBatchQuantity, 6);
@@ -102,55 +115,82 @@ test.group('Ingredient', () => {
 	test('joins a new batch to the one with the same expiry', ({ assert }) => {
 		const ingredient = makeIngredient([batch('a', 4, '2026-03-12')]);
 
-		const same = ingredient.withBatch({ quantity: 2, expiresOn: '2026-03-12' }, new Date());
-		const other = ingredient.withBatch({ quantity: 2, expiresOn: '2026-03-12', expiryKind: 'best_before' }, new Date());
+		const same = valueOf(ingredient.withBatch({ unit: 'piece', quantity: 2, expiresOn: '2026-03-12' }, new Date()));
+
+		const other = valueOf(
+			ingredient.withBatch(
+				{ unit: 'piece', quantity: 2, expiresOn: '2026-03-12', expiryKind: 'best_before' },
+				new Date(),
+			),
+		);
 
 		assert.deepEqual(quantities(same), [['a', 6]]);
 		assert.lengthOf(other.batches, 2);
 	});
 
-	test('converts the stock, the threshold and the last purchase to a new unit', ({ assert }) => {
+	test('moves from pieces to grams once every batch says its size, threshold included', ({ assert }) => {
 		const at = new Date();
-		const flour = makeIngredient([]).with({ unit: 'g', lowStockThreshold: 300 }, at).withBatch({ quantity: 500 }, at);
+		const rice = makeIngredient([packets('a', 2), packets('b', 1)]).with({ lowStockThreshold: 1 }, at);
+		const kilo = { quantity: 2000, unit: 'g', container: 'packet', size: 1000 } as const;
 
-		const weighed = flour.with({ unit: 'kg' }, at);
-		const changed = flour.with({ unit: 'kg', lowStockThreshold: 1 }, at);
-		const counted = flour.with({ unit: 'packet' }, at);
+		const half = valueOf(rice.withBatchChanges('a', kilo, at));
+		const whole = valueOf(half.withBatchChanges('b', { ...kilo, quantity: 500, size: 500 }, at));
+		const back = valueOf(whole.withBatch({ quantity: 1, unit: 'piece', container: 'packet' }, at));
 
-		assert.deepEqual([weighed.quantity, weighed.lowStockThreshold, weighed.lastBatchQuantity], [0.5, 0.3, 0.5]);
-		assert.deepEqual([changed.quantity, changed.lowStockThreshold], [0.5, 1]);
-		assert.deepEqual([counted.quantity, counted.lowStockThreshold, counted.lastBatchQuantity], [500, 300, null]);
-
-		const recounted = flour.with({ unit: 'packet', quantity: 2 }, at);
-		assert.deepEqual([recounted.quantity, recounted.lowStockThreshold, recounted.lastBatchQuantity], [2, 1.2, 2]);
-		assert.isFalse(recounted.ranOutSince(flour));
+		assert.deepEqual([half.unit, half.quantity], ['piece', 3]);
+		assert.deepEqual(batchAmount(half.batches[0], half.unit), kilo);
+		assert.deepEqual([whole.unit, whole.quantity, whole.lowStockThreshold], ['g', 2500, 500]);
+		assert.isFalse(whole.ranOutSince(rice));
+		assert.deepEqual([back.unit, back.quantity], ['piece', 4]);
 	});
 
-	test('keeps every batch when the unit and the quantity change together', ({ assert }) => {
+	test('refuses to count pieces with a loose weight, but lets an empty shelf change unit', ({ assert }) => {
 		const at = new Date();
+		const loose = { quantity: 500, unit: 'g' } as const;
 
-		const flour = makeIngredient([batch('early', 300, '2026-03-12'), batch('late', 200, '2026-03-20')]).with(
-			{ unit: 'g', quantity: 500 },
-			at,
-		);
+		const mixed = makeIngredient([batch('a', 3, null)]).withBatch(loose, at);
+		const started = valueOf(makeIngredient([]).with({ lowStockThreshold: 2 }, at).withBatch(loose, at));
 
-		assert.deepEqual(quantities(flour.with({ unit: 'kg', quantity: 0.5 }, at)), [
-			['early', 0.3],
-			['late', 0.2],
-		]);
-		assert.deepEqual(quantities(flour.with({ unit: 'packet', quantity: 2 }, at)), [
+		assert.deepEqual(mixed, { ok: false, error: { type: 'incompatible_unit' } });
+		assert.deepEqual([started.unit, started.quantity, started.lowStockThreshold], ['g', 500, 0]);
+	});
+
+	test('keeps two sizes of the same day apart, and joins the same ones', ({ assert }) => {
+		const at = new Date();
+		const jar = { quantity: 420, unit: 'g', container: 'jar', size: 420 } as const;
+		const one = valueOf(makeIngredient([]).withBatch(jar, at));
+		const two = valueOf(one.withBatch(jar, at));
+		const mixed = valueOf(two.withBatch({ ...jar, quantity: 1000, size: 1000 }, at));
+
+		assert.lengthOf(two.batches, 1);
+		assert.deepEqual([mixed.quantity, mixed.batches.length, mixed.lastBatchQuantity], [1840, 2, 1000]);
+	});
+
+	test('steps by a whole pack when they are all alike', ({ assert }) => {
+		const jar = { container: 'jar', size: 420, sizeUnit: 'g' } as const;
+
+		assert.equal(stockStep(840, 'g', [jar, jar]), 420);
+		assert.equal(stockStep(1420, 'g', [jar, { ...jar, size: 1000 }]), 100);
+		assert.equal(stockStep(80, 'g', [NO_PACK]), 10);
+		assert.equal(stockStep(3, 'piece', [NO_PACK]), 1);
+	});
+
+	test('keeps the numbers of a unit nothing converts, or shares out a new count', ({ assert }) => {
+		const at = new Date();
+		const flour = makeIngredient([batch('early', 300, '2026-03-12'), batch('late', 200, '2026-03-20')]);
+		const watched = flour.with({ unit: 'g', lowStockThreshold: 300 }, at);
+
+		const kept = watched.with({ unit: 'piece' }, at);
+		const recounted = watched.with({ unit: 'piece', quantity: 2 }, at);
+
+		assert.deepEqual([kept.quantity, kept.lowStockThreshold], [500, 300]);
+		assert.deepEqual(quantities(recounted), [
 			['early', 1.2],
 			['late', 0.8],
 		]);
-		assert.lengthOf(flour.with({ unit: 'packet', quantity: 0 }, at).batches, 0);
-	});
-
-	test('does not run out by changing its unit', ({ assert }) => {
-		const at = new Date();
-		const low = makeIngredient([batch('a', 200, null)]).with({ unit: 'g', lowStockThreshold: 300 }, at);
-
-		assert.isFalse(low.with({ unit: 'kg' }, at).ranOutSince(low));
-		assert.isTrue(low.with({ unit: 'kg', quantity: 0 }, at).ranOutSince(low));
+		assert.equal(recounted.lowStockThreshold, 1.2);
+		assert.isFalse(recounted.ranOutSince(watched));
+		assert.lengthOf(watched.with({ unit: 'piece', quantity: 0 }, at).batches, 0);
 	});
 
 	test('counts tenths without a remainder', ({ assert }) => {
@@ -172,7 +212,9 @@ test.group('Ingredient', () => {
 			batch('other', 2, '2026-03-20', new Date('2026-01-05T00:00:00Z')),
 		]);
 
-		const bought = ingredient.withBatch({ quantity: 4, expiresOn: '2026-03-12' }, new Date('2026-01-10T00:00:00Z'));
+		const bought = valueOf(
+			ingredient.withBatch({ unit: 'piece', quantity: 4, expiresOn: '2026-03-12' }, new Date('2026-01-10T00:00:00Z')),
+		);
 
 		assert.deepEqual(quantities(bought.adjustedBy(1, new Date())), [
 			['joined', 7],
@@ -181,7 +223,9 @@ test.group('Ingredient', () => {
 	});
 
 	test('gives a new date the default kind of the category', ({ assert }) => {
-		const ingredient = makeIngredient([]).withBatch({ quantity: 1, expiresOn: '2026-03-12' }, new Date());
+		const ingredient = valueOf(
+			makeIngredient([]).withBatch({ unit: 'piece', quantity: 1, expiresOn: '2026-03-12' }, new Date()),
+		);
 
 		assert.deepEqual(ingredient.batches[0].expiry, { on: '2026-03-12', kind: 'use_by' });
 	});

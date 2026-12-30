@@ -2,7 +2,7 @@ import { inject } from '@adonisjs/core';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { parseCatalogValues } from '#inventory/domain/catalog';
 import { parseExpiry } from '#inventory/domain/expiry';
-import { Ingredient } from '#inventory/domain/ingredient';
+import { Ingredient, parsePack } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
 
@@ -27,6 +27,9 @@ export class IngredientRepository {
 				state: ingredient.state,
 				low_stock_threshold: ingredient.lowStockThreshold,
 				last_batch_quantity: ingredient.lastBatchQuantity,
+				last_batch_container: ingredient.lastPack.container,
+				last_batch_size: ingredient.lastPack.size,
+				last_batch_size_unit: ingredient.lastPack.sizeUnit,
 				created_at: ingredient.createdAt,
 				updated_at: ingredient.updatedAt,
 			})
@@ -62,9 +65,15 @@ export class IngredientRepository {
 			...parseCatalogValues(record),
 			lowStockThreshold: record.low_stock_threshold,
 			lastBatchQuantity: record.last_batch_quantity,
+			lastPack: parsePack({
+				container: record.last_batch_container,
+				size: record.last_batch_size,
+				size_unit: record.last_batch_size_unit,
+			}),
 			batches: batches.map((batch) => ({
 				id: batch.id,
 				quantity: batch.quantity,
+				...parsePack(batch),
 				expiry: parseExpiry(batch),
 				createdAt: batch.created_at,
 			})),
@@ -88,6 +97,9 @@ export class IngredientRepository {
 				state: ingredient.state,
 				low_stock_threshold: ingredient.lowStockThreshold,
 				last_batch_quantity: ingredient.lastBatchQuantity,
+				last_batch_container: ingredient.lastPack.container,
+				last_batch_size: ingredient.lastPack.size,
+				last_batch_size_unit: ingredient.lastPack.sizeUnit,
 				updated_at: ingredient.updatedAt,
 			})
 			.where('id', '=', ingredient.id)
@@ -121,6 +133,9 @@ export class IngredientRepository {
 					id: batch.id,
 					ingredient_id: ingredient.id,
 					quantity: batch.quantity,
+					container: batch.container,
+					size: batch.size,
+					size_unit: batch.sizeUnit,
 					expires_on: batch.expiry?.on ?? null,
 					expiry_kind: batch.expiry?.kind ?? null,
 					created_at: batch.createdAt,

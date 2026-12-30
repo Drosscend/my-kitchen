@@ -1,13 +1,15 @@
 import { Form } from '@adonisjs/inertia/react';
 import { Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
+import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
-import { FormField, TextField } from '~/components/form_field';
+import { FormField } from '~/components/form_field';
 import { categoryIcon } from '~/components/option_icons';
 import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import { amountOfChoice, choiceOf } from '~/lib/amount_choice';
 import { type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -26,7 +28,7 @@ interface ItemDialogProps {
 function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
 	const household = useHousehold();
 	const { remove } = useShoppingItemActions(item);
-	const [unit, setUnit] = useState<string>(item.unit);
+	const [choice, setChoice] = useState(() => choiceOf(item));
 	const [category, setCategory] = useState<string>(item.category);
 	const isLinked = item.ingredientId !== null;
 
@@ -39,47 +41,34 @@ function ItemForm({ item, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>
 			route="shopping.update"
 			routeParams={{ household: household.id, id: item.id }}
 			options={{ preserveScroll: true, preserveState: true }}
+			transform={(data) => ({ category: data.category, ...amountOfChoice(choice) })}
 			onSuccess={(page) => page.flash.error || onOpenChange(false)}
 			className="flex flex-col gap-6"
 		>
 			{({ errors, processing }) => (
 				<>
-					<div className="grid grid-cols-2 gap-4">
-						<TextField
-							label={
-								isLinked
-									? t('shopping.quantity_in', { unit: t(`catalog.units.${item.unit}`, { count: 2 }) })
-									: t('common.quantity')
-							}
+					<div className="flex flex-col gap-4">
+						<AmountField
+							choice={choice}
+							catalog={catalog}
+							measure={null}
 							error={errors.quantity}
-							className={isLinked ? 'col-span-2' : undefined}
-							name="quantity"
-							type="number"
-							inputMode="decimal"
-							min={0}
-							step="any"
-							defaultValue={String(item.quantity)}
-							required
+							onChange={setChoice}
 						/>
 						{!isLinked && (
-							<>
-								<FormField label={t('common.unit')} error={errors.unit}>
-									<CatalogSelect name="unit" options={options.units} value={unit} onValueChange={setUnit} />
-								</FormField>
-								<FormField label={t('common.category')} error={errors.category} className="col-span-2">
-									<CatalogSelect
-										name="category"
-										options={options.categories}
-										value={category}
-										icon={categoryIcon}
-										onValueChange={setCategory}
-									/>
-								</FormField>
-							</>
+							<FormField label={t('common.category')} error={errors.category}>
+								<CatalogSelect
+									name="category"
+									options={options.categories}
+									value={category}
+									icon={categoryIcon}
+									onValueChange={setCategory}
+								/>
+							</FormField>
 						)}
 						{item.stock && (
-							<p className="col-span-2 text-muted-foreground">
-								<RichText id="shopping.stock_left" values={{ amount: format.inStock(item.stock, item.unit) }} />
+							<p className="text-muted-foreground">
+								<RichText id="shopping.stock_left" values={{ amount: format.inStock(item.stock) }} />
 							</p>
 						)}
 					</div>

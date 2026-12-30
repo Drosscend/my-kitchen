@@ -1,23 +1,26 @@
 import { usePage } from '@inertiajs/react';
+import { amountText } from '#core/amount_text';
 import { formatAmount } from '#core/text';
+import { type Amount } from '~/lib/amount_choice';
 import { useTranslate } from '~/lib/translate';
 
-function isCountedByPiece(unit: string) {
-	return unit === 'piece' || unit === 'unit';
-}
+type Stock = Pick<Amount, 'quantity' | 'unit'> & { container?: Amount['container'] };
 
 export function useQuantityFormat() {
 	const t = useTranslate();
 	const { locale } = usePage().props;
 
-	const withUnit = (quantity: number, unit: string) =>
-		`${formatAmount(quantity, locale)} ${t(`catalog.units.${unit}`, { count: quantity })}`;
+	const amount = (value: Amount) => amountText(value, locale, t);
+	const stock = ({ quantity, unit, container = null }: Stock) => amount({ quantity, unit, container, size: null });
 
 	return {
-		withUnit,
-		toBuy: (quantity: number, unit: string) =>
-			isCountedByPiece(unit) ? `× ${formatAmount(quantity, locale)}` : withUnit(quantity, unit),
-		inStock: (quantity: number, unit: string) =>
-			isCountedByPiece(unit) ? formatAmount(quantity, locale) : withUnit(quantity, unit),
+		amount,
+		unitLabel: ({ unit, container }: { unit: string; container: Amount['container'] }, count: number) =>
+			t(container ? `catalog.containers.${container}` : `catalog.units.${unit}`, { count }),
+		stock,
+		toBuy: (value: Amount) =>
+			value.unit === 'piece' && value.container === null ? `× ${formatAmount(value.quantity, locale)}` : amount(value),
+		inStock: (value: Stock) =>
+			value.unit === 'piece' && !value.container ? formatAmount(value.quantity, locale) : stock(value),
 	};
 }

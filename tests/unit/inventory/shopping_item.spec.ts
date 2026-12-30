@@ -1,38 +1,49 @@
 import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
-import { addAmounts, ShoppingItem } from '#inventory/domain/shopping_item';
+import { addAmounts } from '#inventory/domain/amount';
+import { NO_PACK } from '#inventory/domain/ingredient';
+import { ShoppingItem } from '#inventory/domain/shopping_item';
 import { purchaseAmount } from '#recipes/domain/recipe_amount';
 
 const FLOUR = {
 	id: 'flour',
 	name: 'Farine',
-	unit: 'kg',
+	unit: 'g',
 	category: 'starches',
 	state: 'dry',
 	lowStockThreshold: 0,
-	lastBatchQuantity: 2,
+	lastBatchQuantity: 2000,
+	lastPack: { container: 'packet', size: 1000, sizeUnit: 'g' },
 } as const;
 
 test.group('Shopping item', () => {
-	test('suggests the last purchase, then the threshold, then a usual amount', ({ assert }) => {
+	test('suggests the last purchase, then enough packs for the threshold, then a usual amount', ({ assert }) => {
 		const householdId = HouseholdIdentifier.generate();
 		const neverBought = { ...FLOUR, lastBatchQuantity: null };
+		const loose = { ...neverBought, lastPack: NO_PACK };
+		const packet = { unit: 'g', container: 'packet', size: 1000 };
 
-		assert.equal(ShoppingItem.forProduct(householdId, FLOUR).quantity, 2);
-		assert.equal(ShoppingItem.forProduct(householdId, { ...neverBought, lowStockThreshold: 3 }).quantity, 3);
-		assert.equal(ShoppingItem.forProduct(householdId, neverBought).quantity, 1);
-		assert.equal(ShoppingItem.forProduct(householdId, { ...neverBought, unit: 'g' }).quantity, 500);
+		assert.deepEqual(ShoppingItem.forProduct(householdId, FLOUR).amount, { ...packet, quantity: 2000 });
+		assert.deepEqual(ShoppingItem.forProduct(householdId, { ...neverBought, lowStockThreshold: 1200 }).amount, {
+			...packet,
+			quantity: 2000,
+		});
+		assert.deepEqual(ShoppingItem.forProduct(householdId, neverBought).amount, { ...packet, quantity: 1000 });
+		assert.equal(ShoppingItem.forProduct(householdId, { ...loose, lowStockThreshold: 300 }).quantity, 300);
+		assert.equal(ShoppingItem.forProduct(householdId, loose).quantity, 500);
+		assert.equal(ShoppingItem.forProduct(householdId, { ...loose, unit: 'piece' }).quantity, 1);
 	});
 
-	test('counts an amount in the unit of the pantry when it can', ({ assert }) => {
+	test('counts an amount in the unit of the pantry only', ({ assert }) => {
 		const householdId = HouseholdIdentifier.generate();
+		const asked = { quantity: 320, unit: 'g', container: null, size: null } as const;
 
-		const weighed = ShoppingItem.forProduct(householdId, FLOUR, { quantity: 320, unit: 'g' });
-		const counted = ShoppingItem.forProduct(householdId, FLOUR, { quantity: 3, unit: 'piece' });
+		const weighed = ShoppingItem.forProduct(householdId, FLOUR, asked);
+		const counted = ShoppingItem.forProduct(householdId, FLOUR, { ...asked, quantity: 3, unit: 'piece' });
 
-		assert.deepEqual([weighed.quantity, weighed.unit], [0.32, 'kg']);
-		assert.deepEqual([counted.quantity, counted.unit], [2, 'kg']);
+		assert.deepEqual(weighed.amount, asked);
+		assert.deepEqual([counted.quantity, counted.unit], [2000, 'g']);
 	});
 
 	test('keeps the state of a common product in its own category only', ({ assert }) => {
@@ -53,11 +64,13 @@ test.group('Shopping item', () => {
 	});
 
 	test('adds up the amounts that measure the same thing', ({ assert }) => {
-		const half = { quantity: 0.5, unit: 'kg' } as const;
+		const loose = { quantity: 500, unit: 'g', container: null, size: null } as const;
+		const jars = { quantity: 840, unit: 'g', container: 'jar', size: 420 } as const;
 
-		assert.deepEqual(addAmounts(half, { quantity: 200, unit: 'g' }), { quantity: 0.7, unit: 'kg' });
-		assert.deepEqual(addAmounts(half, { quantity: 2, unit: 'piece' }), half);
-		assert.deepEqual(addAmounts(undefined, half), half);
+		assert.deepEqual(addAmounts(jars, jars), { ...jars, quantity: 1680 });
+		assert.deepEqual(addAmounts(jars, loose), { ...loose, quantity: 1340 });
+		assert.deepEqual(addAmounts(loose, { ...loose, quantity: 2, unit: 'piece' }), loose);
+		assert.deepEqual(addAmounts(undefined, loose), loose);
 		assert.isUndefined(addAmounts());
 	});
 
@@ -69,17 +82,15 @@ test.group('Shopping item', () => {
 		assert.containsSubset(basil.with({ category: 'canned' }), { value: { state: 'dry' } });
 	});
 
-	test('converts a purchase to the unit of the pantry, or refuses it', ({ assert }) => {
+	test('changes an amount as a whole, or refuses a pack nothing counts', ({ assert }) => {
 		const flour = ShoppingItem.forProduct(HouseholdIdentifier.generate(), FLOUR);
 
-		assert.containsSubset(flour.with({ quantity: 500, unit: 'g' }), {
-			value: { quantity: 0.5, unit: 'kg' },
-		});
-		assert.containsSubset(flour.with({ quantity: 2, unit: 'packet' }), {
-			error: { type: 'incompatible_unit' },
-		});
-		assert.containsSubset(flour.with({ quantity: 0 }), {
-			error: { type: 'invalid_purchase_quantity' },
+		assert.containsSubset(flour.with({ quantity: 3000 }), { value: { size: 1000, container: 'packet' } });
+		assert.containsSubset(flour.with({ quantity: 2, unit: 'piece' }), { value: { container: null, size: null } });
+		assert.containsSubset(flour.with({ quantity: 500, container: null }), { value: { size: null, unit: 'g' } });
+		assert.containsSubset(flour.with({ size: null }), { error: { type: 'invalid_pack' } });
+		assert.containsSubset(flour.with({ unit: 'piece', container: 'packet', size: 500 }), {
+			error: { type: 'invalid_pack' },
 		});
 	});
 

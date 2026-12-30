@@ -5,6 +5,7 @@ import { defaultLocale, locales } from '#core/domain/locale';
 import { DEPARTURE_REASONS } from '#identity/domain/departure_reason';
 import { AISLE_VALUES } from '#inventory/domain/aisle';
 import {
+	CONTAINER_VALUES,
 	EXPIRY_KIND_VALUES,
 	INGREDIENT_CATEGORY_VALUES,
 	INGREDIENT_STATE_VALUES,
@@ -63,6 +64,8 @@ test.group('Translations', () => {
 		assert.includeMembers(texts, [
 			...INGREDIENT_CATEGORY_VALUES.map((category) => `catalog.categories.${category}`),
 			...INGREDIENT_UNIT_VALUES.map((unit) => `catalog.units.${unit}`),
+			...['kg', 'cL', 'L'].map((unit) => `catalog.units.${unit}`),
+			...CONTAINER_VALUES.map((container) => `catalog.containers.${container}`),
 			...INGREDIENT_STATE_VALUES.map((state) => `catalog.states.${state}`),
 			...EXPIRY_KIND_VALUES.map((kind) => `catalog.expiry_kinds.${kind}`),
 			...AISLE_VALUES.map((aisle) => `catalog.aisles.${aisle}`),

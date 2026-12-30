@@ -27,6 +27,8 @@ export default class RemoveShoppingItemController {
 				name: removed.name,
 				quantity: removed.quantity,
 				unit: removed.unit,
+				container: removed.container,
+				size: removed.size,
 				category: removed.category,
 				state: removed.state,
 				isInBasket: removed.isInBasket,

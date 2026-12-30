@@ -3,8 +3,9 @@ import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdLock } from '#households/services/household_lock';
+import { amountOf, type InvalidPackError } from '#inventory/domain/amount';
 import {
-	convertQuantity,
+	CONTAINER_VALUES,
 	defaultState,
 	EXPIRY_KIND_VALUES,
 	INGREDIENT_CATEGORY_VALUES,
@@ -16,7 +17,7 @@ import {
 	type InvalidExpiryDateError,
 	type MissingExpiryDateError,
 } from '#inventory/domain/expiry';
-import { Ingredient } from '#inventory/domain/ingredient';
+import { Ingredient, NO_PACK } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { findProduct } from '#inventory/domain/pantry_product';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
@@ -26,11 +27,14 @@ import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
-type AddIngredientResult = Result<Ingredient, HouseholdNotFoundError | InvalidExpiryDateError | MissingExpiryDateError>;
+type AddIngredientResult = Result<
+	Ingredient,
+	HouseholdNotFoundError | InvalidExpiryDateError | MissingExpiryDateError | InvalidPackError
+>;
 
 /**
- * A product the pantry already keeps in that state gets the quantity; one counted in a unit that does not convert
- * becomes another ingredient.
+ * A product the pantry already keeps in that state gets the quantity; one that cannot be counted with it becomes another
+ * ingredient.
  */
 @inject()
 export class AddIngredient {
@@ -39,6 +43,8 @@ export class AddIngredient {
 		name: vine.string().trim().minLength(1).maxLength(100),
 		quantity: vine.number().positive(),
 		unit: vine.enum(INGREDIENT_UNIT_VALUES),
+		container: vine.enum(CONTAINER_VALUES).nullable().optional(),
+		size: vine.number().positive().nullable().optional(),
 		category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 		state: vine.enum(INGREDIENT_STATE_VALUES).optional(),
 		lowStockThreshold: vine.number().min(0).optional(),
@@ -58,9 +64,14 @@ export class AddIngredient {
 	) {}
 
 	async execute(actor: User, input: InferInput<typeof AddIngredient.validator>): Promise<AddIngredientResult> {
-		const { householdId, name, unit, category, expiryKind, ...details } = await AddIngredient.validator.validate(input);
-		const state = details.state ?? defaultState(category);
-		const expiresOn = validateNewExpiryDate({ name, state }, details.expiresOn);
+		const { householdId, name, category, lowStockThreshold, ...batch } = await AddIngredient.validator.validate(input);
+		const state = batch.state ?? defaultState(category);
+		const expiresOn = validateNewExpiryDate({ name, state }, batch.expiresOn);
+		const amount = amountOf(batch);
+
+		if (!amount.ok) {
+			return amount;
+		}
 
 		if (!expiresOn.ok) {
 			return expiresOn;
@@ -74,45 +85,49 @@ export class AddIngredient {
 				return err({ type: 'household_not_found' });
 			}
 
-			const product = findProduct(
-				products.filter((candidate) => convertQuantity(1, unit, candidate.unit) !== null),
-				name,
-				state,
-			);
+			const { unit } = amount.value;
+
+			const product =
+				findProduct(
+					products.filter((candidate) => candidate.unit === unit),
+					name,
+					state,
+				) ?? findProduct(products, name, state);
 
 			const known = product ? await this.ingredients.lock(householdId, product.id) : null;
 			const now = new Date();
+			const purchase = { ...batch, expiresOn: expiresOn.value };
+			const restocked = known?.withBatch(purchase, now);
+
+			const created = Ingredient.create({
+				id: IngredientIdentifier.generate(),
+				householdId,
+				name,
+				unit,
+				category,
+				state,
+				lowStockThreshold: 0,
+				lastBatchQuantity: null,
+				lastPack: NO_PACK,
+				batches: [],
+				createdAt: now,
+				updatedAt: now,
+			}).withBatch(purchase, now);
+
+			const stocked = restocked?.ok ? restocked : created;
+
+			if (!stocked.ok) {
+				throw new Error(`Cannot stock a validated purchase: ${stocked.error.type}`);
+			}
 
 			const ingredient =
-				known ??
-				Ingredient.create({
-					id: IngredientIdentifier.generate(),
-					householdId,
-					name,
-					unit,
-					category,
-					state,
-					lowStockThreshold: 0,
-					lastBatchQuantity: null,
-					batches: [],
-					createdAt: now,
-					updatedAt: now,
-				});
+				lowStockThreshold !== undefined && stocked.value.unit === unit
+					? stocked.value.with({ lowStockThreshold }, now)
+					: stocked.value;
 
-			const quantity = convertQuantity(details.quantity, unit, ingredient.unit);
+			await (restocked?.ok ? this.ingredients.update(ingredient) : this.ingredients.insert(ingredient));
 
-			const lowStockThreshold =
-				details.lowStockThreshold === undefined
-					? null
-					: convertQuantity(details.lowStockThreshold, unit, ingredient.unit);
-
-			const watched = lowStockThreshold === null ? ingredient : ingredient.with({ lowStockThreshold }, now);
-
-			const stocked = quantity ? watched.withBatch({ quantity, expiresOn: expiresOn.value, expiryKind }, now) : watched;
-
-			await (known ? this.ingredients.update(stocked) : this.ingredients.insert(stocked));
-
-			return ok(stocked);
+			return ok(ingredient);
 		});
 	}
 }

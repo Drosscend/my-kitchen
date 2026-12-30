@@ -30,13 +30,15 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 ## Inventory
 
-**Ingredient** ("Produit" on its own sheet): an item of the pantry, with a name, a unit, a category, a state, a low stock threshold and its batches. Its quantity is the sum of its batches.
+**Ingredient** ("Produit" on its own sheet): an item of the pantry, with a name, a unit, a category, a state, a low stock threshold and its batches. Its quantity is the sum of its batches, in grams, millilitres or pieces: grams or millilitres as soon as every batch has a weight or a volume.
 
 **Category**: what an ingredient is, such as a vegetable, a drink or a cooked meal. A canned product belongs to "Conserves", whatever it holds; eggs go with dairy.
 
 **State** ("Conservation"): how an ingredient is kept: fresh, frozen or dry ("Longue conservation"). Dry means kept long outside the fridge, a can or a bottle of oil as well as pasta.
 
 **Batch** ("Lot", or "Achat" when it is edited): a part of the stock of an ingredient sharing one expiry date, or none. One that reaches the pantry for a fresh product needs its date, or the explicit choice of none.
+
+**Container** ("Contenant"): what a batch comes in: a jar, a packet, a box, a bottle or a carton, or none ("vrac" for a loose weight). Its **size** ("Taille") is what one of them holds, when it is known: 840 g in jars of 420 g are two jars. The same product keeps one ingredient, whatever the sizes.
 
 **Expiry date**: a use by date (DLC), a safety limit, or a best before date (DDM), a quality one. A calendar day, reached by the clock of each member.
 

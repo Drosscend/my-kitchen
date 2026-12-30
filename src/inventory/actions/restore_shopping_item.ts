@@ -3,7 +3,12 @@ import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdLock } from '#households/services/household_lock';
-import { INGREDIENT_CATEGORY_VALUES, INGREDIENT_STATE_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
+import {
+	CONTAINER_VALUES,
+	INGREDIENT_CATEGORY_VALUES,
+	INGREDIENT_STATE_VALUES,
+	INGREDIENT_UNIT_VALUES,
+} from '#inventory/domain/catalog';
 import { findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
@@ -26,6 +31,8 @@ export class RestoreShoppingItem {
 		name: vine.string().trim().minLength(1).maxLength(100),
 		quantity: vine.number().positive(),
 		unit: vine.enum(INGREDIENT_UNIT_VALUES),
+		container: vine.enum(CONTAINER_VALUES).nullable(),
+		size: vine.number().positive().nullable(),
 		category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 		state: vine.enum(INGREDIENT_STATE_VALUES),
 		isInBasket: vine.boolean(),

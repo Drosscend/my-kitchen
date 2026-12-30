@@ -3,18 +3,44 @@ import { Entity } from '#core/domain/entity';
 import { roundQuantity } from '#core/quantity';
 import { err, ok, type Result } from '#core/result';
 import {
-	convertQuantity,
-	type ExpiryKind,
-	type IngredientCategory,
-	type IngredientState,
-	type IngredientUnit,
-} from '#inventory/domain/catalog';
+	amountOf,
+	changedAmount,
+	type Amount,
+	type AmountInput,
+	type InvalidPackError,
+} from '#inventory/domain/amount';
+import { parseContainer } from '#inventory/domain/catalog';
 import { usualExpiryKind } from '#inventory/domain/common_products';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
+import type {
+	Container,
+	ExpiryKind,
+	IngredientCategory,
+	IngredientState,
+	IngredientUnit,
+} from '#inventory/domain/catalog';
 import type { Expiry } from '#inventory/domain/expiry';
 import type { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 
-export interface IngredientBatchProperties {
+/**
+ * What a purchase comes in. The size of three packets counted in pieces is known too, once somebody gives it.
+ */
+export interface Pack {
+	container: Container | null;
+	size: number | null;
+	sizeUnit: 'g' | 'mL' | null;
+}
+
+interface PackRecord {
+	container: string | null;
+	size: number | null;
+	size_unit: string | null;
+}
+
+/**
+ * The quantity is in the unit of the ingredient, whatever the pack.
+ */
+export interface IngredientBatchProperties extends Pack {
 	id: string;
 	quantity: number;
 	expiry: Expiry | null;
@@ -30,6 +56,7 @@ interface IngredientProperties {
 	state: IngredientState;
 	lowStockThreshold: number;
 	lastBatchQuantity: number | null;
+	lastPack: Pack;
 	batches: IngredientBatchProperties[];
 	createdAt: Date;
 	updatedAt: Date;
@@ -39,13 +66,19 @@ type IngredientChanges = Partial<
 	Pick<IngredientProperties, 'name' | 'unit' | 'category' | 'state' | 'lowStockThreshold'>
 > & { quantity?: number };
 
-interface BatchInput {
-	quantity: number;
+interface ExpiryInput {
 	expiresOn?: string | null;
 	expiryKind?: ExpiryKind;
 }
 
+type BatchInput = AmountInput & ExpiryInput;
+
 type BatchChanges = Partial<BatchInput>;
+
+/**
+ * A batch before it is counted in the unit its ingredient ends up with.
+ */
+type CountedBatch = IngredientBatchProperties & { unit: IngredientUnit };
 
 export interface IngredientNotFoundError {
 	type: 'ingredient_not_found';
@@ -54,6 +87,27 @@ export interface IngredientNotFoundError {
 export interface BatchNotFoundError {
 	type: 'batch_not_found';
 }
+
+/**
+ * Three onions beside 500 g of onions: nothing tells what they weigh together.
+ */
+export interface IncompatibleUnitError {
+	type: 'incompatible_unit';
+}
+
+function isSizeUnit(unit: string): unit is 'g' | 'mL' {
+	return unit === 'g' || unit === 'mL';
+}
+
+export function parsePack({ container, size, size_unit: sizeUnit }: PackRecord): Pack {
+	if (sizeUnit !== null && !isSizeUnit(sizeUnit)) {
+		throw new Error(`Invalid size unit persisted: ${sizeUnit}`);
+	}
+
+	return { container: parseContainer(container), size, sizeUnit };
+}
+
+export const NO_PACK: Pack = { container: null, size: null, sizeUnit: null };
 
 /**
  * Three thirds, each rounded, leave a millionth: below this, what is left of a batch is dust.
@@ -85,6 +139,70 @@ function byExpiry(a: IngredientBatchProperties, b: IngredientBatchProperties) {
 
 function sameExpiry(a: Expiry | null, b: Expiry | null) {
 	return a?.on === b?.on && a?.kind === b?.kind;
+}
+
+function isSamePack(a: Pack, b: Pack) {
+	return a.container === b.container && a.size === b.size && a.sizeUnit === b.sizeUnit;
+}
+
+/**
+ * Null when nothing links the two units: only the size of a pack tells what a piece weighs.
+ */
+function expressed(quantity: number, from: IngredientUnit, to: IngredientUnit, { size, sizeUnit }: Pack) {
+	if (from === to) {
+		return quantity;
+	}
+
+	if (size !== null && from === 'piece' && to === sizeUnit) {
+		return quantity * size;
+	}
+
+	return size !== null && from === sizeUnit && to === 'piece' ? quantity / size : null;
+}
+
+function packOf({ unit, container, size }: Amount): Pack {
+	return { container, size, sizeUnit: size === null || unit === 'piece' ? null : unit };
+}
+
+/**
+ * What a batch holds in its own terms: 1 kg for a packet of 1 kg, even in an ingredient counted in pieces.
+ */
+export function batchAmount(batch: Pack & { quantity: number }, unit: IngredientUnit): Amount {
+	const { container, size, sizeUnit } = batch;
+	const ownUnit = sizeUnit ?? unit;
+	const quantity = expressed(batch.quantity, unit, ownUnit, batch) ?? batch.quantity;
+
+	return { quantity: roundQuantity(quantity), unit: ownUnit, container, size };
+}
+
+/**
+ * What a stock counted in pieces comes in, or came in last once it is gone: null as soon as two batches differ.
+ */
+export function stockContainer(unit: IngredientUnit, batches: Pack[], lastPack: Pack) {
+	const [first = lastPack, ...others] = batches;
+
+	return unit === 'piece' && others.every(({ container }) => container === first.container) ? first.container : null;
+}
+
+/**
+ * How much one press of a button takes out: a whole pack when they are all alike, otherwise a share of the stock.
+ */
+export function stockStep(quantity: number, unit: IngredientUnit, batches: Pack[]) {
+	if (unit === 'piece') {
+		return 1;
+	}
+
+	const [first, ...others] = batches;
+
+	if (first && first.size !== null && others.every(({ size }) => size === first.size)) {
+		return first.size;
+	}
+
+	if (quantity >= 500) {
+		return 100;
+	}
+
+	return quantity >= 50 ? 10 : 1;
 }
 
 export class Ingredient extends Entity<IngredientProperties> {
@@ -124,6 +242,10 @@ export class Ingredient extends Entity<IngredientProperties> {
 		return this.props.lastBatchQuantity;
 	}
 
+	get lastPack() {
+		return this.props.lastPack;
+	}
+
 	get batches() {
 		return this.props.batches.toSorted(byExpiry);
 	}
@@ -152,27 +274,38 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	/**
-	 * A new unit converts the quantities, and keeps the numbers when it measures something else. A new count is shared
-	 * out between the batches, so each keeps its date.
+	 * A new unit converts the quantities whose pack says its size, and keeps the other numbers. A new count is shared out
+	 * between the batches, so each keeps its date.
 	 */
 	with({ quantity, ...changes }: IngredientChanges, at: Date) {
-		const { unit, lowStockThreshold, lastBatchQuantity } = this.props;
+		const { unit, lowStockThreshold, lastBatchQuantity, lastPack, batches } = this.props;
 		const newUnit = changes.unit ?? unit;
-		const isComparable = convertQuantity(1, unit, newUnit) !== null;
-		const isCountedAgain = !isComparable && Boolean(quantity) && this.quantity > 0;
-		const share = isCountedAgain && quantity ? quantity / this.quantity : 1;
-		const isKnown = isComparable || isCountedAgain;
-		const convert = (value: number) => convertQuantity(value, unit, newUnit) ?? value * share;
+		const isComparable = batches.every((batch) => expressed(batch.quantity, unit, newUnit, batch) !== null);
+		const share = !isComparable && quantity && this.quantity > 0 ? quantity / this.quantity : 1;
 
-		const changed = this.#withBatches(
-			this.props.batches.map((batch) => ({ ...batch, quantity: convert(batch.quantity) })),
-			at,
-			{
-				lowStockThreshold: roundQuantity(convert(lowStockThreshold)),
-				lastBatchQuantity: isKnown && lastBatchQuantity ? roundQuantity(convert(lastBatchQuantity)) : null,
-				...changes,
-			},
-		);
+		if (newUnit === unit) {
+			const changed = this.#withBatches(batches, at, changes);
+
+			return quantity === undefined ? changed : changed.adjustedBy(quantity - changed.quantity, at);
+		}
+
+		const recounted = batches.map((batch) => {
+			const pack = isComparable ? batch : NO_PACK;
+
+			return { ...batch, ...pack, quantity: expressed(batch.quantity, unit, newUnit, pack) ?? batch.quantity * share };
+		});
+
+		const reference = this.#sizedPack(batches);
+		const last = lastBatchQuantity === null ? null : expressed(lastBatchQuantity, unit, newUnit, lastPack);
+
+		const changed = this.#withBatches(recounted, at, {
+			lowStockThreshold: roundQuantity(
+				expressed(lowStockThreshold, unit, newUnit, reference) ?? lowStockThreshold * share,
+			),
+			lastBatchQuantity: last === null ? null : roundQuantity(last),
+			lastPack: last === null ? NO_PACK : lastPack,
+			...changes,
+		});
 
 		return quantity === undefined ? changed : changed.adjustedBy(quantity - changed.quantity, at);
 	}
@@ -186,39 +319,84 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	/**
-	 * A batch with the same expiry as an existing one joins it, and makes it the latest.
+	 * A batch with the same expiry and the same pack as an existing one joins it, and makes it the latest.
 	 */
-	withBatch(input: BatchInput, at: Date) {
-		const expiry = this.#expiryOf(input, null);
-		const twin = this.props.batches.find((batch) => sameExpiry(batch.expiry, expiry));
+	withBatch(input: BatchInput, at: Date): Result<Ingredient, InvalidPackError | IncompatibleUnitError> {
+		const amount = amountOf(input);
 
-		const batches = twin
-			? this.props.batches.map((batch) =>
-					batch === twin ? { ...batch, quantity: batch.quantity + input.quantity, createdAt: at } : batch,
-				)
-			: [...this.props.batches, { id: createId(), quantity: input.quantity, expiry, createdAt: at }];
+		if (!amount.ok) {
+			return amount;
+		}
 
-		return this.#withBatches(batches, at, { lastBatchQuantity: roundQuantity(input.quantity) });
+		const added = {
+			id: createId(),
+			quantity: amount.value.quantity,
+			unit: amount.value.unit,
+			...packOf(amount.value),
+			expiry: this.#expiryOf(input, null),
+			createdAt: at,
+		};
+
+		const counted = this.#countedTogether([...this.#countedBatches(), added], at);
+
+		if (!counted.ok) {
+			return counted;
+		}
+
+		const { batches } = counted.value.props;
+		const stored = batches.find(({ id }) => id === added.id) ?? added;
+
+		const twin = batches.find(
+			(batch) => batch !== stored && sameExpiry(batch.expiry, stored.expiry) && isSamePack(batch, stored),
+		);
+
+		return ok(
+			counted.value.#withBatches(
+				twin
+					? batches.flatMap((batch) => {
+							if (batch === stored) {
+								return [];
+							}
+
+							return batch === twin ? { ...batch, quantity: batch.quantity + stored.quantity, createdAt: at } : batch;
+						})
+					: batches,
+				at,
+				{ lastBatchQuantity: stored.quantity, lastPack: packOf(amount.value) },
+			),
+		);
 	}
 
-	withBatchChanges(batchId: string, changes: BatchChanges, at: Date): Result<Ingredient, BatchNotFoundError> {
+	withBatchChanges(
+		batchId: string,
+		{ expiresOn, expiryKind, ...changes }: BatchChanges,
+		at: Date,
+	): Result<Ingredient, BatchNotFoundError | InvalidPackError | IncompatibleUnitError> {
 		const target = this.props.batches.find((batch) => batch.id === batchId);
 
 		if (!target) {
 			return err({ type: 'batch_not_found' });
 		}
 
-		const changed = {
-			...target,
-			quantity: changes.quantity ?? target.quantity,
-			expiry: this.#expiryOf(changes, target.expiry),
-		};
+		const amount = changedAmount(batchAmount(target, this.unit), changes);
 
-		return ok(
-			this.#withBatches(
-				this.props.batches.map((batch) => (batch === target ? changed : batch)),
-				at,
+		if (!amount.ok) {
+			return amount;
+		}
+
+		return this.#countedTogether(
+			this.#countedBatches().map((batch) =>
+				batch.id === batchId
+					? {
+							...batch,
+							quantity: amount.value.quantity,
+							unit: amount.value.unit,
+							...packOf(amount.value),
+							expiry: this.#expiryOf({ expiresOn, expiryKind }, target.expiry),
+						}
+					: batch,
 			),
+			at,
 		);
 	}
 
@@ -233,6 +411,48 @@ export class Ingredient extends Entity<IngredientProperties> {
 				at,
 			),
 		);
+	}
+
+	#countedBatches(): CountedBatch[] {
+		return this.props.batches.map((batch) => ({ ...batch, unit: this.unit }));
+	}
+
+	/**
+	 * A weight or a volume wins over a count as soon as every batch has one. An empty shelf follows what arrives.
+	 */
+	#countedTogether(counted: CountedBatch[], at: Date): Result<Ingredient, IncompatibleUnitError> {
+		const newUnit = (['g', 'mL', 'piece'] as const).find((unit) =>
+			counted.every((batch) => expressed(batch.quantity, batch.unit, unit, batch) !== null),
+		);
+
+		if (!newUnit) {
+			return err({ type: 'incompatible_unit' });
+		}
+
+		const batches = counted.map(({ unit, ...batch }) => ({
+			...batch,
+			quantity: expressed(batch.quantity, unit, newUnit, batch) ?? batch.quantity,
+		}));
+
+		if (newUnit === this.unit) {
+			return ok(this.#withBatches(batches, at));
+		}
+
+		const { lowStockThreshold, lastBatchQuantity, lastPack } = this.props;
+		const threshold = expressed(lowStockThreshold, this.unit, newUnit, this.#sizedPack(batches));
+		const last = lastBatchQuantity === null ? null : expressed(lastBatchQuantity, this.unit, newUnit, lastPack);
+
+		return ok(
+			this.#withBatches(batches, at, {
+				unit: newUnit,
+				lowStockThreshold: roundQuantity(threshold ?? 0),
+				lastBatchQuantity: last === null ? null : roundQuantity(last),
+			}),
+		);
+	}
+
+	#sizedPack(batches: Pack[]): Pack {
+		return batches.findLast(({ size }) => size !== null) ?? this.props.lastPack;
 	}
 
 	#consumed(amount: number, at: Date) {
@@ -262,7 +482,10 @@ export class Ingredient extends Entity<IngredientProperties> {
 		);
 
 		if (!latest) {
-			return this.#withBatches([{ id: createId(), quantity: amount, expiry: null, createdAt: at }], at);
+			return this.#withBatches(
+				[{ id: createId(), quantity: amount, ...this.props.lastPack, expiry: null, createdAt: at }],
+				at,
+			);
 		}
 
 		return this.#withBatches(
@@ -271,7 +494,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 		);
 	}
 
-	#expiryOf(changes: BatchChanges, current: Expiry | null): Expiry | null {
+	#expiryOf(changes: ExpiryInput, current: Expiry | null): Expiry | null {
 		if (changes.expiresOn === null) {
 			return null;
 		}

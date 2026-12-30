@@ -3,14 +3,14 @@ import { CategoryMark } from '~/components/category_mark';
 import { ExpiryStamp } from '~/components/expiry_stamp';
 import { IngredientDialog } from '~/components/ingredient_dialog';
 import { RichText } from '~/components/rich_text';
+import { type Amount } from '~/lib/amount_choice';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 
 export interface Addition {
 	ingredientId: string;
-	quantity: number;
-	unit: string;
+	amount: Amount;
 	expiresOn: string | null;
 }
 
@@ -30,7 +30,7 @@ function AddedRow({ addition, ingredient, catalog }: { addition: Addition; ingre
 			>
 				<CategoryMark category={ingredient.category} className="size-6" />
 				<span className="min-w-0 flex-1 truncate text-base font-semibold">{ingredient.name}</span>
-				<span className="text-muted-foreground tabular-nums">{format.toBuy(addition.quantity, addition.unit)}</span>
+				<span className="text-muted-foreground tabular-nums">{format.toBuy(addition.amount)}</span>
 				{batch && <ExpiryStamp {...batch} />}
 			</button>
 			<IngredientDialog ingredient={ingredient} catalog={catalog} open={isDialogOpen} onOpenChange={setDialogOpen} />

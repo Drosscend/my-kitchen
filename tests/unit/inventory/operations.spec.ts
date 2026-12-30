@@ -95,7 +95,14 @@ test.group('Inventory operations', (group) => {
 		const store = await app.container.make(StorePurchases);
 		const updateWarnings = await app.container.make(UpdateExpiryWarnings);
 
-		const flour = { householdId, name: 'Farine', quantity: 1, unit: 'kg', category: 'starches', state: 'dry' } as const;
+		const flour = {
+			householdId,
+			name: 'Farine',
+			quantity: 1000,
+			unit: 'g',
+			category: 'starches',
+			state: 'dry',
+		} as const;
 
 		const refusals = [
 			await addIngredient.execute(eve, flour),
@@ -113,6 +120,8 @@ test.group('Inventory operations', (group) => {
 			await restoreItem.execute(eve, {
 				...flour,
 				ingredientId: null,
+				container: null,
+				size: null,
 				isInBasket: false,
 				createdAt: new Date().toISOString(),
 			}),
@@ -165,7 +174,7 @@ test.group('Inventory operations', (group) => {
 		const addIngredient = await app.container.make(AddIngredient);
 		const update = await app.container.make(UpdateIngredient);
 		const addItems = await app.container.make(AddShoppingItems);
-		const flour = { householdId, name: 'Farine', quantity: 1, unit: 'kg', category: 'starches' } as const;
+		const flour = { householdId, name: 'Farine', quantity: 1000, unit: 'g', category: 'starches' } as const;
 
 		const invalid = [
 			() => addIngredient.execute(ada, { ...flour, quantity: 0 }),
@@ -204,7 +213,7 @@ test.group('Inventory operations', (group) => {
 	test('adds a whole list, a product given twice in one line of the pantry', async ({ assert }) => {
 		const { ada, householdId, id } = await sharedKitchen();
 		const addIngredients = await app.container.make(AddIngredients);
-		const flour = { name: 'Farine', quantity: 1, unit: 'kg', category: 'starches' } as const;
+		const flour = { name: 'Farine', quantity: 1000, unit: 'g', category: 'starches' } as const;
 		const yogurts = { name: 'yaourt', quantity: 2, unit: 'piece', category: 'dairy', expiresOn: null } as const;
 
 		const added = await addIngredients.execute(ada, {
@@ -215,7 +224,7 @@ test.group('Inventory operations', (group) => {
 		assert.deepEqual(
 			valueOf(added).map(({ name, quantity }) => ({ name, quantity })),
 			[
-				{ name: 'Farine', quantity: 1.5 },
+				{ name: 'Farine', quantity: 1500 },
 				{ name: 'Yaourts', quantity: 10 },
 			],
 		);
@@ -225,7 +234,7 @@ test.group('Inventory operations', (group) => {
 	test('adds nothing of a list with a refused product, and names them all', async ({ assert }) => {
 		const { ada, householdId } = await sharedKitchen();
 		const addIngredients = await app.container.make(AddIngredients);
-		const flour = { name: 'Farine', quantity: 1, unit: 'kg', category: 'starches' } as const;
+		const flour = { name: 'Farine', quantity: 1000, unit: 'g', category: 'starches' } as const;
 		const leeks = { name: 'Poireaux', quantity: 3, unit: 'piece', category: 'vegetables' } as const;
 		const before = await storedKitchens();
 
@@ -253,14 +262,14 @@ test.group('Inventory operations', (group) => {
 	test('sets the threshold given with a product already there', async ({ assert }) => {
 		const { ada, householdId } = await sharedKitchen();
 		const addIngredient = await app.container.make(AddIngredient);
-		const flour = { householdId, name: 'Farine', quantity: 1, unit: 'kg', category: 'starches' } as const;
-		await addIngredient.execute(ada, { ...flour, lowStockThreshold: 0.5 });
+		const flour = { householdId, name: 'Farine', quantity: 1000, unit: 'g', category: 'starches' } as const;
+		await addIngredient.execute(ada, { ...flour, lowStockThreshold: 500 });
 
 		const kept = await addIngredient.execute(ada, flour);
 		const set = await addIngredient.execute(ada, { ...flour, quantity: 100, unit: 'g', lowStockThreshold: 800 });
 
-		assert.equal(valueOf(kept).lowStockThreshold, 0.5);
-		assert.equal(valueOf(set).lowStockThreshold, 0.8);
+		assert.equal(valueOf(kept).lowStockThreshold, 500);
+		assert.equal(valueOf(set).lowStockThreshold, 800);
 	});
 
 	test('refuses two delays for one category', async ({ assert }) => {
@@ -307,7 +316,7 @@ test.group('Inventory operations', (group) => {
 	test('stores the same purchases once when two members put them away together', async ({ assert }) => {
 		const { ada, bob, householdId, itemId } = await sharedKitchen();
 		const store = await app.container.make(StorePurchases);
-		const purchases = [{ id: itemId, quantity: 2, unit: 'L', expiresOn: null } as const];
+		const purchases = [{ id: itemId, quantity: 2000, unit: 'mL', expiresOn: null } as const];
 
 		const second = await overlap(
 			() => store.execute(ada, { householdId, purchases }),
@@ -323,7 +332,7 @@ test.group('Inventory operations', (group) => {
 			.where('ingredients.name', '=', 'Lait')
 			.execute();
 
-		assert.deepEqual(milk, [{ quantity: 2 }]);
+		assert.deepEqual(milk, [{ quantity: 2000 }]);
 
 		await assert.rejects(
 			() => store.execute(ada, { householdId, purchases: [...purchases, ...purchases] }),
@@ -340,8 +349,8 @@ test.group('Inventory operations', (group) => {
 			items: [
 				{ name: 'Farine', amount: { quantity: 500, unit: 'g' } },
 				{ name: 'Beurre' },
-				{ name: 'farines', amount: { quantity: 0.2, unit: 'kg' } },
-				{ name: 'lait', amount: { quantity: 9, unit: 'L' } },
+				{ name: 'farines', amount: { quantity: 200, unit: 'g' } },
+				{ name: 'lait', amount: { quantity: 9000, unit: 'mL' } },
 			],
 		});
 
@@ -356,7 +365,7 @@ test.group('Inventory operations', (group) => {
 		);
 		assert.deepEqual(
 			alreadyListed.map(({ name, quantity }) => [name, quantity]),
-			[['Lait', 1]],
+			[['Lait', 1000]],
 		);
 	});
 
@@ -394,6 +403,8 @@ test.group('Inventory operations', (group) => {
 					name: removed.name,
 					quantity: removed.quantity,
 					unit: removed.unit,
+					container: removed.container,
+					size: removed.size,
 					category: removed.category,
 					state: removed.state,
 					isInBasket: false,
@@ -404,7 +415,7 @@ test.group('Inventory operations', (group) => {
 		assert.isFalse(valueOf(restored).isRestored);
 	});
 
-	test('lists a product used up from its own sheet, and recounts it in its new unit', async ({ assert }) => {
+	test('lists a product used up from its own sheet', async ({ assert }) => {
 		const { ada, householdId, id } = await sharedKitchen();
 		const update = await app.container.make(UpdateIngredient);
 		const removeBatch = await app.container.make(RemoveIngredientBatch);
@@ -421,13 +432,70 @@ test.group('Inventory operations', (group) => {
 		await removeBatch.execute(ada, { householdId, id, batchId: valueOf(restocked).batches[0].id });
 		const removed = await listed();
 
-		await addBatch.execute(ada, { householdId, id, quantity: 4, expiresOn: null });
-		await update.execute(ada, { householdId, id, unit: 'packet', quantity: 1 });
-		const recounted = await listed();
-
 		assert.deepEqual(emptied, [{ quantity: 4, unit: 'piece' }]);
 		assert.deepEqual(removed, emptied);
-		assert.deepEqual(recounted, [{ quantity: 1, unit: 'packet' }]);
+	});
+
+	test('keeps two sizes of a product in one ingredient, and says what each batch holds', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const addBatch = await app.container.make(AddIngredientBatch);
+		const updateBatch = await app.container.make(UpdateIngredientBatch);
+		const inventory = await app.container.make(InventoryQuery);
+		const sauce = { householdId, name: 'Sauce tomate', unit: 'g', category: 'condiments', container: 'jar' } as const;
+
+		const added = await addIngredient.execute(ada, { ...sauce, quantity: 840, size: 420, expiresOn: inDays(30) });
+		await addIngredient.execute(ada, { ...sauce, quantity: 1000, size: 1000 });
+		const { id, batches } = valueOf(added);
+		const uncounted = await addBatch.execute(ada, { householdId, id, quantity: 500, unit: 'g', container: 'jar' });
+		const pantry = await inventory.execute(ada, { householdId, search: 'sauce' });
+
+		const opened = await updateBatch.execute(ada, {
+			householdId,
+			id,
+			batchId: batches[0].id,
+			quantity: 3,
+			unit: 'piece',
+			container: 'jar',
+		});
+
+		assert.deepEqual(uncounted, { ok: false, error: { type: 'invalid_pack' } });
+		assert.lengthOf(pantry ?? [], 1);
+		assert.containsSubset(pantry?.[0], { quantity: 1840, unit: 'g', container: null });
+		assert.deepEqual(
+			pantry?.[0].batches.map(({ quantity, container, size }) => [quantity, container, size]),
+			[
+				[840, 'jar', 420],
+				[1000, 'jar', 1000],
+			],
+		);
+		assert.containsSubset(valueOf(opened).ingredient, { quantity: 4, unit: 'piece' });
+	});
+
+	test('stores beside its ingredient a purchase that cannot be counted with it', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const addItems = await app.container.make(AddShoppingItems);
+		const store = await app.container.make(StorePurchases);
+		const inventory = await app.container.make(InventoryQuery);
+		await addIngredient.execute(ada, {
+			householdId,
+			name: 'Oignons',
+			quantity: 500,
+			unit: 'g',
+			category: 'vegetables',
+			expiresOn: null,
+		});
+		const listed = await addItems.execute(ada, { householdId, items: [{ name: 'Oignons' }] });
+		const [{ id }] = valueOf(listed).added;
+
+		await store.execute(ada, { householdId, purchases: [{ id, quantity: 3, unit: 'piece', expiresOn: null }] });
+
+		const onions = await inventory.execute(ada, { householdId, search: 'oignons' });
+		assert.sameDeepMembers(onions?.map(({ quantity, unit }) => [quantity, unit]) ?? [], [
+			[500, 'g'],
+			[3, 'piece'],
+		]);
 	});
 
 	test('searches a name as it is written, and leaves what is frozen out of what expires', async ({ assert }) => {
@@ -505,7 +573,7 @@ test.group('Inventory operations', (group) => {
 		const addIngredient = await app.container.make(AddIngredient);
 
 		const add = (user: User) =>
-			addIngredient.execute(user, { householdId, name: 'Farine', quantity: 1, unit: 'kg', category: 'starches' });
+			addIngredient.execute(user, { householdId, name: 'Farine', quantity: 1000, unit: 'g', category: 'starches' });
 
 		await overlap(
 			() => add(ada),
@@ -519,6 +587,6 @@ test.group('Inventory operations', (group) => {
 			.where('ingredients.name', '=', 'Farine')
 			.execute();
 
-		assert.deepEqual(flour, [{ name: 'Farine', quantity: 2 }]);
+		assert.deepEqual(flour, [{ name: 'Farine', quantity: 2000 }]);
 	});
 });

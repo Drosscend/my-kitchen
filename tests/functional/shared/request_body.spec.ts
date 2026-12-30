@@ -12,8 +12,8 @@ const UNSTORABLE_NAME = 'Fa\0rine\uD83D';
 
 const FLOUR = {
 	name: UNSTORABLE_NAME,
-	quantity: 1,
-	unit: 'kg',
+	quantity: 1000,
+	unit: 'g',
 	category: 'starches',
 	state: 'dry',
 	lowStockThreshold: 0,

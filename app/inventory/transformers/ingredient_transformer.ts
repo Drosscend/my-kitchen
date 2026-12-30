@@ -9,11 +9,13 @@ export default class IngredientTransformer extends BaseTransformer<IngredientVie
 				'name',
 				'quantity',
 				'unit',
+				'container',
+				'step',
 				'category',
 				'state',
 				'lowStockThreshold',
 				'isLowStock',
-				'lastBatchQuantity',
+				'lastAmount',
 				'isPerishable',
 				'expiryStatus',
 				'isUrgent',
@@ -24,7 +26,17 @@ export default class IngredientTransformer extends BaseTransformer<IngredientVie
 				'updatedAt',
 			]),
 			batches: this.resource.batches.map((batch) =>
-				this.pick(batch, ['id', 'quantity', 'expiresOn', 'expiryKind', 'expiryStatus', 'daysLeft']),
+				this.pick(batch, [
+					'id',
+					'quantity',
+					'unit',
+					'container',
+					'size',
+					'expiresOn',
+					'expiryKind',
+					'expiryStatus',
+					'daysLeft',
+				]),
 			),
 		};
 	}

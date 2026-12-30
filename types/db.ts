@@ -84,12 +84,15 @@ export interface Households {
 }
 
 export interface IngredientBatches {
+  container: string | null;
   created_at: Generated<Timestamp>;
   expires_on: string | null;
   expiry_kind: string | null;
   id: string;
   ingredient_id: string;
   quantity: number;
+  size: number | null;
+  size_unit: string | null;
 }
 
 export interface Ingredients {
@@ -97,7 +100,10 @@ export interface Ingredients {
   created_at: Generated<Timestamp>;
   household_id: string;
   id: string;
+  last_batch_container: string | null;
   last_batch_quantity: number | null;
+  last_batch_size: number | null;
+  last_batch_size_unit: string | null;
   low_stock_threshold: Generated<number>;
   name: string;
   state: string;
@@ -219,6 +225,7 @@ export interface RecipeSteps {
 
 export interface ShoppingItems {
   category: string;
+  container: string | null;
   created_at: Generated<Timestamp>;
   household_id: string;
   id: string;
@@ -226,6 +233,7 @@ export interface ShoppingItems {
   ingredient_id: string | null;
   name: string;
   quantity: number;
+  size: number | null;
   state: string;
   unit: string;
 }

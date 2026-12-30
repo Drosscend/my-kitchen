@@ -1,40 +1,27 @@
 import { Entity } from '#core/domain/entity';
-import { roundQuantity } from '#core/quantity';
-import { err, ok, type Result } from '#core/result';
+import { ok, type Result } from '#core/result';
 import { capitalize } from '#core/text';
-import {
-	convertQuantity,
-	defaultState,
-	type IngredientCategory,
-	type IngredientState,
-	type IngredientUnit,
-} from '#inventory/domain/catalog';
+import { changedAmount, type Amount, type InvalidPackError } from '#inventory/domain/amount';
+import { defaultState, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
 import { findCommonProduct } from '#inventory/domain/common_products';
+import { batchAmount } from '#inventory/domain/ingredient';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 
-interface ShoppingItemProperties {
+interface ShoppingItemProperties extends Amount {
 	id: ShoppingItemIdentifier;
 	householdId: HouseholdIdentifier;
 	/**
-	 * Null for something the pantry does not know. A linked item takes its name, unit, category and state from its
-	 * ingredient.
+	 * Null for something the pantry does not know. A linked item takes its name, category and state from its ingredient.
 	 */
 	ingredientId: string | null;
 	name: string;
-	quantity: number;
-	unit: IngredientUnit;
 	category: IngredientCategory;
 	state: IngredientState;
 	isInBasket: boolean;
 	createdAt: Date;
-}
-
-export interface Amount {
-	quantity: number;
-	unit: IngredientUnit;
 }
 
 export interface NewShoppingItem {
@@ -46,42 +33,26 @@ export interface NewShoppingItem {
 
 export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'householdId'>;
 
-type ShoppingItemChanges = Partial<
-	Pick<ShoppingItemProperties, 'quantity' | 'unit' | 'category' | 'state' | 'isInBasket'>
->;
+type ShoppingItemChanges = Partial<Pick<ShoppingItemProperties, keyof Amount | 'category' | 'state' | 'isInBasket'>>;
 
 export interface ShoppingItemNotFoundError {
 	type: 'shopping_item_not_found';
 }
 
-interface InvalidPurchaseQuantityError {
-	type: 'invalid_purchase_quantity';
-}
-
-interface IncompatibleUnitError {
-	type: 'incompatible_unit';
-}
-
-export type InvalidShoppingItemError = InvalidPurchaseQuantityError | IncompatibleUnitError;
-
 type Product = Pick<
 	PantryProduct,
-	'id' | 'name' | 'unit' | 'category' | 'state' | 'lowStockThreshold' | 'lastBatchQuantity'
+	'id' | 'name' | 'unit' | 'category' | 'state' | 'lowStockThreshold' | 'lastBatchQuantity' | 'lastPack'
 >;
 
 /**
- * Amounts that do not measure the same thing cannot add up: the first one stays.
+ * What was bought last, or enough whole packs to pass the threshold.
  */
-export function addAmounts(first?: Amount, second?: Amount): Amount | undefined {
-	const converted = first && second ? convertQuantity(second.quantity, second.unit, first.unit) : null;
+function usualAmount({ unit, lastBatchQuantity, lowStockThreshold, lastPack }: Product): Amount {
+	const size = unit === 'piece' ? null : lastPack.size;
+	const smallest = size ?? (unit === 'piece' ? 1 : 500);
+	const watched = size === null ? lowStockThreshold : Math.ceil(lowStockThreshold / size) * size;
 
-	return first && converted ? { ...first, quantity: roundQuantity(first.quantity + converted) } : (first ?? second);
-}
-
-function usualQuantity(product: Product) {
-	return (
-		product.lastBatchQuantity || product.lowStockThreshold || (product.unit === 'g' || product.unit === 'mL' ? 500 : 1)
-	);
+	return batchAmount({ ...lastPack, quantity: lastBatchQuantity || watched || smallest }, unit);
 }
 
 export class ShoppingItem extends Entity<ShoppingItemProperties> {
@@ -109,6 +80,20 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		return this.props.unit;
 	}
 
+	get container() {
+		return this.props.container;
+	}
+
+	get size() {
+		return this.props.size;
+	}
+
+	get amount(): Amount {
+		const { quantity, unit, container, size } = this.props;
+
+		return { quantity, unit, container, size };
+	}
+
 	get category() {
 		return this.props.category;
 	}
@@ -130,7 +115,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * An amount the unit of the pantry cannot express, three onions counted in grams, gives way to the usual quantity.
+	 * An amount the pantry counts otherwise, three onions kept in grams, gives way to the usual one.
 	 */
 	static forProduct(householdId: HouseholdIdentifier, product: Product, amount?: Amount) {
 		return new ShoppingItem({
@@ -138,8 +123,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			householdId,
 			ingredientId: product.id,
 			name: product.name,
-			quantity: (amount && convertQuantity(amount.quantity, amount.unit, product.unit)) || usualQuantity(product),
-			unit: product.unit,
+			...(amount?.unit === product.unit ? amount : usualAmount(product)),
 			category: product.category,
 			state: product.state,
 			isInBasket: false,
@@ -153,6 +137,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	static unlinked(householdId: HouseholdIdentifier, input: NewShoppingItem, locale: Locale) {
 		const name = input.name.trim();
 		const common = findCommonProduct(name, locale);
+		const amount = input.amount ?? common;
 		const category = input.category ?? common?.category ?? 'other';
 
 		return new ShoppingItem({
@@ -160,8 +145,10 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			householdId,
 			ingredientId: null,
 			name: capitalize(name),
-			quantity: input.amount?.quantity ?? common?.quantity ?? 1,
-			unit: input.amount?.unit ?? common?.unit ?? 'piece',
+			quantity: amount?.quantity ?? 1,
+			unit: amount?.unit ?? 'piece',
+			container: amount?.container ?? null,
+			size: amount?.size ?? null,
 			category,
 			state: input.state ?? (common?.category === category ? common.state : defaultState(category)),
 			isInBasket: false,
@@ -170,8 +157,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * An item whose ingredient is gone keeps its own copy, and one whose ingredient changed its unit is counted in the
-	 * new one.
+	 * An item whose ingredient is gone keeps its own copy.
 	 */
 	static restored(householdId: HouseholdIdentifier, removed: RemovedShoppingItem, product?: Product) {
 		return new ShoppingItem({
@@ -182,8 +168,6 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 				? {
 						ingredientId: product.id,
 						name: product.name,
-						quantity: convertQuantity(removed.quantity, removed.unit, product.unit) || removed.quantity,
-						unit: product.unit,
 						category: product.category,
 						state: product.state,
 					}
@@ -196,33 +180,27 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * The pantry decides the unit, category and state of a linked item. There is always something to buy, never zero.
+	 * The pantry decides the category and state of a linked item.
 	 */
 	with({
 		quantity,
 		unit,
+		container,
+		size,
 		isInBasket,
 		...details
-	}: ShoppingItemChanges): Result<ShoppingItem, InvalidShoppingItemError> {
-		const isLinked = this.props.ingredientId !== null;
-		const { category, state } = isLinked ? {} : details;
+	}: ShoppingItemChanges): Result<ShoppingItem, InvalidPackError> {
+		const { category, state } = this.props.ingredientId === null ? details : {};
+		const amount = changedAmount(this.amount, { quantity, unit, container, size });
 
-		const converted =
-			isLinked && unit && quantity !== undefined ? convertQuantity(quantity, unit, this.props.unit) : quantity;
-
-		if (converted === null) {
-			return err({ type: 'incompatible_unit' });
-		}
-
-		if (converted === 0) {
-			return err({ type: 'invalid_purchase_quantity' });
+		if (!amount.ok) {
+			return amount;
 		}
 
 		return ok(
 			new ShoppingItem({
 				...this.props,
-				quantity: converted ?? this.props.quantity,
-				unit: isLinked ? this.props.unit : (unit ?? this.props.unit),
+				...amount.value,
 				category: category ?? this.props.category,
 				state: state ?? (category && category !== this.props.category ? defaultState(category) : this.props.state),
 				isInBasket: isInBasket ?? this.props.isInBasket,

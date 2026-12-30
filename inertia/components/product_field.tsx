@@ -81,9 +81,7 @@ export function ProductField({ name, suggestions, error, inputRef, onNameChange,
 													<span className="sr-only">{t('catalog.states.frozen')}</span>
 												</>
 											)}
-											{product.ingredient.quantity > 0
-												? format.withUnit(product.ingredient.quantity, product.ingredient.unit)
-												: t('inventory.out_of_stock')}
+											{product.ingredient.quantity > 0 ? format.stock(product.ingredient) : t('inventory.out_of_stock')}
 										</span>
 									)}
 								</AutocompleteItem>

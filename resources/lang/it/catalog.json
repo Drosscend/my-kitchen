@@ -19,12 +19,19 @@
 		"g": "g",
 		"kg": "kg",
 		"mL": "ml",
+		"cL": "cl",
 		"L": "L",
-		"unit": "{count, plural, one {unità} other {unità}}",
-		"piece": "{count, plural, one {pezzo} other {pezzi}}",
-		"packet": "{count, plural, one {pacchetto} other {pacchetti}}",
-		"box": "{count, plural, one {scatola} other {scatole}}"
+		"piece": "{count, plural, one {pezzo} other {pezzi}}"
 	},
+	"containers": {
+		"jar": "{count, plural, one {vasetto} other {vasetti}}",
+		"packet": "{count, plural, one {pacchetto} other {pacchetti}}",
+		"box": "{count, plural, one {scatola} other {scatole}}",
+		"bottle": "{count, plural, one {bottiglia} other {bottiglie}}",
+		"carton": "{count, plural, one {cartone} other {cartoni}}"
+	},
+	"containers_of_size": "{containers} da {size}",
+	"loose": "sfuso",
 	"states": {
 		"fresh": "Fresco",
 		"frozen": "Congelato",

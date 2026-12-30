@@ -1,5 +1,6 @@
 import { findByName } from '#core/text';
 import type { IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog';
+import type { Pack } from '#inventory/domain/ingredient';
 
 export interface PantryProduct {
 	id: string;
@@ -10,6 +11,7 @@ export interface PantryProduct {
 	quantity: number;
 	lowStockThreshold: number;
 	lastBatchQuantity: number | null;
+	lastPack: Pack;
 }
 
 /**

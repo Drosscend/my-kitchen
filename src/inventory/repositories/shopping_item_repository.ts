@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { parseCatalogValues } from '#inventory/domain/catalog';
+import { parseCatalogValues, parseContainer } from '#inventory/domain/catalog';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -10,7 +10,7 @@ export class ShoppingItemRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * A linked item reads the current values of its ingredient, and its own copy once the ingredient is gone.
+	 * A linked item reads the current name, category and state of its ingredient, and its own copy once the ingredient is gone.
 	 */
 	async listForHousehold(householdId: HouseholdIdentifier) {
 		const records = await this.transactions
@@ -25,7 +25,9 @@ export class ShoppingItemRepository {
 				'shopping_items.in_basket',
 				'shopping_items.created_at',
 				fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
-				fn.coalesce('ingredients.unit', 'shopping_items.unit').as('unit'),
+				'shopping_items.unit',
+				'shopping_items.container',
+				'shopping_items.size',
 				fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
 				fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
 			])
@@ -41,6 +43,8 @@ export class ShoppingItemRepository {
 				ingredientId: record.ingredient_id,
 				name: record.name,
 				quantity: record.quantity,
+				container: parseContainer(record.container),
+				size: record.size,
 				...parseCatalogValues(record),
 				isInBasket: record.in_basket,
 				createdAt: record.created_at,
@@ -60,7 +64,9 @@ export class ShoppingItemRepository {
 				'shopping_items.in_basket',
 				'shopping_items.created_at',
 				fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
-				fn.coalesce('ingredients.unit', 'shopping_items.unit').as('unit'),
+				'shopping_items.unit',
+				'shopping_items.container',
+				'shopping_items.size',
 				fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
 				fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
 			])
@@ -75,6 +81,8 @@ export class ShoppingItemRepository {
 					ingredientId: record.ingredient_id,
 					name: record.name,
 					quantity: record.quantity,
+					container: parseContainer(record.container),
+					size: record.size,
 					...parseCatalogValues(record),
 					isInBasket: record.in_basket,
 					createdAt: record.created_at,
@@ -96,6 +104,8 @@ export class ShoppingItemRepository {
 				name: item.name,
 				quantity: item.quantity,
 				unit: item.unit,
+				container: item.container,
+				size: item.size,
 				category: item.category,
 				state: item.state,
 				in_basket: item.isInBasket,
@@ -126,6 +136,8 @@ export class ShoppingItemRepository {
 			.set({
 				quantity: item.quantity,
 				unit: item.unit,
+				container: item.container,
+				size: item.size,
 				category: item.category,
 				state: item.state,
 				in_basket: item.isInBasket,

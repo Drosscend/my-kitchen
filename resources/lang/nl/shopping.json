@@ -5,7 +5,6 @@
 		"store": "Boodschappen opruimen"
 	},
 	"in_basket": "In het mandje",
-	"quantity_in": "Hoeveelheid, in {unit}",
 	"stock_left": "Je hebt nog {amount}.",
 	"listed": "Op de lijst",
 	"stocked": "In huis",

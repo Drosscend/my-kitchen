@@ -1,11 +1,12 @@
 import { Form } from '@adonisjs/inertia/react';
 import { type Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/react';
-import { CheckIcon, MinusIcon, PlusIcon } from 'lucide-react';
-import { type KeyboardEvent, type MouseEvent, type RefObject, useRef, useState } from 'react';
+import { CheckIcon, PlusIcon } from 'lucide-react';
+import { type RefObject, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { daysUntil } from '#core/dates';
 import { AddedList, type Addition } from '~/components/added_list';
+import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
 import { ExpiryChoice } from '~/components/expiry_choice';
 import { ExpiryStamp } from '~/components/expiry_stamp';
@@ -15,11 +16,12 @@ import { ProductField } from '~/components/product_field';
 import { ProductSummary } from '~/components/product_summary';
 import { Button } from '~/components/ui/button';
 import { Field, FieldTitle } from '~/components/ui/field';
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '~/components/ui/input-group';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
+import { amountOfChoice, choiceOf, type AmountChoice } from '~/lib/amount_choice';
 import { defaultState, type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { inState, recognizeProduct, suggestProducts, type Product } from '~/lib/product';
+import { useQuantityFormat } from '~/lib/quantities';
 import { usesTouch } from '~/lib/touch';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
@@ -31,7 +33,7 @@ interface Draft {
 	 * Null while the name is being typed.
 	 */
 	product: Product | null;
-	quantity: string;
+	choice: AmountChoice | null;
 	/**
 	 * Undefined until chosen, null for no date.
 	 */
@@ -43,27 +45,17 @@ interface Draft {
 const EMPTY_DRAFT: Draft = {
 	name: '',
 	product: null,
-	quantity: '',
+	choice: null,
 	expiresOn: undefined,
 	isEditing: false,
 	missing: null,
 };
 
-/**
- * On a touch screen, the keyboard key only puts the keyboard away: the rest of the form is picked by touch.
- */
-function closeKeyboardOnEnter(event: KeyboardEvent<HTMLInputElement>) {
-	if (event.key === 'Enter' && usesTouch()) {
-		event.preventDefault();
-		event.currentTarget.blur();
-	}
-}
-
 function draftOf(product: Product): Draft {
 	return {
 		name: product.name,
 		product,
-		quantity: product.quantity === null ? '' : String(product.quantity),
+		choice: choiceOf(product.amount),
 		expiresOn: product.state === 'fresh' ? undefined : null,
 		isEditing: product.category === '',
 		missing: null,
@@ -81,15 +73,14 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 	const household = useHousehold();
 	const { today } = usePage().props;
 	const options = useCatalogOptions(catalog);
+	const format = useQuantityFormat();
 	const t = useTranslate();
 	const [draft, setDraft] = useState(EMPTY_DRAFT);
 	const [additions, setAdditions] = useState<Addition[]>([]);
 	const [addedName, setAddedName] = useState<string | null>(null);
-	const quantityInput = useRef<HTMLInputElement>(null);
-	const { name, product, quantity, expiresOn, isEditing, missing } = draft;
+	const { name, product, choice, expiresOn, isEditing, missing } = draft;
 	const state = product?.state ?? 'fresh';
 	const ingredient = product?.ingredient;
-	const quantityStep = product?.quantity ?? 1;
 	const isSummaryShown = product !== null && product.category !== '' && (Boolean(ingredient) || !isEditing);
 	const isEditingProduct = product !== null && isEditing;
 	const isJustAdded = Boolean(addedName) && !name;
@@ -125,8 +116,6 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 		// The keyboard goes down with the pick rather than at the next press, when the sheet would drop under the finger.
 		if (usesTouch()) {
 			nameInput.current?.blur();
-		} else if (next.category !== '') {
-			quantityInput.current?.select();
 		}
 	}
 
@@ -149,17 +138,6 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 				changeProduct(next, { isEditing: !product.ingredient });
 			}
 		}
-	}
-
-	function keepQuantityFocus(event: MouseEvent) {
-		// A typed quantity nudged with a button keeps its keyboard, hence the sheet, in place.
-		if (document.activeElement === quantityInput.current) {
-			event.preventDefault();
-		}
-	}
-
-	function changeQuantity(by: number) {
-		change({ quantity: String(Math.round((Number(quantity) + by) * 1000) / 1000) });
 	}
 
 	function isComplete() {
@@ -187,7 +165,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 	}
 
 	function remember(page: Page) {
-		if (page.flash.error || !product) {
+		if (page.flash.error || !product || !choice) {
 			return;
 		}
 
@@ -195,8 +173,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 			setAdditions([
 				{
 					ingredientId: page.flash.stored.id,
-					quantity: Number(quantity),
-					unit: product.unit,
+					amount: amountOfChoice(choice),
 					expiresOn: expiresOn ?? null,
 				},
 				...additions,
@@ -217,8 +194,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 				options={VISIT_OPTIONS}
 				transform={() => ({
 					name: product?.name,
-					quantity,
-					unit: product?.unit,
+					...(choice && amountOfChoice(choice)),
 					category: product?.category,
 					state,
 					expiresOn,
@@ -296,56 +272,16 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							)}
 						</div>
 
-						<FormField label={t('common.quantity')} error={errors.quantity}>
-							<InputGroup>
-								<InputGroupInput
-									ref={quantityInput}
-									type="number"
-									inputMode="decimal"
-									enterKeyHint="done"
-									min={0}
-									step="any"
-									required={product !== null}
-									value={quantity}
-									onFocus={(event) => event.target.select()}
-									onKeyDown={closeKeyboardOnEnter}
-									onChange={(event) => change({ quantity: event.target.value })}
-									className="tabular-nums"
-								/>
-								<InputGroupAddon align="inline-end" className="gap-1">
-									{ingredient ? (
-										<span className="px-2">{t(`catalog.units.${ingredient.unit}`, { count: 2 })}</span>
-									) : (
-										<CatalogSelect
-											ariaLabel={t('common.unit')}
-											options={options.units}
-											value={product?.unit ?? 'piece'}
-											onValueChange={(unit) => product && change({ product: { ...product, unit, quantity: null } })}
-											triggerClassName="border-0 px-2 shadow-none"
-										/>
-									)}
-									<InputGroupButton
-										size="icon-sm"
-										aria-label={t('inventory.decrease')}
-										disabled={Number(quantity) <= quantityStep}
-										onMouseDown={keepQuantityFocus}
-										onClick={() => changeQuantity(-quantityStep)}
-										className="rounded-full bg-muted"
-									>
-										<MinusIcon />
-									</InputGroupButton>
-									<InputGroupButton
-										size="icon-sm"
-										aria-label={t('inventory.increase')}
-										onMouseDown={keepQuantityFocus}
-										onClick={() => changeQuantity(quantityStep)}
-										className="rounded-full bg-muted"
-									>
-										<PlusIcon />
-									</InputGroupButton>
-								</InputGroupAddon>
-							</InputGroup>
-						</FormField>
+						{product && choice && (
+							<AmountField
+								key={`${product.name}:${state}`}
+								choice={choice}
+								catalog={catalog}
+								measure={ingredient && ingredient.quantity > 0 && ingredient.unit !== 'piece' ? ingredient.unit : null}
+								error={errors.quantity}
+								onChange={(next) => change({ choice: next })}
+							/>
+						)}
 
 						<Field data-invalid={missing === 'date' || Boolean(errors.expiresOn)}>
 							<div className="flex h-6 items-center justify-between">
@@ -379,7 +315,9 @@ export function IngredientForm({ ingredients, catalog, commonProducts, nameInput
 							) : (
 								<>
 									<PlusIcon data-icon="inline-start" />
-									{t('common.add')}
+									{choice
+										? t('inventory.add_amount', { amount: format.amount(amountOfChoice(choice)) })
+										: t('common.add')}
 								</>
 							)}
 						</Button>

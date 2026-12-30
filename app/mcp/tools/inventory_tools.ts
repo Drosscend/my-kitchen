@@ -8,11 +8,13 @@ import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
 import { UpdateIngredient } from '#inventory/actions/update_ingredient';
 import { UpdateIngredientBatch } from '#inventory/actions/update_ingredient_batch';
 import {
+	CONTAINER_VALUES,
 	EXPIRY_KIND_VALUES,
 	INGREDIENT_CATEGORY_VALUES,
 	INGREDIENT_STATE_VALUES,
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
+import { batchAmount } from '#inventory/domain/ingredient';
 import { InventoryQuery } from '#inventory/queries/inventory_query';
 import type { Ingredient } from '#inventory/domain/ingredient';
 import type { StockChange } from '#inventory/services/stock_writer';
@@ -27,6 +29,17 @@ export const expiryKindHint = {
 
 export const expiresOnHint = { format: 'date', description: 'Expiry date as YYYY-MM-DD' };
 
+export const unitHint = { description: 'g and mL whenever the weight or the volume is known; piece otherwise' };
+
+export const containerHint = {
+	description: 'What it comes in, null for loose. box: a tin or a cardboard box. Two jars of unknown size are 2 piece',
+};
+
+export const sizeHint = {
+	description:
+		'What one container holds, in the g or mL of quantity: two jars of 420 g are quantity 840, unit g, container jar, size 420',
+};
+
 const expiryStatus = vine.enum(['expired', 'soon', 'check', 'ok', 'none']).meta({
 	description:
 		'expired: past its use-by date; soon: expires soon; check: past its best-before date; ok; none: no date, or frozen',
@@ -35,6 +48,9 @@ const expiryStatus = vine.enum(['expired', 'soon', 'check', 'ok', 'none']).meta(
 const batchOutput = vine.object({
 	id: vine.string(),
 	quantity: vine.number(),
+	unit: vine.enum(INGREDIENT_UNIT_VALUES),
+	container: vine.enum(CONTAINER_VALUES).nullable().meta(containerHint),
+	size: vine.number().nullable().meta(sizeHint),
 	expiresOn: vine.string().nullable(),
 	expiryKind: vine.enum(EXPIRY_KIND_VALUES).nullable().meta(expiryKindHint),
 });
@@ -86,7 +102,7 @@ export function toOutput(ingredient: Ingredient) {
 		lowStockThreshold: ingredient.lowStockThreshold,
 		batches: ingredient.batches.map((batch) => ({
 			id: batch.id,
-			quantity: batch.quantity,
+			...batchAmount(batch, ingredient.unit),
 			expiresOn: batch.expiry?.on ?? null,
 			expiryKind: batch.expiry?.kind ?? null,
 		})),
@@ -157,6 +173,9 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 						batches: item.batches.map((batch) => ({
 							id: batch.id,
 							quantity: batch.quantity,
+							unit: batch.unit,
+							container: batch.container,
+							size: batch.size,
 							expiresOn: batch.expiresOn,
 							expiryKind: batch.expiryKind,
 							expiryStatus: batch.expiryStatus,
@@ -172,10 +191,13 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'add_ingredients',
 		{
 			title: toolbox.i18n.t('tools.add_ingredients'),
-			description: `Adds one or several ingredients to the pantry, all in a single call. If one is refused, none is added. An ingredient of the same name and state receives the quantity, in its batch of the same date or in a new one; if the units do not convert, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp}. A tinned product goes in canned, even a vegetable or a fish; fresh or frozen, it keeps its own family. Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none.`,
+			description: `Adds one or several ingredients to the pantry, all in a single call. If one is refused, none is added. An ingredient of the same name and state receives the quantity, in its batch of the same date and container or in a new one; if they cannot be counted together, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp}. A tinned product goes in canned, even a vegetable or a fish; fresh or frozen, it keeps its own family. Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none.`,
 			inputSchema: operationInput(AddIngredients.validator, {
 				'ingredients': { minItems: 1 },
 				'ingredients.quantity': { exclusiveMinimum: 0 },
+				'ingredients.unit': unitHint,
+				'ingredients.container': containerHint,
+				'ingredients.size': sizeHint,
 				'ingredients.state': stateHint,
 				'ingredients.lowStockThreshold': {
 					description: 'Low stock below this quantity, in the unit of the ingredient; 0: never',
@@ -200,7 +222,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.update_ingredient'),
 			description:
-				'Changes an ingredient: absolute quantity, unit, category, state, low stock threshold or name. A new unit converts the stock; if it does not measure the same thing, from grams to pieces for instance, give quantity too, otherwise the number stays as it is. A decrease empties the batches that expire first, an increase joins the batch added last. To take out what was eaten, prefer consume_ingredients. An ingredient that falls to zero or below its threshold joins the shopping list.',
+				'Changes an ingredient: absolute quantity, unit, category, state, low stock threshold or name. A new unit converts the batches whose container has a size; otherwise give quantity too, or the number stays as it is. A decrease empties the batches that expire first, an increase joins the batch added last. To take out what was eaten, prefer consume_ingredients. An ingredient that falls to zero or below its threshold joins the shopping list.',
 			inputSchema: operationInput(UpdateIngredient.validator, {
 				state: stateHint,
 				lowStockThreshold: { description: 'Low stock below this quantity, in the unit of the ingredient; 0: never' },
@@ -232,9 +254,12 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.add_ingredient_batch'),
 			description:
-				'Adds a batch to an existing ingredient, with its own expiry date, after shopping for instance. For an item of the shopping list, prefer store_purchases. A batch of the same date joins the existing one. A fresh product requires expiresOn: ask for the date, or pass null if it has none.',
+				'Adds a batch to an existing ingredient, with its own expiry date, after shopping for instance. For an item of the shopping list, prefer store_purchases. A batch of the same date and container joins the existing one. An ingredient counted in pieces moves to grams once every batch has a size. A fresh product requires expiresOn: ask for the date, or pass null if it has none.',
 			inputSchema: operationInput(AddIngredientBatch.validator, {
-				quantity: { exclusiveMinimum: 0, description: 'Quantity of the batch, in the unit of the ingredient' },
+				quantity: { exclusiveMinimum: 0 },
+				unit: { description: 'The unit of the ingredient when left out' },
+				container: containerHint,
+				size: sizeHint,
 				expiresOn: expiresOnHint,
 				expiryKind: expiryKindHint,
 			}),
@@ -255,9 +280,11 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.update_ingredient_batch'),
 			description:
-				'Corrects the quantity, the expiry date or its kind on a batch. expiresOn set to null removes the date. The quantity stays positive: for what was eaten, use consume_ingredients. An ingredient that falls below its threshold joins the shopping list.',
+				'Corrects the quantity, the container, its size, the expiry date or its kind on a batch. expiresOn set to null removes the date. The quantity stays positive: for what was eaten, use consume_ingredients. An ingredient that falls below its threshold joins the shopping list.',
 			inputSchema: operationInput(UpdateIngredientBatch.validator, {
-				quantity: { exclusiveMinimum: 0 },
+				quantity: { exclusiveMinimum: 0, description: 'In the unit of the batch, or in unit when it is given' },
+				container: containerHint,
+				size: sizeHint,
 				expiresOn: expiresOnHint,
 				expiryKind: expiryKindHint,
 			}),

@@ -5,7 +5,6 @@
 		"store": "Rozpakuj zakupy"
 	},
 	"in_basket": "W koszyku",
-	"quantity_in": "Ilość ({unit})",
 	"stock_left": "Masz jeszcze {amount}.",
 	"listed": "Na liście",
 	"stocked": "W zapasach",

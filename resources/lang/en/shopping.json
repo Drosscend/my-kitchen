@@ -5,7 +5,6 @@
 		"store": "Put the shopping away"
 	},
 	"in_basket": "In the basket",
-	"quantity_in": "Quantity, in {unit}",
 	"stock_left": "You have {amount} left.",
 	"listed": "On the list",
 	"stocked": "In stock",

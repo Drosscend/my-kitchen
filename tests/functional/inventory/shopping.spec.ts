@@ -14,7 +14,7 @@ import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
 import type { NewShoppingItem } from '#inventory/domain/shopping_item';
 
-async function addMilk(user: User, quantity = 2) {
+async function addMilk(user: User, quantity = 2000) {
 	const addIngredient = await app.container.make(AddIngredient);
 
 	const householdId = await ownHousehold(user);
@@ -23,7 +23,7 @@ async function addMilk(user: User, quantity = 2) {
 		householdId: householdId.toString(),
 		name: 'Lait',
 		quantity,
-		unit: 'L',
+		unit: 'mL',
 		category: 'dairy',
 		state: 'fresh',
 		expiresOn: null,
@@ -46,7 +46,7 @@ async function storedItems(user: User) {
 
 	return db
 		.selectFrom('shopping_items')
-		.select(['id', 'ingredient_id', 'name', 'quantity', 'unit', 'category', 'state', 'in_basket'])
+		.select(['id', 'ingredient_id', 'name', 'quantity', 'unit', 'container', 'size', 'category', 'state', 'in_basket'])
 		.where('household_id', '=', householdId.toString())
 		.orderBy('created_at')
 		.execute();
@@ -95,11 +95,11 @@ test.group('Shopping list', (group) => {
 		added.assertFlashMessage('listed', { id: items[0].id, name: 'Lait', isAdded: true });
 		again.assertFlashMessage('listed', { id: items[0].id, name: 'Lait', isAdded: false });
 		assert.lengthOf(items, 1);
-		assert.include(items[0], { ingredient_id: milk.id, quantity: 2, unit: 'L', category: 'dairy' });
+		assert.include(items[0], { ingredient_id: milk.id, quantity: 2000, unit: 'mL', category: 'dairy' });
 		page.assertInertiaComponent('shopping/index');
 		page.assertInertiaPropsContains({
 			items: [{ name: 'Lait', aisle: 'chilled', isInBasket: false }],
-			pantry: [{ name: 'Lait', quantity: 2 }],
+			pantry: [{ name: 'Lait', quantity: 2000 }],
 		});
 	});
 
@@ -111,8 +111,8 @@ test.group('Shopping list', (group) => {
 		const [potatoes, gomasio] = await storedItems(user);
 		assert.include(potatoes, {
 			name: 'Pommes de terre',
-			quantity: 1,
-			unit: 'kg',
+			quantity: 1000,
+			unit: 'g',
 			category: 'vegetables',
 			ingredient_id: null,
 		});
@@ -179,7 +179,7 @@ test.group('Shopping list', (group) => {
 		await client
 			.patch(`${path}/shopping/${leeks.id}`)
 			.loginAs(user)
-			.form({ quantity: 6, unit: 'packet', isInBasket: true });
+			.form({ quantity: 6, unit: 'piece', container: 'packet', isInBasket: true });
 
 		const removed = await client.delete(`${path}/shopping/${leeks.id}`).loginAs(user);
 
@@ -190,7 +190,7 @@ test.group('Shopping list', (group) => {
 			remaining.map(({ name }) => name),
 			['Riz'],
 		);
-		assert.containsSubset(unlisted, { name: 'Poireaux', quantity: 6, unit: 'packet' });
+		assert.containsSubset(unlisted, { name: 'Poireaux', quantity: 6, unit: 'piece', container: 'packet' });
 
 		const restored = await client.post(`${path}/shopping/restore`).loginAs(user).json(unlisted);
 
@@ -201,7 +201,8 @@ test.group('Shopping list', (group) => {
 		assert.include(items[0], {
 			name: 'Poireaux',
 			quantity: 6,
-			unit: 'packet',
+			unit: 'piece',
+			container: 'packet',
 			category: 'vegetables',
 			in_basket: true,
 		});
@@ -240,60 +241,44 @@ test.group('Shopping list', (group) => {
 		assert.containsSubset(restoredItems, [{ name: 'Lait', ingredient_id: null }]);
 	});
 
-	test('changes the quantity, and the unit only of an item the pantry does not know', async ({ client, assert }) => {
+	test('changes the quantity and the container of an item', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		await addMilk(user);
 		const [milk, leeks] = await listItems(user, [{ name: 'Lait' }, { name: 'Poireaux' }]);
 
-		for (const [item, quantity, unit] of [
-			[milk, 500, 'mL'],
-			[leeks, 6, 'packet'],
+		for (const [item, changes] of [
+			[milk, { quantity: 500 }],
+			[leeks, { quantity: 6, container: 'packet' }],
 		] as const) {
 			const path = await householdPath(user);
-			await client.patch(`${path}/shopping/${item.id}`).loginAs(user).form({ quantity, unit, isInBasket: true });
+			await client
+				.patch(`${path}/shopping/${item.id}`)
+				.loginAs(user)
+				.form({ ...changes, isInBasket: true });
 		}
 
 		const items = await storedItems(user);
-		assert.include(items[0], { name: 'Lait', quantity: 0.5, unit: 'L', in_basket: true });
-		assert.include(items[1], { name: 'Poireaux', quantity: 6, unit: 'packet', in_basket: true });
+		assert.include(items[0], { name: 'Lait', quantity: 500, unit: 'mL', in_basket: true });
+		assert.include(items[1], { name: 'Poireaux', quantity: 6, unit: 'piece', container: 'packet', in_basket: true });
 	});
 
-	test('says under the unit that it does not convert to the one of the pantry', async ({ client, assert }) => {
+	test('counts an item in what it is bought in, whatever the unit of its ingredient', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		await addMilk(user);
 		const [milk] = await listItems(user, [{ name: 'Lait' }]);
 		const path = await householdPath(user);
 
-		const response = await client
+		await client
 			.patch(`${path}/shopping/${milk.id}`)
 			.loginAs(user)
-			.form({ quantity: 2, unit: 'packet' });
-
-		response.assertFlashMessage('inputErrorsBag', {
-			unit: ['Cette unité ne se convertit pas dans celle de l’inventaire'],
-		});
-		const items = await storedItems(user);
-		assert.include(items[0], { name: 'Lait', unit: 'L' });
-	});
-
-	test('counts what is left to buy in the new unit of its ingredient', async ({ client, assert }) => {
-		const user = await createUser('ada@example.com');
-		const milk = await addMilk(user);
-		const [item] = await listItems(user, [{ name: 'Lait', amount: { quantity: 3, unit: 'L' } }]);
-		const path = await householdPath(user);
-		const removed = await client.delete(`${path}/shopping/${item.id}`).loginAs(user);
-		await listItems(user, [{ name: 'Lait', amount: { quantity: 3, unit: 'L' } }]);
-
-		await client.patch(`${path}/inventory/${milk.id}`).loginAs(user).form({ unit: 'mL' });
-		const [converted] = await storedItems(user);
-		await client.delete(`${path}/shopping/${converted.id}`).loginAs(user);
+			.form({ quantity: 6000, unit: 'mL', container: 'carton', size: 1000 });
+		const [carton] = await storedItems(user);
+		const removed = await client.delete(`${path}/shopping/${milk.id}`).loginAs(user);
 		await client.post(`${path}/shopping/restore`).loginAs(user).json(removed.flashMessages().unlisted);
 		const [restored] = await storedItems(user);
 
-		const stock = await storedStock(user);
-		assert.containsSubset(stock, [{ name: 'Lait', unit: 'mL', quantity: 2000 }]);
-		assert.include(converted, { quantity: 3000, unit: 'mL' });
-		assert.include(restored, { quantity: 3000, unit: 'mL' });
+		assert.include(carton, { quantity: 6000, unit: 'mL', container: 'carton', size: 1000 });
+		assert.include(restored, { quantity: 6000, unit: 'mL', container: 'carton', size: 1000 });
 	});
 
 	test('puts the purchases on the shelves and empties the basket', async ({ client, assert }) => {
@@ -308,8 +293,8 @@ test.group('Shopping list', (group) => {
 			.loginAs(user)
 			.json({
 				purchases: [
-					{ id: milk.id, quantity: 4, unit: 'L', category: 'dairy', expiresOn: inDays(0) },
-					{ id: rice.id, quantity: 1, unit: 'kg', category: 'starches' },
+					{ id: milk.id, quantity: 4000, unit: 'mL', category: 'dairy', expiresOn: inDays(0) },
+					{ id: rice.id, quantity: 1000, unit: 'g', category: 'starches' },
 				],
 				discarded: [sponges.id],
 			});
@@ -321,13 +306,13 @@ test.group('Shopping list', (group) => {
 		assert.lengthOf(items, 0);
 		const stock = await storedStock(user);
 		assert.deepEqual(stock, [
-			{ name: 'Lait', unit: 'L', quantity: 4, expiresOn: inDays(0) },
-			{ name: 'Lait', unit: 'L', quantity: 2, expiresOn: null },
-			{ name: 'Riz', unit: 'kg', quantity: 1, expiresOn: null },
+			{ name: 'Lait', unit: 'mL', quantity: 4000, expiresOn: inDays(0) },
+			{ name: 'Lait', unit: 'mL', quantity: 2000, expiresOn: null },
+			{ name: 'Riz', unit: 'g', quantity: 1000, expiresOn: null },
 		]);
 
 		const [again] = await listItems(user, [{ name: 'Lait' }]);
-		assert.equal(again.quantity, 4);
+		assert.equal(again.quantity, 4000);
 	});
 
 	test('clears a basket with nothing to discard, or nothing to store', async ({ client, assert }) => {
@@ -336,7 +321,7 @@ test.group('Shopping list', (group) => {
 
 		for (const body of [
 			{
-				purchases: [{ id: rice.id, quantity: 1, unit: 'kg', category: 'starches' }],
+				purchases: [{ id: rice.id, quantity: 1000, unit: 'g', category: 'starches' }],
 				discarded: [],
 			},
 			{ purchases: [], discarded: [sponges.id] },
@@ -365,7 +350,7 @@ test.group('Shopping list', (group) => {
 			.loginAs(user)
 			.json({
 				purchases: [
-					{ id: rice.id, quantity: 1, unit: 'kg', category: 'starches' },
+					{ id: rice.id, quantity: 1000, unit: 'g', category: 'starches' },
 					{ id: leeks.id, quantity: 3, unit: 'piece', category: 'vegetables' },
 				],
 				discarded: [],
@@ -432,7 +417,7 @@ test.group('Shopping list', (group) => {
 			items.map(({ name, quantity, unit }) => ({ name, quantity, unit })),
 			[
 				{ name: 'Farine', quantity: 550, unit: 'g' },
-				{ name: `E${'e'.repeat(99)}`, quantity: 1, unit: 'L' },
+				{ name: `E${'e'.repeat(99)}`, quantity: 1000, unit: 'mL' },
 			],
 		);
 	});

@@ -9,6 +9,8 @@ export default class ShoppingItemTransformer extends BaseTransformer<ShoppingIte
 			'name',
 			'quantity',
 			'unit',
+			'container',
+			'size',
 			'category',
 			'state',
 			'aisle',

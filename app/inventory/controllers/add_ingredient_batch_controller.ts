@@ -11,7 +11,7 @@ export default class AddIngredientBatchController {
 
 	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
 		const result = await this.addIngredientBatch.execute(auth.getUserOrFail(), {
-			...request.only(['quantity', 'expiresOn', 'expiryKind']),
+			...request.only(['quantity', 'unit', 'container', 'size', 'expiresOn', 'expiryKind']),
 			householdId: householdId.toString(),
 			id: params.id,
 		});
@@ -19,6 +19,8 @@ export default class AddIngredientBatchController {
 		if (!result.ok) {
 			if (result.error.type === 'invalid_expiry_date' || result.error.type === 'missing_expiry_date') {
 				session.flashInputErrors({ expiresOn: refusalText(i18n, result.error) });
+			} else if (result.error.type === 'incompatible_unit') {
+				session.flashInputErrors({ quantity: refusalText(i18n, result.error) });
 			} else {
 				session.flash('error', refusalText(i18n, result.error));
 			}

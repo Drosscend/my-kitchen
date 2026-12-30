@@ -5,7 +5,6 @@
 		"store": "Guardar as compras"
 	},
 	"in_basket": "No carrinho",
-	"quantity_in": "Quantidade, em {unit}",
 	"stock_left": "Você ainda tem {amount}.",
 	"listed": "Na lista",
 	"stocked": "Em estoque",

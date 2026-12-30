@@ -52,7 +52,7 @@ export function ShoppingRow({ item, catalog, isShown, isJustAdded = false }: Sho
 						onClick={() => setEditing(true)}
 						className="rounded-full bg-muted px-3 text-muted-foreground tabular-nums hover:text-foreground"
 					>
-						{format.toBuy(item.quantity, item.unit)}
+						{format.toBuy(item)}
 					</Button>
 					<Button
 						variant="ghost"

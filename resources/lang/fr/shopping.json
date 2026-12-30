@@ -5,7 +5,6 @@
 		"store": "Ranger les achats"
 	},
 	"in_basket": "Dans le panier",
-	"quantity_in": "Quantité, en {unit}",
 	"stock_left": "Il t’en reste {amount}.",
 	"listed": "Dans la liste",
 	"stocked": "En stock",

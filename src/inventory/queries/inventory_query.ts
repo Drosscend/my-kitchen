@@ -10,6 +10,7 @@ import {
 	INGREDIENT_STATE_VALUES,
 	isPerishable,
 	parseCatalogValues,
+	type Container,
 	type ExpiryKind,
 	type IngredientCategory,
 	type IngredientState,
@@ -25,15 +26,18 @@ import {
 	warningDaysFor,
 	type ExpiryStatus,
 } from '#inventory/domain/expiry';
-import { isLowStock } from '#inventory/domain/ingredient';
+import { batchAmount, isLowStock, parsePack, stockContainer, stockStep } from '#inventory/domain/ingredient';
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
+import type { Amount } from '#inventory/domain/amount';
 import type { InferInput } from '@vinejs/vine/types';
 
-interface BatchView {
+/**
+ * The amount is the one of the batch in its own terms, 1 kg for a packet of 1 kg in an ingredient counted in pieces.
+ */
+interface BatchView extends Amount {
 	id: string;
-	quantity: number;
 	expiresOn: string | null;
 	expiryKind: ExpiryKind | null;
 	expiryStatus: ExpiryStatus;
@@ -48,11 +52,13 @@ export interface IngredientView {
 	name: string;
 	quantity: number;
 	unit: IngredientUnit;
+	container: Container | null;
+	step: number;
 	category: IngredientCategory;
 	state: IngredientState;
 	lowStockThreshold: number;
 	isLowStock: boolean;
-	lastBatchQuantity: number | null;
+	lastAmount: Amount | null;
 	isPerishable: boolean;
 	batches: BatchView[];
 	expiryStatus: ExpiryStatus;
@@ -118,7 +124,19 @@ export class InventoryQuery {
 
 		let query = database
 			.selectFrom('ingredients')
-			.select(['id', 'name', 'unit', 'category', 'state', 'low_stock_threshold', 'last_batch_quantity', 'updated_at'])
+			.select([
+				'id',
+				'name',
+				'unit',
+				'category',
+				'state',
+				'low_stock_threshold',
+				'last_batch_quantity',
+				'last_batch_container',
+				'last_batch_size',
+				'last_batch_size_unit',
+				'updated_at',
+			])
 			.where('household_id', '=', householdId.toString());
 
 		if (search) {
@@ -142,6 +160,9 @@ export class InventoryQuery {
 					'ingredient_batches.id',
 					'ingredient_batches.ingredient_id',
 					'ingredient_batches.quantity',
+					'ingredient_batches.container',
+					'ingredient_batches.size',
+					'ingredient_batches.size_unit',
 					'ingredient_batches.expires_on',
 					'ingredient_batches.expiry_kind',
 				])
@@ -160,12 +181,20 @@ export class InventoryQuery {
 			.map((record): IngredientView => {
 				const { unit, category, state } = parseCatalogValues(record);
 
-				const batches = (batchesByIngredient.get(record.id) ?? []).map((batch): BatchView => {
+				const stock = (batchesByIngredient.get(record.id) ?? []).map((batch) => ({ ...batch, ...parsePack(batch) }));
+
+				const lastPack = parsePack({
+					container: record.last_batch_container,
+					size: record.last_batch_size,
+					size_unit: record.last_batch_size_unit,
+				});
+
+				const batches = stock.map((batch): BatchView => {
 					const expiry = parseExpiry(batch);
 
 					return {
 						id: batch.id,
-						quantity: batch.quantity,
+						...batchAmount(batch, unit),
 						expiresOn: expiry?.on ?? null,
 						expiryKind: expiry?.kind ?? null,
 						expiryStatus: expiryStatus(expiry, {
@@ -178,7 +207,7 @@ export class InventoryQuery {
 					};
 				});
 
-				const quantity = roundQuantity(batches.reduce((total, batch) => total + batch.quantity, 0));
+				const quantity = roundQuantity(stock.reduce((total, batch) => total + batch.quantity, 0));
 				const urgent = mostUrgent(batches);
 
 				return {
@@ -186,11 +215,16 @@ export class InventoryQuery {
 					name: record.name,
 					quantity,
 					unit,
+					container: stockContainer(unit, stock, lastPack),
+					step: stockStep(quantity, unit, stock),
 					category,
 					state,
 					lowStockThreshold: record.low_stock_threshold,
 					isLowStock: isLowStock(quantity, record.low_stock_threshold),
-					lastBatchQuantity: record.last_batch_quantity,
+					lastAmount:
+						record.last_batch_quantity === null
+							? null
+							: batchAmount({ ...lastPack, quantity: record.last_batch_quantity }, unit),
 					isPerishable: isPerishable(state, category),
 					batches,
 					expiryStatus: urgent?.expiryStatus ?? 'none',

@@ -6,7 +6,12 @@ import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
-import { EXPIRY_KIND_VALUES, INGREDIENT_CATEGORY_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
+import {
+	CONTAINER_VALUES,
+	EXPIRY_KIND_VALUES,
+	INGREDIENT_CATEGORY_VALUES,
+	INGREDIENT_UNIT_VALUES,
+} from '#inventory/domain/catalog';
 import {
 	validateNewExpiryDate,
 	type InvalidExpiryDateError,
@@ -16,20 +21,17 @@ import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_re
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
+import type { InvalidPackError } from '#inventory/domain/amount';
 import type { ExpiryKind } from '#inventory/domain/catalog';
 import type { Ingredient } from '#inventory/domain/ingredient';
-import type {
-	InvalidShoppingItemError,
-	ShoppingItem,
-	ShoppingItemNotFoundError,
-} from '#inventory/domain/shopping_item';
+import type { ShoppingItem, ShoppingItemNotFoundError } from '#inventory/domain/shopping_item';
 import type { InferInput } from '@vinejs/vine/types';
 
 type StorePurchasesResult = Result<
 	Ingredient[],
 	| HouseholdNotFoundError
 	| ShoppingItemNotFoundError
-	| InvalidShoppingItemError
+	| InvalidPackError
 	| MissingExpiryDateError
 	| InvalidExpiryDateError
 >;
@@ -50,6 +52,8 @@ export class StorePurchases {
 					id: vine.string(),
 					quantity: vine.number().positive().optional(),
 					unit: vine.enum(INGREDIENT_UNIT_VALUES).optional(),
+					container: vine.enum(CONTAINER_VALUES).nullable().optional(),
+					size: vine.number().positive().nullable().optional(),
 					category: vine.enum(INGREDIENT_CATEGORY_VALUES).optional(),
 					expiresOn: vine
 						.string()
@@ -119,18 +123,25 @@ export class StorePurchases {
 		});
 	}
 
+	/**
+	 * A purchase that cannot be counted with its ingredient, three onions beside 500 g, becomes another ingredient.
+	 */
 	async #store(actor: User, { item, expiresOn, expiryKind }: Purchase) {
-		const batch = { householdId: item.householdId.toString(), quantity: item.quantity, expiresOn, expiryKind };
+		const batch = { householdId: item.householdId.toString(), ...item.amount, expiresOn, expiryKind };
 
-		const result = item.ingredientId
+		const restocked = item.ingredientId
 			? await this.addIngredientBatch.execute(actor, { ...batch, id: item.ingredientId })
-			: await this.addIngredient.execute(actor, {
-					...batch,
-					name: item.name,
-					unit: item.unit,
-					category: item.category,
-					state: item.state,
-				});
+			: null;
+
+		const result =
+			restocked && (restocked.ok || restocked.error.type !== 'incompatible_unit')
+				? restocked
+				: await this.addIngredient.execute(actor, {
+						...batch,
+						name: item.name,
+						category: item.category,
+						state: item.state,
+					});
 
 		if (!result.ok) {
 			throw new Error(`Cannot store the validated purchase ${item.id}: ${result.error.type}`);

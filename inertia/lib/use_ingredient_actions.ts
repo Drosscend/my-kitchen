@@ -28,7 +28,7 @@ export function useIngredientActions(ingredient: Ingredient) {
 		);
 	}
 
-	function updateField(field: 'unit' | 'category' | 'state', value: string) {
+	function updateField(field: 'category' | 'state', value: string) {
 		if (value === ingredient[field]) {
 			return;
 		}
@@ -38,11 +38,7 @@ export function useIngredientActions(ingredient: Ingredient) {
 			{
 				...VISIT_OPTIONS,
 				data: { [field]: value },
-				// The server converts the quantities to the new unit.
-				optimistic:
-					field === 'unit'
-						? undefined
-						: withItemChanged('ingredients', ingredient.id, (current) => ({ ...current, [field]: value })),
+				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({ ...current, [field]: value })),
 			},
 		);
 	}

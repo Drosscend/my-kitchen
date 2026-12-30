@@ -97,9 +97,9 @@ test.group('Inventory', (group) => {
 
 		for (const product of [
 			butter,
-			{ ...butter, name: 'beurre  Doux', quantity: 0.5, unit: 'kg', expiresOn: inDays(14) },
+			{ ...butter, name: 'beurre  Doux', quantity: 500, unit: 'g', expiresOn: inDays(14) },
 			{ ...butter, state: 'frozen' },
-			{ ...butter, quantity: 2, unit: 'packet' },
+			{ ...butter, quantity: 2, unit: 'piece', container: 'packet' },
 		]) {
 			await client.post(`${path}/inventory`).loginAs(user).form(product);
 		}
@@ -112,7 +112,7 @@ test.group('Inventory', (group) => {
 			[
 				{ name: 'Beurre doux', quantity: 750, unit: 'g', state: 'fresh' },
 				{ name: 'Beurre doux', quantity: 250, unit: 'g', state: 'frozen' },
-				{ name: 'Beurre doux', quantity: 2, unit: 'packet', state: 'fresh' },
+				{ name: 'Beurre doux', quantity: 2, unit: 'piece', state: 'fresh' },
 			],
 		);
 		const fresh = stored.find(({ quantity }) => quantity === 750);
@@ -206,7 +206,8 @@ test.group('Inventory', (group) => {
 			.form({
 				name: 'Thon au naturel',
 				quantity: 3,
-				unit: 'box',
+				unit: 'piece',
+				container: 'box',
 				category: 'fish',
 				state: 'dry',
 				expiresOn: inDays(400),

@@ -20,8 +20,6 @@
 	"unsaved": "Deine Änderungen speichern?",
 	"discard": "Nicht speichern",
 	"choose_category": "Wähl eine Kategorie",
-	"decrease": "Menge verringern",
-	"increase": "Menge erhöhen",
 	"added": "{name}: hinzugefügt",
 	"empty": "Der Vorrat ist leer",
 	"no_match": "Keine Zutat passt zu den Filtern",
@@ -57,5 +55,14 @@
 	},
 	"count": "{count, plural, one {# Zutat} other {# Zutaten}}",
 	"state_in_stock": "{state}, {amount} vorrätig",
-	"state_out_of_stock": "{state}, aufgebraucht"
+	"state_out_of_stock": "{state}, aufgebraucht",
+	"amount": {
+		"count": "Anzahl",
+		"container": "Behälter",
+		"size": "Größe",
+		"no_size": "Ohne Größe",
+		"type": "Mit der Tastatur eingeben",
+		"wheel": "Zurück zum Rad"
+	},
+	"add_amount": "{amount} hinzufügen"
 }

@@ -20,8 +20,6 @@
 	"unsaved": "Zapisać twoje zmiany?",
 	"discard": "Nie zapisuj",
 	"choose_category": "Wybierz kategorię",
-	"decrease": "Zmniejsz ilość",
-	"increase": "Zwiększ ilość",
 	"added": "{name}: dodano",
 	"empty": "Spiżarnia jest pusta",
 	"no_match": "Żaden produkt nie pasuje do filtrów",
@@ -57,5 +55,14 @@
 	},
 	"count": "{count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}",
 	"state_in_stock": "{state}, w zapasach: {amount}",
-	"state_out_of_stock": "{state}, brak"
+	"state_out_of_stock": "{state}, brak",
+	"amount": {
+		"count": "Liczba",
+		"container": "Opakowanie",
+		"size": "Wielkość",
+		"no_size": "Bez wielkości",
+		"type": "Wpisz z klawiatury",
+		"wheel": "Wróć do kółka"
+	},
+	"add_amount": "Dodaj {amount}"
 }

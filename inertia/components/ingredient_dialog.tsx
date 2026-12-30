@@ -56,12 +56,12 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 		}
 
 		if (view.name === 'stock') {
-			return { title: t('inventory.add_stock'), body: <StockForm {...form} /> };
+			return { title: t('inventory.add_stock'), body: <StockForm {...form} catalog={catalog} /> };
 		}
 
 		if (batch) {
 			return {
-				title: format.withUnit(batch.quantity, ingredient.unit),
+				title: format.amount(batch),
 				body: <BatchForm {...form} batch={batch} catalog={catalog} />,
 			};
 		}

@@ -47,7 +47,7 @@ function suggestionsFor(
 			name,
 			category,
 			state,
-			note: quantity > 0 ? t('shopping.left', { amount: format.inStock(quantity, unit) }) : '',
+			note: quantity > 0 ? t('shopping.left', { amount: format.inStock({ quantity, unit }) }) : '',
 		}));
 
 	const known = new Set([...listed, ...stocked].map(({ name }) => normalizeText(name)));

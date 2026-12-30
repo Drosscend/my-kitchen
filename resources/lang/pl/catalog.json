@@ -19,12 +19,19 @@
 		"g": "g",
 		"kg": "kg",
 		"mL": "ml",
+		"cL": "cl",
 		"L": "l",
-		"unit": "{count, plural, one {jednostka} few {jednostki} many {jednostek} other {jednostki}}",
-		"piece": "{count, plural, one {sztuka} few {sztuki} many {sztuk} other {sztuki}}",
-		"packet": "{count, plural, one {paczka} few {paczki} many {paczek} other {paczki}}",
-		"box": "{count, plural, one {puszka} few {puszki} many {puszek} other {puszki}}"
+		"piece": "{count, plural, one {sztuka} few {sztuki} many {sztuk} other {sztuki}}"
 	},
+	"containers": {
+		"jar": "{count, plural, one {słoik} few {słoiki} many {słoików} other {słoiki}}",
+		"packet": "{count, plural, one {paczka} few {paczki} many {paczek} other {paczki}}",
+		"box": "{count, plural, one {puszka} few {puszki} many {puszek} other {puszki}}",
+		"bottle": "{count, plural, one {butelka} few {butelki} many {butelek} other {butelki}}",
+		"carton": "{count, plural, one {karton} few {kartony} many {kartonów} other {kartony}}"
+	},
+	"containers_of_size": "{containers} po {size}",
+	"loose": "luzem",
 	"states": {
 		"fresh": "Świeże",
 		"frozen": "Mrożone",

@@ -1,25 +1,25 @@
 import { inject } from '@adonisjs/core';
+import { roundQuantity } from '#core/quantity';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { AISLE_VALUES, aisleOf, type Aisle } from '#inventory/domain/aisle';
-import { parseCatalogValues } from '#inventory/domain/catalog';
+import { parseCatalogValues, parseContainer, parseUnit } from '#inventory/domain/catalog';
 import { isHouseholdProduct } from '#inventory/domain/common_products';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
-import type { IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog';
+import type { Amount } from '#inventory/domain/amount';
+import type { IngredientCategory, IngredientState } from '#inventory/domain/catalog';
 
-export interface ShoppingItemView {
+export interface ShoppingItemView extends Amount {
 	id: string;
 	ingredientId: string | null;
 	name: string;
-	quantity: number;
-	unit: IngredientUnit;
 	category: IngredientCategory;
 	state: IngredientState;
 	aisle: Aisle;
 	isInBasket: boolean;
 	isHousehold: boolean;
-	stock: number | null;
+	stock: Pick<Amount, 'quantity' | 'unit'> | null;
 }
 
 @inject()
@@ -46,7 +46,10 @@ export class ShoppingListQuery {
 				'shopping_items.quantity',
 				'shopping_items.in_basket',
 				eb.fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
-				eb.fn.coalesce('ingredients.unit', 'shopping_items.unit').as('unit'),
+				'shopping_items.unit',
+				'shopping_items.container',
+				'shopping_items.size',
+				'ingredients.unit as stock_unit',
 				eb.fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
 				eb.fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
 				eb
@@ -64,6 +67,7 @@ export class ShoppingListQuery {
 			.map((record) => {
 				const { unit, category, state } = parseCatalogValues(record);
 				const aisle = aisleOf(category, state);
+				const stockUnit = record.stock_unit === null ? null : parseUnit(record.stock_unit);
 
 				return {
 					id: record.id,
@@ -71,12 +75,14 @@ export class ShoppingListQuery {
 					name: record.name,
 					quantity: record.quantity,
 					unit,
+					container: parseContainer(record.container),
+					size: record.size,
 					category,
 					state,
 					aisle,
 					isInBasket: record.in_basket,
 					isHousehold: record.ingredient_id === null && isHouseholdProduct(record.name),
-					stock: record.stock,
+					stock: record.stock && stockUnit ? { quantity: roundQuantity(record.stock), unit: stockUnit } : null,
 				};
 			})
 			.sort((a, b) => AISLE_VALUES.indexOf(a.aisle) - AISLE_VALUES.indexOf(b.aisle));

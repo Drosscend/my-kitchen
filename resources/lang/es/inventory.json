@@ -20,8 +20,6 @@
 	"unsaved": "¿Guardar tus cambios?",
 	"discard": "No guardar",
 	"choose_category": "Elige una categoría",
-	"decrease": "Reducir la cantidad",
-	"increase": "Aumentar la cantidad",
 	"added": "Añadido: {name}",
 	"empty": "La despensa está vacía",
 	"no_match": "Ningún ingrediente coincide con los filtros",
@@ -57,5 +55,14 @@
 	},
 	"count": "{count, plural, one {# ingrediente} other {# ingredientes}}",
 	"state_in_stock": "{state}, {amount} en stock",
-	"state_out_of_stock": "{state}, agotado"
+	"state_out_of_stock": "{state}, agotado",
+	"amount": {
+		"count": "Número",
+		"container": "Envase",
+		"size": "Tamaño",
+		"no_size": "Sin tamaño",
+		"type": "Escribir con el teclado",
+		"wheel": "Volver a la rueda"
+	},
+	"add_amount": "Añadir {amount}"
 }

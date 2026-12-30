@@ -5,7 +5,6 @@
 		"store": "Einkauf einräumen"
 	},
 	"in_basket": "Im Korb",
-	"quantity_in": "Menge ({unit})",
 	"stock_left": "Du hast noch {amount}.",
 	"listed": "Auf der Liste",
 	"stocked": "Vorrätig",

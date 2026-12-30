@@ -20,8 +20,6 @@
 	"unsaved": "Save your changes?",
 	"discard": "Don’t save",
 	"choose_category": "Choose a category",
-	"decrease": "Decrease the quantity",
-	"increase": "Increase the quantity",
 	"added": "{name}: added",
 	"empty": "The pantry is empty",
 	"no_match": "No ingredient matches the filters",
@@ -57,5 +55,14 @@
 	},
 	"count": "{count, plural, one {# ingredient} other {# ingredients}}",
 	"state_in_stock": "{state}, {amount} in stock",
-	"state_out_of_stock": "{state}, out of stock"
+	"state_out_of_stock": "{state}, out of stock",
+	"amount": {
+		"count": "Number",
+		"container": "Container",
+		"size": "Size",
+		"no_size": "No size",
+		"type": "Type it instead",
+		"wheel": "Back to the wheel"
+	},
+	"add_amount": "Add {amount}"
 }

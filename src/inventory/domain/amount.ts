@@ -1,0 +1,64 @@
+import { roundQuantity } from '#core/quantity';
+import { err, ok, type Result } from '#core/result';
+import type { Container, IngredientUnit } from '#inventory/domain/catalog';
+
+/**
+ * Two jars of 420 g are 840 g, in a jar, of size 420. Without a size, three packets are 3 pieces in a packet.
+ */
+export interface Amount {
+	quantity: number;
+	unit: IngredientUnit;
+	container: Container | null;
+	size: number | null;
+}
+
+export type AmountInput = Pick<Amount, 'quantity' | 'unit'> & Partial<Pick<Amount, 'container' | 'size'>>;
+
+/**
+ * A size without a container, or a container that nothing counts: pieces for one without a size, grams or millilitres
+ * for the others.
+ */
+export interface InvalidPackError {
+	type: 'invalid_pack';
+}
+
+export function amountOf({
+	quantity,
+	unit,
+	container = null,
+	size = null,
+}: AmountInput): Result<Amount, InvalidPackError> {
+	const isCounted = container === null ? size === null : (size === null) === (unit === 'piece');
+
+	return isCounted ? ok({ quantity: roundQuantity(quantity), unit, container, size }) : err({ type: 'invalid_pack' });
+}
+
+/**
+ * What is given replaces what was there. A new quantity alone keeps the container; a new unit or a new container starts
+ * without the former size.
+ */
+export function changedAmount(current: Amount, changes: Partial<Amount>): Result<Amount, InvalidPackError> {
+	const { quantity = current.quantity, unit = current.unit } = changes;
+	const { container = unit === current.unit ? current.container : null } = changes;
+	const { size = container === current.container && unit === current.unit ? current.size : null } = changes;
+
+	return amountOf({ quantity, unit, container, size });
+}
+
+/**
+ * Three onions and 200 g of onions do not add up: the first amount stays.
+ */
+export function addAmounts(first?: Amount, second?: Amount): Amount | undefined {
+	if (!first || !second || first.unit !== second.unit) {
+		return first ?? second;
+	}
+
+	const isSamePack = first.container === second.container && first.size === second.size;
+
+	return {
+		quantity: roundQuantity(first.quantity + second.quantity),
+		unit: first.unit,
+		container: isSamePack ? first.container : null,
+		size: isSamePack ? first.size : null,
+	};
+}

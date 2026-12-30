@@ -1,11 +1,12 @@
 import { Form, useRouter } from '@adonisjs/inertia/react';
 import { useState } from 'react';
+import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { EditActions, type EditFormProps } from '~/components/edit_actions';
 import { FormField, TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
+import { amountOfChoice, choiceOf, isSameChoice, type AmountChoice } from '~/lib/amount_choice';
 import { type Batch, type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { withItemChanged } from '~/lib/optimistic';
@@ -15,7 +16,7 @@ import { useHousehold } from '~/lib/use_household';
 import { VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
 
 interface BatchDraft {
-	quantity: string;
+	choice: AmountChoice;
 	/**
 	 * Empty for no date, as the date field gives it.
 	 */
@@ -40,7 +41,7 @@ export function BatchForm({
 	const routeParams = { household: household.id, id: ingredient.id, batchId: batch.id };
 
 	const [initial] = useState<BatchDraft>({
-		quantity: String(batch.quantity),
+		choice: choiceOf(batch),
 		expiresOn: batch.expiresOn ?? '',
 		expiryKind: batch.expiryKind ?? ingredient.defaultExpiryKind,
 	});
@@ -48,9 +49,9 @@ export function BatchForm({
 	const [draft, setDraft] = useState(initial);
 	const changed = changesOf(draft);
 
-	function changesOf({ quantity, expiresOn, expiryKind }: BatchDraft) {
+	function changesOf({ choice, expiresOn, expiryKind }: BatchDraft) {
 		return {
-			...(quantity !== initial.quantity && { quantity: Number(quantity) }),
+			...(!isSameChoice(choice, initial.choice) && amountOfChoice(choice)),
 			...(expiresOn !== initial.expiresOn && { expiresOn: expiresOn || null }),
 			...(expiresOn && expiryKind !== initial.expiryKind && { expiryKind }),
 		};
@@ -88,23 +89,13 @@ export function BatchForm({
 		>
 			{({ errors, processing }) => (
 				<>
-					<FormField label={t('common.quantity')} error={errors.quantity}>
-						<InputGroup>
-							<InputGroupInput
-								type="number"
-								inputMode="decimal"
-								min={0}
-								step="any"
-								required
-								value={draft.quantity}
-								onChange={(event) => change({ quantity: event.target.value })}
-								className="tabular-nums"
-							/>
-							<InputGroupAddon align="inline-end">
-								{t(`catalog.units.${ingredient.unit}`, { count: Number(draft.quantity) })}
-							</InputGroupAddon>
-						</InputGroup>
-					</FormField>
+					<AmountField
+						choice={draft.choice}
+						catalog={catalog}
+						measure={ingredient.batches.length > 1 && ingredient.unit !== 'piece' ? ingredient.unit : null}
+						error={errors.quantity}
+						onChange={(choice) => change({ choice })}
+					/>
 					<div className="grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-3">
 						<TextField
 							label={t('expiry.label')}
@@ -125,7 +116,7 @@ export function BatchForm({
 					<ConfirmDeleteDialog
 						title={t('inventory.lot.delete_title')}
 						description={t('inventory.lot.delete_description', {
-							amount: format.withUnit(batch.quantity, ingredient.unit),
+							amount: format.amount(batch),
 						})}
 						onConfirm={remove}
 						confirmLabel={t('common.remove')}
