@@ -1,0 +1,40 @@
+{
+	"title": "Behalte die Preise deiner Einkäufe im Blick, Kassenbon für Kassenbon.",
+	"lead": "Scanne deinen Kassenbon: Mon Garde-Manger merkt sich den Preis jedes Produkts, räumt deinen Einkauf ein und zeigt dir, in welchem Geschäft du am wenigsten bezahlt hast.",
+	"scan": {
+		"title": "Ein Kassenbon genügt, um alles festzuhalten.",
+		"text": "Fotografiere deinen Kassenbon oder wähle ein Bild oder ein PDF. Die App liest Geschäft, Datum, Produkte, Mengen und Preise und berücksichtigt die Rabatte.",
+		"check": "<strong>Du prüfst vor dem Speichern.</strong> Unsichere Zeilen stehen oben, und du kannst alles korrigieren.",
+		"pantry": "<strong>Deine Einkäufe kommen in den Vorrat</strong> und verschwinden von <shopping>deiner Einkaufsliste</shopping>.",
+		"old": "<strong>Ein alter Kassenbon</strong> ergänzt deinen Verlauf, ohne den Vorrat zu ändern.",
+		"alt": "Kassenbon zum Prüfen auf dem Handy: oben eine unsichere Zeile, dann die Lebensmittel mit Menge und Preis und das Waschmittel getrennt davon."
+	},
+	"history": {
+		"title": "Der Kilopreis, von Einkauf zu Einkauf.",
+		"text": "Eine Packung mit 75 g und eine mit 100 g lassen sich nicht am Preis vergleichen. Die App berechnet deshalb für jeden Einkauf den Preis pro Kilo oder Liter und zeigt ihn als Kurve.",
+		"shops": "<strong>Das günstigste deiner Geschäfte</strong> steht bei jedem Produkt. Die Angabe stammt aus deinen Kassenbons, nicht aus einer Preiserhebung.",
+		"rise": "<strong>Ein Anstieg von mindestens 10 %</strong> im selben Geschäft wird angezeigt, wenn du die Details deines Einkaufs öffnest.",
+		"alt": "Preis für Hähnchen auf dem Handy: eine Kurve mit sechs Einkäufen, das günstigste Geschäft und jeder Einkauf mit seinem Kilopreis."
+	},
+	"month": {
+		"title": "Deine Ausgaben, Monat für Monat.",
+		"text": "Du siehst, was du in sechs Monaten ausgegeben hast, den Anteil der Lebensmittel und des Rests, dann die Aufteilung nach Kategorie: Fleisch, Obst, Getränke.",
+		"search": "<strong>Such ein Produkt</strong>, um zu sehen, wann, wo und zu welchem Preis du es gekauft hast.",
+		"household": "<strong>Der Verlauf gehört <sharing>deinem Haushalt</sharing> gemeinsam.</strong> Wer ihn erstellt hat, kann die Preisverfolgung ausschalten.",
+		"alt": "Ausgaben im Dezember auf dem Handy: die Summe, die letzten sechs Monate als Balken und die Aufteilung nach Kategorie."
+	},
+	"cost": {
+		"title": "Was ein Rezept und deine nächste Liste kosten.",
+		"text": "Anhand deiner letzten Einkäufe schätzt die App, was eine Portion <recipes>deiner Rezepte</recipes> kostet und was deine Einkaufsliste kosten wird.",
+		"unknown": "<strong>Ein Produkt ohne bekannten Preis</strong> wird getrennt aufgeführt, nie geraten.",
+		"alt": "Kosten eines Taboulé auf dem Handy: die Summe, der Preis pro Portion und der jeder Zutat."
+	},
+	"data": {
+		"title": "Was mit deinem Kassenbon passiert.",
+		"text": "Der Kassenbon wird von Claude, dem Modell von Anthropic, in den USA gelesen. Die App löscht die Datei, sobald sie gelesen ist, und behält nur die Zeilen. Einzelheiten stehen beim <privacy>Datenschutz</privacy>.",
+		"cashback": "<strong>Das ist keine Cashback-App</strong>: Deine Einkäufe werden weder verkauft noch für Werbung genutzt.",
+		"limit": "<strong>Du kannst 60 Kassenbons im Monat scannen</strong>, kostenlos.",
+		"assistant": "<strong>Dein <assistant>KI-Assistent</assistant></strong> kann auch alte Kassenbons zum Verlauf hinzufügen."
+	},
+	"start": "Fang mit deinem letzten Kassenbon an."
+}

@@ -54,5 +54,12 @@
 		"data_value": "Excluídos quando você quiser, pela sua conta",
 		"guests": "Convidados na cozinha",
 		"guests_value": "Sem conta"
+	},
+	"prices": {
+		"title": "O preço das suas compras, cupom após cupom.",
+		"text": "Escaneie seu cupom: suas compras são guardadas, e o preço fica anotado. Você acompanha o preço por quilo de cada produto, a loja onde pagou menos e seus gastos do mês.",
+		"more": "O acompanhamento de preços em detalhe",
+		"history_alt": "Preço do frango no celular: uma curva com seis compras, a loja mais barata e cada compra com seu preço por quilo.",
+		"spending_alt": "Gastos de dezembro no celular: o total, os últimos seis meses em barras e o detalhe por categoria."
 	}
 }

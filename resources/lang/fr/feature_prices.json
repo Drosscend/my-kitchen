@@ -1,0 +1,40 @@
+{
+	"title": "Suis le prix de tes courses, ticket après ticket.",
+	"lead": "Scanne ton ticket de caisse : Mon Garde-Manger retient le prix de chaque produit, range tes achats et te montre dans quel magasin tu les as payés le moins cher.",
+	"scan": {
+		"title": "Un ticket suffit pour tout noter.",
+		"text": "Prends ton ticket en photo, ou choisis une image ou un PDF. L’application lit le magasin, la date, les produits, les quantités et les prix, en tenant compte des remises.",
+		"check": "<strong>Tu vérifies avant d’enregistrer.</strong> Les lignes dont la lecture n’est pas sûre sont en haut, et tu peux tout corriger.",
+		"pantry": "<strong>Tes achats vont dans le garde-manger</strong> et quittent <shopping>ta liste de courses</shopping>.",
+		"old": "<strong>Un ancien ticket</strong> complète ton historique sans changer ton stock.",
+		"alt": "Ticket à vérifier sur téléphone : une ligne douteuse en haut, puis les produits alimentaires avec leur quantité et leur prix, et la lessive dans « Le reste »."
+	},
+	"history": {
+		"title": "Le prix au kilo, d’un achat à l’autre.",
+		"text": "Un sachet de 75 g et un sachet de 100 g ne se comparent pas à leur prix. L’application calcule donc le prix au kilo ou au litre de chaque achat, et le montre sur une courbe.",
+		"shops": "<strong>Le moins cher de tes magasins</strong> s’affiche pour chaque produit. Il vient de tes tickets, pas d’un relevé de prix.",
+		"rise": "<strong>Une hausse d’au moins 10 %</strong> dans le même magasin est signalée quand tu ouvres le détail de tes achats.",
+		"alt": "Prix du poulet sur téléphone : une courbe de six achats, le magasin le moins cher, puis chaque achat avec son prix au kilo."
+	},
+	"month": {
+		"title": "Tes dépenses, mois par mois.",
+		"text": "Tu vois ce que tu as dépensé sur six mois, la part de l’alimentaire et celle du reste, puis le détail par catégorie : viandes, fruits, boissons.",
+		"search": "<strong>Cherche un produit</strong> pour retrouver quand tu l’as acheté, où et à quel prix.",
+		"household": "<strong>L’historique est commun à <sharing>ton foyer</sharing>.</strong> La personne qui l’a créé peut couper le suivi des prix.",
+		"alt": "Dépenses de décembre sur téléphone : le total, les six derniers mois en barres et le détail par catégorie."
+	},
+	"cost": {
+		"title": "Le coût d’une recette et de ta prochaine liste.",
+		"text": "À partir de tes derniers achats, l’application estime ce que coûte une portion de <recipes>tes recettes</recipes>, et ce que coûtera ta liste de courses.",
+		"unknown": "<strong>Un produit sans prix connu</strong> est indiqué à part, jamais deviné.",
+		"alt": "Coût d’un taboulé sur téléphone : le total, le prix par portion et celui de chaque ingrédient."
+	},
+	"data": {
+		"title": "Ce que devient ton ticket.",
+		"text": "Le ticket est lu par Claude, le modèle d’Anthropic, aux États-Unis. L’application supprime le fichier dès sa lecture et ne garde que les lignes. Le détail est dans les <privacy>données personnelles</privacy>.",
+		"cashback": "<strong>Ce n’est pas une application de remboursement</strong> : tes achats ne sont ni vendus, ni utilisés pour de la publicité.",
+		"limit": "<strong>Tu peux scanner 60 tickets par mois</strong>, gratuitement.",
+		"assistant": "<strong>Ton <assistant>assistant IA</assistant></strong> peut aussi ajouter tes anciens tickets à l’historique."
+	},
+	"start": "Commence par ton dernier ticket."
+}

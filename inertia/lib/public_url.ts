@@ -7,6 +7,7 @@ export type PublicPage =
 	| 'features.recipes'
 	| 'features.expiry'
 	| 'features.shopping'
+	| 'features.prices'
 	| 'features.sharing'
 	| 'features.assistant'
 	| 'legal.show';

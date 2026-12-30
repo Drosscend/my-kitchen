@@ -22,6 +22,7 @@ export const PUBLIC_PAGES = {
 	'features.recipes': ['cooking', 'cooking_devices', 'feature_recipes', 'marketing', 'recipe_screen', 'signup'],
 	'features.expiry': ['expiry', 'feature_expiry', 'fridge', 'inventory_screens', 'marketing', 'signup'],
 	'features.shopping': ['feature_shopping', 'marketing', 'signup'],
+	'features.prices': ['feature_prices', 'signup'],
 	'features.sharing': [
 		'emails_shown',
 		'expiry',

@@ -1,0 +1,40 @@
+{
+	"title": "Follow the price of your shopping, receipt after receipt.",
+	"lead": "Scan your till receipt: Mon Garde-Manger remembers the price of each product, puts your shopping away and shows you which shop you paid the least in.",
+	"scan": {
+		"title": "One receipt is enough to record everything.",
+		"text": "Take a photo of your receipt, or choose a picture or a PDF. The app reads the shop, the date, the products, the quantities and the prices, discounts included.",
+		"check": "<strong>You check before saving.</strong> The lines it is not sure of come first, and you can correct everything.",
+		"pantry": "<strong>Your shopping goes into the pantry</strong> and leaves <shopping>your shopping list</shopping>.",
+		"old": "<strong>An old receipt</strong> completes your history without changing your stock.",
+		"alt": "Receipt to check on a phone: one doubtful line at the top, then the food with its quantity and price, and the laundry liquid apart."
+	},
+	"history": {
+		"title": "The price per kilo, from one purchase to the next.",
+		"text": "You cannot compare a 75 g pack and a 100 g pack by their price. So the app works out the price per kilo or per litre of each purchase, and shows it on a curve.",
+		"shops": "<strong>The cheapest of your shops</strong> is shown for each product. It comes from your receipts, not from a price survey.",
+		"rise": "<strong>A rise of 10% or more</strong> in the same shop is pointed out when you open the details of your shopping.",
+		"alt": "Price of chicken on a phone: a curve of six purchases, the cheapest shop, then each purchase with its price per kilo."
+	},
+	"month": {
+		"title": "Your spending, month by month.",
+		"text": "You see what you spent over six months, the share of food and the rest, then the detail by category: meat, fruit, drinks.",
+		"search": "<strong>Search for a product</strong> to find when you bought it, where and at what price.",
+		"household": "<strong>The history is shared by <sharing>your household</sharing>.</strong> The person who created it can turn price tracking off.",
+		"alt": "December spending on a phone: the total, the last six months as bars and the detail by category."
+	},
+	"cost": {
+		"title": "The cost of a recipe and of your next list.",
+		"text": "From your last purchases, the app estimates what a serving of <recipes>your recipes</recipes> costs, and what your shopping list will cost.",
+		"unknown": "<strong>A product with no known price</strong> is listed apart, never guessed.",
+		"alt": "Cost of a tabbouleh on a phone: the total, the price per serving and that of each ingredient."
+	},
+	"data": {
+		"title": "What becomes of your receipt.",
+		"text": "The receipt is read by Claude, the model of Anthropic, in the United States. The app deletes the file as soon as it is read and only keeps the lines. The details are in the <privacy>privacy notice</privacy>.",
+		"cashback": "<strong>This is not a cashback app</strong>: your purchases are neither sold nor used for advertising.",
+		"limit": "<strong>You can scan 60 receipts a month</strong>, for free.",
+		"assistant": "<strong>Your <assistant>AI assistant</assistant></strong> can also add your old receipts to the history."
+	},
+	"start": "Start with your last receipt."
+}

@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "Wat kan de assistent in mijn voorraadkast doen?",
-		"answer": "Er zijn achttien acties: je huishoudens zien, de voorraad, de boodschappenlijst en de recepten lezen, een ingrediënt toevoegen, wijzigen of verwijderen, uit de voorraad halen wat je voor een gerecht hebt gebruikt, de boodschappenlijst vullen en de boodschappen opruimen, en een recept opslaan, wijzigen of verwijderen. De assistent ziet alleen de huishoudens waar je bij hoort, en je trekt de toegang in wanneer je wilt."
+		"answer": "De assistent leest en wijzigt, als jij het vraagt, de voorraad, de boodschappenlijst, de recepten en de geschiedenis van je aankopen. De assistent ziet alleen de huishoudens waar je bij hoort, en je trekt de toegang in wanneer je wilt."
 	},
 	"dates": {
 		"question": "Wat is het verschil tussen TGT en THT?",
@@ -38,6 +38,10 @@
 	},
 	"data": {
 		"question": "Waar worden mijn gegevens bewaard?",
-		"answer": "Op een server in Duitsland, in de Europese Unie. Je verwijdert ze wanneer je wilt via je account. Een gedeeld huishouden blijft bestaan voor de andere leden."
+		"answer": "Op een server in Duitsland, in de Europese Unie. Je verwijdert ze wanneer je wilt via je account. Een gedeeld huishouden blijft bestaan voor de andere leden. Alleen de bonnen die je scant gaan naar de Verenigde Staten, om gelezen te worden."
+	},
+	"receipts": {
+		"question": "Kan ik een kassabon scannen?",
+		"answer": "Ja, als foto, afbeelding of pdf, tot 60 per maand. De app leest de producten, de hoeveelheden en de prijzen, en jij controleert voor je opslaat. De bon wordt gelezen door Claude, in de Verenigde Staten, en het bestand wordt daarna verwijderd."
 	}
 }

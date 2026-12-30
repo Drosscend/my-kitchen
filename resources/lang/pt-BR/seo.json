@@ -26,5 +26,9 @@
 	"expiry": {
 		"title": "App de controle de validade dos alimentos da geladeira",
 		"description": "Anote a data de validade de cada produto: o que vence primeiro sobe para o topo, e um e-mail ou uma notificação avisa de manhã. App gratuito."
+	},
+	"prices": {
+		"title": "Acompanhar os preços do mercado com seus cupons",
+		"description": "Escaneie seus cupons em foto ou PDF: preço por quilo de cada produto, loja mais barata segundo suas compras e gastos por mês. Grátis."
 	}
 }

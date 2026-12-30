@@ -111,6 +111,7 @@ export const controllers = {
     HouseholdSharing: () => import('#app/shared/controllers/household_sharing_controller'),
     Legal: () => import('#app/shared/controllers/legal_controller'),
     Liveness: () => import('#app/shared/controllers/liveness_controller'),
+    PriceTracker: () => import('#app/shared/controllers/price_tracker_controller'),
     RecipeApp: () => import('#app/shared/controllers/recipe_app_controller'),
     Robots: () => import('#app/shared/controllers/robots_controller'),
     ShoppingList: () => import('#app/shared/controllers/shopping_list_controller'),

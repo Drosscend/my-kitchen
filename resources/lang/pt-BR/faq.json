@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "O que o assistente pode fazer na minha despensa?",
-		"answer": "Ele tem dezoito ações: ver suas casas, ler o estoque, a lista de compras e as receitas, adicionar, editar ou remover um ingrediente, tirar do estoque o que um prato usou, preencher a lista de compras e guardar as compras, e salvar, editar ou excluir uma receita. Ele só vê as casas de que você faz parte, e você retira o acesso quando quiser."
+		"answer": "Ele lê e altera, quando você pede, o estoque, a lista de compras, as receitas e o histórico das suas compras. Ele só vê as casas de que você faz parte, e você retira o acesso quando quiser."
 	},
 	"dates": {
 		"question": "Qual é a diferença entre “validade” e “melhor antes”?",
@@ -38,6 +38,10 @@
 	},
 	"data": {
 		"question": "Onde ficam meus dados?",
-		"answer": "Em um servidor na Alemanha, na União Europeia. Você os exclui quando quiser pela sua conta. Uma casa compartilhada fica com os outros membros."
+		"answer": "Em um servidor na Alemanha, na União Europeia. Você os exclui quando quiser pela sua conta. Uma casa compartilhada fica com os outros membros. Só os cupons que você escaneia são enviados aos Estados Unidos, pelo tempo da leitura."
+	},
+	"receipts": {
+		"question": "Dá para escanear um cupom fiscal?",
+		"answer": "Sim, em foto, imagem ou PDF, até 60 por mês. O aplicativo lê os produtos, as quantidades e os preços, e você confere antes de salvar. O cupom é lido pelo Claude, nos Estados Unidos, e o arquivo é apagado em seguida."
 	}
 }

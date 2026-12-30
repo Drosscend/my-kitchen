@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "¿Qué puede hacer el asistente en mi despensa?",
-		"answer": "Dispone de dieciocho acciones: ver tus hogares, leer el inventario, la lista de la compra y las recetas, añadir, modificar o quitar un ingrediente, descontar lo que se ha usado en un plato, rellenar la lista de la compra y colocar la compra, y guardar, modificar o eliminar una receta. Solo ve los hogares de los que formas parte, y le retiras el acceso cuando quieras."
+		"answer": "Lee y modifica, cuando se lo pides, el inventario, la lista de la compra, las recetas y el historial de tus compras. Solo ve los hogares de los que formas parte, y le retiras el acceso cuando quieras."
 	},
 	"dates": {
 		"question": "¿Qué diferencia hay entre la caducidad y el consumo preferente?",
@@ -38,6 +38,10 @@
 	},
 	"data": {
 		"question": "¿Dónde se guardan mis datos?",
-		"answer": "En un servidor en Alemania, dentro de la Unión Europea. Los eliminas cuando quieras desde tu cuenta. Un hogar compartido se queda con sus demás miembros."
+		"answer": "En un servidor en Alemania, dentro de la Unión Europea. Los eliminas cuando quieras desde tu cuenta. Un hogar compartido se queda con sus demás miembros. Solo los tiques que escaneas se envían a Estados Unidos, el tiempo de leerlos."
+	},
+	"receipts": {
+		"question": "¿Se puede escanear un tique de compra?",
+		"answer": "Sí, en foto, imagen o PDF, hasta 60 al mes. La app lee los productos, las cantidades y los precios, y tú lo revisas antes de guardar. El tique lo lee Claude, en Estados Unidos, y después se elimina el archivo."
 	}
 }

@@ -22,6 +22,7 @@ export type ScannedRoutes = {
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
     'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.prices': { paramsTuple?: []; params?: {} }
     'features.sharing': { paramsTuple?: []; params?: {} }
     'features.assistant': { paramsTuple?: []; params?: {} }
     'legal.show': { paramsTuple?: []; params?: {} }
@@ -29,6 +30,7 @@ export type ScannedRoutes = {
     'localized.features.recipes': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.expiry': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.shopping': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.prices': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.sharing': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.assistant': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.legal.show': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
@@ -128,6 +130,7 @@ export type ScannedRoutes = {
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
     'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.prices': { paramsTuple?: []; params?: {} }
     'features.sharing': { paramsTuple?: []; params?: {} }
     'features.assistant': { paramsTuple?: []; params?: {} }
     'legal.show': { paramsTuple?: []; params?: {} }
@@ -135,6 +138,7 @@ export type ScannedRoutes = {
     'localized.features.recipes': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.expiry': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.shopping': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.prices': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.sharing': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.assistant': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.legal.show': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
@@ -182,6 +186,7 @@ export type ScannedRoutes = {
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
     'features.shopping': { paramsTuple?: []; params?: {} }
+    'features.prices': { paramsTuple?: []; params?: {} }
     'features.sharing': { paramsTuple?: []; params?: {} }
     'features.assistant': { paramsTuple?: []; params?: {} }
     'legal.show': { paramsTuple?: []; params?: {} }
@@ -189,6 +194,7 @@ export type ScannedRoutes = {
     'localized.features.recipes': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.expiry': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.shopping': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
+    'localized.features.prices': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.sharing': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.features.assistant': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'localized.legal.show': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }

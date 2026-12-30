@@ -7,7 +7,9 @@
 		"search": "<strong>Die Suche nach Zutaten</strong> findet alle Rezepte für die Zucchini, die noch übrig ist.",
 		"notes": "<strong>Notizen</strong> merken sich deine Kniffe fürs nächste Mal.",
 		"copy": "<strong>„Rezept kopieren“</strong> macht daraus einen Text zum Verschicken.",
-		"shared": "<strong>Eine gemeinsame Sammlung</strong>: Wenn ihr <sharing>als Familie teilt</sharing>, können alle Rezepte ergänzen und verbessern."
+		"shared": "<strong>Eine gemeinsame Sammlung</strong>: Wenn ihr <sharing>als Familie teilt</sharing>, können alle Rezepte ergänzen und verbessern.",
+		"stock": "<strong>Was dir fehlt</strong>, wird für jedes Rezept gezählt und kommt auf <shopping>deine Einkaufsliste</shopping>, sobald du es planst.",
+		"cost": "<strong>Die Kosten pro Portion</strong> erscheinen, sobald <prices>deine Kassenbons</prices> die Preise der Zutaten liefern."
 	},
 	"steps": {
 		"title": "Die Mengen in jedem Schritt.",
@@ -17,7 +19,8 @@
 	},
 	"cooking": {
 		"title": "Ein Kochmodus zum Mitmachen.",
-		"text": "Der Kochmodus zeigt das Rezept im Vollbild, einen Schritt nach dem anderen. Wer mitkocht, scannt einen QR-Code oder gibt einen sechsstelligen Code ein, ganz ohne Konto. Wechselt jemand den Schritt oder startet einen Timer, ziehen alle Bildschirme mit."
+		"text": "Der Kochmodus zeigt das Rezept im Vollbild, einen Schritt nach dem anderen. Wer mitkocht, scannt einen QR-Code oder gibt einen sechsstelligen Code ein, ganz ohne Konto. Wechselt jemand den Schritt oder startet einen Timer, ziehen alle Bildschirme mit.",
+		"after": "Am Ende nimmt die App aus dem Vorrat, was das Rezept verbraucht hat, und lagert die Portionen ein, die du im Kühlschrank oder Gefrierfach aufhebst."
 	},
 	"assistant": {
 		"title": "Dein Assistent schreibt das Rezept für dich.",

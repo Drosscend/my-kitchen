@@ -26,5 +26,9 @@
 	"expiry": {
 		"title": "Ablaufdatum-App: MHD von Lebensmitteln im Blick behalten",
 		"description": "Trag MHD oder Verbrauchsdatum ein: Was bald abläuft, steht oben, und morgens warnt dich eine E-Mail oder Mitteilung. Kostenlose App gegen Verschwendung."
+	},
+	"prices": {
+		"title": "Lebensmittelpreise verfolgen mit deinen Kassenbons",
+		"description": "Scanne deine Kassenbons als Foto oder PDF: Kilopreis jedes Produkts, günstigstes Geschäft nach deinen Einkäufen und Ausgaben pro Monat. Kostenlos."
 	}
 }

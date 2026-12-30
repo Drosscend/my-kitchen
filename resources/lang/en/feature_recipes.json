@@ -7,7 +7,9 @@
 		"search": "<strong>A search by ingredient</strong> finds every recipe that uses the courgette you have left.",
 		"notes": "<strong>Notes</strong> keep your tweaks for next time.",
 		"copy": "<strong>“Copy the recipe”</strong> turns it into text to send to a friend.",
-		"shared": "<strong>A shared library</strong>: with <sharing>family sharing</sharing>, everyone adds and corrects recipes."
+		"shared": "<strong>A shared library</strong>: with <sharing>family sharing</sharing>, everyone adds and corrects recipes.",
+		"stock": "<strong>What you are missing</strong> is counted for each recipe, and joins <shopping>your shopping list</shopping> when you plan it.",
+		"cost": "<strong>The cost per serving</strong> shows as soon as <prices>your receipts</prices> give the price of the ingredients."
 	},
 	"steps": {
 		"title": "Quantities in every step.",
@@ -17,7 +19,8 @@
 	},
 	"cooking": {
 		"title": "A cooking mode to follow together.",
-		"text": "The cooking mode shows the recipe full screen, one step at a time. Your friends join by scanning a QR code or typing a six-digit code, without an account. When someone changes step or starts a timer, every screen follows."
+		"text": "The cooking mode shows the recipe full screen, one step at a time. Your friends join by scanning a QR code or typing a six-digit code, without an account. When someone changes step or starts a timer, every screen follows.",
+		"after": "At the end, the app takes what the recipe used out of your stock, and stores the servings you keep in the fridge or the freezer."
 	},
 	"assistant": {
 		"title": "Your assistant writes the recipe for you.",

@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "Cosa può fare l’assistente nella mia dispensa?",
-		"answer": "Ha a disposizione diciotto azioni: vedere le tue case, leggere l’inventario, la lista della spesa e le ricette, aggiungere, modificare o rimuovere un ingrediente, togliere dalle scorte quello che un piatto ha usato, riempire la lista della spesa e mettere via la spesa, e salvare, modificare o eliminare una ricetta. Vede solo le case di cui fai parte, e gli togli l’accesso quando vuoi."
+		"answer": "Legge e modifica, quando glielo chiedi, l’inventario, la lista della spesa, le ricette e lo storico dei tuoi acquisti. Vede solo le case di cui fai parte, e gli togli l’accesso quando vuoi."
 	},
 	"dates": {
 		"question": "Che differenza c’è tra data di scadenza e TMC?",
@@ -38,6 +38,10 @@
 	},
 	"data": {
 		"question": "Dove sono conservati i miei dati?",
-		"answer": "Su un server in Germania, nell’Unione europea. Li elimini quando vuoi dal tuo account. Una casa condivisa resta agli altri membri."
+		"answer": "Su un server in Germania, nell’Unione europea. Li elimini quando vuoi dal tuo account. Una casa condivisa resta agli altri membri. Solo gli scontrini che scansioni vengono inviati negli Stati Uniti, il tempo di leggerli."
+	},
+	"receipts": {
+		"question": "Si può scansionare uno scontrino?",
+		"answer": "Sì, come foto, immagine o PDF, fino a 60 al mese. L’app legge i prodotti, le quantità e i prezzi, poi controlli prima di salvare. Lo scontrino è letto da Claude, negli Stati Uniti, e il file viene eliminato subito dopo."
 	}
 }

@@ -73,6 +73,18 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 									}}
 								/>
 							</Point>
+							<Point swatch="cornflower">
+								<RichText
+									id="feature_assistant.ask.receipts"
+									values={{
+										prices: (chunks) => (
+											<PublicLink page="features.prices" className="font-medium text-primary hover:underline">
+												{chunks}
+											</PublicLink>
+										),
+									}}
+								/>
+							</Point>
 						</ul>
 					</div>
 					<div className="flex flex-col gap-5">

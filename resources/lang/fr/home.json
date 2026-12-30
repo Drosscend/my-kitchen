@@ -54,5 +54,12 @@
 		"data_value": "Supprimées quand tu veux depuis ton compte",
 		"guests": "Invités en cuisine",
 		"guests_value": "Sans compte"
+	},
+	"prices": {
+		"title": "Le prix de tes courses, ticket après ticket.",
+		"text": "Scanne ton ticket de caisse : tes achats se rangent, et leur prix est retenu. Tu suis le prix au kilo de chaque produit, le magasin où tu l’as payé le moins cher et tes dépenses du mois.",
+		"more": "Le suivi des prix en détail",
+		"history_alt": "Prix du poulet sur téléphone : une courbe de six achats, le magasin le moins cher, puis chaque achat avec son prix au kilo.",
+		"spending_alt": "Dépenses de décembre sur téléphone : le total, les six derniers mois en barres et le détail par catégorie."
 	}
 }

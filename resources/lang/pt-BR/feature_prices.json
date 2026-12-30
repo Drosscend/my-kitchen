@@ -1,0 +1,40 @@
+{
+	"title": "Acompanhe o preço das suas compras, cupom após cupom.",
+	"lead": "Escaneie seu cupom fiscal: o Mon Garde-Manger guarda o preço de cada produto, organiza suas compras e mostra em qual loja você pagou menos.",
+	"scan": {
+		"title": "Um cupom basta para anotar tudo.",
+		"text": "Tire uma foto do cupom, ou escolha uma imagem ou um PDF. O aplicativo lê a loja, a data, os produtos, as quantidades e os preços, já com os descontos.",
+		"check": "<strong>Você confere antes de salvar.</strong> As linhas duvidosas ficam no topo, e você pode corrigir tudo.",
+		"pantry": "<strong>Suas compras vão para a despensa</strong> e saem da <shopping>sua lista de compras</shopping>.",
+		"old": "<strong>Um cupom antigo</strong> completa seu histórico sem mudar o estoque.",
+		"alt": "Cupom para conferir no celular: uma linha duvidosa no topo, depois os alimentos com quantidade e preço, e o sabão líquido à parte."
+	},
+	"history": {
+		"title": "O preço por quilo, de uma compra a outra.",
+		"text": "Um pacote de 75 g e outro de 100 g não se comparam pelo preço. Por isso o aplicativo calcula o preço por quilo ou por litro de cada compra e o mostra em uma curva.",
+		"shops": "<strong>A mais barata das suas lojas</strong> aparece em cada produto. O dado vem dos seus cupons, não de uma pesquisa de preços.",
+		"rise": "<strong>Um aumento de pelo menos 10%</strong> na mesma loja é indicado quando você abre os detalhes das compras.",
+		"alt": "Preço do frango no celular: uma curva com seis compras, a loja mais barata e cada compra com seu preço por quilo."
+	},
+	"month": {
+		"title": "Seus gastos, mês a mês.",
+		"text": "Você vê quanto gastou em seis meses, a parte dos alimentos e a do resto, e depois o detalhe por categoria: carnes, frutas, bebidas.",
+		"search": "<strong>Busque um produto</strong> para saber quando o comprou, onde e por quanto.",
+		"household": "<strong>O histórico é comum à <sharing>sua casa</sharing>.</strong> Quem a criou pode desligar o acompanhamento de preços.",
+		"alt": "Gastos de dezembro no celular: o total, os últimos seis meses em barras e o detalhe por categoria."
+	},
+	"cost": {
+		"title": "O custo de uma receita e da sua próxima lista.",
+		"text": "A partir das suas últimas compras, o aplicativo estima quanto custa uma porção das <recipes>suas receitas</recipes> e quanto vai custar sua lista de compras.",
+		"unknown": "<strong>Um produto sem preço conhecido</strong> aparece à parte, nunca é adivinhado.",
+		"alt": "Custo de um tabule no celular: o total, o preço por porção e o de cada ingrediente."
+	},
+	"data": {
+		"title": "O que acontece com seu cupom.",
+		"text": "O cupom é lido pelo Claude, o modelo da Anthropic, nos Estados Unidos. O aplicativo apaga o arquivo assim que ele é lido e guarda apenas as linhas. Os detalhes estão nos <privacy>dados pessoais</privacy>.",
+		"cashback": "<strong>Não é um aplicativo de cashback</strong>: suas compras não são vendidas nem usadas para publicidade.",
+		"limit": "<strong>Você pode escanear 60 cupons por mês</strong>, de graça.",
+		"assistant": "<strong>Seu <assistant>assistente de IA</assistant></strong> também pode adicionar seus cupons antigos ao histórico."
+	},
+	"start": "Comece pelo seu último cupom."
+}

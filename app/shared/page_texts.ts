@@ -16,6 +16,7 @@ const PRESENTATION_TEXTS = [
 	'faq',
 	'feature_assistant',
 	'feature_expiry',
+	'feature_prices',
 	'feature_recipes',
 	'feature_sharing',
 	'feature_shopping',

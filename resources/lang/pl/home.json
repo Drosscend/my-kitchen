@@ -54,5 +54,12 @@
 		"data_value": "Usuniesz je na swoim koncie, kiedy zechcesz",
 		"guests": "Goście w kuchni",
 		"guests_value": "Bez konta"
+	},
+	"prices": {
+		"title": "Ceny twoich zakupów, paragon po paragonie.",
+		"text": "Zeskanuj paragon: zakupy trafiają do spiżarni, a ich cena zostaje zapamiętana. Śledzisz cenę za kilogram każdego produktu, sklep, w którym płacisz najmniej, i wydatki w miesiącu.",
+		"more": "Więcej o śledzeniu cen",
+		"history_alt": "Cena kurczaka na telefonie: wykres sześciu zakupów, najtańszy sklep i każdy zakup z ceną za kilogram.",
+		"spending_alt": "Wydatki z grudnia na telefonie: suma, ostatnie sześć miesięcy na słupkach i podział na kategorie."
 	}
 }

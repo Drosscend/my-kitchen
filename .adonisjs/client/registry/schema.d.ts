@@ -242,6 +242,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
     }
   }
+  'features.prices': {
+    methods: ["GET","HEAD"]
+    pattern: '/price-tracker'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/price_tracker_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/price_tracker_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/price_tracker_controller').default['render']>>>
+    }
+  }
   'features.sharing': {
     methods: ["GET","HEAD"]
     pattern: '/household-sharing'
@@ -331,6 +344,19 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/shopping_list_controller').default['render']>>>
+    }
+  }
+  'localized.features.prices': {
+    methods: ["GET","HEAD"]
+    pattern: '/:locale/price-tracker'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { locale: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/shared/controllers/price_tracker_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/shared/controllers/price_tracker_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/shared/controllers/price_tracker_controller').default['render']>>>
     }
   }
   'localized.features.sharing': {

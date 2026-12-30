@@ -54,5 +54,12 @@
 		"data_value": "Jederzeit über dein Konto löschbar",
 		"guests": "Gäste beim Kochen",
 		"guests_value": "Ohne Konto"
+	},
+	"prices": {
+		"title": "Der Preis deiner Einkäufe, Kassenbon für Kassenbon.",
+		"text": "Scanne deinen Kassenbon: Deine Einkäufe werden eingeräumt und ihr Preis wird gemerkt. Du verfolgst den Kilopreis jedes Produkts, das Geschäft, in dem du am wenigsten bezahlt hast, und deine Ausgaben im Monat.",
+		"more": "Mehr zur Preisverfolgung",
+		"history_alt": "Preis für Hähnchen auf dem Handy: eine Kurve mit sechs Einkäufen, das günstigste Geschäft und jeder Einkauf mit seinem Kilopreis.",
+		"spending_alt": "Ausgaben im Dezember auf dem Handy: die Summe, die letzten sechs Monate als Balken und die Aufteilung nach Kategorie."
 	}
 }

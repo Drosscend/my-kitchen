@@ -7,7 +7,9 @@
 		"search": "<strong>Una búsqueda por ingrediente</strong> encuentra todas las recetas que usan ese calabacín que te queda.",
 		"notes": "<strong>Las notas</strong> guardan tus retoques para la próxima vez.",
 		"copy": "<strong>«Copiar la receta»</strong> la convierte en texto para mandársela a quien quieras.",
-		"shared": "<strong>Un recetario común</strong>: al <sharing>compartir en familia</sharing>, todos añaden y corrigen recetas."
+		"shared": "<strong>Un recetario común</strong>: al <sharing>compartir en familia</sharing>, todos añaden y corrigen recetas.",
+		"stock": "<strong>Lo que te falta</strong> se cuenta en cada receta, y pasa a <shopping>tu lista de la compra</shopping> cuando la planificas.",
+		"cost": "<strong>El coste por ración</strong> aparece en cuanto <prices>tus tiques</prices> dan el precio de los ingredientes."
 	},
 	"steps": {
 		"title": "Las cantidades, en cada paso.",
@@ -17,7 +19,8 @@
 	},
 	"cooking": {
 		"title": "Un modo cocina para seguir en compañía.",
-		"text": "El modo cocina muestra la receta a pantalla completa, un paso cada vez. Los tuyos se unen escaneando un código QR o escribiendo un código de seis cifras, sin crear una cuenta. Cuando alguien cambia de paso o pone un temporizador, todas las pantallas lo siguen."
+		"text": "El modo cocina muestra la receta a pantalla completa, un paso cada vez. Los tuyos se unen escaneando un código QR o escribiendo un código de seis cifras, sin crear una cuenta. Cuando alguien cambia de paso o pone un temporizador, todas las pantallas lo siguen.",
+		"after": "Al terminar, la app descuenta del stock lo que ha usado la receta, y guarda las raciones que dejas en la nevera o en el congelador."
 	},
 	"assistant": {
 		"title": "Tu asistente escribe la receta por ti.",

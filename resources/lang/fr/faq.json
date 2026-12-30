@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "Que peut faire l’assistant dans mon garde-manger ?",
-		"answer": "Il dispose de dix-huit actions : voir tes foyers, lire l’inventaire, la liste de courses et les recettes, ajouter, modifier ou retirer un ingrédient, retirer du stock ce qu’un plat a utilisé, remplir la liste de courses et ranger les achats, et enregistrer, modifier ou supprimer une recette. Il ne voit que les foyers dont tu fais partie, et tu lui retires l’accès quand tu veux."
+		"answer": "Il lit et modifie, à ta demande, l’inventaire, la liste de courses, les recettes et l’historique de tes achats. Il ne voit que les foyers dont tu fais partie, et tu lui retires l’accès quand tu veux."
 	},
 	"dates": {
 		"question": "Quelle différence entre une DLC et une DDM ?",
@@ -38,6 +38,10 @@
 	},
 	"data": {
 		"question": "Où sont stockées mes données ?",
-		"answer": "Sur un serveur en Allemagne, dans l’Union européenne. Tu les supprimes quand tu veux depuis ton compte. Un foyer partagé reste à ses autres membres."
+		"answer": "Sur un serveur en Allemagne, dans l’Union européenne. Tu les supprimes quand tu veux depuis ton compte. Un foyer partagé reste à ses autres membres. Seuls les tickets que tu scannes sont envoyés aux États-Unis, le temps d’être lus."
+	},
+	"receipts": {
+		"question": "Peut-on scanner un ticket de caisse ?",
+		"answer": "Oui, en photo, en image ou en PDF, jusqu’à 60 par mois. L’application lit les produits, les quantités et les prix, puis tu vérifies avant d’enregistrer. Le ticket est lu par Claude, aux États-Unis, et le fichier est supprimé ensuite."
 	}
 }

@@ -1,0 +1,40 @@
+{
+	"title": "Volg de prijs van je boodschappen, bon na bon.",
+	"lead": "Scan je kassabon: Mon Garde-Manger onthoudt de prijs van elk product, bergt je boodschappen op en laat zien in welke winkel je het minst betaalde.",
+	"scan": {
+		"title": "Eén bon is genoeg om alles te noteren.",
+		"text": "Maak een foto van je bon, of kies een afbeelding of een pdf. De app leest de winkel, de datum, de producten, de hoeveelheden en de prijzen, met de kortingen erin verwerkt.",
+		"check": "<strong>Je controleert voor je opslaat.</strong> Onzekere regels staan bovenaan, en je kunt alles verbeteren.",
+		"pantry": "<strong>Je boodschappen gaan naar de voorraad</strong> en verdwijnen van <shopping>je boodschappenlijst</shopping>.",
+		"old": "<strong>Een oude bon</strong> vult je geschiedenis aan zonder je voorraad te veranderen.",
+		"alt": "Bon om te controleren op de telefoon: bovenaan een onzekere regel, dan het eten met hoeveelheid en prijs, en het wasmiddel apart."
+	},
+	"history": {
+		"title": "De kiloprijs, van aankoop tot aankoop.",
+		"text": "Een zakje van 75 g en een van 100 g vergelijk je niet op prijs. Daarom berekent de app van elke aankoop de prijs per kilo of per liter en toont die in een grafiek.",
+		"shops": "<strong>De goedkoopste van je winkels</strong> staat bij elk product. Dat komt van je eigen bonnen, niet uit een prijsonderzoek.",
+		"rise": "<strong>Een stijging van minstens 10%</strong> in dezelfde winkel wordt gemeld als je de details van je boodschappen opent.",
+		"alt": "Prijs van kip op de telefoon: een grafiek met zes aankopen, de goedkoopste winkel en elke aankoop met de kiloprijs."
+	},
+	"month": {
+		"title": "Je uitgaven, maand na maand.",
+		"text": "Je ziet wat je in zes maanden hebt uitgegeven, het deel voor eten en de rest, en daarna de verdeling per categorie: vlees, fruit, dranken.",
+		"search": "<strong>Zoek een product</strong> om te zien wanneer je het kocht, waar en voor welke prijs.",
+		"household": "<strong>De geschiedenis is van <sharing>je hele huishouden</sharing>.</strong> Wie het heeft aangemaakt, kan het volgen van prijzen uitzetten.",
+		"alt": "Uitgaven van december op de telefoon: het totaal, de laatste zes maanden als staven en de verdeling per categorie."
+	},
+	"cost": {
+		"title": "Wat een recept en je volgende lijst kosten.",
+		"text": "Op basis van je laatste aankopen schat de app wat een portie van <recipes>je recepten</recipes> kost, en wat je boodschappenlijst gaat kosten.",
+		"unknown": "<strong>Een product zonder bekende prijs</strong> staat apart vermeld en wordt nooit gegokt.",
+		"alt": "Kosten van tabouleh op de telefoon: het totaal, de prijs per portie en die van elk ingrediënt."
+	},
+	"data": {
+		"title": "Wat er met je bon gebeurt.",
+		"text": "De bon wordt gelezen door Claude, het model van Anthropic, in de Verenigde Staten. De app verwijdert het bestand zodra het gelezen is en bewaart alleen de regels. De details staan bij de <privacy>persoonsgegevens</privacy>.",
+		"cashback": "<strong>Dit is geen cashback-app</strong>: je aankopen worden niet verkocht en niet voor reclame gebruikt.",
+		"limit": "<strong>Je kunt 60 bonnen per maand scannen</strong>, gratis.",
+		"assistant": "<strong>Je <assistant>AI-assistent</assistant></strong> kan ook oude bonnen aan de geschiedenis toevoegen."
+	},
+	"start": "Begin met je laatste bon."
+}

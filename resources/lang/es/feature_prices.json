@@ -1,0 +1,40 @@
+{
+	"title": "Sigue el precio de tu compra, tique a tique.",
+	"lead": "Escanea tu tique: Mon Garde-Manger recuerda el precio de cada producto, guarda tu compra y te muestra en qué tienda pagaste menos.",
+	"scan": {
+		"title": "Un tique basta para anotarlo todo.",
+		"text": "Haz una foto de tu tique, o elige una imagen o un PDF. La app lee la tienda, la fecha, los productos, las cantidades y los precios, con los descuentos incluidos.",
+		"check": "<strong>Lo revisas antes de guardar.</strong> Las líneas dudosas están arriba, y puedes corregirlo todo.",
+		"pantry": "<strong>Tu compra pasa a la despensa</strong> y sale de <shopping>tu lista de la compra</shopping>.",
+		"old": "<strong>Un tique antiguo</strong> completa tu historial sin cambiar tu stock.",
+		"alt": "Tique por revisar en el móvil: una línea dudosa arriba, luego los alimentos con su cantidad y su precio, y el detergente aparte."
+	},
+	"history": {
+		"title": "El precio por kilo, de una compra a otra.",
+		"text": "Un paquete de 75 g y otro de 100 g no se comparan por su precio. Por eso la app calcula el precio por kilo o por litro de cada compra y lo muestra en una curva.",
+		"shops": "<strong>La más barata de tus tiendas</strong> aparece en cada producto. El dato sale de tus tiques, no de un estudio de precios.",
+		"rise": "<strong>Una subida de al menos un 10 %</strong> en la misma tienda se señala cuando abres el detalle de tu compra.",
+		"alt": "Precio del pollo en el móvil: una curva de seis compras, la tienda más barata y cada compra con su precio por kilo."
+	},
+	"month": {
+		"title": "Tus gastos, mes a mes.",
+		"text": "Ves lo que has gastado en seis meses, la parte de alimentación y la del resto, y después el detalle por categoría: carnes, frutas, bebidas.",
+		"search": "<strong>Busca un producto</strong> para saber cuándo lo compraste, dónde y a qué precio.",
+		"household": "<strong>El historial es común a <sharing>tu hogar</sharing>.</strong> Quien lo creó puede desactivar el seguimiento de precios.",
+		"alt": "Gastos de diciembre en el móvil: el total, los últimos seis meses en barras y el detalle por categoría."
+	},
+	"cost": {
+		"title": "El coste de una receta y de tu próxima lista.",
+		"text": "A partir de tus últimas compras, la app estima cuánto cuesta una ración de <recipes>tus recetas</recipes> y cuánto costará tu lista de la compra.",
+		"unknown": "<strong>Un producto sin precio conocido</strong> se indica aparte, nunca se adivina.",
+		"alt": "Coste de un tabulé en el móvil: el total, el precio por ración y el de cada ingrediente."
+	},
+	"data": {
+		"title": "Qué pasa con tu tique.",
+		"text": "El tique lo lee Claude, el modelo de Anthropic, en Estados Unidos. La app elimina el archivo en cuanto se lee y solo guarda las líneas. El detalle está en los <privacy>datos personales</privacy>.",
+		"cashback": "<strong>No es una app de reembolsos</strong>: tus compras ni se venden ni se usan para publicidad.",
+		"limit": "<strong>Puedes escanear 60 tiques al mes</strong>, gratis.",
+		"assistant": "<strong>Tu <assistant>asistente de IA</assistant></strong> también puede añadir tus tiques antiguos al historial."
+	},
+	"start": "Empieza por tu último tique."
+}

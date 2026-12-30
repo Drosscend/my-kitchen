@@ -4,12 +4,12 @@
 	"list_alt": "Liste de 23 articles triée par rayon : fruits et légumes, frais, épicerie, surgelés et autres.",
 	"fills": {
 		"title": "Une liste qui se remplit avant les courses.",
-		"text": "Une partie de la liste vient de ton stock et de tes recettes. Tu complètes en tapant quelques lettres : pour un produit courant, la quantité et le rayon sont déjà remplis.",
+		"text": "Une partie de la liste vient de ton stock et de tes recettes. Tu complètes en tapant quelques lettres : le rayon d’un produit courant est déjà rempli.",
 		"ran_out_alt": "Inventaire sur téléphone : le riz basmati est à zéro et un message annonce qu’il est ajouté aux courses, avec un bouton « Annuler ».",
 		"ran_out_title": "Ce que tu viens de terminer",
-		"ran_out": "Le riz tombe à zéro dans l’inventaire : il s’ajoute à la liste, avec la quantité de ton dernier achat. Si tu ne comptes pas en racheter, tu annules.",
+		"ran_out": "Le riz tombe à zéro dans l’inventaire : il s’ajoute à la liste. Si tu ne comptes pas en racheter, tu annules.",
 		"threshold": "Pour ce qui ne doit jamais manquer, fixe un seuil de stock bas. Le produit s’ajoute dès que tu passes en dessous.",
-		"recipe_alt": "Ingrédients d’un taboulé : la semoule, les tomates et le concombre sont cochés, les autres sont en stock.",
+		"recipe_alt": "Ingrédients d’un taboulé : la semoule, les tomates et le concombre sont à acheter, les autres sont en stock.",
 		"recipe_title": "Ce qu’il te faut pour une recette",
 		"recipe": "Tu prévois un taboulé ? Depuis <recipes>la recette</recipes>, « Ajouter aux courses » met dans ta liste la semoule, les tomates et le concombre, absents de ton inventaire.",
 		"several": "Tu prévois plusieurs recettes ? Leurs besoins s’additionnent, et ce que tu as déjà en est retiré."
@@ -17,20 +17,21 @@
 	"store": {
 		"title": "En magasin, un rayon après l’autre.",
 		"text": "Les fruits et légumes, le frais, l’épicerie et les surgelés ont chacun leur carte. Tu coches un article, il quitte la liste et rejoint le panier : l’écran ne montre plus que ce qu’il te reste à prendre.",
-		"hesitate": "<strong>Tu hésites à en reprendre ?</strong> La fiche d’un article indique ce qu’il t’en reste chez toi.",
+		"hesitate": "<strong>Tu hésites à en reprendre ?</strong> La liste indique ce qu’il t’en reste chez toi.",
 		"mistake": "<strong>Un article coché par erreur</strong> revient dans la liste depuis le panier.",
 		"together": "<strong>Vous faites les courses à plusieurs ?</strong> <sharing>Partage la liste en famille</sharing> : chacun y ajoute ce qui manque.",
 		"phone_alt": "Liste de courses sur téléphone : 15 articles encore à acheter, rayon par rayon, et 8 dans le panier.",
 		"basket_alt": "Contenu du panier : tomates, concombre, avocats, yaourts, saumon fumé, riz basmati, semoule et éponges."
 	},
 	"back": {
-		"store_alt": "Écran « Ranger les achats » : les tomates et le concombre ont leur date, les avocats attendent la leur.",
+		"store_alt": "Écran « Dates des produits frais » : les tomates et le concombre ont leur date, les avocats attendent la leur.",
 		"pantry_alt": "Inventaire après le rangement : les mêmes produits, avec leur quantité et leur date de péremption.",
 		"title": "Au retour, tes achats passent dans l’inventaire.",
-		"text": "« Ranger les achats » reprend ton panier, avec les quantités. L’application te demande seulement une date pour les produits frais : trois jours, une semaine, deux semaines ou celle du paquet.",
+		"text": "« Ranger mes achats » reprend ton panier, avec les quantités. L’application te propose une date pour les produits frais : trois jours, une semaine, deux semaines ou celle du paquet.",
 		"known": "<strong>Un produit que tu as déjà</strong> reçoit un nouveau paquet, avec sa propre date.",
 		"first": "<strong>Ce qui périme d’abord</strong> remonte ensuite en haut de l’inventaire, grâce au <expiry>suivi des dates de péremption</expiry>.",
-		"household": "<strong>Les produits ménagers</strong> quittent la liste sans entrer dans l’inventaire, sauf si tu les coches."
+		"household": "<strong>Les produits ménagers</strong> quittent la liste sans entrer dans l’inventaire, sauf si tu les coches.",
+		"receipt": "<strong>Un ticket de caisse</strong> fait la même chose : <prices>scanne-le</prices>, et le prix de chaque produit est retenu."
 	},
 	"assistant": {
 		"title": "Ton assistant IA prépare la liste.",

@@ -99,6 +99,10 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							<p>{t('legal.terms.food')}</p>
 						</Subsection>
 
+						<Subsection title={t('legal.terms.receipts_title')}>
+							<p>{t('legal.terms.receipts')}</p>
+						</Subsection>
+
 						<Subsection title={t('legal.terms.liability_title')}>
 							<p>{t('legal.terms.liability')}</p>
 						</Subsection>

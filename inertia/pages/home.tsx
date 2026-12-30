@@ -152,6 +152,36 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 			</section>
 
 			<section className="border-y bg-card py-16 sm:py-24">
+				<div className="page-width grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+					<div className="flex flex-col gap-5">
+						<h2 className="text-4xl sm:text-5xl">{t('home.prices.title')}</h2>
+						<p className="text-lg text-muted-foreground">{t('home.prices.text')}</p>
+						<PublicLink page="features.prices" className="w-fit font-semibold text-primary hover:underline">
+							{t('home.prices.more')}
+						</PublicLink>
+					</div>
+					<div className="flex justify-center gap-4 sm:gap-6">
+						<img
+							src={`/landing/${locale}/price-history.webp`}
+							width={780}
+							height={1560}
+							loading="lazy"
+							alt={t('home.prices.history_alt')}
+							className="h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
+						/>
+						<img
+							src={`/landing/${locale}/spending-mobile.webp`}
+							width={780}
+							height={1560}
+							loading="lazy"
+							alt={t('home.prices.spending_alt')}
+							className="mt-10 h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
+						/>
+					</div>
+				</div>
+			</section>
+
+			<section className="py-16 sm:py-24">
 				<div className="page-width flex flex-col gap-16 sm:gap-20">
 					<div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
 						<AssistantChat />
@@ -183,7 +213,7 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 				</div>
 			</section>
 
-			<section className="border-b py-16 sm:py-20">
+			<section className="border-y bg-card py-16 sm:py-20">
 				<div className="page-width grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
 					<h2 className="text-4xl sm:text-5xl">{t('home.promises.title')}</h2>
 					<dl className="divide-y border-y">

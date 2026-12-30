@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "Co asystent może zrobić w mojej spiżarni?",
-		"answer": "Ma osiemnaście działań: widzi twoje domy, odczytuje zapasy, listę zakupów i przepisy, dodaje, zmienia lub usuwa produkt, zdejmuje z zapasów to, co poszło na danie, uzupełnia listę zakupów i rozpakowuje zakupy, a także zapisuje, zmienia lub usuwa przepis. Widzi tylko domy, do których należysz, a dostęp cofniesz, kiedy zechcesz."
+		"answer": "Na twoją prośbę odczytuje i zmienia zapasy, listę zakupów, przepisy i historię zakupów. Widzi tylko domy, do których należysz, a dostęp cofniesz, kiedy zechcesz."
 	},
 	"dates": {
 		"question": "Czym różni się „Należy zużyć do” od „Najlepiej spożyć przed”?",
@@ -38,6 +38,10 @@
 	},
 	"data": {
 		"question": "Gdzie są przechowywane moje dane?",
-		"answer": "Na serwerze w Niemczech, w Unii Europejskiej. Usuniesz je ze swojego konta, kiedy zechcesz. Wspólny dom zostaje u pozostałych domowników."
+		"answer": "Na serwerze w Niemczech, w Unii Europejskiej. Usuniesz je ze swojego konta, kiedy zechcesz. Wspólny dom zostaje u pozostałych domowników. Tylko skanowane przez ciebie paragony są wysyłane do Stanów Zjednoczonych, na czas odczytu."
+	},
+	"receipts": {
+		"question": "Czy można zeskanować paragon?",
+		"answer": "Tak, jako zdjęcie, obraz lub PDF, do 60 miesięcznie. Aplikacja odczytuje produkty, ilości i ceny, a ty sprawdzasz je przed zapisaniem. Paragon odczytuje Claude w Stanach Zjednoczonych, a plik jest potem usuwany."
 	}
 }

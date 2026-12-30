@@ -54,5 +54,12 @@
 		"data_value": "Eliminati quando vuoi dal tuo account",
 		"guests": "Ospiti in cucina",
 		"guests_value": "Senza account"
+	},
+	"prices": {
+		"title": "Il prezzo della tua spesa, scontrino dopo scontrino.",
+		"text": "Scansiona lo scontrino: la spesa va in dispensa e il prezzo viene ricordato. Segui il prezzo al chilo di ogni prodotto, il negozio in cui hai pagato meno e le spese del mese.",
+		"more": "Il monitoraggio dei prezzi in dettaglio",
+		"history_alt": "Prezzo del pollo sul telefono: una curva con sei acquisti, il negozio più economico e ogni acquisto con il suo prezzo al chilo.",
+		"spending_alt": "Spese di dicembre sul telefono: il totale, gli ultimi sei mesi a barre e il dettaglio per categoria."
 	}
 }

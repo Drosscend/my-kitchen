@@ -5,6 +5,7 @@ import { useTranslate } from '~/lib/translate';
 const QUESTIONS = [
 	'free',
 	'install',
+	'receipts',
 	'assistants',
 	'actions',
 	'dates',

@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "Was kann der Assistent mit meinem Vorrat machen?",
-		"answer": "Er hat achtzehn Aktionen: deine Haushalte sehen, Vorrat, Einkaufsliste und Rezepte lesen, Zutaten hinzufügen, ändern oder entfernen, aus dem Vorrat nehmen, was ein Gericht verbraucht hat, die Einkaufsliste füllen und den Einkauf einräumen sowie Rezepte speichern, ändern oder löschen. Er sieht nur Haushalte, zu denen du gehörst, und du entziehst ihm den Zugriff, wann du willst."
+		"answer": "Er liest und ändert auf deine Bitte Vorrat, Einkaufsliste, Rezepte und den Verlauf deiner Einkäufe. Er sieht nur Haushalte, zu denen du gehörst, und du entziehst ihm den Zugriff, wann du willst."
 	},
 	"dates": {
 		"question": "Was ist der Unterschied zwischen Verbrauchsdatum und MHD?",
@@ -38,6 +38,10 @@
 	},
 	"data": {
 		"question": "Wo werden meine Daten gespeichert?",
-		"answer": "Auf einem Server in Deutschland, in der Europäischen Union. Du löschst sie jederzeit über dein Konto. Ein geteilter Haushalt bleibt den anderen Mitgliedern erhalten."
+		"answer": "Auf einem Server in Deutschland, in der Europäischen Union. Du löschst sie jederzeit über dein Konto. Ein geteilter Haushalt bleibt den anderen Mitgliedern erhalten. Nur die Kassenbons, die du scannst, gehen zum Lesen in die USA."
+	},
+	"receipts": {
+		"question": "Kann ich einen Kassenbon scannen?",
+		"answer": "Ja, als Foto, Bild oder PDF, bis zu 60 im Monat. Die App liest Produkte, Mengen und Preise, dann prüfst du vor dem Speichern. Der Kassenbon wird von Claude in den USA gelesen, und die Datei wird danach gelöscht."
 	}
 }

@@ -214,6 +214,9 @@ export default function Layout({ children }: { children: ReactElement }) {
 							<PublicLink page="features.shopping" className="hover:text-foreground hover:underline">
 								{t('layout.shopping')}
 							</PublicLink>
+							<PublicLink page="features.prices" className="hover:text-foreground hover:underline">
+								{t('layout.prices')}
+							</PublicLink>
 							<PublicLink page="features.sharing" className="hover:text-foreground hover:underline">
 								{t('layout.sharing')}
 							</PublicLink>

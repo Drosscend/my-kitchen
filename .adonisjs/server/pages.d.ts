@@ -25,6 +25,7 @@ declare module '@adonisjs/inertia/types' {
     'errors/server_error': ExtractProps<(typeof import('../../inertia/pages/errors/server_error.tsx'))['default']>
     'features/assistant': ExtractProps<(typeof import('../../inertia/pages/features/assistant.tsx'))['default']>
     'features/expiry': ExtractProps<(typeof import('../../inertia/pages/features/expiry.tsx'))['default']>
+    'features/prices': ExtractProps<(typeof import('../../inertia/pages/features/prices.tsx'))['default']>
     'features/recipes': ExtractProps<(typeof import('../../inertia/pages/features/recipes.tsx'))['default']>
     'features/sharing': ExtractProps<(typeof import('../../inertia/pages/features/sharing.tsx'))['default']>
     'features/shopping': ExtractProps<(typeof import('../../inertia/pages/features/shopping.tsx'))['default']>

@@ -26,5 +26,9 @@
 	"expiry": {
 		"title": "Aplikacja do pilnowania dat ważności w lodówce",
 		"description": "Zapisz datę ważności każdego produktu: najpilniejsze trafiają na górę, a rano przychodzi e-mail lub powiadomienie. Darmowa aplikacja."
+	},
+	"prices": {
+		"title": "Śledzenie cen zakupów z paragonów",
+		"description": "Skanuj paragony jako zdjęcie lub PDF: cena za kilogram każdego produktu, najtańszy sklep według twoich zakupów i wydatki w miesiącu. Za darmo."
 	}
 }

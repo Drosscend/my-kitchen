@@ -26,5 +26,9 @@
 	"expiry": {
 		"title": "Application pour suivre les dates de péremption du frigo",
 		"description": "Note la DLC ou la DDM de chaque produit : ce qui périme remonte en haut, et un e-mail ou une notification te prévient le matin. Application gratuite."
+	},
+	"prices": {
+		"title": "Suivi des prix des courses avec tes tickets de caisse",
+		"description": "Scanne tes tickets de caisse en photo ou en PDF : prix au kilo de chaque produit, magasin le moins cher selon tes achats et dépenses par mois. Gratuit."
 	}
 }

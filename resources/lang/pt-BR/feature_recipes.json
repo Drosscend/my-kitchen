@@ -7,7 +7,9 @@
 		"search": "<strong>A busca por ingrediente</strong> encontra todas as receitas que usam aquela abobrinha que sobrou.",
 		"notes": "<strong>As notas</strong> guardam seus ajustes para a próxima vez.",
 		"copy": "<strong>“Copiar a receita”</strong> transforma a receita em texto para mandar a um amigo.",
-		"shared": "<strong>Uma biblioteca em comum</strong>: com o <sharing>compartilhamento em família</sharing>, todo mundo adiciona e corrige receitas."
+		"shared": "<strong>Uma biblioteca em comum</strong>: com o <sharing>compartilhamento em família</sharing>, todo mundo adiciona e corrige receitas.",
+		"stock": "<strong>O que falta</strong> é contado em cada receita, e entra na <shopping>sua lista de compras</shopping> quando você a planeja.",
+		"cost": "<strong>O custo por porção</strong> aparece assim que <prices>seus cupons</prices> trazem o preço dos ingredientes."
 	},
 	"steps": {
 		"title": "As quantidades em cada passo.",
@@ -17,7 +19,8 @@
 	},
 	"cooking": {
 		"title": "Um modo cozinha para acompanhar em grupo.",
-		"text": "O modo cozinha mostra a receita em tela cheia, um passo de cada vez. Seus amigos participam escaneando um QR code ou digitando um código de seis dígitos, sem criar conta. Quando alguém muda de passo ou inicia um timer, todas as telas acompanham."
+		"text": "O modo cozinha mostra a receita em tela cheia, um passo de cada vez. Seus amigos participam escaneando um QR code ou digitando um código de seis dígitos, sem criar conta. Quando alguém muda de passo ou inicia um timer, todas as telas acompanham.",
+		"after": "No final, o aplicativo tira do estoque o que a receita usou e guarda as porções que você deixa na geladeira ou no freezer."
 	},
 	"assistant": {
 		"title": "Seu assistente escreve a receita para você.",

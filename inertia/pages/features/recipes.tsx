@@ -33,6 +33,30 @@ export default function RecipeApp({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							<Point swatch="sage">
 								<RichText id="feature_recipes.library.search" />
 							</Point>
+							<Point swatch="tomato">
+								<RichText
+									id="feature_recipes.library.stock"
+									values={{
+										shopping: (chunks) => (
+											<PublicLink page="features.shopping" className="font-medium text-primary hover:underline">
+												{chunks}
+											</PublicLink>
+										),
+									}}
+								/>
+							</Point>
+							<Point swatch="cinnamon">
+								<RichText
+									id="feature_recipes.library.cost"
+									values={{
+										prices: (chunks) => (
+											<PublicLink page="features.prices" className="font-medium text-primary hover:underline">
+												{chunks}
+											</PublicLink>
+										),
+									}}
+								/>
+							</Point>
 							<Point swatch="mustard">
 								<RichText id="feature_recipes.library.notes" />
 							</Point>
@@ -73,6 +97,7 @@ export default function RecipeApp({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 					<div className="flex max-w-2xl flex-col gap-4">
 						<h2 className="text-4xl sm:text-5xl">{t('feature_recipes.cooking.title')}</h2>
 						<p className="text-lg text-muted-foreground">{t('feature_recipes.cooking.text')}</p>
+						<p className="text-lg text-muted-foreground">{t('feature_recipes.cooking.after')}</p>
 					</div>
 					<CookingDevices />
 				</div>

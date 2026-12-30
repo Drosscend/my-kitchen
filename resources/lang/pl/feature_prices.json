@@ -1,0 +1,40 @@
+{
+	"title": "Śledź ceny swoich zakupów, paragon po paragonie.",
+	"lead": "Zeskanuj paragon: Mon Garde-Manger zapamiętuje cenę każdego produktu, odkłada zakupy i pokazuje, w którym sklepie płacisz najmniej.",
+	"scan": {
+		"title": "Jeden paragon wystarczy, żeby zapisać wszystko.",
+		"text": "Zrób zdjęcie paragonu albo wybierz obraz lub plik PDF. Aplikacja odczytuje sklep, datę, produkty, ilości i ceny, z uwzględnieniem rabatów.",
+		"check": "<strong>Sprawdzasz przed zapisaniem.</strong> Niepewne pozycje są na górze i wszystko możesz poprawić.",
+		"pantry": "<strong>Zakupy trafiają do spiżarni</strong> i znikają z <shopping>twojej listy zakupów</shopping>.",
+		"old": "<strong>Stary paragon</strong> uzupełnia historię, nie zmieniając zapasów.",
+		"alt": "Paragon do sprawdzenia na telefonie: na górze niepewna pozycja, potem żywność z ilością i ceną, a płyn do prania osobno."
+	},
+	"history": {
+		"title": "Cena za kilogram, od zakupu do zakupu.",
+		"text": "Opakowania 75 g i 100 g nie da się porównać po samej cenie. Dlatego aplikacja oblicza cenę za kilogram lub litr przy każdym zakupie i pokazuje ją na wykresie.",
+		"shops": "<strong>Najtańszy z twoich sklepów</strong> widać przy każdym produkcie. Ta informacja pochodzi z twoich paragonów, a nie z badania cen.",
+		"rise": "<strong>Wzrost o co najmniej 10%</strong> w tym samym sklepie jest zaznaczony, gdy otwierasz szczegóły zakupów.",
+		"alt": "Cena kurczaka na telefonie: wykres sześciu zakupów, najtańszy sklep i każdy zakup z ceną za kilogram."
+	},
+	"month": {
+		"title": "Twoje wydatki, miesiąc po miesiącu.",
+		"text": "Widzisz, ile udało się wydać przez sześć miesięcy, jaka część przypada na żywność, a jaka na resztę, a potem podział na kategorie: mięso, owoce, napoje.",
+		"search": "<strong>Wyszukaj produkt</strong>, aby sprawdzić datę zakupu, sklep i cenę.",
+		"household": "<strong>Historia jest wspólna dla <sharing>twojego domu</sharing>.</strong> Osoba, która go utworzyła, może wyłączyć śledzenie cen.",
+		"alt": "Wydatki z grudnia na telefonie: suma, ostatnie sześć miesięcy na słupkach i podział na kategorie."
+	},
+	"cost": {
+		"title": "Ile kosztuje przepis i następna lista.",
+		"text": "Na podstawie ostatnich zakupów aplikacja szacuje, ile kosztuje porcja <recipes>twoich przepisów</recipes> i ile będzie kosztować lista zakupów.",
+		"unknown": "<strong>Produkt bez znanej ceny</strong> jest wymieniony osobno, nigdy zgadywany.",
+		"alt": "Koszt tabbouleh na telefonie: suma, cena za porcję i cena każdego składnika."
+	},
+	"data": {
+		"title": "Co dzieje się z twoim paragonem.",
+		"text": "Paragon odczytuje Claude, model firmy Anthropic, w Stanach Zjednoczonych. Aplikacja usuwa plik zaraz po odczytaniu i zachowuje tylko pozycje. Szczegóły są w części o <privacy>danych osobowych</privacy>.",
+		"cashback": "<strong>To nie jest aplikacja cashback</strong>: twoje zakupy nie są sprzedawane ani używane do reklam.",
+		"limit": "<strong>Możesz skanować 60 paragonów miesięcznie</strong>, za darmo.",
+		"assistant": "<strong>Twój <assistant>asystent AI</assistant></strong> może też dodać do historii stare paragony."
+	},
+	"start": "Zacznij od ostatniego paragonu."
+}

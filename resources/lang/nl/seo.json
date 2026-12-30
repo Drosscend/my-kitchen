@@ -26,5 +26,9 @@
 	"expiry": {
 		"title": "App om houdbaarheidsdatums in je koelkast bij te houden",
 		"description": "Noteer de TGT- of THT-datum van elk product: wat eerst op moet, staat bovenaan, en ’s ochtends krijg je een e-mail of melding. Gratis app."
+	},
+	"prices": {
+		"title": "Prijzen van je boodschappen volgen met je kassabonnen",
+		"description": "Scan je kassabonnen als foto of pdf: kiloprijs van elk product, goedkoopste winkel volgens je eigen aankopen en uitgaven per maand. Gratis."
 	}
 }

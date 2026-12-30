@@ -7,7 +7,9 @@
 		"search": "<strong>Una ricerca per ingrediente</strong> trova tutte le ricette che usano la zucchina che ti è rimasta.",
 		"notes": "<strong>Le note</strong> conservano le tue modifiche per la prossima volta.",
 		"copy": "<strong>“Copia la ricetta”</strong> la trasforma in testo da mandare a chi vuoi.",
-		"shared": "<strong>Un ricettario comune</strong>: con la <sharing>condivisione in famiglia</sharing>, ognuno aggiunge e corregge ricette."
+		"shared": "<strong>Un ricettario comune</strong>: con la <sharing>condivisione in famiglia</sharing>, ognuno aggiunge e corregge ricette.",
+		"stock": "<strong>Quello che ti manca</strong> è contato per ogni ricetta e passa nella <shopping>tua lista della spesa</shopping> quando la prevedi.",
+		"cost": "<strong>Il costo a porzione</strong> compare appena <prices>i tuoi scontrini</prices> danno il prezzo degli ingredienti."
 	},
 	"steps": {
 		"title": "Le quantità in ogni passaggio.",
@@ -17,7 +19,8 @@
 	},
 	"cooking": {
 		"title": "Una modalità cucina da seguire insieme.",
-		"text": "La modalità cucina mostra la ricetta a schermo intero, un passaggio alla volta. Gli altri partecipano scansionando un codice QR o inserendo un codice a sei cifre, senza creare un account. Quando qualcuno cambia passaggio o avvia un timer, tutti gli schermi seguono."
+		"text": "La modalità cucina mostra la ricetta a schermo intero, un passaggio alla volta. Gli altri partecipano scansionando un codice QR o inserendo un codice a sei cifre, senza creare un account. Quando qualcuno cambia passaggio o avvia un timer, tutti gli schermi seguono.",
+		"after": "Alla fine, l’app toglie dalle scorte ciò che la ricetta ha usato e ripone le porzioni che tieni in frigo o in freezer."
 	},
 	"assistant": {
 		"title": "L’assistente scrive la ricetta per te.",

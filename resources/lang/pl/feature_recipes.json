@@ -7,7 +7,9 @@
 		"search": "<strong>Wyszukiwanie po składniku</strong> znajdzie każdy przepis na cukinię, która ci została.",
 		"notes": "<strong>Notatki</strong> zachowają twoje poprawki na następny raz.",
 		"copy": "<strong>„Skopiuj przepis”</strong> zamienia go w tekst, który wyślesz bliskiej osobie.",
-		"shared": "<strong>Wspólna biblioteka</strong>: gdy <sharing>dzielisz ją z rodziną</sharing>, każdy dodaje i poprawia przepisy."
+		"shared": "<strong>Wspólna biblioteka</strong>: gdy <sharing>dzielisz ją z rodziną</sharing>, każdy dodaje i poprawia przepisy.",
+		"stock": "<strong>Czego brakuje</strong>, widać przy każdym przepisie, a po zaplanowaniu trafia to na <shopping>twoją listę zakupów</shopping>.",
+		"cost": "<strong>Koszt porcji</strong> pojawia się, gdy <prices>twoje paragony</prices> podają ceny składników."
 	},
 	"steps": {
 		"title": "Ilości w każdym kroku.",
@@ -17,7 +19,8 @@
 	},
 	"cooking": {
 		"title": "Tryb gotowania dla kilku osób.",
-		"text": "Tryb gotowania pokazuje przepis na pełnym ekranie, krok po kroku. Bliscy dołączają, skanując kod QR lub wpisując sześciocyfrowy kod, bez zakładania konta. Gdy ktoś zmieni krok albo włączy minutnik, widać to na wszystkich ekranach."
+		"text": "Tryb gotowania pokazuje przepis na pełnym ekranie, krok po kroku. Bliscy dołączają, skanując kod QR lub wpisując sześciocyfrowy kod, bez zakładania konta. Gdy ktoś zmieni krok albo włączy minutnik, widać to na wszystkich ekranach.",
+		"after": "Na koniec aplikacja zdejmuje z zapasów to, co zużył przepis, i odkłada porcje, które zostawiasz w lodówce lub zamrażarce."
 	},
 	"assistant": {
 		"title": "Asystent spisze przepis za ciebie.",

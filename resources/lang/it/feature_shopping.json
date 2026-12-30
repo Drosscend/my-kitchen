@@ -4,12 +4,12 @@
 	"list_alt": "Lista di 23 articoli ordinata per reparto: frutta e verdura, banco frigo, alimentari, surgelati e altro.",
 	"fills": {
 		"title": "Una lista che si riempie prima della spesa.",
-		"text": "Una parte della lista viene dalle tue scorte e dalle tue ricette. Il resto lo aggiungi scrivendo qualche lettera: per i prodotti comuni, quantità e reparto sono già compilati.",
+		"text": "Una parte della lista viene dalle tue scorte e dalle tue ricette. Il resto lo aggiungi scrivendo qualche lettera: il reparto dei prodotti comuni è già compilato.",
 		"ran_out_alt": "Inventario sul telefono: il riso basmati è a zero e un messaggio dice che è stato aggiunto alla spesa, con un pulsante “Annulla”.",
 		"ran_out_title": "Quello che hai appena finito",
-		"ran_out": "Il riso arriva a zero nell’inventario: si aggiunge alla lista, con la quantità dell’ultimo acquisto. Se non vuoi ricomprarlo, annulli.",
+		"ran_out": "Il riso arriva a zero nell’inventario: si aggiunge alla lista. Se non vuoi ricomprarlo, annulli.",
 		"threshold": "Per quello che non deve mai mancare, imposta una soglia di scorte basse. Il prodotto si aggiunge appena scendi sotto.",
-		"recipe_alt": "Ingredienti di un tabulè: couscous, pomodori e cetriolo sono spuntati, gli altri sono in dispensa.",
+		"recipe_alt": "Ingredienti di un tabulè: couscous, pomodori e cetriolo sono da comprare, gli altri sono in dispensa.",
 		"recipe_title": "Quello che serve per una ricetta",
 		"recipe": "Hai in mente un tabulè? Dalla <recipes>ricetta</recipes>, “Aggiungi alla spesa” mette in lista il couscous, i pomodori e il cetriolo che mancano nel tuo inventario.",
 		"several": "Prevedi più ricette? Le quantità si sommano, meno quello che hai già."
@@ -17,20 +17,21 @@
 	"store": {
 		"title": "Al supermercato, un reparto dopo l’altro.",
 		"text": "Frutta e verdura, banco frigo, alimentari e surgelati hanno ognuno la propria scheda. Appena spunti un articolo, passa dalla lista al carrello: lo schermo mostra solo quello che ti resta da prendere.",
-		"hesitate": "<strong>Non sai se riprenderlo?</strong> La scheda di un articolo dice quanto te ne resta a casa.",
+		"hesitate": "<strong>Non sai se riprenderlo?</strong> La lista dice quanto te ne resta a casa.",
 		"mistake": "<strong>Un articolo spuntato per sbaglio</strong> torna nella lista dal carrello.",
 		"together": "<strong>Fate la spesa insieme?</strong> <sharing>Condividi la lista in famiglia</sharing>: ognuno aggiunge quello che manca.",
 		"phone_alt": "Lista della spesa sul telefono: 15 articoli ancora da comprare, reparto per reparto, e 8 nel carrello.",
 		"basket_alt": "Contenuto del carrello: pomodori, cetriolo, avocado, yogurt, salmone affumicato, riso basmati, couscous e spugne."
 	},
 	"back": {
-		"store_alt": "Schermata “Metti via la spesa”: i pomodori e il cetriolo hanno la loro data, gli avocado aspettano la loro.",
+		"store_alt": "Schermata “Date dei prodotti freschi”: i pomodori e il cetriolo hanno la loro data, gli avocado aspettano la loro.",
 		"pantry_alt": "Inventario dopo aver messo via la spesa: gli stessi prodotti, con la loro quantità e la loro data di scadenza.",
 		"title": "Al ritorno, la spesa passa nell’inventario.",
-		"text": "“Metti via la spesa” riprende il carrello, quantità comprese. L’app ti chiede una data solo per i prodotti freschi: tre giorni, una settimana, due settimane o quella della confezione.",
+		"text": "“Riponi la spesa” riprende il carrello, quantità comprese. L’app propone una data per i prodotti freschi: tre giorni, una settimana, due settimane o quella della confezione.",
 		"known": "<strong>Un prodotto che hai già</strong> riceve una nuova confezione, con la sua data.",
 		"first": "<strong>Quello che scade prima</strong> sale poi in cima all’inventario, grazie al <expiry>controllo delle scadenze</expiry>.",
-		"household": "<strong>I prodotti per la casa</strong> lasciano la lista senza entrare nell’inventario, a meno che tu non li spunti."
+		"household": "<strong>I prodotti per la casa</strong> lasciano la lista senza entrare nell’inventario, a meno che tu non li spunti.",
+		"receipt": "<strong>Uno scontrino</strong> fa la stessa cosa: <prices>scansionalo</prices>, e il prezzo di ogni prodotto viene ricordato."
 	},
 	"assistant": {
 		"title": "Il tuo assistente IA prepara la lista.",

@@ -26,5 +26,9 @@
 	"expiry": {
 		"title": "Expiry date tracker app for your fridge and pantry",
 		"description": "Note the use-by or best-before date of each product: what expires first moves to the top, and an email or a notification warns you in the morning. Free app."
+	},
+	"prices": {
+		"title": "Track grocery prices with your till receipts",
+		"description": "Scan your till receipts as a photo or a PDF: price per kilo of each product, cheapest shop from your own purchases and spending by month. Free."
 	}
 }

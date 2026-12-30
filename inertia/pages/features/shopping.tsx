@@ -169,6 +169,18 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 							<Point swatch="cornflower">
 								<RichText id="feature_shopping.back.household" />
 							</Point>
+							<Point swatch="sage">
+								<RichText
+									id="feature_shopping.back.receipt"
+									values={{
+										prices: (chunks) => (
+											<PublicLink page="features.prices" className="font-medium text-primary hover:underline">
+												{chunks}
+											</PublicLink>
+										),
+									}}
+								/>
+							</Point>
 						</ul>
 					</div>
 				</div>

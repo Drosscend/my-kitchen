@@ -7,7 +7,9 @@
 		"search": "<strong>Zoek op ingrediënt</strong> en je vindt elk recept met die courgette die je nog hebt liggen.",
 		"notes": "<strong>In notities</strong> bewaar je je aanpassingen voor de volgende keer.",
 		"copy": "<strong>“Recept kopiëren”</strong> maakt er tekst van die je zo naar een vriend stuurt.",
-		"shared": "<strong>Een gezamenlijk receptenboek</strong>: als je <sharing>deelt met je gezin</sharing>, kan iedereen recepten toevoegen en verbeteren."
+		"shared": "<strong>Een gezamenlijk receptenboek</strong>: als je <sharing>deelt met je gezin</sharing>, kan iedereen recepten toevoegen en verbeteren.",
+		"stock": "<strong>Wat je mist</strong> wordt per recept geteld en komt op <shopping>je boodschappenlijst</shopping> zodra je het plant.",
+		"cost": "<strong>De kosten per portie</strong> verschijnen zodra <prices>je bonnen</prices> de prijs van de ingrediënten geven."
 	},
 	"steps": {
 		"title": "De hoeveelheden in elke stap.",
@@ -17,7 +19,8 @@
 	},
 	"cooking": {
 		"title": "Een kookmodus om samen te volgen.",
-		"text": "De kookmodus toont het recept op volledig scherm, stap voor stap. Je vrienden doen mee door een QR-code te scannen of een code van zes cijfers te typen, zonder account. Gaat iemand naar een andere stap of start iemand een timer, dan volgen alle schermen."
+		"text": "De kookmodus toont het recept op volledig scherm, stap voor stap. Je vrienden doen mee door een QR-code te scannen of een code van zes cijfers te typen, zonder account. Gaat iemand naar een andere stap of start iemand een timer, dan volgen alle schermen.",
+		"after": "Aan het eind haalt de app uit je voorraad wat het recept heeft gebruikt, en bergt de porties op die je in de koelkast of vriezer bewaart."
 	},
 	"assistant": {
 		"title": "Je assistent schrijft het recept voor je.",

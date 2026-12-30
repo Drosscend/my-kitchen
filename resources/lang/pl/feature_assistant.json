@@ -7,11 +7,12 @@
 		"dinner": "<strong>Na kolację</strong> zaproponuje przepis z tego, <expiry>co zaraz straci ważność</expiry>, i zapisze go, jeśli ci się spodoba.",
 		"after": "<strong>Po posiłku</strong> zdejmie z zapasów to, co poszło na danie.",
 		"before": "<strong>Przed zakupami</strong> uzupełni <shopping>twoją listę zakupów</shopping> o to, co się kończy, i o składniki przepisów, które chcesz zrobić.",
-		"link": "<strong>Z linku albo zdjęcia książki kucharskiej</strong> spisze przepis i odłoży go do <recipes>twojej biblioteki</recipes>."
+		"link": "<strong>Z linku albo zdjęcia książki kucharskiej</strong> spisze przepis i odłoży go do <recipes>twojej biblioteki</recipes>.",
+		"receipts": "<strong>Ze starych paragonów</strong> uzupełnia <prices>historię twoich cen</prices>."
 	},
 	"actions": {
-		"title": "Osiemnaście działań, tylko w twoich domach.",
-		"list": "Asystent może zobaczyć twoje domy, odczytać zapasy, listę zakupów i przepisy, dodać, zmienić lub usunąć produkt i jego opakowania, zdjąć z zapasów to, co poszło na danie, uzupełnić listę zakupów i rozpakować zakupy, a także zapisać, zmienić lub usunąć przepis. Nie robi nic więcej i widzi tylko domy, do których należysz.",
+		"title": "Działania na twoją prośbę, tylko w twoich domach.",
+		"list": "Asystent może odczytywać i zmieniać zapasy, listę zakupów, przepisy i historię zakupów. Nie robi nic więcej i widzi tylko domy, do których należysz.",
 		"revoke": "<strong>Zezwalasz raz</strong>, a dostęp cofasz na swoim koncie, kiedy zechcesz.",
 		"email": "<strong>Dostajesz e-mail</strong> za każdym razem, gdy nowy asystent połączy się z twoim kontem.",
 		"households": "<strong>Przy kilku <sharing>domach</sharing></strong> asystent zapyta, w którym ma działać, jeśli tego nie powiesz."

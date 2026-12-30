@@ -116,6 +116,12 @@ const routes = {
     tokens: [[0,"shopping-list"]],
     types: placeholder as Registry['features.shopping']['types'],
   },
+  'features.prices': {
+    methods: ["GET","HEAD"],
+    pattern: '/price-tracker',
+    tokens: [[0,"price-tracker"]],
+    types: placeholder as Registry['features.prices']['types'],
+  },
   'features.sharing': {
     methods: ["GET","HEAD"],
     pattern: '/household-sharing',
@@ -157,6 +163,12 @@ const routes = {
     pattern: '/:locale/shopping-list',
     tokens: [[1,"locale"],[0,"shopping-list"]],
     types: placeholder as Registry['localized.features.shopping']['types'],
+  },
+  'localized.features.prices': {
+    methods: ["GET","HEAD"],
+    pattern: '/:locale/price-tracker',
+    tokens: [[1,"locale"],[0,"price-tracker"]],
+    types: placeholder as Registry['localized.features.prices']['types'],
   },
   'localized.features.sharing': {
     methods: ["GET","HEAD"],

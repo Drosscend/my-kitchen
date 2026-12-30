@@ -26,5 +26,9 @@
 	"expiry": {
 		"title": "App per le scadenze degli alimenti in frigo e dispensa",
 		"description": "Annota la scadenza o il TMC di ogni prodotto: quello che scade prima sale in cima, e un’email o una notifica ti avvisa la mattina. App gratuita."
+	},
+	"prices": {
+		"title": "Seguire i prezzi della spesa con i tuoi scontrini",
+		"description": "Scansiona gli scontrini in foto o PDF: prezzo al chilo di ogni prodotto, negozio più economico in base ai tuoi acquisti e spese al mese. Gratis."
 	}
 }

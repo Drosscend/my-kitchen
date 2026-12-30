@@ -1,0 +1,40 @@
+{
+	"title": "Segui il prezzo della tua spesa, scontrino dopo scontrino.",
+	"lead": "Scansiona lo scontrino: Mon Garde-Manger ricorda il prezzo di ogni prodotto, ripone la spesa e ti mostra in quale negozio hai pagato meno.",
+	"scan": {
+		"title": "Basta uno scontrino per annotare tutto.",
+		"text": "Fotografa lo scontrino, o scegli un’immagine o un PDF. L’app legge il negozio, la data, i prodotti, le quantità e i prezzi, tenendo conto degli sconti.",
+		"check": "<strong>Controlli prima di salvare.</strong> Le righe incerte sono in alto, e puoi correggere tutto.",
+		"pantry": "<strong>La spesa va in dispensa</strong> ed esce dalla <shopping>tua lista della spesa</shopping>.",
+		"old": "<strong>Un vecchio scontrino</strong> completa lo storico senza cambiare le scorte.",
+		"alt": "Scontrino da controllare sul telefono: una riga incerta in alto, poi gli alimentari con quantità e prezzo, e il detersivo a parte."
+	},
+	"history": {
+		"title": "Il prezzo al chilo, da un acquisto all’altro.",
+		"text": "Una confezione da 75 g e una da 100 g non si confrontano in base al prezzo. Per questo l’app calcola il prezzo al chilo o al litro di ogni acquisto e lo mostra su una curva.",
+		"shops": "<strong>Il più economico dei tuoi negozi</strong> compare per ogni prodotto. Il dato viene dai tuoi scontrini, non da una rilevazione dei prezzi.",
+		"rise": "<strong>Un aumento di almeno il 10%</strong> nello stesso negozio è segnalato quando apri il dettaglio della spesa.",
+		"alt": "Prezzo del pollo sul telefono: una curva con sei acquisti, il negozio più economico e ogni acquisto con il suo prezzo al chilo."
+	},
+	"month": {
+		"title": "Le tue spese, mese per mese.",
+		"text": "Vedi quanto hai speso in sei mesi, la parte degli alimentari e quella del resto, poi il dettaglio per categoria: carne, frutta, bevande.",
+		"search": "<strong>Cerca un prodotto</strong> per sapere quando l’hai comprato, dove e a che prezzo.",
+		"household": "<strong>Lo storico è comune alla <sharing>tua casa</sharing>.</strong> Chi l’ha creata può disattivare il monitoraggio dei prezzi.",
+		"alt": "Spese di dicembre sul telefono: il totale, gli ultimi sei mesi a barre e il dettaglio per categoria."
+	},
+	"cost": {
+		"title": "Il costo di una ricetta e della prossima lista.",
+		"text": "In base ai tuoi ultimi acquisti, l’app stima quanto costa una porzione delle <recipes>tue ricette</recipes> e quanto costerà la lista della spesa.",
+		"unknown": "<strong>Un prodotto senza prezzo noto</strong> è indicato a parte, mai indovinato.",
+		"alt": "Costo di un tabulè sul telefono: il totale, il prezzo a porzione e quello di ogni ingrediente."
+	},
+	"data": {
+		"title": "Che fine fa il tuo scontrino.",
+		"text": "Lo scontrino è letto da Claude, il modello di Anthropic, negli Stati Uniti. L’app elimina il file appena letto e conserva solo le righe. I dettagli sono nei <privacy>dati personali</privacy>.",
+		"cashback": "<strong>Non è un’app di cashback</strong>: i tuoi acquisti non sono né venduti né usati per la pubblicità.",
+		"limit": "<strong>Puoi scansionare 60 scontrini al mese</strong>, gratis.",
+		"assistant": "<strong>Il tuo <assistant>assistente IA</assistant></strong> può anche aggiungere i vecchi scontrini allo storico."
+	},
+	"start": "Comincia dal tuo ultimo scontrino."
+}

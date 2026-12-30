@@ -31,6 +31,7 @@ export interface ApiDefinition {
     recipes: typeof routes['features.recipes']
     expiry: typeof routes['features.expiry']
     shopping: typeof routes['features.shopping']
+    prices: typeof routes['features.prices']
     sharing: typeof routes['features.sharing']
     assistant: typeof routes['features.assistant']
   }
@@ -43,6 +44,7 @@ export interface ApiDefinition {
       recipes: typeof routes['localized.features.recipes']
       expiry: typeof routes['localized.features.expiry']
       shopping: typeof routes['localized.features.shopping']
+      prices: typeof routes['localized.features.prices']
       sharing: typeof routes['localized.features.sharing']
       assistant: typeof routes['localized.features.assistant']
     }

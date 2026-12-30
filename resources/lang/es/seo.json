@@ -26,5 +26,9 @@
 	"expiry": {
 		"title": "App para controlar la caducidad de los alimentos en casa",
 		"description": "Apunta la fecha de caducidad de cada alimento: lo que antes caduca aparece arriba, y un correo o una notificación te avisa por la mañana. App gratis."
+	},
+	"prices": {
+		"title": "Seguir los precios de la compra con tus tiques",
+		"description": "Escanea tus tiques en foto o en PDF: precio por kilo de cada producto, tienda más barata según tus compras y gastos por mes. Gratis."
 	}
 }

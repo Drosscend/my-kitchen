@@ -54,5 +54,12 @@
 		"data_value": "Deleted whenever you like from your account",
 		"guests": "Kitchen guests",
 		"guests_value": "No account needed"
+	},
+	"prices": {
+		"title": "The price of your shopping, receipt after receipt.",
+		"text": "Scan your till receipt: your shopping is put away, and its price is remembered. You follow the price per kilo of each product, the shop where you paid the least and what you spend each month.",
+		"more": "More about price tracking",
+		"history_alt": "Price of chicken on a phone: a curve of six purchases, the cheapest shop, then each purchase with its price per kilo.",
+		"spending_alt": "December spending on a phone: the total, the last six months as bars and the detail by category."
 	}
 }

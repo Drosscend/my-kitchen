@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "What can the assistant do in my pantry?",
-		"answer": "It has eighteen actions: see your households, read the inventory, the shopping list and the recipes, add, change or remove an ingredient, take out of stock what a dish used, fill the shopping list and put the shopping away, and save, change or delete a recipe. It only sees the households you belong to, and you remove its access whenever you like."
+		"answer": "It reads and changes, when you ask, the inventory, the shopping list, the recipes and the history of your purchases. It only sees the households you belong to, and you remove its access whenever you like."
 	},
 	"dates": {
 		"question": "What is the difference between a use-by date and a best-before date?",
@@ -38,6 +38,10 @@
 	},
 	"data": {
 		"question": "Where is my data stored?",
-		"answer": "On a server in Germany, in the European Union. You delete it whenever you like from your account. A shared household stays with its other members."
+		"answer": "On a server in Germany, in the European Union. You delete it whenever you like from your account. A shared household stays with its other members. Only the receipts you scan are sent to the United States, for as long as it takes to read them."
+	},
+	"receipts": {
+		"question": "Can I scan a till receipt?",
+		"answer": "Yes, as a photo, a picture or a PDF, up to 60 a month. The app reads the products, the quantities and the prices, then you check before saving. The receipt is read by Claude, in the United States, and the file is deleted afterwards."
 	}
 }

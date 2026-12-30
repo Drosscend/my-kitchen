@@ -7,11 +7,12 @@
 		"dinner": "<strong>Voor het avondeten</strong> stelt de assistent een recept voor met <expiry>wat bijna over datum is</expiry>, en slaat het op als het je bevalt.",
 		"after": "<strong>Na het eten</strong> haalt de assistent uit de voorraad wat je hebt gebruikt.",
 		"before": "<strong>Voordat je boodschappen doet</strong>, vult de assistent <shopping>je boodschappenlijst</shopping> met wat bijna op is en wat je nodig hebt voor je recepten.",
-		"link": "<strong>Van een link of een foto uit een kookboek</strong> maakt de assistent een recept in <recipes>je receptenboek</recipes>."
+		"link": "<strong>Van een link of een foto uit een kookboek</strong> maakt de assistent een recept in <recipes>je receptenboek</recipes>.",
+		"receipts": "<strong>Met je oude bonnen</strong> vult de assistent <prices>je prijsgeschiedenis</prices> aan."
 	},
 	"actions": {
-		"title": "Achttien acties, alleen in jouw huishoudens.",
-		"list": "De assistent kan je huishoudens zien, de voorraad, de boodschappenlijst en de recepten lezen, een ingrediënt en de verpakkingen ervan toevoegen, wijzigen of verwijderen, uit de voorraad halen wat je voor een gerecht hebt gebruikt, de boodschappenlijst vullen en de boodschappen opruimen, en een recept opslaan, wijzigen of verwijderen. Meer niet, en alleen in de huishoudens waar je bij hoort.",
+		"title": "Acties als jij erom vraagt, alleen in jouw huishoudens.",
+		"list": "De assistent kan de voorraad, de boodschappenlijst, de recepten en de geschiedenis van je aankopen lezen en wijzigen. Meer niet, en alleen in de huishoudens waar je bij hoort.",
 		"revoke": "<strong>Je geeft één keer toestemming</strong>, en trekt de toegang in wanneer je wilt via je account.",
 		"email": "<strong>Je krijgt een e-mail</strong> telkens als er een nieuwe assistent aan je account wordt gekoppeld.",
 		"households": "<strong>Heb je meerdere <sharing>huishoudens</sharing>?</strong> Dan vraagt de assistent welk je bedoelt als je het niet zegt."
