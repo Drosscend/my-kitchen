@@ -1,5 +1,7 @@
+import { urlFor } from '@adonisjs/core/services/url_builder';
 import { findPendingAuthorization } from '#app/oauth/interaction';
 import { oauthProvider } from '#app/oauth/provider';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import type { HttpContext } from '@adonisjs/core/http';
 
 export default class DenyClientController {
@@ -7,9 +9,7 @@ export default class DenyClientController {
 		const authorization = await findPendingAuthorization(ctx);
 
 		if (!authorization) {
-			ctx.session.flash('error', ctx.i18n.t('refusals.authorization_expired'));
-
-			return ctx.response.redirect().toRoute('account.show');
+			throw new OperationRefused({ type: 'authorization_expired' }, urlFor('account.show'));
 		}
 
 		const redirectTo = await oauthProvider.interactionResult(

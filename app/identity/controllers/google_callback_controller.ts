@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { isGoogleSignInEnabled } from '#config/ally';
 import { localeOf } from '#core/domain/locale';
 import { LinkGoogleAccount } from '#identity/actions/link_google_account';
@@ -18,7 +19,7 @@ export default class GoogleCallbackController {
 	) {}
 
 	async execute(ctx: HttpContext) {
-		const { ally, auth, i18n, response, session } = ctx;
+		const { ally, auth, response, session } = ctx;
 		const linkingUserId = session.pull('google_link_user_id');
 
 		if (auth.user && auth.user.id !== linkingUserId) {
@@ -28,23 +29,17 @@ export default class GoogleCallbackController {
 		const startRoute = auth.user ? 'account.show' : 'session.create';
 
 		if (!isGoogleSignInEnabled) {
-			session.flash('error', i18n.t('refusals.google_unavailable'));
-
-			return response.redirect().toRoute(startRoute);
+			throw new OperationRefused({ type: 'google_unavailable' }, urlFor(startRoute));
 		}
 
 		const google = ally.use('google');
 
 		if (google.accessDenied()) {
-			session.flash('error', i18n.t('refusals.google_cancelled'));
-
-			return response.redirect().toRoute(startRoute);
+			throw new OperationRefused({ type: 'google_cancelled' }, urlFor(startRoute));
 		}
 
 		if (google.stateMisMatch() || google.hasError()) {
-			session.flash('error', i18n.t('refusals.google_failed'));
-
-			return response.redirect().toRoute(startRoute);
+			throw new OperationRefused({ type: 'google_failed' }, urlFor(startRoute));
 		}
 
 		const profile = await google.user();
@@ -55,11 +50,11 @@ export default class GoogleCallbackController {
 	async #link({ response, session, i18n }: HttpContext, user: User, profile: GoogleProfile) {
 		const result = await this.linkGoogleAccount.execute(user, { googleId: String(profile.id) });
 
-		if (result.ok) {
-			session.flash('success', i18n.t('notices.google_linked'));
-		} else {
-			session.flash('error', refusalText(i18n, result.error));
+		if (!result.ok) {
+			throw new OperationRefused(result.error, urlFor('account.show'));
 		}
+
+		session.flash('success', i18n.t('notices.google_linked'));
 
 		return response.redirect().toRoute('account.show');
 	}
@@ -75,14 +70,10 @@ export default class GoogleCallbackController {
 		});
 
 		if (!result.ok) {
-			session.flash(
-				'error',
-				result.error.type === 'email_already_taken'
-					? i18n.t('refusals.google_email_taken')
-					: refusalText(i18n, result.error),
+			throw new OperationRefused(
+				result.error.type === 'email_already_taken' ? { type: 'google_email_taken' } : result.error,
+				urlFor('session.create'),
 			);
-
-			return response.redirect().toRoute('session.create');
 		}
 
 		if (result.value.isNewAccount) {

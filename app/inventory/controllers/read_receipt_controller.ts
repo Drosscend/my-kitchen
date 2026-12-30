@@ -1,6 +1,6 @@
 import { readFile, unlink } from 'node:fs/promises';
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { ReadReceipt } from '#inventory/actions/read_receipt';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -16,14 +16,12 @@ const MEDIA_TYPES = {
 export default class ReadReceiptController {
 	constructor(private readonly readReceipt: ReadReceipt) {}
 
-	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
+	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
 		const file = request.file('receipt', { size: '6mb', extnames: Object.keys(MEDIA_TYPES) });
 		const mediaType = Object.entries(MEDIA_TYPES).find(([extname]) => extname === file?.extname)?.[1];
 
 		if (!file?.isValid || !file.tmpPath || !mediaType) {
-			session.flash('error', refusalText(i18n, { type: 'receipt_unreadable' }));
-
-			return response.redirect().back();
+			throw new OperationRefused({ type: 'receipt_unreadable' });
 		}
 
 		const data = await readFile(file.tmpPath, 'base64');
@@ -37,9 +35,7 @@ export default class ReadReceiptController {
 		session.flash('event', { name: 'receipt-read', data: { outcome: result.ok ? 'ok' : result.error.type } });
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().back();
+			throw new OperationRefused(result.error);
 		}
 
 		return request.input('isLast') === 'false'

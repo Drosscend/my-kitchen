@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { refusalText } from '#app/shared/refusals';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -29,7 +30,7 @@ export default class AddIngredientController {
 			session.flash('stored', { id: result.value.id });
 			session.flash('event', { name: 'ingredient-add' });
 		} else if (result.error.type === 'household_not_found' || result.error.type === 'invalid_pack') {
-			session.flash('error', refusalText(i18n, result.error));
+			throw new OperationRefused(result.error);
 		} else {
 			session.flashInputErrors({ expiresOn: refusalText(i18n, result.error) });
 		}

@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { RestoreShoppingItem } from '#inventory/actions/restore_shopping_item';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,18 +9,18 @@ export default class RestoreShoppingItemController {
 
 	constructor(private readonly restoreShoppingItem: RestoreShoppingItem) {}
 
-	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
+	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
 		const result = await this.restoreShoppingItem.execute(auth.getUserOrFail(), {
 			...request.only(['ingredientId', 'name', 'wanted', 'taken', 'isAsked', 'category', 'state', 'createdAt']),
 			householdId: householdId.toString(),
 		});
 
-		if (result.ok) {
-			const { item: restored, isRestored } = result.value;
-			session.flash('listed', { id: restored.id, name: restored.name, isAdded: isRestored });
-		} else {
-			session.flash('error', refusalText(i18n, result.error));
+		if (!result.ok) {
+			throw new OperationRefused(result.error);
 		}
+
+		const { item: restored, isRestored } = result.value;
+		session.flash('listed', { id: restored.id, name: restored.name, isAdded: isRestored });
 
 		return response.redirect().toRoute('shopping.index', { household: params.household });
 	}

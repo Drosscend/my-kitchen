@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { TakeOutCookedRecipe } from '#cooking/actions/take_out_cooked_recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -16,9 +17,7 @@ export default class TakeOutCookedRecipeController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().toRoute('cooking.show', { code: params.code });
+			throw new OperationRefused(result.error, urlFor('cooking.show', { code: params.code }));
 		}
 
 		const { taken, storedBoxes: boxes } = result.value;

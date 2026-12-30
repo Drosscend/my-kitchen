@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { UpdateRecipe } from '#recipes/actions/update_recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -16,16 +17,15 @@ export default class UpdateRecipeController {
 			id: params.id,
 		});
 
-		if (result.ok) {
-			session.flash('success', i18n.t('notices.recipe_saved'));
-
-			return response.redirect().toRoute('recipes.show', { household: params.household, id: params.id });
+		if (!result.ok) {
+			throw new OperationRefused(
+				result.error,
+				result.error.type === 'invalid_recipe' ? undefined : urlFor('recipes.index', { household: params.household }),
+			);
 		}
 
-		session.flash('error', refusalText(i18n, result.error));
+		session.flash('success', i18n.t('notices.recipe_saved'));
 
-		return result.error.type === 'invalid_recipe'
-			? response.redirect().back()
-			: response.redirect().toRoute('recipes.index', { household: params.household });
+		return response.redirect().toRoute('recipes.show', { household: params.household, id: params.id });
 	}
 }

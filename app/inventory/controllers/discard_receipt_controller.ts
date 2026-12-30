@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { DiscardReceipt } from '#inventory/actions/discard_receipt';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -7,14 +8,14 @@ import type { HttpContext } from '@adonisjs/core/http';
 export default class DiscardReceiptController {
 	constructor(private readonly discardReceipt: DiscardReceipt) {}
 
-	async execute({ response, auth, householdId, session, params, i18n }: HttpContext) {
+	async execute({ response, auth, householdId, params }: HttpContext) {
 		const result = await this.discardReceipt.execute(auth.getUserOrFail(), {
 			id: params.id,
 			householdId: householdId.toString(),
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
+			throw new OperationRefused(result.error, urlFor('purchases.index', { household: params.household }));
 		}
 
 		return response.redirect().toRoute('purchases.index', { household: params.household });

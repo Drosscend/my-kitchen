@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { LinkRecipeIngredients } from '#recipes/actions/link_recipe_ingredients';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,21 +10,22 @@ export default class LinkRecipeIngredientsController {
 
 	constructor(private readonly linkRecipeIngredients: LinkRecipeIngredients) {}
 
-	async execute({ request, response, auth, session, params, householdId, i18n }: HttpContext) {
+	async execute({ request, response, auth, session, params, householdId }: HttpContext) {
 		const result = await this.linkRecipeIngredients.execute(auth.getUserOrFail(), {
 			...request.only(['links']),
 			householdId: householdId.toString(),
 			recipeId: params.id,
 		});
 
-		if (result.ok) {
-			session.flash('event', { name: 'recipe-link' });
-		} else {
-			session.flash('error', refusalText(i18n, result.error));
+		if (!result.ok) {
+			throw new OperationRefused(
+				result.error,
+				result.error.type === 'recipe_not_found' ? urlFor('recipes.index', { household: params.household }) : undefined,
+			);
 		}
 
-		return result.ok || result.error.type !== 'recipe_not_found'
-			? response.redirect().toRoute('recipes.show', { household: params.household, id: params.id })
-			: response.redirect().toRoute('recipes.index', { household: params.household });
+		session.flash('event', { name: 'recipe-link' });
+
+		return response.redirect().toRoute('recipes.show', { household: params.household, id: params.id });
 	}
 }

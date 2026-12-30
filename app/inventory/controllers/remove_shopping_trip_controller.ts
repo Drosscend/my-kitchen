@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { RemoveShoppingTrip } from '#inventory/actions/remove_shopping_trip';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -15,11 +16,11 @@ export default class RemoveShoppingTripController {
 			householdId: householdId.toString(),
 		});
 
-		if (result.ok) {
-			session.flash('success', i18n.t('notices.trip_removed'));
-		} else {
-			session.flash('error', refusalText(i18n, result.error));
+		if (!result.ok) {
+			throw new OperationRefused(result.error, urlFor('purchases.index', { household: params.household }));
 		}
+
+		session.flash('success', i18n.t('notices.trip_removed'));
 
 		return response.redirect().toRoute('purchases.index', { household: params.household });
 	}

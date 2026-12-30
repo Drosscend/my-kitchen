@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { CreateInvitationLink } from '#households/actions/create_invitation_link';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -7,15 +7,13 @@ import type { HttpContext } from '@adonisjs/core/http';
 export default class CreateInvitationLinkController {
 	constructor(private readonly createInvitationLink: CreateInvitationLink) {}
 
-	async execute({ response, auth, householdId, session, i18n }: HttpContext) {
+	async execute({ response, auth, householdId, session }: HttpContext) {
 		const result = await this.createInvitationLink.execute(auth.getUserOrFail(), {
 			householdId: householdId.toString(),
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().back();
+			throw new OperationRefused(result.error);
 		}
 
 		// The page shows the link once: only its hash is kept.

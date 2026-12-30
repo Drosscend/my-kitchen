@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { PlanRecipe } from '#recipes/actions/plan_recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,7 +10,7 @@ export default class PlanRecipeController {
 
 	constructor(private readonly planRecipe: PlanRecipe) {}
 
-	async execute({ request, response, auth, session, params, householdId, i18n }: HttpContext) {
+	async execute({ request, response, auth, session, params, householdId }: HttpContext) {
 		const { isPlanned } = request.only(['isPlanned']);
 
 		const result = await this.planRecipe.execute(auth.getUserOrFail(), {
@@ -19,9 +20,7 @@ export default class PlanRecipeController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().toRoute('recipes.index', { household: params.household });
+			throw new OperationRefused(result.error, urlFor('recipes.index', { household: params.household }));
 		}
 
 		session.flash('event', { name: 'recipe-plan', data: { isPlanned } });

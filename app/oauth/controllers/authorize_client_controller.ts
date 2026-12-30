@@ -1,6 +1,8 @@
 import { inject } from '@adonisjs/core';
+import { urlFor } from '@adonisjs/core/services/url_builder';
 import { findPendingAuthorization } from '#app/oauth/interaction';
 import { oauthProvider } from '#app/oauth/provider';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { AuthorizeClient } from '#identity/actions/authorize_client';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -12,9 +14,7 @@ export default class AuthorizeClientController {
 		const authorization = await findPendingAuthorization(ctx);
 
 		if (!authorization) {
-			ctx.session.flash('error', ctx.i18n.t('refusals.authorization_expired'));
-
-			return ctx.response.redirect().toRoute('account.show');
+			throw new OperationRefused({ type: 'authorization_expired' }, urlFor('account.show'));
 		}
 
 		return ctx.inertia.render('oauth/authorize', {
@@ -29,9 +29,7 @@ export default class AuthorizeClientController {
 		const authorization = await findPendingAuthorization(ctx);
 
 		if (!authorization) {
-			ctx.session.flash('error', ctx.i18n.t('refusals.authorization_expired'));
-
-			return ctx.response.redirect().toRoute('account.show');
+			throw new OperationRefused({ type: 'authorization_expired' }, urlFor('account.show'));
 		}
 
 		const user = ctx.auth.getUserOrFail();

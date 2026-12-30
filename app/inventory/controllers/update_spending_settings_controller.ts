@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { UpdateSpendingSettings } from '#inventory/actions/update_spending_settings';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -19,8 +19,10 @@ export default class UpdateSpendingSettingsController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-		} else if (isTracked === false) {
+			throw new OperationRefused(result.error);
+		}
+
+		if (isTracked === false) {
 			session.flash('success', i18n.t('notices.spending_off'));
 			session.flash('event', { name: 'spending-off' });
 		}

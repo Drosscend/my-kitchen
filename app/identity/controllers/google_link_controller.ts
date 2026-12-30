@@ -1,3 +1,5 @@
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { isGoogleSignInEnabled } from '#config/ally';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -5,11 +7,9 @@ export default class GoogleLinkController {
 	/**
 	 * Google sends every user back to the same address: the session tells the callback that this one asked for a link.
 	 */
-	async execute({ ally, auth, response, session, i18n }: HttpContext) {
+	async execute({ ally, auth, session }: HttpContext) {
 		if (!isGoogleSignInEnabled) {
-			session.flash('error', i18n.t('refusals.google_unavailable'));
-
-			return response.redirect().toRoute('account.show');
+			throw new OperationRefused({ type: 'google_unavailable' }, urlFor('account.show'));
 		}
 
 		session.put('google_link_user_id', auth.getUserOrFail().id);

@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { refusalText } from '#app/shared/refusals';
 import { UpdateIngredientBatch } from '#inventory/actions/update_ingredient_batch';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -23,7 +24,7 @@ export default class UpdateIngredientBatchController {
 			} else if (result.error.type === 'incompatible_unit') {
 				session.flashInputErrors({ quantity: refusalText(i18n, result.error) });
 			} else {
-				session.flash('error', refusalText(i18n, result.error));
+				throw new OperationRefused(result.error);
 			}
 		} else if (result.value.listed) {
 			const { id, name } = result.value.listed;

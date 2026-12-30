@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { VerifyEmail } from '#identity/actions/verify_email';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -11,13 +12,9 @@ export default class VerifyEmailController {
 		const result = await this.verifyEmail.execute({ token: params.token });
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
+			const signedInRoute = auth.user?.isEmailVerified ? 'account.show' : 'verification.notice';
 
-			if (!auth.user) {
-				return response.redirect().toRoute('session.create');
-			}
-
-			return response.redirect().toRoute(auth.user.isEmailVerified ? 'account.show' : 'verification.notice');
+			throw new OperationRefused(result.error, urlFor(auth.user ? signedInRoute : 'session.create'));
 		}
 
 		session.flash('success', i18n.t('notices.email_confirmed'));

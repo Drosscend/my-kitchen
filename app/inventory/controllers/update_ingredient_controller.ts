@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { UpdateIngredient } from '#inventory/actions/update_ingredient';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -9,7 +9,7 @@ export default class UpdateIngredientController {
 
 	constructor(private readonly updateIngredient: UpdateIngredient) {}
 
-	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
+	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
 		const result = await this.updateIngredient.execute(auth.getUserOrFail(), {
 			...request.only(['name', 'quantity', 'unit', 'category', 'state', 'lowStockThreshold']),
 			householdId: householdId.toString(),
@@ -17,8 +17,10 @@ export default class UpdateIngredientController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-		} else if (result.value.listed) {
+			throw new OperationRefused(result.error);
+		}
+
+		if (result.value.listed) {
 			const { id, name } = result.value.listed;
 			session.flash('listed', { id, name, isAdded: true });
 		}

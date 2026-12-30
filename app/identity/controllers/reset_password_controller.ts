@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { ResetPassword } from '#identity/actions/reset_password';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -17,9 +18,7 @@ export default class ResetPasswordController {
 		const result = await this.resetPassword.execute(request.only(['token', 'password', 'passwordConfirmation']));
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().toRoute('password.forgot');
+			throw new OperationRefused(result.error, urlFor('password.forgot'));
 		}
 
 		session.flash('success', i18n.t('notices.password_reset'));

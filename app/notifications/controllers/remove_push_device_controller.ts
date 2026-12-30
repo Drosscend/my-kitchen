@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { RemovePushDevice } from '#notifications/actions/remove_push_device';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -11,9 +11,7 @@ export default class RemovePushDeviceController {
 		const result = await this.removePushDevice.execute(auth.getUserOrFail(), { deviceId: params.id });
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().toRoute('account.show');
+			throw new OperationRefused(result.error);
 		}
 
 		session.flash('success', i18n.t('notices.device_removed'));

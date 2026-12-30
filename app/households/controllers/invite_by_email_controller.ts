@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { refusalText } from '#app/shared/refusals';
 import { InviteByEmail } from '#households/actions/invite_by_email';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -19,7 +20,7 @@ export default class InviteByEmailController {
 			if (result.error.type === 'invalid_email_address') {
 				session.flashInputErrors({ email: refusalText(i18n, result.error) });
 			} else {
-				session.flash('error', refusalText(i18n, result.error));
+				throw new OperationRefused(result.error);
 			}
 
 			return response.redirect().back();

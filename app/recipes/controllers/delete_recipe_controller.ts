@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { DeleteRecipe } from '#recipes/actions/delete_recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -13,11 +14,11 @@ export default class DeleteRecipeController {
 			id: params.id,
 		});
 
-		if (result.ok) {
-			session.flash('success', i18n.t('notices.recipe_deleted'));
-		} else {
-			session.flash('error', refusalText(i18n, result.error));
+		if (!result.ok) {
+			throw new OperationRefused(result.error, urlFor('recipes.index', { household: params.household }));
 		}
+
+		session.flash('success', i18n.t('notices.recipe_deleted'));
 
 		return response.redirect().toRoute('recipes.index', { household: params.household });
 	}

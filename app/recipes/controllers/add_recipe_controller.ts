@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -16,9 +16,7 @@ export default class AddRecipeController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().back();
+			throw new OperationRefused(result.error);
 		}
 
 		session.flash('success', i18n.t('notices.recipe_saved'));

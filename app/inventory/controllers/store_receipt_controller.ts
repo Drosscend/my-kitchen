@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { StoreReceipt } from '#inventory/actions/store_receipt';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -17,11 +18,12 @@ export default class StoreReceiptController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
+			const isGone = ['receipt_not_found', 'receipt_already_stored'].includes(result.error.type);
 
-			return ['receipt_not_found', 'receipt_already_stored'].includes(result.error.type)
-				? response.redirect().toRoute('purchases.index', { household: params.household })
-				: response.redirect().back();
+			throw new OperationRefused(
+				result.error,
+				isGone ? urlFor('purchases.index', { household: params.household }) : undefined,
+			);
 		}
 
 		const { tripId, storedCount } = result.value;

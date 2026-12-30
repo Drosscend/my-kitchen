@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { urlFor } from '@adonisjs/core/services/url_builder';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { TakeOutRecipe } from '#recipes/actions/take_out_recipe';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -16,16 +17,17 @@ export default class TakeOutRecipeController {
 			recipeId: params.id,
 		});
 
-		if (result.ok) {
-			const { taken, storedBoxes: boxes } = result.value;
-			session.flash('success', i18n.t('notices.recipe_taken_out'));
-			session.flash('event', { name: 'recipe-take-out', data: { count: taken.length, boxes } });
-		} else {
-			session.flash('error', refusalText(i18n, result.error));
+		if (!result.ok) {
+			throw new OperationRefused(
+				result.error,
+				result.error.type === 'recipe_not_found' ? urlFor('recipes.index', { household: params.household }) : undefined,
+			);
 		}
 
-		return result.ok || result.error.type !== 'recipe_not_found'
-			? response.redirect().toRoute('recipes.show', { household: params.household, id: params.id })
-			: response.redirect().toRoute('recipes.index', { household: params.household });
+		const { taken, storedBoxes: boxes } = result.value;
+		session.flash('success', i18n.t('notices.recipe_taken_out'));
+		session.flash('event', { name: 'recipe-take-out', data: { count: taken.length, boxes } });
+
+		return response.redirect().toRoute('recipes.show', { household: params.household, id: params.id });
 	}
 }

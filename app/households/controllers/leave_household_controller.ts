@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { LeaveHousehold } from '#households/actions/leave_household';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -13,9 +13,7 @@ export default class LeaveHouseholdController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().back();
+			throw new OperationRefused(result.error);
 		}
 
 		session.flash('success', i18n.t('notices.household_left'));

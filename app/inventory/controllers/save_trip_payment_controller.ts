@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { SaveTripPayment } from '#inventory/actions/save_trip_payment';
 import { ShoppingTripQuery } from '#inventory/queries/shopping_trip_query';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -13,7 +13,7 @@ export default class SaveTripPaymentController {
 		private readonly shoppingTrip: ShoppingTripQuery,
 	) {}
 
-	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
+	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
 		const user = auth.getUserOrFail();
 		const payment = request.only(['shop', 'total', 'nonFoodTotal']);
 
@@ -24,9 +24,7 @@ export default class SaveTripPaymentController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().back();
+			throw new OperationRefused(result.error);
 		}
 
 		const trip = await this.shoppingTrip.execute(user, householdId, params.id);

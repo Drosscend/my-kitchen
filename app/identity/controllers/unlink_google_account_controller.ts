@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { UnlinkGoogleAccount } from '#identity/actions/unlink_google_account';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -11,9 +11,7 @@ export default class UnlinkGoogleAccountController {
 		const result = await this.unlinkGoogleAccount.execute(auth.getUserOrFail());
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().toRoute('account.show');
+			throw new OperationRefused(result.error);
 		}
 
 		session.flash('success', i18n.t('notices.google_unlinked'));

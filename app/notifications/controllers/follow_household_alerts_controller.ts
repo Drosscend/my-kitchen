@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { refusalText } from '#app/shared/refusals';
+import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { FollowHouseholdAlerts } from '#notifications/actions/follow_household_alerts';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -16,9 +16,7 @@ export default class FollowHouseholdAlertsController {
 		});
 
 		if (!result.ok) {
-			session.flash('error', refusalText(i18n, result.error));
-
-			return response.redirect().back();
+			throw new OperationRefused(result.error);
 		}
 
 		session.flash('success', i18n.t('notices.notifications_saved'));
