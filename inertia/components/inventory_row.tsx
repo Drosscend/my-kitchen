@@ -20,6 +20,7 @@ import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { type UnitPrice, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
+import { stockStep } from '~/lib/stock_step';
 import { useTranslate } from '~/lib/translate';
 import { useIngredientActions } from '~/lib/use_ingredient_actions';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
@@ -254,7 +255,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 							size="icon-sm"
 							className="rounded-full text-muted-foreground max-lg:size-7"
 							aria-label={t('inventory.remove_one', { name: ingredient.name })}
-							onClick={() => adjust(-ingredient.step)}
+							onClick={() => adjust(-stockStep(ingredient, 'minus'))}
 							disabled={ingredient.quantity <= 0}
 						>
 							<MinusIcon />
@@ -282,7 +283,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 							size="icon-sm"
 							className="rounded-full bg-muted max-lg:size-7"
 							aria-label={t('inventory.add_one', { name: ingredient.name })}
-							onClick={() => adjust(ingredient.step)}
+							onClick={() => adjust(stockStep(ingredient, 'plus'))}
 						>
 							<PlusIcon />
 						</InputGroupButton>

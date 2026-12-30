@@ -184,27 +184,6 @@ export function stockContainer(unit: IngredientUnit, batches: Pack[], lastPack: 
 }
 
 /**
- * How much one press of a button takes out: a whole pack when they are all alike, otherwise a share of the stock.
- */
-export function stockStep(quantity: number, unit: IngredientUnit, batches: Pack[]) {
-	if (unit === 'piece') {
-		return 1;
-	}
-
-	const [first, ...others] = batches;
-
-	if (first && first.size !== null && others.every(({ size }) => size === first.size)) {
-		return first.size;
-	}
-
-	if (quantity >= 500) {
-		return 100;
-	}
-
-	return quantity >= 50 ? 10 : 1;
-}
-
-/**
  * An amount in the unit of a product, or null when nothing links them: 3 carrots say nothing of what they weigh. A
  * packet of the product weighs what the last one did.
  */

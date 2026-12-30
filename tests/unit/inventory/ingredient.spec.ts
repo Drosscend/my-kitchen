@@ -3,7 +3,6 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import {
 	batchAmount,
 	NO_PACK,
-	stockStep,
 	usualAmount,
 	Ingredient,
 	isLowStock,
@@ -165,15 +164,6 @@ test.group('Ingredient', () => {
 
 		assert.lengthOf(two.batches, 1);
 		assert.deepEqual([mixed.quantity, mixed.batches.length, mixed.lastPack.size], [1840, 2, 1000]);
-	});
-
-	test('steps by a whole pack when they are all alike', ({ assert }) => {
-		const jar = { container: 'jar', size: 420, sizeUnit: 'g' } as const;
-
-		assert.equal(stockStep(840, 'g', [jar, jar]), 420);
-		assert.equal(stockStep(1420, 'g', [jar, { ...jar, size: 1000 }]), 100);
-		assert.equal(stockStep(80, 'g', [NO_PACK]), 10);
-		assert.equal(stockStep(3, 'piece', [NO_PACK]), 1);
 	});
 
 	test('keeps the numbers of a unit nothing converts, or shares out a new count', ({ assert }) => {

@@ -26,14 +26,7 @@ import {
 	warningDaysFor,
 	type ExpiryStatus,
 } from '#inventory/domain/expiry';
-import {
-	batchAmount,
-	isLowStock,
-	parsePack,
-	stockContainer,
-	stockStep,
-	usualAmount,
-} from '#inventory/domain/ingredient';
+import { batchAmount, isLowStock, parsePack, stockContainer, usualAmount } from '#inventory/domain/ingredient';
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
 import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -62,7 +55,6 @@ export interface IngredientView {
 	quantity: number;
 	unit: IngredientUnit;
 	container: Container | null;
-	step: number;
 	category: IngredientCategory;
 	state: IngredientState;
 	lowStockThreshold: number;
@@ -225,7 +217,6 @@ export class InventoryQuery {
 					quantity,
 					unit,
 					container: stockContainer(unit, stock, lastPack),
-					step: stockStep(quantity, unit, stock),
 					category,
 					state,
 					lowStockThreshold: record.low_stock_threshold,

@@ -11,7 +11,6 @@ export default class IngredientTransformer extends BaseTransformer<IngredientVie
 				'quantity',
 				'unit',
 				'container',
-				'step',
 				'category',
 				'state',
 				'lowStockThreshold',
