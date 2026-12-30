@@ -41,5 +41,6 @@
 	"picked": "{amount} pris",
 	"instead_of": "au lieu de {amount}",
 	"take": "{name} : j’en ai pris",
-	"put_back": "{name} : remettre dans la liste"
+	"put_back": "{name} : remettre dans la liste",
+	"already_in_list": "Déjà dans tes courses"
 }

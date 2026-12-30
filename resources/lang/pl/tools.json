@@ -16,5 +16,6 @@
 	"update_shopping_item": "Zmień produkt w zakupach",
 	"remove_shopping_items": "Usuń z zakupów",
 	"store_purchases": "Rozpakuj zakupy",
-	"list_households": "Pokaż domy"
+	"list_households": "Pokaż domy",
+	"link_recipe_ingredients": "Połącz przepis ze spiżarnią"
 }

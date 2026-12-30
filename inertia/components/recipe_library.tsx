@@ -1,10 +1,22 @@
 import { Link } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
-import { BookOpenIcon, CarrotIcon, PlusIcon, SearchIcon, SearchXIcon, TimerIcon, UsersIcon } from 'lucide-react';
+import {
+	BookOpenIcon,
+	CarrotIcon,
+	CheckIcon,
+	PlusIcon,
+	SearchIcon,
+	SearchXIcon,
+	ShoppingBasketIcon,
+	TimerIcon,
+	UsersIcon,
+} from 'lucide-react';
 import { CatalogSelect } from '~/components/catalog_select';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
+import { Toggle } from '~/components/ui/toggle';
+import { UnitConverter } from '~/components/unit_converter';
 import { formatDuration, formatSince } from '~/lib/recipe_format';
 import { type RecipeSummary } from '~/lib/recipe_types';
 import { type Swatch } from '~/lib/swatch';
@@ -12,7 +24,7 @@ import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type RecipeSort, useRecipeFilter } from '~/lib/use_recipe_filter';
 
-const SORTS: RecipeSort[] = ['createdAt', 'updatedAt', 'title', 'duration'];
+const SORTS: RecipeSort[] = ['createdAt', 'updatedAt', 'title', 'duration', 'missing'];
 
 const MAGNETS: Swatch[] = ['tomato', 'sage', 'cornflower', 'mustard', 'cinnamon'];
 
@@ -66,6 +78,19 @@ function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch 
 						</span>
 					)}
 				</p>
+				{recipe.ingredientNames.length > 0 && (
+					<p
+						data-ready={recipe.missingCount === 0 ? '' : undefined}
+						className="flex items-center gap-1.5 font-semibold text-muted-foreground data-ready:text-sage-foreground"
+					>
+						{recipe.missingCount === 0 ? (
+							<CheckIcon aria-hidden className="size-4" />
+						) : (
+							<ShoppingBasketIcon aria-hidden className="size-4" />
+						)}
+						{t('recipes.missing_count', { count: recipe.missingCount })}
+					</p>
+				)}
 				<p className="text-muted-foreground">{t('recipes.added', { since: formatSince(recipe.createdAt, locale) })}</p>
 			</div>
 		</li>
@@ -75,7 +100,9 @@ function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch 
 export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 	const t = useTranslate();
 	const household = useHousehold();
-	const { search, setSearch, sort, setSort, filtered } = useRecipeFilter(recipes);
+
+	const { search, setSearch, sort, setSort, isReadyOnly, setReadyOnly, readyCount, filtered } =
+		useRecipeFilter(recipes);
 
 	if (recipes.length === 0) {
 		return (
@@ -118,6 +145,18 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 					triggerClassName="w-44 shrink-0 bg-card sm:w-full"
 					onValueChange={setSort}
 				/>
+			</div>
+			<div className="-mt-2 flex flex-wrap items-center justify-between gap-2 lg:max-w-2xl">
+				<Toggle
+					variant="outline"
+					pressed={isReadyOnly}
+					onPressedChange={setReadyOnly}
+					className="rounded-full bg-card px-4 font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+				>
+					{t('recipes.ready')}
+					<span className="font-normal tabular-nums">{readyCount}</span>
+				</Toggle>
+				<UnitConverter />
 			</div>
 
 			{filtered.length === 0 ? (

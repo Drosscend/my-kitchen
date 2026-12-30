@@ -1,5 +1,5 @@
 {
-	"cook": "Cocinar",
+	"cook": "Seguir la receta",
 	"copy": "Copiar la receta",
 	"steps": "Pasos",
 	"title": "Recetas",
@@ -17,7 +17,6 @@
 		"start": "Iniciar"
 	},
 	"new": "Nueva receta",
-	"create_short": "Crear",
 	"delete": {
 		"title": "¿Eliminar la receta?",
 		"description": "«{title}» desaparece para siempre del recetario.",
@@ -30,12 +29,34 @@
 		"createdAt": "Más recientes",
 		"updatedAt": "Editadas hace poco",
 		"title": "De la A a la Z",
-		"duration": "Más rápidas"
+		"duration": "Más rápidas",
+		"missing": "Menos por comprar"
 	},
 	"text": {
 		"ingredients": "INGREDIENTES",
 		"steps": "PASOS",
 		"notes": "NOTAS",
 		"titled_step": "{title}: {content}"
-	}
+	},
+	"in_stock": "En stock",
+	"missing": "Falta",
+	"link": {
+		"title": "Vincular a la despensa",
+		"none": "Fuera de stock",
+		"choose": "Elegir otro producto para {name}",
+		"confirm": "{count, plural, =0 {Guardar} one {Vincular # ingrediente} other {Vincular # ingredientes}}"
+	},
+	"take_out": {
+		"action": "Actualizar la despensa",
+		"title": "Actualizar la despensa",
+		"servings": "Raciones cocinadas",
+		"used": "Ingredientes usados",
+		"nothing": "Ningún ingrediente medido de esta receta está en stock",
+		"boxes": "Raciones para guardar",
+		"fresh": "En la nevera",
+		"frozen": "En el congelador",
+		"confirm": "Actualizar"
+	},
+	"ready": "Todo en stock",
+	"missing_count": "{count, plural, =0 {Todo en stock} one {# producto por comprar} other {# productos por comprar}}"
 }

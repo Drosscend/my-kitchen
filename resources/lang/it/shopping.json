@@ -41,5 +41,6 @@
 	"picked": "{amount} nel cestino",
 	"instead_of": "invece di {amount}",
 	"take": "{name}: ne ho preso",
-	"put_back": "{name}: rimetti nella lista"
+	"put_back": "{name}: rimetti nella lista",
+	"already_in_list": "Già nella tua lista"
 }

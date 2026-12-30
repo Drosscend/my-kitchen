@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { type RecipeSummary } from '~/lib/recipe_types';
 import { search as searchItems } from '~/lib/search';
 
-export type RecipeSort = 'createdAt' | 'updatedAt' | 'title' | 'duration';
+export type RecipeSort = 'createdAt' | 'updatedAt' | 'title' | 'duration' | 'missing';
 
 function time(date: RecipeSummary['createdAt']) {
 	return new Date(date).getTime();
@@ -19,6 +19,8 @@ function compare(a: RecipeSummary, b: RecipeSummary, { sort, locale }: { sort: R
 			return a.title.localeCompare(b.title, locale);
 		case 'duration':
 			return (a.timerSeconds || Infinity) - (b.timerSeconds || Infinity);
+		case 'missing':
+			return a.missingCount - b.missingCount || time(b.createdAt) - time(a.createdAt);
 	}
 }
 
@@ -26,10 +28,13 @@ export function useRecipeFilter(recipes: RecipeSummary[]) {
 	const { locale } = usePage().props;
 	const [search, setSearch] = useState('');
 	const [sort, setSort] = useState<RecipeSort>('createdAt');
+	const [isReadyOnly, setReadyOnly] = useState(false);
+	const ready = recipes.filter(({ missingCount }) => missingCount === 0);
 
-	const filtered = searchItems(recipes, search, (recipe) => [recipe.title, ...recipe.ingredientNames]).toSorted(
-		(a, b) => compare(a, b, { sort, locale }),
-	);
+	const filtered = searchItems(isReadyOnly ? ready : recipes, search, (recipe) => [
+		recipe.title,
+		...recipe.ingredientNames,
+	]).toSorted((a, b) => compare(a, b, { sort, locale }));
 
-	return { search, setSearch, sort, setSort, filtered };
+	return { search, setSearch, sort, setSort, isReadyOnly, setReadyOnly, readyCount: ready.length, filtered };
 }

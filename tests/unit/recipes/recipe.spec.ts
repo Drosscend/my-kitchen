@@ -31,7 +31,7 @@ test.group('Recipe content', () => {
 				description: null,
 				baseServings: 4,
 				notes: null,
-				ingredients: [{ ref: 'flour', name: 'Farine', amount: 200, unit: null }],
+				ingredients: [{ ref: 'flour', name: 'Farine', amount: 200, unit: null, ingredientId: null }],
 				steps: [{ ref: 'mix', title: null, content: 'Mélanger {flour}.', timerSeconds: null }],
 			},
 		});

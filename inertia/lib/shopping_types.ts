@@ -4,4 +4,4 @@ export type ShoppingItem = Data.Inventory.ShoppingItem;
 
 export type PantryProduct = Data.Inventory.PantryProduct;
 
-export type RecipeShoppingIngredient = Data.Recipes.ShoppingIngredient;
+export type RecipePantryIngredient = Data.Recipes.RecipePantry;

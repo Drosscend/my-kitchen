@@ -5,13 +5,19 @@ import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { Page } from '~/components/page';
 import { RecipeDetail } from '~/components/recipe_detail';
 import { Button } from '~/components/ui/button';
+import { type Catalog } from '~/lib/catalog';
 import { type Recipe } from '~/lib/recipe_types';
-import { type RecipeShoppingIngredient } from '~/lib/shopping_types';
+import { type PantryProduct, type RecipePantryIngredient } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { type InertiaProps } from '~/types';
 
-type PageProps = InertiaProps<{ recipe: Recipe; shopping: RecipeShoppingIngredient[] }>;
+type PageProps = InertiaProps<{
+	recipe: Recipe;
+	pantryIngredients: RecipePantryIngredient[];
+	products: PantryProduct[];
+	catalog: Catalog;
+}>;
 
 function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
 	const t = useTranslate();
@@ -32,7 +38,7 @@ function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
 	);
 }
 
-export default function ShowRecipe({ recipe, shopping }: PageProps) {
+export default function ShowRecipe({ recipe, pantryIngredients, products, catalog }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 
@@ -60,7 +66,7 @@ export default function ShowRecipe({ recipe, shopping }: PageProps) {
 						<DeleteRecipeDialog id={recipe.id} title={recipe.title} />
 					</div>
 				</div>
-				<RecipeDetail recipe={recipe} shopping={shopping} />
+				<RecipeDetail recipe={recipe} pantryIngredients={pantryIngredients} products={products} catalog={catalog} />
 			</Page>
 		</>
 	);

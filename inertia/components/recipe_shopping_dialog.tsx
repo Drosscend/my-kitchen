@@ -5,15 +5,16 @@ import { useState } from 'react';
 import { formatAmount } from '#core/text';
 import { CheckRow } from '~/components/check_row';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { Stamp } from '~/components/stamp';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
-import { type RecipeShoppingIngredient } from '~/lib/shopping_types';
+import { type RecipePantryIngredient } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 interface RecipeShoppingDialogProps {
 	recipeId: string;
-	ingredients: RecipeShoppingIngredient[];
+	ingredients: RecipePantryIngredient[];
 }
 
 function IngredientPicker({ recipeId, ingredients, onDone }: RecipeShoppingDialogProps & { onDone: () => void }) {
@@ -22,36 +23,45 @@ function IngredientPicker({ recipeId, ingredients, onDone }: RecipeShoppingDialo
 	const household = useHousehold();
 	const router = useRouter();
 	const [processing, setProcessing] = useState(false);
-	const [refs, setRefs] = useState(ingredients.filter(({ status }) => status === 'missing').map(({ ref }) => ref));
 
-	function note({ status, amount, unit }: RecipeShoppingIngredient) {
-		switch (status) {
-			case 'listed':
-				return t('shopping.listed');
-			case 'in_stock':
-				return t('shopping.stocked');
-			case 'missing':
-				return amount === null ? '' : `${formatAmount(amount, locale)} ${unit ?? ''}`;
-		}
-	}
+	const [refs, setRefs] = useState(
+		ingredients.filter(({ isInStock, isListed }) => isInStock === false && !isListed).map(({ ref }) => ref),
+	);
 
 	return (
 		<>
-			<ul className="-my-2 divide-y divide-dashed">
-				{ingredients.map((ingredient) => (
-					<li key={ingredient.ref} className="flex items-center gap-3 py-1">
-						<CheckRow
-							label={ingredient.name}
-							checked={refs.includes(ingredient.ref)}
-							onCheckedChange={(checked) =>
-								setRefs((current) =>
-									checked ? [...current, ingredient.ref] : current.filter((ref) => ref !== ingredient.ref),
-								)
-							}
-						/>
-						<span className="shrink-0 text-muted-foreground tabular-nums">{note(ingredient)}</span>
-					</li>
-				))}
+			<ul className="-my-2 min-w-0 divide-y divide-dashed">
+				{ingredients.map(({ ref, name, amount, unit, product, isSuggested, isInStock, isListed }) => {
+					const label = product && !isSuggested ? product.name : name;
+
+					return (
+						<li key={ref} className="flex min-h-12 items-center gap-3 py-1">
+							{isListed ? (
+								<span className="flex min-w-0 flex-1 items-center gap-2.5">
+									<ShoppingBasketIcon aria-hidden className="size-5 shrink-0 text-sage-foreground" />
+									<span className="min-w-0">
+										<span className="block truncate text-[15px] font-semibold">{label}</span>
+										<span className="block text-sage-foreground">{t('shopping.already_in_list')}</span>
+									</span>
+								</span>
+							) : (
+								<CheckRow
+									label={label}
+									checked={refs.includes(ref)}
+									onCheckedChange={(checked) =>
+										setRefs((current) => (checked ? [...current, ref] : current.filter((item) => item !== ref)))
+									}
+								/>
+							)}
+							{!isListed && isInStock && <Stamp tone="ok">{t('recipes.in_stock')}</Stamp>}
+							{amount !== null && (
+								<span className="shrink-0 text-muted-foreground tabular-nums">
+									{formatAmount(amount, locale)} {unit}
+								</span>
+							)}
+						</li>
+					);
+				})}
 			</ul>
 			<Button
 				size="lg"

@@ -125,6 +125,7 @@ test.group('MCP', (group) => {
 			'add_recipe',
 			'update_recipe',
 			'delete_recipe',
+			'link_recipe_ingredients',
 		]);
 		assert.containsSubset(structured(added), { ingredients: [{ name: 'Farine', state: 'dry' }] });
 		assert.deepEqual(

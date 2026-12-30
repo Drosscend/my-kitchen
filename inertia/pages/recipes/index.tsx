@@ -5,7 +5,6 @@ import { OngoingCookingSessions } from '~/components/ongoing_cooking_sessions';
 import { Page, PageHeader } from '~/components/page';
 import { RecipeLibrary } from '~/components/recipe_library';
 import { Button } from '~/components/ui/button';
-import { UnitConverter } from '~/components/unit_converter';
 import { type OngoingCookingSession } from '~/lib/cooking_types';
 import { type RecipeSummary } from '~/lib/recipe_types';
 import { useTranslate } from '~/lib/translate';
@@ -29,13 +28,10 @@ export default function Recipes({ recipes, ongoingSessions }: PageProps) {
 					title={t('recipes.title')}
 					meta={recipes.length > 0 && t('recipes.count', { count: recipes.length })}
 					actions={
-						<>
-							<UnitConverter />
-							<Button render={<Link route="recipes.create" routeParams={{ household: household.id }} />}>
-								<PlusIcon data-icon="inline-start" />
-								{t('recipes.create_short')}
-							</Button>
-						</>
+						<Button render={<Link route="recipes.create" routeParams={{ household: household.id }} />}>
+							<PlusIcon data-icon="inline-start" />
+							{t('recipes.create')}
+						</Button>
 					}
 				/>
 				<OngoingCookingSessions sessions={ongoingSessions} />

@@ -1,5 +1,5 @@
 {
-	"cook": "Gotuj",
+	"cook": "Gotuj krok po kroku",
 	"copy": "Skopiuj przepis",
 	"steps": "Kroki",
 	"title": "Przepisy",
@@ -17,7 +17,6 @@
 		"start": "Start"
 	},
 	"new": "Nowy przepis",
-	"create_short": "Utwórz",
 	"delete": {
 		"title": "Usunąć przepis?",
 		"description": "„{title}” zniknie z biblioteki na dobre.",
@@ -30,12 +29,34 @@
 		"createdAt": "Najnowsze",
 		"updatedAt": "Ostatnio zmienione",
 		"title": "Od A do Z",
-		"duration": "Najszybsze"
+		"duration": "Najszybsze",
+		"missing": "Najmniej do kupienia"
 	},
 	"text": {
 		"ingredients": "SKŁADNIKI",
 		"steps": "KROKI",
 		"notes": "NOTATKI",
 		"titled_step": "{title}: {content}"
-	}
+	},
+	"in_stock": "W zapasach",
+	"missing": "Za mało",
+	"link": {
+		"title": "Połącz ze spiżarnią",
+		"none": "Brak w spiżarni",
+		"choose": "Wybierz inny produkt dla: {name}",
+		"confirm": "{count, plural, =0 {Zapisz} one {Połącz # składnik} few {Połącz # składniki} many {Połącz # składników} other {Połącz # składnika}}"
+	},
+	"take_out": {
+		"action": "Zaktualizuj spiżarnię",
+		"title": "Zaktualizuj spiżarnię",
+		"servings": "Ugotowane porcje",
+		"used": "Zużyte składniki",
+		"nothing": "Żadnego odmierzonego składnika tego przepisu nie ma w zapasach",
+		"boxes": "Porcje do zachowania",
+		"fresh": "W lodówce",
+		"frozen": "W zamrażarce",
+		"confirm": "Zaktualizuj"
+	},
+	"ready": "Wszystko w zapasach",
+	"missing_count": "{count, plural, =0 {Wszystko w zapasach} one {# produkt do kupienia} few {# produkty do kupienia} many {# produktów do kupienia} other {# produktu do kupienia}}"
 }

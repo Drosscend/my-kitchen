@@ -1,5 +1,5 @@
 {
-	"cook": "Cucina",
+	"cook": "Segui la ricetta",
 	"copy": "Copia la ricetta",
 	"steps": "Passaggi",
 	"title": "Ricette",
@@ -17,7 +17,6 @@
 		"start": "Avvia"
 	},
 	"new": "Nuova ricetta",
-	"create_short": "Crea",
 	"delete": {
 		"title": "Eliminare la ricetta?",
 		"description": "“{title}” sparisce per sempre dal ricettario.",
@@ -30,12 +29,34 @@
 		"createdAt": "Più recenti",
 		"updatedAt": "Modificate di recente",
 		"title": "Dalla A alla Z",
-		"duration": "Più veloci"
+		"duration": "Più veloci",
+		"missing": "Meno da comprare"
 	},
 	"text": {
 		"ingredients": "INGREDIENTI",
 		"steps": "PASSAGGI",
 		"notes": "NOTE",
 		"titled_step": "{title}: {content}"
-	}
+	},
+	"in_stock": "In dispensa",
+	"missing": "Ne manca",
+	"link": {
+		"title": "Collega alla dispensa",
+		"none": "Non in dispensa",
+		"choose": "Scegli un altro prodotto per {name}",
+		"confirm": "{count, plural, =0 {Salva} one {Collega # ingrediente} other {Collega # ingredienti}}"
+	},
+	"take_out": {
+		"action": "Aggiorna la dispensa",
+		"title": "Aggiorna la dispensa",
+		"servings": "Porzioni cucinate",
+		"used": "Ingredienti usati",
+		"nothing": "Nessun ingrediente misurato di questa ricetta è in dispensa",
+		"boxes": "Porzioni da conservare",
+		"fresh": "In frigo",
+		"frozen": "In freezer",
+		"confirm": "Aggiorna"
+	},
+	"ready": "Tutto in dispensa",
+	"missing_count": "{count, plural, =0 {Tutto in dispensa} one {# prodotto da comprare} other {# prodotti da comprare}}"
 }

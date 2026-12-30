@@ -1,5 +1,5 @@
 {
-	"cook": "Cozinhar",
+	"cook": "Seguir a receita",
 	"copy": "Copiar a receita",
 	"steps": "Preparo",
 	"title": "Receitas",
@@ -17,7 +17,6 @@
 		"start": "Iniciar"
 	},
 	"new": "Nova receita",
-	"create_short": "Criar",
 	"delete": {
 		"title": "Excluir a receita?",
 		"description": "“{title}” sai da biblioteca definitivamente.",
@@ -30,12 +29,34 @@
 		"createdAt": "Mais recentes",
 		"updatedAt": "Editadas há pouco",
 		"title": "De A a Z",
-		"duration": "Mais rápidas"
+		"duration": "Mais rápidas",
+		"missing": "Menos para comprar"
 	},
 	"text": {
 		"ingredients": "INGREDIENTES",
 		"steps": "MODO DE PREPARO",
 		"notes": "NOTAS",
 		"titled_step": "{title}: {content}"
-	}
+	},
+	"in_stock": "Em estoque",
+	"missing": "Falta",
+	"link": {
+		"title": "Vincular à despensa",
+		"none": "Fora do estoque",
+		"choose": "Escolher outro produto para {name}",
+		"confirm": "{count, plural, =0 {Salvar} one {Vincular # ingrediente} other {Vincular # ingredientes}}"
+	},
+	"take_out": {
+		"action": "Atualizar a despensa",
+		"title": "Atualizar a despensa",
+		"servings": "Porções preparadas",
+		"used": "Ingredientes usados",
+		"nothing": "Nenhum ingrediente medido desta receita está em estoque",
+		"boxes": "Porções para guardar",
+		"fresh": "Na geladeira",
+		"frozen": "No congelador",
+		"confirm": "Atualizar"
+	},
+	"ready": "Tudo em estoque",
+	"missing_count": "{count, plural, =0 {Tudo em estoque} one {# produto para comprar} other {# produtos para comprar}}"
 }

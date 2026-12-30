@@ -6,6 +6,7 @@
 /// <reference path="./manifest.d.ts" />
 import type { InferData, InferVariants } from '@adonisjs/core/types/transformers'
 import type { InferSharedProps, InferFlashData } from '@adonisjs/inertia/types'
+import type CookingCookedRecipeTransformer from '#app/cooking/transformers/cooked_recipe_transformer'
 import type CookingCookingSessionTransformer from '#app/cooking/transformers/cooking_session_transformer'
 import type CookingOngoingCookingSessionTransformer from '#app/cooking/transformers/ongoing_cooking_session_transformer'
 import type HouseholdsHouseholdDetailsTransformer from '#app/households/transformers/household_details_transformer'
@@ -22,13 +23,17 @@ import type InventoryPantryProductTransformer from '#app/inventory/transformers/
 import type InventoryShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer'
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
+import type RecipesRecipePantryTransformer from '#app/recipes/transformers/recipe_pantry_transformer'
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
 import type RecipesRecipeTransformer from '#app/recipes/transformers/recipe_transformer'
-import type RecipesShoppingIngredientTransformer from '#app/recipes/transformers/shopping_ingredient_transformer'
 import type InertiaMiddleware from '#app/shared/middleware/inertia_middleware'
 
 export namespace Data {
   export namespace Cooking {
+    export type CookedRecipe = InferData<CookingCookedRecipeTransformer>
+    export namespace CookedRecipe {
+      export type Variants = InferVariants<CookingCookedRecipeTransformer>
+    }
     export type CookingSession = InferData<CookingCookingSessionTransformer>
     export namespace CookingSession {
       export type Variants = InferVariants<CookingCookingSessionTransformer>
@@ -103,6 +108,10 @@ export namespace Data {
     }
   }
   export namespace Recipes {
+    export type RecipePantry = InferData<RecipesRecipePantryTransformer>
+    export namespace RecipePantry {
+      export type Variants = InferVariants<RecipesRecipePantryTransformer>
+    }
     export type RecipeSummary = InferData<RecipesRecipeSummaryTransformer>
     export namespace RecipeSummary {
       export type Variants = InferVariants<RecipesRecipeSummaryTransformer>
@@ -110,10 +119,6 @@ export namespace Data {
     export type Recipe = InferData<RecipesRecipeTransformer>
     export namespace Recipe {
       export type Variants = InferVariants<RecipesRecipeTransformer>
-    }
-    export type ShoppingIngredient = InferData<RecipesShoppingIngredientTransformer>
-    export namespace ShoppingIngredient {
-      export type Variants = InferVariants<RecipesShoppingIngredientTransformer>
     }
   }
   export type SharedProps = InferSharedProps<InertiaMiddleware>

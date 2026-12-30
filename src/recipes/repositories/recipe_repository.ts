@@ -67,7 +67,7 @@ export class RecipeRepository {
 
 		const ingredients = await database
 			.selectFrom('recipe_ingredients')
-			.select(['ref', 'name', 'amount', 'unit'])
+			.select(['ref', 'name', 'amount', 'unit', 'ingredient_id as ingredientId'])
 			.where('recipe_id', '=', id)
 			.orderBy('position')
 			.execute();
@@ -91,6 +91,18 @@ export class RecipeRepository {
 			createdAt: record.created_at,
 			updatedAt: record.updated_at,
 		});
+	}
+
+	async saveLinks(recipe: Recipe) {
+		for (const { ref, ingredientId } of recipe.ingredients) {
+			await this.transactions
+				.currentDatabase()
+				.updateTable('recipe_ingredients')
+				.set({ ingredient_id: ingredientId })
+				.where('recipe_id', '=', recipe.id)
+				.where('ref', '=', ref)
+				.execute();
+		}
 	}
 
 	async delete(householdId: HouseholdIdentifier, id: string) {
@@ -119,6 +131,7 @@ export class RecipeRepository {
 						name: ingredient.name,
 						amount: ingredient.amount,
 						unit: ingredient.unit,
+						ingredient_id: ingredient.ingredientId,
 					})),
 				)
 				.execute();

@@ -16,5 +16,6 @@
 	"update_shopping_item": "Artikel der Einkaufsliste ändern",
 	"remove_shopping_items": "Von der Einkaufsliste entfernen",
 	"store_purchases": "Einkauf einräumen",
-	"list_households": "Haushalte auflisten"
+	"list_households": "Haushalte auflisten",
+	"link_recipe_ingredients": "Ein Rezept mit dem Vorrat verknüpfen"
 }

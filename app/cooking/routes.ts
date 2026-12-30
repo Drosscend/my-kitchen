@@ -8,6 +8,7 @@ const StartCookingSessionController = () => import('#app/cooking/controllers/sta
 const JoinCookingSessionController = () => import('#app/cooking/controllers/join_cooking_session_controller');
 const CookingDemoController = () => import('#app/cooking/controllers/cooking_demo_controller');
 const CookingSessionController = () => import('#app/cooking/controllers/cooking_session_controller');
+const TakeOutCookedRecipeController = () => import('#app/cooking/controllers/take_out_cooked_recipe_controller');
 const CookingSessionStateController = () => import('#app/cooking/controllers/cooking_session_state_controller');
 
 const UpdateCookingSessionStateController = () =>
@@ -37,6 +38,11 @@ router
 		router.get('cook/:code', [CookingSessionController, 'render']).as('cooking.show');
 		router.get('cook/:code/state', [CookingSessionStateController, 'execute']).as('cooking.state');
 		router.patch('cook/:code/state', [UpdateCookingSessionStateController, 'execute']).as('cooking.state.update');
+
+		router
+			.post('cook/:code/take-out', [TakeOutCookedRecipeController, 'execute'])
+			.as('cooking.take_out')
+			.use([middleware.auth(), middleware.verified()]);
 	})
 	.where('code', SESSION_CODE_PATTERN)
 	.use(sessionGuessThrottle);

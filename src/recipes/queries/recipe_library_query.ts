@@ -1,8 +1,12 @@
 import { inject } from '@adonisjs/core';
-import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { jsonArrayFrom } from 'kysely/helpers/postgres';
+import { productMatcher, type ProductMatcher } from '#inventory/domain/product_match';
+import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
+import { matchPantry } from '#recipes/domain/recipe_pantry';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
+import type { RecipeIngredientProperties } from '#recipes/domain/recipe';
 
 /**
  * `timerSeconds` adds up the step timers: cooking and resting, not the preparation.
@@ -13,23 +17,33 @@ export interface RecipeSummary {
 	description: string | null;
 	baseServings: number;
 	ingredientNames: string[];
+	/**
+	 * How many products to buy before cooking it.
+	 */
+	missingCount: number;
 	stepCount: number;
 	timerSeconds: number;
 	createdAt: Date;
 	updatedAt: Date;
 }
 
+function missingProducts(ingredients: RecipeIngredientProperties[], matcher: ProductMatcher) {
+	const missing = matchPantry(ingredients, matcher).filter(({ isMissing }) => isMissing);
+
+	return new Set(missing.map(({ product, ingredient }) => product?.id ?? ingredient.name)).size;
+}
+
 @inject()
 export class RecipeLibraryQuery {
 	constructor(
-		private readonly roles: HouseholdRoleQuery,
+		private readonly pantryProducts: PantryProductsQuery,
 		private readonly transactions: TransactionManager,
 	) {}
 
 	async execute(actor: User, householdId: HouseholdIdentifier): Promise<RecipeSummary[] | null> {
-		const role = await this.roles.execute(actor, householdId);
+		const products = await this.pantryProducts.execute(actor, householdId);
 
-		if (!role) {
+		if (!products) {
 			return null;
 		}
 
@@ -43,16 +57,13 @@ export class RecipeLibraryQuery {
 				'recipes.base_servings',
 				'recipes.created_at',
 				'recipes.updated_at',
-				eb
-					.selectFrom('recipe_ingredients')
-					.select((inner) =>
-						inner.fn
-							.agg<string[] | null>('array_agg', ['recipe_ingredients.name'])
-							.orderBy('recipe_ingredients.position')
-							.as('names'),
-					)
-					.whereRef('recipe_ingredients.recipe_id', '=', 'recipes.id')
-					.as('ingredient_names'),
+				jsonArrayFrom(
+					eb
+						.selectFrom('recipe_ingredients')
+						.select(['ref', 'name', 'amount', 'unit', 'ingredient_id as ingredientId'])
+						.whereRef('recipe_ingredients.recipe_id', '=', 'recipes.id')
+						.orderBy('position'),
+				).as('ingredients'),
 				eb
 					.selectFrom('recipe_steps')
 					.select((inner) => inner.fn.countAll<string>().as('count'))
@@ -68,12 +79,15 @@ export class RecipeLibraryQuery {
 			.orderBy('recipes.created_at', 'desc')
 			.execute();
 
+		const matcher = productMatcher(products);
+
 		return records.map((record) => ({
 			id: record.id,
 			title: record.title,
 			description: record.description,
 			baseServings: record.base_servings,
-			ingredientNames: record.ingredient_names ?? [],
+			ingredientNames: record.ingredients.map(({ name }) => name),
+			missingCount: missingProducts(record.ingredients, matcher),
 			stepCount: Number(record.step_count),
 			timerSeconds: Number(record.timer_seconds),
 			createdAt: record.created_at,

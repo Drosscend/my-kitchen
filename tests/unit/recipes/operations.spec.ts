@@ -2,20 +2,25 @@ import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { errors } from '@vinejs/vine';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
+import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
 import { UpdateIngredient } from '#inventory/actions/update_ingredient';
+import { InventoryQuery } from '#inventory/queries/inventory_query';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { AddRecipeToShoppingList } from '#recipes/actions/add_recipe_to_shopping_list';
 import { DeleteRecipe } from '#recipes/actions/delete_recipe';
+import { LinkRecipeIngredients } from '#recipes/actions/link_recipe_ingredients';
+import { TakeOutRecipe } from '#recipes/actions/take_out_recipe';
 import { UpdateRecipe } from '#recipes/actions/update_recipe';
 import { RecipeLibraryQuery } from '#recipes/queries/recipe_library_query';
+import { RecipePantryQuery } from '#recipes/queries/recipe_pantry_query';
 import { RecipeQuery } from '#recipes/queries/recipe_query';
-import { RecipeShoppingQuery } from '#recipes/queries/recipe_shopping_query';
 import { db } from '#shared/services/db';
 import { joinHousehold, ownHousehold } from '#tests/helpers/households';
 import { overlap } from '#tests/helpers/overlap';
 import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
+import type { User } from '#identity/domain/user';
 import type { RecipeInput } from '#recipes/domain/recipe_schema';
 
 const SOUP: RecipeInput = {
@@ -48,6 +53,36 @@ async function storedRecipes() {
 	};
 }
 
+const STEW = {
+	title: 'Ragoût',
+	ingredients: [
+		{ ref: 'onion', name: 'Oignons jaunes', amount: 2 },
+		{ ref: 'carrot', name: 'Carottes', amount: 600, unit: 'g' },
+		{ ref: 'rice', name: 'Riz', amount: 1, unit: 'kg' },
+		{ ref: 'salt', name: 'Sel', amount: 1, unit: 'pincée' },
+	],
+	steps: [],
+};
+
+async function stockedPantry(user: User, householdId: string) {
+	const addIngredient = await app.container.make(AddIngredient);
+	const fresh = { householdId, category: 'vegetables', expiresOn: null } as const;
+	const onions = await addIngredient.execute(user, { ...fresh, name: 'Oignons', quantity: 4, unit: 'piece' });
+	const carrots = await addIngredient.execute(user, { ...fresh, name: 'Carottes', quantity: 700, unit: 'g' });
+
+	const rice = await addIngredient.execute(user, {
+		householdId,
+		name: 'Riz',
+		quantity: 500,
+		unit: 'g',
+		container: 'packet',
+		size: 500,
+		category: 'starches',
+	});
+
+	return { onions: valueOf(onions).id, carrots: valueOf(carrots).id, rice: valueOf(rice).id };
+}
+
 test.group('Recipe operations', (group) => {
 	group.each.setup(() => resetState());
 
@@ -60,7 +95,7 @@ test.group('Recipe operations', (group) => {
 		const addToShoppingList = await app.container.make(AddRecipeToShoppingList);
 		const library = await app.container.make(RecipeLibraryQuery);
 		const recipeQuery = await app.container.make(RecipeQuery);
-		const recipeShopping = await app.container.make(RecipeShoppingQuery);
+		const recipePantry = await app.container.make(RecipePantryQuery);
 		const before = await storedRecipes();
 
 		const refusals = [
@@ -78,10 +113,21 @@ test.group('Recipe operations', (group) => {
 		const listed = await addToShoppingList.execute(eve, { householdId, recipeId: id, refs: ['leek'] });
 		assert.deepEqual(listed, { ok: false, error: { type: 'recipe_not_found' } });
 
+		const linkRecipe = await app.container.make(LinkRecipeIngredients);
+		const takeOut = await app.container.make(TakeOutRecipe);
+		const boxes = [{ count: 2, state: 'fresh', expiresOn: null } as const];
+
+		for (const refusal of [
+			await linkRecipe.execute(eve, { householdId, recipeId: id, links: [{ ref: 'leek', ingredientId: null }] }),
+			await takeOut.execute(eve, { householdId, recipeId: id, used: [], boxes }),
+		]) {
+			assert.deepEqual(refusal, { ok: false, error: { type: 'household_not_found' } });
+		}
+
 		const reads = [
 			await library.execute(eve, household),
 			await recipeQuery.execute(eve, household, id),
-			await recipeShopping.execute(eve, household, []),
+			await recipePantry.execute(eve, household, []),
 		];
 
 		assert.deepEqual(reads, [null, null, null]);
@@ -200,24 +246,158 @@ test.group('Recipe operations', (group) => {
 		const { ada, household, householdId } = await sharedLibrary();
 		const addIngredient = await app.container.make(AddIngredient);
 		const update = await app.container.make(UpdateIngredient);
-		const recipeShopping = await app.container.make(RecipeShoppingQuery);
+		const recipePantry = await app.container.make(RecipePantryQuery);
 		const product = { householdId, quantity: 3, unit: 'piece', category: 'vegetables', expiresOn: null } as const;
 		await addIngredient.execute(ada, { ...product, name: 'Poireau' });
 		const cream = await addIngredient.execute(ada, { ...product, name: 'Crème', category: 'dairy' });
 		await update.execute(ada, { householdId, id: valueOf(cream).id, quantity: 0 });
 
-		const needed = ['Poireaux', 'Crème', 'Sel'].map((name) => ({ ref: name, name, amount: null, unit: null }));
-		const listed = await recipeShopping.execute(ada, household, needed);
+		const needed = ['Poireaux', 'Crème', 'Sel'].map((name) => ({
+			ref: name,
+			name,
+			amount: null,
+			unit: null,
+			ingredientId: null,
+		}));
+
+		const listed = await recipePantry.execute(ada, household, needed);
 		await db.deleteFrom('shopping_items').execute();
-		const unlisted = await recipeShopping.execute(ada, household, needed);
+		const unlisted = await recipePantry.execute(ada, household, needed);
 
 		assert.deepEqual(
-			listed?.map(({ status }) => status),
-			['in_stock', 'listed', 'missing'],
+			listed?.map(({ isInStock, isListed }) => [isInStock, isListed]),
+			[
+				[true, false],
+				[false, true],
+				[false, false],
+			],
 		);
 		assert.deepEqual(
-			unlisted?.map(({ status }) => status),
-			['in_stock', 'missing', 'missing'],
+			unlisted?.map(({ isListed }) => isListed),
+			[false, false, false],
 		);
+	});
+
+	test('suggests a product by a close name, and keeps the one a member confirms', async ({ assert }) => {
+		const { ada, household, householdId, id } = await sharedLibrary();
+		const pantry = await stockedPantry(ada, householdId);
+		const linkRecipe = await app.container.make(LinkRecipeIngredients);
+		const updateRecipe = await app.container.make(UpdateRecipe);
+		const recipeQuery = await app.container.make(RecipeQuery);
+		const recipePantry = await app.container.make(RecipePantryQuery);
+		const removeIngredient = await app.container.make(RemoveIngredient);
+
+		const linkOf = async (ref: string) => {
+			const recipe = await recipeQuery.execute(ada, household, id);
+
+			return recipe?.ingredients.find((ingredient) => ingredient.ref === ref)?.ingredientId;
+		};
+
+		await updateRecipe.execute(ada, { householdId, id, recipe: STEW });
+		const read = await recipeQuery.execute(ada, household, id);
+		const suggested = await recipePantry.execute(ada, household, read?.ingredients ?? []);
+
+		await linkRecipe.execute(ada, {
+			householdId,
+			recipeId: id,
+			links: [
+				{ ref: 'onion', ingredientId: pantry.onions },
+				{ ref: 'carrot', ingredientId: pantry.carrots },
+			],
+		});
+		const library = await app.container.make(RecipeLibraryQuery);
+		const [summary] = (await library.execute(ada, household)) ?? [];
+		const linked = [await linkOf('onion'), await linkOf('carrot')];
+
+		const [onion, ...others] = STEW.ingredients;
+		await updateRecipe.execute(ada, {
+			householdId,
+			id,
+			recipe: { ...STEW, ingredients: [{ ...onion, name: 'Échalotes' }, ...others] },
+		});
+		const edited = [await linkOf('onion'), await linkOf('carrot')];
+		await removeIngredient.execute(ada, { householdId, id: pantry.carrots });
+		const removed = await linkOf('carrot');
+
+		assert.deepEqual(
+			suggested?.map(({ product, isSuggested, isInStock }) => [product?.name, isSuggested, isInStock]),
+			[
+				['Oignons', true, null],
+				['Carottes', false, true],
+				['Riz', false, false],
+				[undefined, false, false],
+			],
+		);
+		assert.equal(summary.missingCount, 2);
+		assert.deepEqual(linked, [pantry.onions, pantry.carrots]);
+		assert.deepEqual(edited, [null, pantry.carrots]);
+		assert.isNull(removed);
+	});
+
+	test('refuses to link a product of another household', async ({ assert }) => {
+		const { ada, householdId, id } = await sharedLibrary();
+		const eve = await createUser('eve@example.com');
+		const eveHousehold = await ownHousehold(eve);
+		const { onions } = await stockedPantry(eve, eveHousehold.toString());
+		const linkRecipe = await app.container.make(LinkRecipeIngredients);
+		const takeOut = await app.container.make(TakeOutRecipe);
+
+		const linked = await linkRecipe.execute(ada, {
+			householdId,
+			recipeId: id,
+			links: [{ ref: 'leek', ingredientId: onions }],
+		});
+
+		const taken = await takeOut.execute(ada, {
+			householdId,
+			recipeId: id,
+			used: [{ ref: 'leek', ingredientId: onions, quantity: 1, unit: 'piece' }],
+		});
+
+		assert.deepEqual(linked, { ok: false, error: { type: 'ingredient_not_found', id: onions } });
+		assert.deepEqual(taken, linked);
+	});
+
+	test('takes out what was cooked, stores the boxes, and changes nothing when a quantity is refused', async ({
+		assert,
+	}) => {
+		const { ada, householdId, id } = await sharedLibrary();
+		const pantry = await stockedPantry(ada, householdId);
+		const updateRecipe = await app.container.make(UpdateRecipe);
+		const takeOut = await app.container.make(TakeOutRecipe);
+		const inventory = await app.container.make(InventoryQuery);
+		await updateRecipe.execute(ada, { householdId, id, recipe: STEW });
+		const rice = { ref: 'rice', ingredientId: pantry.rice, quantity: 1, unit: 'piece', container: 'packet' } as const;
+
+		const refused = await takeOut.execute(ada, {
+			householdId,
+			recipeId: id,
+			used: [rice, { ref: 'carrot', ingredientId: pantry.carrots, quantity: 3, unit: 'piece' }],
+		});
+
+		const before = await inventory.execute(ada, { householdId });
+
+		const taken = await takeOut.execute(ada, {
+			householdId,
+			recipeId: id,
+			used: [rice, { ref: 'carrot', ingredientId: pantry.carrots, quantity: 200, unit: 'g' }],
+			boxes: [
+				{ count: 2, state: 'frozen', expiresOn: null },
+				{ count: 1, state: 'fresh', expiresOn: null },
+			],
+		});
+
+		const after = await inventory.execute(ada, { householdId });
+
+		assert.deepEqual(refused, { ok: false, error: { type: 'incompatible_unit', name: 'Carottes' } });
+		assert.lengthOf(before ?? [], 3);
+		assert.equal(valueOf(taken).storedBoxes, 3);
+		assert.sameDeepMembers(after?.map(({ name, quantity, state }) => [name, quantity, state]) ?? [], [
+			['Oignons', 4, 'fresh'],
+			['Carottes', 500, 'fresh'],
+			['Riz', 0, 'dry'],
+			['Ragoût', 2, 'frozen'],
+			['Ragoût', 1, 'fresh'],
+		]);
 	});
 });

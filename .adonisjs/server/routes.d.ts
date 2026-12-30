@@ -28,6 +28,8 @@ export type ScannedRoutes = {
     'recipes.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.shopping.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'recipes.links.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'recipes.take_out': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
@@ -92,6 +94,7 @@ export type ScannedRoutes = {
     'cooking.show': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
     'cooking.state': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
     'cooking.state.update': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
+    'cooking.take_out': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
     'account.notifications.update': { paramsTuple?: []; params?: {} }
     'account.notifications.households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'account.push_devices.store': { paramsTuple?: []; params?: {} }
@@ -209,6 +212,7 @@ export type ScannedRoutes = {
     'shopping.restore': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.shopping.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'recipes.take_out': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'new_account.store': { paramsTuple?: []; params?: {} }
@@ -228,6 +232,7 @@ export type ScannedRoutes = {
     'cooking.start': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'cooking.demo.store': { paramsTuple?: []; params?: {} }
     'cooking.join.store': { paramsTuple?: []; params?: {} }
+    'cooking.take_out': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
     'account.push_devices.store': { paramsTuple?: []; params?: {} }
     'account.push_devices.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'notifications.unsubscribe': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
@@ -257,6 +262,7 @@ export type ScannedRoutes = {
   PUT: {
     'expiry_warnings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'recipes.links.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'account.notifications.update': { paramsTuple?: []; params?: {} }
     'account.notifications.households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }

@@ -32,6 +32,7 @@ export interface CookingSessions {
   recipe: Json;
   started_by_id: string | null;
   state: Json;
+  taken_out_at: Timestamp | null;
   updated_at: Generated<Timestamp>;
 }
 
@@ -194,6 +195,7 @@ export interface QueueSchedules {
 export interface RecipeIngredients {
   amount: number | null;
   id: string;
+  ingredient_id: string | null;
   name: string;
   position: number;
   recipe_id: string;

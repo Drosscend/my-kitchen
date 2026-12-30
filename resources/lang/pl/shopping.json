@@ -41,5 +41,6 @@
 	"picked": "{amount} w koszyku",
 	"instead_of": "zamiast {amount}",
 	"take": "{name}: mam w koszyku",
-	"put_back": "{name}: wróć na listę"
+	"put_back": "{name}: wróć na listę",
+	"already_in_list": "Już na twojej liście"
 }

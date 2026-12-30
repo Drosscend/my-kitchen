@@ -78,6 +78,10 @@ Part of the inventory capability.
 
 **Ref**: the short key of a recipe ingredient or step, kept when the ingredient is renamed. A step mentions an ingredient as `{ref}` and its timer as `{timer}`.
 
+**Linked ingredient** ("Relié au garde-manger"): the product of the pantry an ingredient of a recipe stands for, confirmed by a member. The application suggests one by a close name. The link holds while the ingredient keeps its ref and its name, and goes with the product.
+
+**Taking out** ("Mettre à jour le garde-manger"): what a cooked recipe used leaves the pantry, once a member has checked the quantities, from its page or at the end of a cooking session, once per session. Spoons and pinches never count. The portions kept for later may join the pantry as boxes, some in the fridge and others in the freezer.
+
 **Recipe document**: the JSON assistants send to the MCP tools, in camelCase, with `id` as the ref.
 
 ## Cooking

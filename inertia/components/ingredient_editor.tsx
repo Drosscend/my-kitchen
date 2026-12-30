@@ -1,7 +1,8 @@
 import { usePage } from '@inertiajs/react';
-import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon, Trash2Icon } from 'lucide-react';
+import { ChevronDownIcon, ChevronUpIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { formatAmount } from '#core/text';
+import { CountStepper } from '~/components/count_stepper';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { FormField, TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
@@ -20,44 +21,6 @@ interface IngredientEditorProps {
 	onUpdate: (ref: string, changes: Partial<RecipeIngredient>) => void;
 	onMove: (ref: string, offset: number) => void;
 	onRemove: (ingredient: RecipeIngredient) => void;
-}
-
-function ServingsStepper({ value, onChange }: { value: number; onChange: (value: number) => void }) {
-	const t = useTranslate();
-
-	return (
-		<div className="flex items-center gap-2">
-			<span id="servings-label" className="text-sm text-muted-foreground">
-				{t('recipe_editor.servings')}
-			</span>
-			<fieldset
-				aria-labelledby="servings-label"
-				className="flex min-w-0 items-center rounded-full border bg-background"
-			>
-				<Button
-					variant="ghost"
-					size="icon-sm"
-					className="rounded-full"
-					aria-label={t('recipe_editor.fewer_servings')}
-					disabled={value <= 1}
-					onClick={() => onChange(value - 1)}
-				>
-					<MinusIcon />
-				</Button>
-				<span className="w-6 text-center text-sm font-bold tabular-nums">{value}</span>
-				<Button
-					variant="ghost"
-					size="icon-sm"
-					className="rounded-full"
-					aria-label={t('recipe_editor.more_servings')}
-					disabled={value >= 100}
-					onClick={() => onChange(value + 1)}
-				>
-					<PlusIcon />
-				</Button>
-			</fieldset>
-		</div>
-	);
 }
 
 function QuickAdd({ taken, onAdd }: { taken: string[]; onAdd: (ingredient: RecipeIngredient) => void }) {
@@ -198,7 +161,7 @@ export function IngredientEditor({
 		<section className="mb-2.5 rounded-xl bg-card px-5 pt-5 pb-5 paper-stack">
 			<div className="mb-3 flex items-center justify-between gap-4">
 				<h2 className="text-xl">{t('common.ingredients')}</h2>
-				<ServingsStepper value={baseServings} onChange={onServingsChange} />
+				<CountStepper label={t('recipe_editor.servings')} value={baseServings} onChange={onServingsChange} />
 			</div>
 			{ingredients.length > 0 && (
 				<ul className="mb-3 divide-y divide-ruling">

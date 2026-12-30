@@ -94,6 +94,29 @@ export class CookingSessionRepository {
 			.execute();
 	}
 
+	/**
+	 * A closed session still counts: its last device closes it, then takes the ingredients out.
+	 */
+	async lockForPantry(code: string) {
+		return this.transactions
+			.currentDatabase()
+			.selectFrom('cooking_sessions')
+			.select(['household_id as householdId', 'taken_out_at as takenOutAt', sql<string>`recipe->>'id'`.as('recipeId')])
+			.where('code', '=', code)
+			.where('expires_at', '>', new Date())
+			.forUpdate()
+			.executeTakeFirst();
+	}
+
+	async markTakenOut(code: string, at: Date) {
+		await this.transactions
+			.currentDatabase()
+			.updateTable('cooking_sessions')
+			.set({ taken_out_at: at })
+			.where('code', '=', code)
+			.execute();
+	}
+
 	async deleteExpired(now: Date) {
 		await this.transactions.currentDatabase().deleteFrom('cooking_sessions').where('expires_at', '<=', now).execute();
 	}

@@ -1,5 +1,6 @@
 import { Entity } from '#core/domain/entity';
 import { err, ok, type Result } from '#core/result';
+import { productKey } from '#core/text';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { RecipeIdentifier } from '#recipes/domain/recipe_identifier';
 import type { recipeSchema } from '#recipes/domain/recipe_schema';
@@ -14,6 +15,15 @@ export interface RecipeIngredientProperties {
 	name: string;
 	amount: number | null;
 	unit: string | null;
+	/**
+	 * The product of the pantry it stands for, null until a member confirms one.
+	 */
+	ingredientId: string | null;
+}
+
+export interface RecipeLink {
+	ref: string;
+	ingredientId: string | null;
 }
 
 export interface RecipeStepProperties {
@@ -42,6 +52,13 @@ interface RecipeProperties extends RecipeContent {
 export interface InvalidRecipeError {
 	type: 'invalid_recipe';
 	reason: 'no_content' | 'duplicate_ref';
+}
+
+/**
+ * Somebody edited the recipe since the screen was read.
+ */
+export interface IngredientsChangedError {
+	type: 'ingredients_changed';
 }
 
 export interface RecipeNotFoundError {
@@ -73,6 +90,7 @@ export function createRecipeContent(input: Infer<typeof recipeSchema>): Result<R
 			name,
 			amount: amount ?? null,
 			unit: unit || null,
+			ingredientId: null,
 		})),
 		steps: input.steps.map(({ ref, title, content, timerSeconds }) => ({
 			ref,
@@ -128,7 +146,41 @@ export class Recipe extends Entity<RecipeProperties> {
 		return new Recipe(properties);
 	}
 
+	/**
+	 * An ingredient keeps its product as long as it keeps its ref and its name.
+	 */
 	withContent(content: RecipeContent, at: Date) {
-		return new Recipe({ ...this.props, ...content, updatedAt: at });
+		const links = new Map(
+			this.props.ingredients.map(({ ref, name, ingredientId }) => [`${ref} ${productKey(name)}`, ingredientId]),
+		);
+
+		const ingredients = content.ingredients.map((ingredient) => ({
+			...ingredient,
+			ingredientId: links.get(`${ingredient.ref} ${productKey(ingredient.name)}`) ?? null,
+		}));
+
+		return new Recipe({ ...this.props, ...content, ingredients, updatedAt: at });
+	}
+
+	/**
+	 * Linking a product is no change of the recipe: it keeps its date.
+	 */
+	withLinks(links: RecipeLink[]): Result<Recipe, IngredientsChangedError> {
+		const products = new Map(links.map(({ ref, ingredientId }) => [ref, ingredientId]));
+
+		if (links.some(({ ref }) => !this.props.ingredients.some((ingredient) => ingredient.ref === ref))) {
+			return err({ type: 'ingredients_changed' });
+		}
+
+		return ok(
+			new Recipe({
+				...this.props,
+				ingredients: this.props.ingredients.map((ingredient) => {
+					const ingredientId = products.get(ingredient.ref);
+
+					return ingredientId === undefined ? ingredient : { ...ingredient, ingredientId };
+				}),
+			}),
+		);
 	}
 }

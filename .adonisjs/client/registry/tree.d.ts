@@ -39,6 +39,10 @@ export interface ApiDefinition {
     shopping: {
       store: typeof routes['recipes.shopping.store']
     }
+    links: {
+      update: typeof routes['recipes.links.update']
+    }
+    takeOut: typeof routes['recipes.take_out']
   }
   oauth: {
     authorization: {
@@ -169,6 +173,7 @@ export interface ApiDefinition {
     state: typeof routes['cooking.state'] & {
       update: typeof routes['cooking.state.update']
     }
+    takeOut: typeof routes['cooking.take_out']
   }
   notifications: {
     unsubscribe: typeof routes['notifications.unsubscribe'] & {

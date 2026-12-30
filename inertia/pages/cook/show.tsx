@@ -4,18 +4,25 @@ import { useState } from 'react';
 import { client } from '~/client';
 import { CookingMode } from '~/components/cooking_mode';
 import { ShareSessionDialog } from '~/components/share_session_dialog';
-import { type CookingSessionPayload } from '~/lib/cooking_types';
+import { TakeOutDialog } from '~/components/take_out_dialog';
+import { type Catalog } from '~/lib/catalog';
+import { type CookedRecipe, type CookingSessionPayload } from '~/lib/cooking_types';
 import { useTranslate } from '~/lib/translate';
 import { useCookingSession } from '~/lib/use_cooking_session';
 import { type InertiaProps } from '~/types';
 
-type PageProps = InertiaProps<{ session: CookingSessionPayload }>;
+type PageProps = InertiaProps<{
+	session: CookingSessionPayload;
+	cookedRecipe: CookedRecipe | null;
+	catalog: Catalog;
+}>;
 
-export default function CookingSession({ session: initial, user }: PageProps) {
+export default function CookingSession({ session: initial, cookedRecipe, catalog, user }: PageProps) {
 	const t = useTranslate();
 	const router = useRouter();
 	const session = useCookingSession(initial);
 	const [showQr, setShowQr] = useState(() => new URLSearchParams(window.location.search).has('share'));
+	const [isTakingOut, setTakingOut] = useState(false);
 	const shareUrl = client.urlFor('cooking.show', { code: initial.code }, { prefixUrl: window.location.origin });
 
 	function exit() {
@@ -26,7 +33,18 @@ export default function CookingSession({ session: initial, user }: PageProps) {
 
 	async function finish() {
 		await session.close();
-		exit();
+
+		if (!cookedRecipe) {
+			exit();
+
+			return;
+		}
+
+		// The pantry may have changed since the first step.
+		router.visit(
+			{ route: 'cooking.show', routeParams: { code: initial.code } },
+			{ only: ['cookedRecipe'], preserveState: true, preserveScroll: true, onFinish: () => setTakingOut(true) },
+		);
 	}
 
 	return (
@@ -51,6 +69,18 @@ export default function CookingSession({ session: initial, user }: PageProps) {
 					onStopTimer={session.stopTimer}
 					onResetTimer={session.resetTimer}
 					onShare={() => setShowQr(true)}
+				/>
+			)}
+
+			{cookedRecipe && (
+				<TakeOutDialog
+					baseServings={cookedRecipe.baseServings}
+					ingredients={cookedRecipe.ingredients}
+					catalog={catalog}
+					target={{ route: 'cooking.take_out', routeParams: { code: initial.code } }}
+					open={isTakingOut}
+					onOpenChange={exit}
+					onDone={() => setTakingOut(false)}
 				/>
 			)}
 

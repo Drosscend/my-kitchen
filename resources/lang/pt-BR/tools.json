@@ -16,5 +16,6 @@
 	"update_shopping_item": "Editar um item das compras",
 	"remove_shopping_items": "Remover das compras",
 	"store_purchases": "Guardar as compras",
-	"list_households": "Listar as casas"
+	"list_households": "Listar as casas",
+	"link_recipe_ingredients": "Vincular uma receita à despensa"
 }

@@ -1,7 +1,9 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { StartCookingSession } from '#cooking/actions/start_cooking_session';
+import { TakeOutCookedRecipe } from '#cooking/actions/take_out_cooked_recipe';
 import { UpdateCookingSession } from '#cooking/actions/update_cooking_session';
+import { CookedRecipeQuery } from '#cooking/queries/cooked_recipe_query';
 import { CookingSessionQuery } from '#cooking/queries/cooking_session_query';
 import { OngoingCookingSessionsQuery } from '#cooking/queries/ongoing_cooking_sessions_query';
 import { AddRecipe } from '#recipes/actions/add_recipe';
@@ -34,7 +36,7 @@ async function startedSession() {
 	const start = await app.container.make(StartCookingSession);
 	const started = await start.execute(ada, { householdId, recipeId });
 
-	return { household, householdId, recipeId, code: valueOf(started) };
+	return { ada, household, householdId, recipeId, code: valueOf(started) };
 }
 
 test.group('Cooking operations', (group) => {
@@ -101,5 +103,32 @@ test.group('Cooking operations', (group) => {
 			.executeTakeFirstOrThrow();
 
 		assert.isAbove(expiresAt.getTime(), startedAt + 12 * 3600 * 1000);
+	});
+
+	test('takes the ingredients out once, for a member only', async ({ assert }) => {
+		const { ada, code } = await startedSession();
+		const eve = await createUser('eve@example.com');
+		const cooked = await app.container.make(CookedRecipeQuery);
+		const takeOut = await app.container.make(TakeOutCookedRecipe);
+		const boxes = [{ count: 2, state: 'fresh', expiresOn: null } as const];
+
+		const guest = await cooked.execute(eve, { code });
+		const refused = await takeOut.execute(eve, { code, used: [], boxes });
+		const member = await cooked.execute(ada, { code });
+
+		const second = await overlap(
+			() => takeOut.execute(ada, { code, used: [], boxes }),
+			() => takeOut.execute(ada, { code, used: [], boxes }),
+		);
+
+		const after = await cooked.execute(ada, { code });
+		const stored = await db.selectFrom('ingredient_batches').select('quantity').execute();
+
+		assert.isNull(guest);
+		assert.deepEqual(refused, { ok: false, error: { type: 'household_not_found' } });
+		assert.equal(member?.baseServings, 4);
+		assert.deepEqual(second, { ok: false, error: { type: 'already_taken_out' } });
+		assert.isNull(after);
+		assert.deepEqual(stored, [{ quantity: 2 }]);
 	});
 });

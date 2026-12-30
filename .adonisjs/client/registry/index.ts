@@ -152,6 +152,18 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"recipes"],[1,"id"],[0,"shopping"]],
     types: placeholder as Registry['recipes.shopping.store']['types'],
   },
+  'recipes.links.update': {
+    methods: ["PUT"],
+    pattern: '/households/:household/recipes/:id/links',
+    tokens: [[0,"households"],[1,"household"],[0,"recipes"],[1,"id"],[0,"links"]],
+    types: placeholder as Registry['recipes.links.update']['types'],
+  },
+  'recipes.take_out': {
+    methods: ["POST"],
+    pattern: '/households/:household/recipes/:id/take-out',
+    tokens: [[0,"households"],[1,"household"],[0,"recipes"],[1,"id"],[0,"take-out"]],
+    types: placeholder as Registry['recipes.take_out']['types'],
+  },
   'oauth.authorization.show': {
     methods: ["GET","HEAD"],
     pattern: '/oauth/interaction/:uid',
@@ -535,6 +547,12 @@ const routes = {
     pattern: '/cook/:code/state',
     tokens: [[0,"cook"],[1,"code"],[0,"state"]],
     types: placeholder as Registry['cooking.state.update']['types'],
+  },
+  'cooking.take_out': {
+    methods: ["POST"],
+    pattern: '/cook/:code/take-out',
+    tokens: [[0,"cook"],[1,"code"],[0,"take-out"]],
+    types: placeholder as Registry['cooking.take_out']['types'],
   },
   'account.notifications.update': {
     methods: ["PUT"],

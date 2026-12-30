@@ -45,6 +45,7 @@ export function demoRecipe(i18n: I18n): RecipeView {
 			name: text(`ingredients.${ref}`),
 			amount,
 			unit: unit ?? text(`units.${ref}`),
+			ingredientId: null,
 		})),
 		steps: STEPS.map(({ ref, timerSeconds }) => ({
 			ref,

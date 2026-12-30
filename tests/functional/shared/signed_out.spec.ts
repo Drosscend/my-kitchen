@@ -51,7 +51,7 @@ test.group('Signed out', (group) => {
 		const openRoutes = [];
 
 		for (const { pattern, method } of routes) {
-			const path = pattern.replace(':section', 'inventory').replaceAll(/:\w+/gu, 'unknown');
+			const path = pattern.replace(':section', 'inventory').replace(':code', '000000').replaceAll(/:\w+/gu, 'unknown');
 
 			const response = await client.request(path, method);
 			const isRefused = pattern === '/mcp' ? response.status() === 401 : response.header('location') === '/login';

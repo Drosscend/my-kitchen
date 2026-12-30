@@ -31,5 +31,7 @@
 	"suggestion_count": "{count, plural, one {# suggestie} other {# suggesties}}",
 	"filtered_count": "{shown} van {total}",
 	"loading": "Laden",
-	"labelled": "{label}: {value}"
+	"labelled": "{label}: {value}",
+	"fewer": "Minder",
+	"more": "Meer"
 }

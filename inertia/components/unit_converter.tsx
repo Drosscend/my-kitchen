@@ -79,7 +79,7 @@ export function UnitConverter() {
 		<DialogSheet>
 			<DialogTrigger
 				render={
-					<Button variant="outline" size="lg">
+					<Button variant="ghost" className="text-muted-foreground">
 						<ScaleIcon data-icon="inline-start" />
 						{t('converter.title')}
 					</Button>

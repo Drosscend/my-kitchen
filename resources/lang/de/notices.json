@@ -26,5 +26,6 @@
 	"password_changed": "Passwort geändert",
 	"password_set": "Passwort festgelegt",
 	"email_change_sent": "Ein Bestätigungslink ist unterwegs an {email}, die Adresse ändert sich nach der Bestätigung",
-	"recipe_listed": "{count, plural, =0 {Alles steht schon auf der Einkaufsliste} one {# Artikel auf die Einkaufsliste gesetzt} other {# Artikel auf die Einkaufsliste gesetzt}}"
+	"recipe_listed": "{count, plural, =0 {Alles steht schon auf der Einkaufsliste} one {# Artikel auf die Einkaufsliste gesetzt} other {# Artikel auf die Einkaufsliste gesetzt}}",
+	"recipe_taken_out": "Vorrat aktuell"
 }

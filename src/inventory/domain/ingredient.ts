@@ -205,6 +205,18 @@ export function stockStep(quantity: number, unit: IngredientUnit, batches: Pack[
 }
 
 /**
+ * An amount in the unit of a product, or null when nothing links them: 3 carrots say nothing of what they weigh. A
+ * packet of the product weighs what the last one did.
+ */
+export function quantityInUnit({ quantity, unit, container, size }: Amount, stockUnit: IngredientUnit, lastPack: Pack) {
+	const own = packOf({ quantity, unit, container, size });
+	const isLikeLastPack = unit !== 'piece' || (container !== null && container === lastPack.container);
+	const converted = expressed(quantity, unit, stockUnit, own.size === null && isLikeLastPack ? lastPack : own);
+
+	return converted === null ? null : roundQuantity(converted);
+}
+
+/**
  * One of what was bought last: where a choice starts, never what to buy.
  */
 export function usualAmount(unit: IngredientUnit, lastPack: Pack): Amount {

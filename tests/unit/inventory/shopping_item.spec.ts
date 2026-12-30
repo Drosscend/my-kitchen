@@ -92,8 +92,9 @@ test.group('Shopping item', () => {
 	});
 
 	test('reads what to buy in the amounts of a recipe', ({ assert }) => {
-		assert.deepEqual(purchaseAmount(20, 'cL'), { quantity: 200, unit: 'mL' });
-		assert.deepEqual(purchaseAmount(1.5, null), { quantity: 2, unit: 'piece' });
+		assert.containsSubset(purchaseAmount(20, 'cL'), { quantity: 200, unit: 'mL' });
+		assert.containsSubset(purchaseAmount(1.5, null), { quantity: 2, unit: 'piece', container: null });
+		assert.containsSubset(purchaseAmount(1, 'Boîte'), { quantity: 1, unit: 'piece', container: 'box' });
 		assert.isNull(purchaseAmount(2, 'c. à s.'));
 		assert.isNull(purchaseAmount(null, null));
 	});

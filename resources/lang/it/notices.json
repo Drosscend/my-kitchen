@@ -26,5 +26,6 @@
 	"password_changed": "Password modificata",
 	"password_set": "Password impostata",
 	"email_change_sent": "Abbiamo inviato un link di conferma a {email}, l’indirizzo cambierà dopo la conferma",
-	"recipe_listed": "{count, plural, =0 {È già tutto nella lista della spesa} one {# articolo aggiunto alla spesa} other {# articoli aggiunti alla spesa}}"
+	"recipe_listed": "{count, plural, =0 {È già tutto nella lista della spesa} one {# articolo aggiunto alla spesa} other {# articoli aggiunti alla spesa}}",
+	"recipe_taken_out": "Dispensa aggiornata"
 }

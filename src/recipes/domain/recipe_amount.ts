@@ -1,4 +1,7 @@
-import type { AmountInput } from '#inventory/domain/amount';
+import { CONTAINER_VALUES, type Container } from '#inventory/domain/catalog';
+import type { Amount } from '#inventory/domain/amount';
+
+const LOOSE = { container: null, size: null };
 
 /**
  * A recipe keeps the words of whoever wrote it, in any language.
@@ -32,10 +35,62 @@ const PIECE_WORDS = new Set([
 	'stuks',
 ]);
 
+const CONTAINER_WORDS = {
+	packet: [
+		'sachet',
+		'sachets',
+		'paquet',
+		'paquets',
+		'packet',
+		'packets',
+		'päckchen',
+		'sobre',
+		'sobres',
+		'paquete',
+		'paquetes',
+		'pacote',
+		'pacotes',
+		'bustina',
+		'bustine',
+		'paczka',
+		'paczki',
+		'paczek',
+		'zakje',
+		'zakjes',
+		'pak',
+		'pakken',
+	],
+	box: [
+		'boîte',
+		'boîtes',
+		'tin',
+		'tins',
+		'can',
+		'cans',
+		'dosen',
+		'lata',
+		'latas',
+		'scatola',
+		'scatole',
+		'puszka',
+		'puszki',
+		'puszek',
+		'blik',
+		'blikken',
+	],
+	jar: ['pot', 'pots', 'bocal', 'bocaux', 'jar', 'jars', 'słoik', 'słoiki', 'słoików'],
+	bottle: ['bouteille', 'bouteilles', 'bottle', 'bottles', 'flasche', 'flaschen', 'botella', 'botellas'],
+	carton: ['brique', 'briques', 'carton', 'cartons', 'brik', 'briks'],
+} satisfies Record<Container, string[]>;
+
+function containerOf(word: string) {
+	return CONTAINER_VALUES.find((container) => CONTAINER_WORDS[container].some((name) => name === word)) ?? null;
+}
+
 /**
- * Null when the amount says nothing of what to buy: two spoons of oil, a pinch of salt.
+ * Null when the amount says nothing the pantry counts: two spoons of oil, a pinch of salt.
  */
-export function purchaseAmount(amount: number | null, unit: string | null): AmountInput | null {
+export function recipeAmount(amount: number | null, unit: string | null): Amount | null {
 	if (!amount) {
 		return null;
 	}
@@ -44,22 +99,33 @@ export function purchaseAmount(amount: number | null, unit: string | null): Amou
 
 	switch (word) {
 		case 'g':
-			return { quantity: amount, unit: 'g' };
+			return { ...LOOSE, quantity: amount, unit: 'g' };
 		case 'dag':
-			return { quantity: amount * 10, unit: 'g' };
+			return { ...LOOSE, quantity: amount * 10, unit: 'g' };
 		case 'kg':
-			return { quantity: amount * 1000, unit: 'g' };
+			return { ...LOOSE, quantity: amount * 1000, unit: 'g' };
 		case 'ml':
-			return { quantity: amount, unit: 'mL' };
+			return { ...LOOSE, quantity: amount, unit: 'mL' };
 		case 'cl':
-			return { quantity: amount * 10, unit: 'mL' };
+			return { ...LOOSE, quantity: amount * 10, unit: 'mL' };
 		case 'dl':
-			return { quantity: amount * 100, unit: 'mL' };
+			return { ...LOOSE, quantity: amount * 100, unit: 'mL' };
 		case 'l':
-			return { quantity: amount * 1000, unit: 'mL' };
+			return { ...LOOSE, quantity: amount * 1000, unit: 'mL' };
 		case '':
-			return { quantity: Math.ceil(amount), unit: 'piece' };
+			return { ...LOOSE, quantity: amount, unit: 'piece' };
 		default:
-			return PIECE_WORDS.has(word) ? { quantity: Math.ceil(amount), unit: 'piece' } : null;
+			return PIECE_WORDS.has(word) || containerOf(word)
+				? { ...LOOSE, quantity: amount, unit: 'piece', container: containerOf(word) }
+				: null;
 	}
+}
+
+/**
+ * Nobody buys half an onion.
+ */
+export function purchaseAmount(amount: number | null, unit: string | null) {
+	const said = recipeAmount(amount, unit);
+
+	return said?.unit === 'piece' ? { ...said, quantity: Math.ceil(said.quantity) } : said;
 }

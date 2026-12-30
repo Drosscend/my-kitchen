@@ -13,3 +13,5 @@ export interface TimerState {
 }
 
 export type ActiveTimers = Record<string, TimerState>;
+
+export type CookedRecipe = Data.Cooking.CookedRecipe;

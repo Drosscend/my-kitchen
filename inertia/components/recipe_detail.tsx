@@ -1,30 +1,37 @@
 import { Form } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
-import { CookingPotIcon } from 'lucide-react';
+import { CookingPotIcon, RefrigeratorIcon } from 'lucide-react';
 import { useState } from 'react';
 import { formatAmount } from '#core/text';
 import { CopyButton } from '~/components/copy_button';
+import { LinkRecipeDialog } from '~/components/link_recipe_dialog';
 import { NotesRenderer } from '~/components/notes_renderer';
 import { RecipeShoppingDialog } from '~/components/recipe_shopping_dialog';
 import { RecipeStepDisplay } from '~/components/recipe_step';
+import { Stamp } from '~/components/stamp';
+import { TakeOutDialog } from '~/components/take_out_dialog';
 import { Button } from '~/components/ui/button';
+import { type Catalog } from '~/lib/catalog';
 import { formatRecipeText, ingredientsByRef } from '~/lib/recipe_format';
 import { type Recipe } from '~/lib/recipe_types';
-import { type RecipeShoppingIngredient } from '~/lib/shopping_types';
+import { type PantryProduct, type RecipePantryIngredient } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { usePushSubscription } from '~/lib/use_push_subscription';
 
 interface RecipeDetailProps {
 	recipe: Recipe;
-	shopping: RecipeShoppingIngredient[];
+	pantryIngredients: RecipePantryIngredient[];
+	products: PantryProduct[];
+	catalog: Catalog;
 }
 
-export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
+export function RecipeDetail({ recipe, pantryIngredients, products, catalog }: RecipeDetailProps) {
 	const t = useTranslate();
 	const { locale } = usePage().props;
 	const household = useHousehold();
 	const [completedSteps, setCompleted] = useState<string[]>([]);
+	const [isTakingOut, setTakingOut] = useState(false);
 	const push = usePushSubscription();
 	const ingredients = ingredientsByRef(recipe.ingredients);
 
@@ -41,11 +48,15 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 				</div>
 				<div className="flex flex-wrap gap-2">
 					{recipe.steps.length > 0 && (
-						<Form route="cooking.start" routeParams={{ household: household.id, id: recipe.id }}>
+						<Form
+							route="cooking.start"
+							routeParams={{ household: household.id, id: recipe.id }}
+							className="grow basis-5/12 sm:grow-0 sm:basis-auto"
+						>
 							{({ processing }) => (
 								<>
 									{push.endpoint && <input type="hidden" name="device" value={push.endpoint} />}
-									<Button type="submit" size="lg" disabled={processing}>
+									<Button type="submit" size="lg" disabled={processing} className="w-full">
 										<CookingPotIcon data-icon="inline-start" />
 										{t('recipes.cook')}
 									</Button>
@@ -53,7 +64,12 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 							)}
 						</Form>
 					)}
-					<CopyButton text={() => formatRecipeText(recipe, t, locale)} label={t('recipes.copy')} size="lg" />
+					<CopyButton
+						text={() => formatRecipeText(recipe, t, locale)}
+						label={t('recipes.copy')}
+						size="lg"
+						className="grow basis-5/12 sm:grow-0 sm:basis-auto"
+					/>
 				</div>
 			</header>
 
@@ -69,18 +85,24 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 						{recipe.ingredients.length > 0 && (
 							<>
 								<ul className="divide-y divide-ruling">
-									{recipe.ingredients.map((ingredient) => (
-										<li key={ingredient.ref} className="flex items-baseline justify-between gap-4 py-2.5">
-											<span>{ingredient.name}</span>
-											{ingredient.amount !== null && (
+									{pantryIngredients.map(({ ref, name, amount, unit, isInStock }) => (
+										<li key={ref} className="flex items-center gap-3 py-2.5">
+											<span className="min-w-0 flex-1">{name}</span>
+											{isInStock !== null && (
+												<Stamp tone={isInStock ? 'ok' : 'expired'}>
+													{t(isInStock ? 'recipes.in_stock' : 'recipes.missing')}
+												</Stamp>
+											)}
+											{amount !== null && (
 												<span className="shrink-0 text-muted-foreground tabular-nums">
-													{formatAmount(ingredient.amount, locale)} {ingredient.unit}
+													{formatAmount(amount, locale)} {unit}
 												</span>
 											)}
 										</li>
 									))}
 								</ul>
-								<RecipeShoppingDialog recipeId={recipe.id} ingredients={shopping} />
+								<RecipeShoppingDialog recipeId={recipe.id} ingredients={pantryIngredients} />
+								<LinkRecipeDialog recipeId={recipe.id} ingredients={pantryIngredients} products={products} />
 							</>
 						)}
 					</section>
@@ -105,6 +127,13 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 						</section>
 					)}
 
+					{recipe.ingredients.length > 0 && (
+						<Button variant="link" className="self-start" onClick={() => setTakingOut(true)}>
+							<RefrigeratorIcon data-icon="inline-start" />
+							{t('recipes.take_out.action')}
+						</Button>
+					)}
+
 					{recipe.notes && (
 						<section className="rounded-xl bg-accent/60 p-5 sm:p-6">
 							<h2 className="mb-3 text-xl">{t('common.notes')}</h2>
@@ -115,6 +144,15 @@ export function RecipeDetail({ recipe, shopping }: RecipeDetailProps) {
 					)}
 				</div>
 			</div>
+			<TakeOutDialog
+				baseServings={recipe.baseServings}
+				ingredients={pantryIngredients}
+				catalog={catalog}
+				target={{ route: 'recipes.take_out', routeParams: { household: household.id, id: recipe.id } }}
+				open={isTakingOut}
+				onOpenChange={setTakingOut}
+				onDone={() => setTakingOut(false)}
+			/>
 		</>
 	);
 }

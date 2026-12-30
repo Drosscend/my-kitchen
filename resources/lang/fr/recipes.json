@@ -1,5 +1,5 @@
 {
-	"cook": "Cuisiner",
+	"cook": "Suivre la recette",
 	"copy": "Copier la recette",
 	"steps": "Étapes",
 	"title": "Recettes",
@@ -17,7 +17,6 @@
 		"start": "Démarrer"
 	},
 	"new": "Nouvelle recette",
-	"create_short": "Créer",
 	"delete": {
 		"title": "Supprimer la recette ?",
 		"description": "« {title} » disparaît définitivement de la bibliothèque.",
@@ -30,12 +29,34 @@
 		"createdAt": "Plus récentes",
 		"updatedAt": "Modifiées récemment",
 		"title": "De A à Z",
-		"duration": "Plus rapides"
+		"duration": "Plus rapides",
+		"missing": "Moins à acheter"
 	},
 	"text": {
 		"ingredients": "INGRÉDIENTS",
 		"steps": "ÉTAPES",
 		"notes": "NOTES",
 		"titled_step": "{title} : {content}"
-	}
+	},
+	"in_stock": "En stock",
+	"missing": "Il en manque",
+	"link": {
+		"title": "Relier au garde-manger",
+		"none": "Hors stock",
+		"choose": "Choisir un autre produit pour {name}",
+		"confirm": "{count, plural, =0 {Enregistrer} one {Relier # ingrédient} other {Relier # ingrédients}}"
+	},
+	"take_out": {
+		"action": "Mettre à jour le garde-manger",
+		"title": "Mettre à jour le garde-manger",
+		"servings": "Portions cuisinées",
+		"used": "Ingrédients utilisés",
+		"nothing": "Aucun ingrédient mesuré de cette recette n’est en stock",
+		"boxes": "Boîtes à ranger",
+		"fresh": "Au frigo",
+		"frozen": "Au congélateur",
+		"confirm": "Mettre à jour"
+	},
+	"ready": "Tout en stock",
+	"missing_count": "{count, plural, =0 {Tout en stock} one {# produit à acheter} other {# produits à acheter}}"
 }

@@ -1,5 +1,5 @@
 {
-	"cook": "Cook",
+	"cook": "Follow the recipe",
 	"copy": "Copy the recipe",
 	"steps": "Steps",
 	"title": "Recipes",
@@ -17,7 +17,6 @@
 		"start": "Start"
 	},
 	"new": "New recipe",
-	"create_short": "Create",
 	"delete": {
 		"title": "Delete the recipe?",
 		"description": "“{title}” leaves the library for good.",
@@ -30,12 +29,34 @@
 		"createdAt": "Newest",
 		"updatedAt": "Recently edited",
 		"title": "From A to Z",
-		"duration": "Quickest"
+		"duration": "Quickest",
+		"missing": "Least to buy"
 	},
 	"text": {
 		"ingredients": "INGREDIENTS",
 		"steps": "STEPS",
 		"notes": "NOTES",
 		"titled_step": "{title}: {content}"
-	}
+	},
+	"in_stock": "In stock",
+	"missing": "Not enough",
+	"link": {
+		"title": "Link to the pantry",
+		"none": "Not in the pantry",
+		"choose": "Choose another product for {name}",
+		"confirm": "{count, plural, =0 {Save} one {Link # ingredient} other {Link # ingredients}}"
+	},
+	"take_out": {
+		"action": "Update the pantry",
+		"title": "Update the pantry",
+		"servings": "Servings cooked",
+		"used": "Ingredients used",
+		"nothing": "No measured ingredient of this recipe is in stock",
+		"boxes": "Portions to keep",
+		"fresh": "In the fridge",
+		"frozen": "In the freezer",
+		"confirm": "Update"
+	},
+	"ready": "All in stock",
+	"missing_count": "{count, plural, =0 {All in stock} one {# product to buy} other {# products to buy}}"
 }

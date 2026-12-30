@@ -41,5 +41,6 @@
 	"picked": "{amount} gepakt",
 	"instead_of": "in plaats van {amount}",
 	"take": "{name}: gepakt",
-	"put_back": "{name}: terug op de lijst"
+	"put_back": "{name}: terug op de lijst",
+	"already_in_list": "Staat al op je lijst"
 }

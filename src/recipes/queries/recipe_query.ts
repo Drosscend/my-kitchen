@@ -42,7 +42,7 @@ export class RecipeQuery {
 				jsonArrayFrom(
 					eb
 						.selectFrom('recipe_ingredients')
-						.select(['ref', 'name', 'amount', 'unit'])
+						.select(['ref', 'name', 'amount', 'unit', 'ingredient_id as ingredientId'])
 						.whereRef('recipe_ingredients.recipe_id', '=', 'recipes.id')
 						.orderBy('position'),
 				).as('ingredients'),

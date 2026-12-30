@@ -1,5 +1,5 @@
 {
-	"cook": "Kochen",
+	"cook": "Rezept folgen",
 	"copy": "Rezept kopieren",
 	"steps": "Schritte",
 	"title": "Rezepte",
@@ -17,7 +17,6 @@
 		"start": "Start"
 	},
 	"new": "Neues Rezept",
-	"create_short": "Erstellen",
 	"delete": {
 		"title": "Rezept löschen?",
 		"description": "„{title}“ verschwindet endgültig aus der Sammlung.",
@@ -30,12 +29,34 @@
 		"createdAt": "Neueste",
 		"updatedAt": "Zuletzt bearbeitet",
 		"title": "Von A bis Z",
-		"duration": "Schnellste"
+		"duration": "Schnellste",
+		"missing": "Am wenigsten zu kaufen"
 	},
 	"text": {
 		"ingredients": "ZUTATEN",
 		"steps": "SCHRITTE",
 		"notes": "NOTIZEN",
 		"titled_step": "{title}: {content}"
-	}
+	},
+	"in_stock": "Auf Vorrat",
+	"missing": "Zu wenig",
+	"link": {
+		"title": "Mit dem Vorrat verknüpfen",
+		"none": "Nicht im Vorrat",
+		"choose": "Anderes Produkt für {name} wählen",
+		"confirm": "{count, plural, =0 {Speichern} one {# Zutat verknüpfen} other {# Zutaten verknüpfen}}"
+	},
+	"take_out": {
+		"action": "Vorrat aktualisieren",
+		"title": "Vorrat aktualisieren",
+		"servings": "Gekochte Portionen",
+		"used": "Verwendete Zutaten",
+		"nothing": "Keine abgemessene Zutat dieses Rezepts ist auf Vorrat",
+		"boxes": "Portionen zum Aufheben",
+		"fresh": "Im Kühlschrank",
+		"frozen": "Im Gefrierfach",
+		"confirm": "Aktualisieren"
+	},
+	"ready": "Alles auf Vorrat",
+	"missing_count": "{count, plural, =0 {Alles auf Vorrat} one {# Produkt zu kaufen} other {# Produkte zu kaufen}}"
 }

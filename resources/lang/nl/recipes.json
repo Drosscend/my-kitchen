@@ -1,5 +1,5 @@
 {
-	"cook": "Koken",
+	"cook": "Recept volgen",
 	"copy": "Recept kopiëren",
 	"steps": "Stappen",
 	"title": "Recepten",
@@ -17,7 +17,6 @@
 		"start": "Starten"
 	},
 	"new": "Nieuw recept",
-	"create_short": "Maken",
 	"delete": {
 		"title": "Recept verwijderen?",
 		"description": "“{title}” verdwijnt definitief uit het receptenboek.",
@@ -30,12 +29,34 @@
 		"createdAt": "Nieuwste",
 		"updatedAt": "Laatst bewerkt",
 		"title": "Van A tot Z",
-		"duration": "Snelste"
+		"duration": "Snelste",
+		"missing": "Minst te kopen"
 	},
 	"text": {
 		"ingredients": "INGREDIËNTEN",
 		"steps": "STAPPEN",
 		"notes": "NOTITIES",
 		"titled_step": "{title}: {content}"
-	}
+	},
+	"in_stock": "In voorraad",
+	"missing": "Te weinig",
+	"link": {
+		"title": "Aan de voorraad koppelen",
+		"none": "Niet in voorraad",
+		"choose": "Ander product kiezen voor {name}",
+		"confirm": "{count, plural, =0 {Opslaan} one {# ingrediënt koppelen} other {# ingrediënten koppelen}}"
+	},
+	"take_out": {
+		"action": "Voorraad bijwerken",
+		"title": "Voorraad bijwerken",
+		"servings": "Gekookte porties",
+		"used": "Gebruikte ingrediënten",
+		"nothing": "Geen afgemeten ingrediënt van dit recept is in voorraad",
+		"boxes": "Porties om te bewaren",
+		"fresh": "In de koelkast",
+		"frozen": "In de vriezer",
+		"confirm": "Bijwerken"
+	},
+	"ready": "Alles in voorraad",
+	"missing_count": "{count, plural, =0 {Alles in voorraad} one {# product te kopen} other {# producten te kopen}}"
 }

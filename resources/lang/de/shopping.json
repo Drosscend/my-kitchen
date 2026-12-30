@@ -41,5 +41,6 @@
 	"picked": "{amount} genommen",
 	"instead_of": "statt {amount}",
 	"take": "{name}: habe ich genommen",
-	"put_back": "{name}: zurück auf die Liste"
+	"put_back": "{name}: zurück auf die Liste",
+	"already_in_list": "Schon auf deiner Liste"
 }

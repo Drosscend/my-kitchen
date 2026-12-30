@@ -3,6 +3,7 @@ import vine from '@vinejs/vine';
 import { operationInput, toolSchema, type McpToolbox } from '#app/mcp/toolbox';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { DeleteRecipe } from '#recipes/actions/delete_recipe';
+import { LinkRecipeIngredients } from '#recipes/actions/link_recipe_ingredients';
 import { UpdateRecipe } from '#recipes/actions/update_recipe';
 import {
 	recipeIngredientSchema,
@@ -55,6 +56,10 @@ const recipeOutput = vine.object({
 			name: vine.string(),
 			amount: vine.number().nullable(),
 			unit: vine.string().nullable(),
+			ingredientId: vine
+				.string()
+				.nullable()
+				.meta({ description: 'The product of the pantry a member confirmed for it, null if none' }),
 		}),
 	),
 	steps: vine.array(
@@ -87,6 +92,7 @@ function toOutput(recipe: Recipe | RecipeView) {
 			name: ingredient.name,
 			amount: ingredient.amount,
 			unit: ingredient.unit,
+			ingredientId: ingredient.ingredientId,
 		})),
 		steps: recipe.steps.map((step) => ({
 			id: step.ref,
@@ -98,12 +104,13 @@ function toOutput(recipe: Recipe | RecipeView) {
 }
 
 export async function registerRecipeTools(toolbox: McpToolbox) {
-	const [library, recipeQuery, addRecipe, updateRecipe, deleteRecipe] = await Promise.all([
+	const [library, recipeQuery, addRecipe, updateRecipe, deleteRecipe, linkRecipeIngredients] = await Promise.all([
 		app.container.make(RecipeLibraryQuery),
 		app.container.make(RecipeQuery),
 		app.container.make(AddRecipe),
 		app.container.make(UpdateRecipe),
 		app.container.make(DeleteRecipe),
+		app.container.make(LinkRecipeIngredients),
 	]);
 
 	const actor = toolbox.ctx.tokenOwner;
@@ -113,7 +120,7 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.list_recipes'),
 			description:
-				'Lists the recipes in the library of the household: id, title, description, number of ingredients and steps. Their content is read with get_recipe.',
+				'Lists the recipes in the library of the household: id, title, description, number of ingredients, of products missing from the pantry and of steps. Their content is read with get_recipe.',
 			inputSchema: operationInput(vine.create({ householdId: vine.string() })),
 			outputSchema: toolSchema(
 				vine.create({
@@ -123,6 +130,9 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 							title: vine.string(),
 							description: vine.string().nullable(),
 							ingredientCount: vine.number(),
+							missingCount: vine
+								.number()
+								.meta({ description: 'Products to buy before cooking it, 0 when all is in stock' }),
 							stepCount: vine.number(),
 						}),
 					),
@@ -144,6 +154,7 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 						title: recipe.title,
 						description: recipe.description,
 						ingredientCount: recipe.ingredientNames.length,
+						missingCount: recipe.missingCount,
 						stepCount: recipe.stepCount,
 					})),
 				});
@@ -244,6 +255,35 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 				const result = await deleteRecipe.execute(actor, { householdId: householdId.toString(), id });
 
 				return result.ok ? toolbox.result({ deleted: true }) : toolbox.refusal(result.error);
+			}),
+		),
+	);
+
+	toolbox.server.registerTool(
+		'link_recipe_ingredients',
+		{
+			title: toolbox.i18n.t('tools.link_recipe_ingredients'),
+			description:
+				'Says which product of the pantry each ingredient of a recipe stands for, so the recipe shows what is in stock. Link only what is surely the same product, and ask otherwise. An ingredient left out keeps its link; ingredientId null removes it. Once the recipe is cooked, take what it used out with consume_ingredients.',
+			inputSchema: operationInput(LinkRecipeIngredients.validator, {
+				'recipeId': { description: 'The id of the recipe' },
+				'links': { minItems: 1 },
+				'links.ref': { description: 'The id of the ingredient in the recipe' },
+				'links.ingredientId': { description: 'The id of the product, from list_ingredients' },
+			}),
+			outputSchema: toolSchema(vine.create({ recipe: recipeOutput })),
+			annotations: {
+				readOnlyHint: false,
+				destructiveHint: false,
+				idempotentHint: true,
+				openWorldHint: false,
+			},
+		},
+		toolbox.guard(async ({ household, ...input }) =>
+			toolbox.inHousehold(household, async (householdId) => {
+				const result = await linkRecipeIngredients.execute(actor, { ...input, householdId: householdId.toString() });
+
+				return result.ok ? toolbox.result({ recipe: toOutput(result.value) }) : toolbox.refusal(result.error);
 			}),
 		),
 	);

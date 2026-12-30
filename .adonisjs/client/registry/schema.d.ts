@@ -320,6 +320,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'recipes.links.update': {
+    methods: ["PUT"]
+    pattern: '/households/:household/recipes/:id/links'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/recipes/controllers/link_recipe_ingredients_controller').default)['validator']>>
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/recipes/controllers/link_recipe_ingredients_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/link_recipe_ingredients_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/link_recipe_ingredients_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/link_recipe_ingredients_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'recipes.take_out': {
+    methods: ["POST"]
+    pattern: '/households/:household/recipes/:id/take-out'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/recipes/controllers/take_out_recipe_controller').default)['validator']>>
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/recipes/controllers/take_out_recipe_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/take_out_recipe_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/take_out_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/take_out_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'oauth.authorization.show': {
     methods: ["GET","HEAD"]
     pattern: '/oauth/interaction/:uid'
@@ -1150,6 +1176,19 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/cooking/controllers/update_cooking_session_state_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/cooking/controllers/update_cooking_session_state_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/cooking/controllers/update_cooking_session_state_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'cooking.take_out': {
+    methods: ["POST"]
+    pattern: '/cook/:code/take-out'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/cooking/controllers/take_out_cooked_recipe_controller').default)['validator']>>
+      paramsTuple: [ParamValue]
+      params: { code: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/cooking/controllers/take_out_cooked_recipe_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/cooking/controllers/take_out_cooked_recipe_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/cooking/controllers/take_out_cooked_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/cooking/controllers/take_out_cooked_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'account.notifications.update': {

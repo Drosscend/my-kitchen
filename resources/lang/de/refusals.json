@@ -44,5 +44,6 @@
 	"authorization_expired": "Die Verbindungsanfrage ist abgelaufen: Starte sie im Assistenten noch einmal",
 	"signed_out": "Melde dich an, um weiterzumachen",
 	"too_many_attempts": "Zu viele Versuche, versuch es später noch einmal",
-	"missing_quantity": "Sag, wie viel du genommen hast"
+	"missing_quantity": "Sag, wie viel du genommen hast",
+	"already_taken_out": "Die Zutaten dieses Rezepts sind schon aus dem Vorrat genommen"
 }

@@ -16,5 +16,6 @@
 	"update_shopping_item": "Modifier un article des courses",
 	"remove_shopping_items": "Retirer des courses",
 	"store_purchases": "Ranger les achats",
-	"list_households": "Lister les foyers"
+	"list_households": "Lister les foyers",
+	"link_recipe_ingredients": "Relier une recette au garde-manger"
 }

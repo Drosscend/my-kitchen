@@ -31,5 +31,7 @@
 	"suggestion_count": "{count, plural, one {# suggerimento} other {# suggerimenti}}",
 	"filtered_count": "{shown} su {total}",
 	"loading": "Caricamento",
-	"labelled": "{label}: {value}"
+	"labelled": "{label}: {value}",
+	"fewer": "Meno",
+	"more": "Più"
 }

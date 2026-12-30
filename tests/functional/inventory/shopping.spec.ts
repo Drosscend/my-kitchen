@@ -386,9 +386,9 @@ test.group('Shopping list', (group) => {
 			.json({ refs: ['flour'] });
 
 		page.assertInertiaPropsContains({
-			shopping: [
-				{ name: 'Farine', status: 'missing' },
-				{ name: 'Eau', status: 'listed' },
+			pantryIngredients: [
+				{ name: 'Farine', isInStock: false, isListed: false },
+				{ name: 'Eau', isInStock: null, isListed: true },
 			],
 		});
 		assertRedirectedTo(added, `${path}/recipes/${recipe.id}`);
