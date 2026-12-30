@@ -19,6 +19,7 @@
 	--animate-grow: grow 400ms var(--ease-settle) backwards;
 	--animate-appear: appear 200ms ease-out backwards;
 	--animate-draw: draw 600ms linear backwards;
+	--animate-ring: ring 500ms ease-in-out 3;
 	--animate-fridge-nudge: fridge-nudge 2.6s 0.7s ease-in-out both;
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -287,6 +288,12 @@ input[type='number'] {
 @keyframes draw {
 	from {
 		stroke-dashoffset: 1;
+	}
+}
+
+@keyframes ring {
+	50% {
+		transform: scale(1.045);
 	}
 }
 
