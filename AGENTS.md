@@ -14,4 +14,4 @@ Mon Garde-Manger: a kitchen inventory, a shopping list, recipes and a shared coo
 - Operations are self-contained, whatever the door: page or MCP ([ADR 0018](docs/adr/0018-self-contained-operations.md)).
 - Name domain concepts with the words of the [glossary](CONTEXT.md).
 - [Architecture](docs/architecture/application.md) describes the layers and the way of a request, [the ADRs](docs/adr) the reasons behind them. A rule is stated once: here, or in the `.claude/rules/` file of its folder.
-- Run `npm run lint && npm run format && npm run typecheck && npm test` before committing. Tests need the Postgres of `compose.yaml` and a `my_kitchen_test` database. Commits follow Conventional Commits, in English.
+- Before pushing, run `npm run lint`, `npm run format`, `npm run typecheck`, `npm run build` and `npm test`. Tests need the Postgres of `compose.yaml` and a `my_kitchen_test` database. Commits follow Conventional Commits, in English.

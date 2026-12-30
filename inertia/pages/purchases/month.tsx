@@ -44,8 +44,17 @@ interface MonthLinkProps {
 	children: ReactNode;
 }
 
-const ARROW =
-	'grid size-11 place-items-center rounded-full text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50';
+function MonthArrow({ month, label, children }: Omit<MonthLinkProps, 'className'>) {
+	return (
+		<MonthLink
+			month={month}
+			label={label}
+			className="grid size-11 place-items-center rounded-full text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+		>
+			{children}
+		</MonthLink>
+	);
+}
 
 const BAR_HEIGHT_PX = 64;
 
@@ -126,14 +135,14 @@ export default function MonthSpendingPage({ spending, settings }: PageProps) {
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
 					<section className="rounded-[14px] border bg-card px-4 pt-1.5 pb-4 sm:px-6">
 						<div className="flex items-center justify-between">
-							<MonthLink month={spending.previousMonth} label={t('spending.previous_month')} className={ARROW}>
+							<MonthArrow month={spending.previousMonth} label={t('spending.previous_month')}>
 								<ArrowLeftIcon aria-hidden className="size-4.5" />
-							</MonthLink>
+							</MonthArrow>
 							<h1 className="text-[17px] font-bold">{title}</h1>
 							{spending.nextMonth ? (
-								<MonthLink month={spending.nextMonth} label={t('spending.next_month')} className={ARROW}>
+								<MonthArrow month={spending.nextMonth} label={t('spending.next_month')}>
 									<ArrowRightIcon aria-hidden className="size-4.5" />
-								</MonthLink>
+								</MonthArrow>
 							) : (
 								<span className="size-11" />
 							)}
