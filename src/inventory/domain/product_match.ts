@@ -7,12 +7,17 @@ import type { PantryProduct } from '#inventory/domain/pantry_product';
 const LINKING_WORDS = new Set(['de', 'd', 'du', 'des', 'of', 'di', 'da', 'do', 'von', 'van', 'aux', 'au', 'a', 'with']);
 
 /**
- * What stands between brackets tells how to use the product, not which one it is. "10 min" and "10min" are one word.
+ * What stands between brackets tells how to use the product, not which one it is.
+ */
+export function plainName(name: string) {
+	return name.replaceAll(/\s*\([^)]*\)/g, '').trim() || name;
+}
+
+/**
+ * "10 min" and "10min" are one word.
  */
 function wordsOf(name: string) {
-	const said = name.replaceAll(/\([^)]*\)/g, ' ');
-
-	return productKey(said)
+	return productKey(plainName(name))
 		.replaceAll(/(\d) (?=(?:min|g|kg|cl|ml|l)\b)/g, '$1')
 		.split(' ');
 }

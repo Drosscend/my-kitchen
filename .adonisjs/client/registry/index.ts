@@ -146,11 +146,11 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"recipes"],[1,"id"]],
     types: placeholder as Registry['recipes.destroy']['types'],
   },
-  'recipes.shopping.store': {
-    methods: ["POST"],
-    pattern: '/households/:household/recipes/:id/shopping',
-    tokens: [[0,"households"],[1,"household"],[0,"recipes"],[1,"id"],[0,"shopping"]],
-    types: placeholder as Registry['recipes.shopping.store']['types'],
+  'recipes.plan.update': {
+    methods: ["PUT"],
+    pattern: '/households/:household/recipes/:id/plan',
+    tokens: [[0,"households"],[1,"household"],[0,"recipes"],[1,"id"],[0,"plan"]],
+    types: placeholder as Registry['recipes.plan.update']['types'],
   },
   'recipes.links.update': {
     methods: ["PUT"],

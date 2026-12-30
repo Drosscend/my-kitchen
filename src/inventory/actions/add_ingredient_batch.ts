@@ -3,12 +3,14 @@ import vine from '@vinejs/vine';
 import { err, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { HouseholdLock } from '#households/services/household_lock';
 import { CONTAINER_VALUES, EXPIRY_KIND_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
 import {
 	validateNewExpiryDate,
 	type InvalidExpiryDateError,
 	type MissingExpiryDateError,
 } from '#inventory/domain/expiry';
+import { StockChanged } from '#inventory/events/stock_changed';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -45,6 +47,7 @@ export class AddIngredientBatch {
 	});
 
 	constructor(
+		private readonly household: HouseholdLock,
 		private readonly roles: HouseholdRoleQuery,
 		private readonly ingredients: IngredientRepository,
 		private readonly transactions: TransactionManager,
@@ -57,6 +60,7 @@ export class AddIngredientBatch {
 		const { householdId, id, ...batch } = await AddIngredientBatch.validator.validate(input);
 
 		return this.transactions.run(async (): Promise<AddIngredientBatchResult> => {
+			await this.household.acquire(householdId);
 			const ingredient = await this.ingredients.lock(householdId, id);
 			const role = await this.roles.execute(actor, householdId);
 
@@ -81,6 +85,7 @@ export class AddIngredientBatch {
 
 			if (restocked.ok) {
 				await this.ingredients.update(restocked.value);
+				await StockChanged.dispatch(actor, householdId);
 			}
 
 			return restocked;

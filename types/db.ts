@@ -210,6 +210,7 @@ export interface Recipes {
   household_id: string;
   id: string;
   notes: string | null;
+  planned_at: Timestamp | null;
   title: string;
   updated_at: Generated<Timestamp>;
 }
@@ -231,7 +232,13 @@ export interface ShoppingItems {
   household_id: string;
   id: string;
   ingredient_id: string | null;
+  is_answered: Generated<boolean>;
+  is_asked: Generated<boolean>;
+  is_needed: Generated<boolean>;
   name: string;
+  needed_container: string | null;
+  needed_quantity: number | null;
+  needed_unit: string | null;
   quantity: number | null;
   size: number | null;
   state: string;

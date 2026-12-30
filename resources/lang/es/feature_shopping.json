@@ -11,8 +11,8 @@
 		"threshold": "Para lo que nunca debe faltar, fija un umbral de stock bajo. El producto se añade en cuanto bajas de ahí.",
 		"recipe_alt": "Ingredientes de un tabulé: el cuscús, los tomates y el pepino están marcados, los demás están en stock.",
 		"recipe_title": "Lo que te hace falta para una receta",
-		"recipe": "¿Vas a hacer tabulé? Desde <recipes>la receta</recipes>, «Añadir a la compra» marca el cuscús, los tomates y el pepino, que no están en tu inventario.",
-		"in_stock": "Los ingredientes que tienes aparecen como «En stock». También puedes marcarlos, si no queda suficiente."
+		"recipe": "¿Vas a hacer tabulé? Desde <recipes>la receta</recipes>, «Añadir a la compra» pone en tu lista el cuscús, los tomates y el pepino, que no están en tu inventario.",
+		"several": "¿Prevés varias recetas? Sus necesidades se suman y se resta lo que ya tienes."
 	},
 	"store": {
 		"title": "En la tienda, sección a sección.",

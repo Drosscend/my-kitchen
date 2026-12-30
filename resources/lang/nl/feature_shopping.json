@@ -11,8 +11,8 @@
 		"threshold": "Voor wat nooit op mag raken, stel je een minimumvoorraad in. Kom je daaronder, dan staat het product meteen op de lijst.",
 		"recipe_alt": "Ingrediënten van tabouleh: de couscous, tomaten en komkommer zijn aangevinkt, de rest is in huis.",
 		"recipe_title": "Wat je nodig hebt voor een recept",
-		"recipe": "Maak je tabouleh? Vanuit <recipes>het recept</recipes> vinkt “Op de lijst zetten” de couscous, tomaten en komkommer aan die niet in je voorraad staan.",
-		"in_stock": "Bij ingrediënten die je al hebt, staat “In huis”. Je kunt ze ook aanvinken, als er niet genoeg meer is."
+		"recipe": "Maak je tabouleh? Vanuit <recipes>het recept</recipes> zet “Op de lijst zetten” de couscous, tomaten en komkommer die niet in je voorraad staan op je lijst.",
+		"several": "Plan je meerdere recepten? Wat ze nodig hebben wordt opgeteld, min wat je al hebt."
 	},
 	"store": {
 		"title": "In de winkel, schap voor schap.",

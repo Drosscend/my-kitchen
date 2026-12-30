@@ -4,6 +4,7 @@ import { operationInput, toolSchema, type McpToolbox } from '#app/mcp/toolbox';
 import { AddRecipe } from '#recipes/actions/add_recipe';
 import { DeleteRecipe } from '#recipes/actions/delete_recipe';
 import { LinkRecipeIngredients } from '#recipes/actions/link_recipe_ingredients';
+import { PlanRecipe } from '#recipes/actions/plan_recipe';
 import { UpdateRecipe } from '#recipes/actions/update_recipe';
 import {
 	recipeIngredientSchema,
@@ -104,14 +105,16 @@ function toOutput(recipe: Recipe | RecipeView) {
 }
 
 export async function registerRecipeTools(toolbox: McpToolbox) {
-	const [library, recipeQuery, addRecipe, updateRecipe, deleteRecipe, linkRecipeIngredients] = await Promise.all([
-		app.container.make(RecipeLibraryQuery),
-		app.container.make(RecipeQuery),
-		app.container.make(AddRecipe),
-		app.container.make(UpdateRecipe),
-		app.container.make(DeleteRecipe),
-		app.container.make(LinkRecipeIngredients),
-	]);
+	const [library, recipeQuery, addRecipe, updateRecipe, deleteRecipe, linkRecipeIngredients, planRecipe] =
+		await Promise.all([
+			app.container.make(RecipeLibraryQuery),
+			app.container.make(RecipeQuery),
+			app.container.make(AddRecipe),
+			app.container.make(UpdateRecipe),
+			app.container.make(DeleteRecipe),
+			app.container.make(LinkRecipeIngredients),
+			app.container.make(PlanRecipe),
+		]);
 
 	const actor = toolbox.ctx.tokenOwner;
 
@@ -133,6 +136,7 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 							missingCount: vine
 								.number()
 								.meta({ description: 'Products to buy before cooking it, 0 when all is in stock' }),
+							isPlanned: vine.boolean().meta({ description: 'Whether the shopping list holds what it lacks' }),
 							stepCount: vine.number(),
 						}),
 					),
@@ -155,6 +159,7 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 						description: recipe.description,
 						ingredientCount: recipe.ingredientNames.length,
 						missingCount: recipe.missingCount,
+						isPlanned: recipe.isPlanned,
 						stepCount: recipe.stepCount,
 					})),
 				});
@@ -255,6 +260,28 @@ export async function registerRecipeTools(toolbox: McpToolbox) {
 				const result = await deleteRecipe.execute(actor, { householdId: householdId.toString(), id });
 
 				return result.ok ? toolbox.result({ deleted: true }) : toolbox.refusal(result.error);
+			}),
+		),
+	);
+
+	toolbox.server.registerTool(
+		'plan_recipe',
+		{
+			title: toolbox.i18n.t('tools.plan_recipe'),
+			description:
+				'Says whether the household means to cook a recipe. What the planned recipes need together, minus the stock, joins the shopping list and follows the stock on its own. It has no day, and ends by itself when the ingredients are taken out from the app.',
+			inputSchema: operationInput(PlanRecipe.validator, {
+				recipeId: { description: 'The id of the recipe' },
+				isPlanned: { description: 'false takes it, and what only it needed, off the shopping list' },
+			}),
+			outputSchema: toolSchema(vine.create({ isPlanned: vine.boolean() })),
+			annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+		},
+		toolbox.guard(async ({ household, ...input }) =>
+			toolbox.inHousehold(household, async (householdId) => {
+				const result = await planRecipe.execute(actor, { ...input, householdId: householdId.toString() });
+
+				return result.ok ? toolbox.result({ isPlanned: input.isPlanned }) : toolbox.refusal(result.error);
 			}),
 		),
 	);

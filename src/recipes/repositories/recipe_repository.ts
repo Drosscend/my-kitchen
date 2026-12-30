@@ -105,6 +105,38 @@ export class RecipeRepository {
 		}
 	}
 
+	async savePlan(householdId: HouseholdIdentifier, id: string, plannedAt: Date | null) {
+		const result = await this.transactions
+			.currentDatabase()
+			.updateTable('recipes')
+			.set({ planned_at: plannedAt })
+			.where('household_id', '=', householdId.toString())
+			.where('id', '=', id)
+			.executeTakeFirst();
+
+		return result.numUpdatedRows > 0n;
+	}
+
+	async plannedIngredients(householdId: HouseholdIdentifier) {
+		return this.transactions
+			.currentDatabase()
+			.selectFrom('recipe_ingredients')
+			.innerJoin('recipes', 'recipes.id', 'recipe_ingredients.recipe_id')
+			.select([
+				'recipe_ingredients.ref',
+				'recipe_ingredients.name',
+				'recipe_ingredients.amount',
+				'recipe_ingredients.unit',
+				'recipe_ingredients.ingredient_id as ingredientId',
+			])
+			.where('recipes.household_id', '=', householdId.toString())
+			.where('recipes.planned_at', 'is not', null)
+			.orderBy('recipes.planned_at')
+			.orderBy('recipe_ingredients.recipe_id')
+			.orderBy('recipe_ingredients.position')
+			.execute();
+	}
+
 	async delete(householdId: HouseholdIdentifier, id: string) {
 		const result = await this.transactions
 			.currentDatabase()

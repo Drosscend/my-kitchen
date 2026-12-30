@@ -45,11 +45,8 @@ export class RemoveShoppingItems {
 			}
 
 			const listed = await this.shoppingItems.listForHousehold(householdId);
-			const removed = listed.filter((item) => ids.includes(item.id));
-			await this.shoppingItems.delete(
-				householdId,
-				removed.map((item) => item.id),
-			);
+			const removed = listed.filter((item) => ids.includes(item.id) && !item.isDeclined);
+			await this.shoppingItems.takeOff(householdId, removed);
 
 			return ok(removed);
 		});

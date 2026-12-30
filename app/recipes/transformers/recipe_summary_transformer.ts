@@ -10,6 +10,7 @@ export default class RecipeSummaryTransformer extends BaseTransformer<RecipeSumm
 			'baseServings',
 			'ingredientNames',
 			'missingCount',
+			'isPlanned',
 			'timerSeconds',
 			'createdAt',
 			'updatedAt',

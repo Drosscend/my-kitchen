@@ -11,8 +11,8 @@
 		"threshold": "Per quello che non deve mai mancare, imposta una soglia di scorte basse. Il prodotto si aggiunge appena scendi sotto.",
 		"recipe_alt": "Ingredienti di un tabulè: couscous, pomodori e cetriolo sono spuntati, gli altri sono in dispensa.",
 		"recipe_title": "Quello che serve per una ricetta",
-		"recipe": "Hai in mente un tabulè? Dalla <recipes>ricetta</recipes>, “Aggiungi alla spesa” spunta il couscous, i pomodori e il cetriolo che mancano nel tuo inventario.",
-		"in_stock": "Gli ingredienti che hai sono segnati “In dispensa”. Puoi spuntare anche quelli, se non ne resta abbastanza."
+		"recipe": "Hai in mente un tabulè? Dalla <recipes>ricetta</recipes>, “Aggiungi alla spesa” mette in lista il couscous, i pomodori e il cetriolo che mancano nel tuo inventario.",
+		"several": "Prevedi più ricette? Le quantità si sommano, meno quello che hai già."
 	},
 	"store": {
 		"title": "Al supermercato, un reparto dopo l’altro.",

@@ -1,21 +1,37 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { parseAmount, parseTakenAmount } from '#inventory/domain/amount';
+import { parseAmount, parseNeededAmount, parseTakenAmount } from '#inventory/domain/amount';
 import { parseCatalogValues } from '#inventory/domain/catalog';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
 
-function amountColumns({ wanted, taken }: ShoppingItem) {
+function askedColumns({ askedAmount, isAsked }: ShoppingItem) {
 	return {
-		quantity: wanted?.quantity ?? null,
-		unit: wanted?.unit ?? null,
-		container: wanted?.container ?? null,
-		size: wanted?.size ?? null,
+		quantity: askedAmount?.quantity ?? null,
+		unit: askedAmount?.unit ?? null,
+		container: askedAmount?.container ?? null,
+		size: askedAmount?.size ?? null,
+		is_asked: isAsked,
+	};
+}
+
+function takenColumns({ taken }: ShoppingItem) {
+	return {
 		taken_quantity: taken?.quantity ?? null,
 		taken_unit: taken?.unit ?? null,
 		taken_container: taken?.container ?? null,
 		taken_size: taken?.size ?? null,
+	};
+}
+
+function neededColumns({ need }: ShoppingItem) {
+	return {
+		is_needed: need !== null,
+		is_answered: need?.isAnswered ?? false,
+		needed_quantity: need?.amount?.quantity ?? null,
+		needed_unit: need?.amount?.unit ?? null,
+		needed_container: need?.amount?.container ?? null,
 	};
 }
 
@@ -24,7 +40,7 @@ export class ShoppingItemRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * A linked item reads the current name, category and state of its ingredient, and its own copy once the ingredient is gone.
+	 * What a member declined is among them. A linked item reads the current name, category and state of its ingredient, and its own copy once the ingredient is gone.
 	 */
 	async listForHousehold(householdId: HouseholdIdentifier) {
 		const records = await this.transactions
@@ -40,6 +56,12 @@ export class ShoppingItemRepository {
 				'shopping_items.taken_unit',
 				'shopping_items.taken_container',
 				'shopping_items.taken_size',
+				'shopping_items.is_asked',
+				'shopping_items.is_needed',
+				'shopping_items.is_answered',
+				'shopping_items.needed_quantity',
+				'shopping_items.needed_unit',
+				'shopping_items.needed_container',
 				'shopping_items.created_at',
 				fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
 				'shopping_items.unit',
@@ -62,6 +84,8 @@ export class ShoppingItemRepository {
 				...parseCatalogValues(record),
 				wanted: parseAmount(record),
 				taken: parseTakenAmount(record),
+				isAsked: record.is_asked,
+				need: record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
 				createdAt: record.created_at,
 			}),
 		);
@@ -80,6 +104,12 @@ export class ShoppingItemRepository {
 				'shopping_items.taken_unit',
 				'shopping_items.taken_container',
 				'shopping_items.taken_size',
+				'shopping_items.is_asked',
+				'shopping_items.is_needed',
+				'shopping_items.is_answered',
+				'shopping_items.needed_quantity',
+				'shopping_items.needed_unit',
+				'shopping_items.needed_container',
 				'shopping_items.created_at',
 				fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
 				'shopping_items.unit',
@@ -101,6 +131,8 @@ export class ShoppingItemRepository {
 					...parseCatalogValues(record),
 					wanted: parseAmount(record),
 					taken: parseTakenAmount(record),
+					isAsked: record.is_asked,
+					need: record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
 					createdAt: record.created_at,
 				})
 			: null;
@@ -118,7 +150,9 @@ export class ShoppingItemRepository {
 				household_id: item.householdId.toString(),
 				ingredient_id: item.ingredientId,
 				name: item.name,
-				...amountColumns(item),
+				...askedColumns(item),
+				...takenColumns(item),
+				...neededColumns(item),
 				category: item.category,
 				state: item.state,
 				created_at: item.createdAt,
@@ -146,13 +180,31 @@ export class ShoppingItemRepository {
 			.currentDatabase()
 			.updateTable('shopping_items')
 			.set({
-				...amountColumns(item),
+				...askedColumns(item),
+				...takenColumns(item),
+				...neededColumns(item),
 				category: item.category,
 				state: item.state,
 			})
 			.where('id', '=', item.id)
 			.where('household_id', '=', item.householdId.toString())
 			.execute();
+	}
+
+	/**
+	 * What a planned recipe still needs is only declined.
+	 */
+	async takeOff(householdId: HouseholdIdentifier, items: ShoppingItem[]) {
+		const { needed = [], free = [] } = Object.groupBy(items, ({ need }) => (need ? 'needed' : 'free'));
+
+		for (const item of needed) {
+			await this.update(item.declined());
+		}
+
+		await this.delete(
+			householdId,
+			free.map(({ id }) => id),
+		);
 	}
 
 	async delete(householdId: HouseholdIdentifier, ids: string[]) {

@@ -23,7 +23,6 @@
 	"already_listed": "{name}: already on the shopping list",
 	"removed_from_list": "{name}: removed from the shopping list",
 	"to_buy_count": "{count} to buy",
-	"add_count": "{count, plural, one {Add # item} other {Add # items}}",
 	"wanted": "How much to buy?",
 	"taken": "How much did you take?",
 	"i_wanted": "You wanted {amount}",
@@ -42,5 +41,8 @@
 	"instead_of": "instead of {amount}",
 	"take": "{name}: I took some",
 	"put_back": "{name}: put back on the list",
-	"already_in_list": "Already on your list"
+	"planned_recipes": "Planned recipes",
+	"unplan": "Remove {name}",
+	"planned_to_buy": "{count, plural, =0 {Nothing to buy} one {# product to buy} other {# products to buy}}",
+	"for_recipes": "For {recipes}"
 }

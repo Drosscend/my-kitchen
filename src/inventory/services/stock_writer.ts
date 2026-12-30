@@ -1,9 +1,11 @@
 import { inject } from '@adonisjs/core';
 import { findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
+import { StockChanged } from '#inventory/events/stock_changed';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
+import type { User } from '#identity/domain/user';
 import type { Ingredient } from '#inventory/domain/ingredient';
 
 export interface StockChange {
@@ -19,24 +21,30 @@ export class StockWriter {
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async save(before: Ingredient, after: Ingredient): Promise<StockChange> {
+	async save(actor: User, before: Ingredient, after: Ingredient): Promise<StockChange> {
 		return this.transactions.run(async () => {
 			await this.ingredients.update(after);
+			const listed = after.ranOutSince(before) ? await this.#list(after) : null;
+			await StockChanged.dispatch(actor, after.householdId);
 
-			if (!after.ranOutSince(before)) {
-				return { ingredient: after, listed: null };
-			}
-
-			const listed = await this.shoppingItems.listForHousehold(after.householdId);
-
-			if (findProduct(listed, after.name, after.state)) {
-				return { ingredient: after, listed: null };
-			}
-
-			const item = ShoppingItem.forProduct(after.householdId, after);
-			const onList = await this.shoppingItems.insertUnlessListed(item);
-
-			return { ingredient: after, listed: onList.id === item.id ? item : null };
+			return { ingredient: after, listed };
 		});
+	}
+
+	async #list(ingredient: Ingredient) {
+		const items = await this.shoppingItems.listForHousehold(ingredient.householdId);
+		const twin = findProduct(items, ingredient.name, ingredient.state);
+
+		if (twin) {
+			const asked = twin.ranOut();
+			await this.shoppingItems.update(asked);
+
+			return twin.isDeclined ? asked : null;
+		}
+
+		const item = ShoppingItem.forProduct(ingredient.householdId, ingredient);
+		const onList = await this.shoppingItems.insertUnlessListed(item);
+
+		return onList.id === item.id ? item : null;
 	}
 }

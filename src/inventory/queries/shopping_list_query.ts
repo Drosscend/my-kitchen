@@ -1,10 +1,11 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { AISLE_VALUES, aisleOf, type Aisle } from '#inventory/domain/aisle';
-import { parseAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
+import { parseAmount, parseNeededAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
 import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
 import { findCommonProduct, isHouseholdProduct } from '#inventory/domain/common_products';
 import { batchAmount, parsePack, usualAmount } from '#inventory/domain/ingredient';
+import { amountToBuy } from '#inventory/domain/shopping_item';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -25,6 +26,10 @@ export interface ShoppingItemView {
 	 */
 	usualAmount: Amount;
 	isHousehold: boolean;
+	/**
+	 * A planned recipe lacks it.
+	 */
+	isNeeded: boolean;
 	stock: Amount[];
 }
 
@@ -60,6 +65,11 @@ export class ShoppingListQuery {
 				'shopping_items.taken_unit',
 				'shopping_items.taken_container',
 				'shopping_items.taken_size',
+				'shopping_items.is_needed',
+				'shopping_items.is_answered',
+				'shopping_items.needed_quantity',
+				'shopping_items.needed_unit',
+				'shopping_items.needed_container',
 				'ingredients.last_batch_container',
 				'ingredients.last_batch_size',
 				'ingredients.last_batch_size_unit',
@@ -72,6 +82,13 @@ export class ShoppingListQuery {
 				eb.fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
 			])
 			.where('shopping_items.household_id', '=', householdId.toString())
+			.where((eb) =>
+				eb.or([
+					eb('shopping_items.is_answered', '=', false),
+					eb('shopping_items.is_asked', '=', true),
+					eb('shopping_items.taken_quantity', 'is not', null),
+				]),
+			)
 			.orderBy('shopping_items.created_at')
 			.orderBy('shopping_items.id')
 			.execute();
@@ -112,9 +129,13 @@ export class ShoppingListQuery {
 					category,
 					state,
 					aisle,
-					wanted: parseAmount(record),
+					wanted: amountToBuy(
+						parseAmount(record),
+						record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
+					),
 					taken: parseTakenAmount(record),
 					usualAmount: stockUnit ? usualAmount(stockUnit, lastPack) : commonAmount(record.name, actor.locale),
+					isNeeded: record.is_needed,
 					isHousehold: record.ingredient_id === null && isHouseholdProduct(record.name),
 					stock: stockUnit
 						? (batchesByIngredient.get(record.ingredient_id ?? '') ?? []).map((batch) =>

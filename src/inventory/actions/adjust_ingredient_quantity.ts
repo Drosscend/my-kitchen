@@ -49,7 +49,7 @@ export class AdjustIngredientQuantity {
 				return err({ type: 'ingredient_not_found' });
 			}
 
-			const change = await this.stock.save(ingredient, ingredient.adjustedBy(delta, new Date()));
+			const change = await this.stock.save(actor, ingredient, ingredient.adjustedBy(delta, new Date()));
 
 			return ok(change);
 		});

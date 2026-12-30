@@ -27,7 +27,7 @@ export type ScannedRoutes = {
     'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
-    'recipes.shopping.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'recipes.plan.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.links.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.take_out': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
@@ -211,7 +211,6 @@ export type ScannedRoutes = {
     'shopping.purchases.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.restore': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'recipes.shopping.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.take_out': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
@@ -262,6 +261,7 @@ export type ScannedRoutes = {
   PUT: {
     'expiry_warnings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'recipes.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'recipes.plan.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.links.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'account.notifications.update': { paramsTuple?: []; params?: {} }

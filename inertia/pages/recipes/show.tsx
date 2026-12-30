@@ -14,6 +14,7 @@ import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
 	recipe: Recipe;
+	isPlanned: boolean;
 	pantryIngredients: RecipePantryIngredient[];
 	products: PantryProduct[];
 	catalog: Catalog;
@@ -38,7 +39,7 @@ function DeleteRecipeDialog({ id, title }: { id: string; title: string }) {
 	);
 }
 
-export default function ShowRecipe({ recipe, pantryIngredients, products, catalog }: PageProps) {
+export default function ShowRecipe({ recipe, isPlanned, pantryIngredients, products, catalog }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 
@@ -66,7 +67,13 @@ export default function ShowRecipe({ recipe, pantryIngredients, products, catalo
 						<DeleteRecipeDialog id={recipe.id} title={recipe.title} />
 					</div>
 				</div>
-				<RecipeDetail recipe={recipe} pantryIngredients={pantryIngredients} products={products} catalog={catalog} />
+				<RecipeDetail
+					isPlanned={isPlanned}
+					recipe={recipe}
+					pantryIngredients={pantryIngredients}
+					products={products}
+					catalog={catalog}
+				/>
 			</Page>
 		</>
 	);

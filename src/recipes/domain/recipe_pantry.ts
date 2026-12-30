@@ -1,11 +1,16 @@
 import { roundQuantity } from '#core/quantity';
+import { productKey } from '#core/text';
+import { addAmounts, type Amount } from '#inventory/domain/amount';
 import { quantityInUnit } from '#inventory/domain/ingredient';
-import { isTapWater, type ProductMatcher } from '#inventory/domain/product_match';
+import { findProduct, type PantryProduct } from '#inventory/domain/pantry_product';
+import { isTapWater, plainName, type ProductMatcher } from '#inventory/domain/product_match';
 import { recipeAmount } from '#recipes/domain/recipe_amount';
+import type { ShoppingItemView } from '#inventory/queries/shopping_list_query';
 import type { RecipeIngredientProperties } from '#recipes/domain/recipe';
 
 /**
- * What the pantry holds of each ingredient of a recipe. One that names the same product twice needs both amounts.
+ * What the pantry holds of each ingredient, of one recipe or of several cooked together. Those that name the same
+ * product need all their amounts.
  */
 export function matchPantry(ingredients: RecipeIngredientProperties[], matcher: ProductMatcher) {
 	const matched = ingredients.map((ingredient) => {
@@ -27,8 +32,65 @@ export function matchPantry(ingredients: RecipeIngredientProperties[], matcher: 
 
 	return matched.map((match) => {
 		const { product, ingredient } = match;
-		const isStocked = product && product.quantity > 0 && product.quantity >= (needed.get(product.id) ?? 0);
+		const lacking = product ? roundQuantity((needed.get(product.id) ?? 0) - product.quantity) : 0;
+		const isStocked = product && product.quantity > 0 && lacking <= 0;
 
-		return { ...match, isMissing: product ? !isStocked : !isTapWater(ingredient.name) };
+		return { ...match, lacking, isMissing: product ? !isStocked : !isTapWater(ingredient.name) };
 	});
+}
+
+type PantryMatch = ReturnType<typeof matchPantry>[number];
+
+export interface MissingProduct {
+	product: PantryProduct | null;
+	name: string;
+	/**
+	 * Null when the recipes only say spoons or pinches.
+	 */
+	amount: Amount | null;
+}
+
+/**
+ * Nobody buys half an onion.
+ */
+function purchase(amount: Amount) {
+	return amount.unit === 'piece' ? { ...amount, quantity: Math.ceil(amount.quantity) } : amount;
+}
+
+export function missingProducts(matches: PantryMatch[]): MissingProduct[] {
+	const missing = new Map<string, MissingProduct>();
+
+	for (const { ingredient, product = null, amount, lacking, isMissing } of matches) {
+		if (!isMissing) {
+			continue;
+		}
+
+		const name = plainName(ingredient.name).slice(0, 100);
+		const key = product?.id ?? productKey(name);
+		const said = addAmounts(missing.get(key)?.amount ?? undefined, amount ?? undefined) ?? null;
+
+		const counted: Amount | null =
+			product && lacking > 0
+				? {
+						quantity: lacking,
+						unit: product.unit,
+						container: product.unit === 'piece' ? product.lastPack.container : null,
+						size: null,
+					}
+				: said;
+
+		missing.set(key, { product, name: product?.name ?? name, amount: counted });
+	}
+
+	return [...missing.values()].map((entry) => ({ ...entry, amount: entry.amount && purchase(entry.amount) }));
+}
+
+/**
+ * The item of the shopping list that stands for an ingredient.
+ */
+export function listedItem(items: ShoppingItemView[], { product, ingredient }: PantryMatch) {
+	return (
+		items.find(({ ingredientId }) => ingredientId !== null && ingredientId === product?.id) ??
+		findProduct(items, product?.name ?? plainName(ingredient.name), product?.state)
+	);
 }

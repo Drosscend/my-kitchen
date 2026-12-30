@@ -23,7 +23,6 @@
 	"already_listed": "Ya está en la compra: {name}",
 	"removed_from_list": "Quitado de la compra: {name}",
 	"to_buy_count": "{count} por comprar",
-	"add_count": "{count, plural, one {Añadir # artículo} other {Añadir # artículos}}",
 	"wanted": "¿Cuánto comprar?",
 	"taken": "¿Cuánto has cogido?",
 	"i_wanted": "Querías {amount}",
@@ -42,5 +41,8 @@
 	"instead_of": "en vez de {amount}",
 	"take": "{name}: ya lo tengo",
 	"put_back": "{name}: devolver a la lista",
-	"already_in_list": "Ya está en tu lista"
+	"planned_recipes": "Recetas previstas",
+	"unplan": "Quitar {name}",
+	"planned_to_buy": "{count, plural, =0 {Nada que comprar} one {# producto por comprar} other {# productos por comprar}}",
+	"for_recipes": "Para {recipes}"
 }

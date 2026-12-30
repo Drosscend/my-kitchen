@@ -10,11 +10,9 @@ const EditRecipeController = () => import('#app/recipes/controllers/edit_recipe_
 const UpdateRecipeController = () => import('#app/recipes/controllers/update_recipe_controller');
 const DeleteRecipeController = () => import('#app/recipes/controllers/delete_recipe_controller');
 
+const PlanRecipeController = () => import('#app/recipes/controllers/plan_recipe_controller');
 const TakeOutRecipeController = () => import('#app/recipes/controllers/take_out_recipe_controller');
 const LinkRecipeIngredientsController = () => import('#app/recipes/controllers/link_recipe_ingredients_controller');
-
-const AddRecipeToShoppingListController = () =>
-	import('#app/recipes/controllers/add_recipe_to_shopping_list_controller');
 
 router
 	.group(() => {
@@ -25,7 +23,7 @@ router
 		router.get('recipes/:id/edit', [EditRecipeController, 'render']).as('recipes.edit');
 		router.put('recipes/:id', [UpdateRecipeController, 'execute']).as('recipes.update');
 		router.delete('recipes/:id', [DeleteRecipeController, 'execute']).as('recipes.destroy');
-		router.post('recipes/:id/shopping', [AddRecipeToShoppingListController, 'execute']).as('recipes.shopping.store');
+		router.put('recipes/:id/plan', [PlanRecipeController, 'execute']).as('recipes.plan.update');
 		router.put('recipes/:id/links', [LinkRecipeIngredientsController, 'execute']).as('recipes.links.update');
 		router.post('recipes/:id/take-out', [TakeOutRecipeController, 'execute']).as('recipes.take_out');
 	})

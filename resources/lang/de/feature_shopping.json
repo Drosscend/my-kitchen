@@ -11,8 +11,8 @@
 		"threshold": "Für alles, was nie fehlen darf, legst du einen Mindestbestand fest. Sobald du darunter liegst, kommt das Produkt auf die Liste.",
 		"recipe_alt": "Zutaten für ein Taboulé: Couscous, Tomaten und Gurke sind angehakt, der Rest ist vorrätig.",
 		"recipe_title": "Was du für ein Rezept brauchst",
-		"recipe": "Es soll Taboulé geben? „Auf die Einkaufsliste“ hakt in <recipes>deinem Rezept</recipes> Couscous, Tomaten und Gurke an, die in deinem Vorrat fehlen.",
-		"in_stock": "Zutaten, die du schon hast, sind als „Vorrätig“ markiert. Du kannst sie trotzdem anhaken, wenn nicht mehr genug da ist."
+		"recipe": "Es soll Taboulé geben? „Auf die Einkaufsliste“ setzt aus <recipes>deinem Rezept</recipes> Couscous, Tomaten und Gurke auf die Liste, die in deinem Vorrat fehlen.",
+		"several": "Du planst mehrere Rezepte? Ihr Bedarf wird addiert, und was du schon hast, wird abgezogen."
 	},
 	"store": {
 		"title": "Im Laden eine Abteilung nach der anderen.",

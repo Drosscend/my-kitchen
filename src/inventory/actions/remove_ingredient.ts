@@ -4,6 +4,7 @@ import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
+import { StockChanged } from '#inventory/events/stock_changed';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -40,7 +41,13 @@ export class RemoveIngredient {
 
 			const isRemoved = await this.ingredients.delete(householdId, id);
 
-			return isRemoved ? ok(undefined) : err({ type: 'ingredient_not_found' });
+			if (!isRemoved) {
+				return err({ type: 'ingredient_not_found' });
+			}
+
+			await StockChanged.dispatch(actor, householdId);
+
+			return ok(undefined);
 		});
 	}
 }

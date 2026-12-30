@@ -11,8 +11,8 @@
 		"threshold": "For what must never run out, set a low stock threshold. The product is added as soon as you fall below it.",
 		"recipe_alt": "Ingredients of a tabbouleh: the couscous, tomatoes and cucumber are ticked, the others are in stock.",
 		"recipe_title": "What a recipe needs",
-		"recipe": "Planning a tabbouleh? From <recipes>the recipe</recipes>, “Add to the shopping list” ticks the couscous, tomatoes and cucumber missing from your inventory.",
-		"in_stock": "The ingredients you have are marked “In stock”. You can tick them too, if there is not enough left."
+		"recipe": "Planning a tabbouleh? From <recipes>the recipe</recipes>, “Add to the shopping list” lists the couscous, tomatoes and cucumber missing from your inventory.",
+		"several": "Planning several recipes? Their needs add up, minus what you already have."
 	},
 	"store": {
 		"title": "In the shop, one aisle after the other.",

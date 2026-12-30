@@ -11,8 +11,8 @@
 		"threshold": "Para o que nunca pode faltar, defina um limite de estoque baixo. O produto entra na lista assim que você fica abaixo dele.",
 		"recipe_alt": "Ingredientes de um tabule: o trigo para quibe, os tomates e o pepino estão marcados, os outros estão em estoque.",
 		"recipe_title": "O que falta para uma receita",
-		"recipe": "Vai fazer um tabule? Na <recipes>receita</recipes>, “Adicionar às compras” marca o trigo para quibe, os tomates e o pepino, que faltam no seu estoque.",
-		"in_stock": "Os ingredientes que você tem aparecem como “Em estoque”. Você também pode marcá-los, se não houver o suficiente."
+		"recipe": "Vai fazer um tabule? Na <recipes>receita</recipes>, “Adicionar às compras” coloca na lista o trigo para quibe, os tomates e o pepino, que faltam no seu estoque.",
+		"several": "Vai fazer várias receitas? As quantidades se somam, menos o que você já tem."
 	},
 	"store": {
 		"title": "No mercado, uma seção depois da outra.",

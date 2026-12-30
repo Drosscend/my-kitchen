@@ -81,7 +81,7 @@ export class UpdateIngredientBatch {
 				return updated;
 			}
 
-			const change = await this.stock.save(ingredient, updated.value);
+			const change = await this.stock.save(actor, ingredient, updated.value);
 
 			return ok(change);
 		});

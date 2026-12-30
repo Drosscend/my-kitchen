@@ -14,6 +14,7 @@ import {
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
 import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
+import { StockChanged } from '#inventory/events/stock_changed';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -123,7 +124,17 @@ export class StorePurchases {
 				stored.push(ingredient);
 			}
 
-			await this.shoppingItems.delete(householdId, [...bought.map(({ item }) => item.id), ...discarded]);
+			await this.shoppingItems.delete(
+				householdId,
+				bought.map(({ item }) => item.id),
+			);
+
+			await this.shoppingItems.takeOff(
+				householdId,
+				listed.filter(({ id }) => discarded.includes(id)),
+			);
+
+			await StockChanged.dispatch(actor, householdId);
 
 			return ok(stored);
 		});

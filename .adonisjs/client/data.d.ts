@@ -23,6 +23,7 @@ import type InventoryPantryProductTransformer from '#app/inventory/transformers/
 import type InventoryShoppingItemTransformer from '#app/inventory/transformers/shopping_item_transformer'
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
+import type RecipesPlannedRecipeTransformer from '#app/recipes/transformers/planned_recipe_transformer'
 import type RecipesRecipePantryTransformer from '#app/recipes/transformers/recipe_pantry_transformer'
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
 import type RecipesRecipeTransformer from '#app/recipes/transformers/recipe_transformer'
@@ -108,6 +109,10 @@ export namespace Data {
     }
   }
   export namespace Recipes {
+    export type PlannedRecipe = InferData<RecipesPlannedRecipeTransformer>
+    export namespace PlannedRecipe {
+      export type Variants = InferVariants<RecipesPlannedRecipeTransformer>
+    }
     export type RecipePantry = InferData<RecipesRecipePantryTransformer>
     export namespace RecipePantry {
       export type Variants = InferVariants<RecipesRecipePantryTransformer>

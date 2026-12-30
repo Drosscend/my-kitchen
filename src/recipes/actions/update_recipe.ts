@@ -4,6 +4,7 @@ import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
+import { UpdateShoppingNeeds } from '#recipes/actions/update_shopping_needs';
 import {
 	createRecipeContent,
 	type InvalidRecipeError,
@@ -34,6 +35,7 @@ export class UpdateRecipe {
 		private readonly household: HouseholdLock,
 		private readonly roles: HouseholdRoleQuery,
 		private readonly recipes: RecipeRepository,
+		private readonly updateShoppingNeeds: UpdateShoppingNeeds,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -61,6 +63,7 @@ export class UpdateRecipe {
 
 			const updated = recipe.withContent(content.value, new Date());
 			await this.recipes.replace(updated);
+			await this.updateShoppingNeeds.execute(actor, { householdId: householdId.toString() });
 
 			return ok(updated);
 		});

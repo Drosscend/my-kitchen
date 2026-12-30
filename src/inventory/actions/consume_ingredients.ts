@@ -63,7 +63,7 @@ export class ConsumeIngredients {
 			const consumed: StockChange[] = [];
 
 			for (const { before, after } of changes.values()) {
-				const change = await this.stock.save(before, after);
+				const change = await this.stock.save(actor, before, after);
 				consumed.push(change);
 			}
 

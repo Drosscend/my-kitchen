@@ -307,17 +307,17 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/delete_recipe_controller').default['execute']>>>
     }
   }
-  'recipes.shopping.store': {
-    methods: ["POST"]
-    pattern: '/households/:household/recipes/:id/shopping'
+  'recipes.plan.update': {
+    methods: ["PUT"]
+    pattern: '/households/:household/recipes/:id/plan'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default)['validator']>>
+      body: ExtractBody<InferInput<(typeof import('#app/recipes/controllers/plan_recipe_controller').default)['validator']>>
       paramsTuple: [ParamValue, ParamValue]
       params: { household: ParamValue; id: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default)['validator']>>
-      response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/add_recipe_to_shopping_list_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      query: ExtractQuery<InferInput<(typeof import('#app/recipes/controllers/plan_recipe_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/recipes/controllers/plan_recipe_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/recipes/controllers/plan_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/recipes/controllers/plan_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'recipes.links.update': {

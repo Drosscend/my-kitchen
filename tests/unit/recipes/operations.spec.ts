@@ -2,15 +2,22 @@ import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { errors } from '@vinejs/vine';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
+import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
+import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items';
+import { RestoreShoppingItem } from '#inventory/actions/restore_shopping_item';
+import { StorePurchases } from '#inventory/actions/store_purchases';
 import { UpdateIngredient } from '#inventory/actions/update_ingredient';
+import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
 import { InventoryQuery } from '#inventory/queries/inventory_query';
+import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
 import { AddRecipe } from '#recipes/actions/add_recipe';
-import { AddRecipeToShoppingList } from '#recipes/actions/add_recipe_to_shopping_list';
 import { DeleteRecipe } from '#recipes/actions/delete_recipe';
 import { LinkRecipeIngredients } from '#recipes/actions/link_recipe_ingredients';
+import { PlanRecipe } from '#recipes/actions/plan_recipe';
 import { TakeOutRecipe } from '#recipes/actions/take_out_recipe';
 import { UpdateRecipe } from '#recipes/actions/update_recipe';
+import { PlannedRecipesQuery } from '#recipes/queries/planned_recipes_query';
 import { RecipeLibraryQuery } from '#recipes/queries/recipe_library_query';
 import { RecipePantryQuery } from '#recipes/queries/recipe_pantry_query';
 import { RecipeQuery } from '#recipes/queries/recipe_query';
@@ -83,6 +90,60 @@ async function stockedPantry(user: User, householdId: string) {
 	return { onions: valueOf(onions).id, carrots: valueOf(carrots).id, rice: valueOf(rice).id };
 }
 
+/**
+ * 4 onions, 700 g of carrots and 500 g of rice, with two recipes to plan.
+ */
+async function plannedKitchen() {
+	const { ada, household, householdId, id } = await sharedLibrary();
+	const pantry = await stockedPantry(ada, householdId);
+	const addRecipe = await app.container.make(AddRecipe);
+	const updateRecipe = await app.container.make(UpdateRecipe);
+	const planRecipe = await app.container.make(PlanRecipe);
+	const shoppingList = await app.container.make(ShoppingListQuery);
+	await updateRecipe.execute(ada, { householdId, id, recipe: STEW });
+
+	const risotto = await addRecipe.execute(ada, {
+		householdId,
+		recipe: {
+			title: 'Risotto',
+			ingredients: [
+				{ ref: 'onion', name: 'Oignons (émincés)', amount: 2.5 },
+				{ ref: 'rice', name: 'riz', amount: 300, unit: 'g' },
+				{ ref: 'water', name: 'Eau', amount: 1, unit: 'L' },
+			],
+			steps: [],
+		},
+	});
+
+	const ids = { stew: id, risotto: valueOf(risotto).id };
+
+	const items = async () => {
+		const listed = await shoppingList.execute(ada, household);
+
+		return (listed ?? []).toSorted((a, b) => a.name.localeCompare(b.name));
+	};
+
+	return {
+		ada,
+		household,
+		householdId,
+		pantry,
+		ids,
+		plan: (recipe: keyof typeof ids, isPlanned: boolean) =>
+			planRecipe.execute(ada, { householdId, recipeId: ids[recipe], isPlanned }),
+		listed: async () => {
+			const listed = await items();
+
+			return listed.map(({ name, wanted }) => [name, wanted?.quantity ?? null, wanted?.unit ?? null]);
+		},
+		itemOf: async (name: string) => {
+			const listed = await items();
+
+			return listed.find((item) => item.name === name)?.id ?? '';
+		},
+	};
+}
+
 test.group('Recipe operations', (group) => {
 	group.each.setup(() => resetState());
 
@@ -92,7 +153,7 @@ test.group('Recipe operations', (group) => {
 		const addRecipe = await app.container.make(AddRecipe);
 		const updateRecipe = await app.container.make(UpdateRecipe);
 		const deleteRecipe = await app.container.make(DeleteRecipe);
-		const addToShoppingList = await app.container.make(AddRecipeToShoppingList);
+		const planRecipe = await app.container.make(PlanRecipe);
 		const library = await app.container.make(RecipeLibraryQuery);
 		const recipeQuery = await app.container.make(RecipeQuery);
 		const recipePantry = await app.container.make(RecipePantryQuery);
@@ -104,14 +165,12 @@ test.group('Recipe operations', (group) => {
 			await updateRecipe.execute(eve, { householdId, id, recipe: SOUP }),
 			await updateRecipe.execute(eve, { householdId, id: 'unknown', recipe: SOUP }),
 			await deleteRecipe.execute(eve, { householdId, id }),
+			await planRecipe.execute(eve, { householdId, recipeId: id, isPlanned: true }),
 		];
 
 		for (const refusal of refusals) {
 			assert.deepEqual(refusal, { ok: false, error: { type: 'household_not_found' } });
 		}
-
-		const listed = await addToShoppingList.execute(eve, { householdId, recipeId: id, refs: ['leek'] });
-		assert.deepEqual(listed, { ok: false, error: { type: 'recipe_not_found' } });
 
 		const linkRecipe = await app.container.make(LinkRecipeIngredients);
 		const takeOut = await app.container.make(TakeOutRecipe);
@@ -198,22 +257,6 @@ test.group('Recipe operations', (group) => {
 		assert.isTrue(updated.ok);
 	});
 
-	test('lists nothing when an ingredient picked is no longer in the recipe', async ({ assert }) => {
-		const { ada, bob, householdId, id } = await sharedLibrary();
-		const updateRecipe = await app.container.make(UpdateRecipe);
-		const addToShoppingList = await app.container.make(AddRecipeToShoppingList);
-		const [leek] = SOUP.ingredients;
-		await updateRecipe.execute(bob, { householdId, id, recipe: { ...SOUP, ingredients: [leek] } });
-
-		const stale = await addToShoppingList.execute(ada, { householdId, recipeId: id, refs: ['leek', 'cream'] });
-		const listed = await db.selectFrom('shopping_items').select('name').execute();
-		const current = await addToShoppingList.execute(ada, { householdId, recipeId: id, refs: ['leek'] });
-
-		assert.deepEqual(stale, { ok: false, error: { type: 'ingredients_changed' } });
-		assert.lengthOf(listed, 0);
-		assert.lengthOf(valueOf(current).added, 1);
-	});
-
 	test('keeps the recipe of the last member who saves it', async ({ assert }) => {
 		const { ada, bob, household, householdId, id } = await sharedLibrary();
 		const updateRecipe = await app.container.make(UpdateRecipe);
@@ -276,6 +319,156 @@ test.group('Recipe operations', (group) => {
 			unlisted?.map(({ isListed }) => isListed),
 			[false, false, false],
 		);
+	});
+
+	test('lists what the planned recipes lack together, and follows the stock', async ({ assert }) => {
+		const { ada, household, householdId, plan, listed, pantry } = await plannedKitchen();
+		const planned = await app.container.make(PlannedRecipesQuery);
+		const update = await app.container.make(UpdateIngredient);
+
+		await plan('stew', true);
+		const alone = await listed();
+		await plan('risotto', true);
+		const together = await listed();
+		const recipes = await planned.execute(ada, household);
+		await update.execute(ada, { householdId, id: pantry.rice, quantity: 1200 });
+		const restocked = await listed();
+		await plan('stew', false);
+		const left = await listed();
+
+		assert.deepEqual(alone, [
+			['Riz', 500, 'g'],
+			['Sel', null, null],
+		]);
+		assert.deepEqual(together, [
+			['Oignons', 1, 'piece'],
+			['Riz', 800, 'g'],
+			['Sel', null, null],
+		]);
+		assert.deepEqual(
+			recipes?.map(({ title, toBuyCount }) => [title, toBuyCount]),
+			[
+				['Ragoût', 3],
+				['Risotto', 2],
+			],
+		);
+		assert.deepEqual(restocked, [
+			['Oignons', 1, 'piece'],
+			['Riz', 100, 'g'],
+			['Sel', null, null],
+		]);
+		assert.deepEqual(left, []);
+	});
+
+	test('leaves what a member asked for or took when a recipe is no longer planned', async ({ assert }) => {
+		const { ada, householdId, plan, listed, itemOf } = await plannedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		await addItems.execute(ada, { householdId, items: [{ name: 'Sel' }] });
+		await plan('stew', true);
+		await updateItem.execute(ada, { householdId, id: await itemOf('Riz'), taken: { quantity: 500, unit: 'g' } });
+
+		await plan('stew', false);
+
+		const left = await listed();
+		assert.deepEqual(left, [
+			['Riz', null, null],
+			['Sel', null, null],
+		]);
+	});
+
+	test('buys at least what the recipes need, unless a member then says less', async ({ assert }) => {
+		const { ada, householdId, plan, listed, itemOf } = await plannedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		await addItems.execute(ada, { householdId, items: [{ name: 'Riz', amount: { quantity: 300, unit: 'g' } }] });
+
+		await plan('stew', true);
+		const needed = await listed();
+		await updateItem.execute(ada, { householdId, id: await itemOf('Riz'), wanted: { quantity: 400, unit: 'g' } });
+		const less = await listed();
+		await plan('risotto', true);
+		const more = await listed();
+		await plan('risotto', false);
+		await plan('stew', false);
+		const left = await listed();
+
+		assert.deepInclude(needed, ['Riz', 500, 'g']);
+		assert.deepInclude(less, ['Riz', 400, 'g']);
+		assert.deepInclude(more, ['Riz', 800, 'g']);
+		assert.deepEqual(left, [['Riz', 400, 'g']]);
+	});
+
+	test('keeps off the list what a member declined, until the recipes need more', async ({ assert }) => {
+		const { ada, householdId, plan, listed, itemOf } = await plannedKitchen();
+		const removeItems = await app.container.make(RemoveShoppingItems);
+		const restoreItem = await app.container.make(RestoreShoppingItem);
+		const addIngredient = await app.container.make(AddIngredient);
+		await plan('stew', true);
+
+		const removal = await removeItems.execute(ada, { householdId, ids: [await itemOf('Riz')] });
+		const milk = { name: 'Lait', quantity: 1, unit: 'piece', category: 'dairy', expiresOn: null } as const;
+		await addIngredient.execute(ada, { householdId, ...milk });
+		const declined = await listed();
+
+		const [removed] = valueOf(removal);
+
+		const restored = await restoreItem.execute(ada, {
+			householdId,
+			ingredientId: removed.ingredientId,
+			name: removed.name,
+			wanted: removed.askedAmount,
+			taken: removed.taken,
+			isAsked: removed.isAsked,
+			category: removed.category,
+			state: removed.state,
+			createdAt: removed.createdAt.toISOString(),
+		});
+
+		const undone = await listed();
+		await removeItems.execute(ada, { householdId, ids: [await itemOf('Riz')] });
+		await plan('risotto', true);
+		const more = await listed();
+
+		assert.deepEqual(declined, [['Sel', null, null]]);
+		assert.isTrue(valueOf(restored).isRestored);
+		assert.deepEqual(undone, [
+			['Riz', 500, 'g'],
+			['Sel', null, null],
+		]);
+		assert.deepInclude(more, ['Riz', 800, 'g']);
+		await plan('risotto', false);
+		await plan('stew', false);
+		const left = await db.selectFrom('shopping_items').selectAll().execute();
+		assert.lengthOf(left, 0);
+	});
+
+	test('lists what a purchase too small still lacks, and forgets the plan once cooked', async ({ assert }) => {
+		const { ada, household, householdId, ids, plan, listed, itemOf, pantry } = await plannedKitchen();
+		const storePurchases = await app.container.make(StorePurchases);
+		const takeOut = await app.container.make(TakeOutRecipe);
+		const library = await app.container.make(RecipeLibraryQuery);
+		await plan('stew', true);
+
+		const bought = { amount: { quantity: 200, unit: 'g' }, expiresOn: null } as const;
+		await storePurchases.execute(ada, { householdId, purchases: [{ id: await itemOf('Riz'), ...bought }] });
+		const lacking = await listed();
+
+		await takeOut.execute(ada, {
+			householdId,
+			recipeId: ids.stew,
+			used: [{ ref: 'rice', ingredientId: pantry.rice, quantity: 300, unit: 'g' }],
+		});
+
+		const cooked = await listed();
+		const recipes = await library.execute(ada, household);
+
+		assert.deepEqual(lacking, [
+			['Riz', 300, 'g'],
+			['Sel', null, null],
+		]);
+		assert.deepEqual(cooked, []);
+		assert.isTrue(recipes?.every(({ isPlanned }) => !isPlanned));
 	});
 
 	test('suggests a product by a close name, and keeps the one a member confirms', async ({ assert }) => {

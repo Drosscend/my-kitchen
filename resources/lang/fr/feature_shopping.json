@@ -11,8 +11,8 @@
 		"threshold": "Pour ce qui ne doit jamais manquer, fixe un seuil de stock bas. Le produit s’ajoute dès que tu passes en dessous.",
 		"recipe_alt": "Ingrédients d’un taboulé : la semoule, les tomates et le concombre sont cochés, les autres sont en stock.",
 		"recipe_title": "Ce qu’il te faut pour une recette",
-		"recipe": "Tu prévois un taboulé ? Depuis <recipes>la recette</recipes>, « Ajouter aux courses » coche la semoule, les tomates et le concombre, absents de ton inventaire.",
-		"in_stock": "Les ingrédients que tu as sont signalés « En stock ». Tu peux les cocher aussi, s’il n’en reste pas assez."
+		"recipe": "Tu prévois un taboulé ? Depuis <recipes>la recette</recipes>, « Ajouter aux courses » met dans ta liste la semoule, les tomates et le concombre, absents de ton inventaire.",
+		"several": "Tu prévois plusieurs recettes ? Leurs besoins s’additionnent, et ce que tu as déjà en est retiré."
 	},
 	"store": {
 		"title": "En magasin, un rayon après l’autre.",

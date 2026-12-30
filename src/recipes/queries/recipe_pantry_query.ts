@@ -1,12 +1,12 @@
 import { inject } from '@adonisjs/core';
-import { findProduct, type PantryProduct } from '#inventory/domain/pantry_product';
 import { productMatcher } from '#inventory/domain/product_match';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
-import { matchPantry } from '#recipes/domain/recipe_pantry';
+import { listedItem, matchPantry } from '#recipes/domain/recipe_pantry';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
 import type { Amount } from '#inventory/domain/amount';
+import type { PantryProduct } from '#inventory/domain/pantry_product';
 import type { RecipeIngredientProperties } from '#recipes/domain/recipe';
 
 export interface RecipePantryView extends Omit<RecipeIngredientProperties, 'ingredientId'> {
@@ -52,15 +52,11 @@ export class RecipePantryQuery {
 			return null;
 		}
 
-		return matchPantry(ingredients, productMatcher(products)).map(
-			({
-				ingredient: { ingredientId: _confirmed, ...ingredient },
-				product,
-				amount,
-				quantity,
-				isSuggested,
-				isMissing,
-			}) => ({
+		return matchPantry(ingredients, productMatcher(products)).map((match) => {
+			const { product, amount, quantity, isSuggested, isMissing } = match;
+			const { ingredientId: _confirmed, ...ingredient } = match.ingredient;
+
+			return {
 				...ingredient,
 				product: product
 					? { id: product.id, name: product.name, quantity: product.quantity, unit: product.unit }
@@ -77,10 +73,8 @@ export class RecipePantryQuery {
 				isSuggested,
 				isMeasured: amount !== null,
 				isInStock: isSuggested || (!product && !isMissing) ? null : !isMissing,
-				isListed:
-					items.some((item) => item.ingredientId !== null && item.ingredientId === product?.id && !isSuggested) ||
-					findProduct(items, ingredient.name) !== undefined,
-			}),
-		);
+				isListed: listedItem(items, match) !== undefined,
+			};
+		});
 	}
 }

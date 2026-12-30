@@ -120,12 +120,3 @@ export function recipeAmount(amount: number | null, unit: string | null): Amount
 				: null;
 	}
 }
-
-/**
- * Nobody buys half an onion.
- */
-export function purchaseAmount(amount: number | null, unit: string | null) {
-	const said = recipeAmount(amount, unit);
-
-	return said?.unit === 'piece' ? { ...said, quantity: Math.ceil(said.quantity) } : said;
-}

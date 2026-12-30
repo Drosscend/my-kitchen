@@ -76,7 +76,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.list_shopping_items'),
 			description:
-				'Lists the items of the shopping list, aisle by aisle, including those already in the basket. An ingredient that runs out or falls below its threshold joins it on its own.',
+				'Lists the items of the shopping list, aisle by aisle, including those already in the basket. An ingredient that runs out or falls below its threshold joins it on its own, and so does what the planned recipes lack.',
 			inputSchema: operationInput(vine.create({ householdId: vine.string() })),
 			outputSchema: toolSchema(
 				vine.create({ items: vine.array(vine.object({ ...itemOutput.getProperties(), aisle: vine.string() })) }),
@@ -105,7 +105,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		'add_shopping_items',
 		{
 			title: toolbox.i18n.t('tools.add_shopping_items'),
-			description: `Adds items to the shopping list. A name the pantry knows takes its category. Without amount, the item says no quantity: give one only when the user does. An item already on the list is not added twice: it keeps its quantity, if it has one, and leaves the basket if it was in it. For a recipe, first compare with list_ingredients and add only what is missing. Categories: ${toolbox.categoryHelp}.`,
+			description: `Adds items to the shopping list. A name the pantry knows takes its category. Without amount, the item says no quantity: give one only when the user does. An item already on the list is not added twice: it keeps its quantity, if it has one, and leaves the basket if it was in it. For a recipe, use plan_recipe instead: the list then holds what the pantry lacks. Categories: ${toolbox.categoryHelp}.`,
 			inputSchema: operationInput(AddShoppingItems.validator, {
 				'items': { minItems: 1 },
 				'items.amount': { description: 'Quantity to buy, not the one of the recipe when that is smaller' },

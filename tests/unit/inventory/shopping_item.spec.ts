@@ -3,7 +3,7 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
 import { addAmounts, amountOf, changedAmount } from '#inventory/domain/amount';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
-import { purchaseAmount } from '#recipes/domain/recipe_amount';
+import { recipeAmount } from '#recipes/domain/recipe_amount';
 
 const FLOUR = {
 	id: 'flour',
@@ -92,10 +92,10 @@ test.group('Shopping item', () => {
 	});
 
 	test('reads what to buy in the amounts of a recipe', ({ assert }) => {
-		assert.containsSubset(purchaseAmount(20, 'cL'), { quantity: 200, unit: 'mL' });
-		assert.containsSubset(purchaseAmount(1.5, null), { quantity: 2, unit: 'piece', container: null });
-		assert.containsSubset(purchaseAmount(1, 'Boîte'), { quantity: 1, unit: 'piece', container: 'box' });
-		assert.isNull(purchaseAmount(2, 'c. à s.'));
-		assert.isNull(purchaseAmount(null, null));
+		assert.containsSubset(recipeAmount(20, 'cL'), { quantity: 200, unit: 'mL' });
+		assert.containsSubset(recipeAmount(1.5, null), { quantity: 1.5, unit: 'piece', container: null });
+		assert.containsSubset(recipeAmount(1, 'Boîte'), { quantity: 1, unit: 'piece', container: 'box' });
+		assert.isNull(recipeAmount(2, 'c. à s.'));
+		assert.isNull(recipeAmount(null, null));
 	});
 });

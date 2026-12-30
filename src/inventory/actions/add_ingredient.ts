@@ -20,6 +20,7 @@ import {
 import { Ingredient, NO_PACK } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { findProduct } from '#inventory/domain/pantry_product';
+import { StockChanged } from '#inventory/events/stock_changed';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -125,6 +126,7 @@ export class AddIngredient {
 					: stocked.value;
 
 			await (restocked?.ok ? this.ingredients.update(ingredient) : this.ingredients.insert(ingredient));
+			await StockChanged.dispatch(actor, householdId);
 
 			return ok(ingredient);
 		});

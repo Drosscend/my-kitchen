@@ -98,7 +98,7 @@ export class AddShoppingItems {
 				if (twin) {
 					const item = twin.backToList(request.amount);
 					await this.shoppingItems.update(item);
-					alreadyListed.push(item);
+					(twin.isDeclined ? added : alreadyListed).push(item);
 					continue;
 				}
 

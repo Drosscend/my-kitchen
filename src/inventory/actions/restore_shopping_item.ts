@@ -45,6 +45,7 @@ export class RestoreShoppingItem {
 				size: vine.number().positive().nullable(),
 			})
 			.nullable(),
+		isAsked: vine.boolean(),
 		category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 		state: vine.enum(INGREDIENT_STATE_VALUES),
 		createdAt: vine.date({ formats: ['iso8601'] }),
@@ -78,6 +79,13 @@ export class RestoreShoppingItem {
 			const twin =
 				listed.find((other) => product !== undefined && other.ingredientId === product.id) ??
 				findProduct(listed, item.name, item.state);
+
+			if (twin?.isDeclined) {
+				const broughtBack = twin.broughtBack(removed);
+				await this.shoppingItems.update(broughtBack);
+
+				return ok({ item: broughtBack, isRestored: true });
+			}
 
 			if (twin) {
 				return ok({ item: twin, isRestored: false });

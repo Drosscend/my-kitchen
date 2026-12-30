@@ -26,6 +26,5 @@
 	"password_changed": "Senha alterada",
 	"password_set": "Senha definida",
 	"email_change_sent": "Enviamos um link de confirmação para {email}, o e-mail muda assim que for confirmado",
-	"recipe_listed": "{count, plural, =0 {Tudo já está na lista de compras} one {# item adicionado às compras} other {# itens adicionados às compras}}",
 	"recipe_taken_out": "Despensa em dia"
 }

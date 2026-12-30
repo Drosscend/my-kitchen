@@ -57,6 +57,12 @@ function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch 
 				>
 					{recipe.title}
 				</Link>
+				{recipe.isPlanned && (
+					<p className="flex items-center gap-1.5 text-sm font-semibold text-sage-foreground">
+						<CheckIcon aria-hidden className="size-4" />
+						{t('recipes.planned')}
+					</p>
+				)}
 				{recipe.description && <p className="line-clamp-2 text-sm text-muted-foreground">{recipe.description}</p>}
 			</div>
 			<div className="mt-auto flex flex-col border-t-2 border-tomato/50 ruled px-4 pb-1 text-sm leading-7">

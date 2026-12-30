@@ -75,7 +75,7 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 										}}
 									/>
 								</p>
-								<p className="text-muted-foreground">{t('feature_shopping.fills.in_stock')}</p>
+								<p className="text-muted-foreground">{t('feature_shopping.fills.several')}</p>
 							</div>
 						</div>
 					</div>

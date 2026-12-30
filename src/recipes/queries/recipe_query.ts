@@ -16,6 +16,10 @@ export interface RecipeView {
 	steps: RecipeStepProperties[];
 }
 
+export interface RecipeDetailsView extends RecipeView {
+	isPlanned: boolean;
+}
+
 @inject()
 export class RecipeQuery {
 	constructor(
@@ -23,7 +27,7 @@ export class RecipeQuery {
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(actor: User, householdId: HouseholdIdentifier, id: string): Promise<RecipeView | null> {
+	async execute(actor: User, householdId: HouseholdIdentifier, id: string): Promise<RecipeDetailsView | null> {
 		const role = await this.roles.execute(actor, householdId);
 
 		if (!role) {
@@ -39,6 +43,7 @@ export class RecipeQuery {
 				'description',
 				'base_servings as baseServings',
 				'notes',
+				eb('planned_at', 'is not', null).$castTo<boolean>().as('isPlanned'),
 				jsonArrayFrom(
 					eb
 						.selectFrom('recipe_ingredients')

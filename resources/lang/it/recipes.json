@@ -58,5 +58,7 @@
 		"confirm": "Aggiorna"
 	},
 	"ready": "Tutto in dispensa",
-	"missing_count": "{count, plural, =0 {Tutto in dispensa} one {# prodotto da comprare} other {# prodotti da comprare}}"
+	"missing_count": "{count, plural, =0 {Tutto in dispensa} one {# prodotto da comprare} other {# prodotti da comprare}}",
+	"planned": "Ricetta prevista",
+	"to_buy": "Da comprare"
 }

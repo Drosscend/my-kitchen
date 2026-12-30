@@ -26,6 +26,5 @@
 	"password_changed": "Hasło zmienione",
 	"password_set": "Hasło ustawione",
 	"email_change_sent": "Link potwierdzający wysłano na adres {email}, zmiana nastąpi po potwierdzeniu",
-	"recipe_listed": "{count, plural, =0 {Wszystko jest już na liście zakupów} one {Dodano # produkt do zakupów} few {Dodano # produkty do zakupów} many {Dodano # produktów do zakupów} other {Dodano # produktu do zakupów}}",
 	"recipe_taken_out": "Spiżarnia aktualna"
 }

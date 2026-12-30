@@ -6,7 +6,7 @@ import { formatAmount } from '#core/text';
 import { CopyButton } from '~/components/copy_button';
 import { LinkRecipeDialog } from '~/components/link_recipe_dialog';
 import { NotesRenderer } from '~/components/notes_renderer';
-import { RecipeShoppingDialog } from '~/components/recipe_shopping_dialog';
+import { PlanRecipeButton } from '~/components/plan_recipe_button';
 import { RecipeStepDisplay } from '~/components/recipe_step';
 import { Stamp } from '~/components/stamp';
 import { TakeOutDialog } from '~/components/take_out_dialog';
@@ -19,14 +19,25 @@ import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { usePushSubscription } from '~/lib/use_push_subscription';
 
+function stampOf(isInStock: boolean, isListed: boolean) {
+	if (isInStock) {
+		return { tone: 'ok', label: 'recipes.in_stock' } as const;
+	}
+
+	return isListed
+		? ({ tone: 'soon', label: 'recipes.to_buy' } as const)
+		: ({ tone: 'expired', label: 'recipes.missing' } as const);
+}
+
 interface RecipeDetailProps {
 	recipe: Recipe;
+	isPlanned: boolean;
 	pantryIngredients: RecipePantryIngredient[];
 	products: PantryProduct[];
 	catalog: Catalog;
 }
 
-export function RecipeDetail({ recipe, pantryIngredients, products, catalog }: RecipeDetailProps) {
+export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, catalog }: RecipeDetailProps) {
 	const t = useTranslate();
 	const { locale } = usePage().props;
 	const household = useHousehold();
@@ -85,13 +96,11 @@ export function RecipeDetail({ recipe, pantryIngredients, products, catalog }: R
 						{recipe.ingredients.length > 0 && (
 							<>
 								<ul className="divide-y divide-ruling">
-									{pantryIngredients.map(({ ref, name, amount, unit, isInStock }) => (
+									{pantryIngredients.map(({ ref, name, amount, unit, isInStock, isListed }) => (
 										<li key={ref} className="flex items-center gap-3 py-2.5">
 											<span className="min-w-0 flex-1">{name}</span>
 											{isInStock !== null && (
-												<Stamp tone={isInStock ? 'ok' : 'expired'}>
-													{t(isInStock ? 'recipes.in_stock' : 'recipes.missing')}
-												</Stamp>
+												<Stamp tone={stampOf(isInStock, isListed).tone}>{t(stampOf(isInStock, isListed).label)}</Stamp>
 											)}
 											{amount !== null && (
 												<span className="shrink-0 text-muted-foreground tabular-nums">
@@ -101,7 +110,7 @@ export function RecipeDetail({ recipe, pantryIngredients, products, catalog }: R
 										</li>
 									))}
 								</ul>
-								<RecipeShoppingDialog recipeId={recipe.id} ingredients={pantryIngredients} />
+								<PlanRecipeButton recipeId={recipe.id} isPlanned={isPlanned} />
 								<LinkRecipeDialog recipeId={recipe.id} ingredients={pantryIngredients} products={products} />
 							</>
 						)}

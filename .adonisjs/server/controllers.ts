@@ -82,11 +82,11 @@ export const controllers = {
   },
   recipes: {
     AddRecipe: () => import('#app/recipes/controllers/add_recipe_controller'),
-    AddRecipeToShoppingList: () => import('#app/recipes/controllers/add_recipe_to_shopping_list_controller'),
     DeleteRecipe: () => import('#app/recipes/controllers/delete_recipe_controller'),
     EditRecipe: () => import('#app/recipes/controllers/edit_recipe_controller'),
     LinkRecipeIngredients: () => import('#app/recipes/controllers/link_recipe_ingredients_controller'),
     NewRecipe: () => import('#app/recipes/controllers/new_recipe_controller'),
+    PlanRecipe: () => import('#app/recipes/controllers/plan_recipe_controller'),
     Recipe: () => import('#app/recipes/controllers/recipe_controller'),
     RecipeLibrary: () => import('#app/recipes/controllers/recipe_library_controller'),
     TakeOutRecipe: () => import('#app/recipes/controllers/take_out_recipe_controller'),

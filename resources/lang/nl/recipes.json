@@ -58,5 +58,7 @@
 		"confirm": "Bijwerken"
 	},
 	"ready": "Alles in voorraad",
-	"missing_count": "{count, plural, =0 {Alles in voorraad} one {# product te kopen} other {# producten te kopen}}"
+	"missing_count": "{count, plural, =0 {Alles in voorraad} one {# product te kopen} other {# producten te kopen}}",
+	"planned": "Gepland recept",
+	"to_buy": "Te kopen"
 }

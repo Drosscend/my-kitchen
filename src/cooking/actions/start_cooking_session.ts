@@ -35,11 +35,13 @@ export class StartCookingSession {
 
 		const started = await this.transactions.run(
 			async (): Promise<Result<{ code: string; recipeTitle: string }, StartCookingSessionError>> => {
-				const recipe = await this.recipes.execute(actor, householdId, recipeId);
+				const found = await this.recipes.execute(actor, householdId, recipeId);
 
-				if (!recipe) {
+				if (!found) {
 					return err({ type: 'recipe_not_found' });
 				}
+
+				const { isPlanned: _plan, ...recipe } = found;
 
 				const now = new Date();
 				await this.sessions.deleteExpired(now);

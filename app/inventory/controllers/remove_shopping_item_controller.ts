@@ -25,8 +25,9 @@ export default class RemoveShoppingItemController {
 			session.flash('unlisted', {
 				ingredientId: removed.ingredientId,
 				name: removed.name,
-				wanted: removed.wanted,
+				wanted: removed.askedAmount,
 				taken: removed.taken,
+				isAsked: removed.isAsked,
 				category: removed.category,
 				state: removed.state,
 				createdAt: removed.createdAt.toISOString(),

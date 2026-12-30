@@ -52,7 +52,7 @@ export class UpdateIngredient {
 				return err({ type: 'ingredient_not_found' });
 			}
 
-			const change = await this.stock.save(ingredient, ingredient.with(changes, new Date()));
+			const change = await this.stock.save(actor, ingredient, ingredient.with(changes, new Date()));
 
 			return ok(change);
 		});

@@ -7,18 +7,19 @@ import { PurchasesStored } from '~/components/purchases_stored';
 import { ShoppingList } from '~/components/shopping_list';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { type Catalog, type CommonProduct } from '~/lib/catalog';
-import { type PantryProduct, type ShoppingItem } from '~/lib/shopping_types';
+import { type PantryProduct, type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
 	items: ShoppingItem[];
+	plannedRecipes: PlannedRecipe[];
 	pantry: PantryProduct[];
 	commonProducts: CommonProduct[];
 	catalog: Catalog;
 }>;
 
-export default function Shopping({ items, pantry, commonProducts, catalog }: PageProps) {
+export default function Shopping({ items, plannedRecipes, pantry, commonProducts, catalog }: PageProps) {
 	const t = useTranslate();
 	const { flash } = usePage();
 	const toBuy = items.filter((item) => !item.taken).length;
@@ -55,9 +56,9 @@ export default function Shopping({ items, pantry, commonProducts, catalog }: Pag
 				<div
 					data-basket={items.length > toBuy ? '' : undefined}
 					data-listed={items.length > 0 ? '' : undefined}
-					className="grid items-start gap-x-6 gap-y-8 pt-1 data-listed:pb-24 lg:data-basket:grid-cols-[minmax(0,1fr)_22rem] lg:data-listed:pb-0"
+					className="grid grid-cols-1 items-start gap-x-6 gap-y-8 pt-1 data-listed:pb-24 lg:data-basket:grid-cols-[minmax(0,1fr)_22rem] lg:data-listed:pb-0"
 				>
-					<ShoppingList items={items} catalog={catalog} />
+					<ShoppingList items={items} plannedRecipes={plannedRecipes} catalog={catalog} />
 					<Basket items={items} catalog={catalog} />
 				</div>
 			</Page>

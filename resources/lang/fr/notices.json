@@ -26,6 +26,5 @@
 	"password_changed": "Mot de passe modifié",
 	"password_set": "Mot de passe défini",
 	"email_change_sent": "Un lien de confirmation a été envoyé à {email}, l’adresse changera une fois confirmée",
-	"recipe_listed": "{count, plural, =0 {Tout est déjà dans la liste de courses} one {# article ajouté aux courses} other {# articles ajoutés aux courses}}",
 	"recipe_taken_out": "Garde-manger à jour"
 }

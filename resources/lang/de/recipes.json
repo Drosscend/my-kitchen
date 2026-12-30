@@ -58,5 +58,7 @@
 		"confirm": "Aktualisieren"
 	},
 	"ready": "Alles auf Vorrat",
-	"missing_count": "{count, plural, =0 {Alles auf Vorrat} one {# Produkt zu kaufen} other {# Produkte zu kaufen}}"
+	"missing_count": "{count, plural, =0 {Alles auf Vorrat} one {# Produkt zu kaufen} other {# Produkte zu kaufen}}",
+	"planned": "Geplantes Rezept",
+	"to_buy": "Zu kaufen"
 }

@@ -17,5 +17,6 @@
 	"remove_shopping_items": "Retirer des courses",
 	"store_purchases": "Ranger les achats",
 	"list_households": "Lister les foyers",
-	"link_recipe_ingredients": "Relier une recette au garde-manger"
+	"link_recipe_ingredients": "Relier une recette au garde-manger",
+	"plan_recipe": "Prévoir une recette"
 }

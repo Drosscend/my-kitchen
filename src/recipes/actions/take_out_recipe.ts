@@ -10,6 +10,7 @@ import { CONTAINER_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/cata
 import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
 import { quantityInUnit } from '#inventory/domain/ingredient';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
+import { UpdateShoppingNeeds } from '#recipes/actions/update_shopping_needs';
 import { RecipeRepository } from '#recipes/repositories/recipe_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -31,7 +32,7 @@ export type TakeOutRecipeResult = Result<
 >;
 
 /**
- * The recipe is cooked: what it used leaves the pantry, and the portions kept for later may join it. What is taken out
+ * The recipe is cooked: what it used leaves the pantry, the portions kept for later may join it, and it is no longer planned. What is taken out
  * confirms the product of each ingredient for the next time.
  */
 @inject()
@@ -72,6 +73,7 @@ export class TakeOutRecipe {
 		private readonly recipes: RecipeRepository,
 		private readonly consumeIngredients: ConsumeIngredients,
 		private readonly addIngredient: AddIngredient,
+		private readonly updateShoppingNeeds: UpdateShoppingNeeds,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -130,6 +132,7 @@ export class TakeOutRecipe {
 			}
 
 			await this.recipes.saveLinks(linked.value);
+			await this.recipes.savePlan(householdId, recipeId, null);
 
 			const consumed =
 				items.length > 0
@@ -156,6 +159,8 @@ export class TakeOutRecipe {
 					throw new Error(`Cannot store the validated boxes: ${stored.error.type}`);
 				}
 			}
+
+			await this.updateShoppingNeeds.execute(actor, { householdId: householdId.toString() });
 
 			return ok({ taken: consumed.value, storedBoxes: boxes.reduce((total, { count }) => total + count, 0) });
 		});

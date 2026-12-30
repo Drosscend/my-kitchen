@@ -91,3 +91,18 @@ export function parseTakenAmount(record: TakenRecord) {
 		size: record.taken_size,
 	});
 }
+
+interface NeededRecord {
+	needed_quantity: number | null;
+	needed_unit: string | null;
+	needed_container: string | null;
+}
+
+export function parseNeededAmount(record: NeededRecord) {
+	return parseAmount({
+		quantity: record.needed_quantity,
+		unit: record.needed_unit,
+		container: record.needed_container,
+		size: null,
+	});
+}

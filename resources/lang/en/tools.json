@@ -17,5 +17,6 @@
 	"remove_shopping_items": "Remove from the shopping list",
 	"store_purchases": "Put the shopping away",
 	"list_households": "List the households",
-	"link_recipe_ingredients": "Link a recipe to the pantry"
+	"link_recipe_ingredients": "Link a recipe to the pantry",
+	"plan_recipe": "Plan a recipe"
 }

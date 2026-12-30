@@ -4,6 +4,7 @@ import { err, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdLock } from '#households/services/household_lock';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
+import { UpdateShoppingNeeds } from '#recipes/actions/update_shopping_needs';
 import { RecipeRepository } from '#recipes/repositories/recipe_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -35,6 +36,7 @@ export class LinkRecipeIngredients {
 		private readonly household: HouseholdLock,
 		private readonly pantryProducts: PantryProductsQuery,
 		private readonly recipes: RecipeRepository,
+		private readonly updateShoppingNeeds: UpdateShoppingNeeds,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -70,6 +72,7 @@ export class LinkRecipeIngredients {
 
 			if (linked.ok) {
 				await this.recipes.saveLinks(linked.value);
+				await this.updateShoppingNeeds.execute(actor, { householdId: householdId.toString() });
 			}
 
 			return linked;

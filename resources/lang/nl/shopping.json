@@ -23,7 +23,6 @@
 	"already_listed": "{name}: staat al op de lijst",
 	"removed_from_list": "{name}: van de lijst gehaald",
 	"to_buy_count": "{count} te kopen",
-	"add_count": "{count, plural, one {# artikel toevoegen} other {# artikelen toevoegen}}",
 	"wanted": "Hoeveel kopen?",
 	"taken": "Hoeveel heb je gepakt?",
 	"i_wanted": "Je wilde {amount}",
@@ -42,5 +41,8 @@
 	"instead_of": "in plaats van {amount}",
 	"take": "{name}: gepakt",
 	"put_back": "{name}: terug op de lijst",
-	"already_in_list": "Staat al op je lijst"
+	"planned_recipes": "Geplande recepten",
+	"unplan": "{name} verwijderen",
+	"planned_to_buy": "{count, plural, =0 {Niets te kopen} one {# product te kopen} other {# producten te kopen}}",
+	"for_recipes": "Voor {recipes}"
 }

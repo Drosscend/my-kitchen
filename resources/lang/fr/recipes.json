@@ -58,5 +58,7 @@
 		"confirm": "Mettre à jour"
 	},
 	"ready": "Tout en stock",
-	"missing_count": "{count, plural, =0 {Tout en stock} one {# produit à acheter} other {# produits à acheter}}"
+	"missing_count": "{count, plural, =0 {Tout en stock} one {# produit à acheter} other {# produits à acheter}}",
+	"planned": "Recette prévue",
+	"to_buy": "À acheter"
 }

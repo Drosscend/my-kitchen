@@ -60,7 +60,11 @@ Part of the inventory capability.
 
 **Shopping item** ("Article"): something to buy. An item linked to an ingredient takes its name, its category and its state from it; an ingredient has one item at most.
 
-**Wanted quantity** ("à acheter"): how much to buy, once somebody says it. The list never guesses one.
+**Wanted quantity** ("à acheter"): how much to buy, once somebody says it, and at least what the planned recipes need, unless a member says less knowing it. The list never guesses one.
+
+**Need** ("Pour …"): what the planned recipes lack together, the stock deducted. It follows the stock. An item only they need leaves the list with them, unless it is in the basket.
+
+**Declined item**: one a member took off the list although a planned recipe needs it. It stays off until the recipes need more, or somebody asks for it.
 
 **Taken quantity** ("pris"): what went in the basket, which may differ from what was wanted.
 
@@ -79,6 +83,8 @@ Part of the inventory capability.
 **Ref**: the short key of a recipe ingredient or step, kept when the ingredient is renamed. A step mentions an ingredient as `{ref}` and its timer as `{timer}`.
 
 **Linked ingredient** ("Relié au garde-manger"): the product of the pantry an ingredient of a recipe stands for, confirmed by a member. The application suggests one by a close name. The link holds while the ingredient keeps its ref and its name, and goes with the product.
+
+**Planned recipe** ("Recette prévue"): a recipe the household means to cook, with no day. It ends when the recipe is taken out of the pantry, or when a member takes it off the shopping list.
 
 **Taking out** ("Mettre à jour le garde-manger"): what a cooked recipe used leaves the pantry, once a member has checked the quantities, from its page or at the end of a cooking session, once per session. Spoons and pinches never count. The portions kept for later may join the pantry as boxes, some in the fridge and others in the freezer.
 

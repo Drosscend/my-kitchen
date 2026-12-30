@@ -52,6 +52,8 @@ async function storedItems(user: User) {
 			'ingredient_id',
 			'name',
 			'quantity',
+			'needed_quantity',
+			'needed_unit',
 			'unit',
 			'container',
 			'size',
@@ -371,7 +373,7 @@ test.group('Shopping list', (group) => {
 		assert.deepEqual(stock, [{ name: 'Poireaux', unit: 'piece', quantity: 3, expiresOn: null }]);
 	});
 
-	test('adds what a recipe misses', async ({ client, assert }) => {
+	test('lists what a planned recipe misses', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		const recipe = await addRecipe(user, BREAD);
 		await listItems(user, [{ name: 'Eau' }]);
@@ -381,9 +383,10 @@ test.group('Shopping list', (group) => {
 		const page = await client.get(`${path}/recipes/${recipe.id}`).loginAs(user).withInertia();
 
 		const added = await client
-			.post(`${path}/recipes/${recipe.id}/shopping`)
+			.put(`${path}/recipes/${recipe.id}/plan`)
+			.header('referer', `${path}/recipes/${recipe.id}`)
 			.loginAs(user)
-			.json({ refs: ['flour'] });
+			.json({ isPlanned: true });
 
 		page.assertInertiaPropsContains({
 			pantryIngredients: [
@@ -392,9 +395,8 @@ test.group('Shopping list', (group) => {
 			],
 		});
 		assertRedirectedTo(added, `${path}/recipes/${recipe.id}`);
-		added.assertFlashMessage('success', '1 article ajouté aux courses');
 		const items = await storedItems(user);
-		assert.containsSubset(items, [{ name: 'Farine', quantity: 500, unit: 'g' }]);
+		assert.containsSubset(items, [{ name: 'Farine', needed_quantity: 500, needed_unit: 'g' }]);
 	});
 
 	test('adds up a product a recipe names twice, and shortens a name too long for the list', async ({
@@ -414,18 +416,13 @@ test.group('Shopping list', (group) => {
 
 		const path = await householdPath(user);
 
-		const added = await client
-			.post(`${path}/recipes/${recipe.id}/shopping`)
-			.loginAs(user)
-			.json({ refs: ['flour', 'dusting', 'water'] });
-
-		added.assertFlashMessage('success', '2 articles ajoutés aux courses');
+		await client.put(`${path}/recipes/${recipe.id}/plan`).loginAs(user).json({ isPlanned: true });
 		const items = await storedItems(user);
 		assert.sameDeepMembers(
-			items.map(({ name, quantity, unit }) => ({ name, quantity, unit })),
+			items.map(({ name, needed_quantity, needed_unit }) => ({ name, needed_quantity, needed_unit })),
 			[
-				{ name: 'Farine', quantity: 550, unit: 'g' },
-				{ name: `E${'e'.repeat(99)}`, quantity: 1000, unit: 'mL' },
+				{ name: 'Farine', needed_quantity: 550, needed_unit: 'g' },
+				{ name: `E${'e'.repeat(99)}`, needed_quantity: 1000, needed_unit: 'mL' },
 			],
 		);
 	});
@@ -453,10 +450,7 @@ test.group('Shopping list', (group) => {
 				discarded: [leeks.id],
 			});
 
-		const copied = await client
-			.post(`${bobPath}/recipes/${recipe.id}/shopping`)
-			.loginAs(bob)
-			.json({ refs: ['flour'] });
+		const copied = await client.put(`${bobPath}/recipes/${recipe.id}/plan`).loginAs(bob).json({ isPlanned: true });
 
 		updated.assertFlashMessage('error', 'Article introuvable dans la liste de courses');
 		stored.assertFlashMessage('error', 'Article introuvable dans la liste de courses');

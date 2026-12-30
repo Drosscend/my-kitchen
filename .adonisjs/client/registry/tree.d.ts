@@ -36,8 +36,8 @@ export interface ApiDefinition {
     edit: typeof routes['recipes.edit']
     update: typeof routes['recipes.update']
     destroy: typeof routes['recipes.destroy']
-    shopping: {
-      store: typeof routes['recipes.shopping.store']
+    plan: {
+      update: typeof routes['recipes.plan.update']
     }
     links: {
       update: typeof routes['recipes.links.update']

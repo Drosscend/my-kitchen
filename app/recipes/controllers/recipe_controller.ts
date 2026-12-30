@@ -29,6 +29,7 @@ export default class RecipeController {
 
 		return inertia.render('recipes/show', {
 			recipe: RecipeTransformer.transform(recipe),
+			isPlanned: recipe.isPlanned,
 			pantryIngredients: RecipePantryTransformer.transform(ingredients),
 			products: PantryProductTransformer.transform(products),
 			catalog: CatalogTransformer.transform(catalogOptions()),

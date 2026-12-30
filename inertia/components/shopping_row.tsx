@@ -5,11 +5,12 @@ import { StockLevel } from '~/components/stock_level';
 import { Checkbox } from '~/components/ui/checkbox';
 import { type Catalog } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type ShoppingItem } from '~/lib/shopping_types';
+import { type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 
 interface ShoppingRowProps {
 	item: ShoppingItem;
+	recipes: PlannedRecipe[];
 	catalog: Catalog;
 	isJustAdded: boolean;
 }
@@ -18,7 +19,7 @@ function scrollToRow(row: HTMLLIElement | null) {
 	row?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
-export function ShoppingRow({ item, catalog, isJustAdded }: ShoppingRowProps) {
+export function ShoppingRow({ item, recipes, catalog, isJustAdded }: ShoppingRowProps) {
 	const t = useTranslate();
 	const format = useQuantityFormat();
 	const [dialog, setDialog] = useState<'pick' | 'edit' | null>(null);
@@ -57,6 +58,11 @@ export function ShoppingRow({ item, catalog, isJustAdded }: ShoppingRowProps) {
 								</>
 							)}
 						</span>
+						{recipes.length > 0 && (
+							<span className="block truncate text-[15px] text-muted-foreground">
+								{t('shopping.for_recipes', { recipes: recipes.map(({ title }) => title).join(' · ') })}
+							</span>
+						)}
 					</button>
 				</div>
 			</div>

@@ -1,12 +1,11 @@
 import { inject } from '@adonisjs/core';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
-import { productMatcher, type ProductMatcher } from '#inventory/domain/product_match';
+import { productMatcher } from '#inventory/domain/product_match';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
-import { matchPantry } from '#recipes/domain/recipe_pantry';
+import { matchPantry, missingProducts } from '#recipes/domain/recipe_pantry';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
-import type { RecipeIngredientProperties } from '#recipes/domain/recipe';
 
 /**
  * `timerSeconds` adds up the step timers: cooking and resting, not the preparation.
@@ -21,16 +20,11 @@ export interface RecipeSummary {
 	 * How many products to buy before cooking it.
 	 */
 	missingCount: number;
+	isPlanned: boolean;
 	stepCount: number;
 	timerSeconds: number;
 	createdAt: Date;
 	updatedAt: Date;
-}
-
-function missingProducts(ingredients: RecipeIngredientProperties[], matcher: ProductMatcher) {
-	const missing = matchPantry(ingredients, matcher).filter(({ isMissing }) => isMissing);
-
-	return new Set(missing.map(({ product, ingredient }) => product?.id ?? ingredient.name)).size;
 }
 
 @inject()
@@ -57,6 +51,7 @@ export class RecipeLibraryQuery {
 				'recipes.base_servings',
 				'recipes.created_at',
 				'recipes.updated_at',
+				eb('recipes.planned_at', 'is not', null).$castTo<boolean>().as('is_planned'),
 				jsonArrayFrom(
 					eb
 						.selectFrom('recipe_ingredients')
@@ -87,7 +82,8 @@ export class RecipeLibraryQuery {
 			description: record.description,
 			baseServings: record.base_servings,
 			ingredientNames: record.ingredients.map(({ name }) => name),
-			missingCount: missingProducts(record.ingredients, matcher),
+			missingCount: missingProducts(matchPantry(record.ingredients, matcher)).length,
+			isPlanned: record.is_planned,
 			stepCount: Number(record.step_count),
 			timerSeconds: Number(record.timer_seconds),
 			createdAt: record.created_at,

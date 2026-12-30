@@ -3,6 +3,8 @@ import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { HouseholdLock } from '#households/services/household_lock';
+import { UpdateShoppingNeeds } from '#recipes/actions/update_shopping_needs';
 import { RecipeRepository } from '#recipes/repositories/recipe_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
@@ -20,8 +22,10 @@ export class DeleteRecipe {
 	});
 
 	constructor(
+		private readonly household: HouseholdLock,
 		private readonly roles: HouseholdRoleQuery,
 		private readonly recipes: RecipeRepository,
+		private readonly updateShoppingNeeds: UpdateShoppingNeeds,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -29,6 +33,7 @@ export class DeleteRecipe {
 		const { householdId, id } = await DeleteRecipe.validator.validate(input);
 
 		return this.transactions.run(async (): Promise<DeleteRecipeResult> => {
+			await this.household.acquire(householdId);
 			const role = await this.roles.execute(actor, householdId);
 
 			if (!role) {
@@ -37,7 +42,13 @@ export class DeleteRecipe {
 
 			const isDeleted = await this.recipes.delete(householdId, id);
 
-			return isDeleted ? ok(undefined) : err({ type: 'recipe_not_found' });
+			if (!isDeleted) {
+				return err({ type: 'recipe_not_found' });
+			}
+
+			await this.updateShoppingNeeds.execute(actor, { householdId: householdId.toString() });
+
+			return ok(undefined);
 		});
 	}
 }
