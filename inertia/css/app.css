@@ -13,6 +13,7 @@
 	--font-hand: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
 	/* The curve of `SETTLE` in inertia/lib/motion.ts. */
 	--ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
+	--animate-slam: slam 200ms ease-in;
 	--animate-just-added: just-added 1.6s ease-out;
 	--animate-fridge-nudge: fridge-nudge 2.6s 0.7s ease-in-out both;
 	--color-background: var(--background);
@@ -244,6 +245,13 @@ input[type='number'] {
 	syntax: '<percentage>';
 	inherits: true;
 	initial-value: 50%;
+}
+
+@keyframes slam {
+	from {
+		transform: rotate(-10deg) scale(2.2);
+		opacity: 0;
+	}
 }
 
 @keyframes just-added {

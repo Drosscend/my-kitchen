@@ -21,8 +21,8 @@ export default class AdjustIngredientQuantityController {
 		}
 
 		if (result.value.listed) {
-			const { id, name } = result.value.listed;
-			session.flash('listed', { id, name, isAdded: true });
+			const { id, name, ingredientId } = result.value.listed;
+			session.flash('listed', { id, name, ingredientId, isAdded: true });
 		}
 
 		return response.redirect().toRoute('inventory.index', { household: params.household });

@@ -20,7 +20,8 @@ export default class RestoreShoppingItemController {
 		}
 
 		const { item: restored, isRestored } = result.value;
-		session.flash('listed', { id: restored.id, name: restored.name, isAdded: isRestored });
+		const { id, name, ingredientId } = restored;
+		session.flash('listed', { id, name, ingredientId, isAdded: isRestored });
 
 		return response.redirect().toRoute('shopping.index', { household: params.household });
 	}

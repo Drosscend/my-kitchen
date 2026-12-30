@@ -107,8 +107,18 @@ test.group('Shopping list', (group) => {
 		const page = await client.get(`${path}/shopping`).loginAs(user).withInertia();
 
 		assertRedirectedTo(added, `${path}/shopping`);
-		added.assertFlashMessage('listed', { id: items[0].id, name: 'Lait', isAdded: true });
-		again.assertFlashMessage('listed', { id: items[0].id, name: 'Lait', isAdded: false });
+		added.assertFlashMessage('listed', {
+			id: items[0].id,
+			name: 'Lait',
+			ingredientId: milk.id,
+			isAdded: true,
+		});
+		again.assertFlashMessage('listed', {
+			id: items[0].id,
+			name: 'Lait',
+			ingredientId: milk.id,
+			isAdded: false,
+		});
 		assert.lengthOf(items, 1);
 		assert.include(items[0], { ingredient_id: milk.id, quantity: null, category: 'dairy' });
 		page.assertInertiaComponent('shopping/index');
@@ -149,7 +159,12 @@ test.group('Shopping list', (group) => {
 		const empty = await adjust(-0.5);
 
 		stillEnough.assertFlashMissing('listed');
-		low.assertFlashMessage('listed', { id: items[0].id, name: 'Lait', isAdded: true });
+		low.assertFlashMessage('listed', {
+			id: items[0].id,
+			name: 'Lait',
+			ingredientId: milk.id,
+			isAdded: true,
+		});
 		empty.assertFlashMissing('listed');
 		const listedOnce = await storedItems(user);
 		assert.lengthOf(listedOnce, 1);

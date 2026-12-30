@@ -5,9 +5,12 @@ import { readableUnit, roundQuantity } from '#core/quantity';
 import { CatalogSelect } from '~/components/catalog_select';
 import { CategoryMark } from '~/components/category_mark';
 import { ExpiryStamp } from '~/components/expiry_stamp';
+import { useDeparture } from '~/components/flights';
 import { IngredientDialog } from '~/components/ingredient_dialog';
 import { categoryIcon, stateIcon } from '~/components/option_icons';
 import { PriceDialog } from '~/components/price_dialog';
+import { ShoppingSlip } from '~/components/shopping_slip';
+import { SlammedStamp } from '~/components/slammed_stamp';
 import { StateMark } from '~/components/state_mark';
 import { Button } from '~/components/ui/button';
 import { FieldError } from '~/components/ui/field';
@@ -58,7 +61,8 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 	const { errors, update, updateField, adjust } = useIngredientActions(ingredient);
 	const catalogOptions = useCatalogOptions(catalog);
 	const t = useTranslate();
-	const { locale } = usePage().props;
+	const { props, flash } = usePage();
+	const { locale } = props;
 	const format = useQuantityFormat();
 	const readable = readableUnit(ingredient.quantity, ingredient.unit, locale);
 	const shownQuantity = roundQuantity(ingredient.quantity / readable.scale);
@@ -70,6 +74,13 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 	const [draftName, setDraftName] = useState(ingredient.name);
 	const [draftQuantity, setDraftQuantity] = useState(String(shownQuantity));
 	const isFrozen = ingredient.state === 'frozen';
+	const isOut = ingredient.quantity === 0;
+	const isJustListed = flash.listed?.isAdded === true && flash.listed.ingredientId === ingredient.id;
+
+	const row = useDeparture(isJustListed, {
+		to: 'shopping',
+		content: <ShoppingSlip name={ingredient.name} />,
+	});
 
 	function startEditing(field: EditableField) {
 		setDraftName(ingredient.name);
@@ -157,7 +168,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 
 	const expiry = (
 		<>
-			{settings.tracksExpiry && <ExpiryStamp {...ingredient} />}
+			{settings.tracksExpiry && !isOut && <ExpiryStamp {...ingredient} />}
 			{ingredient.batches.length > 1 && (
 				<span className="text-xs text-muted-foreground">
 					{t('inventory.lot.count', { count: ingredient.batches.length })}
@@ -166,14 +177,24 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 		</>
 	);
 
-	const lowStockBadge = ingredient.isLowStock && (
-		<span className="shrink-0 px-0.75 text-[13px] font-bold text-destructive [--highlight-color:var(--color-tomato)] highlight">
-			{t('inventory.low_stock')}
-		</span>
+	const stockAlert = (
+		<>
+			<SlammedStamp isShown={isOut} tone="expired">
+				{t('inventory.out_of_stock')}
+			</SlammedStamp>
+			{ingredient.isLowStock && !isOut && (
+				<span className="shrink-0 px-0.75 text-[13px] font-bold text-destructive [--highlight-color:var(--color-tomato)] highlight">
+					{t('inventory.low_stock')}
+				</span>
+			)}
+		</>
 	);
 
 	return (
-		<li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-3.5 py-2.75 transition-colors hover:bg-muted/60 lg:grid-cols-(--row-columns) lg:px-5 lg:py-1.75 xl:gap-x-4">
+		<li
+			ref={row}
+			className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-3.5 py-2.75 transition-colors hover:bg-muted/60 lg:grid-cols-(--row-columns) lg:px-5 lg:py-1.75 xl:gap-x-4"
+		>
 			<div className="min-w-0">
 				<button
 					type="button"
@@ -185,7 +206,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 						<span className="max-w-full truncate text-base font-semibold">{ingredient.name}</span>
 						<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
 							{expiry}
-							{lowStockBadge}
+							{stockAlert}
 							{isFrozen && (
 								<>
 									<StateMark state="frozen" className="size-3.5" />
@@ -222,7 +243,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 							{ingredient.name}
 						</button>
 					)}
-					{lowStockBadge}
+					{stockAlert}
 				</div>
 			</div>
 

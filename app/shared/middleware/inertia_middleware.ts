@@ -53,7 +53,9 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 			event: session?.flashMessages.get('event') as
 				| { name: string; data?: Record<string, string | number | boolean> }
 				| undefined,
-			listed: session?.flashMessages.get('listed') as { id: string; name: string; isAdded: boolean } | undefined,
+			listed: session?.flashMessages.get('listed') as
+				| { id: string; name: string; ingredientId: string | null; isAdded: boolean }
+				| undefined,
 			unlisted: session?.flashMessages.get('unlisted') as
 				| (Omit<RemovedShoppingItem, 'createdAt'> & { createdAt: string })
 				| undefined,
