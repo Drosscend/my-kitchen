@@ -56,11 +56,32 @@ function isInSection(url: string, href: string) {
 	return `${url.split('?')[0]}/`.startsWith(`${href}/`);
 }
 
+/**
+ * The label of the open section, which slides from one tab to the other.
+ */
+function SectionTag({ index }: { index: number }) {
+	if (index === -1) {
+		return null;
+	}
+
+	return (
+		<span
+			aria-hidden
+			data-swatch={SECTIONS[index].swatch}
+			style={{ translate: `${index * 100}%` }}
+			className="absolute top-0 left-0 -z-10 h-10.5 w-1/4 transition-[translate] duration-300 ease-settle motion-reduce:transition-none max-md:-top-2 max-md:h-18 max-md:px-2 max-md:pb-1.5"
+		>
+			<span className="block h-full rounded-t-lg bg-(--swatch) shadow-[inset_0_-1px_0_rgb(41_35_30/0.15)] transition-colors duration-300 ease-settle max-md:rounded-t-xl max-md:rounded-b-md max-md:shadow-[0_-2px_6px_-3px_rgb(41_35_30/0.3)]" />
+		</span>
+	);
+}
+
 export default function Layout({ children }: { children: ReactElement }) {
 	const t = useTranslate();
 	const { url, flash, props } = usePage<{ seo?: SeoMeta }>();
 	const router = useRouter();
 	const { household } = props;
+	const currentSection = SECTIONS.findIndex(({ section }) => isInSection(url, sectionUrl(section, household)));
 	const isOnShoppingList = isInSection(url, sectionUrl('shopping', household));
 
 	useEffect(() => {
@@ -145,7 +166,11 @@ export default function Layout({ children }: { children: ReactElement }) {
 					</div>
 
 					{props.user ? (
-						<nav aria-label={t('layout.navigation')} className="hidden gap-1 self-end md:flex">
+						<nav
+							aria-label={t('layout.navigation')}
+							className="relative isolate hidden auto-cols-fr grid-flow-col self-end md:grid"
+						>
+							<SectionTag index={currentSection} />
 							{SECTIONS.map(({ section, swatch }) => {
 								const href = sectionUrl(section, household);
 
@@ -156,7 +181,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 										aria-current={isInSection(url, href) ? 'page' : undefined}
 										data-landing={section}
 										data-swatch={swatch}
-										className="relative -mb-px flex h-10.5 items-center rounded-t-lg px-4.5 text-sm font-semibold text-muted-foreground transition-colors before:absolute before:inset-x-2 before:top-0 before:h-1 before:rounded-b-sm before:bg-(--swatch) hover:text-foreground aria-[current=page]:bg-(--swatch) aria-[current=page]:text-foreground aria-[current=page]:shadow-[inset_0_-1px_0_rgb(41_35_30/0.15)] aria-[current=page]:before:hidden"
+										className="relative -mb-px flex h-10.5 items-center justify-center rounded-t-lg px-4.5 text-sm font-semibold text-muted-foreground transition-colors before:absolute before:inset-x-2 before:top-0 before:h-1 before:rounded-b-sm before:bg-(--swatch) hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:before:hidden"
 									>
 										{t(`layout.sections.${section}`)}
 									</Link>
@@ -255,6 +280,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 					aria-label={t('layout.navigation')}
 					className="fixed inset-x-0 bottom-0 isolate z-40 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
 				>
+					<SectionTag index={currentSection} />
 					{SECTIONS.map(({ section, icon: Icon, swatch }) => {
 						const href = sectionUrl(section, household);
 						const isCurrent = isInSection(url, href);
@@ -266,7 +292,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 								aria-current={isCurrent ? 'page' : undefined}
 								data-landing={section}
 								data-swatch={swatch}
-								className="relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground font-stretch-95% before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch) after:absolute after:inset-x-2 after:-top-2 after:bottom-1.5 after:-z-10 after:hidden after:rounded-t-xl after:rounded-b-md after:bg-(--swatch) after:shadow-[0_-2px_6px_-3px_rgb(41_35_30/0.3)] aria-[current=page]:text-foreground aria-[current=page]:before:hidden aria-[current=page]:after:block"
+								className="relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground font-stretch-95% before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch) aria-[current=page]:text-foreground aria-[current=page]:before:hidden"
 							>
 								<Icon className="size-5" strokeWidth={isCurrent ? 2.25 : 1.75} />
 								{t(`layout.sections.${section}`)}
