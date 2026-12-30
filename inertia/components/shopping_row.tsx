@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { CategoryMark } from '~/components/category_mark';
+import { useDeparture } from '~/components/flights';
 import { ItemDialog } from '~/components/item_dialog';
 import { PickDialog } from '~/components/pick_dialog';
 import { StockLevel } from '~/components/stock_level';
@@ -24,6 +26,12 @@ function scrollToRow(row: HTMLLIElement | null) {
 export function ShoppingRow({ item, recipes, prices, catalog, isJustAdded }: ShoppingRowProps) {
 	const t = useTranslate();
 	const format = useQuantityFormat();
+
+	const drawing = useDeparture(item.taken !== null, {
+		to: 'basket',
+		content: <CategoryMark category={item.category} className="size-13" />,
+	});
+
 	const [dialog, setDialog] = useState<'pick' | 'edit' | null>(null);
 
 	return (
@@ -35,7 +43,7 @@ export function ShoppingRow({ item, recipes, prices, catalog, isJustAdded }: Sho
 		>
 			<div className="min-h-0 overflow-hidden">
 				<div className="flex items-center gap-1 border-t border-dashed">
-					<label className="-ml-2 grid size-11 shrink-0 cursor-pointer place-items-center">
+					<label ref={drawing} className="-ml-2 grid size-11 shrink-0 cursor-pointer place-items-center">
 						<Checkbox
 							checked={item.taken !== null}
 							onCheckedChange={() => setDialog('pick')}
