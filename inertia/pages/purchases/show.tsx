@@ -1,11 +1,12 @@
 import { Link, useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
-import { ArrowLeftIcon, ChevronDownIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
+import { ArrowLeftIcon, ChevronRightIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { type Data } from '@generated/data';
 import { CategoryMark } from '~/components/category_mark';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { Page } from '~/components/page';
+import { PriceDialog } from '~/components/price_dialog';
 import { PriceRises } from '~/components/price_rises';
 import { ShopMark } from '~/components/shop_mark';
 import { Stamp } from '~/components/stamp';
@@ -14,7 +15,7 @@ import { TripPaymentDialog } from '~/components/trip_payment_dialog';
 import { Button } from '~/components/ui/button';
 import { type Catalog } from '~/lib/catalog';
 import { useDateFormat } from '~/lib/dates';
-import { groupLines } from '~/lib/line_groups';
+import { groupLines, type LineGroup } from '~/lib/line_groups';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
 import { shopLabel } from '~/lib/shop';
@@ -28,46 +29,71 @@ type ShoppingTrip = Data.Inventory.ShoppingTrip;
 
 type PageProps = InertiaProps<{ trip: ShoppingTrip; shops: Shop[]; catalog: Catalog }>;
 
+type TripItem = ShoppingTrip['items'][number];
+
 interface TripItemsProps {
 	title: string;
 	amount: string | null;
-	items: ShoppingTrip['items'];
+	items: TripItem[];
 	/**
 	 * Null once the household follows no price.
 	 */
 	money: ((cents: number) => string) | null;
-	onStore: (item: ShoppingTrip['items'][number]) => void;
+	onStore: (item: TripItem) => void;
 }
 
-type TripItemRowProps = Pick<TripItemsProps, 'money' | 'onStore'> & {
-	item: ShoppingTrip['items'][number];
-	isGrouped?: boolean;
-};
+type TripProductProps = Pick<TripItemsProps, 'money' | 'onStore'> & { group: LineGroup<TripItem> };
 
-function TripItemRow({ item, isGrouped = false, money, onStore }: TripItemRowProps) {
+function TripProduct({ group: { lines, amount, price }, money, onStore }: TripProductProps) {
 	const t = useTranslate();
 	const quantities = useQuantityFormat();
+	const [first] = lines;
+	const { name, category, storage } = first;
+	const ingredientId = lines.find((line) => line.ingredientId !== null)?.ingredientId ?? undefined;
 
-	return (
-		<li className="flex min-h-12.5 items-center gap-3 py-1.5 text-base">
-			{!isGrouped && <CategoryMark category={item.category} className="size-7" />}
+	const summary = (
+		<>
+			<CategoryMark category={category} className="size-7" />
 			<span className="min-w-0 flex-1">
-				<span className="block font-semibold">{(isGrouped && item.text) || item.name}</span>
+				<span className="block font-semibold">{name}</span>
 				<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground tabular-nums">
-					{item.amount && quantities.toBuy(item.amount)}
-					{item.storage === 'in_stock' && !isGrouped && <Stamp tone="ok">{t('recipes.in_stock')}</Stamp>}
+					{amount && quantities.toBuy(amount)}
+					{storage === 'in_stock' && <Stamp tone="ok">{t('recipes.in_stock')}</Stamp>}
 				</span>
 			</span>
-			{money && item.price !== null && (
-				<span className="min-w-16 shrink-0 text-right font-bold tabular-nums">{money(item.price)}</span>
+			{money && price !== null && (
+				<span className="min-w-16 shrink-0 text-right font-bold tabular-nums">{money(price)}</span>
 			)}
-			{item.storage === 'left_out' && (
+		</>
+	);
+
+	return (
+		<li className="flex items-center gap-3 text-base">
+			{lines.some(({ hasPriceHistory }) => hasPriceHistory) ? (
+				<PriceDialog
+					product={{ name, ingredientId }}
+					trigger={
+						<button
+							type="button"
+							className="flex min-h-12.5 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-md py-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+						>
+							{summary}
+							{storage !== 'left_out' && (
+								<ChevronRightIcon aria-hidden className="-mr-2.5 h-4.5 w-11 shrink-0 text-muted-foreground" />
+							)}
+						</button>
+					}
+				/>
+			) : (
+				<div className="flex min-h-12.5 min-w-0 flex-1 items-center gap-3 py-1.5">{summary}</div>
+			)}
+			{storage === 'left_out' && (
 				<Button
 					variant="ghost"
 					size="icon"
-					aria-label={t('spending.store_item', { name: item.name })}
+					aria-label={t('spending.store_item', { name })}
 					className="-mr-2.5 size-11 shrink-0"
-					onClick={() => onStore(item)}
+					onClick={() => onStore(first)}
 				>
 					<PlusIcon />
 				</Button>
@@ -76,10 +102,14 @@ function TripItemRow({ item, isGrouped = false, money, onStore }: TripItemRowPro
 	);
 }
 
-function TripItems({ title, amount, items, money, onStore }: TripItemsProps) {
-	const t = useTranslate();
-	const quantities = useQuantityFormat();
+/**
+ * What is left out is stored line by line, so each keeps its own row.
+ */
+function kindOf({ id, storage }: TripItem) {
+	return storage === 'left_out' ? id : (storage ?? '');
+}
 
+function TripItems({ title, amount, items, money, onStore }: TripItemsProps) {
 	return (
 		<section className="rounded-xl border bg-card px-4 pt-4 pb-1 sm:px-6">
 			<div className="mb-1 flex items-baseline justify-between gap-3">
@@ -87,39 +117,9 @@ function TripItems({ title, amount, items, money, onStore }: TripItemsProps) {
 				{amount && <b className="text-lg tabular-nums">{amount}</b>}
 			</div>
 			<ul className="divide-y divide-dashed">
-				{groupLines(items, ({ storage }) => storage ?? '').map((group) => {
-					const [first] = group.lines;
-
-					return group.lines.length === 1 ? (
-						<TripItemRow key={first.id} item={first} money={money} onStore={onStore} />
-					) : (
-						<li key={first.id}>
-							<details className="group">
-								<summary className="flex min-h-12.5 cursor-pointer list-none items-center gap-3 rounded-md py-1.5 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
-									<CategoryMark category={first.category} className="size-7" />
-									<span className="min-w-0 flex-1">
-										<span className="block font-semibold">{first.name}</span>
-										<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground tabular-nums">
-											<span className="flex items-center gap-1">
-												{group.amount && quantities.toBuy(group.amount)}
-												<ChevronDownIcon className="size-4 group-open:rotate-180" />
-											</span>
-											{first.storage === 'in_stock' && <Stamp tone="ok">{t('recipes.in_stock')}</Stamp>}
-										</span>
-									</span>
-									{money && group.price !== null && (
-										<span className="min-w-16 shrink-0 text-right font-bold tabular-nums">{money(group.price)}</span>
-									)}
-								</summary>
-								<ul className="mb-2 ml-10 divide-y divide-dashed border-t border-dashed">
-									{group.lines.map((item) => (
-										<TripItemRow key={item.id} item={item} isGrouped money={money} onStore={onStore} />
-									))}
-								</ul>
-							</details>
-						</li>
-					);
-				})}
+				{groupLines(items, kindOf).map((group) => (
+					<TripProduct key={group.lines[0].id} group={group} money={money} onStore={onStore} />
+				))}
 			</ul>
 		</section>
 	);
@@ -133,7 +133,7 @@ export default function ShowPurchases({ trip, shops, catalog }: PageProps) {
 	const settings = useInventorySettings();
 	const { money } = useMoneyFormat(settings.currency);
 	const [isEditing, setEditing] = useState(false);
-	const [leftOut, setLeftOut] = useState<ShoppingTrip['items'][number] | null>(null);
+	const [leftOut, setLeftOut] = useState<TripItem | null>(null);
 	const shop = trip.shop ?? { name: t('spending.some_shop'), town: null };
 	const stored = trip.items.filter(({ isFood }) => isFood);
 	const others = trip.items.filter(({ isFood }) => !isFood);

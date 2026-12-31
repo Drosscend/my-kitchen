@@ -18,11 +18,8 @@ export interface ShoppingTripView {
 	storedCount: number;
 	items: {
 		id: string;
-		/**
-		 * As printed on the receipt.
-		 */
-		text: string | null;
 		name: string;
+		ingredientId: string | null;
 		category: IngredientCategory;
 		amount: Amount | null;
 		/**
@@ -38,6 +35,10 @@ export interface ShoppingTripView {
 		 * Null unless it costs clearly more than the time before in the same shop.
 		 */
 		rise: PriceRise | null;
+		/**
+		 * False also once the household follows no price.
+		 */
+		hasPriceHistory: boolean;
 	}[];
 }
 
@@ -85,7 +86,6 @@ export class ShoppingTripQuery {
 			.selectFrom('shopping_trip_items')
 			.select((eb) => [
 				'id',
-				'text',
 				'name',
 				'ingredient_id',
 				'category',
@@ -117,17 +117,22 @@ export class ShoppingTripQuery {
 			...paid,
 			shop: parseShop({ shop, town }),
 			storedCount: items.filter((item) => item.is_food).length,
-			items: items.map((item) => ({
-				id: item.id,
-				text: item.text,
-				name: item.name,
-				category: parseCategory(item.category),
-				amount: parseAmount(item),
-				isFood: item.is_food,
-				storage: storageOf(item),
-				price: item.price,
-				rise: book?.riseOf({ id: item.ingredient_id, name: item.name }, id) ?? null,
-			})),
+			items: items.map((item) => {
+				const product = { id: item.ingredient_id, name: item.name };
+
+				return {
+					id: item.id,
+					name: item.name,
+					ingredientId: item.ingredient_id,
+					category: parseCategory(item.category),
+					amount: parseAmount(item),
+					isFood: item.is_food,
+					storage: storageOf(item),
+					price: item.price,
+					rise: book?.riseOf(product, id) ?? null,
+					hasPriceHistory: Boolean(book?.priceOf(product)),
+				};
+			}),
 		};
 	}
 }

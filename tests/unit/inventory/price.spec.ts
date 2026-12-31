@@ -387,6 +387,33 @@ test.group('Prices of a household', (group) => {
 		]);
 	});
 
+	test('tells which lines of a trip lead to a price history, and to which product', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const household = await ownHousehold(ada);
+		const addIngredient = await app.container.make(AddIngredient);
+		const shoppingTrip = await app.container.make(ShoppingTripQuery);
+		const updateSettings = await app.container.make(UpdateInventorySettings);
+
+		const added = await addIngredient.execute(ada, {
+			householdId: household.toString(),
+			name: 'Farine',
+			quantity: 1000,
+			unit: 'g',
+			category: 'starches',
+			state: 'dry',
+		});
+
+		const productId = valueOf(added).id;
+		const tripId = await storeReceipt(ada, inDays(-10), 300, { name: 'Farine', productId });
+
+		const tracked = await shoppingTrip.execute(ada, household, tripId);
+		await updateSettings.execute(ada, { householdId: household.toString(), tracksPrices: false });
+		const untracked = await shoppingTrip.execute(ada, household, tripId);
+
+		assert.containsSubset(tracked?.items, [{ ingredientId: productId, hasPriceHistory: true }]);
+		assert.containsSubset(untracked?.items, [{ ingredientId: productId, hasPriceHistory: false }]);
+	});
+
 	test('sorts the list by shop, with what to gain elsewhere and the deals nobody asked for', async ({ assert }) => {
 		const ada = await createUser('ada@example.com');
 		const household = await ownHousehold(ada);

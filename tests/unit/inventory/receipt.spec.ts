@@ -276,10 +276,7 @@ test.group('Receipts', (group) => {
 
 		const trip = await shoppingTrip.execute(ada, household, valueOf(stored).tripId);
 		assert.equal(valueOf(stored).storedCount, 1);
-		assert.containsSubset(trip?.items, [
-			{ text: 'CAPPUCCINO CHOCO', price: 899 },
-			{ text: 'CAPPUCCINO CARAMEL', price: 199 },
-		]);
+		assert.containsSubset(trip?.items, [{ price: 899 }, { price: 199 }]);
 	});
 
 	test('only remembers an old receipt', async ({ assert }) => {
