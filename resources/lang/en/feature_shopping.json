@@ -36,10 +36,10 @@
 		"store_alt": "“Dates of the fresh products” screen: the tomatoes and the cucumber have their date, the avocados are waiting for theirs.",
 		"pantry_alt": "Pantry once the shopping is put away: the same products, with their quantity and their expiry date.",
 		"title": "Back home, your shopping goes into the pantry.",
-		"text": "“Put my shopping away” takes your basket, quantities included. The app offers a date for fresh products: three days, a week, two weeks or the one on the pack.",
+		"text": "“Put away” takes your basket, quantities included. The app offers a date for fresh products: three days, a week, two weeks or the one on the pack.",
 		"known": "<strong>A product you already have</strong> gets a new pack, with its own date.",
 		"first": "<strong>What expires first</strong> then moves to the top of the pantry, thanks to the <expiry>expiry date tracking</expiry>.",
-		"household": "<strong>Household products</strong> leave the list without going into the pantry, unless you tick them.",
+		"household": "<strong>Household products</strong> go into the pantry too, unless you untick them.",
 		"receipt": "<strong>A till receipt</strong> does the same: <prices>scan it</prices>, and the price of each product is remembered."
 	},
 	"assistant": {

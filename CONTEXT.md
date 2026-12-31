@@ -82,7 +82,7 @@ Part of the inventory capability.
 
 **Basket** ("Panier"): the items taken in the shop, still on the list.
 
-**Storing the purchases** ("Ranger mes achats"): turning the basket into batches of the pantry, after a summary of the stock before and after. What is no food is stored too, unless a member leaves it out. A fresh product may be stored without a date.
+**Storing the purchases** ("Ranger"): turning the basket into batches of the pantry, at once unless something is left to say, such as a date. What is no food is stored too, unless a member leaves it out. A fresh product may be stored without a date.
 
 **Shopping trip** ("Passage en magasin"): the purchases stored in one go, with their day, and what never reached the pantry. What is no food may still join the pantry later, from the trip. A member may add the shop and what it cost. Removing it changes nothing in the pantry.
 

@@ -2,12 +2,13 @@
 	"add_item": "Artikel hinzufügen",
 	"basket": {
 		"progress": "{taken} von {total} genommen",
-		"store": "Einkäufe einräumen"
+		"scan": "Bon scannen",
+		"scan_short": "Scannen"
 	},
 	"in_basket": "Im Korb",
 	"listed": "Auf der Liste",
 	"store": {
-		"next": "Weiter",
+		"title": "Vor dem Einräumen",
 		"dates": "Daten der frischen Produkte",
 		"confirm": "Einräumen",
 		"confirm_undated": "{count, plural, one {Einräumen, # ohne Datum} other {Einräumen, # ohne Datum}}",
@@ -29,7 +30,6 @@
 	"remove": "Von der Liste nehmen",
 	"not_in_pantry": "Noch nicht im Vorrat",
 	"stock": "Vorrat",
-	"bought": "Gekauft: {amount}",
 	"stored": "{count, plural, one {# Produkt eingeräumt} other {# Produkte eingeräumt}}",
 	"see_pantry": "Meinen Vorrat ansehen",
 	"out_of_stock": "Nichts auf Vorrat",

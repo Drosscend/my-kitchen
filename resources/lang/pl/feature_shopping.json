@@ -36,10 +36,10 @@
 		"store_alt": "Ekran „Daty świeżych produktów”: pomidory i ogórek mają już datę, awokado na nią czeka.",
 		"pantry_alt": "Spiżarnia po rozpakowaniu: te same produkty, z ilością i datą ważności.",
 		"title": "W domu zakupy trafiają do spiżarni.",
-		"text": "„Schowaj zakupy” przenosi koszyk razem z ilościami. Aplikacja proponuje datę dla świeżych produktów: trzy dni, tydzień, dwa tygodnie albo ta z opakowania.",
+		"text": "„Schowaj” przenosi koszyk razem z ilościami. Aplikacja proponuje datę dla świeżych produktów: trzy dni, tydzień, dwa tygodnie albo ta z opakowania.",
 		"known": "<strong>Produkt, który już masz</strong>, zyskuje nowe opakowanie z własną datą.",
 		"first": "<strong>To, co najpilniejsze</strong>, trafia potem na górę spiżarni dzięki <expiry>pilnowaniu dat ważności</expiry>.",
-		"household": "<strong>Środki czystości</strong> znikają z listy i nie trafiają do spiżarni, chyba że je zaznaczysz.",
+		"household": "<strong>Środki czystości</strong> też trafiają do spiżarni, chyba że je odznaczysz.",
 		"receipt": "<strong>Paragon</strong> robi to samo: <prices>zeskanuj go</prices>, a cena każdego produktu zostanie zapamiętana."
 	},
 	"assistant": {

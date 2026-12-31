@@ -2,12 +2,13 @@
 	"add_item": "Adicionar um item",
 	"basket": {
 		"progress": "{taken} de {total} no carrinho",
-		"store": "Guardar minhas compras"
+		"scan": "Escanear cupom",
+		"scan_short": "Escanear"
 	},
 	"in_basket": "No carrinho",
 	"listed": "Na lista",
 	"store": {
-		"next": "Continuar",
+		"title": "Antes de guardar",
 		"dates": "Datas dos produtos frescos",
 		"confirm": "Guardar",
 		"confirm_undated": "{count, plural, one {Guardar, # sem data} other {Guardar, # sem data}}",
@@ -29,7 +30,6 @@
 	"remove": "Tirar da lista",
 	"not_in_pantry": "Ainda não está na despensa",
 	"stock": "Estoque",
-	"bought": "Comprado: {amount}",
 	"stored": "{count, plural, one {# produto guardado} other {# produtos guardados}}",
 	"see_pantry": "Ver minha despensa",
 	"out_of_stock": "Nada em estoque",

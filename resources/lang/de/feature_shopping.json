@@ -36,10 +36,10 @@
 		"store_alt": "Bildschirm „Daten der frischen Produkte“: Tomaten und Gurke haben ihr Datum, bei den Avocados fehlt es noch.",
 		"pantry_alt": "Vorrat nach dem Einräumen: dieselben Produkte mit Menge und Ablaufdatum.",
 		"title": "Zu Hause wandert dein Einkauf in den Vorrat.",
-		"text": "„Einkäufe einräumen“ übernimmt deinen Korb samt Mengen. Bei frischen Produkten schlägt die App ein Datum vor: drei Tage, eine Woche, zwei Wochen oder das von der Packung.",
+		"text": "„Einräumen“ übernimmt deinen Korb samt Mengen. Bei frischen Produkten schlägt die App ein Datum vor: drei Tage, eine Woche, zwei Wochen oder das von der Packung.",
 		"known": "<strong>Ein Produkt, das du schon hast</strong>, bekommt eine neue Packung mit eigenem Datum.",
 		"first": "<strong>Was zuerst abläuft</strong>, rückt danach im Vorrat nach oben, denn die App <expiry>behält die Ablaufdaten im Blick</expiry>.",
-		"household": "<strong>Haushaltswaren</strong> verschwinden von der Liste, ohne in den Vorrat zu kommen, es sei denn, du hakst sie an.",
+		"household": "<strong>Haushaltswaren</strong> kommen auch in den Vorrat, es sei denn, du entfernst das Häkchen.",
 		"receipt": "<strong>Ein Kassenbon</strong> macht dasselbe: <prices>Scanne ihn</prices>, und der Preis jedes Produkts wird gemerkt."
 	},
 	"assistant": {

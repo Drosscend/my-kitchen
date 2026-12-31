@@ -36,10 +36,10 @@
 		"store_alt": "Scherm “Datums van de verse producten”: de tomaten en de komkommer hebben een datum, de avocado’s nog niet.",
 		"pantry_alt": "Voorraad na het opruimen: dezelfde producten, met hun hoeveelheid en houdbaarheidsdatum.",
 		"title": "Thuis gaan je boodschappen naar de voorraad.",
-		"text": "“Boodschappen opbergen” neemt je mandje over, met de hoeveelheden. De app stelt een datum voor bij verse producten: drie dagen, een week, twee weken of de datum op de verpakking.",
+		"text": "“Opbergen” neemt je mandje over, met de hoeveelheden. De app stelt een datum voor bij verse producten: drie dagen, een week, twee weken of de datum op de verpakking.",
 		"known": "<strong>Een product dat je al hebt</strong> krijgt een nieuwe verpakking, met een eigen datum.",
 		"first": "<strong>Wat het eerst op moet</strong>, komt daarna boven aan de voorraad te staan, omdat de app <expiry>de houdbaarheidsdatums bijhoudt</expiry>.",
-		"household": "<strong>Huishoudelijke producten</strong> gaan van de lijst zonder in de voorraad te komen, tenzij je ze aanvinkt.",
+		"household": "<strong>Huishoudelijke producten</strong> komen ook in de voorraad, tenzij je ze uitvinkt.",
 		"receipt": "<strong>Een kassabon</strong> doet hetzelfde: <prices>scan hem</prices>, en de prijs van elk product wordt onthouden."
 	},
 	"assistant": {

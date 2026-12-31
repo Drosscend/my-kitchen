@@ -1,6 +1,6 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { CameraIcon, Trash2Icon } from 'lucide-react';
-import { type ComponentProps, useRef, useState } from 'react';
+import { type ComponentProps, type ReactNode, useRef, useState } from 'react';
 import { AlertSheetContent } from '~/components/alert_sheet';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { ReceiptReading } from '~/components/receipt_reading';
@@ -49,12 +49,14 @@ function ReceiptPhoto({ photo, number, onRemove }: ReceiptPhotoProps) {
 	);
 }
 
-type ScanReceiptProps = Omit<ComponentProps<typeof Button>, 'onClick' | 'children'>;
+interface ScanReceiptProps extends Omit<ComponentProps<typeof Button>, 'onClick' | 'children'> {
+	children: ReactNode;
+}
 
 /**
  * Several photos are one long receipt taken in parts, or a pile of old ones read one after the other: only the member knows.
  */
-export function ScanReceipt(props: ScanReceiptProps) {
+export function ScanReceipt({ children, ...props }: ScanReceiptProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const router = useRouter();
@@ -124,7 +126,7 @@ export function ScanReceipt(props: ScanReceiptProps) {
 				}}
 			>
 				<CameraIcon data-icon="inline-start" />
-				{t('receipts.scan')}
+				{children}
 			</Button>
 			<input
 				ref={input}

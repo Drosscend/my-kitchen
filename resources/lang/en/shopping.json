@@ -2,12 +2,13 @@
 	"add_item": "Add an item",
 	"basket": {
 		"progress": "{taken} of {total} taken",
-		"store": "Put my shopping away"
+		"scan": "Scan receipt",
+		"scan_short": "Scan"
 	},
 	"in_basket": "In the basket",
 	"listed": "On the list",
 	"store": {
-		"next": "Continue",
+		"title": "Before putting away",
 		"dates": "Dates of the fresh products",
 		"confirm": "Put away",
 		"confirm_undated": "{count, plural, one {Put away, # without a date} other {Put away, # without a date}}",
@@ -29,7 +30,6 @@
 	"remove": "Remove from the list",
 	"not_in_pantry": "Not in the pantry yet",
 	"stock": "Stock",
-	"bought": "Bought: {amount}",
 	"stored": "{count, plural, one {# product put away} other {# products put away}}",
 	"see_pantry": "See my pantry",
 	"out_of_stock": "None in stock",

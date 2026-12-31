@@ -2,12 +2,13 @@
 	"add_item": "Dodaj produkt",
 	"basket": {
 		"progress": "{taken} z {total} w koszyku",
-		"store": "Schowaj zakupy"
+		"scan": "Skanuj paragon",
+		"scan_short": "Skanuj"
 	},
 	"in_basket": "W koszyku",
 	"listed": "Na liście",
 	"store": {
-		"next": "Dalej",
+		"title": "Przed schowaniem",
 		"dates": "Daty świeżych produktów",
 		"confirm": "Schowaj",
 		"confirm_undated": "{count, plural, one {Schowaj, # bez daty} few {Schowaj, # bez daty} many {Schowaj, # bez daty} other {Schowaj, # bez daty}}",
@@ -29,7 +30,6 @@
 	"remove": "Usuń z listy",
 	"not_in_pantry": "Jeszcze nie ma w spiżarni",
 	"stock": "Zapas",
-	"bought": "Kupiono: {amount}",
 	"stored": "{count, plural, one {Schowano # produkt} few {Schowano # produkty} many {Schowano # produktów} other {Schowano # produktu}}",
 	"see_pantry": "Zobacz moją spiżarnię",
 	"out_of_stock": "Brak w zapasach",

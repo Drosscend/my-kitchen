@@ -36,10 +36,10 @@
 		"store_alt": "Schermata “Date dei prodotti freschi”: i pomodori e il cetriolo hanno la loro data, gli avocado aspettano la loro.",
 		"pantry_alt": "Dispensa dopo aver messo via la spesa: gli stessi prodotti, con la loro quantità e la loro data di scadenza.",
 		"title": "Al ritorno, la spesa passa nella dispensa.",
-		"text": "“Riponi la spesa” riprende il carrello, quantità comprese. L’app propone una data per i prodotti freschi: tre giorni, una settimana, due settimane o quella della confezione.",
+		"text": "“Riponi” riprende il carrello, quantità comprese. L’app propone una data per i prodotti freschi: tre giorni, una settimana, due settimane o quella della confezione.",
 		"known": "<strong>Un prodotto che hai già</strong> riceve una nuova confezione, con la sua data.",
 		"first": "<strong>Quello che scade prima</strong> sale poi in cima alla dispensa, grazie al <expiry>controllo delle scadenze</expiry>.",
-		"household": "<strong>I prodotti per la casa</strong> lasciano la lista senza entrare nella dispensa, a meno che tu non li spunti.",
+		"household": "<strong>I prodotti per la casa</strong> entrano anche nella dispensa, a meno che tu non tolga la spunta.",
 		"receipt": "<strong>Uno scontrino</strong> fa la stessa cosa: <prices>scansionalo</prices>, e il prezzo di ogni prodotto viene ricordato."
 	},
 	"assistant": {

@@ -79,7 +79,11 @@ export default function Shopping({
 							</EmptyMedia>
 							<EmptyTitle>{t('shopping.empty')}</EmptyTitle>
 						</EmptyHeader>
-						{canScan && <ScanReceipt size="lg" className="px-6" />}
+						{canScan && (
+							<ScanReceipt size="lg" className="px-6">
+								{t('receipts.scan')}
+							</ScanReceipt>
+						)}
 					</Empty>
 				)}
 
@@ -97,7 +101,7 @@ export default function Shopping({
 						<ShoppingList items={items} plannedRecipes={plannedRecipes} prices={prices} catalog={catalog} />
 					)}
 				</div>
-				{items.length > 0 && <Basket items={items} catalog={catalog} canScan={canScan} />}
+				{items.length > 0 && <Basket items={items} canScan={canScan} />}
 			</Page>
 		</>
 	);

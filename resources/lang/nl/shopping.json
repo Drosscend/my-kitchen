@@ -2,12 +2,13 @@
 	"add_item": "Artikel toevoegen",
 	"basket": {
 		"progress": "{taken} van {total} gepakt",
-		"store": "Boodschappen opbergen"
+		"scan": "Bon scannen",
+		"scan_short": "Scannen"
 	},
 	"in_basket": "In het mandje",
 	"listed": "Op de lijst",
 	"store": {
-		"next": "Doorgaan",
+		"title": "Voor het opbergen",
 		"dates": "Datums van de verse producten",
 		"confirm": "Opbergen",
 		"confirm_undated": "{count, plural, one {Opbergen, # zonder datum} other {Opbergen, # zonder datum}}",
@@ -29,7 +30,6 @@
 	"remove": "Van de lijst halen",
 	"not_in_pantry": "Nog niet in de voorraad",
 	"stock": "Voorraad",
-	"bought": "Gekocht: {amount}",
 	"stored": "{count, plural, one {# product opgeborgen} other {# producten opgeborgen}}",
 	"see_pantry": "Mijn voorraad bekijken",
 	"out_of_stock": "Niets in voorraad",

@@ -36,10 +36,10 @@
 		"store_alt": "Pantalla «Fechas de los productos frescos»: los tomates y el pepino tienen su fecha, los aguacates esperan la suya.",
 		"pantry_alt": "Despensa después de colocar la compra: los mismos productos, con su cantidad y su fecha de caducidad.",
 		"title": "Al volver, tu compra pasa a la despensa.",
-		"text": "«Guardar mi compra» toma tu cesta, con las cantidades. La app te propone una fecha para los productos frescos: tres días, una semana, dos semanas o la del envase.",
+		"text": "«Guardar» toma tu cesta, con las cantidades. La app te propone una fecha para los productos frescos: tres días, una semana, dos semanas o la del envase.",
 		"known": "<strong>Un producto que ya tienes</strong> recibe un paquete nuevo, con su propia fecha.",
 		"first": "<strong>Lo que antes caduca</strong> sube después al principio de la despensa, gracias al <expiry>control de las fechas de caducidad</expiry>.",
-		"household": "<strong>Los productos de limpieza e higiene</strong> salen de la lista sin entrar en la despensa, salvo que los marques.",
+		"household": "<strong>Los productos de limpieza e higiene</strong> también entran en la despensa, salvo que los desmarques.",
 		"receipt": "<strong>Un tique de compra</strong> hace lo mismo: <prices>escanéalo</prices>, y el precio de cada producto queda anotado."
 	},
 	"assistant": {

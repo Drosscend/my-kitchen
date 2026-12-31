@@ -1,48 +1,38 @@
-import { useState } from 'react';
 import { BasketDrawing } from '~/components/basket_drawing';
 import { FloatingBar } from '~/components/floating_bar';
 import { ScanReceipt } from '~/components/scan_receipt';
-import { StorePurchasesDialog } from '~/components/store_purchases_dialog';
-import { Button } from '~/components/ui/button';
-import { type Catalog } from '~/lib/catalog';
+import { StorePurchases } from '~/components/store_purchases';
 import { type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 
 interface BasketProps {
 	items: ShoppingItem[];
-	catalog: Catalog;
 	canScan: boolean;
 }
 
-export function Basket({ items, catalog, canScan }: BasketProps) {
+export function Basket({ items, canScan }: BasketProps) {
 	const t = useTranslate();
-	const [isStoring, setStoring] = useState(false);
 	const taken = items.filter((item) => item.taken);
-	const counts = { taken: taken.length, total: items.length };
 
 	return (
-		<>
-			<FloatingBar>
-				<p className="flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold tabular-nums">
-					<BasketDrawing items={taken} className="-mt-6" />
-					{t('shopping.basket.progress', counts)}
-				</p>
-				{canScan && taken.length === 0 ? (
-					<ScanReceipt size="lg" />
-				) : (
-					<Button disabled={taken.length === 0} onClick={() => setStoring(true)} size="lg">
-						{t('shopping.basket.store')}
-					</Button>
-				)}
-			</FloatingBar>
-
-			<StorePurchasesDialog
-				items={taken}
-				catalog={catalog}
-				canScan={canScan}
-				open={isStoring}
-				onOpenChange={setStoring}
-			/>
-		</>
+		<FloatingBar>
+			<p className="relative mr-auto flex shrink-0 max-[22rem]:hidden">
+				<BasketDrawing items={taken} className="-mt-6" />
+				<span
+					aria-hidden
+					className="absolute inset-x-0 bottom-0.5 mx-auto w-fit rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground tabular-nums"
+				>
+					{taken.length}/{items.length}
+				</span>
+				<span className="sr-only">{t('shopping.basket.progress', { taken: taken.length, total: items.length })}</span>
+			</p>
+			<StorePurchases items={taken} variant={canScan ? 'outline' : 'default'} />
+			{canScan && (
+				<ScanReceipt size="lg">
+					<span className="max-[24.375rem]:hidden">{t('shopping.basket.scan')}</span>
+					<span className="min-[24.375rem]:hidden">{t('shopping.basket.scan_short')}</span>
+				</ScanReceipt>
+			)}
+		</FloatingBar>
 	);
 }

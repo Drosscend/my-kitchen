@@ -2,12 +2,13 @@
 	"add_item": "Ajouter un article",
 	"basket": {
 		"progress": "{taken} sur {total} pris",
-		"store": "Ranger mes achats"
+		"scan": "Scanner le ticket",
+		"scan_short": "Scanner"
 	},
 	"in_basket": "Dans le panier",
 	"listed": "Dans la liste",
 	"store": {
-		"next": "Continuer",
+		"title": "Avant de ranger",
 		"dates": "Dates des produits frais",
 		"confirm": "Ranger",
 		"confirm_undated": "{count, plural, one {Ranger, # sans date} other {Ranger, # sans date}}",
@@ -29,7 +30,6 @@
 	"remove": "Retirer de la liste",
 	"not_in_pantry": "Pas encore dans le garde-manger",
 	"stock": "Stock",
-	"bought": "Acheté : {amount}",
 	"stored": "{count, plural, one {# produit rangé} other {# produits rangés}}",
 	"see_pantry": "Voir mon garde-manger",
 	"out_of_stock": "Rien en stock",

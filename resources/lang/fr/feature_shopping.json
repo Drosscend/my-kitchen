@@ -36,10 +36,10 @@
 		"store_alt": "Écran « Dates des produits frais » : les tomates et le concombre ont leur date, les avocats attendent la leur.",
 		"pantry_alt": "Garde-manger après le rangement : les mêmes produits, avec leur quantité et leur date de péremption.",
 		"title": "Au retour, tes achats passent dans le garde-manger.",
-		"text": "« Ranger mes achats » reprend ton panier, avec les quantités. L’application te propose une date pour les produits frais : trois jours, une semaine, deux semaines ou celle du paquet.",
+		"text": "« Ranger » reprend ton panier, avec les quantités. L’application te propose une date pour les produits frais : trois jours, une semaine, deux semaines ou celle du paquet.",
 		"known": "<strong>Un produit que tu as déjà</strong> reçoit un nouveau lot, avec sa propre date.",
 		"first": "<strong>Ce qui périme d’abord</strong> remonte ensuite en haut du garde-manger, grâce au <expiry>suivi des dates de péremption</expiry>.",
-		"household": "<strong>Les produits ménagers</strong> quittent la liste sans entrer dans le garde-manger, sauf si tu les coches.",
+		"household": "<strong>Les produits ménagers</strong> entrent aussi dans le garde-manger, sauf si tu les décoches.",
 		"receipt": "<strong>Un ticket de caisse</strong> fait la même chose : <prices>scanne-le</prices>, et le prix de chaque produit est retenu."
 	},
 	"assistant": {

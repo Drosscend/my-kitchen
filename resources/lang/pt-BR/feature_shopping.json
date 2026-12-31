@@ -36,10 +36,10 @@
 		"store_alt": "Tela “Datas dos produtos frescos”: os tomates e o pepino já têm data, os avocados ainda esperam a deles.",
 		"pantry_alt": "Despensa depois de guardar as compras: os mesmos produtos, com a quantidade e a data de validade.",
 		"title": "Na volta, suas compras vão para a despensa.",
-		"text": "“Guardar minhas compras” pega o seu carrinho, já com as quantidades. O aplicativo propõe uma data para os produtos frescos: três dias, uma semana, duas semanas ou a da embalagem.",
+		"text": "“Guardar” pega o seu carrinho, já com as quantidades. O aplicativo propõe uma data para os produtos frescos: três dias, uma semana, duas semanas ou a da embalagem.",
 		"known": "<strong>Um produto que você já tem</strong> ganha um novo lote, com sua própria data.",
 		"first": "<strong>O que vence primeiro</strong> sobe então para o topo da despensa, graças ao <expiry>controle de validade</expiry>.",
-		"household": "<strong>Os produtos de limpeza e higiene</strong> saem da lista sem entrar na despensa, a não ser que você os marque.",
+		"household": "<strong>Os produtos de limpeza e higiene</strong> também entram na despensa, a não ser que você os desmarque.",
 		"receipt": "<strong>Um cupom fiscal</strong> faz o mesmo: <prices>escaneie</prices>, e o preço de cada produto fica anotado."
 	},
 	"assistant": {

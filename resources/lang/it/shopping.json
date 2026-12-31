@@ -2,12 +2,13 @@
 	"add_item": "Aggiungi un articolo",
 	"basket": {
 		"progress": "{taken} di {total} presi",
-		"store": "Riponi la spesa"
+		"scan": "Leggi scontrino",
+		"scan_short": "Scansiona"
 	},
 	"in_basket": "Nel carrello",
 	"listed": "Nella lista",
 	"store": {
-		"next": "Continua",
+		"title": "Prima di riporre",
 		"dates": "Date dei prodotti freschi",
 		"confirm": "Riponi",
 		"confirm_undated": "{count, plural, one {Riponi, # senza data} other {Riponi, # senza data}}",
@@ -29,7 +30,6 @@
 	"remove": "Togli dalla lista",
 	"not_in_pantry": "Non ancora in dispensa",
 	"stock": "Scorta",
-	"bought": "Comprato: {amount}",
 	"stored": "{count, plural, one {# prodotto riposto} other {# prodotti riposti}}",
 	"see_pantry": "Vedi la mia dispensa",
 	"out_of_stock": "Niente in dispensa",
