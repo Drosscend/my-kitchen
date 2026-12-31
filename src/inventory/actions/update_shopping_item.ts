@@ -2,7 +2,6 @@ import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { amountOf, type InvalidPackError } from '#inventory/domain/amount';
 import {
@@ -11,23 +10,37 @@ import {
 	INGREDIENT_STATE_VALUES,
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
+import { findProduct } from '#inventory/domain/pantry_product';
+import { findListed } from '#inventory/domain/shopping_item';
+import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
+import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
-import type { ShoppingItem, ShoppingItemNotFoundError } from '#inventory/domain/shopping_item';
+import type {
+	NameFromPantryError,
+	NameFromRecipeError,
+	ShoppingItem,
+	ShoppingItemNotFoundError,
+} from '#inventory/domain/shopping_item';
 import type { InferInput } from '@vinejs/vine/types';
 
 type UpdateShoppingItemResult = Result<
 	ShoppingItem,
-	HouseholdNotFoundError | ShoppingItemNotFoundError | InvalidPackError
+	HouseholdNotFoundError | ShoppingItemNotFoundError | InvalidPackError | NameFromPantryError | NameFromRecipeError
 >;
 
+/**
+ * An item that takes the name of another one of the list leaves it its place: the other one is returned, as when it is
+ * asked for again.
+ */
 @inject()
 export class UpdateShoppingItem {
 	static readonly validator = vine.create({
 		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
 		id: vine.string(),
+		name: vine.string().trim().minLength(1).maxLength(100).optional(),
 		wanted: vine
 			.object({
 				quantity: vine.number().positive(),
@@ -52,8 +65,9 @@ export class UpdateShoppingItem {
 
 	constructor(
 		private readonly household: HouseholdLock,
-		private readonly roles: HouseholdRoleQuery,
+		private readonly pantryProducts: PantryProductsQuery,
 		private readonly shoppingItems: ShoppingItemRepository,
+		private readonly shoppingPlaces: ShoppingPlaceRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -61,7 +75,7 @@ export class UpdateShoppingItem {
 		actor: User,
 		input: InferInput<typeof UpdateShoppingItem.validator>,
 	): Promise<UpdateShoppingItemResult> {
-		const { householdId, id, ...changes } = await UpdateShoppingItem.validator.validate(input);
+		const { householdId, id, name, ...changes } = await UpdateShoppingItem.validator.validate(input);
 		const wanted = changes.wanted ? amountOf(changes.wanted) : ok(changes.wanted);
 		const taken = changes.taken ? amountOf(changes.taken) : ok(changes.taken);
 
@@ -75,9 +89,9 @@ export class UpdateShoppingItem {
 
 		return this.transactions.run(async (): Promise<UpdateShoppingItemResult> => {
 			await this.household.acquire(householdId);
-			const role = await this.roles.execute(actor, householdId);
+			const products = await this.pantryProducts.execute(actor, householdId);
 
-			if (!role) {
+			if (!products) {
 				return err({ type: 'household_not_found' });
 			}
 
@@ -88,10 +102,36 @@ export class UpdateShoppingItem {
 				return err({ type: 'shopping_item_not_found' });
 			}
 
-			const updated = item.with({ ...changes, wanted: wanted.value, taken: taken.value });
-			await this.shoppingItems.update(updated);
+			const amounts = { wanted: wanted.value, taken: taken.value };
 
-			return ok(updated);
+			if (name === undefined || name === item.name) {
+				return this.#save(item.with({ ...changes, ...amounts }));
+			}
+
+			if (item.renamingRefusal) {
+				return err(item.renamingRefusal);
+			}
+
+			const product = findProduct(products, name, changes.state);
+			const others = listed.filter((other) => other !== item);
+			const twin = findListed(others, { productId: product?.id, name, state: changes.state });
+
+			if (twin) {
+				await this.shoppingItems.delete(householdId, [item.id]);
+
+				return this.#save(twin.backToList(item.with(amounts).askedAmount));
+			}
+
+			const places = await this.shoppingPlaces.listForHousehold(householdId);
+			const renamed = product ? item.linkedTo(product) : item.renamed(name, actor.locale, [...products, ...places]);
+
+			return this.#save(renamed.with({ ...changes, ...amounts }));
 		});
+	}
+
+	async #save(item: ShoppingItem) {
+		await this.shoppingItems.update(item);
+
+		return ok(item);
 	}
 }

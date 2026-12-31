@@ -24,6 +24,8 @@
 	"invalid_pack": "Count a container without a size in pieces, one with a size in grams or millilitres",
 	"incompatible_unit": "Give the size: the other purchases of this product are counted differently",
 	"shopping_item_not_found": "Item not found on the shopping list",
+	"name_from_pantry": "This product is in the pantry: rename it there",
+	"name_from_recipe": "A planned recipe asks for this item under this name",
 	"push_service_refused": "This device could not be added, try again later",
 	"push_device_not_found": "Device not found",
 	"push_device_gone": "This device no longer accepts notifications, it has been removed",

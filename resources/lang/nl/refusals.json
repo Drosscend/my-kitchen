@@ -24,6 +24,8 @@
 	"invalid_pack": "Tel een verpakking zonder inhoud in stuks, een met inhoud in gram of milliliter",
 	"incompatible_unit": "Geef de inhoud op: de andere aankopen van dit product zijn anders geteld",
 	"shopping_item_not_found": "Artikel niet gevonden op de boodschappenlijst",
+	"name_from_pantry": "Dit product staat in de voorraad: hernoem het daar",
+	"name_from_recipe": "Een gepland recept vraagt dit artikel onder deze naam",
 	"push_service_refused": "Dit apparaat toevoegen is niet gelukt, probeer het later opnieuw",
 	"push_device_not_found": "Apparaat niet gevonden",
 	"push_device_gone": "Dit apparaat accepteert geen meldingen meer en is verwijderd",

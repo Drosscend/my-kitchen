@@ -377,6 +377,23 @@ test.group('Recipe operations', (group) => {
 		]);
 	});
 
+	test('keeps the name of what a planned recipe needs, until it needs it no more', async ({ assert }) => {
+		const { ada, householdId, plan, listed, itemOf } = await plannedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		await addItems.execute(ada, { householdId, items: [{ name: 'Sel' }] });
+		const rename = async () => updateItem.execute(ada, { householdId, id: await itemOf('Sel'), name: 'Gros sel' });
+
+		await plan('stew', true);
+		const refused = await rename();
+		await plan('stew', false);
+		await rename();
+
+		const left = await listed();
+		assert.deepEqual(refused, { ok: false, error: { type: 'name_from_recipe' } });
+		assert.deepEqual(left, [['Gros sel', null, null]]);
+	});
+
 	test('buys at least what the recipes need, unless a member then says less', async ({ assert }) => {
 		const { ada, householdId, plan, listed, itemOf } = await plannedKitchen();
 		const addItems = await app.container.make(AddShoppingItems);

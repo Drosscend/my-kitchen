@@ -2,9 +2,10 @@ import { roundQuantity } from '#core/quantity';
 import { productKey } from '#core/text';
 import { addAmounts, type Amount } from '#inventory/domain/amount';
 import { quantityInUnit } from '#inventory/domain/ingredient';
-import { findProduct, type PantryProduct } from '#inventory/domain/pantry_product';
 import { isTapWater, plainName, type ProductMatcher } from '#inventory/domain/product_match';
+import { findListed } from '#inventory/domain/shopping_item';
 import { recipeAmount } from '#recipes/domain/recipe_amount';
+import type { PantryProduct } from '#inventory/domain/pantry_product';
 import type { ShoppingItemView } from '#inventory/queries/shopping_list_query';
 import type { RecipeIngredientProperties } from '#recipes/domain/recipe';
 
@@ -89,8 +90,9 @@ export function missingProducts(matches: PantryMatch[]): MissingProduct[] {
  * The item of the shopping list that stands for an ingredient.
  */
 export function listedItem(items: ShoppingItemView[], { product, ingredient }: PantryMatch) {
-	return (
-		items.find(({ ingredientId }) => ingredientId !== null && ingredientId === product?.id) ??
-		findProduct(items, product?.name ?? plainName(ingredient.name), product?.state)
-	);
+	return findListed(items, {
+		productId: product?.id,
+		name: product?.name ?? plainName(ingredient.name),
+		state: product?.state,
+	});
 }

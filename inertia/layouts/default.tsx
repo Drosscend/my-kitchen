@@ -138,7 +138,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 					onAction: () => putBack(household.id, removedBatch, listed?.id),
 				},
 			});
-		} else if (flash.listed && household && !isOnShoppingList) {
+		} else if (flash.listed && household && !(isOnShoppingList && flash.listed.isAdded)) {
 			const { id, name, isAdded } = flash.listed;
 			toast.success(t(isAdded ? 'shopping.added_to_list' : 'shopping.already_listed', { name }), {
 				duration: 6000,

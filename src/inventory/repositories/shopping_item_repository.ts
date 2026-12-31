@@ -134,6 +134,8 @@ export class ShoppingItemRepository {
 			.currentDatabase()
 			.updateTable('shopping_items')
 			.set({
+				ingredient_id: item.ingredientId,
+				name: item.name,
 				...askedColumns(item),
 				...takenColumns(item),
 				...neededColumns(item),

@@ -9,8 +9,7 @@ import {
 	INGREDIENT_STATE_VALUES,
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
-import { findProduct } from '#inventory/domain/pantry_product';
-import { ShoppingItem } from '#inventory/domain/shopping_item';
+import { findListed, ShoppingItem } from '#inventory/domain/shopping_item';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -75,10 +74,7 @@ export class RestoreShoppingItem {
 			const product = products.find(({ id }) => id === removed.ingredientId);
 			const item = ShoppingItem.restored(householdId, removed, product);
 			const listed = await this.shoppingItems.listForHousehold(householdId);
-
-			const twin =
-				listed.find((other) => product !== undefined && other.ingredientId === product.id) ??
-				findProduct(listed, item.name, item.state);
+			const twin = findListed(listed, { productId: product?.id, name: item.name, state: item.state });
 
 			if (twin?.isDeclined) {
 				const broughtBack = twin.broughtBack(removed);

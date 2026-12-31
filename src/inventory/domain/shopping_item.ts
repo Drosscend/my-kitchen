@@ -2,7 +2,7 @@ import { Entity } from '#core/domain/entity';
 import { capitalize } from '#core/text';
 import { defaultState, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
 import { findCommonProduct } from '#inventory/domain/common_products';
-import { findClosestProduct } from '#inventory/domain/pantry_product';
+import { findClosestProduct, findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -76,7 +76,28 @@ export interface ShoppingItemNotFoundError {
 	type: 'shopping_item_not_found';
 }
 
+export interface NameFromPantryError {
+	type: 'name_from_pantry';
+}
+
+export interface NameFromRecipeError {
+	type: 'name_from_recipe';
+}
+
 type Product = Pick<PantryProduct, 'id' | 'name' | 'category' | 'state'>;
+
+/**
+ * The item that stands for a product: the one linked to it, else one of the same name.
+ */
+export function findListed<TItem extends Pick<ShoppingItem, 'ingredientId' | 'name' | 'state'>>(
+	items: TItem[],
+	{ productId, name, state }: { productId?: string; name: string; state?: IngredientState },
+) {
+	return (
+		items.find(({ ingredientId }) => ingredientId !== null && ingredientId === productId) ??
+		findProduct(items, name, state)
+	);
+}
 
 export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	get id() {
@@ -129,6 +150,17 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	get createdAt() {
 		return this.props.createdAt;
+	}
+
+	/**
+	 * A planned recipe finds what it needs by its name: under another one, it would list it again.
+	 */
+	get renamingRefusal(): NameFromPantryError | NameFromRecipeError | null {
+		if (this.props.ingredientId !== null) {
+			return { type: 'name_from_pantry' };
+		}
+
+		return this.props.need ? { type: 'name_from_recipe' } : null;
 	}
 
 	static create(properties: ShoppingItemProperties) {
@@ -199,6 +231,20 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 					}
 				: { ingredientId: null }),
 		});
+	}
+
+	linkedTo({ id, name, category, state }: Product) {
+		return new ShoppingItem({ ...this.props, ingredientId: id, name, category, state });
+	}
+
+	/**
+	 * A name nobody knows says nothing of the category: the item keeps its own.
+	 */
+	renamed(name: string, locale: Locale, products: Pick<PantryProduct, 'name' | 'category'>[]) {
+		const common = findCommonProduct(name, locale);
+		const category = (common ?? findClosestProduct(products, name))?.category;
+
+		return new ShoppingItem({ ...this.props, name: capitalize(name) }).with({ category, state: common?.state });
 	}
 
 	/**

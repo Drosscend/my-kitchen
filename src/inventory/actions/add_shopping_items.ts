@@ -12,7 +12,7 @@ import {
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
 import { findProduct, type PantryProduct } from '#inventory/domain/pantry_product';
-import { ShoppingItem, type NewShoppingItem } from '#inventory/domain/shopping_item';
+import { findListed, ShoppingItem, type NewShoppingItem } from '#inventory/domain/shopping_item';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
@@ -102,9 +102,7 @@ export class AddShoppingItems {
 			const alreadyListed: ShoppingItem[] = [];
 
 			for (const { product, request } of wanted) {
-				const twin =
-					listed.find((item) => item.ingredientId !== null && item.ingredientId === product?.id) ??
-					findProduct(listed, request.name, request.state);
+				const twin = findListed(listed, { productId: product?.id, name: request.name, state: request.state });
 
 				if (twin) {
 					const item = twin.backToList(request.amount);

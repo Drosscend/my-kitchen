@@ -24,6 +24,8 @@
 	"invalid_pack": "Opakowanie bez wielkości licz w sztukach, a z wielkością w gramach lub mililitrach",
 	"incompatible_unit": "Podaj wielkość: pozostałe zakupy tego produktu są liczone inaczej",
 	"shopping_item_not_found": "Nie znaleziono produktu na liście zakupów",
+	"name_from_pantry": "Ten produkt jest w spiżarni: zmień jego nazwę tam",
+	"name_from_recipe": "Zaplanowany przepis wymaga tego produktu pod tą nazwą",
 	"push_service_refused": "Nie udało się dodać tego urządzenia, spróbuj później",
 	"push_device_not_found": "Nie znaleziono urządzenia",
 	"push_device_gone": "To urządzenie nie przyjmuje już powiadomień i zostało usunięte",

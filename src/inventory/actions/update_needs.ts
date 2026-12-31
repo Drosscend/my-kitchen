@@ -5,8 +5,7 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdLock } from '#households/services/household_lock';
 import { amountOf, type InvalidPackError } from '#inventory/domain/amount';
 import { CONTAINER_VALUES, INGREDIENT_UNIT_VALUES } from '#inventory/domain/catalog';
-import { findProduct } from '#inventory/domain/pantry_product';
-import { ShoppingItem } from '#inventory/domain/shopping_item';
+import { findListed, ShoppingItem } from '#inventory/domain/shopping_item';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
@@ -72,9 +71,7 @@ export class UpdateNeeds {
 
 				const product = products.find(({ id }) => id === ingredientId);
 
-				const item =
-					listed.find((candidate) => product !== undefined && candidate.ingredientId === product.id) ??
-					findProduct(listed, name, product?.state);
+				const item = findListed(listed, { productId: product?.id, name, state: product?.state });
 
 				if (item) {
 					await this.shoppingItems.update(item.needing(amount.value));

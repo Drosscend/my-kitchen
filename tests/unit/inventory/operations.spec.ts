@@ -515,6 +515,72 @@ test.group('Inventory operations', (group) => {
 		);
 	});
 
+	test('renames an item as if it were added under its new name', async ({ assert }) => {
+		const { ada, household, householdId, id } = await sharedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+		const two = { quantity: 2, unit: 'piece' } as const;
+
+		const added = await addItems.execute(ada, {
+			householdId,
+			items: ['Bure', 'Machin', 'Yaour', 'Éponje'].map((name) => ({ name, amount: two })),
+		});
+
+		const [butter, thing, yogurt, sponge] = valueOf(added).added;
+
+		const rename = (item: { id: string }, name: string, category?: 'spices') =>
+			updateItem.execute(ada, { householdId, id: item.id, name, category });
+
+		await rename(butter, 'beurre');
+		await rename(thing, 'Truc', 'spices');
+		await rename(thing, 'Bidule');
+		await rename(sponge, 'Éponges');
+		const linked = await rename(yogurt, 'yaourt');
+		const again = await rename(yogurt, 'Skyr');
+		const listed = await shoppingList.execute(ada, household);
+
+		assert.containsSubset(valueOf(linked), { id: yogurt.id, ingredientId: id, name: 'Yaourts', category: 'dairy' });
+		assert.deepEqual(again, { ok: false, error: { type: 'name_from_pantry' } });
+		assert.sameDeepMembers(
+			(listed ?? [])
+				.filter(({ name }) => name !== 'Lait')
+				.map(({ name, category, wanted }) => [name, category, wanted?.quantity]),
+			[
+				['Beurre', 'dairy', 2],
+				['Bidule', 'spices', 2],
+				['Yaourts', 'dairy', 2],
+				['Éponges', 'other', 2],
+			],
+		);
+	});
+
+	test('keeps one item when another takes its name', async ({ assert }) => {
+		const { ada, household, householdId } = await sharedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+
+		const added = await addItems.execute(ada, {
+			householdId,
+			items: [{ name: 'Beurre' }, { name: 'Bure', amount: { quantity: 3, unit: 'piece' } }],
+		});
+
+		const [butter, typo] = valueOf(added).added;
+		await updateItem.execute(ada, { householdId, id: butter.id, taken: { quantity: 1, unit: 'piece' } });
+
+		const renamed = await updateItem.execute(ada, { householdId, id: typo.id, name: 'beurres' });
+		const listed = await shoppingList.execute(ada, household);
+
+		assert.equal(valueOf(renamed).id, butter.id);
+		assert.deepEqual(
+			(listed ?? [])
+				.filter(({ name }) => name !== 'Lait')
+				.map(({ name, wanted, taken }) => [name, wanted?.quantity, taken]),
+			[['Beurre', 3, null]],
+		);
+	});
+
 	test('says an item is already listed when its ingredient ran out in the meantime', async ({ assert }) => {
 		const { ada, bob, householdId, id } = await sharedKitchen();
 		const consume = await app.container.make(ConsumeIngredients);

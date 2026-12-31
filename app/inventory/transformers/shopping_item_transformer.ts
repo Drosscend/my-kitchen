@@ -13,6 +13,7 @@ export default class ShoppingItemTransformer extends BaseTransformer<ShoppingIte
 			'wanted',
 			'taken',
 			'usualAmount',
+			'isNeeded',
 			'isHousehold',
 			'stock',
 		]);

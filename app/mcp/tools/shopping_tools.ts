@@ -156,7 +156,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.update_shopping_item'),
 			description:
-				'Changes how much of an item is wanted, or its category or state. taken puts it in the basket with what was picked in the shop, and null takes it out. The category and state of an item tied to an ingredient (ingredientId) come from the pantry and do not change here.',
+				'Changes the name of an item, how much of it is wanted, or its category or state. taken puts it in the basket with what was picked in the shop, and null takes it out. The name, category and state of an item tied to an ingredient (ingredientId) come from the pantry and do not change here, nor does the name of what a planned recipe needs. A new name the pantry knows ties the item to that ingredient. With the name of another item of the list, the item leaves the list and the other one is returned.',
 			inputSchema: operationInput(UpdateShoppingItem.validator, {
 				'wanted.quantity': { exclusiveMinimum: 0 },
 				'wanted.unit': unitHint,

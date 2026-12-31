@@ -24,6 +24,8 @@
 	"invalid_pack": "Cuenta un envase sin tamaño en piezas, y uno con tamaño en gramos o mililitros",
 	"incompatible_unit": "Indica el tamaño: las otras compras de este producto se cuentan de otra forma",
 	"shopping_item_not_found": "El artículo no está en la lista de la compra",
+	"name_from_pantry": "Este producto está en la despensa: cámbiale el nombre allí",
+	"name_from_recipe": "Una receta prevista pide este artículo con este nombre",
 	"push_service_refused": "No se ha podido añadir este dispositivo, inténtalo más tarde",
 	"push_device_not_found": "Dispositivo no encontrado",
 	"push_device_gone": "Este dispositivo ya no acepta notificaciones y se ha quitado",

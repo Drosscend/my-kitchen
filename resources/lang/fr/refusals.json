@@ -24,6 +24,8 @@
 	"invalid_pack": "Compte en pièces un contenant sans taille, en grammes ou en millilitres un contenant dont tu donnes la taille",
 	"incompatible_unit": "Indique la taille : les autres achats de ce produit sont comptés autrement",
 	"shopping_item_not_found": "Article introuvable dans la liste de courses",
+	"name_from_pantry": "Ce produit est dans le garde-manger : renomme-le là-bas",
+	"name_from_recipe": "Une recette prévue demande cet article sous ce nom",
 	"push_service_refused": "Cet appareil n’a pas pu être ajouté, réessaie plus tard",
 	"push_device_not_found": "Appareil introuvable",
 	"push_device_gone": "Cet appareil n’accepte plus les notifications, il a été retiré",

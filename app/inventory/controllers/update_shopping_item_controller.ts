@@ -9,15 +9,21 @@ export default class UpdateShoppingItemController {
 
 	constructor(private readonly updateShoppingItem: UpdateShoppingItem) {}
 
-	async execute({ request, response, auth, householdId, params }: HttpContext) {
+	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
 		const result = await this.updateShoppingItem.execute(auth.getUserOrFail(), {
-			...request.only(['wanted', 'taken', 'category', 'state']),
+			...request.only(['name', 'wanted', 'taken', 'category', 'state']),
 			householdId: householdId.toString(),
 			id: params.id,
 		});
 
 		if (!result.ok) {
 			throw new OperationRefused(result.error);
+		}
+
+		const { id, name, ingredientId } = result.value;
+
+		if (id !== params.id) {
+			session.flash('listed', { id, name, ingredientId, isAdded: false });
 		}
 
 		return response.redirect().toRoute('shopping.index', { household: params.household });

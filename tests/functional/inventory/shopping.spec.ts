@@ -302,6 +302,21 @@ test.group('Shopping list', (group) => {
 		);
 	});
 
+	test('says a new name is already listed, or comes from the pantry', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+		await addMilk(user);
+		const [butter, typo, milk] = await listItems(user, [{ name: 'Beurre' }, { name: 'Bure' }, { name: 'Lait' }]);
+		const path = await householdPath(user);
+
+		const rename = (id: string, name: string) => client.patch(`${path}/shopping/${id}`).loginAs(user).json({ name });
+
+		const merged = await rename(typo.id, 'Beurre');
+		const refused = await rename(milk.id, 'Lait d’avoine');
+
+		merged.assertFlashMessage('listed', { id: butter.id, name: 'Beurre', ingredientId: null, isAdded: false });
+		refused.assertFlashMessage('error', 'Ce produit est dans le garde-manger : renomme-le là-bas');
+	});
+
 	test('lists apart two products only an accent tells apart', async ({ assert }) => {
 		const user = await createUser('ada@example.com');
 

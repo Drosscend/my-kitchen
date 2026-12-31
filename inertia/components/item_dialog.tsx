@@ -1,10 +1,11 @@
+import { Link } from '@adonisjs/inertia/react';
 import { CheckIcon } from 'lucide-react';
 import { useState } from 'react';
 import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
 import { CategoryMark } from '~/components/category_mark';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
-import { FormField } from '~/components/form_field';
+import { FormField, TextField } from '~/components/form_field';
 import { categoryIcon } from '~/components/option_icons';
 import { ShopPrices } from '~/components/shop_prices';
 import { StockLevel } from '~/components/stock_level';
@@ -17,7 +18,8 @@ import { type ShoppingPrices } from '~/lib/prices';
 import { measureOf } from '~/lib/shopping_stock';
 import { type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
-import { useShoppingItemActions } from '~/lib/use_shopping_item_actions';
+import { useHousehold } from '~/lib/use_household';
+import { type ItemDetails, useShoppingItemActions } from '~/lib/use_shopping_item_actions';
 
 interface ItemDialogProps {
 	item: ShoppingItem;
@@ -29,11 +31,11 @@ interface ItemDialogProps {
 }
 
 function ItemForm({ item, recipes, prices, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
+	const household = useHousehold();
 	const { want, remove } = useShoppingItemActions(item);
 	const [choice, setChoice] = useState(() => choiceOf(item.wanted ?? item.usualAmount));
-	const [category, setCategory] = useState<string>(item.category);
-	const [isEditingCategory, setEditingCategory] = useState(false);
-	const isLinked = item.ingredientId !== null;
+	const [details, setDetails] = useState<ItemDetails>({});
+	const [isEditing, setEditing] = useState(false);
 	const options = useCatalogOptions(catalog);
 	const t = useTranslate();
 
@@ -41,7 +43,7 @@ function ItemForm({ item, recipes, prices, catalog, onOpenChange }: Omit<ItemDia
 		<form
 			onSubmit={(event) => {
 				event.preventDefault();
-				want(amountOfChoice(choice), isLinked ? undefined : category);
+				want(amountOfChoice(choice), details);
 				onOpenChange(false);
 			}}
 			className="flex flex-col gap-4"
@@ -50,32 +52,53 @@ function ItemForm({ item, recipes, prices, catalog, onOpenChange }: Omit<ItemDia
 				<CategoryMark category={item.category} className="size-9" />
 				<p className="min-w-0 flex-1 text-muted-foreground">
 					<span className="block font-semibold text-foreground">{t(`catalog.categories.${item.category}`)}</span>
-					{isLinked ? <StockLevel item={item} /> : t('shopping.not_in_pantry')}
+					{item.ingredientId ? <StockLevel item={item} /> : t('shopping.not_in_pantry')}
 					{recipes.length > 0 && (
 						<span className="block">
 							{t('shopping.for_recipes', { recipes: recipes.map(({ title }) => title).join(' · ') })}
 						</span>
 					)}
 				</p>
-				{!isLinked && (
+				{item.ingredientId ? (
 					<Button
 						variant="link"
-						aria-expanded={isEditingCategory}
-						onClick={() => setEditingCategory(!isEditingCategory)}
+						render={
+							<Link
+								route="inventory.index"
+								routeParams={{ household: household.id }}
+								qs={{ ingredient: item.ingredientId }}
+							/>
+						}
 					>
+						{t('common.edit')}
+					</Button>
+				) : (
+					<Button variant="link" aria-expanded={isEditing} onClick={() => setEditing(!isEditing)}>
 						{t('common.edit')}
 					</Button>
 				)}
 			</div>
-			{isEditingCategory && (
-				<FormField label={t('common.category')}>
-					<CatalogSelect
-						options={options.categories}
-						value={category}
-						icon={categoryIcon}
-						onValueChange={setCategory}
-					/>
-				</FormField>
+			{isEditing && (
+				<>
+					{!item.isNeeded && (
+						<TextField
+							label={t('common.name')}
+							required
+							pattern=".*\S.*"
+							maxLength={100}
+							value={details.name ?? item.name}
+							onChange={(event) => setDetails({ ...details, name: event.target.value })}
+						/>
+					)}
+					<FormField label={t('common.category')}>
+						<CatalogSelect
+							options={options.categories}
+							value={details.category ?? item.category}
+							icon={categoryIcon}
+							onValueChange={(category) => setDetails({ ...details, category })}
+						/>
+					</FormField>
+				</>
 			)}
 			{prices && prices.shops.length > 0 && <ShopPrices prices={prices} />}
 			<b className="text-base">{t('shopping.wanted')}</b>

@@ -1,6 +1,7 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { AddIngredientDialog } from '~/components/add_ingredient_dialog';
+import { IngredientDialog } from '~/components/ingredient_dialog';
 import { InventoryList } from '~/components/inventory_list';
 import { InventoryToolbar } from '~/components/inventory_toolbar';
 import { Page, PageHeader } from '~/components/page';
@@ -20,11 +21,15 @@ type PageProps = InertiaProps<{
 
 export default function Inventory({ ingredients, catalog, commonProducts, showWelcome }: PageProps) {
 	const t = useTranslate();
+	const { url } = usePage();
 
 	const { filters, sort, filtered, hasActiveFilters, updateFilters, setSort, resetFilters } =
 		useInventoryFilter(ingredients);
 
 	const [adding, setAdding] = useState(false);
+	const [linkedId] = useState(() => new URLSearchParams(url.split('?')[1]).get('ingredient'));
+	const [isLinkedOpen, setLinkedOpen] = useState(true);
+	const linked = ingredients.find(({ id }) => id === linkedId);
 
 	return (
 		<>
@@ -72,6 +77,9 @@ export default function Inventory({ ingredients, catalog, commonProducts, showWe
 					/>
 				</div>
 
+				{linked && (
+					<IngredientDialog ingredient={linked} catalog={catalog} open={isLinkedOpen} onOpenChange={setLinkedOpen} />
+				)}
 				<WelcomeDialog defaultOpen={showWelcome} onAddIngredient={() => setAdding(true)} />
 			</Page>
 		</>
