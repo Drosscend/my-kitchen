@@ -7,7 +7,7 @@
 	"shared": "Compartilhado em família",
 	"expiry": {
 		"title": "O que vence primeiro, no topo da lista.",
-		"text": "Você anota cada ingrediente com a quantidade e a data. Quando tem vários lotes, cada um guarda a sua. O que está para vencer sobe para o topo do estoque.",
+		"text": "Você anota cada ingrediente com a quantidade e a data. Quando tem vários lotes, cada um guarda a sua. O que está para vencer sobe para o topo da despensa.",
 		"use_by": "<strong>Uma validade vencida dispara um alerta.</strong> Uma data “melhor antes” só sugere que você verifique.",
 		"freeze": "<strong>Congelar pausa a data.</strong> O lote volta aos alertas quando você o tira do congelador.",
 		"oldest": "<strong>Os lotes mais antigos saem primeiro.</strong> Quando você cozinha uma receita, o estoque diminui na ordem das datas.",
@@ -27,15 +27,15 @@
 	},
 	"household": {
 		"title": "Uma despensa para a casa toda.",
-		"text": "Convide quem mora com você. Vocês compartilham o estoque, a lista de compras e as receitas, cada um com sua própria conta.",
+		"text": "Convide quem mora com você. Vocês compartilham a despensa, a lista de compras e as receitas, cada um com sua própria conta.",
 		"shopping": "<strong>A lista de compras</strong> reúne o que cada um adicionou.",
 		"alert": "<strong>O alerta da manhã</strong> avisa todos os membros do que está para vencer.",
 		"own": "<strong>Você tem sua própria casa</strong> e pode entrar em outras, a dos seus pais, por exemplo.",
 		"more": "O compartilhamento em família em detalhes"
 	},
 	"assistant": {
-		"title": "Seu assistente de IA cuida do estoque com você.",
-		"text": "Conecte o Mon Garde-Manger ao Claude ou ao ChatGPT. O assistente lê seu estoque e suas receitas e atualiza tudo quando você pede, até tirar do estoque o que você acabou de cozinhar.",
+		"title": "Seu assistente de IA cuida da despensa com você.",
+		"text": "Conecte o Mon Garde-Manger ao Claude ou ao ChatGPT. O assistente lê sua despensa e suas receitas e atualiza tudo quando você pede, até tirar da despensa o que você acabou de cozinhar.",
 		"groceries": "<strong>Na volta do mercado</strong>, mande uma foto: ele adiciona os produtos à sua despensa.",
 		"dinner": "<strong>Para o jantar</strong>, ele sugere uma receita com o que está para vencer e a salva se você gostar.",
 		"before": "<strong>Antes de ir ao mercado</strong>, ele prepara sua lista com o que está com estoque baixo e com as receitas que você quer fazer.",

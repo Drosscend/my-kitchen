@@ -1,6 +1,6 @@
 {
 	"title": "Um app para guardar suas receitas e cozinhar com elas.",
-	"lead": "O Mon Garde-Manger guarda suas receitas no mesmo lugar que seu estoque. Cada passo mostra os ingredientes que usa, os timers começam na própria receita e seus amigos acompanham tudo no celular enquanto você cozinha.",
+	"lead": "O Mon Garde-Manger guarda suas receitas no mesmo lugar que sua despensa. Cada passo mostra os ingredientes que usa, os timers começam na própria receita e seus amigos acompanham tudo no celular enquanto você cozinha.",
 	"library": {
 		"title": "Todas as suas receitas, em uma busca.",
 		"text": "A biblioteca mostra suas receitas em cartões. Você as encontra pelo nome ou por um dos ingredientes, e ordena por data, de A a Z ou das mais rápidas às mais demoradas.",
@@ -20,7 +20,7 @@
 	"cooking": {
 		"title": "Um modo cozinha para acompanhar em grupo.",
 		"text": "O modo cozinha mostra a receita em tela cheia, um passo de cada vez. Seus amigos participam escaneando um QR code ou digitando um código de seis dígitos, sem criar conta. Quando alguém muda de passo ou inicia um timer, todas as telas acompanham.",
-		"after": "No final, o aplicativo tira do estoque o que a receita usou e guarda as porções que você deixa na geladeira ou no freezer."
+		"after": "No final, o aplicativo tira da despensa o que a receita usou e guarda as porções que você deixa na geladeira ou no freezer."
 	},
 	"assistant": {
 		"title": "Seu assistente escreve a receita para você.",

@@ -15,7 +15,7 @@
 	"property": {
 		"title": "Proprietà intellettuale",
 		"site": "Il codice, i testi e gli elementi grafici del sito appartengono a Kévin Véronési, salvo diversa indicazione. Qualsiasi riproduzione richiede il suo consenso preventivo.",
-		"yours": "L’inventario, la lista della spesa e le ricette che inserisci restano tuoi: servono solo a fornirti il servizio."
+		"yours": "La dispensa, la lista della spesa e le ricette che inserisci restano tue: servono solo a fornirti il servizio."
 	},
 	"terms": {
 		"title": "Condizioni d’uso",
@@ -47,14 +47,14 @@
 		"account": "Il tuo account conserva il tuo indirizzo email, il tuo nome, la tua lingua, il tuo fuso orario e la tua password, registrata sotto forma di hash e mai in chiaro. Questi dati sono necessari al servizio che richiedi creando un account. Gli altri membri delle tue case vedono il tuo nome e il tuo indirizzo.",
 		"deletion_title": "Eliminazione dell’account",
 		"deletion": "Quando elimini il tuo account, puoi dire perché. La tua risposta è inviata via email al gestore con l’età dell’account, senza il tuo nome né il tuo indirizzo, e il motivo scelto è conteggiato nelle statistiche di utilizzo. Serve solo a migliorare l’applicazione.",
-		"content_title": "Inventario, spesa e ricette",
+		"content_title": "Dispensa, spesa e ricette",
 		"content": "Gli ingredienti, le loro confezioni e date di scadenza, la lista della spesa, i tuoi acquisti con negozio e prezzo e le ricette sono legati alla tua casa. Vi hanno accesso solo i suoi membri e gli assistenti che essi autorizzano, salvo ciò che condividi tu in modalità cucina.",
 		"cooking_title": "Modalità cucina condivisa",
 		"cooking": "Avviare una sessione di cucina crea una copia della ricetta, consultabile senza account da chiunque ne conosca il codice a sei cifre. Smette di essere accessibile sei ore dopo l’ultima modifica, o dopo la fine dell’ultimo timer se termina più tardi, poi viene eliminata.",
 		"google_title": "Accesso con Google",
 		"google": "Se scegli di accedere con Google o di collegare il tuo account Google, Google trasmette il tuo nome, il tuo indirizzo email, l’indicazione che è verificato e il tuo identificativo Google. L’identificativo è conservato per riconoscerti agli accessi successivi, finché non lo scolleghi o elimini il tuo account, insieme al tuo indirizzo e al tuo nome se l’accesso crea il tuo account. L’applicazione non riceve mai la tua password Google e non accede a nessun altro dato del tuo account Google. Google tratta queste informazioni secondo la propria <policy>informativa sulla privacy</policy>.",
 		"assistants_title": "Assistenti collegati",
-		"assistants": "Quando autorizzi un assistente (Claude, ChatGPT…) nella pagina di consenso, può leggere e modificare a tuo nome l’inventario, la lista della spesa, gli acquisti e le ricette di tutte le tue case. L’applicazione conserva questa autorizzazione, il nome dell’assistente, le date di autorizzazione e di ultimo utilizzo, e i suoi token sotto forma di hash. Ciò che l’assistente legge è poi trattato dal suo fornitore, secondo la propria informativa sulla privacy, a volte fuori dall’Unione europea. Puoi revocare questo accesso in qualsiasi momento dal tuo account.",
+		"assistants": "Quando autorizzi un assistente (Claude, ChatGPT…) nella pagina di consenso, può leggere e modificare a tuo nome la dispensa, la lista della spesa, gli acquisti e le ricette di tutte le tue case. L’applicazione conserva questa autorizzazione, il nome dell’assistente, le date di autorizzazione e di ultimo utilizzo, e i suoi token sotto forma di hash. Ciò che l’assistente legge è poi trattato dal suo fornitore, secondo la propria informativa sulla privacy, a volte fuori dall’Unione europea. Puoi revocare questo accesso in qualsiasi momento dal tuo account.",
 		"receipts_title": "Lettura degli scontrini",
 		"receipts": "Quando scansioni uno scontrino, l’immagine o il PDF e i nomi dei prodotti della tua casa vengono inviati ad Anthropic, negli Stati Uniti, il cui modello Claude legge le righe. Il tuo nome e il tuo indirizzo non vengono allegati, ma ciò che è stampato sullo scontrino è visibile: copri un numero di carta se non vuoi inviarlo. L’applicazione elimina il file appena letto e conserva solo le righe. Anthropic può conservare quanto inviato per 30 giorni, e più a lungo se rileva un abuso. Puoi annotare i tuoi acquisti senza scansionare uno scontrino.",
 		"mails_title": "Email",
@@ -80,7 +80,7 @@
 	"retention": {
 		"title": "Periodi di conservazione",
 		"account": "Account: finché non lo elimini dalla pagina dell’account, cosa che lo cancella subito e definitivamente.",
-		"content": "Inventario, lista della spesa, acquisti e ricette: finché esiste la loro casa. Una casa senza altri membri è eliminata insieme al tuo account. Una casa condivisa resta agli altri membri, con tutto ciò che contiene.",
+		"content": "Dispensa, lista della spesa, acquisti e ricette: finché esiste la loro casa. Una casa senza altri membri è eliminata insieme al tuo account. Una casa condivisa resta agli altri membri, con tutto ciò che contiene.",
 		"links": "Link di conferma dell’indirizzo: 24 ore. Link di reimpostazione della password: 1 ora.",
 		"cooking": "Sessioni di cucina condivise: inaccessibili 6 ore dopo l’ultima modifica, o alla fine dell’ultimo timer se termina più tardi, poi eliminate all’avvio di un’altra sessione.",
 		"devices": "Dispositivi con notifiche: fino alla loro rimozione, o finché il browser non annulla l’iscrizione.",

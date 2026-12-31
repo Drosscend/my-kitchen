@@ -24,6 +24,6 @@
 	},
 	"recipe": {
 		"title": "Uma receita com o que está para vencer.",
-		"text": "Conectado ao Claude ou ao ChatGPT, seu assistente vê o que está para vencer e sugere um prato para aproveitar. Se você gostar, ele o salva nas <recipes>suas receitas</recipes> e depois tira do estoque o que você cozinhou."
+		"text": "Conectado ao Claude ou ao ChatGPT, seu assistente vê o que está para vencer e sugere um prato para aproveitar. Se você gostar, ele o salva nas <recipes>suas receitas</recipes> e depois tira da despensa o que você cozinhou."
 	}
 }

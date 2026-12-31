@@ -7,7 +7,7 @@
 	"shared": "Wspólnie z rodziną",
 	"expiry": {
 		"title": "Najpilniejsze na górze listy.",
-		"text": "Zapisujesz każdy produkt z ilością i datą. Gdy masz kilka opakowań, każde zachowuje swoją. To, co zaraz straci ważność, trafia na górę zapasów.",
+		"text": "Zapisujesz każdy produkt z ilością i datą. Gdy masz kilka opakowań, każde zachowuje swoją. To, co zaraz straci ważność, trafia na górę spiżarni.",
 		"use_by": "<strong>Przekroczone „Należy zużyć do” wywołuje alert.</strong> „Najlepiej spożyć przed” zachęca tylko do sprawdzenia.",
 		"freeze": "<strong>Zamrożenie wstrzymuje datę.</strong> Opakowanie wraca do alertów, gdy je wyjmiesz.",
 		"oldest": "<strong>Najstarsze opakowania idą pierwsze.</strong> Gdy gotujesz z przepisu, zapas ubywa w kolejności dat.",
@@ -27,7 +27,7 @@
 	},
 	"household": {
 		"title": "Jedna spiżarnia dla całego domu.",
-		"text": "Zaproś osoby, z którymi mieszkasz. Macie wspólne zapasy, listę zakupów i przepisy, a każdy ma własne konto.",
+		"text": "Zaproś osoby, z którymi mieszkasz. Macie wspólną spiżarnię, listę zakupów i przepisy, a każdy ma własne konto.",
 		"shopping": "<strong>Lista zakupów</strong> zbiera to, co dopisali wszyscy.",
 		"alert": "<strong>Poranny alert</strong> mówi wszystkim domownikom, co traci ważność.",
 		"own": "<strong>Swój dom masz od początku</strong>, a możesz dołączyć też do innych, na przykład do domu rodziców.",
@@ -35,7 +35,7 @@
 	},
 	"assistant": {
 		"title": "Asystent AI pilnuje zapasów razem z tobą.",
-		"text": "Połącz Mon Garde-Manger z Claude lub ChatGPT. Asystent odczytuje twoje zapasy i przepisy i aktualizuje je, gdy o to poprosisz, a nawet zdejmuje z zapasów to, co właśnie poszło do garnka.",
+		"text": "Połącz Mon Garde-Manger z Claude lub ChatGPT. Asystent odczytuje twoją spiżarnię i przepisy i aktualizuje je, gdy o to poprosisz, a nawet zdejmuje z zapasów to, co właśnie poszło do garnka.",
 		"groceries": "<strong>Po powrocie ze sklepu</strong> wyślij mu zdjęcie: doda produkty do twojej spiżarni.",
 		"dinner": "<strong>Na kolację</strong> zaproponuje przepis z tego, co traci ważność, i zapisze go, jeśli ci się spodoba.",
 		"before": "<strong>Przed zakupami</strong> przygotuje listę: to, co się kończy, i składniki przepisów, które chcesz zrobić.",

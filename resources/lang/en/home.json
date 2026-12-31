@@ -7,7 +7,7 @@
 	"shared": "Shared with your family",
 	"expiry": {
 		"title": "What expires first, at the top of the list.",
-		"text": "You note each ingredient with its quantity and its date. When you have several packs, each keeps its own. What is about to expire moves to the top of the inventory.",
+		"text": "You note each ingredient with its quantity and its date. When you have several packs, each keeps its own. What is about to expire moves to the top of the pantry.",
 		"use_by": "<strong>A use-by date gone past raises an alert.</strong> A “best before” date only suggests you check.",
 		"freeze": "<strong>Freezing pauses the date.</strong> The pack comes back into the alerts when you take it out.",
 		"oldest": "<strong>The oldest packs go first.</strong> When you cook a recipe, the stock empties in the order of the dates.",
@@ -27,7 +27,7 @@
 	},
 	"household": {
 		"title": "One pantry for the whole household.",
-		"text": "Invite the people you live with. You share the inventory, the shopping list and the recipes, each with your own account.",
+		"text": "Invite the people you live with. You share the pantry, the shopping list and the recipes, each with your own account.",
 		"shopping": "<strong>The shopping list</strong> gathers what everyone added.",
 		"alert": "<strong>The morning alert</strong> tells every member what is about to expire.",
 		"own": "<strong>You have your own household</strong>, and you can join others, your parents’ for instance.",
@@ -35,7 +35,7 @@
 	},
 	"assistant": {
 		"title": "Your AI assistant keeps the stock with you.",
-		"text": "Connect Mon Garde-Manger to Claude or ChatGPT. The assistant reads your inventory and your recipes, and updates them when you ask, down to taking out of stock what you have just cooked.",
+		"text": "Connect Mon Garde-Manger to Claude or ChatGPT. The assistant reads your pantry and your recipes, and updates them when you ask, down to taking out of stock what you have just cooked.",
 		"groceries": "<strong>Back from the shops</strong>, send it a photo: it adds the products to your pantry.",
 		"dinner": "<strong>For dinner</strong>, it suggests a recipe with what is about to expire and saves it if you like it.",
 		"before": "<strong>Before you go shopping</strong>, it prepares your list from what is running low and the recipes you want to make.",

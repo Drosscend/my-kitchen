@@ -1,6 +1,6 @@
 {
 	"title": "Twoja spiżarnia w Claude i ChatGPT.",
-	"lead": "Mon Garde-Manger podłączasz do Claude lub ChatGPT jako konektor. Asystent odczytuje twoje zapasy i przepisy i aktualizuje je, gdy o to poprosisz. Wystarczą ich darmowe plany.",
+	"lead": "Mon Garde-Manger podłączasz do Claude lub ChatGPT jako konektor. Asystent odczytuje twoją spiżarnię i przepisy i aktualizuje je, gdy o to poprosisz. Wystarczą ich darmowe plany.",
 	"ask": {
 		"title": "O co możesz poprosić.",
 		"groceries": "<strong>Po powrocie ze sklepu</strong> wyślij mu zdjęcie zakupów: doda produkty do twojej spiżarni.",
@@ -12,7 +12,7 @@
 	},
 	"actions": {
 		"title": "Działania na twoją prośbę, tylko w twoich domach.",
-		"list": "Asystent może odczytywać i zmieniać zapasy, listę zakupów, przepisy i historię zakupów. Nie robi nic więcej i widzi tylko domy, do których należysz.",
+		"list": "Asystent może odczytywać i zmieniać spiżarnię, listę zakupów, przepisy i historię zakupów. Nie robi nic więcej i widzi tylko domy, do których należysz.",
 		"revoke": "<strong>Zezwalasz raz</strong>, a dostęp cofasz na swoim koncie, kiedy zechcesz.",
 		"email": "<strong>Dostajesz e-mail</strong> za każdym razem, gdy nowy asystent połączy się z twoim kontem.",
 		"households": "<strong>Przy kilku <sharing>domach</sharing></strong> asystent zapyta, w którym ma działać, jeśli tego nie powiesz."

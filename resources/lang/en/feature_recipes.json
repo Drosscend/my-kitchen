@@ -1,6 +1,6 @@
 {
 	"title": "An app to keep your recipes and cook them.",
-	"lead": "Mon Garde-Manger keeps your recipes in the same place as your inventory. Each step shows the ingredients it uses, timers start from the recipe and your friends follow it on their phone while you cook.",
+	"lead": "Mon Garde-Manger keeps your recipes in the same place as your pantry. Each step shows the ingredients it uses, timers start from the recipe and your friends follow it on their phone while you cook.",
 	"library": {
 		"title": "All your recipes, one search away.",
 		"text": "The library shows your recipes as cards. You find them by name or by one of their ingredients, and you sort them by date, from A to Z or from quickest to longest.",

@@ -1,6 +1,6 @@
 {
 	"title": "Your pantry in Claude and ChatGPT.",
-	"lead": "Mon Garde-Manger plugs into Claude or ChatGPT as a connector. The assistant reads your inventory and your recipes, and updates them when you ask. Their free plans are enough.",
+	"lead": "Mon Garde-Manger plugs into Claude or ChatGPT as a connector. The assistant reads your pantry and your recipes, and updates them when you ask. Their free plans are enough.",
 	"ask": {
 		"title": "What you can ask it.",
 		"groceries": "<strong>Back from the shops</strong>, send it a photo of your shopping: it adds the products to your pantry.",
@@ -12,7 +12,7 @@
 	},
 	"actions": {
 		"title": "Actions when you ask, in your households only.",
-		"list": "The assistant can read and change the inventory, the shopping list, the recipes and the history of your purchases. It does nothing else and only sees the households you belong to.",
+		"list": "The assistant can read and change the pantry, the shopping list, the recipes and the history of your purchases. It does nothing else and only sees the households you belong to.",
 		"revoke": "<strong>You allow it once</strong>, and you remove its access whenever you like from your account.",
 		"email": "<strong>An email tells you</strong> each time a new assistant is connected to your account.",
 		"households": "<strong>With several <sharing>households</sharing></strong>, it asks in which one to act when you do not say."

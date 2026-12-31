@@ -1,17 +1,17 @@
 {
 	"title": "Una lista della spesa collegata alla tua dispensa.",
-	"lead": "Quando finisci un prodotto, Mon Garde-Manger lo aggiunge alla lista. Di ritorno dal supermercato, quello che hai spuntato passa nell’inventario: non devi scrivere niente due volte.",
+	"lead": "Quando finisci un prodotto, Mon Garde-Manger lo aggiunge alla lista. Di ritorno dal supermercato, quello che hai spuntato passa nella dispensa: non devi scrivere niente due volte.",
 	"list_alt": "Lista di 23 articoli ordinata per reparto, con il negozio più economico e il suo prezzo accanto a quasi tutti, e a destra la ricetta prevista.",
 	"fills": {
 		"title": "Una lista che si riempie prima della spesa.",
 		"text": "Una parte della lista viene dalle tue scorte e dalle tue ricette. Il resto lo aggiungi scrivendo qualche lettera: il reparto dei prodotti comuni è già compilato.",
-		"ran_out_alt": "Inventario sul telefono: il riso basmati è a zero e un messaggio dice che è stato aggiunto alla spesa, con un pulsante “Annulla”.",
+		"ran_out_alt": "Dispensa sul telefono: il riso basmati è a zero e un messaggio dice che è stato aggiunto alla spesa, con un pulsante “Annulla”.",
 		"ran_out_title": "Quello che hai appena finito",
-		"ran_out": "Il riso arriva a zero nell’inventario: si aggiunge alla lista. Se non vuoi ricomprarlo, lo togli dalla lista.",
+		"ran_out": "Il riso arriva a zero nella dispensa: si aggiunge alla lista. Se non vuoi ricomprarlo, lo togli dalla lista.",
 		"threshold": "Per quello che non deve mai mancare, imposta una soglia di scorte basse. Il prodotto si aggiunge appena scendi sotto.",
 		"recipe_alt": "Ingredienti di un tabulè: couscous, pomodori e cetriolo sono da comprare, gli altri sono in dispensa.",
 		"recipe_title": "Quello che serve per una ricetta",
-		"recipe": "Hai in mente un tabulè? Dalla <recipes>ricetta</recipes>, “Aggiungi alla spesa” mette in lista il couscous, i pomodori e il cetriolo che mancano nel tuo inventario.",
+		"recipe": "Hai in mente un tabulè? Dalla <recipes>ricetta</recipes>, “Aggiungi alla spesa” mette in lista il couscous, i pomodori e il cetriolo che mancano nella tua dispensa.",
 		"several": "Prevedi più ricette? Le quantità si sommano, meno quello che hai già."
 	},
 	"store": {
@@ -34,12 +34,12 @@
 	},
 	"back": {
 		"store_alt": "Schermata “Date dei prodotti freschi”: i pomodori e il cetriolo hanno la loro data, gli avocado aspettano la loro.",
-		"pantry_alt": "Inventario dopo aver messo via la spesa: gli stessi prodotti, con la loro quantità e la loro data di scadenza.",
-		"title": "Al ritorno, la spesa passa nell’inventario.",
+		"pantry_alt": "Dispensa dopo aver messo via la spesa: gli stessi prodotti, con la loro quantità e la loro data di scadenza.",
+		"title": "Al ritorno, la spesa passa nella dispensa.",
 		"text": "“Riponi la spesa” riprende il carrello, quantità comprese. L’app propone una data per i prodotti freschi: tre giorni, una settimana, due settimane o quella della confezione.",
 		"known": "<strong>Un prodotto che hai già</strong> riceve una nuova confezione, con la sua data.",
-		"first": "<strong>Quello che scade prima</strong> sale poi in cima all’inventario, grazie al <expiry>controllo delle scadenze</expiry>.",
-		"household": "<strong>I prodotti per la casa</strong> lasciano la lista senza entrare nell’inventario, a meno che tu non li spunti.",
+		"first": "<strong>Quello che scade prima</strong> sale poi in cima alla dispensa, grazie al <expiry>controllo delle scadenze</expiry>.",
+		"household": "<strong>I prodotti per la casa</strong> lasciano la lista senza entrare nella dispensa, a meno che tu non li spunti.",
 		"receipt": "<strong>Uno scontrino</strong> fa la stessa cosa: <prices>scansionalo</prices>, e il prezzo di ogni prodotto viene ricordato."
 	},
 	"assistant": {

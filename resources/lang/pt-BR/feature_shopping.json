@@ -1,17 +1,17 @@
 {
 	"title": "Uma lista de compras ligada à sua despensa.",
-	"lead": "Quando você termina um produto, o Mon Garde-Manger o adiciona à sua lista. Na volta do mercado, o que você marcou vai para o estoque: nada para digitar duas vezes.",
+	"lead": "Quando você termina um produto, o Mon Garde-Manger o adiciona à sua lista. Na volta do mercado, o que você marcou vai para a despensa: nada para digitar duas vezes.",
 	"list_alt": "Lista de 23 itens organizada por seção, com a loja mais barata e o preço dela ao lado de quase todos, e à direita a receita planejada.",
 	"fills": {
 		"title": "Uma lista que se preenche antes das compras.",
-		"text": "Uma parte da lista vem do seu estoque e das suas receitas. Você completa digitando algumas letras: a seção de um produto comum já vem preenchida.",
-		"ran_out_alt": "Estoque no celular: o arroz basmati está zerado e uma mensagem avisa que ele foi adicionado às compras, com um botão “Desfazer”.",
+		"text": "Uma parte da lista vem da sua despensa e das suas receitas. Você completa digitando algumas letras: a seção de um produto comum já vem preenchida.",
+		"ran_out_alt": "Despensa no celular: o arroz basmati está zerado e uma mensagem avisa que ele foi adicionado às compras, com um botão “Desfazer”.",
 		"ran_out_title": "O que você acabou de terminar",
-		"ran_out": "O arroz chega a zero no estoque: ele entra na lista. Se você não pretende comprar de novo, é só tirar da lista.",
+		"ran_out": "O arroz chega a zero na despensa: ele entra na lista. Se você não pretende comprar de novo, é só tirar da lista.",
 		"threshold": "Para o que nunca pode faltar, defina um limite de estoque baixo. O produto entra na lista assim que você fica abaixo dele.",
 		"recipe_alt": "Ingredientes de um tabule: o trigo para quibe, os tomates e o pepino estão para comprar, os outros estão em estoque.",
 		"recipe_title": "O que falta para uma receita",
-		"recipe": "Vai fazer um tabule? Na <recipes>receita</recipes>, “Adicionar às compras” coloca na lista o trigo para quibe, os tomates e o pepino, que faltam no seu estoque.",
+		"recipe": "Vai fazer um tabule? Na <recipes>receita</recipes>, “Adicionar às compras” coloca na lista o trigo para quibe, os tomates e o pepino, que faltam na sua despensa.",
 		"several": "Vai fazer várias receitas? As quantidades se somam, menos o que você já tem."
 	},
 	"store": {
@@ -34,17 +34,17 @@
 	},
 	"back": {
 		"store_alt": "Tela “Datas dos produtos frescos”: os tomates e o pepino já têm data, os avocados ainda esperam a deles.",
-		"pantry_alt": "Estoque depois de guardar as compras: os mesmos produtos, com a quantidade e a data de validade.",
-		"title": "Na volta, suas compras vão para o estoque.",
+		"pantry_alt": "Despensa depois de guardar as compras: os mesmos produtos, com a quantidade e a data de validade.",
+		"title": "Na volta, suas compras vão para a despensa.",
 		"text": "“Guardar minhas compras” pega o seu carrinho, já com as quantidades. O aplicativo propõe uma data para os produtos frescos: três dias, uma semana, duas semanas ou a da embalagem.",
 		"known": "<strong>Um produto que você já tem</strong> ganha um novo lote, com sua própria data.",
-		"first": "<strong>O que vence primeiro</strong> sobe então para o topo do estoque, graças ao <expiry>controle de validade</expiry>.",
-		"household": "<strong>Os produtos de limpeza e higiene</strong> saem da lista sem entrar no estoque, a não ser que você os marque.",
+		"first": "<strong>O que vence primeiro</strong> sobe então para o topo da despensa, graças ao <expiry>controle de validade</expiry>.",
+		"household": "<strong>Os produtos de limpeza e higiene</strong> saem da lista sem entrar na despensa, a não ser que você os marque.",
 		"receipt": "<strong>Um cupom fiscal</strong> faz o mesmo: <prices>escaneie</prices>, e o preço de cada produto fica anotado."
 	},
 	"assistant": {
 		"title": "Seu assistente de IA prepara a lista.",
-		"text": "Conecte o Mon Garde-Manger ao Claude ou ao ChatGPT e diga o que quer cozinhar nesta semana. Ele olha suas receitas e seu estoque e adiciona à lista o que falta."
+		"text": "Conecte o Mon Garde-Manger ao Claude ou ao ChatGPT e diga o que quer cozinhar nesta semana. Ele olha suas receitas e sua despensa e adiciona à lista o que falta."
 	},
 	"start": "Comece pelas suas próximas compras."
 }

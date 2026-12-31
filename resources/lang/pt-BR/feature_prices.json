@@ -6,7 +6,7 @@
 		"text": "Tire uma foto do cupom, ou escolha uma imagem ou um PDF. O aplicativo lê a loja, a data, os produtos, as quantidades e os preços, já com os descontos.",
 		"check": "<strong>Você confere antes de salvar.</strong> As linhas duvidosas ficam no topo, e você pode corrigir tudo.",
 		"pantry": "<strong>Suas compras vão para a despensa</strong> e saem da <shopping>sua lista de compras</shopping>.",
-		"old": "<strong>Um cupom antigo</strong> completa seu histórico sem mudar o estoque.",
+		"old": "<strong>Um cupom antigo</strong> completa seu histórico sem mudar a despensa.",
 		"alt": "Cupom para conferir no celular: uma linha duvidosa no topo, depois os alimentos com quantidade e preço, e o sabão líquido à parte."
 	},
 	"history": {

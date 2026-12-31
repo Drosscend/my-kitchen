@@ -15,7 +15,7 @@
 	"property": {
 		"title": "Własność intelektualna",
 		"site": "Właścicielem kodu, tekstów i grafik serwisu jest Kévin Véronési, o ile nie zaznaczono inaczej. Każde zwielokrotnienie wymaga uprzedniej zgody.",
-		"yours": "Wprowadzane przez ciebie zapasy, lista zakupów i przepisy pozostają twoje: służą wyłącznie do świadczenia ci usługi."
+		"yours": "Spiżarnia, lista zakupów i przepisy, które wprowadzasz, pozostają twoje: służą wyłącznie do świadczenia ci usługi."
 	},
 	"terms": {
 		"title": "Regulamin",
@@ -47,14 +47,14 @@
 		"account": "Konto przechowuje twój adres e-mail, imię, język, strefę czasową i hasło, zapisane w postaci skrótu, nigdy jawnie. Dane te są niezbędne do świadczenia usługi, o którą prosisz, zakładając konto. Pozostali domownicy twoich domów widzą twoje imię i adres.",
 		"deletion_title": "Usunięcie konta",
 		"deletion": "Usuwając konto, możesz podać powód. Odpowiedź trafia e-mailem do wydawcy razem z wiekiem konta, bez twojego imienia i adresu, a wybrany powód jest liczony w statystykach odwiedzin. Służy to wyłącznie ulepszaniu aplikacji.",
-		"content_title": "Zapasy, zakupy i przepisy",
+		"content_title": "Spiżarnia, zakupy i przepisy",
 		"content": "Produkty, ich opakowania i daty ważności, lista zakupów, twoje zakupy ze sklepem i ceną oraz przepisy są przypisane do twojego domu. Dostęp mają do nich tylko domownicy i asystenci, którym na to zezwolą, z wyjątkiem tego, co udostępnisz w trybie gotowania.",
 		"cooking_title": "Udostępniony tryb gotowania",
 		"cooking": "Uruchomienie sesji gotowania tworzy kopię przepisu, którą bez konta może odczytać każdy, kto zna jej sześciocyfrowy kod. Kopia przestaje być dostępna sześć godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie jest usuwana.",
 		"google_title": "Logowanie przez Google",
 		"google": "Jeśli logujesz się przez Google lub łączysz swoje konto Google, Google przekazuje twoje imię i nazwisko, adres e-mail, informację o jego zweryfikowaniu oraz twój identyfikator Google. Identyfikator jest przechowywany, aby rozpoznać cię przy kolejnych logowaniach, do czasu odłączenia go lub usunięcia konta, podobnie jak adres i imię, jeśli takie logowanie tworzy konto. Aplikacja nigdy nie otrzymuje twojego hasła Google i nie ma dostępu do żadnych innych danych z konta Google. Google przetwarza te informacje zgodnie ze swoją <policy>polityką prywatności</policy>.",
 		"assistants_title": "Połączeni asystenci",
-		"assistants": "Gdy na stronie zgody zezwolisz asystentowi (Claude, ChatGPT…) na dostęp, może on w twoim imieniu odczytywać i zmieniać zapasy, listę zakupów, zakupy i przepisy wszystkich twoich domów. Aplikacja przechowuje tę zgodę, nazwę asystenta, daty udzielenia zgody i ostatniego użycia oraz jego tokeny w postaci skrótu. To, co asystent odczyta, przetwarza następnie jego dostawca, zgodnie z własną polityką prywatności, czasem poza Unią Europejską. Ten dostęp możesz cofnąć w każdej chwili na swoim koncie.",
+		"assistants": "Gdy na stronie zgody zezwolisz asystentowi (Claude, ChatGPT…) na dostęp, może on w twoim imieniu odczytywać i zmieniać spiżarnię, listę zakupów, zakupy i przepisy wszystkich twoich domów. Aplikacja przechowuje tę zgodę, nazwę asystenta, daty udzielenia zgody i ostatniego użycia oraz jego tokeny w postaci skrótu. To, co asystent odczyta, przetwarza następnie jego dostawca, zgodnie z własną polityką prywatności, czasem poza Unią Europejską. Ten dostęp możesz cofnąć w każdej chwili na swoim koncie.",
 		"receipts_title": "Odczyt paragonów",
 		"receipts": "Gdy skanujesz paragon, obraz lub plik PDF oraz nazwy produktów twojego domu są wysyłane do firmy Anthropic w Stanach Zjednoczonych, której model Claude odczytuje pozycje. Twoje imię i adres nie są dołączane, ale to, co wydrukowano na paragonie, jest widoczne: zakryj numer karty, jeśli nie chcesz go wysyłać. Aplikacja usuwa plik zaraz po odczytaniu i zachowuje tylko pozycje. Anthropic może przechowywać wysłane dane przez 30 dni, a dłużej, jeśli wykryje nadużycie. Możesz zapisywać zakupy bez skanowania paragonu.",
 		"mails_title": "E-maile",
@@ -80,7 +80,7 @@
 	"retention": {
 		"title": "Okresy przechowywania danych",
 		"account": "Konto: dopóki nie usuniesz go na stronie konta, co kasuje je natychmiast i bezpowrotnie.",
-		"content": "Zapasy, lista zakupów, zakupy i przepisy: dopóki istnieje ich dom. Dom, w którym nie ma nikogo poza tobą, jest usuwany razem z kontem. Wspólny dom zostaje u pozostałych domowników, z całą zawartością.",
+		"content": "Spiżarnia, lista zakupów, zakupy i przepisy: dopóki istnieje ich dom. Dom, w którym nie ma nikogo poza tobą, jest usuwany razem z kontem. Wspólny dom zostaje u pozostałych domowników, z całą zawartością.",
 		"links": "Linki potwierdzające adres: 24 godziny. Linki do resetowania hasła: 1 godzina.",
 		"cooking": "Udostępnione sesje gotowania: niedostępne 6 godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie usuwane przy uruchomieniu innej sesji.",
 		"devices": "Urządzenia z powiadomieniami: do ich usunięcia albo do anulowania subskrypcji przez przeglądarkę.",

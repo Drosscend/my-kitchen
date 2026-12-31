@@ -1,17 +1,17 @@
 {
 	"title": "Una lista de la compra conectada a tu despensa.",
-	"lead": "Cuando terminas un producto, Mon Garde-Manger lo añade a tu lista. Al volver de la tienda, lo que has marcado pasa a tu inventario: no tienes que escribir nada dos veces.",
+	"lead": "Cuando terminas un producto, Mon Garde-Manger lo añade a tu lista. Al volver de la tienda, lo que has marcado pasa a tu despensa: no tienes que escribir nada dos veces.",
 	"list_alt": "Lista de 23 artículos ordenada por secciones, con la tienda más barata y su precio junto a casi todos, y a la derecha la receta prevista.",
 	"fills": {
 		"title": "Una lista que se rellena antes de ir a comprar.",
 		"text": "Una parte de la lista sale de tu stock y de tus recetas. La completas escribiendo unas letras: la sección de un producto habitual ya viene puesta.",
-		"ran_out_alt": "Inventario en el móvil: el arroz basmati está a cero y un mensaje anuncia que se ha añadido a la compra, con un botón «Deshacer».",
+		"ran_out_alt": "Despensa en el móvil: el arroz basmati está a cero y un mensaje anuncia que se ha añadido a la compra, con un botón «Deshacer».",
 		"ran_out_title": "Lo que acabas de terminar",
-		"ran_out": "El arroz llega a cero en el inventario: se añade a la lista. Si no piensas comprar más, lo quitas de la lista.",
+		"ran_out": "El arroz llega a cero en la despensa: se añade a la lista. Si no piensas comprar más, lo quitas de la lista.",
 		"threshold": "Para lo que nunca debe faltar, fija un umbral de stock bajo. El producto se añade en cuanto bajas de ahí.",
 		"recipe_alt": "Ingredientes de un tabulé: hay que comprar el cuscús, los tomates y el pepino, los demás están en stock.",
 		"recipe_title": "Lo que te hace falta para una receta",
-		"recipe": "¿Vas a hacer tabulé? Desde <recipes>la receta</recipes>, «Añadir a la compra» pone en tu lista el cuscús, los tomates y el pepino, que no están en tu inventario.",
+		"recipe": "¿Vas a hacer tabulé? Desde <recipes>la receta</recipes>, «Añadir a la compra» pone en tu lista el cuscús, los tomates y el pepino, que no están en tu despensa.",
 		"several": "¿Prevés varias recetas? Sus necesidades se suman y se resta lo que ya tienes."
 	},
 	"store": {
@@ -34,12 +34,12 @@
 	},
 	"back": {
 		"store_alt": "Pantalla «Fechas de los productos frescos»: los tomates y el pepino tienen su fecha, los aguacates esperan la suya.",
-		"pantry_alt": "Inventario después de colocar la compra: los mismos productos, con su cantidad y su fecha de caducidad.",
-		"title": "Al volver, tu compra pasa al inventario.",
+		"pantry_alt": "Despensa después de colocar la compra: los mismos productos, con su cantidad y su fecha de caducidad.",
+		"title": "Al volver, tu compra pasa a la despensa.",
 		"text": "«Guardar mi compra» toma tu cesta, con las cantidades. La app te propone una fecha para los productos frescos: tres días, una semana, dos semanas o la del envase.",
 		"known": "<strong>Un producto que ya tienes</strong> recibe un paquete nuevo, con su propia fecha.",
-		"first": "<strong>Lo que antes caduca</strong> sube después al principio del inventario, gracias al <expiry>control de las fechas de caducidad</expiry>.",
-		"household": "<strong>Los productos de limpieza e higiene</strong> salen de la lista sin entrar en el inventario, salvo que los marques.",
+		"first": "<strong>Lo que antes caduca</strong> sube después al principio de la despensa, gracias al <expiry>control de las fechas de caducidad</expiry>.",
+		"household": "<strong>Los productos de limpieza e higiene</strong> salen de la lista sin entrar en la despensa, salvo que los marques.",
 		"receipt": "<strong>Un tique de compra</strong> hace lo mismo: <prices>escanéalo</prices>, y el precio de cada producto queda anotado."
 	},
 	"assistant": {

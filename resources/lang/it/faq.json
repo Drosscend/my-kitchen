@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "Cosa può fare l’assistente nella mia dispensa?",
-		"answer": "Legge e modifica, quando glielo chiedi, l’inventario, la lista della spesa, le ricette e lo storico dei tuoi acquisti. Vede solo le case di cui fai parte, e gli togli l’accesso quando vuoi."
+		"answer": "Legge e modifica, quando glielo chiedi, la dispensa, la lista della spesa, le ricette e lo storico dei tuoi acquisti. Vede solo le case di cui fai parte, e gli togli l’accesso quando vuoi."
 	},
 	"dates": {
 		"question": "Che differenza c’è tra data di scadenza e TMC?",
@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "Come vengo a sapere che un prodotto sta per scadere?",
-		"answer": "Quello che scade prima sale in cima all’inventario. La mattina ricevi un’email quando ci sono prodotti vicini alla data o già oltre, e lo stesso avviso può arrivare come notifica. I giorni di preavviso si scelgono per categoria nella pagina della tua casa. Chi ha creato la casa può anche disattivare del tutto il monitoraggio delle date."
+		"answer": "Quello che scade prima sale in cima alla dispensa. La mattina ricevi un’email quando ci sono prodotti vicini alla data o già oltre, e lo stesso avviso può arrivare come notifica. I giorni di preavviso si scelgono per categoria nella pagina della tua casa. Chi ha creato la casa può anche disattivare del tutto il monitoraggio delle date."
 	},
 	"guests": {
 		"question": "Chi cucina con me deve creare un account?",
@@ -30,7 +30,7 @@
 	},
 	"family": {
 		"question": "Posso condividere la dispensa con la mia famiglia?",
-		"answer": "Sì. Inviti le persone della tua casa via email o con un link, e condividete l’inventario, la lista della spesa e le ricette. Ognuno ha il proprio account, gratuito, e non c’è un limite al numero di persone."
+		"answer": "Sì. Inviti le persone della tua casa via email o con un link, e condividete la dispensa, la lista della spesa e le ricette. Ognuno ha il proprio account, gratuito, e non c’è un limite al numero di persone."
 	},
 	"leaving": {
 		"question": "Cosa succede quando qualcuno lascia la casa?",

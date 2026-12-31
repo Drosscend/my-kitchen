@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "Co asystent może zrobić w mojej spiżarni?",
-		"answer": "Na twoją prośbę odczytuje i zmienia zapasy, listę zakupów, przepisy i historię zakupów. Widzi tylko domy, do których należysz, a dostęp cofniesz, kiedy zechcesz."
+		"answer": "Na twoją prośbę odczytuje i zmienia spiżarnię, listę zakupów, przepisy i historię zakupów. Widzi tylko domy, do których należysz, a dostęp cofniesz, kiedy zechcesz."
 	},
 	"dates": {
 		"question": "Czym różni się „Należy zużyć do” od „Najlepiej spożyć przed”?",
@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "Skąd będę wiedzieć, że produkt zaraz straci ważność?",
-		"answer": "To, co najpilniejsze, trafia na górę zapasów. Rano dostajesz e-mail, gdy jakieś produkty zbliżają się do swojej daty lub są już po niej, a ten sam alert może przyjść jako powiadomienie. Na stronie domu ustawisz dla każdej kategorii, ile dni wcześniej ma się pojawiać. Osoba, która utworzyła dom, może też całkiem wyłączyć śledzenie dat."
+		"answer": "To, co najpilniejsze, trafia na górę spiżarni. Rano dostajesz e-mail, gdy jakieś produkty zbliżają się do swojej daty lub są już po niej, a ten sam alert może przyjść jako powiadomienie. Na stronie domu ustawisz dla każdej kategorii, ile dni wcześniej ma się pojawiać. Osoba, która utworzyła dom, może też całkiem wyłączyć śledzenie dat."
 	},
 	"guests": {
 		"question": "Czy bliscy muszą mieć konto, żeby ze mną gotować?",
@@ -30,7 +30,7 @@
 	},
 	"family": {
 		"question": "Czy mogę dzielić spiżarnię z rodziną?",
-		"answer": "Tak. Zapraszasz domowników e-mailem lub linkiem i macie wspólne zapasy, listę zakupów i przepisy. Każdy ma własne, bezpłatne konto, a liczba osób jest nieograniczona."
+		"answer": "Tak. Zapraszasz domowników e-mailem lub linkiem i macie wspólną spiżarnię, listę zakupów i przepisy. Każdy ma własne, bezpłatne konto, a liczba osób jest nieograniczona."
 	},
 	"leaving": {
 		"question": "Co się dzieje, gdy ktoś opuszcza dom?",

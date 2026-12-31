@@ -15,7 +15,7 @@
 	"property": {
 		"title": "Propriedade intelectual",
 		"site": "O código, os textos e as imagens do site pertencem a Kévin Véronési, salvo indicação em contrário. Qualquer reprodução depende de autorização prévia.",
-		"yours": "O estoque, a lista de compras e as receitas que você registra continuam sendo seus: eles servem apenas para a prestação do serviço."
+		"yours": "A despensa, a lista de compras e as receitas que você registra continuam sendo suas: elas servem apenas para a prestação do serviço."
 	},
 	"terms": {
 		"title": "Termos de uso",
@@ -47,14 +47,14 @@
 		"account": "Sua conta guarda seu e-mail, seu nome, seu idioma, seu fuso horário e sua senha, armazenada em forma de hash e nunca em texto puro. Esses dados são necessários para o serviço que você solicita ao criar uma conta. Os outros membros das suas casas veem seu nome e seu e-mail.",
 		"deletion_title": "Exclusão da conta",
 		"deletion": "Ao excluir sua conta, você pode dizer o motivo. Sua resposta é enviada por e-mail ao responsável pelo site com a idade da conta, sem seu nome nem seu e-mail, e o motivo escolhido é contabilizado na medição de audiência. Ela serve apenas para melhorar o aplicativo.",
-		"content_title": "Estoque, compras e receitas",
+		"content_title": "Despensa, compras e receitas",
 		"content": "Os ingredientes, seus lotes e datas de validade, a lista de compras, suas compras com a loja e o preço, e as receitas ficam ligados à sua casa. Somente os membros dela e os assistentes que eles autorizam têm acesso, exceto ao que você compartilha por conta própria no modo cozinha.",
 		"cooking_title": "Modo cozinha compartilhado",
 		"cooking": "Iniciar uma sessão de cozinha cria uma cópia da receita, que qualquer pessoa que conheça o código de seis dígitos pode consultar sem conta. Ela deixa de ficar acessível seis horas após a última alteração, ou após o fim do último timer, se ele terminar mais tarde, e depois é excluída.",
 		"google_title": "Login com o Google",
 		"google": "Se você escolhe entrar com o Google ou vincular sua conta Google, o Google transmite seu nome, seu e-mail, a indicação de que ele foi verificado e seu identificador Google. O identificador é guardado para reconhecer você nos próximos acessos, até que você o desvincule ou exclua sua conta, assim como seu e-mail e seu nome, se o acesso criar sua conta. O aplicativo nunca recebe sua senha do Google e não acessa nenhum outro dado da sua conta Google. O Google trata essas informações de acordo com sua <policy>política de privacidade</policy>.",
 		"assistants_title": "Assistentes conectados",
-		"assistants": "Quando você autoriza um assistente (Claude, ChatGPT…) na página de consentimento, ele pode ler e alterar em seu nome o estoque, a lista de compras, as compras e as receitas de todas as suas casas. O aplicativo guarda essa autorização, o nome do assistente, as datas de autorização e de último uso, e os tokens em forma de hash. O que o assistente lê é depois tratado pela empresa que o fornece, de acordo com a política de privacidade dela, às vezes fora da União Europeia. Você pode revogar esse acesso a qualquer momento na sua conta.",
+		"assistants": "Quando você autoriza um assistente (Claude, ChatGPT…) na página de consentimento, ele pode ler e alterar em seu nome a despensa, a lista de compras, as compras e as receitas de todas as suas casas. O aplicativo guarda essa autorização, o nome do assistente, as datas de autorização e de último uso, e os tokens em forma de hash. O que o assistente lê é depois tratado pela empresa que o fornece, de acordo com a política de privacidade dela, às vezes fora da União Europeia. Você pode revogar esse acesso a qualquer momento na sua conta.",
 		"receipts_title": "Leitura dos cupons",
 		"receipts": "Quando você escaneia um cupom, a imagem ou o PDF e os nomes dos produtos da sua casa são enviados à Anthropic, nos Estados Unidos, cujo modelo Claude lê as linhas. Seu nome e seu endereço não são anexados, mas o que está impresso no cupom fica visível: cubra um número de cartão se não quiser enviá-lo. O aplicativo apaga o arquivo assim que ele é lido e guarda apenas as linhas. A Anthropic pode conservar o envio por 30 dias, e por mais tempo se detectar um abuso. Você pode anotar suas compras sem escanear um cupom.",
 		"mails_title": "E-mails",
@@ -80,7 +80,7 @@
 	"retention": {
 		"title": "Prazos de conservação",
 		"account": "Conta: enquanto você não a excluir na página da conta, o que a apaga de forma imediata e definitiva.",
-		"content": "Estoque, lista de compras, compras e receitas: enquanto a casa existir. Uma casa que só tem você como membro é excluída junto com sua conta. Uma casa compartilhada fica com os outros membros, com tudo o que ela contém.",
+		"content": "Despensa, lista de compras, compras e receitas: enquanto a casa existir. Uma casa que só tem você como membro é excluída junto com sua conta. Uma casa compartilhada fica com os outros membros, com tudo o que ela contém.",
 		"links": "Links de confirmação de e-mail: 24 horas. Links de redefinição de senha: 1 hora.",
 		"cooking": "Sessões de cozinha compartilhadas: inacessíveis 6 horas após a última alteração, ou ao fim do último timer, se ele terminar mais tarde, e excluídas quando outra sessão é iniciada.",
 		"devices": "Aparelhos com notificações: até serem removidos, ou até que o navegador cancele a inscrição.",

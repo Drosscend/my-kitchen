@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "¿Qué puede hacer el asistente en mi despensa?",
-		"answer": "Lee y modifica, cuando se lo pides, el inventario, la lista de la compra, las recetas y el historial de tus compras. Solo ve los hogares de los que formas parte, y le retiras el acceso cuando quieras."
+		"answer": "Lee y modifica, cuando se lo pides, la despensa, la lista de la compra, las recetas y el historial de tus compras. Solo ve los hogares de los que formas parte, y le retiras el acceso cuando quieras."
 	},
 	"dates": {
 		"question": "¿Qué diferencia hay entre la caducidad y el consumo preferente?",
@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "¿Cómo me entero antes de que caduque un producto?",
-		"answer": "Lo que antes caduca sube al principio del inventario. Por la mañana recibes un correo cuando hay productos cerca de su fecha o que ya la han pasado, y el mismo aviso puede llegarte como notificación. Los días de antelación se ajustan por categoría en la página de tu hogar. Quien creó el hogar también puede desactivar por completo el seguimiento de fechas."
+		"answer": "Lo que antes caduca sube al principio de la despensa. Por la mañana recibes un correo cuando hay productos cerca de su fecha o que ya la han pasado, y el mismo aviso puede llegarte como notificación. Los días de antelación se ajustan por categoría en la página de tu hogar. Quien creó el hogar también puede desactivar por completo el seguimiento de fechas."
 	},
 	"guests": {
 		"question": "¿Mis amigos necesitan una cuenta para cocinar conmigo?",
@@ -30,7 +30,7 @@
 	},
 	"family": {
 		"question": "¿Puedo compartir mi despensa con mi familia?",
-		"answer": "Sí. Invitas a las personas de tu hogar por correo o con un enlace, y compartís el inventario, la lista de la compra y las recetas. Cada persona tiene su propia cuenta gratuita, y no hay límite de personas."
+		"answer": "Sí. Invitas a las personas de tu hogar por correo o con un enlace, y compartís la despensa, la lista de la compra y las recetas. Cada persona tiene su propia cuenta gratuita, y no hay límite de personas."
 	},
 	"leaving": {
 		"question": "¿Qué pasa cuando alguien deja el hogar?",

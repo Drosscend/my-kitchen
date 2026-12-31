@@ -7,7 +7,7 @@
 	"shared": "Compartida en familia",
 	"expiry": {
 		"title": "Lo que antes caduca, arriba en la lista.",
-		"text": "Apuntas cada ingrediente con su cantidad y su fecha. Si tienes varios paquetes, cada uno conserva la suya. Lo que está a punto de caducar sube al principio del inventario.",
+		"text": "Apuntas cada ingrediente con su cantidad y su fecha. Si tienes varios paquetes, cada uno conserva la suya. Lo que está a punto de caducar sube al principio de la despensa.",
 		"use_by": "<strong>Una fecha de caducidad pasada hace saltar un aviso.</strong> Una de «consumo preferente» solo te invita a revisar.",
 		"freeze": "<strong>Congelar pone la fecha en pausa.</strong> El paquete vuelve a los avisos cuando lo sacas.",
 		"oldest": "<strong>Los paquetes más antiguos salen primero.</strong> Cuando cocinas una receta, el stock se vacía por orden de fecha.",
@@ -27,7 +27,7 @@
 	},
 	"household": {
 		"title": "Una despensa para todo el hogar.",
-		"text": "Invita a las personas con las que vives. Compartís el inventario, la lista de la compra y las recetas, cada cual con su propia cuenta.",
+		"text": "Invita a las personas con las que vives. Compartís la despensa, la lista de la compra y las recetas, cada cual con su propia cuenta.",
 		"shopping": "<strong>La lista de la compra</strong> reúne lo que ha añadido cada uno.",
 		"alert": "<strong>El aviso de la mañana</strong> informa a todos los miembros de lo que está a punto de caducar.",
 		"own": "<strong>Tienes tu propio hogar</strong>, y puedes unirte a otros, el de tus padres por ejemplo.",
@@ -35,7 +35,7 @@
 	},
 	"assistant": {
 		"title": "Tu asistente de IA lleva la despensa contigo.",
-		"text": "Conecta Mon Garde-Manger a Claude o a ChatGPT. El asistente lee tu inventario y tus recetas, y los actualiza cuando se lo pides, hasta descontar de la despensa lo que acabas de cocinar.",
+		"text": "Conecta Mon Garde-Manger a Claude o a ChatGPT. El asistente lee tu despensa y tus recetas, y las actualiza cuando se lo pides, hasta descontar de la despensa lo que acabas de cocinar.",
 		"groceries": "<strong>Al volver de la compra</strong>, mándale una foto: añade los productos a tu despensa.",
 		"dinner": "<strong>Para la cena</strong>, te propone una receta con lo que está a punto de caducar y la guarda si te gusta.",
 		"before": "<strong>Antes de ir a comprar</strong>, prepara tu lista con lo que se está acabando y las recetas que quieres hacer.",

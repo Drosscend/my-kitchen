@@ -1,17 +1,17 @@
 {
 	"title": "A shopping list tied to your pantry.",
-	"lead": "When you finish a product, Mon Garde-Manger adds it to your list. Back from the shop, what you ticked goes into your inventory: nothing to type twice.",
+	"lead": "When you finish a product, Mon Garde-Manger adds it to your list. Back from the shop, what you ticked goes into your pantry: nothing to type twice.",
 	"list_alt": "List of 23 items sorted by aisle, with the cheapest shop and its price next to almost all of them, and the planned recipe on the right.",
 	"fills": {
 		"title": "A list that fills up before you shop.",
 		"text": "Part of the list comes from your stock and your recipes. You complete it by typing a few letters: the aisle of an everyday product is already filled in.",
-		"ran_out_alt": "Inventory on a phone: the basmati rice is at zero and a message says it has been added to the shopping list, with a “Undo” button.",
+		"ran_out_alt": "Pantry on a phone: the basmati rice is at zero and a message says it has been added to the shopping list, with an “Undo” button.",
 		"ran_out_title": "What you have just finished",
-		"ran_out": "The rice drops to zero in the inventory: it joins the list. If you do not plan to buy more, you take it off the list.",
+		"ran_out": "The rice drops to zero in the pantry: it joins the list. If you do not plan to buy more, you take it off the list.",
 		"threshold": "For what must never run out, set a low stock threshold. The product is added as soon as you fall below it.",
 		"recipe_alt": "Ingredients of a tabbouleh: the couscous, tomatoes and cucumber are to buy, the others are in stock.",
 		"recipe_title": "What a recipe needs",
-		"recipe": "Planning a tabbouleh? From <recipes>the recipe</recipes>, “Add to the shopping list” lists the couscous, tomatoes and cucumber missing from your inventory.",
+		"recipe": "Planning a tabbouleh? From <recipes>the recipe</recipes>, “Add to the shopping list” lists the couscous, tomatoes and cucumber missing from your pantry.",
 		"several": "Planning several recipes? Their needs add up, minus what you already have."
 	},
 	"store": {
@@ -34,12 +34,12 @@
 	},
 	"back": {
 		"store_alt": "“Dates of the fresh products” screen: the tomatoes and the cucumber have their date, the avocados are waiting for theirs.",
-		"pantry_alt": "Inventory once the shopping is put away: the same products, with their quantity and their expiry date.",
-		"title": "Back home, your shopping goes into the inventory.",
+		"pantry_alt": "Pantry once the shopping is put away: the same products, with their quantity and their expiry date.",
+		"title": "Back home, your shopping goes into the pantry.",
 		"text": "“Put my shopping away” takes your basket, quantities included. The app offers a date for fresh products: three days, a week, two weeks or the one on the pack.",
 		"known": "<strong>A product you already have</strong> gets a new pack, with its own date.",
-		"first": "<strong>What expires first</strong> then moves to the top of the inventory, thanks to the <expiry>expiry date tracking</expiry>.",
-		"household": "<strong>Household products</strong> leave the list without going into the inventory, unless you tick them.",
+		"first": "<strong>What expires first</strong> then moves to the top of the pantry, thanks to the <expiry>expiry date tracking</expiry>.",
+		"household": "<strong>Household products</strong> leave the list without going into the pantry, unless you tick them.",
 		"receipt": "<strong>A till receipt</strong> does the same: <prices>scan it</prices>, and the price of each product is remembered."
 	},
 	"assistant": {

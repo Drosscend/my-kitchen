@@ -15,7 +15,7 @@
 	"property": {
 		"title": "Intellectual property",
 		"site": "The code, texts and visuals of the site belong to Kévin Véronési, unless stated otherwise. Any reproduction requires prior consent.",
-		"yours": "The inventory, shopping list and recipes you enter remain yours: they are only used to provide you with the service."
+		"yours": "The pantry, shopping list and recipes you enter remain yours: they are only used to provide you with the service."
 	},
 	"terms": {
 		"title": "Terms of use",
@@ -47,14 +47,14 @@
 		"account": "Your account keeps your email address, your first name, your language, your time zone and your password, stored as a hash and never in clear. This data is needed for the service you ask for when you create an account. The other members of your households see your first name and your address.",
 		"deletion_title": "Deleting the account",
 		"deletion": "When you delete your account, you can say why. Your answer is sent by email to the publisher with the age of the account, without your name or address, and the reason you chose is counted in the audience measurement. It is only used to improve the application.",
-		"content_title": "Inventory, shopping and recipes",
+		"content_title": "Pantry, shopping and recipes",
 		"content": "Ingredients, their packs and expiry dates, the shopping list, your purchases with their shop and price, and the recipes belong to your household. Only its members and the assistants they allow have access to them, apart from what you share yourself in cooking mode.",
 		"cooking_title": "Shared cooking mode",
 		"cooking": "Starting a cooking session creates a copy of the recipe, which anyone who knows its six-digit code can read without an account. It stops being accessible six hours after its last change, or after the end of the last timer if that comes later, and is then deleted.",
 		"google_title": "Signing in with Google",
 		"google": "If you choose to sign in with Google or to link your Google account, Google passes on your name, your email address, the fact that it is verified and your Google identifier. The identifier is kept to recognise you the next times you sign in, until you unlink it or delete your account, along with your address and first name if signing in creates your account. The application never receives your Google password and accesses no other data of your Google account. Google handles this information according to its <policy>privacy policy</policy>.",
 		"assistants_title": "Connected assistants",
-		"assistants": "When you allow an assistant (Claude, ChatGPT…) on the consent page, it can read and change, on your behalf, the inventory, the shopping list, the purchases and the recipes of all your households. The application keeps this authorisation, the name of the assistant, the dates it was allowed and last used, and its tokens as hashes. What the assistant reads is then processed by its publisher, according to its own privacy policy, sometimes outside the European Union. You can revoke this access at any time from your account.",
+		"assistants": "When you allow an assistant (Claude, ChatGPT…) on the consent page, it can read and change, on your behalf, the pantry, the shopping list, the purchases and the recipes of all your households. The application keeps this authorisation, the name of the assistant, the dates it was allowed and last used, and its tokens as hashes. What the assistant reads is then processed by its publisher, according to its own privacy policy, sometimes outside the European Union. You can revoke this access at any time from your account.",
 		"receipts_title": "Reading receipts",
 		"receipts": "When you scan a receipt, the picture or the PDF and the names of the products of your household are sent to Anthropic, in the United States, whose Claude model reads the lines. Your name and address are not attached, but what is printed on the receipt can be seen: hide a card number if you do not want to send it. The application deletes the file as soon as it is read and only keeps the lines. Anthropic may keep what was sent for 30 days, and longer if it detects abuse. You can record your purchases without scanning a receipt.",
 		"mails_title": "Emails",
@@ -80,7 +80,7 @@
 	"retention": {
 		"title": "How long data is kept",
 		"account": "Account: as long as you do not delete it from the account page, which erases it immediately and for good.",
-		"content": "Inventory, shopping list, purchases and recipes: as long as their household exists. A household you are the only member of is deleted with your account. A shared household stays with its other members, with everything in it.",
+		"content": "Pantry, shopping list, purchases and recipes: as long as their household exists. A household you are the only member of is deleted with your account. A shared household stays with its other members, with everything in it.",
 		"links": "Address confirmation links: 24 hours. Password reset links: 1 hour.",
 		"cooking": "Shared cooking sessions: out of reach 6 hours after their last change, or at the end of the last timer if that comes later, then deleted when another session starts.",
 		"devices": "Notified devices: until they are removed, or until the browser cancels the subscription.",

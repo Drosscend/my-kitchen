@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "What can the assistant do in my pantry?",
-		"answer": "It reads and changes, when you ask, the inventory, the shopping list, the recipes and the history of your purchases. It only sees the households you belong to, and you remove its access whenever you like."
+		"answer": "It reads and changes, when you ask, the pantry, the shopping list, the recipes and the history of your purchases. It only sees the households you belong to, and you remove its access whenever you like."
 	},
 	"dates": {
 		"question": "What is the difference between a use-by date and a best-before date?",
@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "How am I warned before a product expires?",
-		"answer": "What expires first moves to the top of the inventory. In the morning, you get an email when products are close to their date or past it, and the same alert can arrive as a notification. You choose how many days ahead for each category on the page of your household. The person who created the household can also turn date tracking off altogether."
+		"answer": "What expires first moves to the top of the pantry. In the morning, you get an email when products are close to their date or past it, and the same alert can arrive as a notification. You choose how many days ahead for each category on the page of your household. The person who created the household can also turn date tracking off altogether."
 	},
 	"guests": {
 		"question": "Do my friends need an account to cook with me?",
@@ -30,7 +30,7 @@
 	},
 	"family": {
 		"question": "Can I share my pantry with my family?",
-		"answer": "Yes. You invite the people in your household by email or with a link, and you share the inventory, the shopping list and the recipes. Everyone has their own free account, and there is no limit on the number of people."
+		"answer": "Yes. You invite the people in your household by email or with a link, and you share the pantry, the shopping list and the recipes. Everyone has their own free account, and there is no limit on the number of people."
 	},
 	"leaving": {
 		"question": "What happens when someone leaves the household?",
