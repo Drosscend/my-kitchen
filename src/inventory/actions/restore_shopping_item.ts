@@ -45,6 +45,7 @@ export class RestoreShoppingItem {
 			})
 			.nullable(),
 		isAsked: vine.boolean(),
+		isAnswered: vine.boolean(),
 		category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 		state: vine.enum(INGREDIENT_STATE_VALUES),
 		createdAt: vine.date({ formats: ['iso8601'] }),
@@ -61,7 +62,7 @@ export class RestoreShoppingItem {
 		actor: User,
 		input: InferInput<typeof RestoreShoppingItem.validator>,
 	): Promise<RestoreShoppingItemResult> {
-		const { householdId, ...removed } = await RestoreShoppingItem.validator.validate(input);
+		const { householdId, isAnswered, ...removed } = await RestoreShoppingItem.validator.validate(input);
 
 		return this.transactions.run(async (): Promise<RestoreShoppingItemResult> => {
 			await this.household.acquire(householdId);
@@ -77,7 +78,7 @@ export class RestoreShoppingItem {
 			const twin = findListed(listed, { productId: product?.id, name: item.name, state: item.state });
 
 			if (twin?.isDeclined) {
-				const broughtBack = twin.broughtBack(removed);
+				const broughtBack = twin.broughtBack(removed, isAnswered);
 				await this.shoppingItems.update(broughtBack);
 
 				return ok({ item: broughtBack, isRestored: true });

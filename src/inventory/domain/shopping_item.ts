@@ -257,8 +257,13 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	/**
 	 * What was declined comes back as it was before.
 	 */
-	broughtBack({ wanted, taken, isAsked }: Pick<RemovedShoppingItem, 'wanted' | 'taken' | 'isAsked'>) {
-		return this.#asked({ wanted, taken, isAsked });
+	broughtBack(
+		{ wanted, taken, isAsked }: Pick<RemovedShoppingItem, 'wanted' | 'taken' | 'isAsked'>,
+		isAnswered: boolean,
+	) {
+		const { need } = this.props;
+
+		return new ShoppingItem({ ...this.props, wanted, taken, isAsked, need: need && { ...need, isAnswered } });
 	}
 
 	/**

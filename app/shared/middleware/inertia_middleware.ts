@@ -67,7 +67,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 				  }
 				| undefined,
 			unlisted: session?.flashMessages.get('unlisted') as
-				| (Omit<RemovedShoppingItem, 'createdAt'> & { createdAt: string })
+				| (Omit<RemovedShoppingItem, 'createdAt'> & { createdAt: string; isAnswered: boolean })
 				| undefined,
 			stored: session?.flashMessages.get('stored') as { id: string } | undefined,
 			purchased: session?.flashMessages.get('purchased') as

@@ -437,6 +437,7 @@ test.group('Recipe operations', (group) => {
 			wanted: removed.askedAmount,
 			taken: removed.taken,
 			isAsked: removed.isAsked,
+			isAnswered: removed.need?.isAnswered ?? false,
 			category: removed.category,
 			state: removed.state,
 			createdAt: removed.createdAt.toISOString(),
@@ -458,6 +459,34 @@ test.group('Recipe operations', (group) => {
 		await plan('stew', false);
 		const left = await db.selectFrom('shopping_items').selectAll().execute();
 		assert.lengthOf(left, 0);
+	});
+
+	test('brings back with an item the lesser quantity a member said', async ({ assert }) => {
+		const { ada, householdId, plan, listed, itemOf } = await plannedKitchen();
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const removeItems = await app.container.make(RemoveShoppingItems);
+		const restoreItem = await app.container.make(RestoreShoppingItem);
+		await plan('stew', true);
+		const id = await itemOf('Riz');
+		await updateItem.execute(ada, { householdId, id, wanted: { quantity: 400, unit: 'g' } });
+		const removal = await removeItems.execute(ada, { householdId, ids: [id] });
+		const [removed] = valueOf(removal);
+
+		await restoreItem.execute(ada, {
+			householdId,
+			ingredientId: removed.ingredientId,
+			name: removed.name,
+			wanted: removed.askedAmount,
+			taken: removed.taken,
+			isAsked: removed.isAsked,
+			isAnswered: removed.need?.isAnswered ?? false,
+			category: removed.category,
+			state: removed.state,
+			createdAt: removed.createdAt.toISOString(),
+		});
+
+		const undone = await listed();
+		assert.deepInclude(undone, ['Riz', 400, 'g']);
 	});
 
 	test('lists apart two products of the recipes only an accent tells apart', async ({ assert }) => {
