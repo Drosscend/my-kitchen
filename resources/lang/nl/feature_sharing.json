@@ -14,7 +14,7 @@
 	},
 	"invite": {
 		"title": "Uitnodigen per <email>e-mail</email> of met een link.",
-		"text": "Op de pagina van je huishouden stuur je een uitnodiging naar een e-mailadres, of maak je een link die je in een gesprek plakt. Wie de uitnodiging opent, maakt zo nodig een account aan en doet mee met het huishouden.",
+		"text": "Op de pagina van je huishouden stuur je een uitnodiging naar een e-mailadres, of maak je een link die je in een gesprek plakt. Wie de uitnodiging opent, maakt zo nodig een account aan en doet mee met het huishouden. Wie al een account heeft, vindt de uitnodiging ook onder het belletje in de app.",
 		"seven_days": "<strong>Een uitnodiging is zeven dagen geldig.</strong> Eén link werkt voor meerdere personen, en je trekt hem in wanneer je wilt.",
 		"manage": "<strong>Jij beheert je huishouden</strong>: jij nodigt uit, verwijdert leden en bepaalt hoe vroeg de waarschuwingen komen.",
 		"guest": "<strong>Kookt er een avondje een vriend mee?</strong> Dan is geen uitnodiging of account nodig: de QR-code van de kookmodus scannen is genoeg."

@@ -16,7 +16,7 @@
 	},
 	"digest": {
 		"title": "The morning update.",
-		"text": "At 8 am, you get an email listing the products that have come close to their date, or gone past it, since the last update. The same alert can arrive as a notification on your phone or computer. On a day with nothing new, you get nothing.",
+		"text": "At 8 am, you get an email listing the products that have come close to their date, or gone past it, since the last update. The same alert can arrive as a notification on your phone or computer. It also stays under the bell of the app for 30 days. On a day with nothing new, you get nothing.",
 		"off": "<strong>You can turn the morning update off</strong> from your account, by email as well as by notification.",
 		"untracked": "<strong>Date tracking can be turned off</strong> for the whole household. The app then asks for no date, and keeps those already entered.",
 		"household": "<strong>Your whole household is told</strong> when you <sharing>share your pantry</sharing>.",

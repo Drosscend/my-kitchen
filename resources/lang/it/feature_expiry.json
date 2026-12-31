@@ -16,7 +16,7 @@
 	},
 	"digest": {
 		"title": "Il riepilogo del mattino.",
-		"text": "Alle 8 ricevi un’email con i prodotti che si sono avvicinati alla data, o che l’hanno superata, dall’ultimo riepilogo. Lo stesso avviso può arrivare come notifica sul telefono o sul computer. Se non c’è niente di nuovo, non ricevi nulla.",
+		"text": "Alle 8 ricevi un’email con i prodotti che si sono avvicinati alla data, o che l’hanno superata, dall’ultimo riepilogo. Lo stesso avviso può arrivare come notifica sul telefono o sul computer. Resta anche per 30 giorni sotto la campanella dell’applicazione. Se non c’è niente di nuovo, non ricevi nulla.",
 		"off": "<strong>Il riepilogo del mattino si disattiva</strong> dal tuo account, sia via email sia come notifica.",
 		"untracked": "<strong>Il monitoraggio delle date si disattiva</strong> per tutta la casa. L’app non chiede più nessuna data e conserva quelle già inserite.",
 		"household": "<strong>Tutta la casa riceve l’avviso</strong> quando <sharing>condividi la dispensa</sharing>.",

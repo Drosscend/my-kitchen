@@ -14,7 +14,7 @@
 	},
 	"invite": {
 		"title": "Um convite por <email>e-mail</email> ou por link.",
-		"text": "Na página da sua casa, você envia um convite para um e-mail ou cria um link para colar em uma conversa. A pessoa abre o convite, cria uma conta se ainda não tiver e entra na casa.",
+		"text": "Na página da sua casa, você envia um convite para um e-mail ou cria um link para colar em uma conversa. A pessoa abre o convite, cria uma conta se ainda não tiver e entra na casa. Se ela já tiver uma conta, o convite também espera no sino do aplicativo.",
 		"seven_days": "<strong>Um convite dura sete dias.</strong> O mesmo link pode servir para várias pessoas, e você o cancela quando quiser.",
 		"manage": "<strong>Você gerencia sua casa</strong>: é você quem convida, remove um membro e define a antecedência dos alertas.",
 		"guest": "<strong>Um amigo que cozinha com você uma noite</strong> não precisa de convite nem de conta: é só escanear o QR code do modo cozinha."

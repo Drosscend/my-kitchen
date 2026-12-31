@@ -16,7 +16,7 @@
 	},
 	"digest": {
 		"title": "Het ochtendoverzicht.",
-		"text": "Om 8 uur krijg je een e-mail met de producten die sinds het vorige overzicht hun datum naderen of voorbij zijn. Dezelfde waarschuwing kan ook als melding op je telefoon of computer komen. Is er niets nieuws, dan krijg je niets.",
+		"text": "Om 8 uur krijg je een e-mail met de producten die sinds het vorige overzicht hun datum naderen of voorbij zijn. Dezelfde waarschuwing kan ook als melding op je telefoon of computer komen. Ze blijft ook 30 dagen onder het belletje in de app staan. Is er niets nieuws, dan krijg je niets.",
 		"off": "<strong>Het ochtendoverzicht zet je uit</strong> via je account, zowel de e-mail als de melding.",
 		"untracked": "<strong>Je kunt datums helemaal uitzetten</strong> voor het hele huishouden. De app vraagt dan geen datum meer en bewaart de datums die er al staan.",
 		"household": "<strong>Je hele huishouden krijgt bericht</strong> als je <sharing>je voorraadkast deelt</sharing>.",

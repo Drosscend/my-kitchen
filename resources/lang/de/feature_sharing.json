@@ -14,7 +14,7 @@
 	},
 	"invite": {
 		"title": "Einladen per <email>E-Mail</email> oder Link.",
-		"text": "Auf der Seite deines Haushalts schickst du eine Einladung an eine Adresse oder erstellst einen Link für euren Chat. Die Person öffnet die Einladung, legt ein Konto an, falls sie noch keins hat, und tritt dem Haushalt bei.",
+		"text": "Auf der Seite deines Haushalts schickst du eine Einladung an eine Adresse oder erstellst einen Link für euren Chat. Die Person öffnet die Einladung, legt ein Konto an, falls sie noch keins hat, und tritt dem Haushalt bei. Wer schon ein Konto hat, findet die Einladung auch unter der Glocke in der App.",
 		"seven_days": "<strong>Eine Einladung gilt sieben Tage.</strong> Ein Link kann für mehrere Personen reichen, und du ziehst ihn zurück, wann du willst.",
 		"manage": "<strong>Du verwaltest deinen Haushalt</strong>: Du lädst ein, entfernst Mitglieder und stellst ein, wie früh die Warnungen kommen.",
 		"guest": "<strong>Wer nur einen Abend mit dir kocht</strong>, braucht weder Einladung noch Konto: Es genügt, den QR-Code des Kochmodus zu scannen."

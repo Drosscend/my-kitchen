@@ -14,7 +14,7 @@
 	},
 	"invite": {
 		"title": "Zaproszenie <email>e-mailem</email> albo linkiem.",
-		"text": "Na stronie domu wysyłasz zaproszenie na podany adres albo tworzysz link do wklejenia w rozmowie. Zaproszona osoba otwiera zaproszenie, zakłada konto, jeśli go nie ma, i dołącza do domu.",
+		"text": "Na stronie domu wysyłasz zaproszenie na podany adres albo tworzysz link do wklejenia w rozmowie. Zaproszona osoba otwiera zaproszenie, zakłada konto, jeśli go nie ma, i dołącza do domu. Jeśli ma już konto, zaproszenie czeka też pod dzwonkiem w aplikacji.",
 		"seven_days": "<strong>Zaproszenie jest ważne siedem dni.</strong> Z jednego linku może skorzystać kilka osób, a anulujesz go, kiedy zechcesz.",
 		"manage": "<strong>Swoim domem zarządzasz ty</strong>: zapraszasz, usuwasz domowników i ustawiasz, z jakim wyprzedzeniem przychodzą alerty.",
 		"guest": "<strong>Ktoś, kto wpada pogotować na jeden wieczór</strong>, nie potrzebuje ani zaproszenia, ani konta: wystarczy zeskanować kod QR trybu gotowania."

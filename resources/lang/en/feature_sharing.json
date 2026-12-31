@@ -14,7 +14,7 @@
 	},
 	"invite": {
 		"title": "An invitation by <email>email</email> or with a link.",
-		"text": "From the page of your household, you send an invitation to an address, or you create a link to paste into a conversation. The person opens the invitation, creates an account if they have none, and joins the household.",
+		"text": "From the page of your household, you send an invitation to an address, or you create a link to paste into a conversation. The person opens the invitation, creates an account if they have none, and joins the household. If they already have an account, the invitation also waits under the bell of the app.",
 		"seven_days": "<strong>An invitation lasts seven days.</strong> One link can serve several people, and you cancel it whenever you like.",
 		"manage": "<strong>You manage your household</strong>: you are the one who invites, removes a member and sets how early the alerts come.",
 		"guest": "<strong>A friend who cooks with you one evening</strong> needs neither an invitation nor an account: they scan the QR code of the cooking mode."

@@ -14,7 +14,7 @@
 	},
 	"invite": {
 		"title": "Una invitación por <email>correo</email> o con un enlace.",
-		"text": "Desde la página de tu hogar, envías una invitación a una dirección o creas un enlace para pegarlo en un chat. La persona abre la invitación, crea su cuenta si no la tiene y se une al hogar.",
+		"text": "Desde la página de tu hogar, envías una invitación a una dirección o creas un enlace para pegarlo en un chat. La persona abre la invitación, crea su cuenta si no la tiene y se une al hogar. Si ya tiene una cuenta, la invitación también le espera en la campana de la aplicación.",
 		"seven_days": "<strong>Una invitación dura siete días.</strong> El mismo enlace puede servir para varias personas, y lo cancelas cuando quieras.",
 		"manage": "<strong>Tú gestionas tu hogar</strong>: tú invitas, quitas a un miembro y ajustas la antelación de los avisos.",
 		"guest": "<strong>Alguien que viene a cocinar contigo una noche</strong> no necesita ni invitación ni cuenta: escanea el código QR del modo cocina."

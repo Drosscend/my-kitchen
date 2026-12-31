@@ -22,7 +22,7 @@ export function AnnouncementDetail({
 	const date = useDateFormat();
 
 	return (
-		<article className="flex flex-col items-start gap-3 px-4 pb-5">
+		<article className="flex flex-col items-start gap-3 px-4 pt-1 pb-5">
 			<Button ref={focusOnMount} variant="link" className="gap-1 px-0" onClick={onBack}>
 				<ChevronLeftIcon />
 				{t('notifications.all')}

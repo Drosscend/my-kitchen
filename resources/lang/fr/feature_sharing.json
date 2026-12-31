@@ -14,7 +14,7 @@
 	},
 	"invite": {
 		"title": "Une invitation par <email>e-mail</email> ou par lien.",
-		"text": "Depuis la page de ton foyer, tu envoies une invitation à une adresse, ou tu crées un lien à coller dans une conversation. La personne ouvre l’invitation, crée son compte si elle n’en a pas, et rejoint le foyer.",
+		"text": "Depuis la page de ton foyer, tu envoies une invitation à une adresse, ou tu crées un lien à coller dans une conversation. La personne ouvre l’invitation, crée son compte si elle n’en a pas, et rejoint le foyer. Si elle a déjà un compte, l’invitation l’attend aussi sous la cloche de l’application.",
 		"seven_days": "<strong>Une invitation dure sept jours.</strong> Un même lien peut servir à plusieurs personnes, et tu l’annules quand tu veux.",
 		"manage": "<strong>Tu gères ton foyer</strong> : c’est toi qui invites, qui retires un membre et qui règles les délais des alertes.",
 		"guest": "<strong>Un ami qui cuisine avec toi un soir</strong> n’a besoin ni d’invitation ni de compte : il scanne le QR code du mode cuisine."

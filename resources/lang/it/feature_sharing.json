@@ -14,7 +14,7 @@
 	},
 	"invite": {
 		"title": "Un invito via <email>email</email> o con un link.",
-		"text": "Dalla pagina della tua casa mandi un invito a un indirizzo, oppure crei un link da incollare in una chat. La persona apre l’invito, crea un account se non ne ha uno, ed entra nella casa.",
+		"text": "Dalla pagina della tua casa mandi un invito a un indirizzo, oppure crei un link da incollare in una chat. La persona apre l’invito, crea un account se non ne ha uno, ed entra nella casa. Se ha già un account, l’invito l’aspetta anche sotto la campanella dell’applicazione.",
 		"seven_days": "<strong>Un invito dura sette giorni.</strong> Lo stesso link può servire a più persone, e lo annulli quando vuoi.",
 		"manage": "<strong>La tua casa la gestisci tu</strong>: sei tu a invitare, a rimuovere un membro e a scegliere il preavviso.",
 		"guest": "<strong>Chi cucina con te per una sera</strong> non ha bisogno né di invito né di account: basta scansionare il codice QR della modalità cucina."
