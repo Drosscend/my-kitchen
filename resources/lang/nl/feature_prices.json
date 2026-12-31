@@ -7,7 +7,7 @@
 		"check": "<strong>Je controleert voor je opslaat.</strong> Onzekere regels staan bovenaan, en je kunt alles verbeteren.",
 		"pantry": "<strong>Je boodschappen gaan naar de voorraad</strong> en verdwijnen van <shopping>je boodschappenlijst</shopping>.",
 		"old": "<strong>Een oude bon</strong> vult je geschiedenis aan zonder je voorraad te veranderen.",
-		"alt": "Bon om te controleren op de telefoon: bovenaan een onzekere regel, dan het eten met hoeveelheid en prijs, en het wasmiddel apart."
+		"alt": "Bon om te controleren op de telefoon: bovenaan een onzekere regel, dan wat op de lijst stond en wat niet, elk product met zijn vakje, hoeveelheid en prijs."
 	},
 	"history": {
 		"title": "De kiloprijs, van aankoop tot aankoop.",

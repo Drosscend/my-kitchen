@@ -7,7 +7,7 @@
 		"check": "<strong>You check before saving.</strong> The lines it is not sure of come first, and you can correct everything.",
 		"pantry": "<strong>Your shopping goes into the pantry</strong> and leaves <shopping>your shopping list</shopping>.",
 		"old": "<strong>An old receipt</strong> completes your history without changing your stock.",
-		"alt": "Receipt to check on a phone: one doubtful line at the top, then the food with its quantity and price, and the laundry liquid apart."
+		"alt": "Receipt to check on a phone: one doubtful line at the top, then what was on the list and what was not, each product with its box, its quantity and its price."
 	},
 	"history": {
 		"title": "The price per kilo, from one purchase to the next.",

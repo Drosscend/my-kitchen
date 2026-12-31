@@ -178,16 +178,16 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 							<p className="min-w-0 flex-1 text-base leading-snug text-muted-foreground">
 								<b className="block wrap-break-word text-foreground">{shop.name}</b>
 								{shop.town && <span className="block wrap-break-word">{shop.town}</span>}
-								{dayFormat.longDay(payment.boughtOn)}
+								{dayFormat.day(payment.boughtOn)}
 							</p>
 							{settings.tracksPrices && payment.total !== null && (
-								<b className="shrink-0 text-xl tabular-nums">{money(payment.total)}</b>
+								<b className="shrink-0 text-lg tabular-nums">{money(payment.total)}</b>
 							)}
 							<Button
 								variant="ghost"
 								size="icon"
 								aria-label={t('receipts.edit_payment')}
-								className="-mr-2 size-11 shrink-0 text-muted-foreground"
+								className="-mr-3 -ml-2 size-11 shrink-0 text-muted-foreground"
 								onClick={() => setEditingPayment(true)}
 							>
 								<PencilIcon />

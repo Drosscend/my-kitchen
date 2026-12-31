@@ -7,7 +7,7 @@
 		"check": "<strong>Controlli prima di salvare.</strong> Le righe incerte sono in alto, e puoi correggere tutto.",
 		"pantry": "<strong>La spesa va in dispensa</strong> ed esce dalla <shopping>tua lista della spesa</shopping>.",
 		"old": "<strong>Un vecchio scontrino</strong> completa lo storico senza cambiare le scorte.",
-		"alt": "Scontrino da controllare sul telefono: una riga incerta in alto, poi gli alimentari con quantità e prezzo, e il detersivo a parte."
+		"alt": "Scontrino da controllare sul telefono: una riga incerta in alto, poi ciò che era nella lista e ciò che non c’era, ogni prodotto con la sua casella, la quantità e il prezzo."
 	},
 	"history": {
 		"title": "Il prezzo al chilo, da un acquisto all’altro.",

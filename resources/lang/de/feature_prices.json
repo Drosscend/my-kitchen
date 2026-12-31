@@ -7,7 +7,7 @@
 		"check": "<strong>Du prüfst vor dem Speichern.</strong> Unsichere Zeilen stehen oben, und du kannst alles korrigieren.",
 		"pantry": "<strong>Deine Einkäufe kommen in den Vorrat</strong> und verschwinden von <shopping>deiner Einkaufsliste</shopping>.",
 		"old": "<strong>Ein alter Kassenbon</strong> ergänzt deinen Verlauf, ohne den Vorrat zu ändern.",
-		"alt": "Kassenbon zum Prüfen auf dem Handy: oben eine unsichere Zeile, dann die Lebensmittel mit Menge und Preis und das Waschmittel getrennt davon."
+		"alt": "Kassenbon zum Prüfen auf dem Handy: oben eine unsichere Zeile, dann was auf der Liste stand und was nicht, jedes Produkt mit Kästchen, Menge und Preis."
 	},
 	"history": {
 		"title": "Der Kilopreis, von Einkauf zu Einkauf.",

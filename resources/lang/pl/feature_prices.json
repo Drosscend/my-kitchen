@@ -7,7 +7,7 @@
 		"check": "<strong>Sprawdzasz przed zapisaniem.</strong> Niepewne pozycje są na górze i wszystko możesz poprawić.",
 		"pantry": "<strong>Zakupy trafiają do spiżarni</strong> i znikają z <shopping>twojej listy zakupów</shopping>.",
 		"old": "<strong>Stary paragon</strong> uzupełnia historię, nie zmieniając zapasów.",
-		"alt": "Paragon do sprawdzenia na telefonie: na górze niepewna pozycja, potem żywność z ilością i ceną, a płyn do prania osobno."
+		"alt": "Paragon do sprawdzenia na telefonie: na górze niepewna pozycja, potem to, co było na liście, i to, czego nie było, każdy produkt z polem wyboru, ilością i ceną."
 	},
 	"history": {
 		"title": "Cena za kilogram, od zakupu do zakupu.",

@@ -7,7 +7,7 @@
 		"check": "<strong>Tu vérifies avant d’enregistrer.</strong> Les lignes dont la lecture n’est pas sûre sont en haut, et tu peux tout corriger.",
 		"pantry": "<strong>Tes achats vont dans le garde-manger</strong> et quittent <shopping>ta liste de courses</shopping>.",
 		"old": "<strong>Un ancien ticket</strong> complète ton historique sans changer ton stock.",
-		"alt": "Ticket à vérifier sur téléphone : une ligne douteuse en haut, puis les produits alimentaires avec leur quantité et leur prix, et la lessive dans « Le reste »."
+		"alt": "Ticket à vérifier sur téléphone : une ligne douteuse en haut, puis ce qui était sur la liste et ce qui n’y était pas, chaque produit avec sa case, sa quantité et son prix."
 	},
 	"history": {
 		"title": "Le prix au kilo, d’un achat à l’autre.",

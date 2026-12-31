@@ -7,7 +7,7 @@
 		"check": "<strong>Lo revisas antes de guardar.</strong> Las líneas dudosas están arriba, y puedes corregirlo todo.",
 		"pantry": "<strong>Tu compra pasa a la despensa</strong> y sale de <shopping>tu lista de la compra</shopping>.",
 		"old": "<strong>Un tique antiguo</strong> completa tu historial sin cambiar tu stock.",
-		"alt": "Tique por revisar en el móvil: una línea dudosa arriba, luego los alimentos con su cantidad y su precio, y el detergente aparte."
+		"alt": "Tique por revisar en el móvil: una línea dudosa arriba, luego lo que estaba en la lista y lo que no, cada producto con su casilla, su cantidad y su precio."
 	},
 	"history": {
 		"title": "El precio por kilo, de una compra a otra.",

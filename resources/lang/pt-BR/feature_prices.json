@@ -7,7 +7,7 @@
 		"check": "<strong>Você confere antes de salvar.</strong> As linhas duvidosas ficam no topo, e você pode corrigir tudo.",
 		"pantry": "<strong>Suas compras vão para a despensa</strong> e saem da <shopping>sua lista de compras</shopping>.",
 		"old": "<strong>Um cupom antigo</strong> completa seu histórico sem mudar a despensa.",
-		"alt": "Cupom para conferir no celular: uma linha duvidosa no topo, depois os alimentos com quantidade e preço, e o sabão líquido à parte."
+		"alt": "Cupom para conferir no celular: uma linha duvidosa no topo, depois o que estava na lista e o que não estava, cada produto com sua caixa, sua quantidade e seu preço."
 	},
 	"history": {
 		"title": "O preço por quilo, de uma compra a outra.",
