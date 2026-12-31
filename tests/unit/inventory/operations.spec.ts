@@ -556,6 +556,42 @@ test.group('Inventory operations', (group) => {
 		);
 	});
 
+	test('makes one line of a product and of the item written by hand under its name', async ({ assert }) => {
+		const { ada, household, householdId, id } = await sharedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const addIngredient = await app.container.make(AddIngredient);
+		const updateIngredient = await app.container.make(UpdateIngredient);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+
+		const items = [
+			{ name: 'Riz' },
+			{ name: 'Yaourts' },
+			{ name: 'Skyr', amount: { quantity: 3, unit: 'piece' } },
+		] as const;
+
+		await addItems.execute(ada, { householdId, items: [...items] });
+
+		const rice = await addIngredient.execute(ada, {
+			householdId,
+			name: 'riz',
+			quantity: 200,
+			unit: 'g',
+			category: 'starches',
+		});
+
+		await updateIngredient.execute(ada, { householdId, id, name: 'Skyr' });
+		const listed = await shoppingList.execute(ada, household);
+
+		assert.sameDeepMembers(
+			(listed ?? []).map(({ name, ingredientId, wanted }) => [name, ingredientId, wanted?.quantity ?? null]),
+			[
+				['Lait', null, null],
+				['riz', valueOf(rice).id, null],
+				['Skyr', id, 3],
+			],
+		);
+	});
+
 	test('keeps one item when another takes its name', async ({ assert }) => {
 		const { ada, household, householdId } = await sharedKitchen();
 		const addItems = await app.container.make(AddShoppingItems);

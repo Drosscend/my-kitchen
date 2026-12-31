@@ -24,6 +24,7 @@ import { StockChanged } from '#inventory/events/stock_changed';
 import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
+import { StockWriter } from '#inventory/services/stock_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
@@ -63,6 +64,7 @@ export class AddIngredient {
 		private readonly settings: InventorySettingsQuery,
 		private readonly pantryProducts: PantryProductsQuery,
 		private readonly ingredients: IngredientRepository,
+		private readonly stock: StockWriter,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -130,6 +132,7 @@ export class AddIngredient {
 					: stocked.value;
 
 			await (restocked?.ok ? this.ingredients.update(ingredient) : this.ingredients.insert(ingredient));
+			await this.stock.linkItem(ingredient);
 			await StockChanged.dispatch(actor, householdId);
 
 			return ok(ingredient);

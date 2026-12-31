@@ -201,10 +201,14 @@ test.group('Shopping list', (group) => {
 		await listItems(user, [{ name: 'Lait' }]);
 
 		const path = await householdPath(user);
+		await client
+			.patch(`${path}/inventory/${milk.id}`)
+			.loginAs(user)
+			.form({ name: 'Lait d’avoine', category: 'drinks' });
 		await client.delete(`${path}/inventory/${milk.id}`).loginAs(user);
 
 		const items = await storedItems(user);
-		assert.containsSubset(items, [{ name: 'Lait', ingredient_id: null }]);
+		assert.containsSubset(items, [{ name: 'Lait d’avoine', category: 'drinks', ingredient_id: null }]);
 	});
 
 	test('puts a removed item back as it was, once', async ({ client, assert }) => {

@@ -60,7 +60,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 Part of the inventory capability.
 
-**Shopping item** ("Article"): something to buy. An item linked to an ingredient takes its name, its category and its state from it; an ingredient has one item at most. A member renames any other, unless a planned recipe needs it. The new name counts as in an item just added: it links the item to the ingredient that bears it, brings the category of a common product, and gives way to an item already on the list.
+**Shopping item** ("Article"): something to buy. An item linked to an ingredient takes its name, its category and its state from it; an ingredient has one item at most. A member renames any other, unless a planned recipe needs it. The new name counts as in an item just added: it links the item to the ingredient that bears it, brings the category of a common product, and gives way to an item already on the list. An item written by hand is linked in turn once its product reaches the pantry.
 
 **Wanted quantity** ("à acheter"): how much to buy, once somebody says it, and at least what the planned recipes need, unless a member says less knowing it. The list never guesses one.
 

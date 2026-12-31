@@ -6,6 +6,7 @@ import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { StockChanged } from '#inventory/events/stock_changed';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
+import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
@@ -25,6 +26,7 @@ export class RemoveIngredient {
 		private readonly household: HouseholdLock,
 		private readonly roles: HouseholdRoleQuery,
 		private readonly ingredients: IngredientRepository,
+		private readonly shoppingItems: ShoppingItemRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -37,6 +39,14 @@ export class RemoveIngredient {
 
 			if (!role) {
 				return err({ type: 'household_not_found' });
+			}
+
+			const listed = await this.shoppingItems.listForHousehold(householdId);
+			const item = listed.find(({ ingredientId }) => ingredientId === id);
+
+			// The item outlives its ingredient: it takes its own copy of the name, category and state it has now.
+			if (item) {
+				await this.shoppingItems.update(item);
 			}
 
 			const isRemoved = await this.ingredients.delete(householdId, id);
