@@ -39,9 +39,7 @@
 	},
 	"menu": {
 		"manage": "Gestionar {household}",
-		"current": "Hogar: {household}",
-		"current_invited": "Hogar: {household}, invitación recibida",
-		"invitations": "{count, plural, one {Invitación} other {Invitaciones}}"
+		"current": "Hogar: {household}"
 	},
 	"leave": {
 		"action": "Dejar el hogar",

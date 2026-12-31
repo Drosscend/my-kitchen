@@ -62,7 +62,7 @@
 		"mails_memory": "So as not to send you the same reminder twice, the application remembers the packs already mentioned and the date of sending.",
 		"mails_invited": "When a member invites someone by email, the invited address is kept until they answer, and at the latest until the night after the invitation expires, seven days later.",
 		"push_title": "Notifications",
-		"push": "If you turn notifications on for a device, the application keeps its name, such as Chrome on Windows, the notification address given by your browser and its encryption keys. They are used for expiry reminders, security alerts and to tell you when a recipe is started. The messages are encrypted and go through the notification service of your browser (Google, Apple, Mozilla or Microsoft), sometimes outside the European Union. You can remove a device at any time from your account.",
+		"push": "If you turn notifications on for a device, the application keeps its name, such as Chrome on Windows, the notification address given by your browser and its encryption keys. They are used for expiry reminders, security alerts, invitations, and to tell you when a recipe is started or when a member joins or leaves a household. The messages are encrypted and go through the notification service of your browser (Google, Apple, Mozilla or Microsoft), sometimes outside the European Union. You can remove a device at any time from your account.",
 		"security_title": "Security",
 		"security": "To limit abuse, your IP address is used to count attempts to sign in, sign up and send emails. This count stays in memory, is never stored in the database and is cleared after an hour at most.",
 		"audience_title": "Audience measurement",

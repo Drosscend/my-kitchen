@@ -39,9 +39,7 @@
 	},
 	"menu": {
 		"manage": "Gérer {household}",
-		"current": "Foyer : {household}",
-		"current_invited": "Foyer : {household}, invitation reçue",
-		"invitations": "{count, plural, one {Invitation} other {Invitations}}"
+		"current": "Foyer : {household}"
 	},
 	"leave": {
 		"action": "Quitter le foyer",

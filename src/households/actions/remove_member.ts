@@ -2,6 +2,7 @@ import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
+import { MemberLeft } from '#households/events/member_left';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdInvitationRepository } from '#households/repositories/household_invitation_repository';
 import { HouseholdRepository } from '#households/repositories/household_repository';
@@ -12,7 +13,12 @@ import type { CreatorStaysError, MemberNotFoundError, NotCreatorError } from '#h
 import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
-type RemoveMemberResult = Result<void, NotCreatorError | CreatorStaysError | MemberNotFoundError>;
+type RemoveMemberError = NotCreatorError | CreatorStaysError | MemberNotFoundError;
+
+interface RemovedMember {
+	memberName: string;
+	householdName: string;
+}
 
 /**
  * The open links and the invitation of the address end with the membership, or the member would come back alone.
@@ -32,14 +38,17 @@ export class RemoveMember {
 		private readonly transactions: TransactionManager,
 	) {}
 
-	async execute(actor: User, input: InferInput<typeof RemoveMember.validator>): Promise<RemoveMemberResult> {
+	async execute(
+		actor: User,
+		input: InferInput<typeof RemoveMember.validator>,
+	): Promise<Result<void, RemoveMemberError>> {
 		const { householdId, memberId } = await RemoveMember.validator.validate(input);
 
-		return this.transactions.run(async (): Promise<RemoveMemberResult> => {
-			await this.households.lock(householdId);
+		const removed = await this.transactions.run(async (): Promise<Result<RemovedMember, RemoveMemberError>> => {
+			const household = await this.households.lock(householdId);
 			const role = await this.roles.execute(actor, householdId);
 
-			if (role !== 'creator') {
+			if (!household || role !== 'creator') {
 				return err({ type: 'not_creator' });
 			}
 
@@ -57,7 +66,20 @@ export class RemoveMember {
 
 			await this.invitations.deleteOpenTo(householdId, member.email);
 
-			return ok(undefined);
+			return ok({ memberName: member.name, householdName: household.name });
 		});
+
+		if (!removed.ok) {
+			return removed;
+		}
+
+		const { memberName, householdName } = removed.value;
+		await MemberLeft.dispatch(
+			{ id: memberId, name: memberName },
+			{ id: householdId, name: householdName },
+			actor.getIdentifier(),
+		);
+
+		return ok(undefined);
 	}
 }

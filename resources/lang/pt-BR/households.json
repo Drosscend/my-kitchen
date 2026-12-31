@@ -39,9 +39,7 @@
 	},
 	"menu": {
 		"manage": "Gerenciar {household}",
-		"current": "Casa: {household}",
-		"current_invited": "Casa: {household}, convite recebido",
-		"invitations": "{count, plural, one {Convite} other {Convites}}"
+		"current": "Casa: {household}"
 	},
 	"leave": {
 		"action": "Sair da casa",

@@ -10,6 +10,7 @@ import {
 	InvitationIdentifier,
 	invitationPath,
 } from '#households/domain/household_invitation';
+import { InvitationSent } from '#households/events/invitation_sent';
 import HouseholdInvitationMail from '#households/mails/household_invitation_mail';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdInvitationRepository } from '#households/repositories/household_invitation_repository';
@@ -50,35 +51,51 @@ export class InviteByEmail {
 
 		const token = generateSecureToken();
 
-		return this.transactions.run(async (): Promise<InviteByEmailResult> => {
-			const household = await this.households.lock(householdId);
-			const role = await this.roles.execute(actor, householdId);
+		const invited = await this.transactions.run(
+			async (): Promise<Result<{ householdName: string }, NotCreatorError>> => {
+				const household = await this.households.lock(householdId);
+				const role = await this.roles.execute(actor, householdId);
 
-			if (!household || role !== 'creator') {
-				return err({ type: 'not_creator' });
-			}
+				if (!household || role !== 'creator') {
+					return err({ type: 'not_creator' });
+				}
 
-			await this.invitations.create({
-				id: InvitationIdentifier.generate(),
-				householdId,
-				invitedById: actor.getIdentifier(),
-				email: email.value,
-				tokenHash: token.hash,
-				expiresAt: DateTime.now().plus({ days: INVITATION_VALIDITY_DAYS }).toJSDate(),
-			});
+				await this.invitations.create({
+					id: InvitationIdentifier.generate(),
+					householdId,
+					invitedById: actor.getIdentifier(),
+					email: email.value,
+					tokenHash: token.hash,
+					expiresAt: DateTime.now().plus({ days: INVITATION_VALIDITY_DAYS }).toJSDate(),
+				});
 
-			await mail.sendLater(
-				new HouseholdInvitationMail(
-					{ email: email.value.toString(), locale: actor.locale, timeZone: actor.timeZone },
-					{
-						inviterName: actor.name,
-						householdName: household.name,
-						url: `${appUrl}${invitationPath(token.value)}`,
-					},
-				),
-			);
+				await mail.sendLater(
+					new HouseholdInvitationMail(
+						{ email: email.value.toString(), locale: actor.locale, timeZone: actor.timeZone },
+						{
+							inviterName: actor.name,
+							householdName: household.name,
+							url: `${appUrl}${invitationPath(token.value)}`,
+						},
+					),
+				);
 
-			return ok(undefined);
+				return ok({ householdName: household.name });
+			},
+		);
+
+		if (!invited.ok) {
+			return invited;
+		}
+
+		await InvitationSent.dispatch({
+			householdId,
+			householdName: invited.value.householdName,
+			inviterName: actor.name,
+			email: email.value,
+			path: invitationPath(token.value),
 		});
+
+		return ok(undefined);
 	}
 }

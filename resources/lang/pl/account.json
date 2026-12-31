@@ -62,7 +62,9 @@
 		"failed": "Nie udało się włączyć powiadomień w tej przeglądarce, spróbuj później",
 		"title": "Powiadomienia",
 		"this_device_added": "To urządzenie, dodano {day}",
-		"device_added": "Dodano {day}"
+		"device_added": "Dodano {day}",
+		"invitations": "Zaproszenia",
+		"household": "Domownicy"
 	},
 	"delete": {
 		"consequence": "Konto znika od razu. Domy, które dzielisz z innymi, zostają u pozostałych domowników.",
@@ -75,13 +77,6 @@
 		"skip": "Pomiń",
 		"continue": "Dalej",
 		"account_email": "Adres e-mail konta"
-	},
-	"invitations": {
-		"title": "Otrzymane zaproszenia",
-		"invited_by": "{inviter} zaprasza cię do domu „{household}”",
-		"until": "Do {day}",
-		"decline": "Odrzuć",
-		"join": "Dołącz"
 	},
 	"title": "Konto",
 	"profile": "Profil",

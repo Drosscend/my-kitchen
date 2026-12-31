@@ -5,12 +5,13 @@ import { BellIcon, SettingsIcon } from 'lucide-react';
 import { useState } from 'react';
 import { client } from '~/client';
 import { NotificationList } from '~/components/notification_list';
+import { ReceivedInvitations } from '~/components/received_invitations';
 import { Button } from '~/components/ui/button';
 import { useTranslate } from '~/lib/translate';
 
 export function NotificationBell() {
 	const t = useTranslate();
-	const { receivedNotifications: notifications } = usePage().props;
+	const { receivedNotifications: notifications, invitations = [] } = usePage().props;
 	const [isOpen, setIsOpen] = useState(false);
 	const [readUntil, setReadUntil] = useState('');
 	const reading = useHttp({ route: 'account.notifications.read' });
@@ -20,6 +21,8 @@ export function NotificationBell() {
 	}
 
 	const unreadCount = notifications.filter(({ isUnread, createdAt }) => isUnread && createdAt > readUntil).length;
+
+	const pendingCount = unreadCount + invitations.length;
 
 	function handleOpenChange(willBeOpen: boolean) {
 		setIsOpen(willBeOpen);
@@ -39,18 +42,18 @@ export function NotificationBell() {
 					<Button
 						variant="ghost"
 						size="icon-lg"
-						aria-label={t('notifications.bell', { count: unreadCount })}
+						aria-label={t('notifications.bell', { count: pendingCount })}
 						className="relative"
 					/>
 				}
 			>
 				<BellIcon className="size-5" />
-				{unreadCount > 0 && (
+				{pendingCount > 0 && (
 					<span
 						aria-hidden
 						className="absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-destructive px-1 text-[0.6875rem] leading-none font-bold text-white tabular-nums"
 					>
-						{unreadCount}
+						{pendingCount}
 					</span>
 				)}
 			</PopoverTrigger>
@@ -78,7 +81,10 @@ export function NotificationBell() {
 					</Button>
 				</div>
 				<div className="min-h-0 overflow-y-auto overscroll-contain">
-					<NotificationList notifications={notifications} onFollow={() => setIsOpen(false)} />
+					{invitations.length > 0 && <ReceivedInvitations invitations={invitations} onJoin={() => setIsOpen(false)} />}
+					{(notifications.length > 0 || invitations.length === 0) && (
+						<NotificationList notifications={notifications} onFollow={() => setIsOpen(false)} />
+					)}
 				</div>
 			</PopoverContent>
 		</Popover>

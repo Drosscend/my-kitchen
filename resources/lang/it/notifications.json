@@ -6,5 +6,12 @@
 	"unread": "Non letta",
 	"today": "Oggi",
 	"this_week": "Questa settimana",
-	"earlier": "Prima"
+	"earlier": "Prima",
+	"invitations": "Inviti ricevuti",
+	"invitation": {
+		"invited_by": "{inviter} ti invita in {household}",
+		"until": "Scade: {day}",
+		"decline": "Rifiuta",
+		"join": "Entra"
+	}
 }

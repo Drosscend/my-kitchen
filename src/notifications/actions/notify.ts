@@ -10,9 +10,21 @@ import type { NotificationContent } from '#notifications/domain/notification';
 interface NotifyParams {
 	userId: UserIdentifier;
 	householdId?: HouseholdIdentifier;
-	alert: NotifyDevicesParams['alert'];
 	content: NotificationContent;
 }
+
+const ALERTS: Record<NotificationContent['type'], NotifyDevicesParams['alert']> = {
+	expiry_digest: 'expiry',
+	household_cooking: 'householdCooking',
+	member_joined: 'household',
+	member_left: 'household',
+	membership_ended: 'household',
+	password_changed: 'security',
+	email_changed: 'security',
+	google_linked: 'security',
+	google_unlinked: 'security',
+	application_connected: 'security',
+};
 
 /**
  * The bell keeps what the devices only show once, whatever the settings. It runs after the commit of the change it
@@ -25,13 +37,17 @@ export class Notify {
 		private readonly devices: NotifyDevices,
 	) {}
 
-	async execute({ userId, householdId, alert, content }: NotifyParams) {
+	async execute({ userId, householdId, content }: NotifyParams) {
 		try {
 			await this.notifications.create({ userId, householdId: householdId ?? null, content });
 		} catch (error) {
 			logger.error({ err: error, userId: userId.toString(), type: content.type }, 'notification not kept');
 		}
 
-		await this.devices.execute({ userId, alert, message: (i18n) => notificationMessage(i18n, content) });
+		await this.devices.execute({
+			userId,
+			alert: ALERTS[content.type],
+			message: (i18n) => notificationMessage(i18n, content),
+		});
 	}
 }

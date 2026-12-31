@@ -11,6 +11,8 @@ export class NotificationIdentifier extends Identifier<'NotificationIdentifier'>
 export type NotificationContent =
 	| ({ type: 'expiry_digest' } & ExpiryDigest)
 	| { type: 'household_cooking'; recipeTitle: string; memberName: string; code: string }
+	| { type: 'member_joined' | 'member_left'; memberName: string; household: { id: string; name: string } }
+	| { type: 'membership_ended'; householdName: string }
 	| { type: 'password_changed' | 'google_linked' | 'google_unlinked' }
 	| { type: 'email_changed'; email: string }
 	| { type: 'application_connected'; client: string };

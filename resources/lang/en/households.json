@@ -39,9 +39,7 @@
 	},
 	"menu": {
 		"manage": "Manage {household}",
-		"current": "Household: {household}",
-		"current_invited": "Household: {household}, invitation received",
-		"invitations": "{count, plural, one {Invitation} other {Invitations}}"
+		"current": "Household: {household}"
 	},
 	"leave": {
 		"action": "Leave the household",

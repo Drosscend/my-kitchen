@@ -18,6 +18,22 @@ export function notificationMessage(i18n: I18n, content: NotificationContent): P
 				body: i18n.t('push.cooking.other_member', { name: content.memberName }),
 				url: `/cook/${content.code}`,
 			};
+		case 'member_joined':
+		case 'member_left':
+			return {
+				title: i18n.t(`push.household.${content.type}.title`, {
+					name: content.memberName,
+					household: content.household.name,
+				}),
+				body: i18n.t(`push.household.${content.type}.body`),
+				url: `/households/${content.household.id}`,
+			};
+		case 'membership_ended':
+			return {
+				title: i18n.t('push.household.membership_ended.title', { household: content.householdName }),
+				body: i18n.t('push.household.membership_ended.body'),
+				url: '/inventory',
+			};
 		case 'password_changed':
 		case 'email_changed':
 		case 'google_linked':

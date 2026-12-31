@@ -26,7 +26,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Creator**: the member who created a household, who manages it and is never removed from it: its name, its invitations, its warning days, and whether it follows dates and prices. A household whose creator deleted their account has none, and nobody manages it.
 
-**Invitation**: a link its creator makes to join a household, open seven days to whoever holds it, mailed to an address or handed out. One mailed also waits on the account page of its address, signalled in the household menu of the header, until that address joins or declines it. Once expired, it is deleted the next night, with the address it holds. Removing a member ends the links and the invitation of their address. Joining needs a confirmed address.
+**Invitation**: a link its creator makes to join a household, open seven days to whoever holds it, mailed to an address or handed out. One mailed also waits at the top of the bell of its address, and is pushed to its devices, until that address joins or declines it. Once expired, it is deleted the next night, with the address it holds. Removing a member ends the links and the invitation of their address. Joining needs a confirmed address.
 
 ## Inventory
 
@@ -142,11 +142,11 @@ Part of the inventory capability.
 
 **Notification**: something the application tells a user, kept thirty days under the bell of the header whatever the channels they chose, and also sent to their devices unless they turned that alert off. It holds facts, put into words in the language its reader has when they open the bell.
 
-**Bell**: the panel of the header with the notifications of a user, counting those they have not seen. Opening it marks them all as read; one that arrives meanwhile stays unread.
+**Bell**: the panel of the header with the notifications of a user, counting those they have not seen and the invitations they have not answered. Opening it marks them all as read; one that arrives meanwhile stays unread.
 
 **Expiry digest** ("Point du matin"): the morning mail, push and notification listing the batches of the households a user follows that became expiring soon, expired or to check since the previous one, named by household once there are several. The bell holds one for each household.
 
-**Followed household**: a household whose expiry alerts and household cooking alerts reach a member, every one until they mute it from its page ("Alertes de ce foyer"), which offers it only when one of these alerts can arrive. Leaving it forgets the choice, and its notifications.
+**Followed household**: a household whose expiry alerts, household cooking alerts and household news reach a member, every one until they mute it from its page ("Alertes de ce foyer"), which offers it only when one of these alerts can arrive. Leaving it forgets the choice, and its notifications.
 
 **Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once; when the push left and the mail failed, the next digest sends the mail alone.
 
@@ -155,5 +155,7 @@ Part of the inventory capability.
 **Cooking alert** ("Mes recettes lancées"): the push a recipe started on one device sends to the other devices of the account, dropped when it cannot arrive within fifteen minutes.
 
 **Household cooking alert** ("Recettes lancées par le foyer"): what a recipe started by a member tells the other members of the household. The bell shows it while the cooking session is open. The push, off by default and offered once a household is shared, lasts fifteen minutes too.
+
+**Household news** ("Vie du foyer"): what tells the members of a household that somebody joined it, left it or was removed from it, all but whoever did it. The one removed is told too, even without following the household. Nobody is told of a member who deleted their account.
 
 **Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system. Signing out of it removes it.

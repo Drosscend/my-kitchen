@@ -1,6 +1,13 @@
 import { Link } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
-import { CalendarClockIcon, ChefHatIcon, type LucideIcon, ShieldCheckIcon } from 'lucide-react';
+import {
+	CalendarClockIcon,
+	ChefHatIcon,
+	type LucideIcon,
+	ShieldCheckIcon,
+	UserRoundMinusIcon,
+	UserRoundPlusIcon,
+} from 'lucide-react';
 import { type Data } from '@generated/data';
 import { Stamp } from '~/components/stamp';
 import { useDateFormat } from '~/lib/dates';
@@ -15,6 +22,9 @@ const SECURITY_MARK = { icon: ShieldCheckIcon, swatch: 'neutral' } as const;
 const MARKS: Record<Notification['type'], { icon: LucideIcon; swatch: Swatch }> = {
 	expiry_digest: { icon: CalendarClockIcon, swatch: 'mustard' },
 	household_cooking: { icon: ChefHatIcon, swatch: 'tomato' },
+	member_joined: { icon: UserRoundPlusIcon, swatch: 'sage' },
+	member_left: { icon: UserRoundMinusIcon, swatch: 'sage' },
+	membership_ended: { icon: UserRoundMinusIcon, swatch: 'sage' },
 	password_changed: SECURITY_MARK,
 	email_changed: SECURITY_MARK,
 	google_linked: SECURITY_MARK,

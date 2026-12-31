@@ -11,7 +11,7 @@ import type { I18n } from '@adonisjs/i18n';
 
 export interface NotifyDevicesParams {
 	userId: UserIdentifier;
-	alert: 'expiry' | 'security' | 'cooking' | 'householdCooking';
+	alert: 'expiry' | 'security' | 'cooking' | 'householdCooking' | 'invitation' | 'household';
 	message: (i18n: I18n) => PushMessage;
 	exceptEndpoint?: string | null;
 }
@@ -45,6 +45,8 @@ export class NotifyDevices {
 			security: settings.securityPush,
 			cooking: settings.cookingPush,
 			householdCooking: settings.householdCookingPush,
+			invitation: settings.invitationPush,
+			household: settings.householdPush,
 		}[params.alert];
 
 		if (!isOn) {

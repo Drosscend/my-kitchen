@@ -16,7 +16,7 @@ test.group('Household invitations', (group) => {
 		return () => mail.restore();
 	});
 
-	test('mails an invitation that waits on the account page of its address', async ({ client, assert }) => {
+	test('mails an invitation that waits under the bell of its address', async ({ client, assert }) => {
 		const mailer = mail.fake();
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');

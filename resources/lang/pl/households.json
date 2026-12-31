@@ -39,9 +39,7 @@
 	},
 	"menu": {
 		"manage": "Zarządzaj: {household}",
-		"current": "Dom: {household}",
-		"current_invited": "Dom: {household}, masz zaproszenie",
-		"invitations": "{count, plural, one {Zaproszenie} few {Zaproszenia} many {Zaproszenia} other {Zaproszenia}}"
+		"current": "Dom: {household}"
 	},
 	"leave": {
 		"action": "Opuść dom",

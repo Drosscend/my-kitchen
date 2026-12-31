@@ -62,7 +62,9 @@
 		"failed": "Meldingen aanzetten is niet gelukt in deze browser, probeer het later opnieuw",
 		"title": "Meldingen",
 		"this_device_added": "Dit apparaat, toegevoegd op {day}",
-		"device_added": "Toegevoegd op {day}"
+		"device_added": "Toegevoegd op {day}",
+		"invitations": "Uitnodigingen",
+		"household": "Leden van het huishouden"
 	},
 	"delete": {
 		"consequence": "Je account wordt meteen gewist. Huishoudens die je deelt, blijven bestaan voor de andere leden.",
@@ -75,13 +77,6 @@
 		"skip": "Overslaan",
 		"continue": "Doorgaan",
 		"account_email": "E-mailadres van het account"
-	},
-	"invitations": {
-		"title": "Ontvangen uitnodigingen",
-		"invited_by": "{inviter} nodigt je uit voor {household}",
-		"until": "Tot {day}",
-		"decline": "Afwijzen",
-		"join": "Meedoen"
 	},
 	"title": "Account",
 	"profile": "Profiel",

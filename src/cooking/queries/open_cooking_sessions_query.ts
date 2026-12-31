@@ -3,26 +3,27 @@ import { sql } from 'kysely';
 import { TransactionManager } from '#shared/services/transaction_manager';
 
 /**
- * Tells which of the codes still open a session. It takes no actor: the code is the only credential.
+ * The household of the session each code still opens. A code is given again once its session is over, so whoever kept
+ * one checks that it still opens theirs.
  */
 @inject()
 export class OpenCookingSessionsQuery {
 	constructor(private readonly transactions: TransactionManager) {}
 
-	async execute(codes: string[]): Promise<Set<string>> {
+	async execute(codes: string[]): Promise<Map<string, string | null>> {
 		if (codes.length === 0) {
-			return new Set();
+			return new Map();
 		}
 
 		const sessions = await this.transactions
 			.currentDatabase()
 			.selectFrom('cooking_sessions')
-			.select('code')
+			.select(['code', 'household_id as householdId'])
 			.where('code', 'in', codes)
 			.where('expires_at', '>', new Date())
 			.where(sql<boolean>`(state->>'closed')::boolean`, '=', false)
 			.execute();
 
-		return new Set(sessions.map(({ code }) => code));
+		return new Map(sessions.map(({ code, householdId }) => [code, householdId]));
 	}
 }

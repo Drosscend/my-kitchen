@@ -6,5 +6,12 @@
 	"unread": "Unread",
 	"today": "Today",
 	"this_week": "This week",
-	"earlier": "Earlier"
+	"earlier": "Earlier",
+	"invitations": "Invitations received",
+	"invitation": {
+		"invited_by": "{inviter} invites you to {household}",
+		"until": "Until {day}",
+		"decline": "Decline",
+		"join": "Join"
+	}
 }

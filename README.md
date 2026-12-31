@@ -9,7 +9,7 @@ Kitchen inventory, shopping list, recipe library, shared cooking mode and an MCP
 - Recipe library written in the app or by assistants through MCP, with ingredient mentions in the steps, timers and a unit converter.
 - Cooking mode step by step with synced timers, shared with any phone through a QR code or a six digit code.
 - Households: a pantry, a shopping list and recipes shared by several people, invited by mail or by link.
-- Notifications under the bell of the header and pushed to devices: what expires each morning, also by mail, a recipe somebody starts, changes to the account.
+- Notifications under the bell of the header and pushed to devices: what expires each morning, also by mail, invitations, who joins or leaves a household, a recipe somebody starts, changes to the account.
 - Accounts with confirmed e-mail addresses and password reset by mail, or sign-in with Google.
 - MCP endpoint at `/mcp` exposing the pantry, the shopping list and the recipes as tools, authorized through the embedded OAuth server.
 

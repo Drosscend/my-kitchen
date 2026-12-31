@@ -9,7 +9,6 @@ import { AccountNotifications } from '~/components/account_notifications';
 import { AccountProfile } from '~/components/account_profile';
 import { DeleteAccount } from '~/components/delete_account';
 import { Page, PageHeader } from '~/components/page';
-import { ReceivedInvitations } from '~/components/received_invitations';
 import { SettingsCard, SettingsLinkRow, SettingsRow, SettingsSection } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { useTranslate } from '~/lib/translate';
@@ -45,7 +44,7 @@ export default function ShowAccount({
 	departureReasons,
 }: PageProps) {
 	const t = useTranslate();
-	const { household, invitations = [] } = usePage().props;
+	const { household } = usePage().props;
 	const push = usePushSubscription();
 
 	return (
@@ -65,7 +64,6 @@ export default function ShowAccount({
 					}
 				/>
 				<div className="flex flex-col gap-10">
-					{invitations.length > 0 && <ReceivedInvitations invitations={invitations} />}
 					<div className="grid items-start gap-x-8 gap-y-10 lg:grid-cols-2">
 						<div className="flex min-w-0 flex-col gap-10">
 							<SettingsSection id="profile" title={t('account.profile')}>

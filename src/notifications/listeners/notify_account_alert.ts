@@ -21,7 +21,6 @@ export default class NotifyAccountAlert {
 	async handle(event: AccountAlert) {
 		await this.notify.execute({
 			userId: event.user.getIdentifier(),
-			alert: 'security',
 			content: contentOf(event),
 		});
 	}

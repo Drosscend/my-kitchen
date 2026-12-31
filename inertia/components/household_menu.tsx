@@ -9,7 +9,6 @@ import {
 	DropdownMenuContent,
 	DropdownMenuGroup,
 	DropdownMenuItem,
-	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
@@ -19,7 +18,7 @@ export function HouseholdMenu() {
 	const t = useTranslate();
 	const { url, props } = usePage();
 	const router = useRouter();
-	const { household, households = [], invitations = [] } = props;
+	const { household, households = [] } = props;
 
 	if (!household) {
 		return null;
@@ -37,16 +36,13 @@ export function HouseholdMenu() {
 				render={
 					<Button
 						variant="outline"
-						aria-label={t(invitations.length > 0 ? 'households.menu.current_invited' : 'households.menu.current', {
-							household: household.name,
-						})}
+						aria-label={t('households.menu.current', { household: household.name })}
 						className="max-w-56 min-w-0 shrink gap-1.5 pr-2 pl-2.5 font-normal"
 					/>
 				}
 			>
 				<HouseIcon className="text-muted-foreground max-sm:hidden" />
 				<span className="truncate">{household.name}</span>
-				{invitations.length > 0 && <span className="size-2 shrink-0 rounded-full bg-tomato" />}
 				<ChevronDownIcon className="text-muted-foreground" />
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="start" className="w-78 max-w-[calc(100vw-2rem)] p-1.5">
@@ -67,27 +63,6 @@ export function HouseholdMenu() {
 								>
 									<span className="min-w-0 flex-1 truncate">{name}</span>
 									{id === household.id && <CheckIcon />}
-								</DropdownMenuItem>
-							))}
-						</DropdownMenuGroup>
-						<DropdownMenuSeparator />
-					</>
-				)}
-				{invitations.length > 0 && (
-					<>
-						<DropdownMenuGroup>
-							<DropdownMenuLabel className="px-2.5">
-								{t('households.menu.invitations', { count: invitations.length })}
-							</DropdownMenuLabel>
-							{invitations.map((invitation) => (
-								<DropdownMenuItem
-									key={invitation.id}
-									className="min-h-11 px-2.5"
-									render={<Link href={`${client.urlFor('account.show')}#invitations`} />}
-								>
-									<span className="size-2 shrink-0 rounded-full bg-tomato" />
-									<span className="min-w-0 flex-1 truncate">{invitation.householdName}</span>
-									<span className="font-semibold text-primary">{t('common.see')}</span>
 								</DropdownMenuItem>
 							))}
 						</DropdownMenuGroup>

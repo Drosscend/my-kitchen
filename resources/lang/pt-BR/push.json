@@ -41,5 +41,23 @@
 			"title": "Novo aplicativo conectado: {client}",
 			"body": "Se não foi você, revogue o acesso na sua conta."
 		}
+	},
+	"invitation": {
+		"title": "{inviter} convidou você para {household}",
+		"body": "Toque para ver o convite."
+	},
+	"household": {
+		"member_joined": {
+			"title": "{name} entrou em {household}",
+			"body": "Agora vocês dividem a mesma cozinha."
+		},
+		"member_left": {
+			"title": "{name} não faz mais parte de {household}",
+			"body": "O que foi adicionado continua na casa."
+		},
+		"membership_ended": {
+			"title": "Você não faz mais parte de {household}",
+			"body": "Para voltar, você precisa de um novo convite."
+		}
 	}
 }

@@ -6,5 +6,12 @@
 	"unread": "Ongelezen",
 	"today": "Vandaag",
 	"this_week": "Deze week",
-	"earlier": "Eerder"
+	"earlier": "Eerder",
+	"invitations": "Ontvangen uitnodigingen",
+	"invitation": {
+		"invited_by": "{inviter} nodigt je uit voor {household}",
+		"until": "Tot {day}",
+		"decline": "Afwijzen",
+		"join": "Meedoen"
+	}
 }

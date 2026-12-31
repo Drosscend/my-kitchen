@@ -9,3 +9,5 @@ It is written after the commit of the change it tells, since the push services t
 One date per user says until when they have read, instead of a mark on each row. Opening the bell shows them all, so following each one would only add writes. The page sends the date of the latest one it shows, so one that arrives in between stays unread.
 
 The list goes with every page of the kitchen, at most fifty rows, which keeps the bell instant and its count right after any navigation, without polling.
+
+An invitation is not a notification: the bell reads it from `household_invitations`, so it is there until it is answered, cancelled or expired, and is never stale. Its push is sent without waiting, because the time of the answer would tell the creator whether an address has an account.

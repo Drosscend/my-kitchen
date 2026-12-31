@@ -6,5 +6,12 @@
 	"unread": "Ungelesen",
 	"today": "Heute",
 	"this_week": "Diese Woche",
-	"earlier": "Früher"
+	"earlier": "Früher",
+	"invitations": "Erhaltene Einladungen",
+	"invitation": {
+		"invited_by": "{inviter} lädt dich zu „{household}“ ein",
+		"until": "Bis {day}",
+		"decline": "Ablehnen",
+		"join": "Beitreten"
+	}
 }

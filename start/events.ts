@@ -1,5 +1,8 @@
 import emitter from '@adonisjs/core/services/emitter';
 import { CookingStarted } from '#cooking/events/cooking_started';
+import { InvitationSent } from '#households/events/invitation_sent';
+import { MemberJoined } from '#households/events/member_joined';
+import { MemberLeft } from '#households/events/member_left';
 import { AccountAlert } from '#identity/events/account_alert';
 import { AccountCreated } from '#identity/events/account_created';
 import { AccountDeleted } from '#identity/events/account_deleted';
@@ -13,4 +16,10 @@ emitter.listen(StockChanged, [() => import('#recipes/listeners/update_shopping_n
 
 emitter.listen(AccountAlert, [() => import('#notifications/listeners/notify_account_alert')]);
 
-emitter.listen(CookingStarted, [() => import('#notifications/listeners/push_cooking_started')]);
+emitter.listen(InvitationSent, [() => import('#notifications/listeners/notify_invitation_sent')]);
+
+emitter.listen(MemberJoined, [() => import('#notifications/listeners/notify_member_joined')]);
+
+emitter.listen(MemberLeft, [() => import('#notifications/listeners/notify_member_left')]);
+
+emitter.listen(CookingStarted, [() => import('#notifications/listeners/notify_cooking_started')]);

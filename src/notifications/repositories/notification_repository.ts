@@ -8,7 +8,7 @@ import type { UserIdentifier } from '#identity/domain/user_identifier';
 interface CreateNotificationPayload {
 	userId: UserIdentifier;
 	/**
-	 * Null for one that outlives the membership, or that concerns several households.
+	 * Null for one about the account, or that outlives the membership.
 	 */
 	householdId: HouseholdIdentifier | null;
 	content: NotificationContent;

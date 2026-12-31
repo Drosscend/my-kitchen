@@ -31,7 +31,7 @@ function wordsOf(i18n: I18n, content: NotificationContent) {
 
 	return {
 		...message,
-		body: content.households.map(({ name }) => name).join(', '),
+		body: content.households[0].name,
 		stamps: content.counts.map(({ status, count }) => ({
 			tone: status,
 			text: i18n.t(`push.expiry.count.${status}`, { count }),
@@ -52,7 +52,7 @@ export class NotificationsQuery {
 		const [records, read] = await Promise.all([
 			database
 				.selectFrom('notifications')
-				.select(['id', 'type', 'data', 'created_at as createdAt'])
+				.select(['id', 'type', 'data', 'household_id as householdId', 'created_at as createdAt'])
 				.where('user_id', '=', actor.id)
 				.where('created_at', '>', DateTime.now().minus({ days: NOTIFICATION_RETENTION_DAYS }).toJSDate())
 				.orderBy('created_at', 'desc')
@@ -65,21 +65,25 @@ export class NotificationsQuery {
 				.executeTakeFirst(),
 		]);
 
-		const notifications = records.map(({ id, type, data, createdAt }) => ({
+		const notifications = records.map(({ id, type, data, householdId, createdAt }) => ({
 			id,
+			householdId,
 			createdAt,
 			// SAFETY: `NotificationRepository.create` alone writes these two columns, out of one content.
 			content: { type, ...(data as object) } as NotificationContent,
 		}));
 
-		const openCodes = await this.openSessions.execute(
+		const openSessions = await this.openSessions.execute(
 			notifications.flatMap(({ content }) => (content.type === 'household_cooking' ? [content.code] : [])),
 		);
 
 		const i18n = i18nManager.locale(actor.locale);
 
 		return notifications
-			.filter(({ content }) => content.type !== 'household_cooking' || openCodes.has(content.code))
+			.filter(
+				({ content, householdId }) =>
+					content.type !== 'household_cooking' || openSessions.get(content.code) === householdId,
+			)
 			.map(({ id, createdAt, content }) => ({
 				id,
 				type: content.type,

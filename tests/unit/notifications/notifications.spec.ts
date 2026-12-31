@@ -8,7 +8,7 @@ import { AccountAlert } from '#identity/events/account_alert';
 import { DeleteOldNotifications } from '#notifications/actions/delete_old_notifications';
 import { FollowHouseholdAlerts } from '#notifications/actions/follow_household_alerts';
 import { MarkNotificationsRead } from '#notifications/actions/mark_notifications_read';
-import { NotifyHouseholdCooking } from '#notifications/actions/notify_household_cooking';
+import { NotifyMembers } from '#notifications/actions/notify_members';
 import { UpdateNotificationSettings } from '#notifications/actions/update_notification_settings';
 import { db } from '#shared/services/db';
 import { joinHousehold, ownHousehold } from '#tests/helpers/households';
@@ -122,20 +122,51 @@ test.group('Notifications', (group) => {
 		assert.lengthOf(afterwards, 0);
 	});
 
+	test('does not open the recipe of another household once a code is given again', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		const eve = await createUser('eve@example.com');
+		await joinHousehold(bob, ada);
+		const adaHouseholdId = await ownHousehold(ada);
+		const eveHouseholdId = await ownHousehold(eve);
+		const recipe = await addRecipe(eve, BREAD);
+		const startCookingSession = await app.container.make(StartCookingSession);
+
+		const started = await startCookingSession.execute(eve, {
+			householdId: eveHouseholdId.toString(),
+			recipeId: recipe.id,
+		});
+
+		const notifyMembers = await app.container.make(NotifyMembers);
+
+		await notifyMembers.execute({
+			householdId: adaHouseholdId,
+			except: ada.getIdentifier(),
+			content: { type: 'household_cooking', recipeTitle: 'Pain', memberName: 'Ada', code: valueOf(started) },
+		});
+
+		const toBob = await notificationsOf(bob);
+		assert.lengthOf(toBob, 0);
+	});
+
 	test('takes those of a household away from whoever leaves it', async ({ assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
 		await joinHousehold(bob, ada);
 		const adaHouseholdId = await ownHousehold(ada);
 		const householdId = adaHouseholdId.toString();
-		const notifyHouseholdCooking = await app.container.make(NotifyHouseholdCooking);
-		await notifyHouseholdCooking.execute(ada, { householdId, code: '123456', recipeTitle: 'Pain' });
+		const notifyMembers = await app.container.make(NotifyMembers);
+		await notifyMembers.execute({
+			householdId: adaHouseholdId,
+			except: ada.getIdentifier(),
+			content: { type: 'household_cooking', recipeTitle: 'Pain', memberName: 'Ada', code: '123456' },
+		});
 		const kept = await db.selectFrom('notifications').select('user_id').execute();
 
 		const leaveHousehold = await app.container.make(LeaveHousehold);
 		await leaveHousehold.execute(bob, { householdId });
 
-		const remaining = await db.selectFrom('notifications').select('user_id').execute();
+		const remaining = await db.selectFrom('notifications').select('user_id').where('user_id', '=', bob.id).execute();
 		assert.deepEqual(kept, [{ user_id: bob.id }]);
 		assert.lengthOf(remaining, 0);
 	});

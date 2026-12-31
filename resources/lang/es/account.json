@@ -62,7 +62,9 @@
 		"failed": "Este navegador no ha podido activar las notificaciones, inténtalo más tarde",
 		"title": "Notificaciones",
 		"this_device_added": "Este dispositivo, añadido el {day}",
-		"device_added": "Añadido el {day}"
+		"device_added": "Añadido el {day}",
+		"invitations": "Invitaciones",
+		"household": "Miembros del hogar"
 	},
 	"delete": {
 		"consequence": "Tu cuenta se borra al momento. Los hogares que compartes se quedan con sus demás miembros.",
@@ -75,13 +77,6 @@
 		"skip": "Omitir",
 		"continue": "Continuar",
 		"account_email": "Correo electrónico de la cuenta"
-	},
-	"invitations": {
-		"title": "Invitaciones recibidas",
-		"invited_by": "{inviter} te invita a {household}",
-		"until": "Hasta el {day}",
-		"decline": "Rechazar",
-		"join": "Unirme"
 	},
 	"title": "Cuenta",
 	"profile": "Perfil",

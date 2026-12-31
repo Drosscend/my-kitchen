@@ -35,6 +35,20 @@ function AccountNotificationsSwitch({
 	);
 }
 
+function AccountNotificationsAlways({ label }: { label: string }) {
+	const t = useTranslate();
+
+	return (
+		<div className="flex min-h-12 items-center gap-3 border-t border-dashed text-base font-medium">
+			<span className="flex-1">{label}</span>
+			<span className="flex items-center gap-1 text-sm font-semibold text-muted-foreground">
+				<LockIcon aria-hidden className="size-3.5" />
+				{t('account.notifications.always')}
+			</span>
+		</div>
+	);
+}
+
 interface AccountNotificationsDeviceProps {
 	device: Data.Notifications.PushDevice;
 	isThisDevice: boolean;
@@ -161,13 +175,8 @@ export function AccountNotifications({
 							checked={notifications.expiryMail}
 							onCheckedChange={(expiryMail) => update({ expiryMail })}
 						/>
-						<div className="flex min-h-12 items-center gap-3 border-t border-dashed text-base font-medium">
-							<span className="flex-1">{t('account.notifications.security')}</span>
-							<span className="flex items-center gap-1 text-sm font-semibold text-muted-foreground">
-								<LockIcon aria-hidden className="size-3.5" />
-								{t('account.notifications.always')}
-							</span>
-						</div>
+						<AccountNotificationsAlways label={t('account.notifications.invitations')} />
+						<AccountNotificationsAlways label={t('account.notifications.security')} />
 					</div>
 					{vapidPublicKey && (
 						<div>
@@ -181,6 +190,20 @@ export function AccountNotifications({
 								checked={hasDevice && notifications.expiryPush}
 								disabled={!hasDevice}
 								onCheckedChange={(expiryPush) => update({ expiryPush })}
+							/>
+							<AccountNotificationsSwitch
+								label={t('account.notifications.invitations')}
+								channel={t('account.notifications.channel_devices')}
+								checked={hasDevice && notifications.invitationPush}
+								disabled={!hasDevice}
+								onCheckedChange={(invitationPush) => update({ invitationPush })}
+							/>
+							<AccountNotificationsSwitch
+								label={t('account.notifications.household')}
+								channel={t('account.notifications.channel_devices')}
+								checked={hasDevice && notifications.householdPush}
+								disabled={!hasDevice}
+								onCheckedChange={(householdPush) => update({ householdPush })}
 							/>
 							<AccountNotificationsSwitch
 								label={t('account.notifications.cooking')}

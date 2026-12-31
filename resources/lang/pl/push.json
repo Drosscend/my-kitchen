@@ -41,5 +41,23 @@
 			"title": "Połączono nową aplikację: {client}",
 			"body": "Jeśli to nie ty, cofnij jej dostęp na swoim koncie."
 		}
+	},
+	"invitation": {
+		"title": "{inviter} zaprasza cię do domu „{household}”",
+		"body": "Dotknij, aby zobaczyć zaproszenie."
+	},
+	"household": {
+		"member_joined": {
+			"title": "{name} należy teraz do domu „{household}”",
+			"body": "Macie teraz wspólną kuchnię."
+		},
+		"member_left": {
+			"title": "{name} nie należy już do domu „{household}”",
+			"body": "To, co dodano, zostaje w domu."
+		},
+		"membership_ended": {
+			"title": "Nie należysz już do domu „{household}”",
+			"body": "Aby wrócić, potrzebujesz nowego zaproszenia."
+		}
 	}
 }

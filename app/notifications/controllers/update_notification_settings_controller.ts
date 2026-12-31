@@ -11,7 +11,15 @@ export default class UpdateNotificationSettingsController {
 	async execute({ request, response, auth, session, i18n }: HttpContext) {
 		await this.updateNotificationSettings.execute(
 			auth.getUserOrFail(),
-			request.only(['expiryMail', 'expiryPush', 'securityPush', 'cookingPush', 'householdCookingPush']),
+			request.only([
+				'expiryMail',
+				'expiryPush',
+				'securityPush',
+				'cookingPush',
+				'householdCookingPush',
+				'invitationPush',
+				'householdPush',
+			]),
 		);
 
 		session.flash('success', i18n.t('notices.notifications_saved'));

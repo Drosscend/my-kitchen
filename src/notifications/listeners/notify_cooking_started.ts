@@ -1,13 +1,13 @@
 import { inject } from '@adonisjs/core';
 import { NotifyDevices } from '#notifications/actions/notify_devices';
-import { NotifyHouseholdCooking } from '#notifications/actions/notify_household_cooking';
+import { NotifyMembers } from '#notifications/actions/notify_members';
 import type { CookingStarted } from '#cooking/events/cooking_started';
 
 @inject()
-export default class PushCookingStarted {
+export default class NotifyCookingStarted {
 	constructor(
 		private readonly devices: NotifyDevices,
-		private readonly household: NotifyHouseholdCooking,
+		private readonly notifyMembers: NotifyMembers,
 	) {}
 
 	async handle({ user, session }: CookingStarted) {
@@ -22,10 +22,15 @@ export default class PushCookingStarted {
 					url: `/cook/${session.code}`,
 				}),
 			}),
-			this.household.execute(user, {
-				householdId: session.householdId.toString(),
-				code: session.code,
-				recipeTitle: session.recipeTitle,
+			this.notifyMembers.execute({
+				householdId: session.householdId,
+				except: user.getIdentifier(),
+				content: {
+					type: 'household_cooking',
+					recipeTitle: session.recipeTitle,
+					memberName: user.name,
+					code: session.code,
+				},
 			}),
 		]);
 	}

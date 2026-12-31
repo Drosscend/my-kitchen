@@ -62,7 +62,9 @@
 		"failed": "Questo browser non è riuscito ad attivare le notifiche, riprova più tardi",
 		"title": "Notifiche",
 		"this_device_added": "Questo dispositivo, aggiunto in data {day}",
-		"device_added": "Aggiunto in data {day}"
+		"device_added": "Aggiunto in data {day}",
+		"invitations": "Inviti",
+		"household": "Membri della casa"
 	},
 	"delete": {
 		"consequence": "Il tuo account viene cancellato subito. Le case che condividi restano agli altri membri.",
@@ -75,13 +77,6 @@
 		"skip": "Salta",
 		"continue": "Continua",
 		"account_email": "Indirizzo email dell’account"
-	},
-	"invitations": {
-		"title": "Inviti ricevuti",
-		"invited_by": "{inviter} ti invita in {household}",
-		"until": "Scade: {day}",
-		"decline": "Rifiuta",
-		"join": "Entra"
 	},
 	"title": "Account",
 	"profile": "Profilo",

@@ -62,7 +62,9 @@
 		"failed": "This browser could not turn notifications on, try again later",
 		"title": "Notifications",
 		"this_device_added": "This device, added on {day}",
-		"device_added": "Added on {day}"
+		"device_added": "Added on {day}",
+		"invitations": "Invitations",
+		"household": "Household members"
 	},
 	"delete": {
 		"consequence": "Your account is erased straight away. The households you share stay with their other members.",
@@ -75,13 +77,6 @@
 		"skip": "Skip",
 		"continue": "Continue",
 		"account_email": "Email address of the account"
-	},
-	"invitations": {
-		"title": "Invitations received",
-		"invited_by": "{inviter} invites you to {household}",
-		"until": "Until {day}",
-		"decline": "Decline",
-		"join": "Join"
 	},
 	"title": "Account",
 	"profile": "Profile",

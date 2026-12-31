@@ -41,5 +41,23 @@
 			"title": "Neue App verbunden: {client}",
 			"body": "Wenn du das nicht warst, entzieh ihr den Zugriff über dein Konto."
 		}
+	},
+	"invitation": {
+		"title": "{inviter} lädt dich zu „{household}“ ein",
+		"body": "Tippe, um die Einladung zu sehen."
+	},
+	"household": {
+		"member_joined": {
+			"title": "{name} gehört jetzt zu „{household}“",
+			"body": "Ihr teilt euch jetzt dieselbe Küche."
+		},
+		"member_left": {
+			"title": "{name} gehört nicht mehr zu „{household}“",
+			"body": "Was hinzugefügt wurde, bleibt im Haushalt."
+		},
+		"membership_ended": {
+			"title": "Du gehörst nicht mehr zu „{household}“",
+			"body": "Um zurückzukommen, brauchst du eine neue Einladung."
+		}
 	}
 }

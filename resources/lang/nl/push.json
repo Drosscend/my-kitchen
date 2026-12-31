@@ -41,5 +41,23 @@
 			"title": "Nieuwe app gekoppeld: {client}",
 			"body": "Was jij dit niet? Trek de toegang in via je account."
 		}
+	},
+	"invitation": {
+		"title": "{inviter} nodigt je uit voor {household}",
+		"body": "Tik om de uitnodiging te bekijken."
+	},
+	"household": {
+		"member_joined": {
+			"title": "{name} hoort nu bij {household}",
+			"body": "Jullie delen nu dezelfde keuken."
+		},
+		"member_left": {
+			"title": "{name} hoort niet meer bij {household}",
+			"body": "Wat is toegevoegd, blijft bij het huishouden."
+		},
+		"membership_ended": {
+			"title": "Je hoort niet meer bij {household}",
+			"body": "Om terug te komen heb je een nieuwe uitnodiging nodig."
+		}
 	}
 }

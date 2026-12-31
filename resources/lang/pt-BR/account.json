@@ -62,7 +62,9 @@
 		"failed": "Este navegador não conseguiu ativar as notificações, tente de novo mais tarde",
 		"title": "Notificações",
 		"this_device_added": "Este aparelho, adicionado em {day}",
-		"device_added": "Adicionado em {day}"
+		"device_added": "Adicionado em {day}",
+		"invitations": "Convites",
+		"household": "Membros da casa"
 	},
 	"delete": {
 		"consequence": "Sua conta é apagada na hora. As casas que você compartilha ficam com os outros membros.",
@@ -75,13 +77,6 @@
 		"skip": "Pular",
 		"continue": "Continuar",
 		"account_email": "E-mail da conta"
-	},
-	"invitations": {
-		"title": "Convites recebidos",
-		"invited_by": "{inviter} convidou você para {household}",
-		"until": "Até {day}",
-		"decline": "Recusar",
-		"join": "Aceitar"
 	},
 	"title": "Conta",
 	"profile": "Perfil",

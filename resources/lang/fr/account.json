@@ -62,7 +62,9 @@
 		"failed": "Ce navigateur n’a pas pu activer les notifications, réessaie plus tard",
 		"title": "Notifications",
 		"this_device_added": "Cet appareil, ajouté le {day}",
-		"device_added": "Ajouté le {day}"
+		"device_added": "Ajouté le {day}",
+		"invitations": "Invitations",
+		"household": "Vie du foyer"
 	},
 	"delete": {
 		"consequence": "Ton compte est effacé tout de suite. Les foyers que tu partages restent à leurs autres membres.",
@@ -75,13 +77,6 @@
 		"skip": "Passer",
 		"continue": "Continuer",
 		"account_email": "Adresse e-mail du compte"
-	},
-	"invitations": {
-		"title": "Invitations reçues",
-		"invited_by": "{inviter} t’invite dans {household}",
-		"until": "Jusqu’au {day}",
-		"decline": "Refuser",
-		"join": "Rejoindre"
 	},
 	"title": "Compte",
 	"profile": "Profil",

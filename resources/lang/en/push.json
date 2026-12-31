@@ -41,5 +41,23 @@
 			"title": "New app connected: {client}",
 			"body": "If it wasn’t you, revoke it from your account."
 		}
+	},
+	"invitation": {
+		"title": "{inviter} invites you to {household}",
+		"body": "Tap to see the invitation."
+	},
+	"household": {
+		"member_joined": {
+			"title": "{name} joined {household}",
+			"body": "You now share the same kitchen."
+		},
+		"member_left": {
+			"title": "{name} is no longer in {household}",
+			"body": "What they added stays with the household."
+		},
+		"membership_ended": {
+			"title": "You are no longer in {household}",
+			"body": "To come back, you need a new invitation."
+		}
 	}
 }

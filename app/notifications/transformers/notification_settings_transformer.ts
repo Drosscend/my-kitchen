@@ -9,6 +9,8 @@ export default class NotificationSettingsTransformer extends BaseTransformer<Not
 			'securityPush',
 			'cookingPush',
 			'householdCookingPush',
+			'invitationPush',
+			'householdPush',
 		]);
 	}
 }

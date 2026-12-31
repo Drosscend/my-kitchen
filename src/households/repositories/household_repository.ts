@@ -73,12 +73,14 @@ export class HouseholdRepository {
 	}
 
 	async addMember(id: HouseholdIdentifier, userId: UserIdentifier) {
-		await this.transactions
+		const result = await this.transactions
 			.currentDatabase()
 			.insertInto('household_members')
 			.values({ household_id: id.toString(), user_id: userId.toString() })
 			.onConflict((conflict) => conflict.columns(['household_id', 'user_id']).doNothing())
-			.execute();
+			.executeTakeFirst();
+
+		return (result.numInsertedOrUpdatedRows ?? 0n) > 0n;
 	}
 
 	async removeMember(id: HouseholdIdentifier, userId: UserIdentifier) {

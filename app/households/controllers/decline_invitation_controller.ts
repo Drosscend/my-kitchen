@@ -16,6 +16,6 @@ export default class DeclineInvitationController {
 
 		session.flash('success', i18n.t('notices.invitation_declined'));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().back();
 	}
 }

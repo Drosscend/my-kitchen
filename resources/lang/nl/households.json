@@ -39,9 +39,7 @@
 	},
 	"menu": {
 		"manage": "{household} beheren",
-		"current": "Huishouden: {household}",
-		"current_invited": "Huishouden: {household}, uitnodiging ontvangen",
-		"invitations": "{count, plural, one {Uitnodiging} other {Uitnodigingen}}"
+		"current": "Huishouden: {household}"
 	},
 	"leave": {
 		"action": "Huishouden verlaten",
