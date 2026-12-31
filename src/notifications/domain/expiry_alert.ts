@@ -19,6 +19,12 @@ export interface HouseholdExpiryAlerts {
 	alerts: ExpiryAlert[];
 }
 
+export interface ExpiryDigest {
+	ingredientName: string;
+	counts: { status: ExpiryAlertStatus; count: number }[];
+	households: { id: string; name: string }[];
+}
+
 export function isExpiryAlertStatus(status: string): status is ExpiryAlertStatus {
 	return URGENT_STATUSES.some((alertStatus) => alertStatus === status);
 }
@@ -30,6 +36,20 @@ export function groupExpiryAlerts(alerts: ExpiryAlert[]) {
 			.filter((alert) => alert.status === status)
 			.toSorted((a, b) => a.expiresOn.localeCompare(b.expiresOn)),
 	})).filter((group) => group.alerts.length > 0);
+}
+
+export function expiryDigestOf(pantries: HouseholdExpiryAlerts[]): ExpiryDigest {
+	const groups = groupExpiryAlerts(pantries.flatMap((pantry) => pantry.alerts));
+
+	return {
+		ingredientName: groups[0].alerts[0].ingredientName,
+		counts: groups.map(({ status, alerts }) => ({ status, count: alerts.length })),
+		households: pantries.map(({ householdId, householdName }) => ({ id: householdId, name: householdName })),
+	};
+}
+
+export function inventoryPathOf({ households }: ExpiryDigest) {
+	return households.length === 1 ? `/households/${households[0].id}/inventory` : '/inventory';
 }
 
 /**

@@ -9,6 +9,9 @@ const UpdateNotificationSettingsController = () =>
 const FollowHouseholdAlertsController = () =>
 	import('#app/notifications/controllers/follow_household_alerts_controller');
 
+const MarkNotificationsReadController = () =>
+	import('#app/notifications/controllers/mark_notifications_read_controller');
+
 const AddPushDeviceController = () => import('#app/notifications/controllers/add_push_device_controller');
 const RemovePushDeviceController = () => import('#app/notifications/controllers/remove_push_device_controller');
 const SendTestPushController = () => import('#app/notifications/controllers/send_test_push_controller');
@@ -23,6 +26,9 @@ router
 			.put('account/notifications/households/:household', [FollowHouseholdAlertsController, 'execute'])
 			.where('household', HOUSEHOLD_ID_PATTERN)
 			.as('account.notifications.households.update');
+		router
+			.put('account/notifications/read', [MarkNotificationsReadController, 'execute'])
+			.as('account.notifications.read');
 		router.post('account/push-devices', [AddPushDeviceController, 'execute']).as('account.push_devices.store');
 		router
 			.delete('account/push-devices/:id', [RemovePushDeviceController, 'execute'])

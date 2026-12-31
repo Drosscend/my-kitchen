@@ -7,7 +7,7 @@
 			"check": "À vérifier"
 		},
 		"count": {
-			"expired": "{count} périmé",
+			"expired": "{count, plural, one {# périmé} other {# périmés}}",
 			"soon": "{count} bientôt",
 			"check": "{count} à vérifier"
 		}

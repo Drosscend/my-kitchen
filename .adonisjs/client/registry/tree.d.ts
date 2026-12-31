@@ -108,6 +108,7 @@ export interface ApiDefinition {
       households: {
         update: typeof routes['account.notifications.households.update']
       }
+      read: typeof routes['account.notifications.read']
     }
     pushDevices: {
       store: typeof routes['account.push_devices.store']

@@ -1,0 +1,10 @@
+{
+	"title": "Powiadomienia",
+	"bell": "Powiadomienia{count, plural, =0 {} one {, # nieprzeczytane} few {, # nieprzeczytane} many {, # nieprzeczytanych} other {, # nieprzeczytanego}}",
+	"settings": "Ustaw powiadomienia",
+	"empty": "Brak powiadomień",
+	"unread": "Nieprzeczytane",
+	"today": "Dzisiaj",
+	"this_week": "W tym tygodniu",
+	"earlier": "Wcześniej"
+}

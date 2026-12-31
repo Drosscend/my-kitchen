@@ -33,6 +33,7 @@ import type InventoryShoppingTripTransformer from '#app/inventory/transformers/s
 import type InventoryTripMonthTransformer from '#app/inventory/transformers/trip_month_transformer'
 import type InventoryYearSpendingTransformer from '#app/inventory/transformers/year_spending_transformer'
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
+import type NotificationsNotificationTransformer from '#app/notifications/transformers/notification_transformer'
 import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import type RecipesPlannedRecipeTransformer from '#app/recipes/transformers/planned_recipe_transformer'
 import type RecipesRecipeCostTransformer from '#app/recipes/transformers/recipe_cost_transformer'
@@ -158,6 +159,10 @@ export namespace Data {
     export type NotificationSettings = InferData<NotificationsNotificationSettingsTransformer>
     export namespace NotificationSettings {
       export type Variants = InferVariants<NotificationsNotificationSettingsTransformer>
+    }
+    export type Notification = InferData<NotificationsNotificationTransformer>
+    export namespace Notification {
+      export type Variants = InferVariants<NotificationsNotificationTransformer>
     }
     export type PushDevice = InferData<NotificationsPushDeviceTransformer>
     export namespace PushDevice {

@@ -123,6 +123,20 @@ export interface MutedHouseholds {
   user_id: string;
 }
 
+export interface NotificationReads {
+  read_until: Timestamp;
+  user_id: string;
+}
+
+export interface Notifications {
+  created_at: Generated<Timestamp>;
+  data: Json;
+  household_id: string | null;
+  id: string;
+  type: string;
+  user_id: string;
+}
+
 export interface NotificationSettings {
   cooking_push: Generated<boolean>;
   expiry_mail: Generated<boolean>;
@@ -324,7 +338,9 @@ export interface DB {
   ingredients: Ingredients;
   inventory_settings: InventorySettings;
   muted_households: MutedHouseholds;
+  notification_reads: NotificationReads;
   notification_settings: NotificationSettings;
+  notifications: Notifications;
   oauth_models: OauthModels;
   password_reset_tokens: PasswordResetTokens;
   push_subscriptions: PushSubscriptions;

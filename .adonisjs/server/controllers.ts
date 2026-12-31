@@ -85,6 +85,7 @@ export const controllers = {
   notifications: {
     AddPushDevice: () => import('#app/notifications/controllers/add_push_device_controller'),
     FollowHouseholdAlerts: () => import('#app/notifications/controllers/follow_household_alerts_controller'),
+    MarkNotificationsRead: () => import('#app/notifications/controllers/mark_notifications_read_controller'),
     RemovePushDevice: () => import('#app/notifications/controllers/remove_push_device_controller'),
     SendTestPush: () => import('#app/notifications/controllers/send_test_push_controller'),
     Unsubscribe: () => import('#app/notifications/controllers/unsubscribe_controller'),

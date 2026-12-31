@@ -179,19 +179,6 @@ test.group('Notification settings', (group) => {
 		assert.lengthOf(mutedHouseholds, 0);
 	});
 
-	test('tells the page of a household whether its cooking alerts can arrive', async ({ client }) => {
-		const ada = await createUser('ada@example.com');
-		const householdId = await ownHousehold(ada);
-		const path = `/households/${householdId.toString()}`;
-
-		const before = await client.get(path).loginAs(ada).withInertia();
-		await client.put('/account/notifications').loginAs(ada).json({ householdCookingPush: true });
-		const after = await client.get(path).loginAs(ada).withInertia();
-
-		before.assertInertiaPropsContains({ hasCookingAlerts: false });
-		after.assertInertiaPropsContains({ hasCookingAlerts: true });
-	});
-
 	test('forgets a muted household once the member leaves it', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');

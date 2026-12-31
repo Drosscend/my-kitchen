@@ -18,7 +18,7 @@ export class ExpiryDigestRecipientsQuery {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * Those whose clock shows the hour of the digest.
+	 * Those whose clock shows the hour of the digest: the bell tells it to everyone, whatever their channels.
 	 */
 	async execute(at: Date): Promise<ExpiryDigestRecipient[]> {
 		const database = this.transactions.currentDatabase();
@@ -46,20 +46,6 @@ export class ExpiryDigestRecipientsQuery {
 			])
 			.where('users.time_zone', 'in', morningZones)
 			.where('users.email_verified_at', 'is not', null)
-			.where((where) =>
-				where.or([
-					where.fn.coalesce('notification_settings.expiry_mail', where.val(DEFAULT_NOTIFICATION_SETTINGS.expiryMail)),
-					where.and([
-						where.fn.coalesce('notification_settings.expiry_push', where.val(DEFAULT_NOTIFICATION_SETTINGS.expiryPush)),
-						where.exists(
-							where
-								.selectFrom('push_subscriptions')
-								.select('push_subscriptions.id')
-								.whereRef('push_subscriptions.user_id', '=', 'users.id'),
-						),
-					]),
-				]),
-			)
 			.orderBy('users.id')
 			.execute();
 

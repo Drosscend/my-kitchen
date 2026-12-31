@@ -1438,6 +1438,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/follow_household_alerts_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'account.notifications.read': {
+    methods: ["PUT"]
+    pattern: '/account/notifications/read'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/notifications/controllers/mark_notifications_read_controller').default)['validator']>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#app/notifications/controllers/mark_notifications_read_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/mark_notifications_read_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/mark_notifications_read_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/mark_notifications_read_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'account.push_devices.store': {
     methods: ["POST"]
     pattern: '/account/push-devices'

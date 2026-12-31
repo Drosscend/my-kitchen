@@ -1,0 +1,10 @@
+{
+	"title": "Notifiche",
+	"bell": "Notifiche{count, plural, =0 {} one {, # non letta} other {, # non lette}}",
+	"settings": "Imposta le notifiche",
+	"empty": "Nessuna notifica",
+	"unread": "Non letta",
+	"today": "Oggi",
+	"this_week": "Questa settimana",
+	"earlier": "Prima"
+}

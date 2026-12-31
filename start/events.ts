@@ -11,6 +11,6 @@ emitter.listen(AccountDeleted, [() => import('#households/listeners/leave_househ
 
 emitter.listen(StockChanged, [() => import('#recipes/listeners/update_shopping_needs_on_stock_changed')]);
 
-emitter.listen(AccountAlert, [() => import('#notifications/listeners/push_account_alert')]);
+emitter.listen(AccountAlert, [() => import('#notifications/listeners/notify_account_alert')]);
 
 emitter.listen(CookingStarted, [() => import('#notifications/listeners/push_cooking_started')]);

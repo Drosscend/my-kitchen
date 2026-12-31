@@ -85,7 +85,8 @@
 		"cooking": "Sessões de cozinha compartilhadas: inacessíveis 6 horas após a última alteração, ou ao fim do último timer, se ele terminar mais tarde, e excluídas quando outra sessão é iniciada.",
 		"devices": "Aparelhos com notificações: até serem removidos, ou até que o navegador cancele a inscrição.",
 		"reminders": "Lembretes enviados: até o dia seguinte à retirada do lote.",
-		"assistants": "Acesso dos assistentes: até ser revogado, por no máximo um ano. Um acesso sem uso por 30 dias expira sozinho."
+		"assistants": "Acesso dos assistentes: até ser revogado, por no máximo um ano. Um acesso sem uso por 30 dias expira sozinho.",
+		"notifications": "Notificações exibidas no sino: 30 dias."
 	},
 	"rights": {
 		"title": "Seus direitos",

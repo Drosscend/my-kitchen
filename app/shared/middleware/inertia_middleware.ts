@@ -2,6 +2,7 @@ import BaseInertiaMiddleware from '@adonisjs/inertia/inertia_middleware';
 import ReceivedInvitationTransformer from '#app/households/transformers/received_invitation_transformer';
 import UserTransformer from '#app/identity/transformers/user_transformer';
 import InventorySettingsTransformer from '#app/inventory/transformers/inventory_settings_transformer';
+import NotificationTransformer from '#app/notifications/transformers/notification_transformer';
 import { applicationTexts, publicPageTexts } from '#app/shared/page_texts';
 import { publicPageOf } from '#app/shared/public_pages';
 import { today } from '#core/dates';
@@ -18,7 +19,9 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 	share(ctx: HttpContext) {
 		// SAFETY: Adonis may invoke this hook before auth middleware hydrates the context,
 		// and the household middleware only runs on the pages of a household.
-		const { auth, householdId, inventorySettings, memberHouseholds, receivedInvitations } = ctx as Partial<HttpContext>;
+		const { auth, householdId, inventorySettings, memberHouseholds, receivedInvitations, receivedNotifications } =
+			ctx as Partial<HttpContext>;
+
 		const households = memberHouseholds?.map(({ id, name, isOwn }) => ({ id, name, isOwn }));
 
 		const page = publicPageOf(ctx.route?.name);
@@ -33,6 +36,9 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 			households: ctx.inertia.always(households),
 			invitations: ctx.inertia.always(
 				receivedInvitations && ReceivedInvitationTransformer.transform(receivedInvitations),
+			),
+			receivedNotifications: ctx.inertia.always(
+				receivedNotifications && NotificationTransformer.transform(receivedNotifications),
 			),
 			today: today(auth?.user?.timeZone ?? defaultTimeZone),
 			locale: localeOf(ctx.i18n.locale),

@@ -3,7 +3,7 @@ import vine from '@vinejs/vine';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdDetailsQuery } from '#households/queries/household_details_query';
 import { UserIdentifier } from '#identity/domain/user_identifier';
-import { NotifyDevices } from '#notifications/actions/notify_devices';
+import { Notify } from '#notifications/actions/notify';
 import { MutedMembersQuery } from '#notifications/queries/muted_members_query';
 import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
@@ -19,7 +19,7 @@ export class NotifyHouseholdCooking {
 	constructor(
 		private readonly households: HouseholdDetailsQuery,
 		private readonly mutedMembers: MutedMembersQuery,
-		private readonly devices: NotifyDevices,
+		private readonly notify: Notify,
 	) {}
 
 	async execute(actor: User, input: InferInput<typeof NotifyHouseholdCooking.validator>) {
@@ -38,14 +38,11 @@ export class NotifyHouseholdCooking {
 			household.members
 				.filter((member) => member.id !== actor.id && !muted.has(member.id))
 				.map((member) =>
-					this.devices.execute({
+					this.notify.execute({
 						userId: UserIdentifier.fromString(member.id),
+						householdId,
 						alert: 'householdCooking',
-						message: (i18n) => ({
-							title: recipeTitle,
-							body: i18n.t('push.cooking.other_member', { name: actor.name }),
-							url: `/cook/${code}`,
-						}),
+						content: { type: 'household_cooking', recipeTitle, memberName: actor.name, code },
 					}),
 				),
 		);

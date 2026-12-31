@@ -40,7 +40,7 @@ export function HouseholdMenu() {
 						aria-label={t(invitations.length > 0 ? 'households.menu.current_invited' : 'households.menu.current', {
 							household: household.name,
 						})}
-						className="max-w-56 min-w-0 gap-1.5 pr-2 pl-2.5 font-normal"
+						className="max-w-56 min-w-0 shrink gap-1.5 pr-2 pl-2.5 font-normal"
 					/>
 				}
 			>

@@ -1,9 +1,11 @@
 import { inject } from '@adonisjs/core';
 import logger from '@adonisjs/core/services/logger';
 import mail from '@adonisjs/mail/services/main';
+import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { InventoryQuery, type IngredientView } from '#inventory/queries/inventory_query';
 import { NotifyDevices } from '#notifications/actions/notify_devices';
 import {
+	expiryDigestOf,
 	type HouseholdExpiryAlerts,
 	isExpiryAlertStatus,
 	noticeKey,
@@ -11,13 +13,15 @@ import {
 } from '#notifications/domain/expiry_alert';
 import { signUnsubscribeToken } from '#notifications/domain/unsubscribe_token';
 import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail';
-import { expiryDigestHeadline, expiryDigestSummary } from '#notifications/mails/expiry_digest_texts';
 import {
 	ExpiryDigestRecipientsQuery,
 	type ExpiryDigestRecipient,
 } from '#notifications/queries/expiry_digest_recipients_query';
 import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query';
 import { ExpiryNoticeRepository } from '#notifications/repositories/expiry_notice_repository';
+import { NotificationRepository } from '#notifications/repositories/notification_repository';
+import { notificationMessage } from '#notifications/services/notification_message';
+import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
 import type { UserIdentifier } from '#identity/domain/user_identifier';
 
@@ -55,12 +59,9 @@ function keepAlerts(pantries: HouseholdExpiryAlerts[], isKept: (alert: ExpiryAle
 	});
 }
 
-function inventoryPath(pantries: HouseholdExpiryAlerts[]) {
-	return pantries.length === 1 ? `/households/${pantries[0].householdId}/inventory` : '/inventory';
-}
-
 /**
- * What a channel sent is remembered as soon as it left, so neither a mail that fails nor a restart repeats a push.
+ * The bell gets a notification per household, the devices and the mail one for them all. The bell and its memory are
+ * saved together before the push leaves, so neither a mail that fails nor a restart repeats them.
  */
 @inject()
 export class SendExpiryDigests {
@@ -69,7 +70,9 @@ export class SendExpiryDigests {
 		private readonly households: HouseholdAlertsQuery,
 		private readonly inventory: InventoryQuery,
 		private readonly notices: ExpiryNoticeRepository,
+		private readonly notifications: NotificationRepository,
 		private readonly devices: NotifyDevices,
+		private readonly transactions: TransactionManager,
 	) {}
 
 	async execute(at = new Date()) {
@@ -100,14 +103,13 @@ export class SendExpiryDigests {
 		});
 
 		const untold = keepAlerts(pantries, (alert) => notices.get(alert.batchId)?.key !== noticeKey(alert));
-		const isPushed = untold.length > 0 && (await this.#push(userId, untold));
 
-		if (isPushed) {
-			await this.#remember(userId, untold, { isMailPending: expiryMail });
+		if (untold.length > 0) {
+			await this.#notify(userId, untold, { isMailPending: expiryMail });
 		}
 
 		if (!expiryMail) {
-			return isPushed;
+			return untold.length > 0;
 		}
 
 		const unmailed = keepAlerts(pantries, (alert) => {
@@ -123,7 +125,6 @@ export class SendExpiryDigests {
 		await mail.send(
 			new ExpiryDigestMail(recipient, {
 				households: unmailed,
-				inventoryPath: inventoryPath(unmailed),
 				unsubscribeToken: signUnsubscribeToken(userId),
 			}),
 		);
@@ -132,20 +133,24 @@ export class SendExpiryDigests {
 		return true;
 	}
 
-	async #push(userId: UserIdentifier, pantries: HouseholdExpiryAlerts[]) {
-		const alerts = pantries.flatMap((pantry) => pantry.alerts);
+	async #notify(userId: UserIdentifier, pantries: HouseholdExpiryAlerts[], options: { isMailPending: boolean }) {
+		await this.transactions.run(async () => {
+			for (const pantry of pantries) {
+				await this.notifications.create({
+					userId,
+					householdId: HouseholdIdentifier.fromString(pantry.householdId),
+					content: { type: 'expiry_digest', ...expiryDigestOf([pantry]) },
+				});
+			}
 
-		const reached = await this.devices.execute({
-			userId,
-			alert: 'expiry',
-			message: (i18n) => ({
-				title: expiryDigestHeadline(i18n, alerts),
-				body: expiryDigestSummary(i18n, alerts),
-				url: inventoryPath(pantries),
-			}),
+			await this.#remember(userId, pantries, options);
 		});
 
-		return reached > 0;
+		await this.devices.execute({
+			userId,
+			alert: 'expiry',
+			message: (i18n) => notificationMessage(i18n, { type: 'expiry_digest', ...expiryDigestOf(pantries) }),
+		});
 	}
 
 	#remember(userId: UserIdentifier, pantries: HouseholdExpiryAlerts[], options: { isMailPending: boolean }) {

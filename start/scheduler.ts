@@ -1,4 +1,5 @@
 import DeleteExpiredInvitationsJob from '#app/households/jobs/delete_expired_invitations_job';
+import DeleteOldNotificationsJob from '#app/notifications/jobs/delete_old_notifications_job';
 import SendExpiryDigestsJob from '#app/notifications/jobs/send_expiry_digests_job';
 import { defaultTimeZone } from '#core/domain/time_zone';
 
@@ -8,3 +9,5 @@ await DeleteExpiredInvitationsJob.schedule({})
 	.id('delete-expired-invitations')
 	.cron('0 4 * * *')
 	.timezone(defaultTimeZone);
+
+await DeleteOldNotificationsJob.schedule({}).id('delete-old-notifications').cron('0 4 * * *').timezone(defaultTimeZone);

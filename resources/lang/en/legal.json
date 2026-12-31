@@ -85,7 +85,8 @@
 		"cooking": "Shared cooking sessions: out of reach 6 hours after their last change, or at the end of the last timer if that comes later, then deleted when another session starts.",
 		"devices": "Notified devices: until they are removed, or until the browser cancels the subscription.",
 		"reminders": "Reminders sent: until the day after the pack is removed.",
-		"assistants": "Access of assistants: until it is revoked, one year at most. An access left unused for 30 days expires on its own."
+		"assistants": "Access of assistants: until it is revoked, one year at most. An access left unused for 30 days expires on its own.",
+		"notifications": "Notifications shown under the bell: 30 days."
 	},
 	"rights": {
 		"title": "Your rights",

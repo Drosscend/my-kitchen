@@ -1,0 +1,10 @@
+{
+	"title": "Benachrichtigungen",
+	"bell": "Benachrichtigungen{count, plural, =0 {} one {, # ungelesen} other {, # ungelesen}}",
+	"settings": "Benachrichtigungen einstellen",
+	"empty": "Keine Benachrichtigungen",
+	"unread": "Ungelesen",
+	"today": "Heute",
+	"this_week": "Diese Woche",
+	"earlier": "Früher"
+}

@@ -1,0 +1,10 @@
+{
+	"title": "Meldingen",
+	"bell": "Meldingen{count, plural, =0 {} one {, # ongelezen} other {, # ongelezen}}",
+	"settings": "Meldingen instellen",
+	"empty": "Geen meldingen",
+	"unread": "Ongelezen",
+	"today": "Vandaag",
+	"this_week": "Deze week",
+	"earlier": "Eerder"
+}

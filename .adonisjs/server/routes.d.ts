@@ -114,6 +114,7 @@ export type ScannedRoutes = {
     'cooking.take_out': { paramsTuple: [ParamValue]; params: {'code': ParamValue} }
     'account.notifications.update': { paramsTuple?: []; params?: {} }
     'account.notifications.households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'account.notifications.read': { paramsTuple?: []; params?: {} }
     'account.push_devices.store': { paramsTuple?: []; params?: {} }
     'account.push_devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'account.push_devices.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -286,6 +287,7 @@ export type ScannedRoutes = {
     'purchases.payment.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'account.notifications.update': { paramsTuple?: []; params?: {} }
     'account.notifications.households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'account.notifications.read': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'recipes.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }

@@ -140,9 +140,13 @@ Part of the inventory capability.
 
 ## Notifications
 
-**Expiry digest** ("Point du matin"): the morning mail and push listing the batches of the households a user follows that became expiring soon, expired or to check since the previous one, named by household once there are several.
+**Notification**: something the application tells a user, kept thirty days under the bell of the header whatever the channels they chose, and also sent to their devices unless they turned that alert off. It holds facts, put into words in the language its reader has when they open the bell.
 
-**Followed household**: a household whose expiry alerts and household cooking alerts reach a member, every one until they mute it from its page ("Alertes de ce foyer"), which offers it only when one of these alerts can arrive. Leaving it forgets the choice.
+**Bell**: the panel of the header with the notifications of a user, counting those they have not seen. Opening it marks them all as read; one that arrives meanwhile stays unread.
+
+**Expiry digest** ("Point du matin"): the morning mail, push and notification listing the batches of the households a user follows that became expiring soon, expired or to check since the previous one, named by household once there are several. The bell holds one for each household.
+
+**Followed household**: a household whose expiry alerts and household cooking alerts reach a member, every one until they mute it from its page ("Alertes de ce foyer"), which offers it only when one of these alerts can arrive. Leaving it forgets the choice, and its notifications.
 
 **Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once; when the push left and the mail failed, the next digest sends the mail alone.
 
@@ -150,6 +154,6 @@ Part of the inventory capability.
 
 **Cooking alert** ("Mes recettes lancées"): the push a recipe started on one device sends to the other devices of the account, dropped when it cannot arrive within fifteen minutes.
 
-**Household cooking alert** ("Recettes lancées par le foyer"): the push a recipe started by a member sends to the other members of the household who turned it on, off by default and offered once a household is shared. It lasts fifteen minutes too.
+**Household cooking alert** ("Recettes lancées par le foyer"): what a recipe started by a member tells the other members of the household. The bell shows it while the cooking session is open. The push, off by default and offered once a household is shared, lasts fifteen minutes too.
 
 **Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system. Signing out of it removes it.

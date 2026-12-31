@@ -85,7 +85,8 @@
 		"cooking": "Gedeelde kooksessies: niet meer toegankelijk 6 uur na de laatste wijziging, of aan het einde van de laatste timer als die later afloopt, en daarna verwijderd zodra er een andere sessie start.",
 		"devices": "Apparaten met meldingen: tot je ze verwijdert, of tot de browser het abonnement opzegt.",
 		"reminders": "Verstuurde herinneringen: tot de dag nadat de verpakking is verwijderd.",
-		"assistants": "Toegang van assistenten: tot je die intrekt, en hoogstens een jaar. Toegang die 30 dagen niet wordt gebruikt, verloopt vanzelf."
+		"assistants": "Toegang van assistenten: tot je die intrekt, en hoogstens een jaar. Toegang die 30 dagen niet wordt gebruikt, verloopt vanzelf.",
+		"notifications": "Meldingen onder het belletje: 30 dagen."
 	},
 	"rights": {
 		"title": "Jouw rechten",

@@ -12,6 +12,7 @@ import ExpiryDigestMail from '#notifications/mails/expiry_digest_mail';
 import { db } from '#shared/services/db';
 import { inDays } from '#tests/helpers/dates';
 import { joinHousehold, ownHousehold } from '#tests/helpers/households';
+import { notificationsOf } from '#tests/helpers/notifications';
 import { addPushDevice, fakePushSender, restorePushSender } from '#tests/helpers/push';
 import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
@@ -144,7 +145,7 @@ test.group('SendExpiryDigests', (group) => {
 		mailer.mails.assertSentCount(ExpiryDigestMail, 2);
 	});
 
-	test('skips unverified accounts and those who turned the mail off', async ({ assert }) => {
+	test('skips unverified accounts, and only fills the bell of those who turned the mail off', async ({ assert }) => {
 		const mailer = mail.fake();
 		const ada = await createUser('ada@example.com');
 		const grace = await createUser('grace@example.com', false);
@@ -154,8 +155,25 @@ test.group('SendExpiryDigests', (group) => {
 		await updateNotificationSettings.execute(ada, { expiryMail: false });
 
 		const counts = await sendDigests();
-		assert.deepEqual(counts, { sent: 0, failed: 0 });
+		const repeated = await sendDigests();
+
+		assert.deepEqual(counts, { sent: 1, failed: 0 });
+		assert.deepEqual(repeated, { sent: 0, failed: 0 });
 		mailer.mails.assertSentCount(ExpiryDigestMail, 0);
+		const toAda = await notificationsOf(ada);
+		const toGrace = await notificationsOf(grace);
+		const adaHouseholdId = await ownHousehold(ada);
+		assert.lengthOf(toAda, 1);
+		assert.containSubset(toAda, [
+			{
+				type: 'expiry_digest',
+				title: 'Yaourts à surveiller',
+				body: 'Foyer de Ada Lovelace',
+				stamps: [{ tone: 'expired', text: '1 périmé' }],
+				url: `/households/${adaHouseholdId.toString()}/inventory`,
+			},
+		]);
+		assert.lengthOf(toGrace, 0);
 	});
 
 	test('forgets the notices of batches that no longer exist', async ({ assert }) => {
@@ -257,6 +275,23 @@ test.group('SendExpiryDigests', (group) => {
 		assert.deepEqual(
 			sender.sent.map((push) => push.message.url),
 			['/inventory'],
+		);
+		const bell = await notificationsOf(ada);
+		const households = [await ownHousehold(ada), await ownHousehold(bob)];
+		assert.sameDeepMembers(
+			bell.map(({ title, body, url }) => ({ title, body, url })),
+			[
+				{
+					title: 'Yaourts à surveiller',
+					body: 'Foyer de Ada Lovelace',
+					url: `/households/${households[0].toString()}/inventory`,
+				},
+				{
+					title: 'Crème fraîche à surveiller',
+					body: 'Chez Bob',
+					url: `/households/${households[1].toString()}/inventory`,
+				},
+			],
 		);
 	});
 

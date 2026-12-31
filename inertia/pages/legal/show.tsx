@@ -214,6 +214,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								<li>{t('legal.retention.cooking')}</li>
 								<li>{t('legal.retention.devices')}</li>
 								<li>{t('legal.retention.reminders')}</li>
+								<li>{t('legal.retention.notifications')}</li>
 								<li>{t('legal.retention.assistants')}</li>
 							</ul>
 						</Subsection>

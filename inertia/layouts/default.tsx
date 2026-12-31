@@ -8,6 +8,7 @@ import { FlightsProvider } from '~/components/flights';
 import { HouseholdMenu } from '~/components/household_menu';
 import { LanguageMenu } from '~/components/language_menu';
 import { MotionProvider } from '~/components/motion_provider';
+import { NotificationBell } from '~/components/notification_bell';
 import { PublicLink } from '~/components/public_link';
 import { type SeoMeta } from '~/components/seo';
 import { Button } from '~/components/ui/button';
@@ -195,7 +196,10 @@ export default function Layout({ children }: { children: ReactElement }) {
 							className="flex shrink-0 items-center gap-2.5 text-lg font-extrabold tracking-tight font-stretch-[88%]"
 						>
 							<img src="/logo.svg" alt="" className="size-8" />
-							<span className="max-sm:data-switcher:sr-only" data-switcher={household ? '' : undefined}>
+							<span
+								className="max-sm:data-switcher:sr-only md:max-lg:data-switcher:sr-only"
+								data-switcher={household ? '' : undefined}
+							>
 								Mon Garde-Manger
 							</span>
 						</PublicLink>
@@ -205,7 +209,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 					{props.user ? (
 						<nav
 							aria-label={t('layout.navigation')}
-							className="relative isolate hidden auto-cols-fr grid-flow-col self-end md:grid"
+							className="relative isolate ml-auto hidden auto-cols-fr grid-flow-col self-end md:grid"
 						>
 							<SectionTag index={currentSection} />
 							{SECTIONS.map(({ section, swatch }) => {
@@ -218,7 +222,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 										aria-current={isInSection(url, href) ? 'page' : undefined}
 										data-landing={section}
 										data-swatch={swatch}
-										className="relative -mb-px flex h-10.5 items-center justify-center rounded-t-lg px-4.5 text-sm font-semibold text-muted-foreground transition-colors before:absolute before:inset-x-2 before:top-0 before:h-1 before:rounded-b-sm before:bg-(--swatch) hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:before:hidden"
+										className="relative -mb-px flex h-10.5 items-center justify-center rounded-t-lg px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors before:absolute before:inset-x-2 before:top-0 before:h-1 before:rounded-b-sm before:bg-(--swatch) hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:before:hidden lg:px-4.5"
 									>
 										{t(`layout.sections.${section}`)}
 									</Link>
@@ -243,6 +247,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 							</Button>
 						</div>
 					)}
+					<NotificationBell />
 				</div>
 			</header>
 

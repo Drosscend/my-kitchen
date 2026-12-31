@@ -85,7 +85,8 @@
 		"cooking": "Udostępnione sesje gotowania: niedostępne 6 godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie usuwane przy uruchomieniu innej sesji.",
 		"devices": "Urządzenia z powiadomieniami: do ich usunięcia albo do anulowania subskrypcji przez przeglądarkę.",
 		"reminders": "Wysłane przypomnienia: do następnego dnia po usunięciu opakowania.",
-		"assistants": "Dostęp asystentów: do cofnięcia, najwyżej rok. Dostęp nieużywany przez 30 dni wygasa samoczynnie."
+		"assistants": "Dostęp asystentów: do cofnięcia, najwyżej rok. Dostęp nieużywany przez 30 dni wygasa samoczynnie.",
+		"notifications": "Powiadomienia pod dzwonkiem: 30 dni."
 	},
 	"rights": {
 		"title": "Twoje prawa",

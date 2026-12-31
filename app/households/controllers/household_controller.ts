@@ -6,7 +6,6 @@ import { HouseholdDetailsQuery } from '#households/queries/household_details_que
 import { CURRENCY_VALUES } from '#inventory/domain/spending';
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
 import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query';
-import { NotificationSettingsQuery } from '#notifications/queries/notification_settings_query';
 
 @inject()
 export default class HouseholdController {
@@ -14,17 +13,15 @@ export default class HouseholdController {
 		private readonly householdDetails: HouseholdDetailsQuery,
 		private readonly expiryWarnings: ExpiryWarningsQuery,
 		private readonly householdAlerts: HouseholdAlertsQuery,
-		private readonly notificationSettings: NotificationSettingsQuery,
 	) {}
 
 	async render({ auth, inertia, householdId, session }: HttpContext) {
 		const user = auth.getUserOrFail();
 
-		const [household, warnings, alerts, notifications] = await Promise.all([
+		const [household, warnings, alerts] = await Promise.all([
 			this.householdDetails.execute(user, householdId),
 			this.expiryWarnings.execute(user, householdId),
 			this.householdAlerts.execute(user),
-			this.notificationSettings.execute(user),
 		]);
 
 		if (!household || !warnings) {
@@ -37,7 +34,6 @@ export default class HouseholdController {
 			expiryWarnings: ExpiryWarningTransformer.transform(warnings),
 			currencies: [...CURRENCY_VALUES],
 			isFollowed: alerts.some(({ id, isFollowed }) => id.equals(householdId) && isFollowed),
-			hasCookingAlerts: notifications.householdCookingPush,
 			// SAFETY: only CreateInvitationLinkController flashes this key, with the address it made.
 			invitationLink: session.flashMessages.get('invitationLink') as string | undefined,
 		});

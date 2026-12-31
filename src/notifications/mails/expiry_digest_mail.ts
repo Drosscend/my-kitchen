@@ -4,7 +4,9 @@ import { appUrl } from '#config/app';
 import { amountText } from '#core/amount_text';
 import { capitalize } from '#core/text';
 import {
+	expiryDigestOf,
 	groupExpiryAlerts,
+	inventoryPathOf,
 	type ExpiryAlert,
 	type HouseholdExpiryAlerts,
 	type ExpiryAlertStatus,
@@ -46,14 +48,14 @@ function sectionsOf(i18n: I18n, alerts: ExpiryAlert[]) {
 export default class ExpiryDigestMail extends BaseMail {
 	constructor(
 		private readonly recipient: MailRecipient,
-		private readonly digest: { households: HouseholdExpiryAlerts[]; inventoryPath: string; unsubscribeToken: string },
+		private readonly digest: { households: HouseholdExpiryAlerts[]; unsubscribeToken: string },
 	) {
 		super();
 	}
 
 	prepare() {
 		const i18n = i18nManager.locale(this.recipient.locale);
-		const alerts = this.digest.households.flatMap((household) => household.alerts);
+		const digest = expiryDigestOf(this.digest.households);
 
 		const households = this.digest.households.map((household) => ({
 			name: household.householdName,
@@ -69,8 +71,8 @@ export default class ExpiryDigestMail extends BaseMail {
 		};
 
 		const isNamed = households.length > 1;
-		const subject = expiryDigestHeadline(i18n, alerts);
-		const preheader = expiryDigestSummary(i18n, alerts);
+		const subject = expiryDigestHeadline(i18n, digest);
+		const preheader = expiryDigestSummary(i18n, digest);
 
 		const date = i18n.formatDate(new Date(), {
 			weekday: 'long',
@@ -83,7 +85,7 @@ export default class ExpiryDigestMail extends BaseMail {
 			highlight: i18n.t('emails.expiry_digest.highlight'),
 		});
 
-		const inventoryUrl = `${appUrl}${this.digest.inventoryPath}`;
+		const inventoryUrl = `${appUrl}${inventoryPathOf(digest)}`;
 		const unsubscribeUrl = `${appUrl}/notifications/unsubscribe/${this.digest.unsubscribeToken}`;
 
 		this.message
