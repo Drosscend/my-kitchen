@@ -139,7 +139,7 @@ export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 							<MonthArrow month={spending.previousMonth} label={t('spending.previous_month')}>
 								<ArrowLeftIcon aria-hidden className="size-4.5" />
 							</MonthArrow>
-							<h2 className="text-[17px] font-bold">{title}</h2>
+							<h2 className="text-lg font-bold">{title}</h2>
 							{spending.nextMonth ? (
 								<MonthArrow month={spending.nextMonth} label={t('spending.next_month')}>
 									<ArrowRightIcon aria-hidden className="size-4.5" />
@@ -155,7 +155,7 @@ export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 										{money(total)}
 									</p>
 									{spending.change && (
-										<p className="text-[15px] text-muted-foreground">
+										<p className="text-base text-muted-foreground">
 											{t(comparisonKey(spending.change.total), {
 												amount: money(Math.abs(spending.change.total)),
 												month: dates.monthName(spending.previousMonth),

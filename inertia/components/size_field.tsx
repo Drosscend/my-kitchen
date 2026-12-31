@@ -72,7 +72,7 @@ export function SizeField({ choice, sizeLabel, onChange }: SizeFieldProps) {
 							value={size === null ? '' : String(size)}
 							label={sizeLabel(size)}
 							data-chosen={size === choice.size ? '' : undefined}
-							className="flex h-9.5 cursor-pointer items-center rounded-md px-2.5 text-[15px] outline-none data-chosen:font-semibold data-highlighted:bg-accent"
+							className="flex h-9.5 cursor-pointer items-center rounded-md px-2.5 text-base outline-none data-chosen:font-semibold data-highlighted:bg-accent"
 						>
 							{sizeLabel(size)}
 						</AutocompleteItem>

@@ -22,7 +22,7 @@ export function RecipeCostDialog({ cost }: { cost: RecipeCost }) {
 
 	return (
 		<>
-			<Button variant="outline" className="mt-4 rounded-full px-4 text-[15px] font-bold" onClick={() => setOpen(true)}>
+			<Button variant="outline" className="mt-4 rounded-full px-4 text-sm font-bold" onClick={() => setOpen(true)}>
 				{perServing}
 				<ChevronRightIcon data-icon="inline-end" />
 			</Button>

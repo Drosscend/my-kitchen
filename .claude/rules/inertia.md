@@ -24,7 +24,7 @@ paths:
 
 ## Styles
 
-- The theme lives in `inertia/css/app.css`, light only: no `dark:` class. Use its colours and its utilities, such as `magnet`, `highlight`, `paper-stack`, `ruled` and `page-width`.
+- The theme lives in `inertia/css/app.css`, light only: no `dark:` class. Use its colours and its utilities, such as `magnet`, `pinned`, `highlight`, `paper-stack`, `ruled` and `page-width`.
 - Tailwind classes live in `className` only, never in a constant or a lookup table: a variant goes through a `data-*` attribute, a colour through `data-swatch`, a grid shared by siblings through a CSS variable on their parent, a recurring block through an `@utility`.
 
 ## Animations

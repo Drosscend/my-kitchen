@@ -24,7 +24,7 @@ export function ShoppingAisle({ aisle, order, onReorder, children }: ShoppingAis
 				<h2 id={`aisle-${aisle}`} className="text-xl">
 					{t(`catalog.aisles.${aisle}`)}
 				</h2>
-				{order.length === 0 && <span className="ml-auto text-[15px] text-muted-foreground">{t('shopping.empty')}</span>}
+				{order.length === 0 && <span className="ml-auto text-base text-muted-foreground">{t('shopping.empty')}</span>}
 			</div>
 			<Reorder.Group axis="y" values={order} onReorder={onReorder} className="-mt-11 pt-11 in-data-dragging:bg-accent">
 				{children}

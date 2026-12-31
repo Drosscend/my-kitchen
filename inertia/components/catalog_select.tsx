@@ -56,7 +56,7 @@ export function CatalogSelect<T extends string>({
 			<SelectContent
 				align="start"
 				initialFocus="[aria-selected=true]"
-				className="w-max min-w-(--anchor-width) rounded-lg shadow-[0_12px_24px_-12px_rgb(74_55_40/0.45)] ring-input"
+				className="w-max min-w-(--anchor-width) rounded-lg shadow-lg"
 			>
 				{allLabel && (
 					<SelectItem value="all" label={allLabel}>

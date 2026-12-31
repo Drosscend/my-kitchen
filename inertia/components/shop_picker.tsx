@@ -31,7 +31,7 @@ export function ShopMenu({ shops, shop, onChange }: ShopPickerProps) {
 							value: shop ?? t('shopping.shops.all'),
 						})}
 						data-chosen={shop ? '' : undefined}
-						className="h-12 max-w-44 min-w-0 gap-1.5 rounded-xl px-2.5 text-[15px] font-semibold data-chosen:border-primary data-chosen:bg-primary data-chosen:text-primary-foreground sm:hidden"
+						className="h-12 max-w-44 min-w-0 gap-1.5 rounded-xl px-2.5 text-sm font-semibold data-chosen:border-primary data-chosen:bg-primary data-chosen:text-primary-foreground sm:hidden"
 					/>
 				}
 			>

@@ -50,7 +50,7 @@ export default function Purchases({ months, canScan, receipts }: PageProps) {
 						<section key={month} className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
 							<div className="flex items-baseline justify-between gap-3">
 								<h2 className="text-xl">{dates.month(month)}</h2>
-								{settings.tracksPrices && total > 0 && <b className="text-[17px] tabular-nums">{money(total)}</b>}
+								{settings.tracksPrices && total > 0 && <b className="text-lg tabular-nums">{money(total)}</b>}
 							</div>
 							<TripList trips={trips} />
 						</section>

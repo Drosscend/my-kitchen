@@ -48,10 +48,10 @@ export function ShoppingLine({ item, recipes, prices, catalog, children }: Shopp
 				onClick={() => setDialog(isTaken ? 'pick' : 'edit')}
 				className="min-h-15 min-w-0 flex-1 cursor-pointer rounded-md py-2 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 			>
-				<span className="block text-[17px] leading-snug font-semibold wrap-break-word">
+				<span className="block text-lg leading-snug font-semibold wrap-break-word">
 					<span className="struck in-data-taken:text-muted-foreground">{item.name}</span>
 				</span>
-				<span className="grid text-[15px] text-muted-foreground tabular-nums">
+				<span className="grid text-base text-muted-foreground tabular-nums">
 					<span className="col-start-1 row-start-1 flex flex-wrap items-center gap-x-3 in-data-taken:invisible">
 						<span className="text-foreground">{wanted ?? t('shopping.how_many')}</span>
 						{children}

@@ -235,7 +235,7 @@ export function StepEditor({ step, index, count, autoFocus, refusal, onChange, o
 		<li className="flex items-start gap-3 sm:gap-4">
 			<span
 				aria-hidden
-				className="mt-1.5 flex size-10 shrink-0 -rotate-4 items-center justify-center rounded-[52%_46%_50%_48%/48%_52%_46%_50%] border-2 border-primary text-[19px] font-extrabold text-primary font-stretch-80% tabular-nums"
+				className="mt-1.5 flex size-10 shrink-0 -rotate-4 items-center justify-center rounded-[52%_46%_50%_48%/48%_52%_46%_50%] border-2 border-primary text-lg font-extrabold text-primary font-stretch-80% tabular-nums"
 			>
 				{index + 1}
 			</span>

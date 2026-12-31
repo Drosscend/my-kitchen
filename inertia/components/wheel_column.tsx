@@ -76,7 +76,7 @@ export function WheelColumn<TValue extends string | number | null>({
 					<label
 						key={option}
 						data-chosen={index === chosen ? '' : undefined}
-						className="relative flex h-11 cursor-pointer snap-center items-center justify-center text-base font-medium whitespace-nowrap text-muted-foreground tabular-nums data-chosen:text-[19px] data-chosen:font-bold data-chosen:text-foreground"
+						className="relative flex h-11 cursor-pointer snap-center items-center justify-center text-base font-medium whitespace-nowrap text-muted-foreground tabular-nums data-chosen:text-lg data-chosen:font-bold data-chosen:text-foreground"
 					>
 						<input
 							type="radio"

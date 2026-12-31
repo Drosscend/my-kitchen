@@ -23,7 +23,7 @@ export function Basket({ items, catalog, canScan }: BasketProps) {
 		<>
 			<div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 px-3 pb-4 md:bottom-0 md:pb-6">
 				<div className="pointer-events-auto mx-auto flex w-full max-w-lg items-center gap-3 rounded-2xl bg-card p-2 shadow-[0_12px_28px_-10px_rgb(41_35_30/0.5)] ring-1 ring-foreground/10">
-					<p className="flex min-w-0 flex-1 items-center gap-2 text-[15px] font-semibold tabular-nums">
+					<p className="flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold tabular-nums">
 						<BasketDrawing items={taken} className="-mt-6" />
 						{t('shopping.basket.progress', counts)}
 					</p>

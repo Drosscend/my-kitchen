@@ -14,9 +14,9 @@ import { markedText, type MailRecipient } from '#shared/mails/application_mail';
 import type { I18n } from '@adonisjs/i18n';
 
 const swatches = {
-	expired: { dot: '#e2684a', stampBackground: '#fde6dd', stampColor: '#8a2a15' },
+	expired: { dot: '#e2684a', stampBackground: '#fde6dd', stampColor: '#c0391f' },
 	soon: { dot: '#e9b949', stampBackground: '#fff1c4', stampColor: '#6a4700' },
-	check: { dot: '#b08a45', stampBackground: '#f3e7cf', stampColor: '#6e5320' },
+	check: { dot: '#b08a45', stampBackground: '#f5f1e8', stampColor: '#6a4700' },
 } satisfies Record<ExpiryAlertStatus, { dot: string; stampBackground: string; stampColor: string }>;
 
 function relativeDay(i18n: I18n, daysLeft: number) {

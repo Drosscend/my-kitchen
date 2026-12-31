@@ -23,7 +23,7 @@ function AccountNotificationsSwitch({
 	onCheckedChange: (checked: boolean) => void;
 }) {
 	return (
-		<div className="flex min-h-12 items-center gap-3 border-t border-dashed text-[15px] font-medium">
+		<div className="flex min-h-12 items-center gap-3 border-t border-dashed text-base font-medium">
 			<span className="flex-1">{label}</span>
 			<Switch
 				aria-label={`${label} ${channel}`}
@@ -56,7 +56,7 @@ function AccountNotificationsDevice({ device, isThisDevice, onRemove }: AccountN
 				<MonitorIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
 			)}
 			<div className="min-w-0 flex-1">
-				<p className="text-[15px] leading-snug font-semibold">{name}</p>
+				<p className="text-base leading-snug font-semibold">{name}</p>
 				<p className="text-sm text-muted-foreground">
 					{t(isThisDevice ? 'account.notifications.this_device_added' : 'account.notifications.device_added', {
 						day: date.day(device.createdAt),
@@ -161,9 +161,9 @@ export function AccountNotifications({
 							checked={notifications.expiryMail}
 							onCheckedChange={(expiryMail) => update({ expiryMail })}
 						/>
-						<div className="flex min-h-12 items-center gap-3 border-t border-dashed text-[15px] font-medium">
+						<div className="flex min-h-12 items-center gap-3 border-t border-dashed text-base font-medium">
 							<span className="flex-1">{t('account.notifications.security')}</span>
-							<span className="flex items-center gap-1 text-[13px] font-semibold text-muted-foreground">
+							<span className="flex items-center gap-1 text-sm font-semibold text-muted-foreground">
 								<LockIcon aria-hidden className="size-3.5" />
 								{t('account.notifications.always')}
 							</span>
@@ -227,13 +227,13 @@ export function AccountNotifications({
 
 						{push.support === 'blocked' && (
 							<div className="rounded-lg bg-note-soon px-3.5 py-3">
-								<p className="text-[15px] leading-snug font-semibold">{t('account.notifications.blocked_title')}</p>
+								<p className="text-base leading-snug font-semibold">{t('account.notifications.blocked_title')}</p>
 								<p className="text-sm text-muted-foreground">{t('account.notifications.blocked_description')}</p>
 							</div>
 						)}
 						{push.support === 'install_app' && (
 							<div className="rounded-lg bg-note-soon px-3.5 py-3">
-								<p className="text-[15px] leading-snug font-semibold">{t('account.notifications.install_title')}</p>
+								<p className="text-base leading-snug font-semibold">{t('account.notifications.install_title')}</p>
 								<p className="text-sm text-muted-foreground">{t('account.notifications.install_description')}</p>
 							</div>
 						)}

@@ -253,7 +253,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 							type="button"
 							onClick={() => startEditing('name')}
 							aria-label={t('inventory.edit_name', { name: ingredient.name })}
-							className="h-9 cursor-text truncate text-left text-[15px] font-semibold underline-offset-4 hover:underline"
+							className="h-9 cursor-text truncate text-left text-base font-semibold underline-offset-4 hover:underline"
 						>
 							{ingredient.name}
 						</button>

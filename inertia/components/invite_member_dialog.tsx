@@ -61,7 +61,7 @@ export function InviteMemberDialog({
 	return (
 		<DialogSheet open={isOpen} onOpenChange={changeOpen}>
 			<li className="flex">
-				<DialogTrigger className="flex min-h-35 flex-1 items-center justify-center gap-2.5 rounded-[4px_4px_12px_4px] border-[1.5px] border-dashed border-input text-[15px] font-bold text-primary hover:bg-card/60 max-sm:min-h-18">
+				<DialogTrigger className="flex min-h-35 flex-1 items-center justify-center gap-2.5 rounded-[4px_4px_12px_4px] border-[1.5px] border-dashed border-input text-base font-bold text-primary hover:bg-card/60 max-sm:min-h-18">
 					<UserPlusIcon aria-hidden className="size-5" />
 					{t('households.invite.action')}
 				</DialogTrigger>
@@ -101,7 +101,7 @@ export function InviteMemberDialog({
 								</>
 							)}
 						</Form>
-						<div className="flex items-center gap-3 text-[13px] font-semibold text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+						<div className="flex items-center gap-3 text-sm font-semibold text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
 							{t('common.or')}
 						</div>
 						<Form

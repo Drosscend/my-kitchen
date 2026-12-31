@@ -43,7 +43,7 @@ export function PickForm({ item, catalog, onDone }: PickFormProps) {
 			<AmountField choice={choice} catalog={catalog} measure={measureOf(item)} onChange={setChoice} />
 			{!item.isHousehold && (
 				<p className="flex items-center justify-center gap-3.5 rounded-lg bg-note-ok px-3 py-2.5 text-base text-sage-foreground">
-					<span className="text-[15px] font-semibold">{t('shopping.stock')}</span>
+					<span className="text-base font-semibold">{t('shopping.stock')}</span>
 					<StockChange item={item} purchase={taken} />
 				</p>
 			)}

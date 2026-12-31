@@ -16,7 +16,7 @@ export function PriceRises({ items, currency }: { items: TripItem[]; currency: s
 	}
 
 	return (
-		<section className="relative mb-6 rounded-[4px_4px_14px_4px] bg-note-soon px-4 pt-5 pb-4 shadow-[0_1px_0_rgb(41_35_30/0.07),0_12px_22px_-14px_rgb(74_55_40/0.55)] sm:px-6">
+		<section className="relative mb-6 pinned bg-note-soon px-4 pt-5 pb-4 sm:px-6">
 			<span aria-hidden data-swatch="mustard" className="absolute -top-2.25 left-1/2 size-5 -translate-x-1/2 magnet" />
 			<h2 className="mb-2 text-xl">{t('prices.risen')}</h2>
 			<ul className="flex flex-col gap-1.5 text-base">

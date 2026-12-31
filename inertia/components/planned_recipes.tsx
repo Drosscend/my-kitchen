@@ -11,10 +11,7 @@ export function PlannedRecipes({ recipes }: { recipes: PlannedRecipe[] }) {
 	const router = useRouter();
 
 	return (
-		<section
-			data-swatch="tomato"
-			className="relative rounded-[4px_4px_14px_4px] bg-card px-4 pt-5 pb-2 shadow-[0_1px_0_rgb(41_35_30/0.07),0_12px_22px_-14px_rgb(74_55_40/0.55)] sm:px-5"
-		>
+		<section data-swatch="tomato" className="relative pinned bg-card px-4 pt-5 pb-2 sm:px-5">
 			<span aria-hidden className="absolute -top-2.25 left-1/2 size-5 -translate-x-1/2 magnet" />
 			<h2 className="mb-1 text-xl">{t('shopping.planned_recipes')}</h2>
 			<ul className="divide-y divide-dashed">
@@ -24,11 +21,11 @@ export function PlannedRecipes({ recipes }: { recipes: PlannedRecipe[] }) {
 							<Link
 								route="recipes.show"
 								routeParams={{ household: household.id, id }}
-								className="block truncate text-[17px] leading-snug font-semibold"
+								className="block truncate text-lg leading-snug font-semibold"
 							>
 								{title}
 							</Link>
-							<span className="text-[15px] text-muted-foreground">
+							<span className="text-base text-muted-foreground">
 								{t('shopping.planned_to_buy', { count: toBuyCount })}
 							</span>
 						</div>

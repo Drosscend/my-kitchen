@@ -146,7 +146,7 @@ function PartCard({
 				<p className="py-4 text-base text-muted-foreground">{t(`shopping.shops.empty.${part}`)}</p>
 			) : (
 				<>
-					<p className="min-h-lh text-[15px] text-muted-foreground tabular-nums">{summary}</p>
+					<p className="min-h-lh text-base text-muted-foreground tabular-nums">{summary}</p>
 					{children}
 				</>
 			)}
@@ -195,7 +195,7 @@ export function ShopView({ shop, items, plannedRecipes, prices, catalog }: ShopV
 						type="button"
 						aria-pressed={part === openPart}
 						onClick={() => setOpenPart(part)}
-						className="-mb-px flex h-11 flex-auto cursor-pointer items-center justify-center gap-1.25 border-b-3 border-transparent px-1 text-[15px] font-semibold whitespace-nowrap text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:text-foreground"
+						className="-mb-px flex h-11 flex-auto cursor-pointer items-center justify-center gap-1.25 border-b-3 border-transparent px-1 text-sm font-semibold whitespace-nowrap text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:text-foreground"
 					>
 						{t(`shopping.shops.parts.${part}`)}
 						<span className="font-bold tabular-nums in-aria-pressed:text-primary">{counts[part]}</span>

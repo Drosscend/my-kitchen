@@ -189,7 +189,7 @@ export function FridgeCompare() {
 								}}
 								amount={t(`fridge.products.${product}.amount`)}
 								style={{ left, top, rotate }}
-								className="absolute min-h-0 w-[44%] gap-1.5 px-2 pt-3.5 pb-2 text-[15px] sm:px-2.5 sm:pt-3.5"
+								className="absolute min-h-0 w-[44%] gap-1.5 px-2 pt-3.5 pb-2 text-sm sm:px-2.5 sm:pt-3.5"
 							/>
 						))}
 					</ul>

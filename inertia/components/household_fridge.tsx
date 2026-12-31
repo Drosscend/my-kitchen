@@ -21,7 +21,7 @@ function HouseholdFridge({ name, members, children, className }: HouseholdFridge
 			)}
 		>
 			<Door />
-			<p className="absolute inset-x-[16%] top-[8%] rotate-[-1.5deg] rounded-[3px_3px_10px_3px] bg-card py-[3.5cqw] text-center text-[8cqw] leading-none font-extrabold tracking-tight font-stretch-80% shadow-[0_8px_10px_-8px_rgb(41_35_30/0.55)]">
+			<p className="absolute inset-x-[16%] top-[8%] rotate-[-1.5deg] rounded-[4px_4px_12px_4px] bg-card py-[3.5cqw] text-center text-[8cqw] leading-none font-extrabold tracking-tight font-stretch-80% shadow-[0_8px_10px_-8px_rgb(41_35_30/0.55)]">
 				{name}
 			</p>
 			<ul className="absolute inset-x-[14%] top-[31%] flex justify-around">
@@ -47,7 +47,7 @@ function Sheet({ title, className, children }: { title: string; className: strin
 	return (
 		<div
 			className={cn(
-				'absolute rounded-[3px_3px_10px_3px] bg-card px-[3.5cqw] pt-[4cqw] pb-[3cqw] shadow-[0_8px_10px_-8px_rgb(41_35_30/0.55)]',
+				'absolute rounded-[4px_4px_12px_4px] bg-card px-[3.5cqw] pt-[4cqw] pb-[3cqw] shadow-[0_8px_10px_-8px_rgb(41_35_30/0.55)]',
 				className,
 			)}
 		>

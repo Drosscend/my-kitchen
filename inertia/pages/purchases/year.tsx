@@ -167,7 +167,7 @@ export default function YearSpendingPage({ spending, receipts }: PageProps) {
 								) : (
 									<span className="size-11" />
 								)}
-								<h2 className="text-[17px] font-bold">{title}</h2>
+								<h2 className="text-lg font-bold">{title}</h2>
 								{spending.nextYear ? (
 									<YearArrow year={spending.nextYear} label={t('spending.year.next')}>
 										<ArrowRightIcon aria-hidden className="size-4.5" />
@@ -181,7 +181,7 @@ export default function YearSpendingPage({ spending, receipts }: PageProps) {
 									{money(spending.total)}
 								</p>
 								{change !== null && (
-									<p className="text-[15px] text-muted-foreground">
+									<p className="text-base text-muted-foreground">
 										{t(comparisonKey({ change, isOngoing: spending.isOngoing }), {
 											amount: money(Math.abs(change)),
 											year: String(year - 1),

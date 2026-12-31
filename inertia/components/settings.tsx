@@ -28,7 +28,7 @@ export function SettingsRow({ label, value, children }: { label: ReactNode; valu
 	return (
 		<div className="flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2.5 px-4.5 py-3 sm:px-6">
 			<div className="min-w-0 flex-[1_1_10rem]">
-				<div className="text-[15px] leading-snug font-semibold">{label}</div>
+				<div className="text-base leading-snug font-semibold">{label}</div>
 				{value && <div className="text-sm wrap-anywhere text-muted-foreground">{value}</div>}
 			</div>
 			{children}
@@ -43,7 +43,7 @@ export function SettingsLinkRow({ href, label, value }: { href: string; label: s
 			className="flex min-h-16 items-center gap-4 px-4.5 py-3 first:rounded-t-[inherit] last:rounded-b-[inherit] hover:bg-muted sm:px-6"
 		>
 			<div className="min-w-0 flex-1">
-				<div className="text-[15px] leading-snug font-semibold">{label}</div>
+				<div className="text-base leading-snug font-semibold">{label}</div>
 				<div className="text-sm text-muted-foreground">{value}</div>
 			</div>
 			<ChevronRightIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />

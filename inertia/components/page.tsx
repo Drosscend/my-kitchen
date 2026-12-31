@@ -15,7 +15,7 @@ export function PageHeader({ title, titleAction, meta, actions }: PageHeaderProp
 	return (
 		<div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 sm:mb-8">
 			<div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-2">
-				<h1 className="text-4xl leading-none sm:text-[44px]">{title}</h1>
+				<h1 className="text-4xl leading-none sm:text-5xl">{title}</h1>
 				{titleAction && <div className="self-center">{titleAction}</div>}
 				{meta && <span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums">{meta}</span>}
 			</div>

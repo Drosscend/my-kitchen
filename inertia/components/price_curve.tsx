@@ -112,7 +112,7 @@ export function PriceCurve({ history }: { history: PriceHistory }) {
 					x={xOf(boughtOn)}
 					y={yOf(cents) + (isAbove ? -11 : 20)}
 					textAnchor={anchorAt(xOf(boughtOn))}
-					className="fill-foreground text-[13px] font-bold tabular-nums"
+					className="fill-foreground text-sm font-bold tabular-nums"
 				>
 					{money(cents)}
 				</text>

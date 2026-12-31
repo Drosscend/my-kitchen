@@ -46,7 +46,7 @@ function RecipeCard({ recipe, magnet }: { recipe: RecipeSummary; magnet: Swatch 
 	return (
 		<li
 			data-swatch={magnet}
-			className="relative flex flex-col rounded-[4px_4px_12px_4px] bg-card shadow-[0_1px_0_rgb(41_35_30/0.07),0_12px_20px_-14px_rgb(74_55_40/0.6)] transition-transform hover:-translate-y-0.5"
+			className="relative flex flex-col pinned bg-card transition-transform hover:-translate-y-0.5"
 		>
 			<span aria-hidden className="absolute -top-2.25 left-1/2 size-5 -translate-x-1/2 magnet" />
 			<div className="flex flex-col gap-1.5 px-4 pt-5 pb-3">

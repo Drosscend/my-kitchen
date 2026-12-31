@@ -108,10 +108,7 @@ export function ShoppingList({ items, plannedRecipes, prices, catalog }: Shoppin
 		>
 			{items.length > 0 && (
 				<Reorder.Board>
-					<div
-						data-dragging={isDragging ? '' : undefined}
-						className="rounded-[4px_4px_14px_4px] bg-card pb-2 shadow-[0_1px_0_rgb(41_35_30/0.07),0_12px_22px_-14px_rgb(74_55_40/0.55)]"
-					>
+					<div data-dragging={isDragging ? '' : undefined} className="pinned bg-card pb-2">
 						{AISLES.map((aisle) => (
 							<ShoppingAisle
 								key={aisle}

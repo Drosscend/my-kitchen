@@ -93,7 +93,7 @@ export function StorePurchasesDialog({ items, catalog, canScan, open, onOpenChan
 													className="flex min-h-14 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-md py-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 												>
 													<span className="min-w-0 flex-1 text-muted-foreground">
-														<span className="block truncate text-[17px] leading-snug font-semibold text-foreground">
+														<span className="block truncate text-lg leading-snug font-semibold text-foreground">
 															{item.name}
 														</span>
 														{item.taken && t('shopping.bought', { amount: format.short(item.taken) })}

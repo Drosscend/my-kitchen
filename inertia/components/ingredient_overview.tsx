@@ -16,7 +16,7 @@ function PricePill({ ingredient, price }: { ingredient: Ingredient; price: UnitP
 		<PriceDialog
 			product={{ name: ingredient.name, ingredientId: ingredient.id }}
 			trigger={
-				<Button variant="secondary" className="shrink-0 rounded-full px-4 text-[15px] font-bold tabular-nums">
+				<Button variant="secondary" className="shrink-0 rounded-full px-4 text-sm font-bold tabular-nums">
 					{perUnit(price.cents)}
 					<ChevronRightIcon data-icon="inline-end" />
 				</Button>

@@ -329,7 +329,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 								aria-current={isCurrent ? 'page' : undefined}
 								data-landing={section}
 								data-swatch={swatch}
-								className="relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground font-stretch-95% before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch) aria-[current=page]:text-foreground aria-[current=page]:before:hidden"
+								className="relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground font-stretch-85% before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch) aria-[current=page]:text-foreground aria-[current=page]:before:hidden"
 							>
 								<Icon className="size-5" strokeWidth={isCurrent ? 2.25 : 1.75} />
 								{t(`layout.sections.${section}`)}

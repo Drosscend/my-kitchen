@@ -40,7 +40,7 @@ export function FreshDates({ items, dates, onChange }: FreshDatesProps) {
 						className="flex min-h-12.5 w-full cursor-pointer items-center gap-3 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 					>
 						<CategoryMark category={item.category} className="size-7" />
-						<span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{item.name}</span>
+						<span className="min-w-0 flex-1 truncate text-lg font-semibold">{item.name}</span>
 						<ExpiryStamp
 							expiryStatus="ok"
 							expiresOn={dates[item.id] ?? null}

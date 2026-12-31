@@ -36,7 +36,7 @@ export function AccountAssistants({
 								>
 									<PlugIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
 									<div className="min-w-0 flex-1">
-										<p className="text-[15px] leading-snug font-semibold">{name}</p>
+										<p className="text-base leading-snug font-semibold">{name}</p>
 										<p className="text-sm text-muted-foreground">
 											{connection.lastUsedAt
 												? t('account.assistants.used_on', { day: date.day(connection.lastUsedAt) })

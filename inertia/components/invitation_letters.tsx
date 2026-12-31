@@ -24,7 +24,7 @@ export function InvitationLetters() {
 					</span>
 				</div>
 			</div>
-			<div className="ml-auto w-[88%] rotate-1 rounded-2xl rounded-br-sm bg-[#dcefc9] px-4 py-3 text-[15px] shadow-[0_18px_24px_-20px_rgb(41_35_30/0.7)]">
+			<div className="ml-auto w-[88%] rotate-1 rounded-2xl rounded-br-sm bg-[#dcefc9] px-4 py-3 text-base shadow-[0_18px_24px_-20px_rgb(41_35_30/0.7)]">
 				<p>{t('invitation_letters.message')}</p>
 				<p className="truncate font-medium text-primary underline">my-kitchen.kevin-dev.com/invitations/f7Kq2…</p>
 			</div>

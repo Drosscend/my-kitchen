@@ -127,7 +127,7 @@ export function AddItemForm(props: AddItemFormProps) {
 						placeholder={t('shopping.add_item')}
 						enterKeyHint="done"
 						maxLength={100}
-						className="h-full min-w-0 flex-1 rounded-xl bg-transparent pl-4 text-[17px] outline-none placeholder:text-muted-foreground"
+						className="h-full min-w-0 flex-1 rounded-xl bg-transparent pl-4 text-lg outline-none placeholder:text-muted-foreground"
 					/>
 					<Button type="submit" size="icon" aria-label={t('common.add')} className="mr-1.5 rounded-lg">
 						<PlusIcon className="size-5" />

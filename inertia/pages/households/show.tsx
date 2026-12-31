@@ -104,13 +104,13 @@ export default function ShowHousehold({
 				/>
 				<div className="flex flex-col gap-10">
 					{!details.hasCreator && (
-						<div className="relative max-w-140 rounded-[3px_3px_10px_3px] bg-muted px-5.5 pt-6 pb-5 shadow-[0_10px_18px_-12px_rgb(41_35_30/0.75)]">
+						<div className="relative max-w-140 pinned bg-muted px-5.5 pt-6 pb-5">
 							<span
 								aria-hidden
 								data-swatch="neutral"
 								className="absolute -top-2.25 left-1/2 size-5 -translate-x-1/2 magnet"
 							/>
-							<p className="text-[15px] leading-snug font-semibold">{t('households.nobody.title')}</p>
+							<p className="text-base leading-snug font-semibold">{t('households.nobody.title')}</p>
 							<p className="mt-0.5 text-sm text-muted-foreground">{t('households.nobody.text')}</p>
 						</div>
 					)}

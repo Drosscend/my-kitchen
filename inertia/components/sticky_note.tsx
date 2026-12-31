@@ -18,13 +18,13 @@ export function StickyNote({ ingredient, amount, className, children, ...props }
 			data-status={ingredient.expiryStatus}
 			data-swatch={CATEGORY_SWATCHES[ingredient.category]}
 			className={cn(
-				'relative flex min-h-27 flex-col gap-2.5 rounded-[3px_3px_10px_3px] bg-card px-3 pt-4 pb-3 text-left shadow-[0_1px_0_rgb(41_35_30/0.07),0_10px_18px_-12px_rgb(74_55_40/0.55)] after:absolute after:right-0 after:bottom-0 after:size-4.5 after:rounded-br-[10px] after:bg-linear-135 after:from-transparent after:from-50% after:to-[rgb(74_55_40/0.1)] after:to-50% sm:px-3.5 sm:pt-4.5 data-[status=expired]:bg-note-expired data-[status=soon]:bg-note-soon',
+				'relative flex min-h-27 flex-col gap-2.5 pinned bg-card px-3 pt-4 pb-3 text-left after:absolute after:right-0 after:bottom-0 after:size-4.5 after:rounded-br-[12px] after:bg-linear-135 after:from-transparent after:from-50% after:to-[rgb(74_55_40/0.1)] after:to-50% sm:px-3.5 sm:pt-4.5 data-[status=expired]:bg-note-expired data-[status=soon]:bg-note-soon',
 				className,
 			)}
 		>
 			<span aria-hidden className="absolute -top-2.25 left-1/2 size-5 -translate-x-1/2 magnet" />
 			<span className="flex items-start justify-between gap-1">
-				<span className="line-clamp-2 min-w-0 text-[15px] leading-tight font-bold wrap-break-word hyphens-auto font-stretch-88% sm:text-[17px] sm:font-stretch-100%">
+				<span className="line-clamp-2 min-w-0 text-base leading-tight font-bold wrap-break-word hyphens-auto font-stretch-88% sm:text-lg sm:font-stretch-100%">
 					{ingredient.name}
 				</span>
 				<CategoryMark category={ingredient.category} className="-mt-1 size-9" />

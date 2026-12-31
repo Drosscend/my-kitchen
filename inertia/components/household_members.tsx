@@ -31,7 +31,7 @@ function HouseholdMembersCard({
 			<div className="flex min-w-0 items-center gap-3">
 				{avatar}
 				<div className="min-w-0 flex-1">
-					<p className="truncate text-[15px] leading-snug font-semibold">{label}</p>
+					<p className="truncate text-base leading-snug font-semibold">{label}</p>
 					<p className="truncate text-sm text-muted-foreground">{value}</p>
 				</div>
 			</div>

@@ -39,7 +39,7 @@ function TripItems({ title, amount, items, money }: TripItemsProps) {
 		<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
 			<div className="mb-1 flex items-baseline justify-between gap-3">
 				<h2 className="text-xl">{title}</h2>
-				{amount && <b className="text-[17px] tabular-nums">{amount}</b>}
+				{amount && <b className="text-lg tabular-nums">{amount}</b>}
 			</div>
 			<ul className="divide-y divide-dashed">
 				{items.map((item, index) => (
