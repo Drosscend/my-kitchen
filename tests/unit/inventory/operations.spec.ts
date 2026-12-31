@@ -11,6 +11,7 @@ import { MoveShoppingItem } from '#inventory/actions/move_shopping_item';
 import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
 import { RemoveIngredientBatch } from '#inventory/actions/remove_ingredient_batch';
 import { RemoveShoppingItems } from '#inventory/actions/remove_shopping_items';
+import { RestoreIngredientBatch } from '#inventory/actions/restore_ingredient_batch';
 import { RestoreShoppingItem } from '#inventory/actions/restore_shopping_item';
 import { StorePurchases } from '#inventory/actions/store_purchases';
 import { UpdateExpiryWarnings } from '#inventory/actions/update_expiry_warnings';
@@ -73,6 +74,10 @@ async function storedBatches() {
 	return db.selectFrom('ingredient_batches').select(['id', 'quantity']).orderBy('expires_on').execute();
 }
 
+async function listedYogurts(id: string) {
+	return db.selectFrom('shopping_items').select(['quantity', 'asked_by']).where('ingredient_id', '=', id).execute();
+}
+
 async function storedQuantities() {
 	const batches = await storedBatches();
 
@@ -99,6 +104,7 @@ test.group('Inventory operations', (group) => {
 		const updateBatch = await app.container.make(UpdateIngredientBatch);
 		const addItems = await app.container.make(AddShoppingItems);
 		const removeItems = await app.container.make(RemoveShoppingItems);
+		const restoreBatch = await app.container.make(RestoreIngredientBatch);
 		const restoreItem = await app.container.make(RestoreShoppingItem);
 		const updateItem = await app.container.make(UpdateShoppingItem);
 		const moveItem = await app.container.make(MoveShoppingItem);
@@ -123,6 +129,16 @@ test.group('Inventory operations', (group) => {
 			await consume.execute(eve, { householdId, items: [{ id, quantity: 1 }] }),
 			await remove.execute(eve, { householdId, id }),
 			await removeBatch.execute(eve, { householdId, id, batchId: batch.id }),
+			await restoreBatch.execute(eve, {
+				householdId,
+				id,
+				quantity: 1,
+				unit: 'piece',
+				container: null,
+				size: null,
+				expiresOn: null,
+				listedId: itemId,
+			}),
 			await update.execute(eve, { householdId, id, name: 'Volés' }),
 			await updateBatch.execute(eve, { householdId, id, batchId: batch.id, quantity: 1 }),
 			await addItems.execute(eve, { householdId, items: [{ name: 'Riz' }] }),
@@ -132,7 +148,7 @@ test.group('Inventory operations', (group) => {
 				ingredientId: null,
 				wanted: null,
 				taken: null,
-				isAsked: true,
+				askedBy: 'member',
 				isAnswered: false,
 				createdAt: new Date().toISOString(),
 			}),
@@ -629,7 +645,7 @@ test.group('Inventory operations', (group) => {
 		const shoppingList = await app.container.make(ShoppingListQuery);
 
 		const items = [
-			{ name: 'Riz' },
+			{ name: 'Riz', amount: { quantity: 500, unit: 'g' } },
 			{ name: 'Yaourts' },
 			{ name: 'Skyr', amount: { quantity: 3, unit: 'piece' } },
 		] as const;
@@ -651,7 +667,7 @@ test.group('Inventory operations', (group) => {
 			(listed ?? []).map(({ name, ingredientId, wanted }) => [name, ingredientId, wanted?.quantity ?? null]),
 			[
 				['Lait', null, null],
-				['riz', valueOf(rice).id, null],
+				['riz', valueOf(rice).id, 300],
 				['Skyr', id, 3],
 			],
 		);
@@ -686,7 +702,7 @@ test.group('Inventory operations', (group) => {
 	test('says an item is already listed when its ingredient ran out in the meantime', async ({ assert }) => {
 		const { ada, bob, householdId, id } = await sharedKitchen();
 		const consume = await app.container.make(ConsumeIngredients);
-		const addBatch = await app.container.make(AddIngredientBatch);
+		const update = await app.container.make(UpdateIngredient);
 		const addItems = await app.container.make(AddShoppingItems);
 		const removeItems = await app.container.make(RemoveShoppingItems);
 		const restoreItem = await app.container.make(RestoreShoppingItem);
@@ -704,7 +720,7 @@ test.group('Inventory operations', (group) => {
 			yogurts,
 		);
 
-		await addBatch.execute(ada, { householdId, id, quantity: 1, expiresOn: null });
+		await update.execute(ada, { householdId, id, quantity: 1 });
 		const removal = await removeItems.execute(ada, { householdId, ids: [yogurts[0].id] });
 		const [removed] = valueOf(removal);
 
@@ -717,7 +733,7 @@ test.group('Inventory operations', (group) => {
 					name: removed.name,
 					wanted: removed.askedAmount,
 					taken: removed.taken,
-					isAsked: removed.isAsked,
+					askedBy: removed.askedBy,
 					isAnswered: removed.need?.isAnswered ?? false,
 					category: removed.category,
 					state: removed.state,
@@ -747,6 +763,158 @@ test.group('Inventory operations', (group) => {
 
 		assert.deepEqual(emptied, [{ quantity: null, unit: null }]);
 		assert.deepEqual(removed, emptied);
+	});
+
+	test('takes off the list what the pantry put there, once the stock is back at its threshold', async ({ assert }) => {
+		const { ada, householdId, id } = await sharedKitchen();
+		const update = await app.container.make(UpdateIngredient);
+		const addBatch = await app.container.make(AddIngredientBatch);
+		await update.execute(ada, { householdId, id, lowStockThreshold: 3, quantity: 3 });
+
+		await update.execute(ada, { householdId, id, quantity: 2 });
+		const low = await listedYogurts(id);
+		await update.execute(ada, { householdId, id, quantity: 3 });
+		const corrected = await listedYogurts(id);
+
+		await update.execute(ada, { householdId, id, quantity: 0 });
+		await addBatch.execute(ada, { householdId, id, quantity: 1, expiresOn: null });
+		const stillLow = await listedYogurts(id);
+		await addBatch.execute(ada, { householdId, id, quantity: 2, expiresOn: null });
+		const bought = await listedYogurts(id);
+
+		assert.deepEqual(low, [{ quantity: null, asked_by: 'pantry' }]);
+		assert.deepEqual(stillLow, low);
+		assert.deepEqual([corrected, bought], [[], []]);
+	});
+
+	test('keeps what a member asked for until enough of it comes in', async ({ assert }) => {
+		const { ada, householdId, id } = await sharedKitchen();
+		const update = await app.container.make(UpdateIngredient);
+		const addBatch = await app.container.make(AddIngredientBatch);
+		const addItems = await app.container.make(AddShoppingItems);
+
+		const ask = (quantity?: number) =>
+			addItems.execute(ada, {
+				householdId,
+				items: [{ name: 'Yaourts', amount: quantity ? { quantity, unit: 'piece' } : undefined }],
+			});
+
+		const buy = (quantity: number) => addBatch.execute(ada, { householdId, id, quantity, expiresOn: null });
+		await update.execute(ada, { householdId, id, lowStockThreshold: 3, quantity: 3 });
+
+		await ask();
+		await update.execute(ada, { householdId, id, quantity: 2 });
+		await update.execute(ada, { householdId, id, quantity: 4 });
+		const corrected = await listedYogurts(id);
+		await buy(1);
+		const bought = await listedYogurts(id);
+
+		await ask(2);
+		await update.execute(ada, { householdId, id, quantity: 6 });
+		const partlyCorrected = await listedYogurts(id);
+		await buy(1);
+		const partlyBought = await listedYogurts(id);
+		await buy(1);
+		const allBought = await listedYogurts(id);
+
+		await ask(2);
+		await update.execute(ada, { householdId, id, quantity: 10 });
+		const allAdded = await listedYogurts(id);
+
+		assert.deepEqual(corrected, [{ quantity: null, asked_by: 'member' }]);
+		assert.deepEqual(partlyCorrected, [{ quantity: 2, asked_by: 'member' }]);
+		assert.deepEqual(partlyBought, [{ quantity: 1, asked_by: 'member' }]);
+		assert.deepEqual([bought, allBought, allAdded], [[], [], []]);
+	});
+
+	test('counts what comes in as it was asked for, and leaves what nothing compares', async ({ assert }) => {
+		const { ada, household, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const addItems = await app.container.make(AddShoppingItems);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+		const flour = { householdId, name: 'Farine', unit: 'g', category: 'starches', state: 'dry' } as const;
+		const leeks = { householdId, name: 'Poireaux', unit: 'g', category: 'vegetables', expiresOn: null } as const;
+		await addIngredient.execute(ada, { ...flour, quantity: 1000, container: 'packet', size: 1000 });
+		await addIngredient.execute(ada, { ...leeks, quantity: 500 });
+
+		await addItems.execute(ada, {
+			householdId,
+			items: [
+				{ name: 'Farine', amount: { quantity: 3, unit: 'piece', container: 'packet' } },
+				{ name: 'Poireaux', amount: { quantity: 2, unit: 'piece' } },
+			],
+		});
+
+		await addIngredient.execute(ada, { ...flour, quantity: 1000, container: 'packet', size: 1000 });
+		await addIngredient.execute(ada, { ...leeks, quantity: 500 });
+		const listed = await shoppingList.execute(ada, household);
+
+		assert.sameDeepMembers(
+			(listed ?? []).map(({ name, wanted }) => [name, wanted?.quantity ?? null]),
+			[
+				['Lait', null],
+				['Farine', 2],
+				['Poireaux', 2],
+			],
+		);
+	});
+
+	test('leaves in the basket what somebody took, whatever comes in', async ({ assert }) => {
+		const { ada, householdId, id } = await sharedKitchen();
+		const update = await app.container.make(UpdateIngredient);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const emptied = await update.execute(ada, { householdId, id, quantity: 0 });
+		const itemId = valueOf(emptied).listed?.id ?? '';
+		await updateItem.execute(ada, { householdId, id: itemId, taken: { quantity: 4, unit: 'piece' } });
+
+		await update.execute(ada, { householdId, id, quantity: 4 });
+		const listed = await listedYogurts(id);
+
+		assert.lengthOf(listed, 1);
+	});
+
+	test('undoes at once the removal of a batch and the item it listed, but no other', async ({ assert }) => {
+		const { ada, householdId, id } = await sharedKitchen();
+		const update = await app.container.make(UpdateIngredient);
+		const removeBatch = await app.container.make(RemoveIngredientBatch);
+		const restoreBatch = await app.container.make(RestoreIngredientBatch);
+		const addItems = await app.container.make(AddShoppingItems);
+		await update.execute(ada, { householdId, id, quantity: 1 });
+		await update.execute(ada, { householdId, id, lowStockThreshold: 3 });
+
+		const undoRemoval = async (askInBetween: boolean) => {
+			const [batch] = await storedBatches();
+			const removal = await removeBatch.execute(ada, { householdId, id, batchId: batch.id });
+			const { removed, listed } = valueOf(removal);
+			const { expiry, ...amount } = removed;
+
+			if (askInBetween) {
+				await addItems.execute(ada, {
+					householdId,
+					items: [{ name: 'Yaourts', amount: { quantity: 1, unit: 'piece' } }],
+				});
+			}
+
+			await restoreBatch.execute(ada, {
+				householdId,
+				id,
+				...amount,
+				expiresOn: expiry?.on ?? null,
+				expiryKind: expiry?.kind,
+				listedId: listed?.id,
+			});
+
+			return listedYogurts(id);
+		};
+
+		const before = await db.selectFrom('ingredient_batches').select(['quantity', 'expires_on']).execute();
+		const undone = await undoRemoval(false);
+		const after = await db.selectFrom('ingredient_batches').select(['quantity', 'expires_on']).execute();
+		const asked = await undoRemoval(true);
+
+		assert.deepEqual(after, before);
+		assert.deepEqual(undone, []);
+		assert.deepEqual(asked, [{ quantity: 1, asked_by: 'member' }]);
 	});
 
 	test('keeps two sizes of a product in one ingredient, and says what each batch holds', async ({ assert }) => {

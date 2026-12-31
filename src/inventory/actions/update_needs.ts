@@ -80,14 +80,14 @@ export class UpdateNeeds {
 				}
 
 				const added = product
-					? ShoppingItem.forProduct(householdId, product)
+					? ShoppingItem.forProduct(householdId, product, null)
 					: ShoppingItem.unlinked(householdId, { name }, actor.locale, [...products, ...places]);
 
 				await this.shoppingItems.insertUnlessListed(added.neededOnly(amount.value));
 			}
 
 			for (const item of listed.filter(({ id, need }) => need !== null && !needed.has(id))) {
-				await (item.isAsked || item.taken
+				await (item.askedBy || item.taken
 					? this.shoppingItems.update(item.withoutNeed())
 					: this.shoppingItems.delete(householdId, [item.id]));
 			}

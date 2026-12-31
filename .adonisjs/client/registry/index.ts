@@ -452,6 +452,12 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"inventory"],[1,"id"],[0,"batches"]],
     types: placeholder as Registry['inventory.batches.store']['types'],
   },
+  'inventory.batches.restore': {
+    methods: ["POST"],
+    pattern: '/households/:household/inventory/:id/batches/restore',
+    tokens: [[0,"households"],[1,"household"],[0,"inventory"],[1,"id"],[0,"batches"],[0,"restore"]],
+    types: placeholder as Registry['inventory.batches.restore']['types'],
+  },
   'inventory.batches.update': {
     methods: ["PATCH"],
     pattern: '/households/:household/inventory/:id/batches/:batchId',

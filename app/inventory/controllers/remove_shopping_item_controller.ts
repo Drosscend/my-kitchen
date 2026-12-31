@@ -25,7 +25,7 @@ export default class RemoveShoppingItemController {
 				name: removed.name,
 				wanted: removed.askedAmount,
 				taken: removed.taken,
-				isAsked: removed.isAsked,
+				askedBy: removed.askedBy,
 				isAnswered: removed.need?.isAnswered ?? false,
 				category: removed.category,
 				state: removed.state,

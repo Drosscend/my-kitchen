@@ -9,7 +9,7 @@ import {
 	INGREDIENT_STATE_VALUES,
 	INGREDIENT_UNIT_VALUES,
 } from '#inventory/domain/catalog';
-import { findListed, ShoppingItem } from '#inventory/domain/shopping_item';
+import { ASKER_VALUES, findListed, ShoppingItem } from '#inventory/domain/shopping_item';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -44,7 +44,7 @@ export class RestoreShoppingItem {
 				size: vine.number().positive().nullable(),
 			})
 			.nullable(),
-		isAsked: vine.boolean(),
+		askedBy: vine.enum(ASKER_VALUES).nullable(),
 		isAnswered: vine.boolean(),
 		category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 		state: vine.enum(INGREDIENT_STATE_VALUES),

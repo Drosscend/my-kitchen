@@ -9,9 +9,9 @@ import {
 	type InvalidExpiryDateError,
 	type MissingExpiryDateError,
 } from '#inventory/domain/expiry';
-import { StockChanged } from '#inventory/events/stock_changed';
 import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { IngredientRepository } from '#inventory/repositories/ingredient_repository';
+import { StockWriter } from '#inventory/services/stock_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
@@ -50,6 +50,7 @@ export class AddIngredientBatch {
 		private readonly household: HouseholdLock,
 		private readonly settings: InventorySettingsQuery,
 		private readonly ingredients: IngredientRepository,
+		private readonly stock: StockWriter,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -84,8 +85,7 @@ export class AddIngredientBatch {
 			);
 
 			if (restocked.ok) {
-				await this.ingredients.update(restocked.value);
-				await StockChanged.dispatch(actor, householdId);
+				await this.stock.savePurchase(actor, ingredient, restocked.value);
 			}
 
 			return restocked;

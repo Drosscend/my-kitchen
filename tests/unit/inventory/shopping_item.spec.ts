@@ -2,6 +2,8 @@ import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
 import { addAmounts, amountOf, changedAmount } from '#inventory/domain/amount';
+import { Ingredient, NO_PACK } from '#inventory/domain/ingredient';
+import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { ShoppingItem, type NewShoppingItem } from '#inventory/domain/shopping_item';
 import { placesAfterRename, placesWith, type ShoppingPlace } from '#inventory/domain/shopping_place';
 import { recipeAmount } from '#recipes/domain/recipe_amount';
@@ -22,22 +24,45 @@ test.group('Shopping item', () => {
 	test('never guesses a quantity, and keeps the one it is given', ({ assert }) => {
 		const householdId = HouseholdIdentifier.generate();
 		const three = { quantity: 3, unit: 'piece', container: null, size: null } as const;
-		const flour = ShoppingItem.forProduct(householdId, FLOUR);
+		const flour = ShoppingItem.forProduct(householdId, FLOUR, 'member');
 		const milk = ShoppingItem.unlinked(householdId, { name: 'Lait' }, 'fr', []);
 
 		assert.isNull(flour.wanted);
 		assert.isNull(milk.wanted);
-		assert.deepEqual(ShoppingItem.forProduct(householdId, FLOUR, three).wanted, three);
+		assert.deepEqual(ShoppingItem.forProduct(householdId, FLOUR, 'member', three).wanted, three);
 	});
 
 	test('leaves the basket when it is asked for again, with a quantity if it had none', ({ assert }) => {
 		const three = { quantity: 3, unit: 'piece', container: null, size: null } as const;
-		const taken = ShoppingItem.forProduct(HouseholdIdentifier.generate(), FLOUR).with({ taken: three });
+		const taken = ShoppingItem.forProduct(HouseholdIdentifier.generate(), FLOUR, 'member').with({ taken: three });
 		const asked = taken.backToList(three);
 
 		assert.deepEqual([taken.wanted, taken.taken], [null, three]);
 		assert.deepEqual([asked.wanted, asked.taken], [three, null]);
 		assert.deepEqual(asked.backToList({ ...three, quantity: 9 }).wanted, three);
+	});
+
+	test('stays for the recipes that need it once nobody else asks for it', ({ assert }) => {
+		const householdId = HouseholdIdentifier.generate();
+		const at = new Date();
+		const need = { quantity: 500, unit: 'g', container: null, size: null } as const;
+
+		const flour = Ingredient.create({
+			...FLOUR,
+			id: IngredientIdentifier.generate(),
+			householdId,
+			unit: 'g',
+			lowStockThreshold: 0,
+			lastPack: NO_PACK,
+			batches: [],
+			createdAt: at,
+			updatedAt: at,
+		}).adjustedBy(200, at);
+
+		const item = ShoppingItem.forProduct(householdId, FLOUR, 'pantry').needing(need);
+		const left = item.afterRestock(flour, 200, 'purchase');
+
+		assert.deepInclude(left, { askedBy: null, wanted: need });
 	});
 
 	test('keeps the state of a common product in its own category only', ({ assert }) => {

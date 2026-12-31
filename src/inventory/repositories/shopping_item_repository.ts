@@ -2,17 +2,17 @@ import { inject } from '@adonisjs/core';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { parseAmount, parseNeededAmount, parseTakenAmount } from '#inventory/domain/amount';
 import { parseCatalogValues } from '#inventory/domain/catalog';
-import { ShoppingItem } from '#inventory/domain/shopping_item';
+import { parseAsker, ShoppingItem } from '#inventory/domain/shopping_item';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
 
-function askedColumns({ askedAmount, isAsked }: ShoppingItem) {
+function askedColumns({ askedAmount, askedBy }: ShoppingItem) {
 	return {
 		quantity: askedAmount?.quantity ?? null,
 		unit: askedAmount?.unit ?? null,
 		container: askedAmount?.container ?? null,
 		size: askedAmount?.size ?? null,
-		is_asked: isAsked,
+		asked_by: askedBy,
 	};
 }
 
@@ -57,7 +57,7 @@ export class ShoppingItemRepository {
 				'shopping_items.taken_unit',
 				'shopping_items.taken_container',
 				'shopping_items.taken_size',
-				'shopping_items.is_asked',
+				'shopping_items.asked_by',
 				'shopping_items.is_needed',
 				'shopping_items.is_answered',
 				'shopping_items.needed_quantity',
@@ -85,7 +85,7 @@ export class ShoppingItemRepository {
 				...parseCatalogValues(record),
 				wanted: parseAmount(record),
 				taken: parseTakenAmount(record),
-				isAsked: record.is_asked,
+				askedBy: parseAsker(record.asked_by),
 				need: record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
 				createdAt: record.created_at,
 			}),

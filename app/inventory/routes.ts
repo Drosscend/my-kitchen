@@ -10,6 +10,7 @@ const UpdateIngredientController = () => import('#app/inventory/controllers/upda
 
 const RemoveIngredientController = () => import('#app/inventory/controllers/remove_ingredient_controller');
 const AddIngredientBatchController = () => import('#app/inventory/controllers/add_ingredient_batch_controller');
+const RestoreIngredientBatchController = () => import('#app/inventory/controllers/restore_ingredient_batch_controller');
 const AdjustIngredientBatchController = () => import('#app/inventory/controllers/adjust_ingredient_batch_controller');
 const UpdateIngredientBatchController = () => import('#app/inventory/controllers/update_ingredient_batch_controller');
 const RemoveIngredientBatchController = () => import('#app/inventory/controllers/remove_ingredient_batch_controller');
@@ -48,6 +49,9 @@ router
 		router.patch('inventory/:id', [UpdateIngredientController, 'execute']).as('inventory.update');
 		router.delete('inventory/:id', [RemoveIngredientController, 'execute']).as('inventory.destroy');
 		router.post('inventory/:id/batches', [AddIngredientBatchController, 'execute']).as('inventory.batches.store');
+		router
+			.post('inventory/:id/batches/restore', [RestoreIngredientBatchController, 'execute'])
+			.as('inventory.batches.restore');
 		router
 			.patch('inventory/:id/batches/:batchId', [UpdateIngredientBatchController, 'execute'])
 			.as('inventory.batches.update');

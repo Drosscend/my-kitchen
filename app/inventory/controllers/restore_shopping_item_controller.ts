@@ -16,7 +16,7 @@ export default class RestoreShoppingItemController {
 				'name',
 				'wanted',
 				'taken',
-				'isAsked',
+				'askedBy',
 				'isAnswered',
 				'category',
 				'state',

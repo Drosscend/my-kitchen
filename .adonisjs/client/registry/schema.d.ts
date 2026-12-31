@@ -970,6 +970,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_ingredient_batch_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'inventory.batches.restore': {
+    methods: ["POST"]
+    pattern: '/households/:household/inventory/:id/batches/restore'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/restore_ingredient_batch_controller').default)['validator']>>
+      paramsTuple: [ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/restore_ingredient_batch_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/restore_ingredient_batch_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/restore_ingredient_batch_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/restore_ingredient_batch_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'inventory.batches.update': {
     methods: ["PATCH"]
     pattern: '/households/:household/inventory/:id/batches/:batchId'

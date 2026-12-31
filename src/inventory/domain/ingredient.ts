@@ -74,7 +74,7 @@ type BatchInput = AmountInput & ExpiryInput;
 type BatchChanges = Partial<BatchInput>;
 
 /**
- * What left a batch, with what `AddIngredientBatch` needs to put it back.
+ * What left a batch, with what `RestoreIngredientBatch` needs to put it back.
  */
 export interface RemovedBatch extends Amount {
 	expiry: Expiry | null;
@@ -261,15 +261,25 @@ export class Ingredient extends Entity<IngredientProperties> {
 		return new Ingredient(properties);
 	}
 
+	get isLow() {
+		return isLowStock(this.quantity, this.lowStockThreshold);
+	}
+
 	/**
 	 * Staying low, or restocking, never counts.
 	 */
 	ranOutSince(before: Ingredient) {
-		const previous = before.with({ unit: this.unit }, this.updatedAt).quantity;
+		const previous = this.#quantityOf(before);
 		const wasEnough = previous > 0 && !isLowStock(previous, this.lowStockThreshold);
-		const isLow = isLowStock(this.quantity, this.lowStockThreshold);
 
-		return this.quantity < previous && (this.quantity === 0 || (wasEnough && isLow));
+		return this.quantity < previous && (this.quantity === 0 || (wasEnough && this.isLow));
+	}
+
+	/**
+	 * What came in, in the unit of the ingredient: nothing when the stock went down.
+	 */
+	addedSince(before: Ingredient) {
+		return roundQuantity(Math.max(0, this.quantity - this.#quantityOf(before)));
 	}
 
 	/**
@@ -444,6 +454,10 @@ export class Ingredient extends Entity<IngredientProperties> {
 			ingredient: this.#withoutBatch(removed, at),
 			removed: { ...batchAmount(removed, this.unit), expiry: removed.expiry },
 		});
+	}
+
+	#quantityOf(before: Ingredient) {
+		return before.with({ unit: this.unit }, this.updatedAt).quantity;
 	}
 
 	#withoutBatch(removed: IngredientBatchProperties, at: Date) {

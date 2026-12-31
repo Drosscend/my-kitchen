@@ -78,6 +78,7 @@ export type ScannedRoutes = {
     'inventory.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.batches.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'inventory.batches.restore': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.batches.update': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
     'inventory.batches.adjust': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
     'inventory.batches.destroy': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
@@ -260,6 +261,7 @@ export type ScannedRoutes = {
     'account.invitations.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'inventory.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.batches.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'inventory.batches.restore': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.batches.adjust': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
     'shopping.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.purchases.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }

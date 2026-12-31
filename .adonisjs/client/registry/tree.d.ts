@@ -146,6 +146,7 @@ export interface ApiDefinition {
     destroy: typeof routes['inventory.destroy']
     batches: {
       store: typeof routes['inventory.batches.store']
+      restore: typeof routes['inventory.batches.restore']
       update: typeof routes['inventory.batches.update']
       adjust: typeof routes['inventory.batches.adjust']
       destroy: typeof routes['inventory.batches.destroy']

@@ -363,7 +363,7 @@ test.group('Inventory', (group) => {
 
 		const finished = await client.delete(`${batches}/${batch.id}`).loginAs(user).json({ isFinished: true });
 		const left = await storedBatches(ingredient.id);
-		await client.post(batches).loginAs(user).json(jars);
+		await client.post(`${batches}/restore`).loginAs(user).json(jars);
 		const restored = await storedBatches(ingredient.id);
 
 		finished.assertFlashMessage('removedBatch', {

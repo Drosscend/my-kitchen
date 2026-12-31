@@ -1,6 +1,8 @@
 import { Entity } from '#core/domain/entity';
+import { roundQuantity } from '#core/quantity';
 import { capitalize } from '#core/text';
 import { defaultState, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
+import { quantityInUnit, type Ingredient } from '#inventory/domain/ingredient';
 import { fileProduct, findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import type { Locale } from '#core/domain/locale';
@@ -26,6 +28,25 @@ export function amountToBuy(said: Amount | null, need: Need | null) {
 	return (isShort && !need?.isAnswered ? null : said) ?? need?.amount ?? null;
 }
 
+export const ASKER_VALUES = ['member', 'pantry'] as const;
+
+type Asker = (typeof ASKER_VALUES)[number];
+
+export function parseAsker(value: string | null): Asker | null {
+	const asker = ASKER_VALUES.find((candidate) => candidate === value);
+
+	if (value !== null && !asker) {
+		throw new Error(`Invalid asker persisted: ${value}`);
+	}
+
+	return asker ?? null;
+}
+
+/**
+ * Something bought, a count put right, or a removed batch put back.
+ */
+export type RestockReason = 'purchase' | 'correction' | 'undo';
+
 interface ShoppingItemProperties {
 	id: ShoppingItemIdentifier;
 	householdId: HouseholdIdentifier;
@@ -45,9 +66,9 @@ interface ShoppingItemProperties {
 	 */
 	taken: Amount | null;
 	/**
-	 * A member or the pantry put it on the list, whatever the recipes need.
+	 * Who put it on the list, whatever the recipes need: null when only they want it.
 	 */
-	isAsked: boolean;
+	askedBy: Asker | null;
 	need: Need | null;
 	createdAt: Date;
 }
@@ -123,8 +144,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		return this.props.wanted;
 	}
 
-	get isAsked() {
-		return this.props.isAsked;
+	get askedBy() {
+		return this.props.askedBy;
 	}
 
 	get need() {
@@ -132,7 +153,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	get isDeclined() {
-		return this.props.need?.isAnswered === true && !this.props.isAsked && !this.props.taken;
+		return this.props.need?.isAnswered === true && !this.props.askedBy && !this.props.taken;
 	}
 
 	get taken() {
@@ -166,7 +187,12 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		return new ShoppingItem(properties);
 	}
 
-	static forProduct(householdId: HouseholdIdentifier, product: Product, wanted: Amount | null = null) {
+	static forProduct(
+		householdId: HouseholdIdentifier,
+		product: Product,
+		askedBy: Asker | null,
+		wanted: Amount | null = null,
+	) {
 		return new ShoppingItem({
 			id: ShoppingItemIdentifier.generate(),
 			householdId,
@@ -176,7 +202,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			state: product.state,
 			wanted,
 			taken: null,
-			isAsked: true,
+			askedBy,
 			need: null,
 			createdAt: new Date(),
 		});
@@ -204,7 +230,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			state: input.state ?? (filed?.category === category ? filed.state : defaultState(category)),
 			wanted: input.amount ?? null,
 			taken: null,
-			isAsked: true,
+			askedBy: 'member',
 			need: null,
 			createdAt: new Date(),
 		});
@@ -218,7 +244,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			...removed,
 			id: ShoppingItemIdentifier.generate(),
 			householdId,
-			isAsked: true,
+			askedBy: removed.askedBy ?? 'member',
 			need: null,
 			...(product
 				? {
@@ -255,33 +281,71 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	 * Asked for again: it leaves the basket, and gets a quantity if it had none.
 	 */
 	backToList(wanted: Amount | null = null) {
-		return this.#asked({ wanted: this.props.wanted ?? wanted, taken: null });
+		return this.#asked('member', { wanted: this.props.wanted ?? wanted, taken: null });
 	}
 
 	/**
 	 * What was declined comes back as it was before.
 	 */
 	broughtBack(
-		{ wanted, taken, isAsked }: Pick<RemovedShoppingItem, 'wanted' | 'taken' | 'isAsked'>,
+		{ wanted, taken, askedBy }: Pick<RemovedShoppingItem, 'wanted' | 'taken' | 'askedBy'>,
 		isAnswered: boolean,
 	) {
 		const { need } = this.props;
 
-		return new ShoppingItem({ ...this.props, wanted, taken, isAsked, need: need && { ...need, isAnswered } });
+		return new ShoppingItem({ ...this.props, wanted, taken, askedBy, need: need && { ...need, isAnswered } });
 	}
 
 	/**
 	 * The product ran out: it is to buy again, even for no recipe.
 	 */
 	ranOut() {
-		return this.#asked({});
+		return this.#asked(this.props.askedBy ?? 'pantry', {});
+	}
+
+	/**
+	 * What is left of it once stock came in, or null when it leaves the list. A correction that covers only a part of what
+	 * a member asked for changes nothing: it may put right an old mistake.
+	 */
+	afterRestock(ingredient: Ingredient, added: number, reason: RestockReason): ShoppingItem | null {
+		const { taken, askedBy, wanted } = this.props;
+
+		if (taken || !askedBy) {
+			return this;
+		}
+
+		if (askedBy === 'pantry') {
+			return ingredient.isLow ? this : this.#noLongerAsked();
+		}
+
+		if (reason === 'undo') {
+			return this;
+		}
+
+		if (!wanted) {
+			return reason === 'purchase' ? this.#noLongerAsked() : this;
+		}
+
+		const expected = quantityInUnit(wanted, ingredient.unit, ingredient.lastPack);
+
+		if (expected === null) {
+			return this;
+		}
+
+		if (added >= expected) {
+			return this.#noLongerAsked();
+		}
+
+		const left = roundQuantity(wanted.quantity * (1 - added / expected));
+
+		return reason === 'purchase' ? new ShoppingItem({ ...this.props, wanted: { ...wanted, quantity: left } }) : this;
 	}
 
 	/**
 	 * Nobody asked for it but the recipes: it leaves the list with them.
 	 */
 	neededOnly(amount: Amount | null) {
-		return new ShoppingItem({ ...this.props, isAsked: false }).needing(amount);
+		return new ShoppingItem({ ...this.props, askedBy: null }).needing(amount);
 	}
 
 	needing(amount: Amount | null) {
@@ -311,19 +375,23 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 		return new ShoppingItem({
 			...this.props,
-			isAsked: false,
+			askedBy: null,
 			wanted: null,
 			taken: null,
 			need: need && { ...need, isAnswered: true },
 		});
 	}
 
-	#asked(changes: Partial<ShoppingItemProperties>) {
+	#noLongerAsked() {
+		return this.props.need ? new ShoppingItem({ ...this.props, askedBy: null, wanted: null }) : null;
+	}
+
+	#asked(askedBy: Asker, changes: Partial<ShoppingItemProperties>) {
 		const { need } = this.props;
 
 		return new ShoppingItem({
 			...this.props,
-			isAsked: true,
+			askedBy,
 			need: need && { ...need, isAnswered: false },
 			...changes,
 		});
@@ -339,7 +407,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		return new ShoppingItem({
 			...this.props,
 			wanted: wanted === undefined ? this.props.wanted : wanted,
-			isAsked: this.props.isAsked || Boolean(wanted),
+			askedBy: wanted ? 'member' : this.props.askedBy,
 			need: need && { ...need, isAnswered: wanted === undefined ? need.isAnswered : wanted !== null },
 			taken: taken === undefined ? this.props.taken : taken,
 			category: category ?? this.props.category,

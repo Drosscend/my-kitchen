@@ -81,7 +81,7 @@ export class ShoppingListQuery {
 			.where((eb) =>
 				eb.or([
 					eb('shopping_items.is_answered', '=', false),
-					eb('shopping_items.is_asked', '=', true),
+					eb('shopping_items.asked_by', 'is not', null),
 					eb('shopping_items.taken_quantity', 'is not', null),
 				]),
 			)

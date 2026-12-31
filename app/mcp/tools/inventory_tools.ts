@@ -211,7 +211,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'add_ingredients',
 		{
 			title: toolbox.i18n.t('tools.add_ingredients'),
-			description: `Adds one or several ingredients to the pantry, all in a single call. If one is refused, none is added. An ingredient of the same name and state receives the quantity, in its batch of the same date and container or in a new one; if they cannot be counted together, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp} Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none, unless tracksExpiry of list_ingredients is false.`,
+			description: `Adds one or several ingredients to the pantry, all in a single call. If one is refused, none is added. An ingredient of the same name and state receives the quantity, in its batch of the same date and container or in a new one; if they cannot be counted together, another ingredient is created. What comes in is deducted from the shopping list. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp} Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none, unless tracksExpiry of list_ingredients is false.`,
 			inputSchema: operationInput(AddIngredients.validator, {
 				'ingredients': { minItems: 1 },
 				'ingredients.quantity': { exclusiveMinimum: 0 },
@@ -279,7 +279,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.add_ingredient_batch'),
 			description:
-				'Adds a batch to an existing ingredient, with its own expiry date, after shopping for instance. For an item of the shopping list, prefer store_purchases. A batch of the same date and container joins the existing one. An ingredient counted in pieces moves to grams once every batch has a size. A fresh product requires expiresOn: ask for the date, or pass null if it has none, unless tracksExpiry of list_ingredients is false.',
+				'Adds a batch to an existing ingredient, with its own expiry date, after shopping for instance. What comes in is deducted from the shopping list. For an item of the shopping list, prefer store_purchases. A batch of the same date and container joins the existing one. An ingredient counted in pieces moves to grams once every batch has a size. A fresh product requires expiresOn: ask for the date, or pass null if it has none, unless tracksExpiry of list_ingredients is false.',
 			inputSchema: operationInput(AddIngredientBatch.validator, {
 				quantity: { exclusiveMinimum: 0 },
 				unit: { description: 'The unit of the ingredient when left out' },

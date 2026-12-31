@@ -99,22 +99,9 @@ export default function Layout({ children }: { children: ReactElement }) {
 	}, [props.locale]);
 
 	function putBack(householdId: string, { ingredientId, batch }: RemovedBatch, listedId?: string) {
-		const options = { preserveScroll: true, preserveState: true };
-
 		router.visit(
-			{ route: 'inventory.batches.store', routeParams: { household: householdId, id: ingredientId } },
-			{
-				...options,
-				data: { ...batch },
-				onSuccess: (page) => {
-					if (listedId && !page.flash.error) {
-						router.delete(
-							{ route: 'shopping.destroy', routeParams: { household: householdId, id: listedId } },
-							options,
-						);
-					}
-				},
-			},
+			{ route: 'inventory.batches.restore', routeParams: { household: householdId, id: ingredientId } },
+			{ data: { ...batch, listedId }, preserveScroll: true, preserveState: true },
 		);
 	}
 

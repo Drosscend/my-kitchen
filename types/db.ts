@@ -268,6 +268,7 @@ export interface RecipeSteps {
 }
 
 export interface ShoppingItems {
+  asked_by: string | null;
   category: string;
   container: string | null;
   created_at: Generated<Timestamp>;
@@ -275,7 +276,6 @@ export interface ShoppingItems {
   id: string;
   ingredient_id: string | null;
   is_answered: Generated<boolean>;
-  is_asked: Generated<boolean>;
   is_needed: Generated<boolean>;
   name: string;
   needed_container: string | null;

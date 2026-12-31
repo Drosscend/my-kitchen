@@ -63,6 +63,7 @@ export const controllers = {
     RemoveIngredient: () => import('#app/inventory/controllers/remove_ingredient_controller'),
     RemoveShoppingItem: () => import('#app/inventory/controllers/remove_shopping_item_controller'),
     RemoveShoppingTrip: () => import('#app/inventory/controllers/remove_shopping_trip_controller'),
+    RestoreIngredientBatch: () => import('#app/inventory/controllers/restore_ingredient_batch_controller'),
     RestoreShoppingItem: () => import('#app/inventory/controllers/restore_shopping_item_controller'),
     SaveTripPayment: () => import('#app/inventory/controllers/save_trip_payment_controller'),
     ShoppingList: () => import('#app/inventory/controllers/shopping_list_controller'),
