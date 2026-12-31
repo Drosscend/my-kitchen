@@ -3,6 +3,7 @@ import { CategoryMark } from '~/components/category_mark';
 import { useDeparture } from '~/components/flights';
 import { ItemDialog } from '~/components/item_dialog';
 import { PickDialog } from '~/components/pick_dialog';
+import { ShopMark } from '~/components/shop_mark';
 import { Checkbox } from '~/components/ui/checkbox';
 import { type Catalog } from '~/lib/catalog';
 import { type ShoppingPrices } from '~/lib/prices';
@@ -15,11 +16,10 @@ export interface ShoppingLineProps {
 	recipes: PlannedRecipe[];
 	prices: ShoppingPrices['items'][number] | undefined;
 	catalog: Catalog;
-	isCompact?: boolean;
 	children: ReactNode;
 }
 
-export function ShoppingLine({ item, recipes, prices, catalog, isCompact, children }: ShoppingLineProps) {
+export function ShoppingLine({ item, recipes, prices, catalog, children }: ShoppingLineProps) {
 	const t = useTranslate();
 	const format = useQuantityFormat();
 	const [dialog, setDialog] = useState<'pick' | 'edit' | null>(null);
@@ -31,10 +31,7 @@ export function ShoppingLine({ item, recipes, prices, catalog, isCompact, childr
 
 	return (
 		<div className="min-h-0 overflow-hidden">
-			<div
-				data-compact={isCompact ? '' : undefined}
-				className="group/line flex items-center gap-1 border-t border-dashed in-[li:first-child]:border-transparent"
-			>
+			<div className="flex items-center gap-1 border-t border-dashed in-[li:first-child]:border-transparent">
 				<label ref={drawing} className="-ml-2 grid size-11 shrink-0 cursor-pointer place-items-center">
 					<Checkbox
 						checked={item.taken !== null}
@@ -46,17 +43,13 @@ export function ShoppingLine({ item, recipes, prices, catalog, isCompact, childr
 				<button
 					type="button"
 					onClick={() => setDialog('edit')}
-					className="flex min-h-15 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-md py-2 text-left outline-none group-data-compact/line:min-h-12 group-data-compact/line:py-1 focus-visible:ring-3 focus-visible:ring-ring/50"
+					className="min-h-15 min-w-0 flex-1 cursor-pointer rounded-md py-2 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 				>
-					<span className="min-w-0 flex-1 group-data-compact/line:flex group-data-compact/line:items-baseline group-data-compact/line:gap-2">
-						<span className="block truncate text-[17px] leading-snug font-semibold group-data-compact/line:text-base">
-							{item.name}
-						</span>
-						<span className="block shrink-0 text-[15px] text-muted-foreground group-data-compact/line:text-sm">
-							{item.wanted ? format.short(item.wanted) : t('shopping.how_many')}
-						</span>
+					<span className="block text-[17px] leading-snug font-semibold wrap-break-word">{item.name}</span>
+					<span className="flex flex-wrap items-center gap-x-3 text-[15px] text-muted-foreground tabular-nums">
+						<span className="text-foreground">{item.wanted ? format.short(item.wanted) : t('shopping.how_many')}</span>
+						{children}
 					</span>
-					{children}
 				</button>
 			</div>
 			<PickDialog
@@ -77,14 +70,12 @@ export function ShoppingLine({ item, recipes, prices, catalog, isCompact, childr
 	);
 }
 
-/**
- * What a line says at its end, one text over the other.
- */
-export function LineEnd({ children, detail }: { children: ReactNode; detail: string }) {
+export function ShopPrice({ shop, price }: { shop: string; price: string }) {
 	return (
-		<span className="flex max-w-3/5 shrink-0 flex-col items-end text-right tabular-nums">
-			<span className="flex max-w-full items-center gap-1.5 text-[15px] font-semibold">{children}</span>
-			<span className="text-sm text-muted-foreground">{detail}</span>
+		<span className="flex flex-wrap items-center gap-x-1.5">
+			<ShopMark shop={shop} className="peer size-5 rounded-md" />
+			<span className="peer-data-logo:sr-only">{shop}</span>
+			<span>{price}</span>
 		</span>
 	);
 }

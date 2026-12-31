@@ -2,8 +2,7 @@ import { useRouter } from '@adonisjs/inertia/react';
 import { PlusIcon } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { CategoryMark } from '~/components/category_mark';
-import { ShopMark } from '~/components/shop_mark';
-import { LineEnd, ShoppingLine, type ShoppingLineProps } from '~/components/shopping_line';
+import { ShoppingLine, type ShoppingLineProps, ShopPrice } from '~/components/shopping_line';
 import { Stamp } from '~/components/stamp';
 import { Button } from '~/components/ui/button';
 import { AISLE_SWATCHES } from '~/lib/aisles';
@@ -23,17 +22,17 @@ const PARTS = ['here', 'elsewhere', 'deals'] as const;
 
 type Part = (typeof PARTS)[number];
 
-function HereLine({ shop, ...line }: Omit<ShoppingLineProps, 'isCompact' | 'children'> & { shop: Shop }) {
+function HereLine({ shop, ...line }: Omit<ShoppingLineProps, 'children'> & { shop: Shop }) {
 	const t = useTranslate();
 	const { item, prices } = line;
 	const here = prices?.shops.find((candidate) => candidate.shop === shop.shop);
 
 	return (
-		<ShoppingLine {...line} isCompact>
+		<ShoppingLine {...line}>
 			{prices && here ? (
 				<PriceHere prices={prices} cents={here.cents} isBest={shop.bestItemIds.includes(item.id)} />
 			) : (
-				<span className="shrink-0 text-sm text-muted-foreground">{t('shopping.shops.unknown_price')}</span>
+				<span>{t('shopping.shops.unknown_price')}</span>
 			)}
 		</ShoppingLine>
 	);
@@ -51,10 +50,7 @@ function PriceHere({
 	const { perUnit } = usePriceFormat(prices);
 
 	return (
-		<span
-			data-best={isBest ? '' : undefined}
-			className="shrink-0 text-[15px] tabular-nums data-best:font-bold data-best:text-sage-foreground"
-		>
+		<span data-best={isBest ? '' : undefined} className="data-best:font-bold data-best:text-sage-foreground">
 			{perUnit(cents)}
 		</span>
 	);
@@ -67,16 +63,14 @@ function PriceElsewhere({ prices, shop }: { prices: ShoppingPrices['items'][numb
 	const here = prices.shops.find((candidate) => candidate.shop === shop);
 
 	return (
-		<LineEnd
-			detail={
+		<ShopPrice
+			shop={best.shop}
+			price={
 				here
 					? t('shopping.shops.beside_here', { price: money(best.cents), here: perUnit(here.cents) })
 					: perUnit(best.cents)
 			}
-		>
-			<ShopMark shop={best.shop} className="size-5 rounded-md" />
-			<span className="truncate">{best.shop}</span>
-		</LineEnd>
+		/>
 	);
 }
 
