@@ -1,6 +1,6 @@
 import { Link, useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
-import { ArrowLeftIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
+import { ArrowLeftIcon, ChevronDownIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { type Data } from '@generated/data';
 import { CategoryMark } from '~/components/category_mark';
@@ -14,6 +14,7 @@ import { TripPaymentDialog } from '~/components/trip_payment_dialog';
 import { Button } from '~/components/ui/button';
 import { type Catalog } from '~/lib/catalog';
 import { useDateFormat } from '~/lib/dates';
+import { groupLines } from '~/lib/line_groups';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
 import { shopLabel } from '~/lib/shop';
@@ -38,6 +39,43 @@ interface TripItemsProps {
 	onStore: (item: ShoppingTrip['items'][number]) => void;
 }
 
+type TripItemRowProps = Pick<TripItemsProps, 'money' | 'onStore'> & {
+	item: ShoppingTrip['items'][number];
+	isGrouped?: boolean;
+};
+
+function TripItemRow({ item, isGrouped = false, money, onStore }: TripItemRowProps) {
+	const t = useTranslate();
+	const quantities = useQuantityFormat();
+
+	return (
+		<li className="flex min-h-12.5 items-center gap-3 py-1.5 text-base">
+			{!isGrouped && <CategoryMark category={item.category} className="size-7" />}
+			<span className="min-w-0 flex-1">
+				<span className="block font-semibold">{(isGrouped && item.text) || item.name}</span>
+				<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground tabular-nums">
+					{item.amount && quantities.toBuy(item.amount)}
+					{item.storage === 'in_stock' && !isGrouped && <Stamp tone="ok">{t('recipes.in_stock')}</Stamp>}
+				</span>
+			</span>
+			{money && item.price !== null && (
+				<span className="min-w-16 shrink-0 text-right font-bold tabular-nums">{money(item.price)}</span>
+			)}
+			{item.storage === 'left_out' && (
+				<Button
+					variant="ghost"
+					size="icon"
+					aria-label={t('spending.store_item', { name: item.name })}
+					className="-mr-2.5 size-11 shrink-0"
+					onClick={() => onStore(item)}
+				>
+					<PlusIcon />
+				</Button>
+			)}
+		</li>
+	);
+}
+
 function TripItems({ title, amount, items, money, onStore }: TripItemsProps) {
 	const t = useTranslate();
 	const quantities = useQuantityFormat();
@@ -49,32 +87,39 @@ function TripItems({ title, amount, items, money, onStore }: TripItemsProps) {
 				{amount && <b className="text-lg tabular-nums">{amount}</b>}
 			</div>
 			<ul className="divide-y divide-dashed">
-				{items.map((item) => (
-					<li key={item.id} className="flex min-h-12.5 items-center gap-3 py-1.5 text-base">
-						<CategoryMark category={item.category} className="size-7" />
-						<span className="min-w-0 flex-1">
-							<span className="block font-semibold">{item.name}</span>
-							<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground tabular-nums">
-								{item.amount && quantities.toBuy(item.amount)}
-								{item.storage === 'in_stock' && <Stamp tone="ok">{t('recipes.in_stock')}</Stamp>}
-							</span>
-						</span>
-						{money && item.price !== null && (
-							<span className="min-w-16 shrink-0 text-right font-bold tabular-nums">{money(item.price)}</span>
-						)}
-						{item.storage === 'left_out' && (
-							<Button
-								variant="ghost"
-								size="icon"
-								aria-label={t('spending.store_item', { name: item.name })}
-								className="-mr-2.5 size-11 shrink-0"
-								onClick={() => onStore(item)}
-							>
-								<PlusIcon />
-							</Button>
-						)}
-					</li>
-				))}
+				{groupLines(items, ({ storage }) => storage ?? '').map((group) => {
+					const [first] = group.lines;
+
+					return group.lines.length === 1 ? (
+						<TripItemRow key={first.id} item={first} money={money} onStore={onStore} />
+					) : (
+						<li key={first.id}>
+							<details className="group">
+								<summary className="flex min-h-12.5 cursor-pointer list-none items-center gap-3 rounded-md py-1.5 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+									<CategoryMark category={first.category} className="size-7" />
+									<span className="min-w-0 flex-1">
+										<span className="block font-semibold">{first.name}</span>
+										<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground tabular-nums">
+											<span className="flex items-center gap-1">
+												{group.amount && quantities.toBuy(group.amount)}
+												<ChevronDownIcon className="size-4 group-open:rotate-180" />
+											</span>
+											{first.storage === 'in_stock' && <Stamp tone="ok">{t('recipes.in_stock')}</Stamp>}
+										</span>
+									</span>
+									{money && group.price !== null && (
+										<span className="min-w-16 shrink-0 text-right font-bold tabular-nums">{money(group.price)}</span>
+									)}
+								</summary>
+								<ul className="mb-2 ml-10 divide-y divide-dashed border-t border-dashed">
+									{group.lines.map((item) => (
+										<TripItemRow key={item.id} item={item} isGrouped money={money} onStore={onStore} />
+									))}
+								</ul>
+							</details>
+						</li>
+					);
+				})}
 			</ul>
 		</section>
 	);

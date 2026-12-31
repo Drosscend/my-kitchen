@@ -18,6 +18,10 @@ export interface ShoppingTripView {
 	storedCount: number;
 	items: {
 		id: string;
+		/**
+		 * As printed on the receipt.
+		 */
+		text: string | null;
 		name: string;
 		category: IngredientCategory;
 		amount: Amount | null;
@@ -81,6 +85,7 @@ export class ShoppingTripQuery {
 			.selectFrom('shopping_trip_items')
 			.select((eb) => [
 				'id',
+				'text',
 				'name',
 				'ingredient_id',
 				'category',
@@ -114,6 +119,7 @@ export class ShoppingTripQuery {
 			storedCount: items.filter((item) => item.is_food).length,
 			items: items.map((item) => ({
 				id: item.id,
+				text: item.text,
 				name: item.name,
 				category: parseCategory(item.category),
 				amount: parseAmount(item),

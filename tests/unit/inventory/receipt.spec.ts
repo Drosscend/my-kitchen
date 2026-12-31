@@ -257,6 +257,31 @@ test.group('Receipts', (group) => {
 		assert.deepEqual(month?.categories, [{ category: 'meat', total: 899 }]);
 	});
 
+	test('counts once a product that comes on several lines', async ({ assert }) => {
+		const { ada, household, householdId } = await kitchen();
+		const storeReceipt = await app.container.make(StoreReceipt);
+		const shoppingTrip = await app.container.make(ShoppingTripQuery);
+		const coffee = { ...BOUGHT_CHICKEN, name: 'Cappuccino', category: 'drinks', state: 'dry' } as const;
+
+		const stored = await storeReceipt.execute(ada, {
+			householdId,
+			shop: null,
+			boughtOn: today(ada.timeZone),
+			total: null,
+			lines: [
+				{ ...coffee, text: 'CAPPUCCINO CHOCO' },
+				{ ...coffee, text: 'CAPPUCCINO CARAMEL', price: 199 },
+			],
+		});
+
+		const trip = await shoppingTrip.execute(ada, household, valueOf(stored).tripId);
+		assert.equal(valueOf(stored).storedCount, 1);
+		assert.containsSubset(trip?.items, [
+			{ text: 'CAPPUCCINO CHOCO', price: 899 },
+			{ text: 'CAPPUCCINO CARAMEL', price: 199 },
+		]);
+	});
+
 	test('only remembers an old receipt', async ({ assert }) => {
 		const { ada, household, householdId, chickenId } = await kitchen();
 		const storeReceipt = await app.container.make(StoreReceipt);

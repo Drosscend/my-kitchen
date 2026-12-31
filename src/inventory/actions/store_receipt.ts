@@ -152,6 +152,7 @@ export class StoreReceipt {
 			const products = (await this.pantryProducts.execute(actor, householdId)) ?? [];
 			const listed = await this.shoppingItems.listForHousehold(householdId);
 			const items = [];
+			const storedIds = new Set<string>();
 
 			for (const line of lines) {
 				const { text, name, category, state, isFood, isStocked, amount, price, expiresOn = null } = line;
@@ -162,6 +163,7 @@ export class StoreReceipt {
 					const purchase = { ingredientId, name, category, state, amount, expiresOn };
 					const ingredient = await this.purchases.store(actor, householdId, purchase);
 					ingredientId = ingredient.id;
+					storedIds.add(ingredient.id);
 				}
 
 				if (isStocked || isRecent) {
@@ -190,7 +192,7 @@ export class StoreReceipt {
 
 			await this.settings.settle(householdId, defaultInventorySettings(actor.locale));
 
-			const storedCount = lines.filter(({ isStocked }) => isStocked).length;
+			const storedCount = storedIds.size;
 
 			if (isRecent || storedCount > 0) {
 				await StockChanged.dispatch(actor, householdId);

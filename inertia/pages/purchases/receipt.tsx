@@ -1,7 +1,7 @@
 import { Link, useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
-import { ArrowLeftIcon, PackageCheckIcon, PencilIcon, Trash2Icon, UnlinkIcon } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeftIcon, ChevronDownIcon, PackageCheckIcon, PencilIcon, Trash2Icon, UnlinkIcon } from 'lucide-react';
+import { type ReactNode, useState } from 'react';
 import { isSameName } from '#core/text';
 import { BasketNotFound } from '~/components/basket_not_found';
 import { CategoryMark } from '~/components/category_mark';
@@ -18,6 +18,7 @@ import { Checkbox } from '~/components/ui/checkbox';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { type Catalog } from '~/lib/catalog';
 import { useDateFormat } from '~/lib/dates';
+import { groupLines, type LineGroup } from '~/lib/line_groups';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
 import { type BasketItem, type PantryProduct, type Receipt, type ReceiptLine, type Shop } from '~/lib/shopping_types';
@@ -56,12 +57,13 @@ function linkedTo(line: CheckedLine, { id, name, productId, category, state }: B
 
 interface LineRowProps {
 	line: CheckedLine;
+	isGrouped?: boolean;
 	onStock: (isStocked: boolean) => void;
 	onEdit: () => void;
 	onUnlink: () => void;
 }
 
-function LineRow({ line, onStock, onEdit, onUnlink }: LineRowProps) {
+function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink }: LineRowProps) {
 	const settings = useInventorySettings();
 	const t = useTranslate();
 	const quantities = useQuantityFormat();
@@ -87,7 +89,9 @@ function LineRow({ line, onStock, onEdit, onUnlink }: LineRowProps) {
 					<span className="block truncate text-muted-foreground">
 						{line.isSure ? quantities.toBuy(line.amount) : line.text}
 					</span>
-					{line.unlinked && line.isSure && <span className="block truncate text-muted-foreground">{line.text}</span>}
+					{(line.unlinked || isGrouped) && line.isSure && (
+						<span className="block truncate text-muted-foreground">{line.text}</span>
+					)}
 				</span>
 				{settings.tracksPrices && (
 					<span className="shrink-0 text-base font-bold tabular-nums">{money(line.price)}</span>
@@ -104,6 +108,47 @@ function LineRow({ line, onStock, onEdit, onUnlink }: LineRowProps) {
 					<UnlinkIcon />
 				</Button>
 			)}
+		</li>
+	);
+}
+
+interface GroupRowProps {
+	group: LineGroup<CheckedLine>;
+	onStock: (isStocked: boolean) => void;
+	children: ReactNode;
+}
+
+function GroupRow({ group: { lines, amount, price }, onStock, children }: GroupRowProps) {
+	const settings = useInventorySettings();
+	const t = useTranslate();
+	const quantities = useQuantityFormat();
+	const { money } = useMoneyFormat(settings.currency);
+	const [{ name, category }] = lines;
+
+	return (
+		<li className="flex items-start">
+			<Checkbox
+				aria-label={t('receipts.store_line', { name })}
+				checked={lines.every(({ isStocked }) => isStocked)}
+				onCheckedChange={(checked) => onStock(checked === true)}
+				className="mt-4 mr-3 size-6 cursor-pointer bg-card"
+			/>
+			<details className="group min-w-0 flex-1">
+				<summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-md py-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+					<CategoryMark category={category} className="size-7" />
+					<span className="min-w-0 flex-1">
+						<span className="block text-base leading-snug font-semibold wrap-break-word">{name}</span>
+						<span className="flex items-center gap-1 text-muted-foreground">
+							{amount && quantities.toBuy(amount)}
+							<ChevronDownIcon className="size-4 group-open:rotate-180" />
+						</span>
+					</span>
+					{settings.tracksPrices && price !== null && (
+						<span className="shrink-0 text-base font-bold tabular-nums">{money(price)}</span>
+					)}
+				</summary>
+				<ul className="mb-2 divide-y divide-dashed border-t border-dashed">{children}</ul>
+			</details>
 		</li>
 	);
 }
@@ -143,9 +188,21 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 		lines.every(({ itemId, name }) => itemId !== item.id && !isSameName(name, item.name)),
 	);
 
-	const fresh = stocked.filter(({ state }) => state === 'fresh').map((line) => ({ ...line, id: line.key }));
+	const products = groupLines(stocked, ({ state }) => state);
+	const freshGroups = products.filter(({ lines: [{ state }] }) => state === 'fresh');
+	const fresh = freshGroups.map(({ lines: [line] }) => ({ ...line, id: line.key }));
 	const edited = lines.find(({ key }) => key === editedKey) ?? null;
 	const asksForDates = settings.tracksExpiry && fresh.length > 0;
+
+	function expiryOf(line: CheckedLine) {
+		const group = freshGroups.find((candidate) => candidate.lines.includes(line));
+
+		return (group && dates[group.lines[0].key]) ?? null;
+	}
+
+	function stock(keys: string[], isStocked: boolean) {
+		setLines((current) => current.map((line) => (keys.includes(line.key) ? { ...line, isStocked } : line)));
+	}
 
 	function store() {
 		router.visit(
@@ -155,21 +212,19 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 					shop: payment.shop,
 					boughtOn: payment.boughtOn,
 					total: payment.total,
-					lines: lines.map(
-						({ text, name, productId, itemId, category, state, isFood, isStocked, amount, price, key }) => ({
-							text,
-							name,
-							productId,
-							itemId,
-							category,
-							state,
-							isFood,
-							isStocked,
-							amount: { ...amount },
-							price,
-							expiresOn: dates[key] ?? null,
-						}),
-					),
+					lines: lines.map((line) => ({
+						text: line.text,
+						name: line.name,
+						productId: line.productId,
+						itemId: line.itemId,
+						category: line.category,
+						state: line.state,
+						isFood: line.isFood,
+						isStocked: line.isStocked,
+						amount: { ...line.amount },
+						price: line.price,
+						expiresOn: expiryOf(line),
+					})),
 				},
 				preserveScroll: true,
 				preserveState: true,
@@ -179,22 +234,40 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 		);
 	}
 
-	function rowsOf(shown: typeof lines) {
+	function rowOf(line: CheckedLine, isGrouped = false) {
+		return (
+			<LineRow
+				key={line.key}
+				line={line}
+				isGrouped={isGrouped}
+				onStock={(isStocked) => stock([line.key], isStocked)}
+				onEdit={() => setEditedKey(line.key)}
+				onUnlink={() => setLines((current) => current.map((item) => (item.key === line.key && item.unlinked) || item))}
+			/>
+		);
+	}
+
+	function groupsOf(shown: CheckedLine[]) {
 		return (
 			<ul className="divide-y divide-dashed">
-				{shown.map((line) => (
-					<LineRow
-						key={line.key}
-						line={line}
-						onStock={(isStocked) =>
-							setLines((current) => current.map((item) => (item.key === line.key ? { ...item, isStocked } : item)))
-						}
-						onEdit={() => setEditedKey(line.key)}
-						onUnlink={() =>
-							setLines((current) => current.map((item) => (item.key === line.key && item.unlinked) || item))
-						}
-					/>
-				))}
+				{groupLines(shown, ({ state }) => state).map((group) =>
+					group.lines.length === 1 ? (
+						rowOf(group.lines[0])
+					) : (
+						<GroupRow
+							key={group.lines[0].key}
+							group={group}
+							onStock={(isStocked) =>
+								stock(
+									group.lines.map(({ key }) => key),
+									isStocked,
+								)
+							}
+						>
+							{group.lines.map((line) => rowOf(line, true))}
+						</GroupRow>
+					),
+				)}
 			</ul>
 		);
 	}
@@ -258,7 +331,7 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 						{unsure.length > 0 && (
 							<section className="rounded-xl border border-warning bg-note-soon px-4 pt-4 pb-1 sm:px-6">
 								<h2 className="mb-1 text-xl">{t('receipts.lines_to_check', { count: unsure.length })}</h2>
-								{rowsOf(unsure)}
+								<ul className="divide-y divide-dashed">{unsure.map((line) => rowOf(line))}</ul>
 							</section>
 						)}
 						{notFound.length > 0 && (
@@ -279,13 +352,13 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 							{listed.length > 0 && (
 								<>
 									<h3 className="mt-2 text-base text-muted-foreground">{t('receipts.on_list')}</h3>
-									{rowsOf(listed)}
+									{groupsOf(listed)}
 								</>
 							)}
 							{listed.length > 0 && others.length > 0 && (
 								<h3 className="mt-3 text-base text-muted-foreground">{t('receipts.beyond_list')}</h3>
 							)}
-							{others.length > 0 && rowsOf(others)}
+							{others.length > 0 && groupsOf(others)}
 						</section>
 					</div>
 				</div>
@@ -297,7 +370,7 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 						onClick={() => (asksForDates ? setDating(true) : store())}
 					>
 						<PackageCheckIcon data-icon="inline-start" />
-						{t('receipts.store', { count: stocked.length })}
+						{t('receipts.store', { count: products.length })}
 					</Button>
 				</FloatingBar>
 				<ReceiptPaymentDialog
