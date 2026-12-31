@@ -17,7 +17,6 @@
 	"food": "Alimentación",
 	"non_food": "El resto",
 	"store_item": "Añadir {name} a la despensa",
-	"item_details": "Detalle: {name}",
 	"trips": "Visitas a la tienda",
 	"no_trip": "Ninguna compra este mes",
 	"no_purchase": "Tus compras aparecerán aquí cuando las guardes",

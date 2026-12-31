@@ -17,7 +17,6 @@
 	"food": "Alimentaire",
 	"non_food": "Le reste",
 	"store_item": "Ajouter {name} au garde-manger",
-	"item_details": "Détail : {name}",
 	"trips": "Passages en magasin",
 	"no_trip": "Aucun achat ce mois-ci",
 	"no_purchase": "Tes achats apparaîtront ici une fois rangés",
