@@ -1,5 +1,8 @@
 {
 	"scan": "Skanuj paragon",
+	"add_photo": "Dodaj zdjęcie",
+	"remove_photo": "Usuń zdjęcie {number}",
+	"read": "Odczytaj paragon",
 	"how_many": "Te zdjęcia pokazują…",
 	"one_in_parts": "Jeden paragon w kilku częściach",
 	"one_per_photo": "{count, plural, one {# paragon} few {# różne paragony} many {# różnych paragonów} other {# różnego paragonu}}",

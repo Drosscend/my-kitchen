@@ -1,5 +1,8 @@
 {
 	"scan": "Scan a receipt",
+	"add_photo": "Add a photo",
+	"remove_photo": "Remove photo {number}",
+	"read": "Read the receipt",
 	"how_many": "These photos show…",
 	"one_in_parts": "One receipt, in several parts",
 	"one_per_photo": "{count, plural, one {# receipt} other {# different receipts}}",

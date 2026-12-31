@@ -1,5 +1,8 @@
 {
 	"scan": "Kassenbon scannen",
+	"add_photo": "Foto hinzufügen",
+	"remove_photo": "Foto {number} entfernen",
+	"read": "Kassenbon lesen",
 	"how_many": "Diese Fotos zeigen…",
 	"one_in_parts": "Einen Kassenbon in mehreren Teilen",
 	"one_per_photo": "{count, plural, one {# Kassenbon} other {# verschiedene Kassenbons}}",

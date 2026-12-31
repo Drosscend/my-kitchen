@@ -1,5 +1,8 @@
 {
 	"scan": "Kassabon scannen",
+	"add_photo": "Foto toevoegen",
+	"remove_photo": "Foto {number} weghalen",
+	"read": "Kassabon lezen",
 	"how_many": "Deze foto’s tonen…",
 	"one_in_parts": "Eén kassabon, in delen",
 	"one_per_photo": "{count, plural, one {# kassabon} other {# verschillende kassabonnen}}",

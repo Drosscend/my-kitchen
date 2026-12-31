@@ -1,5 +1,8 @@
 {
 	"scan": "Escanear um cupom",
+	"add_photo": "Adicionar uma foto",
+	"remove_photo": "Remover a foto {number}",
+	"read": "Ler o cupom",
 	"how_many": "Estas fotos mostram…",
 	"one_in_parts": "Um só cupom, em várias partes",
 	"one_per_photo": "{count, plural, one {# cupom} other {# cupons diferentes}}",

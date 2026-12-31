@@ -1,5 +1,8 @@
 {
 	"scan": "Scanner un ticket",
+	"add_photo": "Ajouter une photo",
+	"remove_photo": "Retirer la photo {number}",
+	"read": "Lire le ticket",
 	"how_many": "Ces photos montrent…",
 	"one_in_parts": "Un seul ticket, en plusieurs parties",
 	"one_per_photo": "{count, plural, one {# ticket} other {# tickets différents}}",

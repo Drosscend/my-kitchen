@@ -25,7 +25,7 @@ const shieldConfig = defineConfig({
 			 * the page and positions the lists and sheets with inline ones.
 			 */
 			styleSrc: [`'self'`, `'unsafe-inline'`],
-			imgSrc: [`'self'`, 'data:'],
+			imgSrc: [`'self'`, 'data:', 'blob:'],
 			connectSrc: [`'self'`, ...(umamiOrigin ? [umamiOrigin] : [])],
 			objectSrc: [`'none'`],
 			baseUri: [`'self'`],

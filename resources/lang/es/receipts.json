@@ -1,5 +1,8 @@
 {
 	"scan": "Escanear un tique",
+	"add_photo": "Añadir una foto",
+	"remove_photo": "Quitar la foto {number}",
+	"read": "Leer el tique",
 	"how_many": "Estas fotos muestran…",
 	"one_in_parts": "Un solo tique, en varias partes",
 	"one_per_photo": "{count, plural, one {# tique} other {# tiques distintos}}",

@@ -1,5 +1,8 @@
 {
 	"scan": "Scansiona uno scontrino",
+	"add_photo": "Aggiungi una foto",
+	"remove_photo": "Rimuovi la foto {number}",
+	"read": "Leggi lo scontrino",
 	"how_many": "Queste foto mostrano…",
 	"one_in_parts": "Un solo scontrino, in più parti",
 	"one_per_photo": "{count, plural, one {# scontrino} other {# scontrini diversi}}",
