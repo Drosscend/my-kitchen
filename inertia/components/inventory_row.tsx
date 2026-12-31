@@ -111,7 +111,14 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 		}
 	}
 
+	/**
+	 * Enter saves, then leaving the field comes here again, when the same number may be read in another unit.
+	 */
 	function commitQuantity() {
+		if (editedField !== 'quantity') {
+			return;
+		}
+
 		const quantity = roundQuantity(Number(draftQuantity) * stock.scale);
 
 		if (draftQuantity !== '' && quantity !== ingredient.quantity) {
