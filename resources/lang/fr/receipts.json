@@ -15,12 +15,12 @@
 	"price": "Prix payé",
 	"remove_line": "Retirer cette ligne",
 	"discard": {
-		"title": "Jeter cette lecture ?",
+		"title": "Jeter cette lecture ?",
 		"description": "Rien n’est rangé ni noté. Il faudra scanner le ticket à nouveau.",
 		"action": "Jeter cette lecture"
 	},
 	"title": "Tickets de caisse",
 	"scanned_this_month": "Scannés ce mois-ci",
 	"usage": "{count} sur {limit}",
-	"too_large": "Ce fichier est trop lourd : 6 Mo au plus"
+	"too_large": "Ce fichier est trop lourd : 6 Mo au plus"
 }

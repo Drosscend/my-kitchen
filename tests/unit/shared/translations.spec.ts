@@ -104,6 +104,12 @@ test.group('Translations', () => {
 		}
 	});
 
+	test('never leaves a French punctuation mark alone on a line', ({ assert }) => {
+		for (const [identifier, message] of Object.entries(i18nManager.getTranslationsFor('fr'))) {
+			assert.notMatch(message, / [?!:;%»]|« /, `a no-break space is missing in ${identifier}`);
+		}
+	});
+
 	test('counts the units in words from two on', ({ assert }) => {
 		const i18n = i18nManager.locale('fr');
 

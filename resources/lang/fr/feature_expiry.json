@@ -3,7 +3,7 @@
 	"lead": "Tu notes chaque produit avec sa quantité et la date imprimée sur le paquet. Mon Garde-Manger place en haut ce qui périme d’abord et te prévient le matin lorsqu’un produit approche de sa date.",
 	"kinds": {
 		"title": "DLC ou DDM, chaque date compte à sa façon.",
-		"text": "Une date limite de consommation (DLC) est une limite de sécurité : une fois passée, le produit est signalé comme périmé. Une date de durabilité minimale (DDM), « à consommer de préférence avant », ne parle que de qualité : une fois passée, l’application t’invite seulement à vérifier le produit.",
+		"text": "Une date limite de consommation (DLC) est une limite de sécurité : une fois passée, le produit est signalé comme périmé. Une date de durabilité minimale (DDM), « à consommer de préférence avant », ne parle que de qualité : une fois passée, l’application t’invite seulement à vérifier le produit.",
 		"fresh": "<strong>Les produits frais</strong> passent en alerte quelques jours avant leur date.",
 		"dry": "<strong>L’épicerie sèche</strong> te prévient deux semaines avant, un mois pour les épices.",
 		"days": "<strong>Le délai se règle</strong> pour chaque catégorie sur la page de ton foyer."

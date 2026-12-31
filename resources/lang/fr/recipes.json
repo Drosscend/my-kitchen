@@ -10,15 +10,15 @@
 	"step_done": "Étape {number} faite",
 	"timer": {
 		"reset": "Réinitialiser le chrono",
-		"done": "Terminé !",
+		"done": "Terminé !",
 		"pause": "Pause",
 		"resume": "Reprendre",
 		"start": "Démarrer"
 	},
 	"new": "Nouvelle recette",
 	"delete": {
-		"title": "Supprimer la recette ?",
-		"description": "« {title} » disparaît définitivement de la bibliothèque.",
+		"title": "Supprimer la recette ?",
+		"description": "« {title} » disparaît définitivement de la bibliothèque.",
 		"action": "Supprimer {title}"
 	},
 	"count": "{count, plural, one {# recette} other {# recettes}}",
@@ -35,7 +35,7 @@
 		"ingredients": "INGRÉDIENTS",
 		"steps": "ÉTAPES",
 		"notes": "NOTES",
-		"titled_step": "{title} : {content}"
+		"titled_step": "{title} : {content}"
 	},
 	"in_stock": "En stock",
 	"missing": "Il en manque",

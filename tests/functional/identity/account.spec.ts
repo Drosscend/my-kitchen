@@ -235,8 +235,8 @@ test.group('Account', (group) => {
 		deleted.assertFlashMessage('event', { name: 'account-delete', data: { reason: 'other' } });
 		const message = await queuedMessageOf(mailer, DepartureMail);
 		message.assertTo('my-kitchen@kevin-dev.com');
-		message.assertTextIncludes('Raison : Autre');
-		message.assertTextIncludes('Compte ouvert : il y a');
+		message.assertTextIncludes('Raison\u00A0: Autre');
+		message.assertTextIncludes('Compte ouvert\u00A0: il y a');
 		message.assertTextIncludes('Trop de <b>saisie</b>');
 		const content = JSON.stringify(message.nodeMailerMessage);
 		assert.notInclude(content, 'ada@example.com');

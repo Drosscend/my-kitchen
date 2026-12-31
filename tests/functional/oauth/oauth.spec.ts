@@ -167,7 +167,7 @@ test.group('OAuth authorization', (group) => {
 		mailer.mails.assertQueuedCount(ConnectedApplicationMail, 1);
 		const message = await queuedMessage(mailer);
 		message.assertTo('ada@example.com');
-		message.assertSubject('Nouvelle application connectée : Claude');
+		message.assertSubject('Nouvelle application connectée\u00A0: Claude');
 		message.assertHtmlIncludes('Gérer les applications connectées');
 	});
 
@@ -255,7 +255,7 @@ test.group('OAuth authorization', (group) => {
 		const response = await client.get('/oauth/interaction/unknown').loginAs(user);
 
 		assertRedirectedTo(response, '/account');
-		response.assertFlashMessage('error', 'La demande de connexion a expiré : relance-la depuis l’assistant');
+		response.assertFlashMessage('error', 'La demande de connexion a expiré\u00A0: relance-la depuis l’assistant');
 	});
 });
 

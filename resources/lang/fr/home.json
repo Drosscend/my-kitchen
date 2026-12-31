@@ -8,7 +8,7 @@
 	"expiry": {
 		"title": "Ce qui périme d’abord, en haut de la liste.",
 		"text": "Tu notes chaque ingrédient avec sa quantité et sa date. Quand tu en as plusieurs paquets, chacun garde la sienne. Ce qui arrive à péremption remonte en haut de l’inventaire.",
-		"use_by": "<strong>Une DLC dépassée déclenche une alerte.</strong> Une date « à consommer de préférence » invite seulement à vérifier.",
+		"use_by": "<strong>Une DLC dépassée déclenche une alerte.</strong> Une date « à consommer de préférence » invite seulement à vérifier.",
 		"freeze": "<strong>Congeler met la date en pause.</strong> Le paquet revient dans les alertes quand tu le sors.",
 		"oldest": "<strong>Les paquets les plus anciens partent d’abord.</strong> Quand tu retires 200 g, le stock se vide dans l’ordre des dates.",
 		"finished": "<strong>Un produit terminé</strong> s’ajoute à ta <shopping>liste de courses</shopping>.",
@@ -16,9 +16,9 @@
 	},
 	"recipes": {
 		"title": "Des recettes faciles à suivre en cuisinant.",
-		"text": "Chaque étape affiche les ingrédients qu’elle utilise, avec leur quantité : tu n’as plus à remonter la liste les mains pleines de farine. Les minuteurs se lancent depuis l’étape.",
+		"text": "Chaque étape affiche les ingrédients qu’elle utilise, avec leur quantité : tu n’as plus à remonter la liste les mains pleines de farine. Les minuteurs se lancent depuis l’étape.",
 		"assistant": "<strong>Ton assistant écrit la recette pour toi</strong>, à partir d’une idée, d’un lien ou de la photo d’un livre, et l’enregistre dans ta bibliothèque.",
-		"copy": "<strong>« Copier la recette »</strong> la met en texte pour l’envoyer à un proche.",
+		"copy": "<strong>« Copier la recette »</strong> la met en texte pour l’envoyer à un proche.",
 		"more": "L’application de recettes en détail"
 	},
 	"cooking": {
@@ -36,7 +36,7 @@
 	"assistant": {
 		"title": "Ton assistant IA tient le stock avec toi.",
 		"text": "Connecte Mon Garde-Manger à Claude ou à ChatGPT. L’assistant lit ton inventaire et tes recettes, et les met à jour quand tu le lui demandes, jusqu’à retirer du stock ce que tu viens de cuisiner.",
-		"groceries": "<strong>Au retour des courses</strong>, envoie-lui une photo : il ajoute les produits à ton garde-manger.",
+		"groceries": "<strong>Au retour des courses</strong>, envoie-lui une photo : il ajoute les produits à ton garde-manger.",
 		"dinner": "<strong>Pour le repas du soir</strong>, il propose une recette avec ce qui périme et l’enregistre si elle te plaît.",
 		"before": "<strong>Avant de faire les courses</strong>, il prépare ta liste à partir du stock bas et des recettes que tu veux faire.",
 		"revoke": "Tu l’autorises une fois, tu le révoques quand tu veux depuis ton compte.",
@@ -57,9 +57,9 @@
 	},
 	"prices": {
 		"title": "Le prix de tes courses, ticket après ticket.",
-		"text": "Scanne ton ticket de caisse : tes achats se rangent, et leur prix est retenu. Tu suis le prix au kilo de chaque produit et tes dépenses, par mois ou par année. Ta liste de courses indique, d’après tes tickets, dans quel magasin un article est le moins cher.",
+		"text": "Scanne ton ticket de caisse : tes achats se rangent, et leur prix est retenu. Tu suis le prix au kilo de chaque produit et tes dépenses, par mois ou par année. Ta liste de courses indique, d’après tes tickets, dans quel magasin un article est le moins cher.",
 		"more": "Le suivi des prix en détail",
-		"history_alt": "Prix des clémentines sur téléphone : une courbe de trois ans, le prix habituel, le plus bas, le plus haut et la meilleure saison, de novembre à février.",
-		"spending_alt": "Dépenses de décembre sur téléphone : le total, les six derniers mois en barres et le détail par catégorie."
+		"history_alt": "Prix des clémentines sur téléphone : une courbe de trois ans, le prix habituel, le plus bas, le plus haut et la meilleure saison, de novembre à février.",
+		"spending_alt": "Dépenses de décembre sur téléphone : le total, les six derniers mois en barres et le détail par catégorie."
 	}
 }

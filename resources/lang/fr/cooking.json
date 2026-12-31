@@ -1,6 +1,6 @@
 {
 	"step": "Étape {number}",
-	"timer_done": "Minuteur terminé : {name}",
+	"timer_done": "Minuteur terminé : {name}",
 	"leave": "Quitter",
 	"step_of": "Étape {number} / {total}",
 	"share": "Partager la session",

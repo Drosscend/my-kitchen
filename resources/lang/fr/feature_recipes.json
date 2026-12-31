@@ -6,14 +6,14 @@
 		"text": "La bibliothèque présente tes recettes en fiches. Tu les retrouves par leur nom ou par un de leurs ingrédients, et tu les tries par date, de A à Z ou des plus rapides aux plus longues.",
 		"search": "<strong>Une recherche par ingrédient</strong> retrouve toutes les recettes qui utilisent la courgette qu’il te reste.",
 		"notes": "<strong>Des notes</strong> gardent tes ajustements pour la prochaine fois.",
-		"copy": "<strong>« Copier la recette »</strong> la met en texte pour l’envoyer à un proche.",
+		"copy": "<strong>« Copier la recette »</strong> la met en texte pour l’envoyer à un proche.",
 		"shared": "<strong>Une bibliothèque commune</strong> : avec le <sharing>partage en famille</sharing>, chacun ajoute et corrige des recettes.",
 		"stock": "<strong>Ce qu’il te manque</strong> est compté pour chaque recette, et rejoint <shopping>ta liste de courses</shopping> quand tu la prévois.",
 		"cost": "<strong>Le coût par portion</strong> s’affiche dès que <prices>tes tickets</prices> donnent le prix des ingrédients."
 	},
 	"steps": {
 		"title": "Les quantités dans chaque étape.",
-		"text": "En écrivant une étape, tu y glisses les ingrédients qu’elle utilise. En cuisinant, tu lis « 200 g farine » dans l’étape au lieu de remonter la liste les mains pleines de pâte.",
+		"text": "En écrivant une étape, tu y glisses les ingrédients qu’elle utilise. En cuisinant, tu lis « 200 g farine » dans l’étape au lieu de remonter la liste les mains pleines de pâte.",
 		"timer": "<strong>Un minuteur par étape</strong>, qui se lance d’un geste.",
 		"converter": "<strong>Un convertisseur</strong> passe des grammes aux millilitres ou aux cuillères, en tenant compte de la densité de la farine, du sucre ou du beurre fondu."
 	},

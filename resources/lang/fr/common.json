@@ -11,7 +11,7 @@
 	"choose": "Choisir",
 	"delete": "Supprimer",
 	"ingredients": "Ingrédients",
-	"copied": "Copié !",
+	"copied": "Copié !",
 	"copy_failed": "Impossible de copier",
 	"close": "Fermer",
 	"back_home": "Retour à l’accueil",
@@ -32,7 +32,7 @@
 	"suggestion_count": "{count, plural, one {# suggestion} other {# suggestions}}",
 	"filtered_count": "{shown} sur {total}",
 	"loading": "Chargement",
-	"labelled": "{label} : {value}",
+	"labelled": "{label} : {value}",
 	"fewer": "Moins",
 	"more": "Plus"
 }

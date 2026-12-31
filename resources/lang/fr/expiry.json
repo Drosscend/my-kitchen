@@ -3,7 +3,7 @@
 	"no_date": "Sans date",
 	"exact_date": "Date exacte",
 	"label": "Péremption",
-	"missing": "Choisis une date, ou « Sans date »",
+	"missing": "Choisis une date, ou « Sans date »",
 	"durations": {
 		"days": "{count, plural, one {# jour} other {# jours}}",
 		"weeks": "{count, plural, one {# semaine} other {# semaines}}",

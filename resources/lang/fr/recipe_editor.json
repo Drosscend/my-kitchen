@@ -1,7 +1,7 @@
 {
 	"guide": {
 		"title": "Comment ça marche",
-		"ingredients": "Écris « 200 g farine » dans le champ des ingrédients puis Entrée : quantité, unité et nom sont reconnus. Touche un ingrédient pour le modifier.",
+		"ingredients": "Écris « 200 g farine » dans le champ des ingrédients puis Entrée : quantité, unité et nom sont reconnus. Touche un ingrédient pour le modifier.",
 		"mentions": "Dans une étape, touche une pastille d’ingrédient pour le citer, ou tape @ sur ordinateur. Sa quantité s’affiche et suit tes changements.",
 		"timer": "Minuteur ajoute un compte à rebours à l’étape, à lancer pendant la cuisine.",
 		"notes": "Dans les notes, le bouton B ou **texte** met en gras."
@@ -31,7 +31,7 @@
 		"delete": "Supprimer l’étape",
 		"timer_mention": "minuteur"
 	},
-	"leave": "Quitter sans enregistrer les modifications ?",
+	"leave": "Quitter sans enregistrer les modifications ?",
 	"parts": {
 		"ingredient": "Ingrédient",
 		"title": "Titre",
@@ -39,5 +39,5 @@
 		"notes": "Notes",
 		"baseServings": "Portions"
 	},
-	"refused": "<strong>{part}</strong> : {message}"
+	"refused": "<strong>{part}</strong> : {message}"
 }

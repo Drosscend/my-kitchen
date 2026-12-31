@@ -1,46 +1,46 @@
 {
 	"title": "Une liste de courses reliée à ton garde-manger.",
-	"lead": "Quand tu termines un produit, Mon Garde-Manger l’ajoute à ta liste. Au retour du magasin, ce que tu as coché passe dans ton inventaire : tu n’as rien à saisir une deuxième fois.",
+	"lead": "Quand tu termines un produit, Mon Garde-Manger l’ajoute à ta liste. Au retour du magasin, ce que tu as coché passe dans ton inventaire : tu n’as rien à saisir une deuxième fois.",
 	"list_alt": "Liste de 23 articles triée par rayon, avec le magasin le moins cher et son prix à côté de presque tous, et la recette prévue sur la droite.",
 	"fills": {
 		"title": "Une liste qui se remplit avant les courses.",
-		"text": "Une partie de la liste vient de ton stock et de tes recettes. Tu complètes en tapant quelques lettres : le rayon d’un produit courant est déjà rempli.",
-		"ran_out_alt": "Inventaire sur téléphone : le riz basmati est à zéro et un message annonce qu’il est ajouté aux courses, avec un bouton « Annuler ».",
+		"text": "Une partie de la liste vient de ton stock et de tes recettes. Tu complètes en tapant quelques lettres : le rayon d’un produit courant est déjà rempli.",
+		"ran_out_alt": "Inventaire sur téléphone : le riz basmati est à zéro et un message annonce qu’il est ajouté aux courses, avec un bouton « Annuler ».",
 		"ran_out_title": "Ce que tu viens de terminer",
-		"ran_out": "Le riz tombe à zéro dans l’inventaire : il s’ajoute à la liste. Si tu ne comptes pas en racheter, tu annules.",
+		"ran_out": "Le riz tombe à zéro dans l’inventaire : il s’ajoute à la liste. Si tu ne comptes pas en racheter, tu annules.",
 		"threshold": "Pour ce qui ne doit jamais manquer, fixe un seuil de stock bas. Le produit s’ajoute dès que tu passes en dessous.",
-		"recipe_alt": "Ingrédients d’un taboulé : la semoule, les tomates et le concombre sont à acheter, les autres sont en stock.",
+		"recipe_alt": "Ingrédients d’un taboulé : la semoule, les tomates et le concombre sont à acheter, les autres sont en stock.",
 		"recipe_title": "Ce qu’il te faut pour une recette",
-		"recipe": "Tu prévois un taboulé ? Depuis <recipes>la recette</recipes>, « Ajouter aux courses » met dans ta liste la semoule, les tomates et le concombre, absents de ton inventaire.",
-		"several": "Tu prévois plusieurs recettes ? Leurs besoins s’additionnent, et ce que tu as déjà en est retiré."
+		"recipe": "Tu prévois un taboulé ? Depuis <recipes>la recette</recipes>, « Ajouter aux courses » met dans ta liste la semoule, les tomates et le concombre, absents de ton inventaire.",
+		"several": "Tu prévois plusieurs recettes ? Leurs besoins s’additionnent, et ce que tu as déjà en est retiré."
 	},
 	"store": {
 		"title": "En magasin, un rayon après l’autre.",
-		"text": "La liste va de rayon en rayon : fruits et légumes, frais, épicerie, surgelés. Tu coches un article, il est barré sans changer de place, avec la quantité que tu as prise.",
-		"move": "<strong>Un produit rangé ailleurs dans ton magasin ?</strong> Maintiens-le appuyé et glisse-le dans le bon rayon : la liste s’en souvient.",
-		"hesitate": "<strong>Tu hésites à en reprendre ?</strong> Ouvre l’article : sa fiche indique ce qu’il t’en reste chez toi.",
-		"mistake": "<strong>Un article coché par erreur ?</strong> Décoche-le : il est de nouveau à acheter.",
+		"text": "La liste va de rayon en rayon : fruits et légumes, frais, épicerie, surgelés. Tu coches un article, il est barré sans changer de place, avec la quantité que tu as prise.",
+		"move": "<strong>Un produit rangé ailleurs dans ton magasin ?</strong> Maintiens-le appuyé et glisse-le dans le bon rayon : la liste s’en souvient.",
+		"hesitate": "<strong>Tu hésites à en reprendre ?</strong> Ouvre l’article : sa fiche indique ce qu’il t’en reste chez toi.",
+		"mistake": "<strong>Un article coché par erreur ?</strong> Décoche-le : il est de nouveau à acheter.",
 		"together": "<strong>Vous faites les courses à plusieurs ?</strong> <sharing>Partage la liste en famille</sharing> : chacun y ajoute ce qui manque.",
-		"phone_alt": "Liste de courses sur téléphone : 15 articles encore à acheter, rayon par rayon, avec le magasin le moins cher, et 8 dans le panier."
+		"phone_alt": "Liste de courses sur téléphone : 15 articles encore à acheter, rayon par rayon, avec le magasin le moins cher, et 8 dans le panier."
 	},
 	"shops": {
 		"title": "Le magasin le moins cher, article par article.",
 		"text": "Une fois tes tickets scannés, la liste indique dans quel magasin un article est le moins cher. Choisis celui où tu es, et elle se partage en trois.",
-		"here": "<strong>À prendre ici</strong> : ce qui est au meilleur prix dans ce magasin, et ce qui n’a pas de prix à comparer.",
-		"elsewhere": "<strong>Mieux ailleurs</strong> : ce qui coûte moins cher dans un autre de tes magasins, avec ce que tu y gagnerais.",
-		"deals": "<strong>Bons prix</strong> : des produits de ton garde-manger absents de ta liste, nettement moins chers ici, avec ce qu’il t’en reste.",
+		"here": "<strong>À prendre ici</strong> : ce qui est au meilleur prix dans ce magasin, et ce qui n’a pas de prix à comparer.",
+		"elsewhere": "<strong>Mieux ailleurs</strong> : ce qui coûte moins cher dans un autre de tes magasins, avec ce que tu y gagnerais.",
+		"deals": "<strong>Bons prix</strong> : des produits de ton garde-manger absents de ta liste, nettement moins chers ici, avec ce qu’il t’en reste.",
 		"limit": "<strong>Ces prix sont ceux de <prices>tes tickets</prices></strong> des douze derniers mois, pas ceux du jour en rayon. Il faut des tickets d’au moins deux magasins pour comparer.",
-		"alt": "Liste de courses au supermarché, en trois colonnes : 15 articles à prendre ici, 8 moins chers dans un autre magasin et 7 bons prix hors de la liste."
+		"alt": "Liste de courses au supermarché, en trois colonnes : 15 articles à prendre ici, 8 moins chers dans un autre magasin et 7 bons prix hors de la liste."
 	},
 	"back": {
-		"store_alt": "Écran « Dates des produits frais » : les tomates et le concombre ont leur date, les avocats attendent la leur.",
-		"pantry_alt": "Inventaire après le rangement : les mêmes produits, avec leur quantité et leur date de péremption.",
+		"store_alt": "Écran « Dates des produits frais » : les tomates et le concombre ont leur date, les avocats attendent la leur.",
+		"pantry_alt": "Inventaire après le rangement : les mêmes produits, avec leur quantité et leur date de péremption.",
 		"title": "Au retour, tes achats passent dans l’inventaire.",
-		"text": "« Ranger mes achats » reprend ton panier, avec les quantités. L’application te propose une date pour les produits frais : trois jours, une semaine, deux semaines ou celle du paquet.",
+		"text": "« Ranger mes achats » reprend ton panier, avec les quantités. L’application te propose une date pour les produits frais : trois jours, une semaine, deux semaines ou celle du paquet.",
 		"known": "<strong>Un produit que tu as déjà</strong> reçoit un nouveau paquet, avec sa propre date.",
 		"first": "<strong>Ce qui périme d’abord</strong> remonte ensuite en haut de l’inventaire, grâce au <expiry>suivi des dates de péremption</expiry>.",
 		"household": "<strong>Les produits ménagers</strong> quittent la liste sans entrer dans l’inventaire, sauf si tu les coches.",
-		"receipt": "<strong>Un ticket de caisse</strong> fait la même chose : <prices>scanne-le</prices>, et le prix de chaque produit est retenu."
+		"receipt": "<strong>Un ticket de caisse</strong> fait la même chose : <prices>scanne-le</prices>, et le prix de chaque produit est retenu."
 	},
 	"assistant": {
 		"title": "Ton assistant IA prépare la liste.",

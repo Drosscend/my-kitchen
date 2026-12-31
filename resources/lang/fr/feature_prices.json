@@ -1,13 +1,13 @@
 {
 	"title": "Suis le prix de tes courses, ticket après ticket.",
-	"lead": "Scanne ton ticket de caisse : Mon Garde-Manger retient le prix de chaque produit, range tes achats et te montre dans quel magasin tu les as payés le moins cher.",
+	"lead": "Scanne ton ticket de caisse : Mon Garde-Manger retient le prix de chaque produit, range tes achats et te montre dans quel magasin tu les as payés le moins cher.",
 	"scan": {
 		"title": "Un ticket suffit pour tout noter.",
 		"text": "Prends ton ticket en photo, ou choisis une image ou un PDF. L’application lit le magasin, la date, les produits, les quantités et les prix, en tenant compte des remises.",
 		"check": "<strong>Tu vérifies avant d’enregistrer.</strong> Les lignes dont la lecture n’est pas sûre sont en haut, et tu peux tout corriger.",
 		"pantry": "<strong>Tes achats vont dans le garde-manger</strong> et quittent <shopping>ta liste de courses</shopping>.",
 		"old": "<strong>Un ancien ticket</strong> complète ton historique sans changer ton stock.",
-		"alt": "Ticket à vérifier sur téléphone : une ligne douteuse en haut, puis les produits alimentaires avec leur quantité et leur prix, et la lessive dans « Le reste »."
+		"alt": "Ticket à vérifier sur téléphone : une ligne douteuse en haut, puis les produits alimentaires avec leur quantité et leur prix, et la lessive dans « Le reste »."
 	},
 	"history": {
 		"title": "Le prix au kilo, d’un achat à l’autre.",
@@ -15,34 +15,34 @@
 		"shops": "<strong>Le moins cher de tes magasins</strong> s’affiche pour un produit acheté dans au moins deux d’entre eux. Il vient de tes tickets, pas des prix du jour en rayon.",
 		"usual": "<strong>Le prix habituel</strong> des douze derniers mois s’affiche à côté du plus bas et du plus haut. Un tampon signale un prix bas.",
 		"season": "<strong>La meilleure saison</strong> d’un fruit ou d’un légume, celle où il te coûte le moins cher, apparaît avec des tickets sur deux années.",
-		"rise": "<strong>Une hausse d’au moins 10 %</strong> dans le même magasin est signalée quand tu ouvres le détail de tes achats.",
-		"alt": "Prix des clémentines sur téléphone : une courbe de trois ans, le prix habituel, le plus bas, le plus haut et la meilleure saison, de novembre à février."
+		"rise": "<strong>Une hausse d’au moins 10 %</strong> dans le même magasin est signalée quand tu ouvres le détail de tes achats.",
+		"alt": "Prix des clémentines sur téléphone : une courbe de trois ans, le prix habituel, le plus bas, le plus haut et la meilleure saison, de novembre à février."
 	},
 	"month": {
 		"title": "Tes dépenses, mois par mois.",
-		"text": "Tu vois ce que tu as dépensé sur six mois, la part de l’alimentaire et celle du reste, puis le détail par catégorie : viandes, fruits, boissons.",
+		"text": "Tu vois ce que tu as dépensé sur six mois, la part de l’alimentaire et celle du reste, puis le détail par catégorie : viandes, fruits, boissons.",
 		"products": "<strong>Chaque produit acheté</strong> a sa ligne, avec son dernier prix. Ouvre-la pour retrouver tes achats, ou trie par hausse pour voir ce qui a augmenté.",
 		"household": "<strong>L’historique est commun à <sharing>ton foyer</sharing>.</strong> La personne qui l’a créé peut couper le suivi des prix.",
-		"alt": "Dépenses de décembre sur téléphone : le total, les six derniers mois en barres et le détail par catégorie."
+		"alt": "Dépenses de décembre sur téléphone : le total, les six derniers mois en barres et le détail par catégorie."
 	},
 	"year": {
 		"title": "Ce que l’année t’a coûté, et pourquoi.",
 		"text": "Avec les tickets de deux années, tu compares la dernière à celle d’avant, jusqu’à la même date tant qu’elle n’est pas finie. L’application sépare ce qui vient des prix et ce qui vient de tes achats.",
 		"changes": "<strong>Les plus fortes hausses et baisses</strong> s’affichent avec le prix de l’année d’avant.",
 		"dearest": "<strong>Ce qui te coûte le plus</strong> sur l’année est classé par montant.",
-		"alt": "Dépenses de 2026 sur téléphone : le total comparé à 2025, les douze mois en barres, la part due aux prix et les plus fortes hausses."
+		"alt": "Dépenses de 2026 sur téléphone : le total comparé à 2025, les douze mois en barres, la part due aux prix et les plus fortes hausses."
 	},
 	"cost": {
 		"title": "Le coût d’une recette et de ta prochaine liste.",
 		"text": "À partir de tes derniers achats, l’application estime ce que coûte une portion de <recipes>tes recettes</recipes>, et ce que coûtera ta liste de courses.",
 		"list": "<strong>Avec plusieurs magasins</strong>, le total de <shopping>ta liste de courses</shopping> compte chaque article là où il est le moins cher.",
 		"unknown": "<strong>Un produit sans prix connu</strong> est indiqué à part, jamais deviné.",
-		"alt": "Coût d’un taboulé sur téléphone : le total, le prix par portion et celui de chaque ingrédient."
+		"alt": "Coût d’un taboulé sur téléphone : le total, le prix par portion et celui de chaque ingrédient."
 	},
 	"data": {
 		"title": "Ce que devient ton ticket.",
 		"text": "Le ticket est lu par Claude, le modèle d’Anthropic, aux États-Unis. L’application supprime le fichier dès sa lecture et ne garde que les lignes. Le détail est dans les <privacy>données personnelles</privacy>.",
-		"cashback": "<strong>Ce n’est pas une application de remboursement</strong> : tes achats ne sont ni vendus, ni utilisés pour de la publicité.",
+		"cashback": "<strong>Ce n’est pas une application de remboursement</strong> : tes achats ne sont ni vendus, ni utilisés pour de la publicité.",
 		"limit": "<strong>Tu peux scanner 60 tickets par mois</strong>, gratuitement.",
 		"assistant": "<strong>Ton <assistant>assistant IA</assistant></strong> peut aussi ajouter tes anciens tickets à l’historique."
 	},

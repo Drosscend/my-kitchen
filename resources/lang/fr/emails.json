@@ -1,15 +1,15 @@
 {
 	"tagline": "Mon Garde-Manger · inventaire, liste de courses, recettes et mode cuisine",
 	"security_footer": "Mail de sécurité, envoyé à chaque changement sensible sur ton compte.",
-	"link_fallback": "Le bouton ne s'ouvre pas ? Copie ce lien dans ton navigateur :",
-	"not_you": "Ce n'est pas toi ?",
-	"fact": "{label} : {value}",
-	"link": "{label} :",
+	"link_fallback": "Le bouton ne s'ouvre pas ? Copie ce lien dans ton navigateur :",
+	"not_you": "Ce n'est pas toi ?",
+	"fact": "{label} : {value}",
+	"link": "{label} :",
 	"date": "Le",
 	"account": "Compte",
 	"open_account": "Ouvrir ma page compte",
 	"connected_application": {
-		"subject": "Nouvelle application connectée : {client}",
+		"subject": "Nouvelle application connectée : {client}",
 		"preheader": "Elle peut lire et modifier ton garde-manger, ta liste de courses et tes recettes.",
 		"title": "{client} a accès à ton garde-manger",
 		"lead": "Tu viens d'autoriser une application à utiliser ton compte.",
@@ -32,7 +32,7 @@
 		"highlight": "nouvelle adresse",
 		"lead": "Tu as demandé à utiliser {newEmail} pour ton compte. Elle remplacera {currentEmail} dès que tu l'auras confirmée.",
 		"action": "Confirmer cette adresse",
-		"note": "Le lien est valable 24 heures. Si tu n'es pas à l'origine de cette demande, ignore ce message : ton adresse actuelle ne change pas."
+		"note": "Le lien est valable 24 heures. Si tu n'es pas à l'origine de cette demande, ignore ce message : ton adresse actuelle ne change pas."
 	},
 	"email_changed": {
 		"subject": "L'adresse de ton compte a changé",
@@ -49,7 +49,7 @@
 		"preheader": "Un clic et ton garde-manger est prêt.",
 		"title": "{highlight}, {name}",
 		"highlight": "Bienvenue",
-		"lead": "Il reste une étape avant de remplir ton garde-manger : confirmer que cette adresse est bien la tienne.",
+		"lead": "Il reste une étape avant de remplir ton garde-manger : confirmer que cette adresse est bien la tienne.",
 		"action": "Confirmer mon adresse",
 		"note": "Le lien est valable 24 heures. Si tu n'as pas créé de compte, ignore ce message.",
 		"signature": "À bientôt en cuisine"
@@ -77,17 +77,17 @@
 		"preheader": "Si ce n'est pas toi, réinitialise-le tout de suite.",
 		"title": "Ton {highlight} a été modifié",
 		"highlight": "mot de passe",
-		"advice": "Réinitialise ton mot de passe tout de suite : le lien arrive sur cette adresse.",
+		"advice": "Réinitialise ton mot de passe tout de suite : le lien arrive sur cette adresse.",
 		"action": "Réinitialiser mon mot de passe"
 	},
 	"password_reset": {
 		"subject": "Réinitialise ton mot de passe",
 		"preheader": "Le lien est valable 1 heure.",
-		"title": "Un {highlight} ?",
+		"title": "Un {highlight} ?",
 		"highlight": "nouveau mot de passe",
 		"lead": "Quelqu'un, sans doute toi, a demandé à réinitialiser le mot de passe de ton compte.",
 		"action": "Choisir un nouveau mot de passe",
-		"note": "Le lien est valable 1 heure et ne sert qu'une fois. Si tu n'es pas à l'origine de cette demande, ignore ce message : ton mot de passe actuel reste valable."
+		"note": "Le lien est valable 1 heure et ne sert qu'une fois. Si tu n'es pas à l'origine de cette demande, ignore ce message : ton mot de passe actuel reste valable."
 	},
 	"expiry_digest": {
 		"title": "Ce matin dans ton {highlight}",

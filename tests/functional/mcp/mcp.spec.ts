@@ -298,7 +298,10 @@ test.group('MCP', (group) => {
 			arguments: { expiringWithinDays: 3 },
 		});
 
-		assert.equal(errorText(undated), 'Un produit frais demande une date de péremption, ou « Sans date » (Lait)');
+		assert.equal(
+			errorText(undated),
+			'Un produit frais demande une date de péremption, ou «\u00A0Sans date\u00A0» (Lait)',
+		);
 		assert.containsSubset(structured(restocked), {
 			ingredient: {
 				quantity: 3000,
@@ -473,7 +476,7 @@ test.group('MCP', (group) => {
 			arguments: { id: 'nope', recipe: BREAD },
 		});
 
-		assert.equal(errorText(duplicate), 'Recette invalide : deux ingrédients ou deux étapes portent le même id');
+		assert.equal(errorText(duplicate), 'Recette invalide\u00A0: deux ingrédients ou deux étapes portent le même id');
 		assert.include(errorText(incomplete), 'recipe.ingredients: ');
 		assert.include(errorText(incomplete), 'recipe.steps.0.id: ');
 		assert.equal(errorText(unknown), 'Recette introuvable');

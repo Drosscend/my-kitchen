@@ -27,7 +27,7 @@
 		},
 		"email_changed": {
 			"title": "L'adresse de ton compte a changé",
-			"body": "Nouvelle adresse : {email}"
+			"body": "Nouvelle adresse : {email}"
 		},
 		"google_linked": {
 			"title": "Un compte Google est lié à ton compte",
@@ -38,7 +38,7 @@
 			"body": "Si ce n'est pas toi, change ton mot de passe tout de suite."
 		},
 		"application_connected": {
-			"title": "Nouvelle application connectée : {client}",
+			"title": "Nouvelle application connectée : {client}",
 			"body": "Si ce n'est pas toi, révoque-la depuis ton compte."
 		}
 	}

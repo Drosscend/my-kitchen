@@ -3,7 +3,7 @@
 	"lead": "Mon Garde-Manger se branche à Claude ou à ChatGPT comme un connecteur. L’assistant lit ton inventaire et tes recettes, et les met à jour quand tu le lui demandes. Leurs offres gratuites suffisent.",
 	"ask": {
 		"title": "Ce que tu peux lui demander.",
-		"groceries": "<strong>Au retour des courses</strong>, envoie-lui une photo de tes courses : il ajoute les produits à ton garde-manger.",
+		"groceries": "<strong>Au retour des courses</strong>, envoie-lui une photo de tes courses : il ajoute les produits à ton garde-manger.",
 		"dinner": "<strong>Pour le repas du soir</strong>, il propose une recette avec <expiry>ce qui arrive à péremption</expiry> et l’enregistre si elle te plaît.",
 		"after": "<strong>Après le repas</strong>, il retire du stock ce que le plat a utilisé.",
 		"before": "<strong>Avant de faire les courses</strong>, il remplit <shopping>ta liste de courses</shopping> à partir du stock bas et des recettes que tu veux faire.",
