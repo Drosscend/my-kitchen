@@ -103,11 +103,26 @@ export default boringnodePreset({
 								importNames: ['Form', 'Link'],
 								message: 'Import it from @adonisjs/inertia/react, whose routes are typed.',
 							},
+							{
+								name: '~/components/ui/dialog',
+								importNames: ['DialogContent'],
+								message: 'Use DialogSheetContent, docked to the bottom on phones.',
+							},
+							{
+								name: '~/components/ui/alert-dialog',
+								importNames: ['AlertDialogContent'],
+								message: 'Use AlertSheetContent, docked to the bottom on phones.',
+							},
 						],
 						patterns: [{ group: ['#*/**', '!#core/**'], message: 'Only #core/* crosses the server boundary.' }],
 					},
 				],
 			},
+		},
+		{
+			// AlertSheetContent itself.
+			files: ['inertia/components/alert_sheet.tsx'],
+			rules: { 'no-restricted-imports': 'off' },
 		},
 		{
 			// handle() and report() take the raw throw value, as declared by

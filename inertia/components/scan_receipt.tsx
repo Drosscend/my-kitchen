@@ -1,10 +1,12 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { CameraIcon, Trash2Icon } from 'lucide-react';
 import { type ComponentProps, useRef, useState } from 'react';
+import { AlertSheetContent } from '~/components/alert_sheet';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { ReceiptReading } from '~/components/receipt_reading';
+import { AlertDialog, AlertDialogHeader, AlertDialogTitle } from '~/components/ui/alert-dialog';
 import { Button } from '~/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { toast } from '~/components/ui/toast';
 import { receiptPictures } from '~/lib/receipt_photo';
 import { useTranslate } from '~/lib/translate';
@@ -182,19 +184,19 @@ export function ScanReceipt(props: ScanReceiptProps) {
 					</div>
 				</DialogSheetContent>
 			</DialogSheet>
-			<Dialog open={progress !== null}>
-				<DialogContent showCloseButton={false}>
-					<DialogHeader>
-						<DialogTitle className="text-xl font-extrabold">{t('receipts.reading')}</DialogTitle>
-					</DialogHeader>
+			<AlertDialog open={progress !== null}>
+				<AlertSheetContent>
+					<AlertDialogHeader>
+						<AlertDialogTitle className="text-xl font-extrabold">{t('receipts.reading')}</AlertDialogTitle>
+					</AlertDialogHeader>
 					<output className="flex flex-col items-center gap-4 text-base text-muted-foreground">
 						<ReceiptReading />
 						{progress && progress.total > 1
 							? t('receipts.progress', { current: progress.current, total: progress.total })
 							: t('receipts.wait')}
 					</output>
-				</DialogContent>
-			</Dialog>
+				</AlertSheetContent>
+			</AlertDialog>
 		</>
 	);
 }
