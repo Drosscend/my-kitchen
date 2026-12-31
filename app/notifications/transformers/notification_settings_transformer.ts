@@ -11,6 +11,7 @@ export default class NotificationSettingsTransformer extends BaseTransformer<Not
 			'householdCookingPush',
 			'invitationPush',
 			'householdPush',
+			'announcementPush',
 		]);
 	}
 }

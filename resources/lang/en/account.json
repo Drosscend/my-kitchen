@@ -64,7 +64,8 @@
 		"this_device_added": "This device, added on {day}",
 		"device_added": "Added on {day}",
 		"invitations": "Invitations",
-		"household": "Household members"
+		"household": "Household members",
+		"announcements": "News and maintenance"
 	},
 	"delete": {
 		"consequence": "Your account is erased straight away. The households you share stay with their other members.",

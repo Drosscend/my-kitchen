@@ -64,7 +64,8 @@
 		"this_device_added": "Dit apparaat, toegevoegd op {day}",
 		"device_added": "Toegevoegd op {day}",
 		"invitations": "Uitnodigingen",
-		"household": "Leden van het huishouden"
+		"household": "Leden van het huishouden",
+		"announcements": "Nieuws en onderhoud"
 	},
 	"delete": {
 		"consequence": "Je account wordt meteen gewist. Huishoudens die je deelt, blijven bestaan voor de andere leden.",

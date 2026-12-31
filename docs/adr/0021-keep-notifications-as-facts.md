@@ -11,3 +11,5 @@ One date per user says until when they have read, instead of a mark on each row.
 The list goes with every page of the kitchen, at most fifty rows, which keeps the bell instant and its count right after any navigation, without polling.
 
 An invitation is not a notification: the bell reads it from `household_invitations`, so it is there until it is answered, cancelled or expired, and is never stale. Its push is sent without waiting, because the time of the answer would tell the creator whether an address has an account.
+
+An announcement is one row for everyone, joined to the list when it is read, instead of a copy per account. It is inserted by hand in the database, so there is neither a page nor a role to protect, and check constraints stand for its validation. A job looks every minute for one to push and claims it first: a crash in the middle leaves some devices without the push, never with two.

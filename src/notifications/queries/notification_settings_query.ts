@@ -19,6 +19,7 @@ export class NotificationSettingsQuery {
 				'household_cooking_push as householdCookingPush',
 				'invitation_push as invitationPush',
 				'household_push as householdPush',
+				'announcement_push as announcementPush',
 			])
 			.where('user_id', '=', actor.id)
 			.executeTakeFirst();

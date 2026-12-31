@@ -9,6 +9,7 @@ export const DEFAULT_NOTIFICATION_SETTINGS = {
 	householdCookingPush: false,
 	invitationPush: true,
 	householdPush: true,
+	announcementPush: true,
 };
 
 export type NotificationSettings = typeof DEFAULT_NOTIFICATION_SETTINGS;

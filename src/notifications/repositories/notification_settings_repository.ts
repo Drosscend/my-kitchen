@@ -12,6 +12,7 @@ function columnsOf(settings: Partial<NotificationSettings>) {
 		household_cooking_push: settings.householdCookingPush,
 		invitation_push: settings.invitationPush,
 		household_push: settings.householdPush,
+		announcement_push: settings.announcementPush,
 	};
 }
 

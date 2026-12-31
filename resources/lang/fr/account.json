@@ -64,7 +64,8 @@
 		"this_device_added": "Cet appareil, ajouté le {day}",
 		"device_added": "Ajouté le {day}",
 		"invitations": "Invitations",
-		"household": "Vie du foyer"
+		"household": "Vie du foyer",
+		"announcements": "Nouveautés et maintenance"
 	},
 	"delete": {
 		"consequence": "Ton compte est effacé tout de suite. Les foyers que tu partages restent à leurs autres membres.",

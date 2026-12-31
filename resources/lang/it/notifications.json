@@ -13,5 +13,10 @@
 		"until": "Scade: {day}",
 		"decline": "Rifiuta",
 		"join": "Entra"
+	},
+	"all": "Tutte le notifiche",
+	"published": {
+		"news": "Novità, {day}",
+		"information": "Informazione, {day}"
 	}
 }

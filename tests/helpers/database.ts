@@ -16,6 +16,7 @@ export async function resetDatabase() {
 	await db.deleteFrom('queue_jobs').execute();
 	await db.deleteFrom('oauth_models').execute();
 	await db.deleteFrom('cooking_sessions').execute();
+	await db.deleteFrom('announcements').execute();
 	await db.deleteFrom('users').execute();
 	await db.deleteFrom('households').execute();
 }

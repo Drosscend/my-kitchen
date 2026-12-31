@@ -64,7 +64,8 @@
 		"this_device_added": "Dieses Gerät, hinzugefügt am {day}",
 		"device_added": "Hinzugefügt am {day}",
 		"invitations": "Einladungen",
-		"household": "Haushaltsmitglieder"
+		"household": "Haushaltsmitglieder",
+		"announcements": "Neuigkeiten und Wartung"
 	},
 	"delete": {
 		"consequence": "Dein Konto wird sofort gelöscht. Haushalte, die du teilst, bleiben den anderen Mitgliedern erhalten.",

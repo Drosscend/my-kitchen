@@ -64,7 +64,8 @@
 		"this_device_added": "Questo dispositivo, aggiunto in data {day}",
 		"device_added": "Aggiunto in data {day}",
 		"invitations": "Inviti",
-		"household": "Membri della casa"
+		"household": "Membri della casa",
+		"announcements": "Novità e manutenzione"
 	},
 	"delete": {
 		"consequence": "Il tuo account viene cancellato subito. Le case che condividi restano agli altri membri.",

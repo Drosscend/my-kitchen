@@ -13,5 +13,10 @@
 		"until": "Bis {day}",
 		"decline": "Ablehnen",
 		"join": "Beitreten"
+	},
+	"all": "Alle Benachrichtigungen",
+	"published": {
+		"news": "Neuigkeit, {day}",
+		"information": "Information, {day}"
 	}
 }

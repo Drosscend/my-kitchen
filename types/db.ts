@@ -25,6 +25,16 @@ export type JsonValue = JsonArray | JsonObject | JsonPrimitive;
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
+export interface Announcements {
+  id: string;
+  is_pushed: Generated<boolean>;
+  kind: string;
+  path: string | null;
+  published_at: Generated<Timestamp>;
+  pushed_at: Timestamp | null;
+  texts: Json;
+}
+
 export interface CookingSessions {
   code: string;
   expires_at: Timestamp;
@@ -138,6 +148,7 @@ export interface Notifications {
 }
 
 export interface NotificationSettings {
+  announcement_push: Generated<boolean>;
   cooking_push: Generated<boolean>;
   expiry_mail: Generated<boolean>;
   expiry_push: Generated<boolean>;
@@ -329,6 +340,7 @@ export interface Users {
 }
 
 export interface DB {
+  announcements: Announcements;
   cooking_sessions: CookingSessions;
   email_verification_tokens: EmailVerificationTokens;
   expiry_notices: ExpiryNotices;

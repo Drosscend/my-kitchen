@@ -3,6 +3,16 @@ import type { NotificationView } from '#notifications/queries/notifications_quer
 
 export default class NotificationTransformer extends BaseTransformer<NotificationView> {
 	toObject() {
-		return this.pick(this.resource, ['id', 'type', 'title', 'body', 'url', 'stamps', 'createdAt', 'isUnread']);
+		return this.pick(this.resource, [
+			'id',
+			'type',
+			'title',
+			'body',
+			'url',
+			'stamps',
+			'announcement',
+			'createdAt',
+			'isUnread',
+		]);
 	}
 }

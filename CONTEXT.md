@@ -158,4 +158,6 @@ Part of the inventory capability.
 
 **Household news** ("Vie du foyer"): what tells the members of a household that somebody joined it, left it or was removed from it, all but whoever did it. The one removed is told too, even without following the household. Nobody is told of a member who deleted their account.
 
+**Announcement**: news of the application or an information, such as a maintenance, told to every account that existed when it was published, in its language. It stays thirty days under the bell, where it opens in full, and is pushed once unless it says otherwise. It is written in the database, never in the application.
+
 **Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system. Signing out of it removes it.

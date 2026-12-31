@@ -13,5 +13,10 @@
 		"until": "Until {day}",
 		"decline": "Decline",
 		"join": "Join"
+	},
+	"all": "All notifications",
+	"published": {
+		"news": "What’s new, {day}",
+		"information": "Information, {day}"
 	}
 }

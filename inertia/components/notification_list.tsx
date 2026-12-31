@@ -4,9 +4,11 @@ import {
 	CalendarClockIcon,
 	ChefHatIcon,
 	type LucideIcon,
+	MegaphoneIcon,
 	ShieldCheckIcon,
 	UserRoundMinusIcon,
 	UserRoundPlusIcon,
+	WrenchIcon,
 } from 'lucide-react';
 import { type Data } from '@generated/data';
 import { Stamp } from '~/components/stamp';
@@ -25,6 +27,8 @@ const MARKS: Record<Notification['type'], { icon: LucideIcon; swatch: Swatch }> 
 	member_joined: { icon: UserRoundPlusIcon, swatch: 'sage' },
 	member_left: { icon: UserRoundMinusIcon, swatch: 'sage' },
 	membership_ended: { icon: UserRoundMinusIcon, swatch: 'sage' },
+	news: { icon: MegaphoneIcon, swatch: 'cornflower' },
+	information: { icon: WrenchIcon, swatch: 'neutral' },
 	password_changed: SECURITY_MARK,
 	email_changed: SECURITY_MARK,
 	google_linked: SECURITY_MARK,
@@ -32,7 +36,17 @@ const MARKS: Record<Notification['type'], { icon: LucideIcon; swatch: Swatch }> 
 	application_connected: SECURITY_MARK,
 };
 
-function NotificationLine({ notification, onFollow }: { notification: Notification; onFollow: () => void }) {
+interface NotificationListProps {
+	notifications: Notification[];
+	onFollow: () => void;
+	onRead: (id: string) => void;
+}
+
+function NotificationLine({
+	notification,
+	onFollow,
+	onRead,
+}: Omit<NotificationListProps, 'notifications'> & { notification: Notification }) {
 	const t = useTranslate();
 	const date = useDateFormat();
 	const { today } = usePage().props;
@@ -43,7 +57,14 @@ function NotificationLine({ notification, onFollow }: { notification: Notificati
 		<li className="border-t border-dashed first:border-t-0">
 			<Link
 				href={notification.url}
-				onClick={onFollow}
+				onClick={(event) => {
+					if (notification.announcement) {
+						event.preventDefault();
+						onRead(notification.id);
+					} else {
+						onFollow();
+					}
+				}}
 				data-unread={notification.isUnread ? '' : undefined}
 				className="flex gap-3 px-4 py-3.5 outline-none hover:bg-muted focus-visible:bg-muted data-unread:bg-note-low/60 data-unread:hover:bg-note-low"
 			>
@@ -89,7 +110,7 @@ function NotificationLine({ notification, onFollow }: { notification: Notificati
 	);
 }
 
-export function NotificationList({ notifications, onFollow }: { notifications: Notification[]; onFollow: () => void }) {
+export function NotificationList({ notifications, onFollow, onRead }: NotificationListProps) {
 	const t = useTranslate();
 	const { today } = usePage().props;
 
@@ -109,7 +130,7 @@ export function NotificationList({ notifications, onFollow }: { notifications: N
 			</h3>
 			<ul>
 				{group.map((notification) => (
-					<NotificationLine key={notification.id} notification={notification} onFollow={onFollow} />
+					<NotificationLine key={notification.id} notification={notification} onFollow={onFollow} onRead={onRead} />
 				))}
 			</ul>
 		</section>

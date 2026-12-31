@@ -13,5 +13,10 @@
 		"until": "Tot {day}",
 		"decline": "Afwijzen",
 		"join": "Meedoen"
+	},
+	"all": "Alle meldingen",
+	"published": {
+		"news": "Nieuw, {day}",
+		"information": "Informatie, {day}"
 	}
 }

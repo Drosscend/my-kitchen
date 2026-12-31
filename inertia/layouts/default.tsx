@@ -247,7 +247,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 							</Button>
 						</div>
 					)}
-					<NotificationBell />
+					{props.receivedNotifications && <NotificationBell notifications={props.receivedNotifications} />}
 				</div>
 			</header>
 

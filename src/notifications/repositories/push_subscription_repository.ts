@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
+import { UserIdentifier } from '#identity/domain/user_identifier';
 import { PushSubscriptionIdentifier } from '#notifications/domain/push_subscription_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { UserIdentifier } from '#identity/domain/user_identifier';
 
 interface SavedSubscription {
 	userId: UserIdentifier;
@@ -52,6 +52,17 @@ export class PushSubscriptionRepository {
 			.select(['id', 'endpoint', 'p256dh', 'auth'])
 			.where('user_id', '=', userId.toString())
 			.execute();
+	}
+
+	async findUserIds() {
+		const records = await this.transactions
+			.currentDatabase()
+			.selectFrom('push_subscriptions')
+			.select('user_id')
+			.distinct()
+			.execute();
+
+		return records.map(({ user_id: userId }) => UserIdentifier.fromString(userId));
 	}
 
 	findOne(userId: UserIdentifier, id: string) {

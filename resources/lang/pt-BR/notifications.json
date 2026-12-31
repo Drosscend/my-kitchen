@@ -13,5 +13,10 @@
 		"until": "Até {day}",
 		"decline": "Recusar",
 		"join": "Aceitar"
+	},
+	"all": "Todas as notificações",
+	"published": {
+		"news": "Novidade, {day}",
+		"information": "Informação, {day}"
 	}
 }

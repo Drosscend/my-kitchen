@@ -14,6 +14,7 @@ export class UpdateNotificationSettings {
 		householdCookingPush: vine.boolean().optional(),
 		invitationPush: vine.boolean().optional(),
 		householdPush: vine.boolean().optional(),
+		announcementPush: vine.boolean().optional(),
 	});
 
 	constructor(private readonly settings: NotificationSettingsRepository) {}

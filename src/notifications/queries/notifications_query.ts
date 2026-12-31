@@ -2,7 +2,9 @@ import { inject } from '@adonisjs/core';
 import i18nManager from '@adonisjs/i18n/services/main';
 import { DateTime } from 'luxon';
 import { OpenCookingSessionsQuery } from '#cooking/queries/open_cooking_sessions_query';
+import { announcementPath, type AnnouncementKind } from '#notifications/domain/announcement';
 import { NOTIFICATION_RETENTION_DAYS, type NotificationContent } from '#notifications/domain/notification';
+import { AnnouncementsQuery } from '#notifications/queries/announcements_query';
 import { notificationMessage } from '#notifications/services/notification_message';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
@@ -11,11 +13,15 @@ import type { I18n } from '@adonisjs/i18n';
 
 export interface NotificationView {
 	id: string;
-	type: NotificationContent['type'];
+	type: NotificationContent['type'] | AnnouncementKind;
 	title: string;
 	body: string;
 	url: string;
 	stamps: { tone: ExpiryAlertStatus; text: string }[];
+	/**
+	 * What is left to read of an announcement, null for the others.
+	 */
+	announcement: { message: string; action: { label: string; url: string } | null } | null;
 	createdAt: Date;
 	isUnread: boolean;
 }
@@ -44,17 +50,19 @@ export class NotificationsQuery {
 	constructor(
 		private readonly transactions: TransactionManager,
 		private readonly openSessions: OpenCookingSessionsQuery,
+		private readonly announcements: AnnouncementsQuery,
 	) {}
 
 	async execute(actor: User): Promise<NotificationView[]> {
 		const database = this.transactions.currentDatabase();
+		const since = DateTime.now().minus({ days: NOTIFICATION_RETENTION_DAYS }).toJSDate();
 
-		const [records, read] = await Promise.all([
+		const [records, read, announcements] = await Promise.all([
 			database
 				.selectFrom('notifications')
 				.select(['id', 'type', 'data', 'household_id as householdId', 'created_at as createdAt'])
 				.where('user_id', '=', actor.id)
-				.where('created_at', '>', DateTime.now().minus({ days: NOTIFICATION_RETENTION_DAYS }).toJSDate())
+				.where('created_at', '>', since)
 				.orderBy('created_at', 'desc')
 				.limit(SHOWN_NOTIFICATIONS)
 				.execute(),
@@ -63,6 +71,7 @@ export class NotificationsQuery {
 				.select('read_until as until')
 				.where('user_id', '=', actor.id)
 				.executeTakeFirst(),
+			this.announcements.execute(actor, since),
 		]);
 
 		const notifications = records.map(({ id, type, data, householdId, createdAt }) => ({
@@ -79,7 +88,7 @@ export class NotificationsQuery {
 
 		const i18n = i18nManager.locale(actor.locale);
 
-		return notifications
+		const told = notifications
 			.filter(
 				({ content, householdId }) =>
 					content.type !== 'household_cooking' || openSessions.get(content.code) === householdId,
@@ -88,8 +97,23 @@ export class NotificationsQuery {
 				id,
 				type: content.type,
 				...wordsOf(i18n, content),
+				announcement: null,
 				createdAt,
-				isUnread: !read || createdAt > read.until,
 			}));
+
+		const announced = announcements.map(({ id, kind, title, summary, message, action, path, publishedAt }) => ({
+			id,
+			type: kind,
+			title,
+			body: summary,
+			url: announcementPath(id),
+			stamps: [],
+			announcement: { message, action: path && action ? { label: action, url: path } : null },
+			createdAt: publishedAt,
+		}));
+
+		return [...told, ...announced]
+			.toSorted((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+			.map((notification) => ({ ...notification, isUnread: !read || notification.createdAt > read.until }));
 	}
 }

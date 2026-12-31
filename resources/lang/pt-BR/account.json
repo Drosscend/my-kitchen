@@ -64,7 +64,8 @@
 		"this_device_added": "Este aparelho, adicionado em {day}",
 		"device_added": "Adicionado em {day}",
 		"invitations": "Convites",
-		"household": "Membros da casa"
+		"household": "Membros da casa",
+		"announcements": "Novidades e manutenção"
 	},
 	"delete": {
 		"consequence": "Sua conta é apagada na hora. As casas que você compartilha ficam com os outros membros.",

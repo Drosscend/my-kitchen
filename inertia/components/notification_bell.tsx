@@ -2,23 +2,40 @@ import { Link, useHttp } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@ui-sdk/react/popover';
 import { BellIcon, SettingsIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { type Data } from '@generated/data';
 import { client } from '~/client';
+import { AnnouncementDetail } from '~/components/announcement_detail';
 import { NotificationList } from '~/components/notification_list';
 import { ReceivedInvitations } from '~/components/received_invitations';
 import { Button } from '~/components/ui/button';
 import { useTranslate } from '~/lib/translate';
 
-export function NotificationBell() {
-	const t = useTranslate();
-	const { receivedNotifications: notifications, invitations = [] } = usePage().props;
-	const [isOpen, setIsOpen] = useState(false);
-	const [readUntil, setReadUntil] = useState('');
-	const reading = useHttp({ route: 'account.notifications.read' });
+/**
+ * The address a pushed announcement opens. A push always loads its page anew.
+ */
+function announcementInAddress() {
+	return /^#announcement-(\w+)$/.exec(window.location.hash)?.[1] ?? null;
+}
 
-	if (!notifications) {
-		return null;
+/**
+ * Or reloading the page would open the announcement again.
+ */
+function forgetAnnouncementInAddress() {
+	if (announcementInAddress()) {
+		const { pathname, search } = window.location;
+		window.history.replaceState(window.history.state, '', `${pathname}${search}`);
 	}
+}
+
+export function NotificationBell({ notifications }: { notifications: Data.Notifications.Notification[] }) {
+	const t = useTranslate();
+	const { invitations = [] } = usePage().props;
+	const [announcementId, setAnnouncementId] = useState(announcementInAddress);
+	const [isOpen, setIsOpen] = useState(announcementId !== null);
+	const [readUntil, setReadUntil] = useState('');
+	const panel = useRef<HTMLDivElement>(null);
+	const reading = useHttp({ route: 'account.notifications.read' });
 
 	const unreadCount = notifications.filter(({ isUnread, createdAt }) => isUnread && createdAt > readUntil).length;
 
@@ -26,14 +43,25 @@ export function NotificationBell() {
 
 	function handleOpenChange(willBeOpen: boolean) {
 		setIsOpen(willBeOpen);
+		setAnnouncementId(null);
+		forgetAnnouncementInAddress();
 
-		if (willBeOpen && notifications && unreadCount > 0) {
+		if (unreadCount > 0) {
 			const until = notifications[0].createdAt;
 			setReadUntil(until);
 			reading.transform(() => ({ until }));
-			void reading.submit();
+			// Without an answer, they stay unread until the next opening.
+			void reading.submit().catch(() => undefined);
 		}
 	}
+
+	function showList() {
+		setAnnouncementId(null);
+		// The button that had the focus is about to go.
+		panel.current?.focus();
+	}
+
+	const announcement = notifications.find(({ id }) => id === announcementId);
 
 	return (
 		<Popover presentation="auto" open={isOpen} onOpenChange={handleOpenChange}>
@@ -58,6 +86,7 @@ export function NotificationBell() {
 				)}
 			</PopoverTrigger>
 			<PopoverContent
+				ref={panel}
 				align="end"
 				sideOffset={6}
 				className="group/bell flex flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground ring-1 ring-foreground/10 outline-none data-[presentation=popover]:max-h-[min(40rem,var(--available-height))] data-[presentation=popover]:w-100 data-[presentation=popover]:max-w-[calc(100vw-2rem)] data-[presentation=popover]:shadow-xl data-[presentation=sheet]:max-h-[min(90dvh,var(--available-height))] data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)]"
@@ -75,15 +104,33 @@ export function NotificationBell() {
 						size="icon"
 						aria-label={t('notifications.settings')}
 						className="text-muted-foreground"
-						render={<Link href={`${client.urlFor('account.show')}#notifications`} onClick={() => setIsOpen(false)} />}
+						render={
+							<Link href={`${client.urlFor('account.show')}#notifications`} onClick={() => handleOpenChange(false)} />
+						}
 					>
 						<SettingsIcon />
 					</Button>
 				</div>
 				<div className="min-h-0 overflow-y-auto overscroll-contain">
-					{invitations.length > 0 && <ReceivedInvitations invitations={invitations} onJoin={() => setIsOpen(false)} />}
-					{(notifications.length > 0 || invitations.length === 0) && (
-						<NotificationList notifications={notifications} onFollow={() => setIsOpen(false)} />
+					{announcement ? (
+						<AnnouncementDetail
+							announcement={announcement}
+							onBack={showList}
+							onFollow={() => handleOpenChange(false)}
+						/>
+					) : (
+						<>
+							{invitations.length > 0 && (
+								<ReceivedInvitations invitations={invitations} onJoin={() => handleOpenChange(false)} />
+							)}
+							{(notifications.length > 0 || invitations.length === 0) && (
+								<NotificationList
+									notifications={notifications}
+									onFollow={() => handleOpenChange(false)}
+									onRead={setAnnouncementId}
+								/>
+							)}
+						</>
 					)}
 				</div>
 			</PopoverContent>

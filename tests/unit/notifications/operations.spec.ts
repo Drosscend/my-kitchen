@@ -126,6 +126,7 @@ test.group('Notification operations', (group) => {
 			householdCookingPush: true,
 			invitationPush: true,
 			householdPush: true,
+			announcementPush: true,
 		});
 	});
 });

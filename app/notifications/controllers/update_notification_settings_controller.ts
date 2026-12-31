@@ -19,6 +19,7 @@ export default class UpdateNotificationSettingsController {
 				'householdCookingPush',
 				'invitationPush',
 				'householdPush',
+				'announcementPush',
 			]),
 		);
 

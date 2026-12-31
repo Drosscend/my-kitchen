@@ -222,6 +222,13 @@ export function AccountNotifications({
 								/>
 							)}
 							<AccountNotificationsSwitch
+								label={t('account.notifications.announcements')}
+								channel={t('account.notifications.channel_devices')}
+								checked={hasDevice && notifications.announcementPush}
+								disabled={!hasDevice}
+								onCheckedChange={(announcementPush) => update({ announcementPush })}
+							/>
+							<AccountNotificationsSwitch
 								label={t('account.notifications.security')}
 								channel={t('account.notifications.channel_devices')}
 								checked={hasDevice && notifications.securityPush}

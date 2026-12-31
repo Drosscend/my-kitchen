@@ -64,7 +64,8 @@
 		"this_device_added": "To urządzenie, dodano {day}",
 		"device_added": "Dodano {day}",
 		"invitations": "Zaproszenia",
-		"household": "Domownicy"
+		"household": "Domownicy",
+		"announcements": "Nowości i konserwacja"
 	},
 	"delete": {
 		"consequence": "Konto znika od razu. Domy, które dzielisz z innymi, zostają u pozostałych domowników.",

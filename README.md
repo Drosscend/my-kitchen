@@ -9,7 +9,7 @@ Kitchen inventory, shopping list, recipe library, shared cooking mode and an MCP
 - Recipe library written in the app or by assistants through MCP, with ingredient mentions in the steps, timers and a unit converter.
 - Cooking mode step by step with synced timers, shared with any phone through a QR code or a six digit code.
 - Households: a pantry, a shopping list and recipes shared by several people, invited by mail or by link.
-- Notifications under the bell of the header and pushed to devices: what expires each morning, also by mail, invitations, who joins or leaves a household, a recipe somebody starts, changes to the account.
+- Notifications under the bell of the header and pushed to devices: what expires each morning, also by mail, invitations, who joins or leaves a household, what is new in the application, a recipe somebody starts, changes to the account.
 - Accounts with confirmed e-mail addresses and password reset by mail, or sign-in with Google.
 - MCP endpoint at `/mcp` exposing the pantry, the shopping list and the recipes as tools, authorized through the embedded OAuth server.
 
@@ -63,6 +63,19 @@ Then replace its pantry, shopping list, shopping trips and recipes with about a 
 ```bash
 npm run db:seed -- --email=ada@example.com
 ```
+
+## Announcements
+
+An announcement is a row of `announcements`, inserted by hand: `kind` is `news` or `information`, `texts` holds the `title`, `summary` and `message` of each of the eight languages, and `action`, the text of its button, when `path` gives a page to open. The bell shows it at once, or from `published_at` when it is later, and the devices receive it within a minute, unless `is_pushed` is false.
+
+```sql
+insert into announcements (id, kind, path, texts) values (
+  '<a cuid2>', 'news', '/shopping',
+  '{"fr": {"title": "…", "summary": "…", "message": "…", "action": "…"}, "en": {}, "de": {}, "es": {}, "it": {}, "nl": {}, "pl": {}, "pt-BR": {}}'
+);
+```
+
+The table refuses a missing language or text. A pushed announcement cannot be called back: read the texts again first.
 
 ## Google sign-in
 
