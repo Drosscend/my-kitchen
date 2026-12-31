@@ -7,7 +7,7 @@
 		"text": "Una parte de la lista sale de tu stock y de tus recetas. La completas escribiendo unas letras: la sección de un producto habitual ya viene puesta.",
 		"ran_out_alt": "Inventario en el móvil: el arroz basmati está a cero y un mensaje anuncia que se ha añadido a la compra, con un botón «Deshacer».",
 		"ran_out_title": "Lo que acabas de terminar",
-		"ran_out": "El arroz llega a cero en el inventario: se añade a la lista. Si no piensas comprar más, lo cancelas.",
+		"ran_out": "El arroz llega a cero en el inventario: se añade a la lista. Si no piensas comprar más, lo quitas de la lista.",
 		"threshold": "Para lo que nunca debe faltar, fija un umbral de stock bajo. El producto se añade en cuanto bajas de ahí.",
 		"recipe_alt": "Ingredientes de un tabulé: hay que comprar el cuscús, los tomates y el pepino, los demás están en stock.",
 		"recipe_title": "Lo que te hace falta para una receta",

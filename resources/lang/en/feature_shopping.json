@@ -7,7 +7,7 @@
 		"text": "Part of the list comes from your stock and your recipes. You complete it by typing a few letters: the aisle of an everyday product is already filled in.",
 		"ran_out_alt": "Inventory on a phone: the basmati rice is at zero and a message says it has been added to the shopping list, with a “Undo” button.",
 		"ran_out_title": "What you have just finished",
-		"ran_out": "The rice drops to zero in the inventory: it joins the list. If you do not plan to buy more, you cancel.",
+		"ran_out": "The rice drops to zero in the inventory: it joins the list. If you do not plan to buy more, you take it off the list.",
 		"threshold": "For what must never run out, set a low stock threshold. The product is added as soon as you fall below it.",
 		"recipe_alt": "Ingredients of a tabbouleh: the couscous, tomatoes and cucumber are to buy, the others are in stock.",
 		"recipe_title": "What a recipe needs",

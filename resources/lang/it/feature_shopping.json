@@ -7,7 +7,7 @@
 		"text": "Una parte della lista viene dalle tue scorte e dalle tue ricette. Il resto lo aggiungi scrivendo qualche lettera: il reparto dei prodotti comuni è già compilato.",
 		"ran_out_alt": "Inventario sul telefono: il riso basmati è a zero e un messaggio dice che è stato aggiunto alla spesa, con un pulsante “Annulla”.",
 		"ran_out_title": "Quello che hai appena finito",
-		"ran_out": "Il riso arriva a zero nell’inventario: si aggiunge alla lista. Se non vuoi ricomprarlo, annulli.",
+		"ran_out": "Il riso arriva a zero nell’inventario: si aggiunge alla lista. Se non vuoi ricomprarlo, lo togli dalla lista.",
 		"threshold": "Per quello che non deve mai mancare, imposta una soglia di scorte basse. Il prodotto si aggiunge appena scendi sotto.",
 		"recipe_alt": "Ingredienti di un tabulè: couscous, pomodori e cetriolo sono da comprare, gli altri sono in dispensa.",
 		"recipe_title": "Quello che serve per una ricetta",

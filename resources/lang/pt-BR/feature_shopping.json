@@ -7,7 +7,7 @@
 		"text": "Uma parte da lista vem do seu estoque e das suas receitas. Você completa digitando algumas letras: a seção de um produto comum já vem preenchida.",
 		"ran_out_alt": "Estoque no celular: o arroz basmati está zerado e uma mensagem avisa que ele foi adicionado às compras, com um botão “Desfazer”.",
 		"ran_out_title": "O que você acabou de terminar",
-		"ran_out": "O arroz chega a zero no estoque: ele entra na lista. Se você não pretende comprar de novo, é só cancelar.",
+		"ran_out": "O arroz chega a zero no estoque: ele entra na lista. Se você não pretende comprar de novo, é só tirar da lista.",
 		"threshold": "Para o que nunca pode faltar, defina um limite de estoque baixo. O produto entra na lista assim que você fica abaixo dele.",
 		"recipe_alt": "Ingredientes de um tabule: o trigo para quibe, os tomates e o pepino estão para comprar, os outros estão em estoque.",
 		"recipe_title": "O que falta para uma receita",

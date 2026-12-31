@@ -7,7 +7,7 @@
 		"text": "Une partie de la liste vient de ton stock et de tes recettes. Tu complètes en tapant quelques lettres : le rayon d’un produit courant est déjà rempli.",
 		"ran_out_alt": "Garde-manger sur téléphone : le riz basmati est à zéro et un message annonce qu’il est ajouté aux courses, avec un bouton « Annuler ».",
 		"ran_out_title": "Ce que tu viens de terminer",
-		"ran_out": "Le riz tombe à zéro dans le garde-manger : il s’ajoute à la liste. Si tu ne comptes pas en racheter, tu annules.",
+		"ran_out": "Le riz tombe à zéro dans le garde-manger : il s’ajoute à la liste. Si tu ne comptes pas en racheter, tu le retires de la liste.",
 		"threshold": "Pour ce qui ne doit jamais manquer, fixe un seuil de stock bas. Le produit s’ajoute dès que tu passes en dessous.",
 		"recipe_alt": "Ingrédients d’un taboulé : la semoule, les tomates et le concombre sont à acheter, les autres sont en stock.",
 		"recipe_title": "Ce qu’il te faut pour une recette",

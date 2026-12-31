@@ -7,7 +7,7 @@
 		"text": "Ein Teil der Liste kommt aus deinem Vorrat und deinen Rezepten. Den Rest ergänzt du mit ein paar Buchstaben: Bei gängigen Produkten ist die Abteilung schon ausgefüllt.",
 		"ran_out_alt": "Vorrat auf dem Handy: Der Basmatireis steht auf null, und eine Meldung sagt, dass er auf die Einkaufsliste gesetzt wurde, mit einem Button „Rückgängig“.",
 		"ran_out_title": "Was gerade alle ist",
-		"ran_out": "Der Reis fällt im Vorrat auf null: Er landet auf der Liste. Willst du keinen neuen kaufen, brichst du ab.",
+		"ran_out": "Der Reis fällt im Vorrat auf null: Er landet auf der Liste. Willst du keinen neuen kaufen, nimmst du ihn von der Liste.",
 		"threshold": "Für alles, was nie fehlen darf, legst du einen Mindestbestand fest. Sobald du darunter liegst, kommt das Produkt auf die Liste.",
 		"recipe_alt": "Zutaten für ein Taboulé: Couscous, Tomaten und Gurke sind zu kaufen, der Rest ist vorrätig.",
 		"recipe_title": "Was du für ein Rezept brauchst",
