@@ -1269,6 +1269,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/save_trip_payment_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'purchases.items.store': {
+    methods: ["POST"]
+    pattern: '/households/:household/shopping/purchases/:id/items/:itemId'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/inventory/controllers/store_trip_item_controller').default)['validator']>>
+      paramsTuple: [ParamValue, ParamValue, ParamValue]
+      params: { household: ParamValue; id: ParamValue; itemId: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#app/inventory/controllers/store_trip_item_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/store_trip_item_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/store_trip_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/store_trip_item_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'purchases.destroy': {
     methods: ["DELETE"]
     pattern: '/households/:household/shopping/purchases/:id'

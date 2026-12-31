@@ -1,9 +1,9 @@
 import { inject } from '@adonisjs/core';
 import { normalizeText } from '#core/text';
+import { parseCategory, type IngredientCategory } from '#inventory/domain/catalog';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { Amount } from '#inventory/domain/amount';
-import type { IngredientCategory } from '#inventory/domain/catalog';
 import type { Shop } from '#inventory/domain/shop';
 import type { ShoppingTripIdentifier } from '#inventory/domain/shopping_trip_identifier';
 
@@ -106,6 +106,34 @@ export class ShoppingTripRepository {
 			.executeTakeFirst();
 
 		return result.numUpdatedRows > 0n;
+	}
+
+	/**
+	 * What is no food and never reached the pantry: null for anything else.
+	 */
+	async findLeftOut(householdId: HouseholdIdentifier, { tripId, itemId }: { tripId: string; itemId: string }) {
+		const item = await this.transactions
+			.currentDatabase()
+			.selectFrom('shopping_trip_items')
+			.innerJoin('shopping_trips', 'shopping_trips.id', 'shopping_trip_items.trip_id')
+			.select('shopping_trip_items.category')
+			.where('shopping_trips.household_id', '=', householdId.toString())
+			.where('shopping_trips.id', '=', tripId)
+			.where('shopping_trip_items.id', '=', itemId)
+			.where('shopping_trip_items.is_food', '=', false)
+			.where('shopping_trip_items.ingredient_id', 'is', null)
+			.executeTakeFirst();
+
+		return item ? { category: parseCategory(item.category) } : null;
+	}
+
+	async linkItem(itemId: string, ingredientId: string) {
+		await this.transactions
+			.currentDatabase()
+			.updateTable('shopping_trip_items')
+			.set({ ingredient_id: ingredientId })
+			.where('id', '=', itemId)
+			.execute();
 	}
 
 	async delete(householdId: HouseholdIdentifier, id: string) {

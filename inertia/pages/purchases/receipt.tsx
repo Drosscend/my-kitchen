@@ -1,26 +1,24 @@
 import { Link, useRouter } from '@adonisjs/inertia/react';
-import { Head, usePage } from '@inertiajs/react';
-import { ArrowLeftIcon, PackageCheckIcon, Trash2Icon } from 'lucide-react';
+import { Head } from '@inertiajs/react';
+import { ArrowLeftIcon, PackageCheckIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
-import { daysUntil } from '#core/dates';
 import { CategoryMark } from '~/components/category_mark';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
-import { FormField } from '~/components/form_field';
+import { FloatingBar } from '~/components/floating_bar';
 import { FreshDates } from '~/components/fresh_dates';
-import { MoneyField } from '~/components/money_field';
 import { Page } from '~/components/page';
 import { ReceiptLineDialog } from '~/components/receipt_line_dialog';
+import { ReceiptPaymentDialog, type ReceiptPayment } from '~/components/receipt_payment_dialog';
 import { ShopMark } from '~/components/shop_mark';
 import { Button } from '~/components/ui/button';
+import { Checkbox } from '~/components/ui/checkbox';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
-import { Input } from '~/components/ui/input';
-import { Switch } from '~/components/ui/switch';
 import { type Catalog } from '~/lib/catalog';
-import { parseMoney, useMoneyFormat } from '~/lib/money';
+import { useDateFormat } from '~/lib/dates';
+import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
-import { shopChoiceOf, shopOfChoice } from '~/lib/shop';
-import { type PantryProduct, type Receipt, type ReceiptLine } from '~/lib/shopping_types';
+import { type PantryProduct, type Receipt, type ReceiptLine, type Shop } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
@@ -29,36 +27,39 @@ import { type InertiaProps } from '~/types';
 type PageProps = InertiaProps<{
 	receipt: Receipt;
 	pantry: PantryProduct[];
+	shops: Shop[];
 	catalog: Catalog;
 }>;
 
-/**
- * An older receipt was put away long ago: it only joins the history, unless a member says otherwise.
- */
-const STOCKED_DAYS = 3;
-
 interface LineRowProps {
 	line: ReceiptLine;
+	onStock: (isStocked: boolean) => void;
 	onEdit: () => void;
 }
 
-function LineRow({ line, onEdit }: LineRowProps) {
+function LineRow({ line, onStock, onEdit }: LineRowProps) {
 	const settings = useInventorySettings();
 	const t = useTranslate();
 	const quantities = useQuantityFormat();
 	const { money } = useMoneyFormat(settings.currency);
 
 	return (
-		<li>
+		<li className="flex items-center">
+			<Checkbox
+				aria-label={t('receipts.store_line', { name: line.name })}
+				checked={line.isStocked}
+				onCheckedChange={(checked) => onStock(checked === true)}
+				className="mr-3 size-6 cursor-pointer bg-card"
+			/>
 			<button
 				type="button"
 				aria-label={t('common.edit_name', { name: line.name })}
 				onClick={onEdit}
-				className="flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-md py-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+				className="flex min-h-14 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-md py-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 			>
 				<CategoryMark category={line.category} className="size-7" />
 				<span className="min-w-0 flex-1">
-					<span className="block truncate text-base font-semibold">{line.name}</span>
+					<span className="block text-base leading-snug font-semibold wrap-break-word">{line.name}</span>
 					<span className="block truncate text-muted-foreground">
 						{line.isSure ? quantities.toBuy(line.amount) : line.text}
 					</span>
@@ -71,57 +72,48 @@ function LineRow({ line, onEdit }: LineRowProps) {
 	);
 }
 
-export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
+export default function CheckReceipt({ receipt, pantry, shops, catalog }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const settings = useInventorySettings();
 	const router = useRouter();
-	const { today } = usePage().props;
-
-	const { money, field, symbol } = useMoneyFormat(settings.currency);
+	const dayFormat = useDateFormat();
+	const { money } = useMoneyFormat(settings.currency);
 
 	const [lines, setLines] = useState(() => receipt.lines.map((line, index) => ({ ...line, key: String(index) })));
-	const [shop, setShop] = useState(() => shopChoiceOf(receipt.shop));
-	const [boughtOn, setBoughtOn] = useState(receipt.boughtOn);
-	const [total, setTotal] = useState(() => (receipt.total ? field(receipt.total) : ''));
-	const [isStocked, setStocked] = useState(() => daysUntil(today, receipt.boughtOn) <= STOCKED_DAYS);
+	const [payment, setPayment] = useState<ReceiptPayment>(receipt);
+	const [isEditingPayment, setEditingPayment] = useState(false);
 	const [editedKey, setEditedKey] = useState<string | null>(null);
 	const [dates, setDates] = useState<Record<string, string | null>>({});
 	const [isDating, setDating] = useState(false);
 	const [processing, setProcessing] = useState(false);
 
-	const cents = parseMoney(total);
+	const shop = payment.shop ?? { name: t('spending.some_shop'), town: null };
 	const sum = lines.reduce((amount, { price }) => amount + price, 0);
-	const isTotalInvalid = total.trim() !== '' && !cents;
+	const stocked = lines.filter(({ isStocked }) => isStocked);
 	const unsure = lines.filter(({ isSure }) => !isSure);
-	const food = lines.filter(({ isSure, isFood }) => isSure && isFood);
-	const others = lines.filter(({ isSure, isFood }) => isSure && !isFood);
-
-	const fresh = lines
-		.filter(({ isFood, state }) => isFood && state === 'fresh')
-		.map((line) => ({ ...line, id: line.key }));
-
+	const listed = lines.filter(({ isSure, isListed }) => isSure && isListed);
+	const others = lines.filter(({ isSure, isListed }) => isSure && !isListed);
+	const fresh = stocked.filter(({ state }) => state === 'fresh').map((line) => ({ ...line, id: line.key }));
 	const edited = lines.find(({ key }) => key === editedKey) ?? null;
-	const isComplete = !isTotalInvalid && boughtOn !== '' && lines.length > 0;
-	const canStore = isComplete && !processing;
-	const asksForDates = settings.tracksExpiry && isStocked && fresh.length > 0;
+	const asksForDates = settings.tracksExpiry && fresh.length > 0;
 
 	function store() {
 		router.visit(
 			{ route: 'receipts.store', routeParams: { household: household.id, id: receipt.id } },
 			{
 				data: {
-					shop: shopOfChoice(shop),
-					boughtOn,
-					total: cents,
-					isStocked,
-					lines: lines.map(({ text, name, productId, category, state, isFood, amount, price, key }) => ({
+					shop: payment.shop,
+					boughtOn: payment.boughtOn,
+					total: payment.total,
+					lines: lines.map(({ text, name, productId, category, state, isFood, isStocked, amount, price, key }) => ({
 						text,
 						name,
 						productId,
 						category,
 						state,
 						isFood,
+						isStocked,
 						amount: { ...amount },
 						price,
 						expiresOn: dates[key] ?? null,
@@ -139,7 +131,14 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 		return (
 			<ul className="divide-y divide-dashed">
 				{shown.map((line) => (
-					<LineRow key={line.key} line={line} onEdit={() => setEditedKey(line.key)} />
+					<LineRow
+						key={line.key}
+						line={line}
+						onStock={(isStocked) =>
+							setLines((current) => current.map((item) => (item.key === line.key ? { ...item, isStocked } : item)))
+						}
+						onEdit={() => setEditedKey(line.key)}
+					/>
 				))}
 			</ul>
 		);
@@ -172,64 +171,33 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 					/>
 				</div>
 				<h1 className="mb-6 text-4xl leading-none">{t('receipts.check')}</h1>
-				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-[22rem_minmax(0,1fr)]">
-					<section className="flex flex-col gap-4 rounded-[14px] border bg-card p-4 sm:p-6 lg:sticky lg:top-6">
-						<div className="flex items-end gap-3">
-							<ShopMark name={shop.name} className="size-11" />
-							<FormField label={t('spending.shop')} className="flex-1">
-								<Input
-									maxLength={60}
-									value={shop.name}
-									onChange={(event) => setShop({ ...shop, name: event.target.value })}
-									className="h-11"
-								/>
-							</FormField>
+				<div className="grid grid-cols-1 items-start gap-5.5 pb-24 lg:grid-cols-[22rem_minmax(0,1fr)]">
+					<section className="flex flex-col gap-3 rounded-[14px] border bg-card p-4 lg:sticky lg:top-6">
+						<div className="flex items-center gap-3">
+							<ShopMark name={payment.shop?.name} className="size-11" />
+							<p className="min-w-0 flex-1 text-base leading-snug text-muted-foreground">
+								<b className="block wrap-break-word text-foreground">{shop.name}</b>
+								{shop.town && <span className="block wrap-break-word">{shop.town}</span>}
+								{dayFormat.longDay(payment.boughtOn)}
+							</p>
+							{settings.tracksPrices && payment.total !== null && (
+								<b className="shrink-0 text-xl tabular-nums">{money(payment.total)}</b>
+							)}
+							<Button
+								variant="ghost"
+								size="icon"
+								aria-label={t('receipts.edit_payment')}
+								className="-mr-2 size-11 shrink-0 text-muted-foreground"
+								onClick={() => setEditingPayment(true)}
+							>
+								<PencilIcon />
+							</Button>
 						</div>
-						<FormField label={t('spending.town')}>
-							<Input
-								maxLength={60}
-								value={shop.town}
-								onChange={(event) => setShop({ ...shop, town: event.target.value })}
-								className="h-11"
-							/>
-						</FormField>
-						<FormField label={t('receipts.bought_on')}>
-							<Input
-								type="date"
-								required
-								max={today}
-								value={boughtOn}
-								onChange={(event) => setBoughtOn(event.target.value)}
-								className="h-11"
-							/>
-						</FormField>
-						{settings.tracksPrices && (
-							<MoneyField
-								label={t('spending.total')}
-								value={total}
-								symbol={symbol}
-								error={isTotalInvalid ? t('spending.invalid_amount') : undefined}
-								onChange={setTotal}
-							/>
-						)}
-						{settings.tracksPrices && !isTotalInvalid && cents !== sum && (
+						{settings.tracksPrices && payment.total !== sum && (
 							<p className="rounded-lg bg-note-soon px-3 py-2.5 text-warning-foreground">
 								{t('receipts.sum_differs', { sum: money(sum) })}
 							</p>
 						)}
-						<label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold">
-							{t('receipts.add_to_pantry')}
-							<Switch checked={isStocked} onCheckedChange={setStocked} />
-						</label>
-						<Button
-							size="lg"
-							className="max-lg:hidden"
-							disabled={!canStore}
-							onClick={() => (asksForDates ? setDating(true) : store())}
-						>
-							<PackageCheckIcon data-icon="inline-start" />
-							{t(asksForDates ? 'shopping.store.next' : 'common.save')}
-						</Button>
 					</section>
 					<div className="flex min-w-0 flex-col gap-5.5">
 						{unsure.length > 0 && (
@@ -238,29 +206,51 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 								{rowsOf(unsure)}
 							</section>
 						)}
-						{food.length > 0 && (
-							<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
-								<h2 className="mb-1 text-xl">{t('spending.food')}</h2>
-								{rowsOf(food)}
-							</section>
-						)}
-						{others.length > 0 && (
-							<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
-								<h2 className="mb-1 text-xl">{t('spending.non_food')}</h2>
-								{rowsOf(others)}
-							</section>
-						)}
-						<Button
-							size="lg"
-							className="lg:hidden"
-							disabled={!canStore}
-							onClick={() => (asksForDates ? setDating(true) : store())}
-						>
-							<PackageCheckIcon data-icon="inline-start" />
-							{t(asksForDates ? 'shopping.store.next' : 'common.save')}
-						</Button>
+						<section className="rounded-[14px] border bg-card px-4 pt-3 pb-1 sm:px-6">
+							<label className="flex min-h-11 cursor-pointer items-center gap-3">
+								<Checkbox
+									checked={stocked.length === lines.length}
+									onCheckedChange={(checked) =>
+										setLines((current) => current.map((line) => ({ ...line, isStocked: checked === true })))
+									}
+									className="size-6 cursor-pointer bg-card"
+								/>
+								<h2 className="text-xl">{t('receipts.to_store')}</h2>
+							</label>
+							{listed.length > 0 && (
+								<>
+									<h3 className="mt-2 text-base text-muted-foreground">{t('receipts.on_list')}</h3>
+									{rowsOf(listed)}
+								</>
+							)}
+							{listed.length > 0 && others.length > 0 && (
+								<h3 className="mt-3 text-base text-muted-foreground">{t('receipts.beyond_list')}</h3>
+							)}
+							{others.length > 0 && rowsOf(others)}
+						</section>
 					</div>
 				</div>
+				<FloatingBar>
+					<Button
+						size="lg"
+						className="flex-1"
+						disabled={processing || lines.length === 0}
+						onClick={() => (asksForDates ? setDating(true) : store())}
+					>
+						<PackageCheckIcon data-icon="inline-start" />
+						{t('receipts.store', { count: stocked.length })}
+					</Button>
+				</FloatingBar>
+				<ReceiptPaymentDialog
+					payment={payment}
+					shops={shops}
+					open={isEditingPayment}
+					onClose={() => setEditingPayment(false)}
+					onSave={(saved) => {
+						setPayment(saved);
+						setEditingPayment(false);
+					}}
+				/>
 				<ReceiptLineDialog
 					key={editedKey}
 					line={edited}

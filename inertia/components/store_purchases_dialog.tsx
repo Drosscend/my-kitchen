@@ -35,9 +35,9 @@ export function StorePurchasesDialog({ items, catalog, canScan, open, onOpenChan
 	const settings = useInventorySettings();
 	const [view, setView] = useState(SUMMARY);
 	const [dates, setDates] = useState<Record<string, string | null>>({});
-	const [keptHouseholdIds, setKeptHouseholdIds] = useState<string[]>([]);
+	const [leftOutIds, setLeftOutIds] = useState<string[]>([]);
 
-	const stored = items.filter((item) => !item.isHousehold || keptHouseholdIds.includes(item.id));
+	const stored = items.filter((item) => !leftOutIds.includes(item.id));
 	const fresh = settings.tracksExpiry ? stored.filter((item) => item.state === 'fresh') : [];
 	const undated = fresh.filter((item) => !dates[item.id]).length;
 	const picked = view.name === 'pick' && items.find((item) => item.id === view.id);
@@ -58,7 +58,7 @@ export function StorePurchasesDialog({ items, catalog, canScan, open, onOpenChan
 				if (!isOpen) {
 					setView(SUMMARY);
 					setDates({});
-					setKeptHouseholdIds([]);
+					setLeftOutIds([]);
 				}
 			}}
 		>
@@ -98,7 +98,7 @@ export function StorePurchasesDialog({ items, catalog, canScan, open, onOpenChan
 														</span>
 														{item.taken && t('shopping.bought', { amount: format.short(item.taken) })}
 													</span>
-													{item.taken && stored.includes(item) && (
+													{item.taken && !item.isHousehold && (
 														<span className="text-base text-muted-foreground">
 															<StockChange item={item} purchase={item.taken} />
 														</span>
@@ -107,10 +107,10 @@ export function StorePurchasesDialog({ items, catalog, canScan, open, onOpenChan
 												{item.isHousehold && (
 													<label className="flex min-h-11 cursor-pointer items-center gap-2 text-muted-foreground">
 														<Checkbox
-															checked={keptHouseholdIds.includes(item.id)}
+															checked={stored.includes(item)}
 															onCheckedChange={(isKept) =>
-																setKeptHouseholdIds((current) =>
-																	isKept ? [...current, item.id] : current.filter((id) => id !== item.id),
+																setLeftOutIds((current) =>
+																	isKept ? current.filter((id) => id !== item.id) : [...current, item.id],
 																)
 															}
 															className="size-5 cursor-pointer bg-card"

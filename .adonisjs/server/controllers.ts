@@ -70,6 +70,7 @@ export const controllers = {
     ShoppingTrips: () => import('#app/inventory/controllers/shopping_trips_controller'),
     StorePurchases: () => import('#app/inventory/controllers/store_purchases_controller'),
     StoreReceipt: () => import('#app/inventory/controllers/store_receipt_controller'),
+    StoreTripItem: () => import('#app/inventory/controllers/store_trip_item_controller'),
     UpdateExpiryWarnings: () => import('#app/inventory/controllers/update_expiry_warnings_controller'),
     UpdateIngredientBatch: () => import('#app/inventory/controllers/update_ingredient_batch_controller'),
     UpdateIngredient: () => import('#app/inventory/controllers/update_ingredient_controller'),

@@ -8,8 +8,11 @@ import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { Page } from '~/components/page';
 import { PriceRises } from '~/components/price_rises';
 import { ShopMark } from '~/components/shop_mark';
+import { Stamp } from '~/components/stamp';
+import { StoreTripItemDialog } from '~/components/store_trip_item_dialog';
 import { TripPaymentDialog } from '~/components/trip_payment_dialog';
 import { Button } from '~/components/ui/button';
+import { type Catalog } from '~/lib/catalog';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -22,7 +25,7 @@ import { type InertiaProps } from '~/types';
 
 type ShoppingTrip = Data.Inventory.ShoppingTrip;
 
-type PageProps = InertiaProps<{ trip: ShoppingTrip; shops: Shop[] }>;
+type PageProps = InertiaProps<{ trip: ShoppingTrip; shops: Shop[]; catalog: Catalog }>;
 
 interface TripItemsProps {
 	title: string;
@@ -32,9 +35,11 @@ interface TripItemsProps {
 	 * Null once the household follows no price.
 	 */
 	money: ((cents: number) => string) | null;
+	onStore: (item: ShoppingTrip['items'][number]) => void;
 }
 
-function TripItems({ title, amount, items, money }: TripItemsProps) {
+function TripItems({ title, amount, items, money, onStore }: TripItemsProps) {
+	const t = useTranslate();
 	const quantities = useQuantityFormat();
 
 	return (
@@ -44,19 +49,29 @@ function TripItems({ title, amount, items, money }: TripItemsProps) {
 				{amount && <b className="text-lg tabular-nums">{amount}</b>}
 			</div>
 			<ul className="divide-y divide-dashed">
-				{items.map((item, index) => (
-					<li key={`${item.name}-${index}`} className="flex min-h-12.5 items-center gap-3 py-1.5 text-base">
+				{items.map((item) => (
+					<li key={item.id} className="flex min-h-12.5 items-center gap-3 py-1.5 text-base">
 						<CategoryMark category={item.category} className="size-7" />
 						<span className="min-w-0 flex-1">
 							<span className="block font-semibold">{item.name}</span>
-							{item.amount && (
-								<span className="block text-sm text-muted-foreground tabular-nums">
-									{quantities.toBuy(item.amount)}
-								</span>
-							)}
+							<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground tabular-nums">
+								{item.amount && quantities.toBuy(item.amount)}
+								{item.storage === 'in_stock' && <Stamp tone="ok">{t('recipes.in_stock')}</Stamp>}
+							</span>
 						</span>
 						{money && item.price !== null && (
 							<span className="min-w-16 shrink-0 text-right font-bold tabular-nums">{money(item.price)}</span>
+						)}
+						{item.storage === 'left_out' && (
+							<Button
+								variant="ghost"
+								size="icon"
+								aria-label={t('spending.store_item', { name: item.name })}
+								className="-mr-2.5 size-11 shrink-0"
+								onClick={() => onStore(item)}
+							>
+								<PlusIcon />
+							</Button>
 						)}
 					</li>
 				))}
@@ -65,7 +80,7 @@ function TripItems({ title, amount, items, money }: TripItemsProps) {
 	);
 }
 
-export default function ShowPurchases({ trip, shops }: PageProps) {
+export default function ShowPurchases({ trip, shops, catalog }: PageProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const router = useRouter();
@@ -73,6 +88,7 @@ export default function ShowPurchases({ trip, shops }: PageProps) {
 	const settings = useInventorySettings();
 	const { money } = useMoneyFormat(settings.currency);
 	const [isEditing, setEditing] = useState(false);
+	const [leftOut, setLeftOut] = useState<ShoppingTrip['items'][number] | null>(null);
 	const shop = trip.shop ?? { name: t('spending.some_shop'), town: null };
 	const stored = trip.items.filter(({ isFood }) => isFood);
 	const others = trip.items.filter(({ isFood }) => !isFood);
@@ -137,6 +153,7 @@ export default function ShowPurchases({ trip, shops }: PageProps) {
 							amount={total === null || trip.nonFoodTotal === null ? null : money(total - trip.nonFoodTotal)}
 							items={stored}
 							money={settings.tracksPrices ? money : null}
+							onStore={setLeftOut}
 						/>
 					)}
 					{(others.length > 0 || (total !== null && Boolean(trip.nonFoodTotal))) && (
@@ -145,9 +162,11 @@ export default function ShowPurchases({ trip, shops }: PageProps) {
 							amount={total === null || trip.nonFoodTotal === null ? null : money(trip.nonFoodTotal)}
 							items={others}
 							money={settings.tracksPrices ? money : null}
+							onStore={setLeftOut}
 						/>
 					)}
 				</div>
+				<StoreTripItemDialog tripId={trip.id} item={leftOut} catalog={catalog} onDone={() => setLeftOut(null)} />
 				<TripPaymentDialog
 					tripId={trip.id}
 					payment={trip}

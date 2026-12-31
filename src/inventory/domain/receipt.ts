@@ -1,3 +1,4 @@
+import { daysUntil } from '#core/dates';
 import { groupKey } from '#core/shop_group';
 import { capitalize, normalizeText, productKey } from '#core/text';
 import { amountOf, type Amount } from '#inventory/domain/amount';
@@ -80,6 +81,15 @@ export interface RememberedLine {
 
 export const MONTHLY_RECEIPTS_PER_ACCOUNT = 60;
 
+const RECENT_PURCHASE_DAYS = 3;
+
+/**
+ * An older purchase was put away long ago: it only joins the history, unless a member says otherwise.
+ */
+export function isRecentPurchase(boughtOn: string, today: string) {
+	return daysUntil(today, boughtOn) <= RECENT_PURCHASE_DAYS;
+}
+
 /**
  * A pack that counts nothing, such as a weight in a jar of unknown size, keeps its quantity alone.
  */
@@ -118,10 +128,10 @@ export function checkedReceipt(
 			const text = line.text.trim().slice(0, 200);
 			const known = shop === null || text === '' ? undefined : byText.get(printedKey({ shop, text }));
 			const { name, category, isFood } = known ?? { ...line, name: line.product ?? line.name };
-			const namesakes = isFood ? (byName.get(productKey(name)) ?? []) : [];
+			const namesakes = byName.get(productKey(name)) ?? [];
 
 			const product =
-				products.find(({ id }) => isFood && id === known?.ingredientId) ??
+				products.find(({ id }) => id === known?.ingredientId) ??
 				namesakes.find(({ state }) => state === line.state) ??
 				namesakes[0];
 

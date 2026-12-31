@@ -16,6 +16,7 @@
 	"stop_asking": "Não perguntar mais",
 	"food": "Alimentos",
 	"non_food": "O resto",
+	"store_item": "Adicionar {name} à despensa",
 	"trips": "Idas ao mercado",
 	"no_trip": "Nenhuma compra neste mês",
 	"no_purchase": "Suas compras aparecerão aqui depois de guardadas",

@@ -16,6 +16,7 @@
 	"stop_asking": "Nicht mehr fragen",
 	"food": "Lebensmittel",
 	"non_food": "Der Rest",
+	"store_item": "{name} in den Vorrat aufnehmen",
 	"trips": "Einkäufe im Geschäft",
 	"no_trip": "Kein Einkauf in diesem Monat",
 	"no_purchase": "Deine Einkäufe erscheinen hier, sobald sie eingeräumt sind",

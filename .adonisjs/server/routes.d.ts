@@ -101,6 +101,7 @@ export type ScannedRoutes = {
     'purchases.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'purchases.show': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'purchases.payment.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'purchases.items.store': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'itemId': ParamValue} }
     'purchases.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'cooking.start': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'cooking.join': { paramsTuple?: []; params?: {} }
@@ -264,6 +265,7 @@ export type ScannedRoutes = {
     'shopping.restore': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.read': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'receipts.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'purchases.items.store': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'itemId': ParamValue} }
     'cooking.start': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'cooking.demo.store': { paramsTuple?: []; params?: {} }
     'cooking.join.store': { paramsTuple?: []; params?: {} }

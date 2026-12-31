@@ -187,6 +187,9 @@ export interface ApiDefinition {
     payment: {
       update: typeof routes['purchases.payment.update']
     }
+    items: {
+      store: typeof routes['purchases.items.store']
+    }
     destroy: typeof routes['purchases.destroy']
   }
   cooking: {

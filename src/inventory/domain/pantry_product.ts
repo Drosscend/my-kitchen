@@ -27,6 +27,18 @@ export function findProduct<TProduct extends Pick<PantryProduct, 'name' | 'state
 	return findByName(state === undefined ? products : products.filter((product) => product.state === state), name);
 }
 
+/**
+ * The items of the list a purchase brings, by its product or by its name.
+ */
+export function itemsBoughtAs<TItem extends Pick<PantryProduct, 'name' | 'state'> & { ingredientId: string | null }>(
+	items: TItem[],
+	{ ingredientId, name }: { ingredientId: string | null; name: string },
+) {
+	const namesake = findProduct(items, name);
+
+	return items.filter((item) => (ingredientId !== null && item.ingredientId === ingredientId) || item === namesake);
+}
+
 type FiledProduct = Pick<PantryProduct, 'name' | 'category'>;
 
 /**

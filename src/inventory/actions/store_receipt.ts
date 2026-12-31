@@ -14,7 +14,8 @@ import {
 } from '#inventory/domain/catalog';
 import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
 import { defaultInventorySettings } from '#inventory/domain/inventory_settings';
-import { findProduct } from '#inventory/domain/pantry_product';
+import { itemsBoughtAs } from '#inventory/domain/pantry_product';
+import { isRecentPurchase } from '#inventory/domain/receipt';
 import { ShoppingTripIdentifier } from '#inventory/domain/shopping_trip_identifier';
 import { StockChanged } from '#inventory/events/stock_changed';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
@@ -44,8 +45,8 @@ type StoreReceiptResult = Result<
 >;
 
 /**
- * A receipt says what was bought, whatever the list wanted: what it names leaves the list. An old one is only
- * remembered, and changes neither the stock nor the list.
+ * A receipt says what was bought, whatever the list wanted: what it names leaves the list, kept in the pantry or not. What
+ * an old one names stays on the list, unless it goes to the pantry.
  */
 @inject()
 export class StoreReceipt {
@@ -60,7 +61,6 @@ export class StoreReceipt {
 			.nullable(),
 		boughtOn: vine.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 		total: vine.number().withoutDecimals().min(1).max(100_000_000).nullable(),
-		isStocked: vine.boolean(),
 		lines: vine
 			.array(
 				vine.object({
@@ -70,6 +70,7 @@ export class StoreReceipt {
 					category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 					state: vine.enum(INGREDIENT_STATE_VALUES),
 					isFood: vine.boolean(),
+					isStocked: vine.boolean(),
 					amount: vine.object({
 						quantity: vine.number().positive(),
 						unit: vine.enum(INGREDIENT_UNIT_VALUES),
@@ -102,7 +103,7 @@ export class StoreReceipt {
 
 	async execute(actor: User, input: InferInput<typeof StoreReceipt.validator>): Promise<StoreReceiptResult> {
 		const receipt = await StoreReceipt.validator.validate(input);
-		const { householdId, readingId, shop, boughtOn, isStocked } = receipt;
+		const { householdId, readingId, shop, boughtOn } = receipt;
 		const total = receipt.total ?? (receipt.lines.reduce((sum, { price }) => sum + (price ?? 0), 0) || null);
 		const lines: ((typeof receipt.lines)[number] & { amount: Amount })[] = [];
 
@@ -124,6 +125,8 @@ export class StoreReceipt {
 
 			lines.push({ ...line, amount: amount.value });
 		}
+
+		const isRecent = isRecentPurchase(boughtOn, today(actor.timeZone));
 
 		return this.transactions.run(async (): Promise<StoreReceiptResult> => {
 			await this.household.acquire(householdId);
@@ -150,21 +153,18 @@ export class StoreReceipt {
 			const items = [];
 
 			for (const line of lines) {
-				const { text, name, category, state, isFood, amount, price, expiresOn = null } = line;
-				const product = isFood ? products.find(({ id }) => id === line.productId) : undefined;
+				const { text, name, category, state, isFood, isStocked, amount, price, expiresOn = null } = line;
+				const product = products.find(({ id }) => id === line.productId);
 				let ingredientId = product?.id ?? null;
 
-				if (isStocked && isFood) {
+				if (isStocked) {
 					const purchase = { ingredientId, name, category, state, amount, expiresOn };
 					const ingredient = await this.purchases.store(actor, householdId, purchase);
 					ingredientId = ingredient.id;
 				}
 
-				if (isStocked) {
-					const bought = listed.filter(
-						(item) =>
-							(ingredientId !== null && item.ingredientId === ingredientId) || item === findProduct(listed, name),
-					);
+				if (isStocked || isRecent) {
+					const bought = itemsBoughtAs(listed, { ingredientId, name });
 
 					await this.shoppingItems.delete(
 						householdId,
@@ -188,11 +188,13 @@ export class StoreReceipt {
 
 			await this.settings.settle(householdId, defaultInventorySettings(actor.locale));
 
-			if (isStocked) {
+			const storedCount = lines.filter(({ isStocked }) => isStocked).length;
+
+			if (isRecent || storedCount > 0) {
 				await StockChanged.dispatch(actor, householdId);
 			}
 
-			return ok({ tripId: id.toString(), storedCount: isStocked ? items.filter(({ isFood }) => isFood).length : 0 });
+			return ok({ tripId: id.toString(), storedCount });
 		});
 	}
 }

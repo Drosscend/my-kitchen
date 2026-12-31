@@ -74,6 +74,8 @@ test.group('Another household', (group) => {
 			.json({ purchases: [], discarded: [detergent.id] });
 		const trip = await db.selectFrom('shopping_trips').select('id').executeTakeFirstOrThrow();
 
+		const tripItem = await db.selectFrom('shopping_trip_items').select('id').executeTakeFirstOrThrow();
+
 		const reading = await addReading(ada, adaHouseholdId);
 
 		const ids = new Map([
@@ -98,7 +100,8 @@ test.group('Another household', (group) => {
 			const path = pattern
 				.replace(':household', adaHouseholdId.toString())
 				.replace(/(\w+)\/:id/u, (_, resource: string) => `${resource}/${ids.get(resource)}`)
-				.replace(':batchId', batch.id);
+				.replace(':batchId', batch.id)
+				.replace(':itemId', tripItem.id);
 
 			const response = await client.request(path, method).loginAs(eve);
 

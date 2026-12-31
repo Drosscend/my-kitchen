@@ -12,7 +12,7 @@ export default class StoreReceiptController {
 
 	async execute({ request, response, auth, householdId, session, params, i18n }: HttpContext) {
 		const result = await this.storeReceipt.execute(auth.getUserOrFail(), {
-			...request.only(['shop', 'boughtOn', 'total', 'isStocked', 'lines']),
+			...request.only(['shop', 'boughtOn', 'total', 'lines']),
 			readingId: params.id,
 			householdId: householdId.toString(),
 		});

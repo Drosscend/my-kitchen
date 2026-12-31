@@ -16,6 +16,7 @@
 	"stop_asking": "Non chiedere più",
 	"food": "Alimentari",
 	"non_food": "Il resto",
+	"store_item": "Aggiungi {name} alla dispensa",
 	"trips": "Spese in negozio",
 	"no_trip": "Nessun acquisto questo mese",
 	"no_purchase": "I tuoi acquisti appariranno qui una volta riposti",

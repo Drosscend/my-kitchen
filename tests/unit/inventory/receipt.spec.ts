@@ -8,9 +8,13 @@ import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { DiscardReceipt } from '#inventory/actions/discard_receipt';
 import { ReadReceipt } from '#inventory/actions/read_receipt';
 import { StoreReceipt } from '#inventory/actions/store_receipt';
+import { StoreTripItem } from '#inventory/actions/store_trip_item';
 import { checkedReceipt, MONTHLY_RECEIPTS_PER_ACCOUNT } from '#inventory/domain/receipt';
 import { MonthSpendingQuery } from '#inventory/queries/month_spending_query';
+import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
+import { ReceiptQuery } from '#inventory/queries/receipt_query';
 import { ReceiptsToCheckQuery } from '#inventory/queries/receipts_to_check_query';
+import { ShoppingTripQuery } from '#inventory/queries/shopping_trip_query';
 import { db } from '#shared/services/db';
 import { joinHousehold, ownHousehold } from '#tests/helpers/households';
 import { addReading, CHICKEN_LINE, fakeReceiptReader, RECEIPT, restoreReceiptReader } from '#tests/helpers/receipts';
@@ -28,6 +32,7 @@ const BOUGHT_CHICKEN = {
 	isFood: true,
 	amount: { quantity: 1000, unit: 'g', container: 'packet', size: 1000 },
 	price: 899,
+	isStocked: true,
 } as const;
 
 const DETERGENT = {
@@ -37,6 +42,7 @@ const DETERGENT = {
 	isFood: false,
 	amount: { quantity: 1, unit: 'piece' },
 	price: 650,
+	isStocked: false,
 } as const;
 
 /**
@@ -228,7 +234,6 @@ test.group('Receipts', (group) => {
 			shop: { name: 'Lidl', town: null },
 			boughtOn: today(ada.timeZone),
 			total: 1549,
-			isStocked: true,
 			lines: [{ ...BOUGHT_CHICKEN, productId: chickenId }, DETERGENT],
 		};
 
@@ -255,8 +260,7 @@ test.group('Receipts', (group) => {
 			shop: null,
 			boughtOn: '2026-10-05',
 			total: 899,
-			isStocked: false,
-			lines: [{ ...BOUGHT_CHICKEN, productId: chickenId }],
+			lines: [{ ...BOUGHT_CHICKEN, productId: chickenId, isStocked: false }],
 		});
 
 		const october = await monthSpending.execute(ada, household, { month: '2026-10' });
@@ -264,6 +268,112 @@ test.group('Receipts', (group) => {
 		assert.equal(valueOf(stored).storedCount, 0);
 		assert.deepEqual(after, before);
 		assert.equal(october?.spending.total, 899);
+	});
+
+	test('offers to store the food, what the list wanted and what the pantry knows, for a recent receipt only', async ({
+		assert,
+	}) => {
+		const { ada, household, householdId } = await kitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const receiptQuery = await app.container.make(ReceiptQuery);
+
+		await addIngredient.execute(ada, {
+			householdId,
+			name: 'Éponges',
+			quantity: 1,
+			unit: 'piece',
+			category: 'other',
+			state: 'dry',
+			expiresOn: null,
+			lowStockThreshold: null,
+		});
+
+		const other = { ...CHICKEN_LINE, product: null, category: 'other', state: 'dry', isFood: false } as const;
+		const names = ['Lessive', 'Éponges', 'Perceuse'];
+		const lines = [{ ...CHICKEN_LINE, product: null, name: 'Riz' }, ...names.map((name) => ({ ...other, name }))];
+
+		const read = async (boughtOn: string) => {
+			fakeReceiptReader(ok({ ...RECEIPT, boughtOn, lines }));
+			const readReceipt = await app.container.make(ReadReceipt);
+			const reading = await readReceipt.execute(ada, { householdId, files: FILES });
+			const receipt = await receiptQuery.execute(ada, household, valueOf(reading).id);
+
+			return receipt?.lines.map(({ name, isListed, isStocked }) => ({ name, isListed, isStocked }));
+		};
+
+		const recent = await read(today(ada.timeZone));
+		const old = await read('2026-01-15');
+
+		assert.deepEqual(recent, [
+			{ name: 'Riz', isListed: false, isStocked: true },
+			{ name: 'Lessive', isListed: true, isStocked: true },
+			{ name: 'Éponges', isListed: false, isStocked: true },
+			{ name: 'Perceuse', isListed: false, isStocked: false },
+		]);
+		assert.isTrue(old?.every(({ isListed, isStocked }) => !isListed && !isStocked));
+	});
+
+	test('stores in the pantry the lines a member chose, food or not', async ({ assert }) => {
+		const { ada, household, householdId } = await kitchen();
+		const storeReceipt = await app.container.make(StoreReceipt);
+		const pantryProducts = await app.container.make(PantryProductsQuery);
+
+		const stored = await storeReceipt.execute(ada, {
+			householdId,
+			shop: null,
+			boughtOn: today(ada.timeZone),
+			total: null,
+			lines: [
+				{ ...BOUGHT_CHICKEN, name: 'Dinde', isStocked: false },
+				{ ...DETERGENT, isStocked: true },
+			],
+		});
+
+		const products = await pantryProducts.execute(ada, household);
+		const { listed } = await stockAndList();
+		assert.equal(valueOf(stored).storedCount, 1);
+		assert.deepEqual(
+			products?.map(({ name }) => name),
+			['Lessive', 'Poulet'],
+		);
+		assert.deepEqual(listed, ['Lait', 'Poulet']);
+	});
+
+	test('stores afterwards, once, what is no food', async ({ assert }) => {
+		const { ada, bob, household, householdId } = await kitchen();
+		const eve = await createUser('eve@example.com');
+		const storeReceipt = await app.container.make(StoreReceipt);
+		const storeTripItem = await app.container.make(StoreTripItem);
+		const shoppingTrip = await app.container.make(ShoppingTripQuery);
+		const pantryProducts = await app.container.make(PantryProductsQuery);
+
+		const trip = await storeReceipt.execute(ada, {
+			householdId,
+			shop: null,
+			boughtOn: '2026-10-05',
+			total: null,
+			lines: [DETERGENT, { ...BOUGHT_CHICKEN, name: 'Dinde', isStocked: false }],
+		});
+
+		const { tripId } = valueOf(trip);
+
+		const itemsOf = async () => (await shoppingTrip.execute(ada, household, tripId))?.items ?? [];
+		const [detergent, turkey] = await itemsOf();
+		const input = { householdId, tripId, name: 'Lessive liquide', amount: DETERGENT.amount };
+
+		const byStranger = await storeTripItem.execute(eve, { ...input, itemId: detergent.id });
+		const food = await storeTripItem.execute(bob, { ...input, itemId: turkey.id });
+		const stored = await storeTripItem.execute(bob, { ...input, itemId: detergent.id });
+		const again = await storeTripItem.execute(bob, { ...input, itemId: detergent.id });
+
+		const after = await itemsOf();
+		const products = await pantryProducts.execute(ada, household);
+		assert.deepEqual(byStranger, { ok: false, error: { type: 'household_not_found' } });
+		assert.deepEqual(food, { ok: false, error: { type: 'shopping_trip_not_found' } });
+		assert.isTrue(stored.ok);
+		assert.deepEqual(again, food);
+		assert.deepEqual([detergent.storage, turkey.storage, after[0].storage], ['left_out', null, 'in_stock']);
+		assert.containsSubset(products, [{ name: 'Lessive liquide', category: 'other', quantity: 1 }]);
 	});
 
 	test('refuses the day of a receipt when it is {boughtOn}')
@@ -277,7 +387,6 @@ test.group('Receipts', (group) => {
 				shop: null,
 				boughtOn,
 				total: null,
-				isStocked: false,
 				lines: [DETERGENT],
 			});
 
@@ -293,7 +402,6 @@ test.group('Receipts', (group) => {
 			shop: { name: 'Lidl', town: null },
 			boughtOn: '2026-12-17',
 			total: null,
-			isStocked: true,
 		};
 
 		await storeReceipt.execute(ada, { ...receipt, lines: [BOUGHT_CHICKEN] });
@@ -313,8 +421,7 @@ test.group('Receipts', (group) => {
 		const nextDay = await storeReceipt.execute(bob, {
 			...receipt,
 			boughtOn: '2026-12-18',
-			isStocked: false,
-			lines: [BOUGHT_CHICKEN],
+			lines: [{ ...BOUGHT_CHICKEN, isStocked: false }],
 		});
 
 		const after = await stockAndList();
@@ -330,7 +437,7 @@ test.group('Receipts', (group) => {
 		const receipts = await app.container.make(ReceiptsToCheckQuery);
 		const line = { ...CHICKEN_LINE, text: 'BOUTEILLE PET 75CL', product: null, name: 'Bouteille', isSure: false };
 		const lines = [line, { ...line, text: 'PLT PAC' }, { ...line, text: 'INCONNU' }];
-		const receipt = { householdId, total: null, isStocked: false };
+		const receipt = { householdId, total: null };
 
 		await storeReceipt.execute(ada, {
 			...receipt,
@@ -372,7 +479,6 @@ test.group('Receipts', (group) => {
 			shop: { name: 'Lidl', town: null },
 			boughtOn: '2026-12-17',
 			total: 899,
-			isStocked: false,
 		};
 
 		await storeReceipt.execute(ada, { ...receipt, lines: [BOUGHT_CHICKEN] });
@@ -403,7 +509,6 @@ test.group('Receipts', (group) => {
 				shop: null,
 				boughtOn: '2026-12-17',
 				total: null,
-				isStocked: true,
 				lines: [BOUGHT_CHICKEN],
 			}),
 		];

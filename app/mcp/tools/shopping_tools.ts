@@ -295,7 +295,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		'add_shopping_trip',
 		{
 			title: toolbox.i18n.t('tools.add_shopping_trip'),
-			description: `Adds a shopping trip from a receipt the user gives you, with the price of each line. For an old receipt, isStocked is false: the trip joins the history and changes neither the stock nor the list. With isStocked, the food is also stored in the pantry, and what was bought leaves the list. A receipt already stored, of the same shop, day and total, is refused. Name the products as list_ingredients does, and take each discount off its product. Categories: ${toolbox.categoryHelp}`,
+			description: `Adds a shopping trip from a receipt the user gives you, with the price of each line. Each line says whether it is stored in the pantry. What was bought over the last days leaves the list, stored or not. For an old receipt, no line is stored: the trip joins the history and changes neither the stock nor the list. A receipt already stored, of the same shop, day and total, is refused. Name the products as list_ingredients does, and take each discount off its product. Categories: ${toolbox.categoryHelp}`,
 			inputSchema: operationInput(vine.create(StoreReceipt.validator.schema.omit(['readingId'])), {
 				'shop.name': { description: 'The name of the chain, without the town' },
 				'shop.town': shopTownHint,
@@ -304,6 +304,10 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 				'lines.text': { description: 'The line as printed, without its price' },
 				'lines.productId': { description: 'The id of the ingredient it is, from list_ingredients' },
 				'lines.isFood': { description: 'false for detergent, hygiene, bags or deposits' },
+				'lines.isStocked': {
+					description:
+						'true to store it in the pantry: the food of a recent receipt, and what else the user wants to keep there',
+				},
 				'lines.state': stateHint,
 				'lines.amount': { description: 'All that was bought on the line' },
 				'lines.amount.unit': unitHint,

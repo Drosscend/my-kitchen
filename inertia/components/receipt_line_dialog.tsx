@@ -72,7 +72,7 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 			<p className="-mt-2 font-mono text-sm break-words text-muted-foreground">{line.text}</p>
 			<ProductField
 				name={draft.name}
-				suggestions={draft.isFood ? suggestions : []}
+				suggestions={suggestions}
 				onNameChange={(name) => setDraft({ ...draft, name, productId: null })}
 				onPick={pick}
 			/>

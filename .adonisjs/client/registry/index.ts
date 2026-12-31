@@ -590,6 +590,12 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"purchases"],[1,"id"],[0,"payment"]],
     types: placeholder as Registry['purchases.payment.update']['types'],
   },
+  'purchases.items.store': {
+    methods: ["POST"],
+    pattern: '/households/:household/shopping/purchases/:id/items/:itemId',
+    tokens: [[0,"households"],[1,"household"],[0,"shopping"],[0,"purchases"],[1,"id"],[0,"items"],[1,"itemId"]],
+    types: placeholder as Registry['purchases.items.store']['types'],
+  },
   'purchases.destroy': {
     methods: ["DELETE"],
     pattern: '/households/:household/shopping/purchases/:id',

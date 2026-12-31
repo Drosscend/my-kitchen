@@ -16,6 +16,7 @@
 	"stop_asking": "Ne plus demander",
 	"food": "Alimentaire",
 	"non_food": "Le reste",
+	"store_item": "Ajouter {name} au garde-manger",
 	"trips": "Passages en magasin",
 	"no_trip": "Aucun achat ce mois-ci",
 	"no_purchase": "Tes achats apparaîtront ici une fois rangés",

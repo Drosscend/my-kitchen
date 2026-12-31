@@ -258,7 +258,7 @@ export function recognizeProduct(typedName: string, locale: Locale): RecognizedP
 }
 
 /**
- * Sponges and soap are bought with the rest, never kept in the pantry. A list may hold names in the languages of all
+ * Sponges and soap are bought with the rest, and kept in the pantry only if a member wants. A list may hold names in the languages of all
  * its members.
  */
 export function isHouseholdProduct(name: string, locale: Locale) {

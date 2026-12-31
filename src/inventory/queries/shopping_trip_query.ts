@@ -17,6 +17,7 @@ export interface ShoppingTripView {
 	nonFoodTotal: number | null;
 	storedCount: number;
 	items: {
+		id: string;
 		name: string;
 		category: IngredientCategory;
 		amount: Amount | null;
@@ -24,12 +25,28 @@ export interface ShoppingTripView {
 		 * False for what nobody eats, such as detergent.
 		 */
 		isFood: boolean;
+		/**
+		 * Whether what is no food is kept in the pantry. Null for food, and for a product the pantry ran out of.
+		 */
+		storage: 'in_stock' | 'left_out' | null;
 		price: number | null;
 		/**
 		 * Null unless it costs clearly more than the time before in the same shop.
 		 */
 		rise: PriceRise | null;
 	}[];
+}
+
+function storageOf(item: { is_food: boolean; ingredient_id: string | null; isInStock: boolean }) {
+	if (item.is_food) {
+		return null;
+	}
+
+	if (item.ingredient_id === null) {
+		return 'left_out';
+	}
+
+	return item.isInStock ? 'in_stock' : null;
 }
 
 @inject()
@@ -62,7 +79,27 @@ export class ShoppingTripQuery {
 		const items = await this.transactions
 			.currentDatabase()
 			.selectFrom('shopping_trip_items')
-			.select(['name', 'ingredient_id', 'category', 'is_food', 'price', 'quantity', 'unit', 'container', 'size'])
+			.select((eb) => [
+				'id',
+				'name',
+				'ingredient_id',
+				'category',
+				'is_food',
+				'price',
+				'quantity',
+				'unit',
+				'container',
+				'size',
+				eb
+					.exists(
+						eb
+							.selectFrom('ingredient_batches')
+							.select('ingredient_batches.id')
+							.whereRef('ingredient_batches.ingredient_id', '=', 'shopping_trip_items.ingredient_id'),
+					)
+					.$castTo<boolean>()
+					.as('isInStock'),
+			])
 			.where('trip_id', '=', id)
 			.orderBy('id')
 			.execute();
@@ -76,10 +113,12 @@ export class ShoppingTripQuery {
 			shop: parseShop({ shop, town }),
 			storedCount: items.filter((item) => item.is_food).length,
 			items: items.map((item) => ({
+				id: item.id,
 				name: item.name,
 				category: parseCategory(item.category),
 				amount: parseAmount(item),
 				isFood: item.is_food,
+				storage: storageOf(item),
 				price: item.price,
 				rise: book?.riseOf({ id: item.ingredient_id, name: item.name }, id) ?? null,
 			})),

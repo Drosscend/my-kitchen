@@ -5,28 +5,32 @@ import PantryProductTransformer from '#app/inventory/transformers/pantry_product
 import ReceiptTransformer from '#app/inventory/transformers/receipt_transformer';
 import { catalogOptions } from '#inventory/domain/catalog';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
-import { ReceiptsToCheckQuery } from '#inventory/queries/receipts_to_check_query';
+import { ReceiptQuery } from '#inventory/queries/receipt_query';
+import { SuggestedShopsQuery } from '#inventory/queries/suggested_shops_query';
 
 @inject()
 export default class ReceiptController {
 	constructor(
-		private readonly receiptsToCheck: ReceiptsToCheckQuery,
+		private readonly receipt: ReceiptQuery,
 		private readonly pantryProducts: PantryProductsQuery,
+		private readonly suggestedShops: SuggestedShopsQuery,
 	) {}
 
 	async render({ auth, householdId, inertia, params }: HttpContext) {
 		const user = auth.getUserOrFail();
-		const receipts = await this.receiptsToCheck.execute(user, householdId);
+		const receipt = await this.receipt.execute(user, householdId, params.id);
 		const pantry = await this.pantryProducts.execute(user, householdId);
-		const receipt = receipts?.find(({ id }) => id === params.id);
 
-		if (!receipt || !pantry) {
+		const shops = await this.suggestedShops.execute(user, householdId);
+
+		if (!receipt || !pantry || !shops) {
 			throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404);
 		}
 
 		return inertia.render('purchases/receipt', {
 			receipt: ReceiptTransformer.transform(receipt),
 			pantry: PantryProductTransformer.transform(pantry),
+			shops,
 			catalog: CatalogTransformer.transform(catalogOptions()),
 		});
 	}

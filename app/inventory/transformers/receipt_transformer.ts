@@ -1,7 +1,7 @@
 import { BaseTransformer } from '@adonisjs/core/transformers';
-import type { ReceiptToCheck } from '#inventory/queries/receipts_to_check_query';
+import type { ReceiptView } from '#inventory/queries/receipt_query';
 
-export default class ReceiptTransformer extends BaseTransformer<ReceiptToCheck> {
+export default class ReceiptTransformer extends BaseTransformer<ReceiptView> {
 	toObject() {
 		return this.pick(this.resource, ['id', 'shop', 'boughtOn', 'total', 'lines']);
 	}
