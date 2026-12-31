@@ -22,12 +22,6 @@ interface Deal
 }
 
 export interface ShoppingPricesView {
-	/**
-	 * What is left to buy would cost about this, each item where it is the cheapest. Null while no item has a price.
-	 */
-	estimate:
-		| (Pick<UnitPrice, 'cents' | 'currency'> & { pricedCount: number; isPartial: boolean; isCompared: boolean })
-		| null;
 	items: (Pick<UnitPrice, 'currency' | 'unit' | 'container'> & { itemId: string; shops: PriceComparison['shops'] })[];
 	/**
 	 * The list as seen from each shop, the last one visited first. Empty while the household only knows one.
@@ -84,27 +78,9 @@ export class ShoppingPricesQuery {
 				return comparison ? [{ ingredient, comparison }] : [];
 			});
 
-		const costs = priced.flatMap(({ comparison, cost }) => {
-			const isCompared = comparison.shops.length > 1;
-
-			return cost === null
-				? []
-				: [{ isCompared, cents: isCompared ? costAt(comparison.shops[0].cents, cost, comparison) : cost }];
-		});
-
 		const currentDay = today(actor.timeZone);
 
 		return {
-			estimate:
-				costs.length > 0
-					? {
-							cents: Math.round(costs.reduce((sum, { cents }) => sum + cents, 0)),
-							currency: book.currency,
-							pricedCount: costs.length,
-							isPartial: costs.length < items.filter(({ taken }) => !taken).length,
-							isCompared: costs.some(({ isCompared }) => isCompared),
-						}
-					: null,
 			items: priced
 				.filter(({ comparison }) => comparison.shops.length > 0)
 				.map(({ item, comparison }) => ({

@@ -15,13 +15,11 @@
 		"expiry_of": "Ablaufdatum: {name}"
 	},
 	"title": "Einkauf",
-	"all_in_basket": "Alles ist im Korb",
 	"empty": "Nichts zu kaufen",
 	"left": "Noch {amount}",
 	"added_to_list": "{name}: auf die Einkaufsliste gesetzt",
 	"already_listed": "{name}: schon auf der Einkaufsliste",
 	"removed_from_list": "{name}: von der Einkaufsliste entfernt",
-	"to_buy_count": "{count} zu kaufen",
 	"wanted": "Wie viel kaufen?",
 	"taken": "Wie viel hast du genommen?",
 	"i_wanted": "Du wolltest {amount}",

@@ -11,7 +11,6 @@ import { ShoppingHeader } from '~/components/shopping_header';
 import { ShoppingList } from '~/components/shopping_list';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { type Catalog, type CommonProduct } from '~/lib/catalog';
-import { useMoneyFormat } from '~/lib/money';
 import { type ShoppingPrices } from '~/lib/prices';
 import { type PantryProduct, type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
@@ -29,28 +28,6 @@ type PageProps = InertiaProps<{
 	catalog: Catalog;
 }>;
 
-function estimateKey({ isCompared, isPartial }: NonNullable<ShoppingPrices['estimate']>) {
-	if (isCompared) {
-		return isPartial ? 'prices.partial_best_estimate' : 'prices.best_estimate';
-	}
-
-	return isPartial ? 'prices.partial_estimate' : 'prices.estimate';
-}
-
-function ShoppingEstimate({ estimate }: { estimate: NonNullable<ShoppingPrices['estimate']> }) {
-	const t = useTranslate();
-	const { rounded } = useMoneyFormat(estimate.currency);
-
-	return (
-		<>
-			{' · '}
-			<b className="text-foreground">
-				{t(estimateKey(estimate), { amount: rounded(estimate.cents), count: estimate.pricedCount })}
-			</b>
-		</>
-	);
-}
-
 export default function Shopping({
 	items,
 	plannedRecipes,
@@ -66,7 +43,6 @@ export default function Shopping({
 	const { flash } = usePage();
 	const [chosenShop, setChosenShop] = useRemember<string | null>(null, 'shop');
 	const shop = prices.shops.find((candidate) => candidate.shop === chosenShop);
-	const toBuy = items.filter((item) => !item.taken).length;
 
 	const picker = {
 		shops: prices.shops.map((candidate) => candidate.shop),
@@ -117,15 +93,7 @@ export default function Shopping({
 							catalog={catalog}
 						/>
 					) : (
-						<>
-							{items.length > 0 && (
-								<p className="mb-7 text-[15px] text-muted-foreground tabular-nums max-sm:mb-2 max-sm:min-h-[2lh]">
-									{toBuy > 0 ? t('shopping.to_buy_count', { count: toBuy }) : t('shopping.all_in_basket')}
-									{prices.estimate && <ShoppingEstimate estimate={prices.estimate} />}
-								</p>
-							)}
-							<ShoppingList items={items} plannedRecipes={plannedRecipes} prices={prices} catalog={catalog} />
-						</>
+						<ShoppingList items={items} plannedRecipes={plannedRecipes} prices={prices} catalog={catalog} />
 					)}
 				</div>
 				{items.length > 0 && <Basket items={items} catalog={catalog} canScan={canScan} />}

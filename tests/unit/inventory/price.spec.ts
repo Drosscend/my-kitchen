@@ -289,7 +289,7 @@ async function storeReceipt(
 test.group('Prices of a household', (group) => {
 	group.each.setup(() => resetState());
 
-	test('estimates the list from the last receipt, and says what it leaves out', async ({ assert }) => {
+	test('compares the last receipt of a listed product with the one before', async ({ assert }) => {
 		const ada = await createUser('ada@example.com');
 		const household = await ownHousehold(ada);
 		const addItems = await app.container.make(AddShoppingItems);
@@ -306,13 +306,6 @@ test.group('Prices of a household', (group) => {
 		const prices = await shoppingPrices.execute(ada, household);
 		const trip = await shoppingTrip.execute(ada, household, lastTrip);
 
-		assert.deepEqual(prices?.estimate, {
-			cents: 500,
-			currency: 'EUR',
-			pricedCount: 1,
-			isPartial: true,
-			isCompared: false,
-		});
 		assert.containsSubset(prices?.items, [{ unit: 'g', shops: [{ shop: 'Lidl', cents: 1000 }] }]);
 		assert.equal(trip?.items[0].rise?.percent, 25);
 	});
@@ -406,7 +399,6 @@ test.group('Prices of a household', (group) => {
 		const lidl = prices?.shops.find(({ shop }) => shop === 'Lidl');
 		const superU = prices?.shops.find(({ shop }) => shop === 'Super U');
 
-		assert.containsSubset(prices?.estimate, { cents: 1000, pricedCount: 2, isPartial: true, isCompared: true });
 		assert.containsSubset(lidl, { bestItemIds: [], elsewhereItemIds: [chicken], gain: 100 });
 		assert.containsSubset(lidl?.deals, [
 			{ name: 'Riz basmati', cents: 200, stock: { quantity: 1500, unit: 'g' }, next: { shop: 'Super U', cents: 300 } },

@@ -15,13 +15,11 @@
 		"expiry_of": "Péremption : {name}"
 	},
 	"title": "Courses",
-	"all_in_basket": "Tout est dans le panier",
 	"empty": "Rien à acheter",
 	"left": "Reste {amount}",
 	"added_to_list": "{name} : ajouté aux courses",
 	"already_listed": "{name} : déjà dans les courses",
 	"removed_from_list": "{name} : retiré des courses",
-	"to_buy_count": "{count} à acheter",
 	"wanted": "Combien en acheter ?",
 	"taken": "Combien en as-tu pris ?",
 	"i_wanted": "Tu en voulais {amount}",

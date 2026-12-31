@@ -15,13 +15,11 @@
 		"expiry_of": "Caducidad: {name}"
 	},
 	"title": "Compra",
-	"all_in_basket": "Todo está en la cesta",
 	"empty": "Nada que comprar",
 	"left": "En casa: {amount}",
 	"added_to_list": "Añadido a la compra: {name}",
 	"already_listed": "Ya está en la compra: {name}",
 	"removed_from_list": "Quitado de la compra: {name}",
-	"to_buy_count": "{count} por comprar",
 	"wanted": "¿Cuánto comprar?",
 	"taken": "¿Cuánto has cogido?",
 	"i_wanted": "Querías {amount}",

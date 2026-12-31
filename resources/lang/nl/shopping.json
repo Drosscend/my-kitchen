@@ -15,13 +15,11 @@
 		"expiry_of": "Houdbaarheid: {name}"
 	},
 	"title": "Boodschappen",
-	"all_in_basket": "Alles ligt in het mandje",
 	"empty": "Niets te kopen",
 	"left": "Nog {amount}",
 	"added_to_list": "{name}: op de lijst gezet",
 	"already_listed": "{name}: staat al op de lijst",
 	"removed_from_list": "{name}: van de lijst gehaald",
-	"to_buy_count": "{count} te kopen",
 	"wanted": "Hoeveel kopen?",
 	"taken": "Hoeveel heb je gepakt?",
 	"i_wanted": "Je wilde {amount}",

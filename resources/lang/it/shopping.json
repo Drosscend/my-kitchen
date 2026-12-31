@@ -15,13 +15,11 @@
 		"expiry_of": "Scadenza: {name}"
 	},
 	"title": "Spesa",
-	"all_in_basket": "È tutto nel carrello",
 	"empty": "Niente da comprare",
 	"left": "In casa: {amount}",
 	"added_to_list": "Aggiunto alla spesa: {name}",
 	"already_listed": "Già nella spesa: {name}",
 	"removed_from_list": "Rimosso dalla spesa: {name}",
-	"to_buy_count": "{count} da comprare",
 	"wanted": "Quanto comprarne?",
 	"taken": "Quanto ne hai preso?",
 	"i_wanted": "Ne volevi {amount}",

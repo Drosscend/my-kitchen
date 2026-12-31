@@ -3,6 +3,6 @@ import type { ShoppingPricesView } from '#inventory/queries/shopping_prices_quer
 
 export default class ShoppingPricesTransformer extends BaseTransformer<ShoppingPricesView> {
 	toObject() {
-		return this.pick(this.resource, ['estimate', 'items', 'shops']);
+		return this.pick(this.resource, ['items', 'shops']);
 	}
 }

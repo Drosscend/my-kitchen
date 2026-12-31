@@ -15,13 +15,11 @@
 		"expiry_of": "Expiry: {name}"
 	},
 	"title": "Shopping",
-	"all_in_basket": "Everything is in the basket",
 	"empty": "Nothing to buy",
 	"left": "{amount} left",
 	"added_to_list": "{name}: added to the shopping list",
 	"already_listed": "{name}: already on the shopping list",
 	"removed_from_list": "{name}: removed from the shopping list",
-	"to_buy_count": "{count} to buy",
 	"wanted": "How much to buy?",
 	"taken": "How much did you take?",
 	"i_wanted": "You wanted {amount}",

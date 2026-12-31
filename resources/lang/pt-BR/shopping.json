@@ -15,13 +15,11 @@
 		"expiry_of": "Validade: {name}"
 	},
 	"title": "Compras",
-	"all_in_basket": "Está tudo no carrinho",
 	"empty": "Nada para comprar",
 	"left": "Resta {amount}",
 	"added_to_list": "{name}: na lista de compras",
 	"already_listed": "{name}: já está na lista de compras",
 	"removed_from_list": "{name}: fora da lista de compras",
-	"to_buy_count": "{count} para comprar",
 	"wanted": "Quanto comprar?",
 	"taken": "Quanto você pegou?",
 	"i_wanted": "Você queria {amount}",

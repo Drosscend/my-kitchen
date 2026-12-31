@@ -15,13 +15,11 @@
 		"expiry_of": "Data ważności: {name}"
 	},
 	"title": "Zakupy",
-	"all_in_basket": "Wszystko jest w koszyku",
 	"empty": "Nic do kupienia",
 	"left": "Zostało {amount}",
 	"added_to_list": "{name}: dodano do zakupów",
 	"already_listed": "{name}: już jest w zakupach",
 	"removed_from_list": "{name}: usunięto z zakupów",
-	"to_buy_count": "{count} do kupienia",
 	"wanted": "Ile kupić?",
 	"taken": "Ile masz w koszyku?",
 	"i_wanted": "Potrzeba było: {amount}",
