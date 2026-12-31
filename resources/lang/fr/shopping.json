@@ -33,7 +33,6 @@
 	"stored": "{count, plural, one {# produit rangé} other {# produits rangés}}",
 	"see_pantry": "Voir mon garde-manger",
 	"out_of_stock": "Rien en stock",
-	"to_buy": "{amount} à acheter",
 	"picked": "{amount} pris",
 	"instead_of": "au lieu de {amount}",
 	"take": "{name} : j’en ai pris",

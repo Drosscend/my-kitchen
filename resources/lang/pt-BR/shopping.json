@@ -33,7 +33,6 @@
 	"stored": "{count, plural, one {# produto guardado} other {# produtos guardados}}",
 	"see_pantry": "Ver minha despensa",
 	"out_of_stock": "Nada em estoque",
-	"to_buy": "{amount} para comprar",
 	"picked": "{amount} no carrinho",
 	"instead_of": "em vez de {amount}",
 	"take": "{name}: já peguei",

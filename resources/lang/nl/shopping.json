@@ -33,7 +33,6 @@
 	"stored": "{count, plural, one {# product opgeborgen} other {# producten opgeborgen}}",
 	"see_pantry": "Mijn voorraad bekijken",
 	"out_of_stock": "Niets in voorraad",
-	"to_buy": "{amount} te kopen",
 	"picked": "{amount} gepakt",
 	"instead_of": "in plaats van {amount}",
 	"take": "{name}: gepakt",

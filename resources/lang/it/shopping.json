@@ -33,7 +33,6 @@
 	"stored": "{count, plural, one {# prodotto riposto} other {# prodotti riposti}}",
 	"see_pantry": "Vedi la mia dispensa",
 	"out_of_stock": "Niente in dispensa",
-	"to_buy": "{amount} da comprare",
 	"picked": "{amount} nel carrello",
 	"instead_of": "invece di {amount}",
 	"take": "{name}: ne ho preso",

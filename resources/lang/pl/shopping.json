@@ -33,7 +33,6 @@
 	"stored": "{count, plural, one {Schowano # produkt} few {Schowano # produkty} many {Schowano # produktów} other {Schowano # produktu}}",
 	"see_pantry": "Zobacz moją spiżarnię",
 	"out_of_stock": "Brak w zapasach",
-	"to_buy": "{amount} do kupienia",
 	"picked": "{amount} w koszyku",
 	"instead_of": "zamiast {amount}",
 	"take": "{name}: mam w koszyku",

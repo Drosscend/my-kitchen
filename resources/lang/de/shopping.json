@@ -33,7 +33,6 @@
 	"stored": "{count, plural, one {# Produkt eingeräumt} other {# Produkte eingeräumt}}",
 	"see_pantry": "Meinen Vorrat ansehen",
 	"out_of_stock": "Nichts auf Vorrat",
-	"to_buy": "{amount} zu kaufen",
 	"picked": "{amount} genommen",
 	"instead_of": "statt {amount}",
 	"take": "{name}: habe ich genommen",

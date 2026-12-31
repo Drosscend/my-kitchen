@@ -33,7 +33,6 @@
 	"stored": "{count, plural, one {# product put away} other {# products put away}}",
 	"see_pantry": "See my pantry",
 	"out_of_stock": "None in stock",
-	"to_buy": "{amount} to buy",
 	"picked": "{amount} taken",
 	"instead_of": "instead of {amount}",
 	"take": "{name}: I took some",
