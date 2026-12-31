@@ -24,7 +24,8 @@
             address
               ?.replace(/\/(reset-password|verify-email|invitations|notifications\/unsubscribe)\/[^/?#]+/, '/$1/:token')
               .replace(/\/cook\/\d+/, '/cook/:code')
-              .replace(/(\/auth\/google\/callback)\?[^#]*/, '$1');
+              .replace(/(\/auth\/google\/callback)\?[^#]*/, '$1')
+              .replace(/\/[a-z][a-z0-9]{23}(?=[/?#]|$)/g, '/:id');
 
           return { ...payload, url: redact(payload.url), referrer: redact(payload.referrer) };
         }
