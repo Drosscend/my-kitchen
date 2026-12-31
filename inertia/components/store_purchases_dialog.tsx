@@ -124,20 +124,18 @@ export function StorePurchasesDialog({ items, catalog, canScan, open, onOpenChan
 								)}
 								{view.name === 'dates' && <FreshDates items={fresh} dates={dates} onChange={setDates} />}
 								{view.name === 'summary' && fresh.length > 0 ? (
-									<Button key="next" size="lg" className="h-12 text-base" onClick={() => setView({ name: 'dates' })}>
+									<Button key="next" size="lg" onClick={() => setView({ name: 'dates' })}>
 										{t('shopping.store.next')}
 									</Button>
 								) : (
-									<Button key="store" type="submit" size="lg" disabled={processing} className="h-12 text-base">
+									<Button key="store" type="submit" size="lg" disabled={processing}>
 										<PackageCheckIcon data-icon="inline-start" />
 										{view.name === 'dates' && undated > 0
 											? t('shopping.store.confirm_undated', { count: undated })
 											: t('shopping.store.confirm')}
 									</Button>
 								)}
-								{view.name === 'summary' && canScan && (
-									<ScanReceipt variant="outline" size="lg" className="h-12 text-base" />
-								)}
+								{view.name === 'summary' && canScan && <ScanReceipt variant="outline" size="lg" />}
 							</>
 						)}
 					</Form>

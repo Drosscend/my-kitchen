@@ -26,6 +26,8 @@ import {
 	XIcon,
 } from 'lucide-react';
 import { createContext, use, useImperativeHandle, useState, type Ref } from 'react';
+import { Chip } from '~/components/chip';
+import { Refusal } from '~/components/refusal';
 import { Button } from '~/components/ui/button';
 import { formatIngredient, withoutTimerMention } from '~/lib/recipe_format';
 import { type RecipeIngredient, type RecipeStep } from '~/lib/recipe_types';
@@ -198,12 +200,13 @@ interface StepEditorProps {
 	index: number;
 	count: number;
 	autoFocus: boolean;
+	refusal?: string;
 	onChange: (changes: Partial<RecipeStep>) => void;
 	onMove: (offset: number) => void;
 	onRemove: () => void;
 }
 
-export function StepEditor({ step, index, count, autoFocus, onChange, onMove, onRemove }: StepEditorProps) {
+export function StepEditor({ step, index, count, autoFocus, refusal, onChange, onMove, onRemove }: StepEditorProps) {
 	const t = useTranslate();
 	const ingredients = use(RecipeIngredientsContext);
 	const [focused, setFocused] = useState(autoFocus);
@@ -236,136 +239,136 @@ export function StepEditor({ step, index, count, autoFocus, onChange, onMove, on
 			>
 				{index + 1}
 			</span>
-			<div
-				data-focused={focused}
-				onFocus={() => setFocused(true)}
-				onBlur={(event) => {
-					if (!event.currentTarget.contains(event.relatedTarget)) {
-						setFocused(false);
-					}
-				}}
-				className="min-w-0 flex-1 rounded-xl border bg-card shadow-xs transition-shadow data-[focused=true]:border-primary/60 data-[focused=true]:ring-3 data-[focused=true]:ring-primary/15"
-			>
-				{step.title !== null && (
-					<input
-						aria-label={t('recipe_editor.step.title_of', { number: index + 1 })}
-						placeholder={t('recipe_editor.step.title')}
-						maxLength={200}
-						autoFocus={focused}
-						value={step.title}
-						onChange={(event) => onChange({ title: event.target.value })}
-						className="w-full bg-transparent px-4 pt-3 font-semibold outline-none placeholder:text-muted-foreground"
-					/>
-				)}
-				<EditorContent
-					editor={editor}
-					className="px-4 py-3 text-base leading-relaxed sm:text-lg sm:leading-relaxed [&_.tiptap]:outline-none [&_[data-step-timer]]:rounded-full [&_[data-step-timer]]:bg-muted [&_[data-step-timer]]:px-2 [&_[data-step-timer]]:text-sm [&_[data-step-timer]]:font-semibold"
-				/>
-				{step.timerSeconds !== null && (
-					<div className="flex items-center gap-1.5 px-4 pb-3 text-sm font-semibold">
-						<TimerIcon aria-hidden className="size-4 text-primary" />
+			<div className="min-w-0 flex-1">
+				<div
+					data-focused={focused}
+					onFocus={() => setFocused(true)}
+					onBlur={(event) => {
+						if (!event.currentTarget.contains(event.relatedTarget)) {
+							setFocused(false);
+						}
+					}}
+					className="rounded-xl border bg-card shadow-xs transition-shadow data-[focused=true]:border-primary/60 data-[focused=true]:ring-3 data-[focused=true]:ring-primary/15"
+				>
+					{step.title !== null && (
 						<input
-							type="number"
-							min={0}
-							max={525_600}
-							step="any"
-							inputMode="decimal"
-							aria-label={t('recipe_editor.step.timer_of', { number: index + 1 })}
+							aria-label={t('recipe_editor.step.title_of', { number: index + 1 })}
+							placeholder={t('recipe_editor.step.title')}
+							maxLength={200}
 							autoFocus={focused}
-							defaultValue={Math.round((step.timerSeconds / 60) * 100) / 100}
-							onFocus={(event) => event.target.select()}
-							onChange={(event) => {
-								const timerSeconds = Math.round(Number(event.target.value) * 60);
-
-								if (timerSeconds > 0) {
-									onChange({ timerSeconds });
-								}
-							}}
-							className="w-14 rounded-md bg-muted px-2 py-0.5 text-center tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+							value={step.title}
+							onChange={(event) => onChange({ title: event.target.value })}
+							className="w-full bg-transparent px-4 pt-3 font-semibold outline-none placeholder:text-muted-foreground"
 						/>
-						{t('recipe_editor.step.minutes')}
-						<Button
-							variant="ghost"
-							size="icon-xs"
-							aria-label={t('recipe_editor.step.remove_timer')}
-							onClick={removeTimer}
-						>
-							<XIcon />
-						</Button>
-					</div>
-				)}
-				{focused && editor && (
-					<div className="flex flex-col gap-2 border-t bg-muted/50 px-3 py-2.5">
-						{ingredients.length > 0 && (
-							<ul
-								aria-label={t('recipe_editor.step.mention')}
-								className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 sm:mx-0 sm:flex-wrap sm:px-0"
-							>
-								{ingredients.map((ingredient) => {
-									const isUsed = step.content.includes(`{${ingredient.ref}}`);
+					)}
+					<EditorContent
+						editor={editor}
+						className="px-4 py-3 text-base leading-relaxed sm:text-lg sm:leading-relaxed [&_.tiptap]:outline-none [&_[data-step-timer]]:rounded-full [&_[data-step-timer]]:bg-muted [&_[data-step-timer]]:px-2 [&_[data-step-timer]]:text-sm [&_[data-step-timer]]:font-semibold"
+					/>
+					{step.timerSeconds !== null && (
+						<div className="flex items-center gap-1.5 px-4 pb-3 text-sm font-semibold">
+							<TimerIcon aria-hidden className="size-4 text-primary" />
+							<input
+								type="number"
+								min={0}
+								max={525_600}
+								step="any"
+								inputMode="decimal"
+								aria-label={t('recipe_editor.step.timer_of', { number: index + 1 })}
+								autoFocus={focused}
+								defaultValue={Math.round((step.timerSeconds / 60) * 100) / 100}
+								onFocus={(event) => event.target.select()}
+								onChange={(event) => {
+									const timerSeconds = Math.round(Number(event.target.value) * 60);
 
-									return (
-										<li key={ingredient.ref} className="shrink-0">
-											<Button
-												variant="outline"
-												size="sm"
-												data-used={isUsed}
-												className="rounded-full data-[used=true]:border-mustard data-[used=true]:bg-mustard/30"
-												onMouseDown={(event) => event.preventDefault()}
-												onClick={() => insertMention(editor, ingredient.ref)}
-											>
-												{isUsed ? <CheckIcon data-icon="inline-start" /> : <PlusIcon data-icon="inline-start" />}
-												{ingredient.name}
-											</Button>
-										</li>
-									);
-								})}
-							</ul>
-						)}
-						<div className="flex items-center gap-1">
+									if (timerSeconds > 0) {
+										onChange({ timerSeconds });
+									}
+								}}
+								className="w-14 rounded-md bg-muted px-2 py-0.5 text-center tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+							/>
+							{t('recipe_editor.step.minutes')}
 							<Button
 								variant="ghost"
-								size="sm"
-								aria-pressed={step.timerSeconds !== null}
-								onClick={() => (step.timerSeconds === null ? onChange({ timerSeconds: 600 }) : removeTimer())}
+								size="icon-xs"
+								aria-label={t('recipe_editor.step.remove_timer')}
+								onClick={removeTimer}
 							>
-								<TimerIcon data-icon="inline-start" />
-								{t('recipe_editor.step.timer')}
-							</Button>
-							<Button
-								variant="ghost"
-								size="sm"
-								aria-pressed={step.title !== null}
-								onClick={() => onChange({ title: step.title === null ? '' : null })}
-							>
-								<HeadingIcon data-icon="inline-start" />
-								{t('recipe_editor.step.title')}
-							</Button>
-							<span className="flex-1" />
-							<Button
-								variant="ghost"
-								size="icon-sm"
-								aria-label={t('recipe_editor.step.move_up')}
-								disabled={index === 0}
-								onClick={() => onMove(-1)}
-							>
-								<ChevronUpIcon />
-							</Button>
-							<Button
-								variant="ghost"
-								size="icon-sm"
-								aria-label={t('recipe_editor.step.move_down')}
-								disabled={index === count - 1}
-								onClick={() => onMove(1)}
-							>
-								<ChevronDownIcon />
-							</Button>
-							<Button variant="ghost" size="icon-sm" aria-label={t('recipe_editor.step.delete')} onClick={onRemove}>
-								<Trash2Icon className="text-muted-foreground" />
+								<XIcon />
 							</Button>
 						</div>
-					</div>
-				)}
+					)}
+					{focused && editor && (
+						<div className="flex flex-col gap-2 border-t bg-muted/50 px-3 py-2.5">
+							{ingredients.length > 0 && (
+								<ul
+									aria-label={t('recipe_editor.step.mention')}
+									className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 sm:mx-0 sm:flex-wrap sm:px-0"
+								>
+									{ingredients.map((ingredient) => {
+										const isUsed = step.content.includes(`{${ingredient.ref}}`);
+
+										return (
+											<li key={ingredient.ref} className="shrink-0">
+												<Chip
+													pressed={isUsed}
+													onMouseDown={(event) => event.preventDefault()}
+													onPressedChange={() => insertMention(editor, ingredient.ref)}
+												>
+													{isUsed ? <CheckIcon data-icon="inline-start" /> : <PlusIcon data-icon="inline-start" />}
+													{ingredient.name}
+												</Chip>
+											</li>
+										);
+									})}
+								</ul>
+							)}
+							<div className="flex items-center gap-1">
+								<Button
+									variant="ghost"
+									size="sm"
+									aria-pressed={step.timerSeconds !== null}
+									onClick={() => (step.timerSeconds === null ? onChange({ timerSeconds: 600 }) : removeTimer())}
+								>
+									<TimerIcon data-icon="inline-start" />
+									{t('recipe_editor.step.timer')}
+								</Button>
+								<Button
+									variant="ghost"
+									size="sm"
+									aria-pressed={step.title !== null}
+									onClick={() => onChange({ title: step.title === null ? '' : null })}
+								>
+									<HeadingIcon data-icon="inline-start" />
+									{t('recipe_editor.step.title')}
+								</Button>
+								<span className="flex-1" />
+								<Button
+									variant="ghost"
+									size="icon-sm"
+									aria-label={t('recipe_editor.step.move_up')}
+									disabled={index === 0}
+									onClick={() => onMove(-1)}
+								>
+									<ChevronUpIcon />
+								</Button>
+								<Button
+									variant="ghost"
+									size="icon-sm"
+									aria-label={t('recipe_editor.step.move_down')}
+									disabled={index === count - 1}
+									onClick={() => onMove(1)}
+								>
+									<ChevronDownIcon />
+								</Button>
+								<Button variant="ghost" size="icon-sm" aria-label={t('recipe_editor.step.delete')} onClick={onRemove}>
+									<Trash2Icon className="text-muted-foreground" />
+								</Button>
+							</div>
+						</div>
+					)}
+				</div>
+				<Refusal message={refusal} />
 			</div>
 		</li>
 	);

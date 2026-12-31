@@ -1,15 +1,10 @@
 import { useRouter } from '@adonisjs/inertia/react';
-import {
-	Autocomplete,
-	AutocompleteContent,
-	AutocompleteInput,
-	AutocompleteItem,
-	AutocompleteList,
-} from '@ui-sdk/react/autocomplete';
+import { Autocomplete, AutocompleteInput } from '@ui-sdk/react/autocomplete';
 import { LinkIcon, PencilIcon } from 'lucide-react';
 import { useState } from 'react';
 import { CategoryMark } from '~/components/category_mark';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { ProductSuggestions } from '~/components/product_suggestions';
 import { Button } from '~/components/ui/button';
 import { Checkbox } from '~/components/ui/checkbox';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
@@ -50,7 +45,7 @@ function LinkRow({ link, products, onChange }: LinkRowProps) {
 				checked={link.isLinked}
 				disabled={!product}
 				onCheckedChange={(checked) => onChange({ isLinked: checked === true })}
-				className="size-5.5 cursor-pointer bg-card"
+				className="size-5 cursor-pointer bg-card"
 			/>
 			<div className="min-w-0 flex-1">
 				<span className="block truncate text-muted-foreground">{link.name}</span>
@@ -79,26 +74,7 @@ function LinkRow({ link, products, onChange }: LinkRowProps) {
 							aria-label={t('recipes.link.choose', { name: link.name })}
 							onKeyDown={(event) => event.key === 'Escape' && setQuery(null)}
 						/>
-						<AutocompleteContent
-							sideOffset={6}
-							className="max-h-64 w-(--anchor-width) overflow-y-auto rounded-lg bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-foreground/10"
-						>
-							<AutocompleteList>
-								{search(products, query, ({ name }) => [name])
-									.slice(0, 20)
-									.map(({ id, name, category }) => (
-										<AutocompleteItem
-											key={id}
-											value={id}
-											label={name}
-											className="flex h-11 cursor-pointer items-center gap-2.5 rounded-md px-2 text-base outline-none data-highlighted:bg-accent"
-										>
-											<CategoryMark category={category} className="size-6" />
-											<span className="truncate">{name}</span>
-										</AutocompleteItem>
-									))}
-							</AutocompleteList>
-						</AutocompleteContent>
+						<ProductSuggestions suggestions={search(products, query, ({ name }) => [name]).slice(0, 20)} />
 					</Autocomplete>
 				)}
 			</div>
@@ -147,7 +123,6 @@ function LinkForm({ recipeId, ingredients, products, onDone }: LinkRecipeDialogP
 			</ul>
 			<Button
 				size="lg"
-				className="h-12 text-base"
 				disabled={processing}
 				onClick={() =>
 					router.visit(

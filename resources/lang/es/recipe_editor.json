@@ -31,13 +31,5 @@
 		"delete": "Eliminar el paso",
 		"timer_mention": "temporizador"
 	},
-	"leave": "¿Salir sin guardar los cambios?",
-	"parts": {
-		"ingredient": "Ingrediente",
-		"title": "Título",
-		"description": "Descripción",
-		"notes": "Notas",
-		"baseServings": "Raciones"
-	},
-	"refused": "<strong>{part}</strong>: {message}"
+	"leave": "¿Salir sin guardar los cambios?"
 }

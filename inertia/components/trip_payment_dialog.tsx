@@ -115,7 +115,7 @@ function TripPaymentForm({ tripId, payment, isJustStored = false, shops, onDone 
 					/>
 				</>
 			)}
-			<Button type="submit" size="lg" className="h-12 text-base" disabled={processing || isRefused || saysNothing}>
+			<Button type="submit" size="lg" disabled={processing || isRefused || saysNothing}>
 				<CheckIcon data-icon="inline-start" />
 				{t('common.save')}
 			</Button>

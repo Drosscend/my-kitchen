@@ -89,11 +89,11 @@ export function DeleteAccount({
 										/>
 									)}
 								</div>
-								<div className="flex justify-end gap-2 max-sm:*:h-11 max-sm:*:flex-1">
-									<Button variant="outline" onClick={skip}>
+								<div className="flex justify-end gap-2 max-sm:*:flex-1">
+									<Button variant="outline" size="lg" onClick={skip}>
 										{t('account.delete.skip')}
 									</Button>
-									<Button disabled={!reason} onClick={() => setConfirming(true)}>
+									<Button size="lg" disabled={!reason} onClick={() => setConfirming(true)}>
 										{t('account.delete.continue')}
 									</Button>
 								</div>
@@ -133,8 +133,8 @@ export function DeleteAccount({
 											/>
 										)}
 										<div className="flex flex-wrap justify-end gap-2">
-											<DialogClose render={<Button variant="outline" />}>{t('common.cancel')}</DialogClose>
-											<Button type="submit" variant="destructive" disabled={processing}>
+											<DialogClose render={<Button variant="outline" size="lg" />}>{t('common.cancel')}</DialogClose>
+											<Button type="submit" variant="destructive" size="lg" disabled={processing}>
 												{t('account.delete.action')}
 											</Button>
 										</div>

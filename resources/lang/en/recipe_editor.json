@@ -31,13 +31,5 @@
 		"delete": "Delete the step",
 		"timer_mention": "timer"
 	},
-	"leave": "Leave without saving your changes?",
-	"parts": {
-		"ingredient": "Ingredient",
-		"title": "Title",
-		"description": "Description",
-		"notes": "Notes",
-		"baseServings": "Servings"
-	},
-	"refused": "<strong>{part}</strong>: {message}"
+	"leave": "Leave without saving your changes?"
 }

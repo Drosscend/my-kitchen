@@ -43,8 +43,8 @@ export function RenameHouseholdDialog({ details }: { details: Data.Households.Ho
 								error={errors.name}
 							/>
 							<div className="flex flex-wrap justify-end gap-2">
-								<DialogClose render={<Button variant="outline" />}>{t('common.cancel')}</DialogClose>
-								<Button type="submit" disabled={processing}>
+								<DialogClose render={<Button variant="outline" size="lg" />}>{t('common.cancel')}</DialogClose>
+								<Button type="submit" size="lg" disabled={processing}>
 									{t('common.save')}
 								</Button>
 							</div>

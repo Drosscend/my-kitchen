@@ -1,5 +1,5 @@
 import { Link, useRouter } from '@adonisjs/inertia/react';
-import { XIcon } from 'lucide-react';
+import { Trash2Icon } from 'lucide-react';
 import { Button } from '~/components/ui/button';
 import { type PlannedRecipe } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
@@ -44,7 +44,7 @@ export function PlannedRecipes({ recipes }: { recipes: PlannedRecipe[] }) {
 								)
 							}
 						>
-							<XIcon />
+							<Trash2Icon />
 						</Button>
 					</li>
 				))}

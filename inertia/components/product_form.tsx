@@ -1,6 +1,7 @@
 import { Form } from '@adonisjs/inertia/react';
 import { useState } from 'react';
 import { CatalogSelect } from '~/components/catalog_select';
+import { Chip } from '~/components/chip';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { EditActions, type EditFormProps } from '~/components/edit_actions';
 import { FormField, TextField } from '~/components/form_field';
@@ -8,7 +9,7 @@ import { categoryIcon, stateIcon } from '~/components/option_icons';
 import { Button } from '~/components/ui/button';
 import { Field, FieldTitle } from '~/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
-import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
+import { ToggleGroup } from '~/components/ui/toggle-group';
 import { type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -104,14 +105,10 @@ export function ProductForm({
 							className="flex-wrap"
 						>
 							{options.states.map(({ value, label }) => (
-								<ToggleGroupItem
-									key={value}
-									value={value}
-									className="rounded-full bg-card px-2 text-xs font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:px-3 sm:text-[13px]"
-								>
+								<Chip key={value} value={value} className="px-2.5">
 									{stateIcon(value)}
 									{label}
-								</ToggleGroupItem>
+								</Chip>
 							))}
 						</ToggleGroup>
 					</Field>

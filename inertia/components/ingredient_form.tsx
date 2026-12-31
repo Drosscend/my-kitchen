@@ -8,6 +8,7 @@ import { daysUntil } from '#core/dates';
 import { AddedList, type Addition } from '~/components/added_list';
 import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
+import { Chip } from '~/components/chip';
 import { ExpiryChoice } from '~/components/expiry_choice';
 import { ExpiryStamp } from '~/components/expiry_stamp';
 import { FormField } from '~/components/form_field';
@@ -16,7 +17,7 @@ import { ProductField } from '~/components/product_field';
 import { ProductSummary } from '~/components/product_summary';
 import { Button } from '~/components/ui/button';
 import { Field, FieldTitle } from '~/components/ui/field';
-import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
+import { ToggleGroup } from '~/components/ui/toggle-group';
 import { amountOfChoice, choiceOf, type AmountChoice } from '~/lib/amount_choice';
 import { defaultState, type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
@@ -247,14 +248,10 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 											className="flex-wrap"
 										>
 											{options.states.map(({ value, label }) => (
-												<ToggleGroupItem
-													key={value}
-													value={value}
-													className="rounded-full bg-card px-2 text-xs font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground sm:px-3 sm:text-[13px]"
-												>
+												<Chip key={value} value={value} className="px-2.5">
 													{stateIcon(value)}
 													{label}
-												</ToggleGroupItem>
+												</Chip>
 											))}
 										</ToggleGroup>
 									</Field>

@@ -39,7 +39,7 @@ export function PlanRecipeButton({ recipeId, isPlanned }: { recipeId: string; is
 					{t('common.remove')}
 				</Button>
 			) : (
-				<Button variant="outline" size="lg" className="w-full" disabled={processing} onClick={plan}>
+				<Button variant="outline" className="w-full" disabled={processing} onClick={plan}>
 					<ShoppingBasketIcon data-icon="inline-start" />
 					{t('inventory.add_to_shopping')}
 				</Button>

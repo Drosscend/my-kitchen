@@ -10,13 +10,13 @@ export function SignupActions({ location }: { location: 'hero' | 'footer' }) {
 		<div className="flex flex-wrap gap-3">
 			<Button
 				size="lg"
-				className="h-13 px-6 text-base"
+				className="px-6"
 				render={<Link route="new_account.create" />}
 				onClick={() => trackEvent('signup-click', { location })}
 			>
 				{t('signup.create')}
 			</Button>
-			<Button variant="outline" size="lg" className="h-13 px-6 text-base" render={<Link route="session.create" />}>
+			<Button variant="outline" size="lg" className="px-6" render={<Link route="session.create" />}>
 				{t('signup.sign_in')}
 			</Button>
 		</div>

@@ -106,7 +106,7 @@ function AmountForm({ amount, catalog, onSave }: AmountFormProps) {
 				measure={amount.unit === 'piece' ? null : amount.unit}
 				onChange={setChoice}
 			/>
-			<Button size="lg" className="h-12 text-base" onClick={() => onSave(amountOfChoice(choice))}>
+			<Button size="lg" onClick={() => onSave(amountOfChoice(choice))}>
 				<CheckIcon data-icon="inline-start" />
 				{t('common.save')}
 			</Button>
@@ -210,7 +210,7 @@ function TakeOutForm({ baseServings, ingredients, catalog, tracksExpiry, target,
 											onCheckedChange={(checked) =>
 												checked && !amount ? setEditedRef(row.ref) : check(row.ref, checked === true)
 											}
-											className="size-5.5 cursor-pointer bg-card"
+											className="size-5 cursor-pointer bg-card"
 										/>
 										<span className="min-w-0">
 											<span className="block truncate text-base font-semibold">{row.product.name}</span>
@@ -255,12 +255,7 @@ function TakeOutForm({ baseServings, ingredients, catalog, tracksExpiry, target,
 				</div>
 			</section>
 
-			<Button
-				size="lg"
-				className="h-12 text-base"
-				disabled={processing || (taken.length === 0 && storedBoxes.length === 0)}
-				onClick={takeOut}
-			>
+			<Button size="lg" disabled={processing || (taken.length === 0 && storedBoxes.length === 0)} onClick={takeOut}>
 				<CheckIcon data-icon="inline-start" />
 				{t('recipes.take_out.confirm')}
 			</Button>

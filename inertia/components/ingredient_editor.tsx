@@ -1,12 +1,13 @@
 import { usePage } from '@inertiajs/react';
-import { ChevronDownIcon, ChevronUpIcon, PlusIcon, Trash2Icon } from 'lucide-react';
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, PlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { formatAmount } from '#core/text';
 import { CountStepper } from '~/components/count_stepper';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { FormField, TextField } from '~/components/form_field';
+import { Refusal } from '~/components/refusal';
 import { Button } from '~/components/ui/button';
-import { DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog';
+import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
 import { parseIngredient } from '~/lib/recipe_document';
 import { type RecipeIngredient } from '~/lib/recipe_types';
@@ -16,6 +17,7 @@ import { useTranslate } from '~/lib/translate';
 interface IngredientEditorProps {
 	ingredients: RecipeIngredient[];
 	baseServings: number;
+	refusals: Record<string, string>;
 	onServingsChange: (servings: number) => void;
 	onAdd: (ingredient: RecipeIngredient) => void;
 	onUpdate: (ref: string, changes: Partial<RecipeIngredient>) => void;
@@ -50,7 +52,7 @@ function QuickAdd({ taken, onAdd }: { taken: string[]; onAdd: (ingredient: Recip
 						add();
 					}
 				}}
-				className="flex-1 bg-background"
+				className="h-10 flex-1"
 			/>
 			<Button disabled={!parsed} onClick={add}>
 				<PlusIcon data-icon="inline-start" />
@@ -72,6 +74,13 @@ interface IngredientDialogProps {
 
 function IngredientDialog({ ingredient, first, last, onUpdate, onMove, onRemove, onClose }: IngredientDialogProps) {
 	const t = useTranslate();
+
+	const [draft, setDraft] = useState({
+		name: ingredient.name,
+		amount: ingredient.amount?.toString() ?? '',
+		unit: ingredient.unit ?? '',
+	});
+
 	const { locale } = usePage().props;
 
 	return (
@@ -80,63 +89,66 @@ function IngredientDialog({ ingredient, first, last, onUpdate, onMove, onRemove,
 				<DialogHeader>
 					<DialogTitle className="text-xl font-extrabold">{ingredient.name}</DialogTitle>
 				</DialogHeader>
-				<div className="grid grid-cols-2 gap-4">
+				<form
+					className="flex flex-col gap-4"
+					onSubmit={(event) => {
+						event.preventDefault();
+						onUpdate({
+							name: draft.name.trim(),
+							amount: draft.amount === '' ? null : Number(draft.amount),
+							unit: draft.unit.trim() || null,
+						});
+						onClose();
+					}}
+				>
 					<TextField
 						label={t('common.name')}
-						className="col-span-2"
-						defaultValue={ingredient.name}
-						onChange={(event) => {
-							const name = event.target.value.trim();
-
-							if (name) {
-								onUpdate({ name });
-							}
-						}}
+						required
+						pattern=".*\S.*"
+						maxLength={200}
+						value={draft.name}
+						onChange={(event) => setDraft({ ...draft, name: event.target.value })}
 					/>
-					<TextField
-						label={t('common.quantity')}
-						type="number"
-						min={0}
-						step="any"
-						inputMode="decimal"
-						defaultValue={ingredient.amount?.toString() ?? ''}
-						onChange={(event) => {
-							const amount = event.target.value === '' ? null : Number(event.target.value);
-
-							if (amount === null || (Number.isFinite(amount) && amount >= 0)) {
-								onUpdate({ amount });
-							}
-						}}
-					/>
-					<FormField label={t('common.unit')}>
-						<Input
-							list="unit-suggestions"
-							maxLength={50}
-							defaultValue={ingredient.unit ?? ''}
-							onChange={(event) => onUpdate({ unit: event.target.value.trim() || null })}
+					<div className="grid grid-cols-2 gap-4">
+						<TextField
+							label={t('common.quantity')}
+							type="number"
+							min={0}
+							step="any"
+							inputMode="decimal"
+							value={draft.amount}
+							onChange={(event) => setDraft({ ...draft, amount: event.target.value })}
 						/>
-						<datalist id="unit-suggestions">
-							{recipeUnits[locale].units.map(([unit]) => (
-								<option key={unit}>{unit}</option>
-							))}
-						</datalist>
-					</FormField>
-					<Button variant="outline" disabled={first} onClick={() => onMove(-1)}>
-						<ChevronUpIcon data-icon="inline-start" />
-						{t('recipe_editor.move_up')}
+						<FormField label={t('common.unit')}>
+							<Input
+								list="unit-suggestions"
+								maxLength={50}
+								value={draft.unit}
+								onChange={(event) => setDraft({ ...draft, unit: event.target.value })}
+							/>
+							<datalist id="unit-suggestions">
+								{recipeUnits[locale].units.map(([unit]) => (
+									<option key={unit}>{unit}</option>
+								))}
+							</datalist>
+						</FormField>
+						<Button variant="outline" disabled={first} onClick={() => onMove(-1)}>
+							<ChevronUpIcon data-icon="inline-start" />
+							{t('recipe_editor.move_up')}
+						</Button>
+						<Button variant="outline" disabled={last} onClick={() => onMove(1)}>
+							<ChevronDownIcon data-icon="inline-start" />
+							{t('recipe_editor.move_down')}
+						</Button>
+					</div>
+					<Button type="submit" size="lg">
+						<CheckIcon data-icon="inline-start" />
+						{t('common.save')}
 					</Button>
-					<Button variant="outline" disabled={last} onClick={() => onMove(1)}>
-						<ChevronDownIcon data-icon="inline-start" />
-						{t('recipe_editor.move_down')}
-					</Button>
-				</div>
-				<DialogFooter className="sm:justify-between">
-					<Button variant="destructive" onClick={onRemove}>
-						<Trash2Icon data-icon="inline-start" />
+					<Button variant="link" className="self-center text-destructive" onClick={onRemove}>
 						{t('recipe_editor.remove_ingredient')}
 					</Button>
-					<Button onClick={onClose}>OK</Button>
-				</DialogFooter>
+				</form>
 			</DialogSheetContent>
 		</DialogSheet>
 	);
@@ -145,6 +157,7 @@ function IngredientDialog({ ingredient, first, last, onUpdate, onMove, onRemove,
 export function IngredientEditor({
 	ingredients,
 	baseServings,
+	refusals,
 	onServingsChange,
 	onAdd,
 	onUpdate,
@@ -163,6 +176,7 @@ export function IngredientEditor({
 				<h2 className="text-xl">{t('common.ingredients')}</h2>
 				<CountStepper label={t('recipe_editor.servings')} value={baseServings} onChange={onServingsChange} />
 			</div>
+			<Refusal message={refusals.baseServings} />
 			{ingredients.length > 0 && (
 				<ul className="mb-3 divide-y divide-ruling">
 					{ingredients.map((ingredient) => (
@@ -172,13 +186,14 @@ export function IngredientEditor({
 								onClick={() => setEditing(ingredient.ref)}
 								className="-mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-baseline justify-between gap-4 rounded-md px-2 py-2.5 text-left hover:bg-muted"
 							>
-								<span>{ingredient.name}</span>
+								<span className="min-w-0 wrap-anywhere">{ingredient.name}</span>
 								{ingredient.amount !== null && (
 									<span className="shrink-0 text-muted-foreground tabular-nums">
 										{formatAmount(ingredient.amount, locale)} {ingredient.unit}
 									</span>
 								)}
 							</button>
+							<Refusal message={refusals[ingredient.ref]} />
 						</li>
 					))}
 				</ul>

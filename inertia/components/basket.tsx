@@ -28,13 +28,9 @@ export function Basket({ items, catalog, canScan }: BasketProps) {
 						{t('shopping.basket.progress', counts)}
 					</p>
 					{canScan && taken.length === 0 ? (
-						<ScanReceipt className="h-11 rounded-xl px-4 text-[15px]" />
+						<ScanReceipt size="lg" />
 					) : (
-						<Button
-							disabled={taken.length === 0}
-							onClick={() => setStoring(true)}
-							className="h-11 rounded-xl px-4 text-[15px]"
-						>
+						<Button disabled={taken.length === 0} onClick={() => setStoring(true)} size="lg">
 							{t('shopping.basket.store')}
 						</Button>
 					)}

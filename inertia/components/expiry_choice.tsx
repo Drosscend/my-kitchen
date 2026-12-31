@@ -1,8 +1,8 @@
 import { usePage } from '@inertiajs/react';
 import { CalendarIcon } from 'lucide-react';
-import { type ComponentProps, useRef, useState, useId } from 'react';
+import { useRef, useState, useId } from 'react';
 import { flushSync } from 'react-dom';
-import { Button } from '~/components/ui/button';
+import { Chip } from '~/components/chip';
 import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { dateIn } from '~/lib/expiry';
@@ -32,17 +32,6 @@ function durationsOf(state: string): Duration[] {
 		['weeks', 1],
 		['weeks', 2],
 	];
-}
-
-function Chip(props: ComponentProps<typeof Button>) {
-	return (
-		<Button
-			variant="outline"
-			size="lg"
-			className="rounded-full font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-			{...props}
-		/>
-	);
 }
 
 interface ExpiryChoiceProps {
@@ -82,17 +71,20 @@ export function ExpiryChoice({ label, state, error, expiresOn, onChange }: Expir
 		<fieldset aria-label={label} aria-describedby={error && errorId} className="flex min-w-0 flex-col gap-2">
 			<div className="grid grid-cols-3 gap-2">
 				{options.map((option) => (
-					<Chip key={option.label} aria-pressed={expiresOn === option.value} onClick={() => choose(option.value)}>
+					<Chip key={option.label} pressed={expiresOn === option.value} onPressedChange={() => choose(option.value)}>
 						{option.label}
 					</Chip>
 				))}
 			</div>
 			<div className="grid grid-cols-2 gap-2">
-				<Chip aria-pressed={Boolean(expiresOn) && options.every(({ value }) => value !== expiresOn)} onClick={pickDate}>
+				<Chip
+					pressed={Boolean(expiresOn) && options.every(({ value }) => value !== expiresOn)}
+					onPressedChange={pickDate}
+				>
 					<CalendarIcon data-icon="inline-start" />
 					{t('expiry.choose_date')}
 				</Chip>
-				<Chip aria-pressed={expiresOn === null} onClick={() => choose(null)}>
+				<Chip pressed={expiresOn === null} onPressedChange={() => choose(null)}>
 					{t('expiry.no_date')}
 				</Chip>
 			</div>

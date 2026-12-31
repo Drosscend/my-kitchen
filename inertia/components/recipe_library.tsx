@@ -12,10 +12,10 @@ import {
 	UsersIcon,
 } from 'lucide-react';
 import { CatalogSelect } from '~/components/catalog_select';
+import { Chip } from '~/components/chip';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
-import { Toggle } from '~/components/ui/toggle';
 import { UnitConverter } from '~/components/unit_converter';
 import { formatDuration, formatSince } from '~/lib/recipe_format';
 import { type RecipeSummary } from '~/lib/recipe_types';
@@ -153,15 +153,10 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 				/>
 			</div>
 			<div className="-mt-2 flex flex-wrap items-center justify-between gap-2 lg:max-w-2xl">
-				<Toggle
-					variant="outline"
-					pressed={isReadyOnly}
-					onPressedChange={setReadyOnly}
-					className="rounded-full bg-card px-4 font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-				>
+				<Chip pressed={isReadyOnly} onPressedChange={setReadyOnly}>
 					{t('recipes.ready')}
 					<span className="font-normal tabular-nums">{readyCount}</span>
-				</Toggle>
+				</Chip>
 				<UnitConverter />
 			</div>
 

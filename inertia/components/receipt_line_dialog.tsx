@@ -109,7 +109,7 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 					onChange={setPrice}
 				/>
 			)}
-			<Button type="submit" size="lg" className="h-12 text-base" disabled={cents === null || !draft.name.trim()}>
+			<Button type="submit" size="lg" disabled={cents === null || !draft.name.trim()}>
 				<CheckIcon data-icon="inline-start" />
 				{t('common.save')}
 			</Button>

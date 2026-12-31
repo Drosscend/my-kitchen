@@ -1,13 +1,7 @@
-import {
-	Autocomplete,
-	AutocompleteContent,
-	AutocompleteInput,
-	AutocompleteItem,
-	AutocompleteList,
-} from '@ui-sdk/react/autocomplete';
+import { Autocomplete, AutocompleteInput } from '@ui-sdk/react/autocomplete';
 import { type RefObject } from 'react';
 import { FormField } from '~/components/form_field';
-import { categoryIcon } from '~/components/option_icons';
+import { ProductSuggestions } from '~/components/product_suggestions';
 import { StateMark } from '~/components/state_mark';
 import { Input } from '~/components/ui/input';
 import { type Product } from '~/lib/product';
@@ -56,37 +50,24 @@ export function ProductField({ name, suggestions, error, inputRef, onNameChange,
 					maxLength={100}
 					required
 				/>
-				{suggestions.length > 0 && (
-					<AutocompleteContent
-						sideOffset={6}
-						className="w-(--anchor-width) rounded-lg bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-foreground/10"
-					>
-						<AutocompleteList>
-							{suggestions.map((product) => (
-								<AutocompleteItem
-									key={suggestionId(product)}
-									value={suggestionId(product)}
-									label={product.name}
-									className="flex h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-base outline-none data-highlighted:bg-accent lg:h-10 lg:text-sm"
-								>
-									{categoryIcon(product.category)}
-									<span className="min-w-0 flex-1 truncate font-semibold">{product.name}</span>
-									{product.ingredient && (
-										<span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-											{product.ingredient.state === 'frozen' && (
-												<>
-													<StateMark state="frozen" className="size-3.5" />
-													<span className="sr-only">{t('catalog.states.frozen')}</span>
-												</>
-											)}
-											{product.ingredient.quantity > 0 ? format.stock(product.ingredient) : t('inventory.out_of_stock')}
-										</span>
-									)}
-								</AutocompleteItem>
-							))}
-						</AutocompleteList>
-					</AutocompleteContent>
-				)}
+				<ProductSuggestions
+					suggestions={suggestions.map((product) => ({
+						id: suggestionId(product),
+						name: product.name,
+						category: product.category,
+						detail: product.ingredient && (
+							<>
+								{product.ingredient.state === 'frozen' && (
+									<>
+										<StateMark state="frozen" className="size-3.5" />
+										<span className="sr-only">{t('catalog.states.frozen')}</span>
+									</>
+								)}
+								{product.ingredient.quantity > 0 ? format.stock(product.ingredient) : t('inventory.out_of_stock')}
+							</>
+						),
+					}))}
+				/>
 			</Autocomplete>
 		</FormField>
 	);

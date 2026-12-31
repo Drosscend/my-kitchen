@@ -1,13 +1,14 @@
 import { SearchIcon, SlidersHorizontalIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
 import { CatalogSelect } from '~/components/catalog_select';
+import { Chip } from '~/components/chip';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { categoryIcon, stateIcon } from '~/components/option_icons';
 import { SearchShortcut } from '~/components/search_shortcut';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
-import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
+import { ToggleGroup } from '~/components/ui/toggle-group';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useTranslate } from '~/lib/translate';
@@ -145,16 +146,12 @@ export function InventoryToolbar({
 					}
 				>
 					{flags.map((flag) => (
-						<ToggleGroupItem
-							key={flag.value}
-							value={flag.value}
-							className="rounded-full bg-card pr-1.5 pl-3.5 font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-primary-foreground"
-						>
+						<Chip key={flag.value} value={flag.value} className="pr-2">
 							{flag.label}
 							<span className="inline-grid h-5.5 min-w-5.5 place-items-center rounded-full bg-muted px-1.5 text-xs font-bold text-muted-foreground tabular-nums in-aria-pressed:bg-primary-foreground/20 in-aria-pressed:text-primary-foreground">
 								{flag.count}
 							</span>
-						</ToggleGroupItem>
+						</Chip>
 					))}
 				</ToggleGroup>
 				{hasActiveFilters && (

@@ -31,13 +31,5 @@
 		"delete": "Supprimer l’étape",
 		"timer_mention": "minuteur"
 	},
-	"leave": "Quitter sans enregistrer les modifications ?",
-	"parts": {
-		"ingredient": "Ingrédient",
-		"title": "Titre",
-		"description": "Description",
-		"notes": "Notes",
-		"baseServings": "Portions"
-	},
-	"refused": "<strong>{part}</strong> : {message}"
+	"leave": "Quitter sans enregistrer les modifications ?"
 }

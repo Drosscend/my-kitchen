@@ -31,13 +31,5 @@
 		"delete": "Stap verwijderen",
 		"timer_mention": "timer"
 	},
-	"leave": "Weggaan zonder de wijzigingen op te slaan?",
-	"parts": {
-		"ingredient": "Ingrediënt",
-		"title": "Titel",
-		"description": "Beschrijving",
-		"notes": "Notities",
-		"baseServings": "Porties"
-	},
-	"refused": "<strong>{part}</strong>: {message}"
+	"leave": "Weggaan zonder de wijzigingen op te slaan?"
 }

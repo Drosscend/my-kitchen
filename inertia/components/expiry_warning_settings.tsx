@@ -155,8 +155,8 @@ export function ExpiryWarningSettings({
 												{t('households.warnings.reset')}
 											</Button>
 										)}
-										<DialogClose render={<Button variant="outline" />}>{t('common.cancel')}</DialogClose>
-										<Button type="submit" disabled={processing}>
+										<DialogClose render={<Button variant="outline" size="lg" />}>{t('common.cancel')}</DialogClose>
+										<Button type="submit" size="lg" disabled={processing}>
 											{t('common.save')}
 										</Button>
 									</div>

@@ -213,17 +213,13 @@ export function CookingMode({
 				<Button
 					variant="outline"
 					size="lg"
-					className="h-14 flex-1 text-base sm:min-w-44 sm:flex-none"
+					className="flex-1 sm:min-w-44 sm:flex-none"
 					onClick={onPreviousStep}
 					disabled={isOnIngredients}
 				>
 					<ArrowLeftIcon data-icon="inline-start" /> {t('cooking.previous')}
 				</Button>
-				<Button
-					size="lg"
-					className="h-14 flex-[2] text-base sm:min-w-44 sm:flex-none"
-					onClick={isLastStep ? onFinish : onNextStep}
-				>
+				<Button size="lg" className="flex-[2] sm:min-w-44 sm:flex-none" onClick={isLastStep ? onFinish : onNextStep}>
 					{isLastStep ? (
 						<>
 							{t('cooking.finish')} <CheckIcon data-icon="inline-end" />

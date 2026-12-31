@@ -31,13 +31,5 @@
 		"delete": "Usuń krok",
 		"timer_mention": "minutnik"
 	},
-	"leave": "Wyjść bez zapisywania zmian?",
-	"parts": {
-		"ingredient": "Składnik",
-		"title": "Nazwa",
-		"description": "Opis",
-		"notes": "Notatki",
-		"baseServings": "Porcje"
-	},
-	"refused": "<strong>{part}</strong>: {message}"
+	"leave": "Wyjść bez zapisywania zmian?"
 }

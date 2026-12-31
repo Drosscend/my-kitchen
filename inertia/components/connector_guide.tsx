@@ -1,9 +1,10 @@
 import { ExternalLinkIcon } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { Chip } from '~/components/chip';
 import { CopyButton } from '~/components/copy_button';
 import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
-import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
+import { ToggleGroup } from '~/components/ui/toggle-group';
 import { trackEvent } from '~/lib/track_event';
 import { useTranslate } from '~/lib/translate';
 
@@ -49,18 +50,8 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 						}
 					}}
 				>
-					<ToggleGroupItem
-						value="claude"
-						className="bg-card px-5 font-semibold aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
-					>
-						Claude
-					</ToggleGroupItem>
-					<ToggleGroupItem
-						value="chatgpt"
-						className="bg-card px-5 font-semibold aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
-					>
-						ChatGPT
-					</ToggleGroupItem>
+					<Chip value="claude">Claude</Chip>
+					<Chip value="chatgpt">ChatGPT</Chip>
 				</ToggleGroup>
 
 				<div className="flex flex-col gap-2">
@@ -73,8 +64,6 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 							text={() => mcpUrl}
 							onCopy={() => trackEvent('connector-copy', { assistant })}
 							label={t('connector.copy_address')}
-							size="lg"
-							className="bg-card"
 						>
 							{t('connector.copy')}
 						</CopyButton>
@@ -84,7 +73,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 				{assistant === 'claude' ? (
 					<Button
 						size="lg"
-						className="h-12 w-fit px-5 text-base"
+						className="w-fit px-5"
 						render={<a href={claudeLink} target="_blank" rel="noreferrer" />}
 						onClick={() => trackEvent('connector-open', { assistant })}
 					>
@@ -93,7 +82,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 				) : (
 					<Button
 						size="lg"
-						className="h-12 w-fit px-5 text-base"
+						className="w-fit px-5"
 						render={<a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer" />}
 						onClick={() => trackEvent('connector-open', { assistant })}
 					>

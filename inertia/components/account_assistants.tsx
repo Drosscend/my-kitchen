@@ -1,5 +1,5 @@
 import { useRouter } from '@adonisjs/inertia/react';
-import { PlugIcon, PlusIcon } from 'lucide-react';
+import { PlugIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { type Data } from '@generated/data';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { ConnectorGuide } from '~/components/connector_guide';
@@ -57,8 +57,12 @@ export function AccountAssistants({
 											)
 										}
 										trigger={
-											<Button variant="ghost" className="text-muted-foreground">
-												{t('account.assistants.revoke')}
+											<Button
+												variant="ghost"
+												size="icon"
+												aria-label={t('common.labelled', { label: t('account.assistants.revoke'), value: name })}
+											>
+												<Trash2Icon className="text-muted-foreground" />
 											</Button>
 										}
 									/>

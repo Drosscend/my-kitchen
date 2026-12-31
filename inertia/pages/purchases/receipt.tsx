@@ -208,7 +208,7 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 						</label>
 						<Button
 							size="lg"
-							className="h-12 text-base max-lg:hidden"
+							className="max-lg:hidden"
 							disabled={!canStore}
 							onClick={() => (asksForDates ? setDating(true) : store())}
 						>
@@ -237,7 +237,7 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 						)}
 						<Button
 							size="lg"
-							className="h-12 text-base lg:hidden"
+							className="lg:hidden"
 							disabled={!canStore}
 							onClick={() => (asksForDates ? setDating(true) : store())}
 						>
@@ -267,7 +267,7 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 							<DialogTitle className="pr-8 text-xl font-extrabold">{t('shopping.store.dates')}</DialogTitle>
 						</DialogHeader>
 						<FreshDates items={fresh} dates={dates} onChange={setDates} />
-						<Button size="lg" className="h-12 text-base" disabled={processing} onClick={store}>
+						<Button size="lg" disabled={processing} onClick={store}>
 							<PackageCheckIcon data-icon="inline-start" />
 							{t('shopping.store.confirm')}
 						</Button>

@@ -34,7 +34,7 @@ export default function Purchases({ months, canScan, receipts }: PageProps) {
 				<ShoppingHeader current="purchases" receiptCount={receipts.length} />
 				<ReceiptsToCheck receipts={receipts} />
 				<PurchaseViews current="trips" />
-				{canScan && <ScanReceipt size="lg" className="mb-5 max-sm:w-full" />}
+				{canScan && <ScanReceipt className="mb-5 max-sm:w-full" />}
 				{months.length === 0 && (
 					<Empty className="rounded-[14px] border bg-card">
 						<EmptyHeader>

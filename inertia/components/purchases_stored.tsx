@@ -33,7 +33,7 @@ export function PurchasesStored({ purchased, shops }: PurchasesStoredProps) {
 			{paid && <span className="-mt-2 text-base text-muted-foreground">{paid}</span>}
 			<Button
 				size="lg"
-				className="h-12 px-6 text-base"
+				className="px-6"
 				render={<Link route="inventory.index" routeParams={{ household: household.id }} />}
 			>
 				<RefrigeratorIcon data-icon="inline-start" />
@@ -42,7 +42,7 @@ export function PurchasesStored({ purchased, shops }: PurchasesStoredProps) {
 			<Button
 				variant="outline"
 				size="lg"
-				className="-mt-1 h-12 px-6 text-base"
+				className="-mt-1 px-6"
 				render={<Link route="spending.show" routeParams={{ household: household.id }} />}
 			>
 				<ReceiptTextIcon data-icon="inline-start" />

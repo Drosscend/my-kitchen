@@ -2,10 +2,11 @@ import { Link, useRouter } from '@adonisjs/inertia/react';
 import { router as inertiaRouter } from '@inertiajs/react';
 import { ArrowLeftIcon, CheckIcon, PlusIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { EditorGuide } from '~/components/editor_guide';
 import { IngredientEditor } from '~/components/ingredient_editor';
 import { NotesEditor } from '~/components/notes_editor';
-import { RichText } from '~/components/rich_text';
+import { Refusal } from '~/components/refusal';
 import { RecipeIngredientsContext, StepEditor } from '~/components/step_editor';
 import { Button } from '~/components/ui/button';
 import { draftFrom, forgetIngredient, move, newStep, toPayload, type RecipeDraft } from '~/lib/recipe_document';
@@ -59,7 +60,6 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 	const [saved] = useState(() => JSON.stringify(toPayload(draftFrom(recipe))));
 	const [revision, setRevision] = useState(0);
 	const [addedStep, setAddedStep] = useState<string | null>(null);
-	const [titleMissing, setTitleMissing] = useState(false);
 	const [processing, setProcessing] = useState(false);
 	const [refusals, setRefusals] = useState<Record<string, string>>({});
 	const payload = toPayload(draft);
@@ -67,6 +67,14 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 	const isEmpty = payload.ingredients.length === 0 && payload.steps.length === 0;
 
 	useLeaveGuard(isDirty && !processing);
+
+	/**
+	 * What was refused may be far down the page.
+	 */
+	function refuse(messages: Record<string, string>) {
+		flushSync(() => setRefusals(messages));
+		document.querySelector('[data-refusal]')?.scrollIntoView({ block: 'center' });
+	}
 
 	function change(changes: Partial<RecipeDraft>) {
 		setDraft((current) => ({ ...current, ...changes }));
@@ -117,7 +125,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 
 	function save() {
 		if (!payload.title) {
-			setTitleMissing(true);
+			refuse({ title: t('recipe_editor.title_missing') });
 			document.getElementById('recipe-title')?.focus();
 
 			return;
@@ -135,31 +143,23 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 					setRefusals({});
 				},
 				onError: (errors) =>
-					setRefusals(
-						Object.fromEntries(Object.entries(errors).map(([field, message]) => [refusedPart(field), message])),
-					),
+					refuse(Object.fromEntries(Object.entries(errors).map(([field, message]) => [refusedPart(field), message]))),
 				onFinish: () => setProcessing(false),
 			},
 		);
 	}
 
 	/**
-	 * Blank steps are not sent, so a step is found back by its ref.
+	 * An ingredient or a step by its ref, for blank steps are not sent, and the rest of the recipe by its field.
 	 */
 	function refusedPart(field: string) {
 		const [, section, index] = field.split('.');
 
-		if (section === 'steps') {
-			const ref = payload.steps[Number(index)]?.ref;
-
-			return t('cooking.step', { number: draft.steps.findIndex((step) => step.ref === ref) + 1 });
+		if (section === 'steps' || section === 'ingredients') {
+			return payload[section][Number(index)]?.ref ?? section;
 		}
 
-		if (section === 'ingredients') {
-			return draft.ingredients[Number(index)]?.name || t('recipe_editor.parts.ingredient');
-		}
-
-		return t(`recipe_editor.parts.${section}`);
+		return section;
 	}
 
 	const backLink = recipe ? (
@@ -168,12 +168,12 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 		<Link route="recipes.index" routeParams={{ household: household.id }} />
 	);
 
-	const actions = (
+	const actionsOf = (size: 'default' | 'lg') => (
 		<>
-			<Button variant="outline" size="lg" render={backLink}>
+			<Button variant="outline" size={size} render={backLink}>
 				{t('common.cancel')}
 			</Button>
-			<Button size="lg" className="flex-1" disabled={isEmpty || processing} onClick={save}>
+			<Button size={size} className="flex-1" disabled={isEmpty || processing} onClick={save}>
 				<CheckIcon data-icon="inline-start" />
 				{t('common.save')}
 			</Button>
@@ -195,23 +195,16 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 						<input
 							id="recipe-title"
 							aria-label={t('recipe_editor.title')}
-							aria-invalid={titleMissing}
-							aria-describedby={titleMissing ? 'recipe-title-error' : undefined}
+							aria-invalid={Boolean(refusals.title)}
+							aria-describedby={refusals.title && 'recipe-title-error'}
 							placeholder={t('recipe_editor.title')}
 							maxLength={200}
 							autoFocus={!recipe}
 							value={draft.title}
-							onChange={(event) => {
-								setTitleMissing(false);
-								change({ title: event.target.value });
-							}}
+							onChange={(event) => change({ title: event.target.value })}
 							className="w-full border-b-2 border-dashed border-input bg-transparent pb-1 text-4xl leading-tight font-extrabold tracking-tight font-stretch-80% outline-none placeholder:text-muted-foreground focus:border-solid focus:border-primary aria-invalid:border-destructive sm:text-5xl"
 						/>
-						{titleMissing && (
-							<p id="recipe-title-error" role="alert" className="text-sm text-destructive">
-								{t('recipe_editor.title_missing')}
-							</p>
-						)}
+						<Refusal id="recipe-title-error" message={refusals.title} />
 						<input
 							aria-label={t('recipe_editor.description')}
 							placeholder={t('recipe_editor.description')}
@@ -220,22 +213,10 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 							onChange={(event) => change({ description: event.target.value })}
 							className="mt-2 w-full border-b border-dashed border-input bg-transparent pb-1 text-lg outline-none placeholder:text-muted-foreground focus:border-solid focus:border-primary"
 						/>
+						<Refusal message={refusals.description} />
 					</div>
-					<div className="hidden shrink-0 gap-2 md:flex">{actions}</div>
+					<div className="hidden shrink-0 gap-2 md:flex">{actionsOf('default')}</div>
 				</header>
-
-				{Object.keys(refusals).length > 0 && (
-					<ul
-						role="alert"
-						className="mb-8 flex flex-col gap-1 rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive"
-					>
-						{Object.entries(refusals).map(([part, message]) => (
-							<li key={part} className="wrap-anywhere">
-								<RichText id="recipe_editor.refused" values={{ part, message }} />
-							</li>
-						))}
-					</ul>
-				)}
 
 				<EditorGuide open={!recipe} />
 
@@ -244,6 +225,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 						<IngredientEditor
 							ingredients={draft.ingredients}
 							baseServings={draft.baseServings}
+							refusals={refusals}
 							onServingsChange={(baseServings) => change({ baseServings })}
 							onAdd={(ingredient) =>
 								setDraft((current) => ({
@@ -268,6 +250,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 										index={index}
 										count={draft.steps.length}
 										autoFocus={step.ref === addedStep}
+										refusal={refusals[step.ref]}
 										onChange={(changes) => updateStep(step.ref, changes)}
 										onMove={(offset) =>
 											setDraft((current) => ({
@@ -284,18 +267,21 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 									/>
 								))}
 							</ol>
-							<Button variant="outline" size="lg" className="mt-4 w-full border-dashed text-primary" onClick={addStep}>
+							<Button variant="outline" className="mt-4 w-full border-dashed text-primary" onClick={addStep}>
 								<PlusIcon data-icon="inline-start" />
 								{t('recipe_editor.add_step')}
 							</Button>
 						</section>
 
-						<NotesEditor notes={draft.notes} onChange={(notes) => change({ notes })} />
+						<div>
+							<NotesEditor notes={draft.notes} onChange={(notes) => change({ notes })} />
+							<Refusal message={refusals.notes} />
+						</div>
 					</div>
 				</div>
 
 				<div className="fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-30 flex gap-2 border-t bg-card px-4 py-3 md:hidden">
-					{actions}
+					{actionsOf('lg')}
 				</div>
 			</div>
 		</RecipeIngredientsContext>

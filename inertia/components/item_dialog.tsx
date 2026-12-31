@@ -80,7 +80,7 @@ function ItemForm({ item, recipes, prices, catalog, onOpenChange }: Omit<ItemDia
 			{prices && prices.shops.length > 0 && <ShopPrices prices={prices} />}
 			<b className="text-base">{t('shopping.wanted')}</b>
 			<AmountField choice={choice} catalog={catalog} measure={measureOf(item)} onChange={setChoice} />
-			<Button type="submit" size="lg" className="h-12 text-base">
+			<Button type="submit" size="lg">
 				<CheckIcon data-icon="inline-start" />
 				{t('common.save')}
 			</Button>

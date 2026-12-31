@@ -1,15 +1,9 @@
 import { useRouter } from '@adonisjs/inertia/react';
-import {
-	Autocomplete,
-	AutocompleteContent,
-	AutocompleteInput,
-	AutocompleteItem,
-	AutocompleteList,
-} from '@ui-sdk/react/autocomplete';
+import { Autocomplete, AutocompleteInput } from '@ui-sdk/react/autocomplete';
 import { PlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { normalizeText } from '#core/text';
-import { CategoryMark } from '~/components/category_mark';
+import { ProductSuggestions } from '~/components/product_suggestions';
 import { Button } from '~/components/ui/button';
 import { type CommonProduct } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -139,28 +133,15 @@ export function AddItemForm(props: AddItemFormProps) {
 						<PlusIcon className="size-5" />
 					</Button>
 				</div>
-				{suggestions.length > 0 && (
-					<AutocompleteContent
-						anchor={field}
-						sideOffset={6}
-						className="w-(--anchor-width) rounded-lg bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-foreground/10"
-					>
-						<AutocompleteList>
-							{suggestions.map((suggestion) => (
-								<AutocompleteItem
-									key={suggestionId(suggestion)}
-									value={suggestionId(suggestion)}
-									label={suggestion.name}
-									className="flex h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-base outline-none data-highlighted:bg-accent lg:h-10 lg:text-sm"
-								>
-									<CategoryMark category={suggestion.category} className="size-7" />
-									<span className="min-w-0 flex-1 truncate font-semibold">{suggestion.name}</span>
-									<span className="text-xs text-muted-foreground">{suggestion.note}</span>
-								</AutocompleteItem>
-							))}
-						</AutocompleteList>
-					</AutocompleteContent>
-				)}
+				<ProductSuggestions
+					anchor={field}
+					suggestions={suggestions.map((suggestion) => ({
+						id: suggestionId(suggestion),
+						name: suggestion.name,
+						category: suggestion.category,
+						detail: suggestion.note,
+					}))}
+				/>
 			</Autocomplete>
 		</form>
 	);

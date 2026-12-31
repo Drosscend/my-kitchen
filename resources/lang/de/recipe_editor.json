@@ -31,13 +31,5 @@
 		"delete": "Schritt löschen",
 		"timer_mention": "Timer"
 	},
-	"leave": "Verlassen, ohne die Änderungen zu speichern?",
-	"parts": {
-		"ingredient": "Zutat",
-		"title": "Titel",
-		"description": "Beschreibung",
-		"notes": "Notizen",
-		"baseServings": "Portionen"
-	},
-	"refused": "<strong>{part}</strong>: {message}"
+	"leave": "Verlassen, ohne die Änderungen zu speichern?"
 }

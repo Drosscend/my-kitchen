@@ -57,7 +57,7 @@ export default function ShowAccount({
 					actions={
 						<Form route="session.destroy">
 							{push.endpoint && <input type="hidden" name="device" value={push.endpoint} />}
-							<Button type="submit" variant="outline" size="lg">
+							<Button type="submit" variant="outline">
 								<LogOutIcon data-icon="inline-start" />
 								{t('common.sign_out')}
 							</Button>

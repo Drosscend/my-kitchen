@@ -38,8 +38,8 @@ function AccountConnectionActions({ submitLabel, processing }: { submitLabel: st
 
 	return (
 		<div className="flex flex-wrap justify-end gap-2">
-			<DialogClose render={<Button variant="outline" />}>{t('common.cancel')}</DialogClose>
-			<Button type="submit" disabled={processing}>
+			<DialogClose render={<Button variant="outline" size="lg" />}>{t('common.cancel')}</DialogClose>
+			<Button type="submit" size="lg" disabled={processing}>
 				{submitLabel}
 			</Button>
 		</div>

@@ -1,4 +1,5 @@
 import { CheckIcon, ChevronDownIcon, StoreIcon } from 'lucide-react';
+import { Chip } from '~/components/chip';
 import { ShopMark } from '~/components/shop_mark';
 import { Button } from '~/components/ui/button';
 import {
@@ -7,7 +8,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
-import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
+import { ToggleGroup } from '~/components/ui/toggle-group';
 import { useTranslate } from '~/lib/translate';
 
 interface ShopPickerProps {
@@ -70,15 +71,10 @@ export function ShopToggles({ shops, shop, onChange }: ShopPickerProps) {
 			className="mb-4 flex-wrap max-sm:hidden"
 		>
 			{[ALL_SHOPS, ...shops].map((choice) => (
-				<ToggleGroupItem
-					key={choice}
-					value={choice}
-					data-shop={choice ? '' : undefined}
-					className="h-11 gap-2 rounded-full bg-card px-3.5 text-[15px] font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-primary-foreground data-shop:pl-1.75"
-				>
-					{choice && <ShopMark shop={choice} className="size-7.5 rounded-full" />}
+				<Chip key={choice} value={choice} data-shop={choice ? '' : undefined} className="gap-2 data-shop:pl-1.5">
+					{choice && <ShopMark shop={choice} className="size-7 rounded-full" />}
 					{choice || t('shopping.shops.all')}
-				</ToggleGroupItem>
+				</Chip>
 			))}
 		</ToggleGroup>
 	);

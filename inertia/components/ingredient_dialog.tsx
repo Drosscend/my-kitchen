@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { AlertSheetContent } from '~/components/alert_sheet';
 import { BatchForm } from '~/components/batch_form';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { IngredientOverview } from '~/components/ingredient_overview';
@@ -7,7 +8,6 @@ import { StockForm } from '~/components/stock_form';
 import {
 	AlertDialog,
 	AlertDialogAction,
-	AlertDialogContent,
 	AlertDialogFooter,
 	AlertDialogHeader,
 	AlertDialogTitle,
@@ -102,7 +102,7 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 				</DialogHeader>
 				{body}
 				<AlertDialog open={isAsking} onOpenChange={setAsking}>
-					<AlertDialogContent initialFocus="[type=submit]">
+					<AlertSheetContent initialFocus="[type=submit]">
 						<AlertDialogHeader className="place-items-start text-left">
 							<AlertDialogTitle className="text-xl font-extrabold">{t('inventory.unsaved')}</AlertDialogTitle>
 						</AlertDialogHeader>
@@ -121,7 +121,7 @@ export function IngredientDialog({ ingredient, catalog, open, onOpenChange }: In
 								{t('common.save')}
 							</AlertDialogAction>
 						</AlertDialogFooter>
-					</AlertDialogContent>
+					</AlertSheetContent>
 				</AlertDialog>
 			</DialogSheetContent>
 		</DialogSheet>

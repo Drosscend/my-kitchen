@@ -31,13 +31,5 @@
 		"delete": "Elimina il passaggio",
 		"timer_mention": "timer"
 	},
-	"leave": "Uscire senza salvare le modifiche?",
-	"parts": {
-		"ingredient": "Ingrediente",
-		"title": "Titolo",
-		"description": "Descrizione",
-		"notes": "Note",
-		"baseServings": "Porzioni"
-	},
-	"refused": "<strong>{part}</strong>: {message}"
+	"leave": "Uscire senza salvare le modifiche?"
 }

@@ -1,6 +1,6 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
-import { LinkIcon, MailIcon, UserMinusIcon, XIcon } from 'lucide-react';
+import { LinkIcon, MailIcon, Trash2Icon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { type Data } from '@generated/data';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
@@ -132,7 +132,7 @@ export function HouseholdMembers({
 									aria-label={t('households.members.remove', { name: member.name })}
 									className="ml-auto"
 								>
-									<UserMinusIcon className="text-muted-foreground" />
+									<Trash2Icon className="text-muted-foreground" />
 								</Button>
 							}
 						/>
@@ -166,7 +166,7 @@ export function HouseholdMembers({
 							}
 							onClick={() => cancelInvitation(invitation)}
 						>
-							<XIcon className="text-muted-foreground" />
+							<Trash2Icon className="text-muted-foreground" />
 						</Button>
 					</HouseholdMembersCard>
 				))}

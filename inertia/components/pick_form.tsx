@@ -47,7 +47,7 @@ export function PickForm({ item, catalog, onDone }: PickFormProps) {
 					<StockChange item={item} purchase={taken} />
 				</p>
 			)}
-			<Button type="submit" size="lg" className="h-12 text-base">
+			<Button type="submit" size="lg">
 				<ShoppingBasketIcon data-icon="inline-start" />
 				{t(item.taken ? 'common.save' : 'shopping.put_in_basket')}
 			</Button>

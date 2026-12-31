@@ -94,7 +94,7 @@ export function InviteMemberDialog({
 										required
 										error={errors.email}
 									/>
-									<Button type="submit" disabled={processing} className="w-full">
+									<Button type="submit" size="lg" disabled={processing} className="w-full">
 										<MailIcon data-icon="inline-start" />
 										{t('households.invite.send')}
 									</Button>
@@ -110,7 +110,7 @@ export function InviteMemberDialog({
 							options={{ preserveScroll: true }}
 						>
 							{({ processing }) => (
-								<Button type="submit" variant="outline" disabled={processing} className="w-full">
+								<Button type="submit" variant="outline" size="lg" disabled={processing} className="w-full">
 									<LinkIcon data-icon="inline-start" />
 									{t('households.invite.create_link')}
 								</Button>

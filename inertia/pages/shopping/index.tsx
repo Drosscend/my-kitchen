@@ -78,7 +78,7 @@ export default function Shopping({
 							</EmptyMedia>
 							<EmptyTitle>{t('shopping.empty')}</EmptyTitle>
 						</EmptyHeader>
-						{canScan && <ScanReceipt size="lg" className="h-12 px-6 text-base" />}
+						{canScan && <ScanReceipt size="lg" className="px-6" />}
 					</Empty>
 				)}
 
