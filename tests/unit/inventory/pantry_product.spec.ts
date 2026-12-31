@@ -57,6 +57,8 @@ test.group('Pantry product', () => {
 			['Lasagnes maison', 'fr', 'Lasagnes'],
 			['Sirop de citron', 'fr', 'Sirop'],
 			['Filet de saumon au citron', 'fr', 'Saumon'],
+			['Pommes dauphines', 'fr', 'Pommes dauphines'],
+			['Sauce au curry', 'fr', 'Sauce'],
 			['Huile essentielle de citron', 'fr', undefined],
 			['Zumo de limón', 'es', undefined],
 			['Wild rice', 'en', 'Rice'],
