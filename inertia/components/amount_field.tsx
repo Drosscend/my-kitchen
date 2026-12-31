@@ -3,6 +3,7 @@ import { type ReactNode, useId, useState } from 'react';
 import { measureText } from '#core/amount_text';
 import { formatAmount } from '#core/text';
 import { CatalogSelect } from '~/components/catalog_select';
+import { KeypadSizeField } from '~/components/keypad_size_field';
 import { SizeField } from '~/components/size_field';
 import { Button } from '~/components/ui/button';
 import { FieldError } from '~/components/ui/field';
@@ -122,7 +123,11 @@ export function AmountField({ choice, catalog, measure, error, onChange }: Amoun
 						onValueChange={(kind) => onChange(withKind(choice, kind, measure))}
 						triggerClassName="h-11! w-full bg-card text-base"
 					/>
-					<SizeField choice={choice} sizeLabel={sizeLabel} onChange={onChange} />
+					{isTouch ? (
+						<KeypadSizeField key={choice.kind} choice={choice} onChange={onChange} />
+					) : (
+						<SizeField choice={choice} sizeLabel={sizeLabel} onChange={onChange} />
+					)}
 				</Columns>
 			)}
 			{isTouch && (

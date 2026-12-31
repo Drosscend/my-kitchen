@@ -9,7 +9,6 @@ import { ChevronDownIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Input } from '~/components/ui/input';
 import { sizesFor, typedSize, type AmountChoice } from '~/lib/amount_choice';
-import { usesTouch } from '~/lib/touch';
 import { useTranslate } from '~/lib/translate';
 
 interface SizeFieldProps {
@@ -44,7 +43,7 @@ export function SizeField({ choice, sizeLabel, onChange }: SizeFieldProps) {
 	return (
 		<Autocomplete
 			filter={false}
-			openOnFocus={!usesTouch()}
+			openOnFocus
 			value={draft ?? sizeLabel(choice.size)}
 			onValueChange={(text, { item }) => type(text, item?.value)}
 		>
@@ -53,7 +52,6 @@ export function SizeField({ choice, sizeLabel, onChange }: SizeFieldProps) {
 					render={<Input />}
 					disabled={choice.kind === 'piece'}
 					aria-label={t('inventory.amount.size')}
-					inputMode={usesTouch() ? 'decimal' : 'text'}
 					onFocus={(event) => event.target.select()}
 					onBlur={() => setDraft(null)}
 					className="h-11 bg-card pr-8 text-base tabular-nums"
