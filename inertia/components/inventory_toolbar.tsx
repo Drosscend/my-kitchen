@@ -1,7 +1,9 @@
 import { SearchIcon, SlidersHorizontalIcon, XIcon } from 'lucide-react';
+import { useState } from 'react';
 import { CatalogSelect } from '~/components/catalog_select';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { categoryIcon, stateIcon } from '~/components/option_icons';
+import { SearchShortcut } from '~/components/search_shortcut';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
@@ -40,6 +42,7 @@ export function InventoryToolbar({
 	const settings = useInventorySettings();
 	const t = useTranslate();
 	const options = useCatalogOptions(catalog);
+	const [searchBox, setSearchBox] = useState<HTMLInputElement | null>(null);
 
 	const flags: { value: Flag; label: string; count: number }[] = [
 		...(settings.tracksExpiry
@@ -105,6 +108,7 @@ export function InventoryToolbar({
 						<SearchIcon />
 					</InputGroupAddon>
 					<InputGroupInput
+						ref={setSearchBox}
 						type="search"
 						aria-label={t('inventory.search')}
 						placeholder={t('inventory.search')}
@@ -160,6 +164,7 @@ export function InventoryToolbar({
 					</Button>
 				)}
 			</div>
+			<SearchShortcut searchBox={searchBox} label={t('inventory.search')} />
 		</div>
 	);
 }
