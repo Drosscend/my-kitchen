@@ -16,13 +16,12 @@
 	},
 	"store": {
 		"title": "W sklepie, dział po dziale.",
-		"text": "Lista idzie według działów: warzywa i owoce, chłodzone, spożywcze, mrożonki. Odhaczasz produkt, a on znika z listy i trafia do koszyka: na ekranie widać tylko to, co zostało do wzięcia.",
+		"text": "Lista idzie według działów: warzywa i owoce, chłodzone, spożywcze, mrożonki. Odhaczasz produkt, a on zostaje na swoim miejscu, przekreślony, z ilością, którą masz w koszyku.",
 		"move": "<strong>W twoim sklepie produkt leży gdzie indziej?</strong> Przytrzymaj go i przeciągnij do właściwego działu: lista to zapamięta.",
 		"hesitate": "<strong>Nie wiesz, czy dokupić?</strong> Otwórz produkt: zobaczysz, ile masz jeszcze w domu.",
-		"mistake": "<strong>Produkt odhaczony przez pomyłkę</strong> wróci z koszyka na listę.",
+		"mistake": "<strong>Produkt odhaczony przez pomyłkę?</strong> Usuń zaznaczenie, a znów będzie do kupienia.",
 		"together": "<strong>Robicie zakupy razem?</strong> <sharing>Podziel się listą z rodziną</sharing>: każdy dopisze, czego brakuje.",
-		"phone_alt": "Lista zakupów na telefonie: jeszcze 15 produktów do kupienia, dział po dziale, z najtańszym sklepem, i 8 w koszyku.",
-		"basket_alt": "Zawartość koszyka: pomidory, ogórek, awokado, jogurty, wędzony łosoś, ryż basmati, kuskus i gąbki."
+		"phone_alt": "Lista zakupów na telefonie: jeszcze 15 produktów do kupienia, dział po dziale, z najtańszym sklepem, i 8 w koszyku."
 	},
 	"shops": {
 		"title": "Najtańszy sklep dla każdego produktu.",

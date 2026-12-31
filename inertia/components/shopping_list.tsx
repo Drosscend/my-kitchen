@@ -32,7 +32,7 @@ interface ShoppingListProps {
 }
 
 function orderOf(items: ShoppingItem[]) {
-	const idsIn = (aisle: Aisle) => items.flatMap((item) => (!item.taken && item.aisle === aisle ? item.id : []));
+	const idsIn = (aisle: Aisle) => items.flatMap((item) => (item.aisle === aisle ? item.id : []));
 
 	return {
 		produce: idsIn('produce'),
@@ -96,12 +96,8 @@ export function ShoppingList({ items, plannedRecipes, prices, catalog }: Shoppin
 	}
 
 	function rowsOf(aisle: Aisle) {
-		if (order === listedOrder) {
-			return items.filter((item) => item.aisle === aisle);
-		}
-
 		return items
-			.filter((item) => (item.taken ? item.aisle === aisle : order[aisle].includes(item.id)))
+			.filter((item) => order[aisle].includes(item.id))
 			.toSorted((a, b) => order[aisle].indexOf(a.id) - order[aisle].indexOf(b.id));
 	}
 
@@ -110,39 +106,37 @@ export function ShoppingList({ items, plannedRecipes, prices, catalog }: Shoppin
 			data-planned={plannedRecipes.length > 0 ? '' : undefined}
 			className="grid grid-cols-[minmax(0,40rem)] items-start justify-center gap-8 lg:data-planned:grid-cols-[minmax(0,40rem)_20rem]"
 		>
-			<div data-folded={items.every((item) => item.taken) ? '' : undefined} className="foldable">
-				<div className="min-h-0 overflow-clip [overflow-clip-margin:1rem]">
-					<Reorder.Board>
-						<div
-							data-dragging={isDragging ? '' : undefined}
-							className="rounded-[4px_4px_14px_4px] bg-card pb-2 shadow-[0_1px_0_rgb(41_35_30/0.07),0_12px_22px_-14px_rgb(74_55_40/0.55)]"
-						>
-							{AISLES.map((aisle) => (
-								<ShoppingAisle
-									key={aisle}
-									aisle={aisle}
-									order={order[aisle]}
-									onReorder={(ids, id) => reorder(aisle, ids, id)}
-								>
-									{rowsOf(aisle).map((item) => (
-										<ShoppingRow
-											key={item.id}
-											item={item}
-											recipes={plannedRecipes.filter(({ itemIds }) => itemIds.includes(item.id))}
-											prices={prices.items.find(({ itemId }) => itemId === item.id)}
-											catalog={catalog}
-											isJustAdded={flash.listed?.id === item.id}
-											isDragged={isDragging && drag.id === item.id}
-											onDragStart={() => setDrag({ id: item.id, order: listedOrder, droppedOn: null })}
-											onDrop={() => drop(item.id)}
-										/>
-									))}
-								</ShoppingAisle>
-							))}
-						</div>
-					</Reorder.Board>
-				</div>
-			</div>
+			{items.length > 0 && (
+				<Reorder.Board>
+					<div
+						data-dragging={isDragging ? '' : undefined}
+						className="rounded-[4px_4px_14px_4px] bg-card pb-2 shadow-[0_1px_0_rgb(41_35_30/0.07),0_12px_22px_-14px_rgb(74_55_40/0.55)]"
+					>
+						{AISLES.map((aisle) => (
+							<ShoppingAisle
+								key={aisle}
+								aisle={aisle}
+								order={order[aisle]}
+								onReorder={(ids, id) => reorder(aisle, ids, id)}
+							>
+								{rowsOf(aisle).map((item) => (
+									<ShoppingRow
+										key={item.id}
+										item={item}
+										recipes={plannedRecipes.filter(({ itemIds }) => itemIds.includes(item.id))}
+										prices={prices.items.find(({ itemId }) => itemId === item.id)}
+										catalog={catalog}
+										isJustAdded={flash.listed?.id === item.id}
+										isDragged={isDragging && drag.id === item.id}
+										onDragStart={() => setDrag({ id: item.id, order: listedOrder, droppedOn: null })}
+										onDrop={() => drop(item.id)}
+									/>
+								))}
+							</ShoppingAisle>
+						))}
+					</div>
+				</Reorder.Board>
+			)}
 			{plannedRecipes.length > 0 && <PlannedRecipes recipes={plannedRecipes} />}
 		</div>
 	);

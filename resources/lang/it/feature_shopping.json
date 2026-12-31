@@ -16,13 +16,12 @@
 	},
 	"store": {
 		"title": "Al supermercato, un reparto dopo l’altro.",
-		"text": "La lista segue i reparti: frutta e verdura, banco frigo, alimentari, surgelati. Appena spunti un articolo, passa dalla lista al carrello: lo schermo mostra solo quello che ti resta da prendere.",
+		"text": "La lista segue i reparti: frutta e verdura, banco frigo, alimentari, surgelati. Spunti un articolo e viene barrato senza cambiare posto, con la quantità che hai preso.",
 		"move": "<strong>Un prodotto sta in un altro reparto nel tuo negozio?</strong> Tienilo premuto e trascinalo in quello giusto: la lista se lo ricorda.",
 		"hesitate": "<strong>Non sai se riprenderlo?</strong> Apri l’articolo: la sua scheda dice quanto te ne resta a casa.",
-		"mistake": "<strong>Un articolo spuntato per sbaglio</strong> torna nella lista dal carrello.",
+		"mistake": "<strong>Un articolo spuntato per sbaglio?</strong> Togli la spunta e torna da comprare.",
 		"together": "<strong>Fate la spesa insieme?</strong> <sharing>Condividi la lista in famiglia</sharing>: ognuno aggiunge quello che manca.",
-		"phone_alt": "Lista della spesa sul telefono: 15 articoli ancora da comprare, reparto per reparto, con il negozio più economico, e 8 nel carrello.",
-		"basket_alt": "Contenuto del carrello: pomodori, cetriolo, avocado, yogurt, salmone affumicato, riso basmati, couscous e spugne."
+		"phone_alt": "Lista della spesa sul telefono: 15 articoli ancora da comprare, reparto per reparto, con il negozio più economico, e 8 nel carrello."
 	},
 	"shops": {
 		"title": "Il negozio più economico, articolo per articolo.",

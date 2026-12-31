@@ -16,13 +16,12 @@
 	},
 	"store": {
 		"title": "In the shop, one aisle after the other.",
-		"text": "The list goes aisle by aisle: fruit and vegetables, chilled, groceries, frozen. You tick an item, it leaves the list and joins the basket: the screen only shows what you still have to pick up.",
+		"text": "The list goes aisle by aisle: fruit and vegetables, chilled, groceries, frozen. You tick an item and it is crossed out where it stands, with the quantity you took.",
 		"move": "<strong>A product shelved elsewhere in your shop?</strong> Hold it and drag it to the right aisle: the list remembers.",
 		"hesitate": "<strong>Not sure whether to buy more?</strong> Open the item: it says how much you have left at home.",
-		"mistake": "<strong>An item ticked by mistake</strong> goes back to the list from the basket.",
+		"mistake": "<strong>An item ticked by mistake?</strong> Untick it, and it is to buy again.",
 		"together": "<strong>Shopping together?</strong> <sharing>Share the list with your family</sharing>: everyone adds what is missing.",
-		"phone_alt": "Shopping list on a phone: 15 items still to buy, aisle by aisle, with the cheapest shop, and 8 in the basket.",
-		"basket_alt": "Contents of the basket: tomatoes, cucumber, avocados, yoghurts, smoked salmon, basmati rice, couscous and sponges."
+		"phone_alt": "Shopping list on a phone: 15 items still to buy, aisle by aisle, with the cheapest shop, and 8 in the basket."
 	},
 	"shops": {
 		"title": "The cheapest shop, item by item.",

@@ -70,19 +70,16 @@ export function ShoppingRow({ isJustAdded, isDragged, onDragStart, onDrop, ...li
 			}}
 			aria-label={t('shopping.move', { name: item.name })}
 			ref={isJustAdded ? scrollToRow : undefined}
-			data-folded={item.taken ? '' : undefined}
 			data-just-added={isJustAdded ? '' : undefined}
 			data-dragged={isDragged ? '' : undefined}
-			className="relative foldable bg-card px-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset data-dragged:z-2! data-dragged:rounded-md data-just-added:animate-just-added sm:px-5"
+			className="relative bg-card px-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset data-dragged:z-2! data-dragged:rounded-md data-just-added:animate-just-added sm:px-5"
 		>
-			<div {...handleProps} className="min-h-0 touch-pan-y overflow-hidden select-none [-webkit-touch-callout:none]">
-				<ShoppingLine {...line}>
-					{prices && <BestShop prices={prices} />}
-					<GripVerticalIcon
-						aria-hidden
-						className="ml-auto size-5 shrink-0 cursor-grab text-input pointer-coarse:hidden"
-					/>
-				</ShoppingLine>
+			<div
+				{...handleProps}
+				className="flex touch-pan-y items-center gap-3 border-t border-dashed select-none [-webkit-touch-callout:none] in-[li:first-child]:border-transparent"
+			>
+				<ShoppingLine {...line}>{prices && <BestShop prices={prices} />}</ShoppingLine>
+				<GripVerticalIcon aria-hidden className="size-5 shrink-0 cursor-grab text-input pointer-coarse:hidden" />
 			</div>
 		</Reorder.Item>
 	);

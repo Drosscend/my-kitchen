@@ -110,22 +110,14 @@ export default function ShoppingList({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						</Point>
 					</ul>
 				</div>
-				<div className="flex justify-center gap-4 sm:gap-6">
+				<div className="flex justify-center">
 					<img
 						src={`/landing/${locale}/shopping-mobile.webp`}
 						width={780}
 						height={1560}
 						loading="lazy"
 						alt={t('feature_shopping.store.phone_alt')}
-						className="h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
-					/>
-					<img
-						src={`/landing/${locale}/shopping-basket.webp`}
-						width={780}
-						height={1560}
-						loading="lazy"
-						alt={t('feature_shopping.store.basket_alt')}
-						className="mt-10 h-fit w-[calc(50%-0.5rem)] max-w-64 phone-frame"
+						className="h-fit w-full max-w-72 phone-frame"
 					/>
 				</div>
 			</section>

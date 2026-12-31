@@ -16,13 +16,12 @@
 	},
 	"store": {
 		"title": "In de winkel, schap voor schap.",
-		"text": "De lijst volgt de schappen: groente en fruit, koeling, houdbaar, diepvries. Vink je een artikel af, dan gaat het van de lijst naar het mandje: op je scherm staat alleen nog wat je moet pakken.",
+		"text": "De lijst volgt de schappen: groente en fruit, koeling, houdbaar, diepvries. Vink je een artikel af, dan wordt het op zijn plek doorgestreept, met de hoeveelheid die je hebt gepakt.",
 		"move": "<strong>Ligt een product in jouw winkel ergens anders?</strong> Houd het ingedrukt en sleep het naar het juiste schap: de lijst onthoudt het.",
 		"hesitate": "<strong>Twijfel je of je nog hebt?</strong> Open het artikel: daar staat hoeveel er thuis ligt.",
-		"mistake": "<strong>Per ongeluk iets afgevinkt?</strong> Vanuit het mandje zet je het terug op de lijst.",
+		"mistake": "<strong>Per ongeluk iets afgevinkt?</strong> Haal het vinkje weg en je moet het weer kopen.",
 		"together": "<strong>Doen jullie samen boodschappen?</strong> <sharing>Deel de lijst met je gezin</sharing>: iedereen zet erop wat ontbreekt.",
-		"phone_alt": "Boodschappenlijst op een telefoon: nog 15 artikelen te kopen, schap voor schap, met de goedkoopste winkel, en 8 in het mandje.",
-		"basket_alt": "Inhoud van het mandje: tomaten, komkommer, avocado’s, yoghurt, gerookte zalm, basmatirijst, couscous en sponsjes."
+		"phone_alt": "Boodschappenlijst op een telefoon: nog 15 artikelen te kopen, schap voor schap, met de goedkoopste winkel, en 8 in het mandje."
 	},
 	"shops": {
 		"title": "De goedkoopste winkel, artikel voor artikel.",

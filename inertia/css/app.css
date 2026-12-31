@@ -211,20 +211,16 @@ input[type='number'] {
 		0 3px 4px -1px rgb(41 35 30 / 0.35);
 }
 
-/* One child, folded after a moment that leaves time to take a tick back. */
-@utility foldable {
-	display: grid;
-	grid-template-rows: 1fr;
+/* A pen stroke over each line of a name, once its row is `data-taken`. */
+@utility struck {
+	background: linear-gradient(var(--color-sage-foreground)) 0 55% / 0 2px no-repeat;
 
-	&[data-folded] {
-		display: none;
-		grid-template-rows: 0fr;
-		opacity: 0;
-		transition-property: display, grid-template-rows, opacity;
-		transition-duration: 260ms;
-		transition-delay: 350ms;
-		transition-timing-function: var(--ease-settle);
-		transition-behavior: allow-discrete;
+	@media (prefers-reduced-motion: no-preference) {
+		transition: background-size 300ms var(--ease-settle);
+	}
+
+	[data-taken] & {
+		background-size: 100% 2px;
 	}
 }
 

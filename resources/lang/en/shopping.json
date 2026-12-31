@@ -1,7 +1,6 @@
 {
 	"add_item": "Add an item",
 	"basket": {
-		"title": "Basket",
 		"progress": "{taken} of {total} taken",
 		"store": "Put my shopping away"
 	},
@@ -40,7 +39,6 @@
 	"picked": "{amount} taken",
 	"instead_of": "instead of {amount}",
 	"take": "{name}: I took some",
-	"put_back": "{name}: put back on the list",
 	"move": "{name}: move with Space, then the arrows",
 	"planned_recipes": "Planned recipes",
 	"unplan": "Remove {name}",

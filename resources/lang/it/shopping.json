@@ -1,7 +1,6 @@
 {
 	"add_item": "Aggiungi un articolo",
 	"basket": {
-		"title": "Carrello",
 		"progress": "{taken} di {total} presi",
 		"store": "Riponi la spesa"
 	},
@@ -26,7 +25,7 @@
 	"wanted": "Quanto comprarne?",
 	"taken": "Quanto ne hai preso?",
 	"i_wanted": "Ne volevi {amount}",
-	"put_in_basket": "Metti nel cestino",
+	"put_in_basket": "Metti nel carrello",
 	"in_stock": "{amount} in dispensa",
 	"how_many": "Quanto?",
 	"remove": "Togli dalla lista",
@@ -37,10 +36,9 @@
 	"see_pantry": "Vedi la mia dispensa",
 	"out_of_stock": "Niente in dispensa",
 	"to_buy": "{amount} da comprare",
-	"picked": "{amount} nel cestino",
+	"picked": "{amount} nel carrello",
 	"instead_of": "invece di {amount}",
 	"take": "{name}: ne ho preso",
-	"put_back": "{name}: rimetti nella lista",
 	"move": "{name}: sposta con Spazio e le frecce",
 	"planned_recipes": "Ricette previste",
 	"unplan": "Rimuovi {name}",

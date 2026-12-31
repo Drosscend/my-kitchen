@@ -16,13 +16,12 @@
 	},
 	"store": {
 		"title": "En la tienda, sección a sección.",
-		"text": "La lista va por secciones: fruta y verdura, refrigerados, alimentación, congelados. Marcas un artículo, sale de la lista y pasa a la cesta: la pantalla solo muestra lo que te queda por coger.",
+		"text": "La lista va por secciones: fruta y verdura, refrigerados, alimentación, congelados. Marcas un artículo y queda tachado en su sitio, con la cantidad que has cogido.",
 		"move": "<strong>¿Un producto está en otra sección en tu tienda?</strong> Mantenlo pulsado y arrástralo a la correcta: la lista lo recuerda.",
 		"hesitate": "<strong>¿Dudas si comprar más?</strong> Abre el artículo: su ficha te dice cuánto te queda en casa.",
-		"mistake": "<strong>Un artículo marcado por error</strong> vuelve a la lista desde la cesta.",
+		"mistake": "<strong>¿Un artículo marcado por error?</strong> Desmárcalo y vuelve a estar por comprar.",
 		"together": "<strong>¿Hacéis la compra entre varios?</strong> <sharing>Comparte la lista en familia</sharing>: cada uno añade lo que falta.",
-		"phone_alt": "Lista de la compra en el móvil: 15 artículos por comprar, sección a sección, con la tienda más barata, y 8 en la cesta.",
-		"basket_alt": "Contenido de la cesta: tomates, pepino, aguacates, yogures, salmón ahumado, arroz basmati, cuscús y estropajos."
+		"phone_alt": "Lista de la compra en el móvil: 15 artículos por comprar, sección a sección, con la tienda más barata, y 8 en la cesta."
 	},
 	"shops": {
 		"title": "La tienda más barata, artículo por artículo.",

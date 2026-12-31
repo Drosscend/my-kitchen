@@ -15,7 +15,7 @@ interface DialogSheetContentProps extends Omit<ComponentProps<typeof DialogConte
 }
 
 /**
- * Focusing the sheet rather than its first field keeps the keyboard down. In place, it would fold away with the row it
+ * Focusing the sheet rather than its first field keeps the keyboard down. In place, it would take the styles of the row it
  * opens from.
  */
 export function DialogSheetContent({ className, children, ...props }: DialogSheetContentProps) {

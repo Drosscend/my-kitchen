@@ -16,13 +16,12 @@
 	},
 	"store": {
 		"title": "Im Laden eine Abteilung nach der anderen.",
-		"text": "Die Liste geht nach Abteilungen: Obst und Gemüse, Kühlregal, Haltbares, Tiefkühlregal. Du hakst einen Artikel ab, er verlässt die Liste und landet im Korb: Der Bildschirm zeigt nur noch, was dir fehlt.",
+		"text": "Die Liste geht nach Abteilungen: Obst und Gemüse, Kühlregal, Haltbares, Tiefkühlregal. Du hakst einen Artikel ab, und er wird an Ort und Stelle durchgestrichen, mit der Menge, die du genommen hast.",
 		"move": "<strong>Steht ein Produkt in deinem Laden woanders?</strong> Halte es gedrückt und zieh es in die richtige Abteilung: Die Liste merkt es sich.",
 		"hesitate": "<strong>Unsicher, ob du noch etwas brauchst?</strong> Öffne den Artikel: Dort steht, wie viel du davon zu Hause hast.",
-		"mistake": "<strong>Aus Versehen abgehakt?</strong> Aus dem Korb geht der Artikel zurück auf die Liste.",
+		"mistake": "<strong>Aus Versehen abgehakt?</strong> Entferne den Haken, und der Artikel ist wieder zu kaufen.",
 		"together": "<strong>Ihr kauft zu mehreren ein?</strong> <sharing>Teilt die Liste in der Familie</sharing>: Alle setzen darauf, was fehlt.",
-		"phone_alt": "Einkaufsliste auf dem Handy: noch 15 Artikel zu kaufen, nach Abteilung sortiert, mit dem günstigsten Geschäft, und 8 im Korb.",
-		"basket_alt": "Inhalt des Korbs: Tomaten, Gurke, Avocados, Joghurt, Räucherlachs, Basmatireis, Couscous und Schwämme."
+		"phone_alt": "Einkaufsliste auf dem Handy: noch 15 Artikel zu kaufen, nach Abteilung sortiert, mit dem günstigsten Geschäft, und 8 im Korb."
 	},
 	"shops": {
 		"title": "Das günstigste Geschäft, Artikel für Artikel.",

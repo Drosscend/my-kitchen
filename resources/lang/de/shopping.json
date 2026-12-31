@@ -1,7 +1,6 @@
 {
 	"add_item": "Artikel hinzufügen",
 	"basket": {
-		"title": "Korb",
 		"progress": "{taken} von {total} genommen",
 		"store": "Einkäufe einräumen"
 	},
@@ -40,7 +39,6 @@
 	"picked": "{amount} genommen",
 	"instead_of": "statt {amount}",
 	"take": "{name}: habe ich genommen",
-	"put_back": "{name}: zurück auf die Liste",
 	"move": "{name}: mit Leertaste und Pfeiltasten verschieben",
 	"planned_recipes": "Geplante Rezepte",
 	"unplan": "{name} entfernen",

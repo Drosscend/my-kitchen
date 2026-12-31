@@ -1,8 +1,7 @@
 {
 	"add_item": "Adicionar um item",
 	"basket": {
-		"title": "Carrinho",
-		"progress": "{taken} de {total} na cesta",
+		"progress": "{taken} de {total} no carrinho",
 		"store": "Guardar minhas compras"
 	},
 	"in_basket": "No carrinho",
@@ -26,7 +25,7 @@
 	"wanted": "Quanto comprar?",
 	"taken": "Quanto você pegou?",
 	"i_wanted": "Você queria {amount}",
-	"put_in_basket": "Colocar na cesta",
+	"put_in_basket": "Colocar no carrinho",
 	"in_stock": "{amount} em estoque",
 	"how_many": "Quanto?",
 	"remove": "Tirar da lista",
@@ -37,10 +36,9 @@
 	"see_pantry": "Ver minha despensa",
 	"out_of_stock": "Nada em estoque",
 	"to_buy": "{amount} para comprar",
-	"picked": "{amount} na cesta",
+	"picked": "{amount} no carrinho",
 	"instead_of": "em vez de {amount}",
 	"take": "{name}: já peguei",
-	"put_back": "{name}: devolver à lista",
 	"move": "{name}: mover com Espaço e as setas",
 	"planned_recipes": "Receitas planejadas",
 	"unplan": "Remover {name}",

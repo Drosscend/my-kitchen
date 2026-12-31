@@ -94,15 +94,15 @@ export default function Shopping({
 					/>
 				)}
 
-				{toBuy === 0 && !flash.purchased && (
+				{items.length === 0 && !flash.purchased && (
 					<Empty className="mb-6 rounded-xl border bg-card">
 						<EmptyHeader>
 							<EmptyMedia variant="icon">
 								<ShoppingBasketIcon />
 							</EmptyMedia>
-							<EmptyTitle>{items.length > 0 ? t('shopping.all_in_basket') : t('shopping.empty')}</EmptyTitle>
+							<EmptyTitle>{t('shopping.empty')}</EmptyTitle>
 						</EmptyHeader>
-						{canScan && items.length === 0 && <ScanReceipt size="lg" className="h-12 px-6 text-base" />}
+						{canScan && <ScanReceipt size="lg" className="h-12 px-6 text-base" />}
 					</Empty>
 				)}
 
@@ -118,9 +118,9 @@ export default function Shopping({
 						/>
 					) : (
 						<>
-							{toBuy > 0 && (
-								<p className="mb-7 text-[15px] text-muted-foreground tabular-nums">
-									{t('shopping.to_buy_count', { count: toBuy })}
+							{items.length > 0 && (
+								<p className="mb-7 text-[15px] text-muted-foreground tabular-nums max-sm:mb-2 max-sm:min-h-[2lh]">
+									{toBuy > 0 ? t('shopping.to_buy_count', { count: toBuy }) : t('shopping.all_in_basket')}
 									{prices.estimate && <ShoppingEstimate estimate={prices.estimate} />}
 								</p>
 							)}

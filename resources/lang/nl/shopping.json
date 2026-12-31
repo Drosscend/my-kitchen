@@ -1,7 +1,6 @@
 {
 	"add_item": "Artikel toevoegen",
 	"basket": {
-		"title": "Mandje",
 		"progress": "{taken} van {total} gepakt",
 		"store": "Boodschappen opbergen"
 	},
@@ -40,7 +39,6 @@
 	"picked": "{amount} gepakt",
 	"instead_of": "in plaats van {amount}",
 	"take": "{name}: gepakt",
-	"put_back": "{name}: terug op de lijst",
 	"move": "{name}: verplaatsen met spatie en de pijltjes",
 	"planned_recipes": "Geplande recepten",
 	"unplan": "{name} verwijderen",

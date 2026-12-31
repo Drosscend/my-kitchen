@@ -131,7 +131,7 @@ function PartCard({
 	part: Part;
 	isOpen: boolean;
 	isEmpty: boolean;
-	summary?: ReactNode;
+	summary: ReactNode;
 	children: ReactNode;
 }) {
 	const t = useTranslate();
@@ -146,7 +146,7 @@ function PartCard({
 				<p className="py-4 text-base text-muted-foreground">{t(`shopping.shops.empty.${part}`)}</p>
 			) : (
 				<>
-					{summary && <p className="text-[15px] text-muted-foreground tabular-nums">{summary}</p>}
+					<p className="min-h-lh text-[15px] text-muted-foreground tabular-nums">{summary}</p>
 					{children}
 				</>
 			)}
@@ -170,11 +170,14 @@ export function ShopView({ shop, items, plannedRecipes, prices, catalog }: ShopV
 	const pricesOf = new Map(prices.items.map((itemPrices) => [itemPrices.itemId, itemPrices]));
 	const elsewhereItems = items.filter(({ id }) => shop.elsewhereItemIds.includes(id));
 	const hereItems = items.filter(({ id }) => !shop.elsewhereItemIds.includes(id));
-	const toTakeHere = hereItems.filter(({ taken }) => !taken);
-	const toTakeElsewhere = elsewhereItems.filter(({ taken }) => !taken);
-	const bestCount = toTakeHere.filter(({ id }) => shop.bestItemIds.includes(id)).length;
-	const unknownCount = toTakeHere.filter(({ id }) => !pricesOf.has(id)).length;
-	const counts = { here: toTakeHere.length, elsewhere: toTakeElsewhere.length, deals: shop.deals.length };
+	const bestCount = hereItems.filter(({ id }) => shop.bestItemIds.includes(id)).length;
+	const unknownCount = hereItems.filter(({ id }) => !pricesOf.has(id)).length;
+
+	const counts = {
+		here: hereItems.filter(({ taken }) => !taken).length,
+		elsewhere: elsewhereItems.filter(({ taken }) => !taken).length,
+		deals: shop.deals.length,
+	};
 
 	const lineOf = (item: ShoppingItem) => ({
 		item,
@@ -203,7 +206,7 @@ export function ShopView({ shop, items, plannedRecipes, prices, catalog }: ShopV
 				<PartCard
 					part="here"
 					isOpen={openPart === 'here'}
-					isEmpty={counts.here === 0}
+					isEmpty={hereItems.length === 0}
 					summary={
 						<>
 							{bestCount > 0 && (
@@ -215,55 +218,44 @@ export function ShopView({ shop, items, plannedRecipes, prices, catalog }: ShopV
 					}
 				>
 					{[...Map.groupBy(hereItems, ({ aisle }) => aisle)].map(([aisle, aisleItems]) => (
-						<section
-							key={aisle}
-							data-swatch={AISLE_SWATCHES[aisle]}
-							data-folded={aisleItems.every(({ taken }) => taken) ? '' : undefined}
-							className="foldable"
-						>
-							<div className="min-h-0 overflow-hidden">
-								<h3 className="flex h-9 items-center gap-2 pt-1.5 text-sm text-muted-foreground">
-									<span aria-hidden className="size-2.5 rounded-full bg-(--swatch)" />
-									{t(`catalog.aisles.${aisle}`)}
-								</h3>
-								<div className="overflow-hidden">
-									<ul className="-mt-px">
-										{aisleItems.map((item) => (
-											<li key={item.id} data-folded={item.taken ? '' : undefined} className="foldable">
-												<HereLine shop={shop} {...lineOf(item)} />
-											</li>
-										))}
-									</ul>
-								</div>
-							</div>
+						<section key={aisle} data-swatch={AISLE_SWATCHES[aisle]}>
+							<h3 className="flex h-9 items-center gap-2 pt-1.5 text-sm text-muted-foreground">
+								<span aria-hidden className="size-2.5 rounded-full bg-(--swatch)" />
+								{t(`catalog.aisles.${aisle}`)}
+							</h3>
+							<ul className="divide-y divide-dashed">
+								{aisleItems.map((item) => (
+									<li key={item.id}>
+										<HereLine shop={shop} {...lineOf(item)} />
+									</li>
+								))}
+							</ul>
 						</section>
 					))}
 				</PartCard>
 				<PartCard
 					part="elsewhere"
 					isOpen={openPart === 'elsewhere'}
-					isEmpty={counts.elsewhere === 0}
+					isEmpty={elsewhereItems.length === 0}
 					summary={
 						shop.gain > 0 && (
 							<b className="text-sage-foreground">{t('shopping.shops.gain', { amount: money(shop.gain) })}</b>
 						)
 					}
 				>
-					<div className="overflow-hidden">
-						<ul className="-mt-px">
-							{elsewhereItems.map((item) => {
-								const line = lineOf(item);
+					<ul className="divide-y divide-dashed">
+						{elsewhereItems.map((item) => {
+							const line = lineOf(item);
 
-								return (
-									<li key={item.id} data-folded={item.taken ? '' : undefined} className="foldable">
-										<ShoppingLine {...line}>
-											{line.prices && <PriceElsewhere prices={line.prices} shop={shop.shop} />}
-										</ShoppingLine>
-									</li>
-								);
-							})}
-						</ul>
-					</div>
+							return (
+								<li key={item.id}>
+									<ShoppingLine {...line}>
+										{line.prices && <PriceElsewhere prices={line.prices} shop={shop.shop} />}
+									</ShoppingLine>
+								</li>
+							);
+						})}
+					</ul>
 				</PartCard>
 				<PartCard
 					part="deals"

@@ -1,7 +1,6 @@
 {
 	"add_item": "Ajouter un article",
 	"basket": {
-		"title": "Panier",
 		"progress": "{taken} sur {total} pris",
 		"store": "Ranger mes achats"
 	},
@@ -40,7 +39,6 @@
 	"picked": "{amount} pris",
 	"instead_of": "au lieu de {amount}",
 	"take": "{name} : j’en ai pris",
-	"put_back": "{name} : remettre dans la liste",
 	"move": "{name} : déplacer avec Espace puis les flèches",
 	"planned_recipes": "Recettes prévues",
 	"unplan": "Retirer {name}",

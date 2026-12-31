@@ -16,13 +16,12 @@
 	},
 	"store": {
 		"title": "En magasin, un rayon après l’autre.",
-		"text": "La liste va de rayon en rayon : fruits et légumes, frais, épicerie, surgelés. Tu coches un article, il quitte la liste et rejoint le panier : l’écran ne montre plus que ce qu’il te reste à prendre.",
+		"text": "La liste va de rayon en rayon : fruits et légumes, frais, épicerie, surgelés. Tu coches un article, il est barré sans changer de place, avec la quantité que tu as prise.",
 		"move": "<strong>Un produit rangé ailleurs dans ton magasin ?</strong> Maintiens-le appuyé et glisse-le dans le bon rayon : la liste s’en souvient.",
 		"hesitate": "<strong>Tu hésites à en reprendre ?</strong> Ouvre l’article : sa fiche indique ce qu’il t’en reste chez toi.",
-		"mistake": "<strong>Un article coché par erreur</strong> revient dans la liste depuis le panier.",
+		"mistake": "<strong>Un article coché par erreur ?</strong> Décoche-le : il est de nouveau à acheter.",
 		"together": "<strong>Vous faites les courses à plusieurs ?</strong> <sharing>Partage la liste en famille</sharing> : chacun y ajoute ce qui manque.",
-		"phone_alt": "Liste de courses sur téléphone : 15 articles encore à acheter, rayon par rayon, avec le magasin le moins cher, et 8 dans le panier.",
-		"basket_alt": "Contenu du panier : tomates, concombre, avocats, yaourts, saumon fumé, riz basmati, semoule et éponges."
+		"phone_alt": "Liste de courses sur téléphone : 15 articles encore à acheter, rayon par rayon, avec le magasin le moins cher, et 8 dans le panier."
 	},
 	"shops": {
 		"title": "Le magasin le moins cher, article par article.",

@@ -1,7 +1,6 @@
 {
 	"add_item": "Añadir un artículo",
 	"basket": {
-		"title": "Cesta",
 		"progress": "{taken} de {total} en la cesta",
 		"store": "Guardar mi compra"
 	},
@@ -40,7 +39,6 @@
 	"picked": "{amount} en la cesta",
 	"instead_of": "en vez de {amount}",
 	"take": "{name}: ya lo tengo",
-	"put_back": "{name}: devolver a la lista",
 	"move": "{name}: mover con Espacio y las flechas",
 	"planned_recipes": "Recetas previstas",
 	"unplan": "Quitar {name}",
