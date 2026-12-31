@@ -24,13 +24,17 @@ const KILOGRAM: Amount = { quantity: 1000, unit: 'g', container: 'packet', size:
 
 const TODAY = '2026-12-30';
 
+const CARREFOUR = { name: 'Carrefour', town: 'Auch' };
+
+const LIDL = { name: 'Lidl', town: 'Auch' };
+
 const CHICKEN = { id: 'chicken', name: 'Poulet' };
 
 function purchase(tripId: string, price: number, changes: Partial<PricedPurchase> = {}): PricedPurchase {
 	return {
 		tripId,
 		boughtOn: '2026-12-30',
-		shop: 'Carrefour',
+		shop: CARREFOUR,
 		ingredientId: 'chicken',
 		name: 'Poulet',
 		category: 'meat',
@@ -43,15 +47,15 @@ function purchase(tripId: string, price: number, changes: Partial<PricedPurchase
 test.group('Prices', () => {
 	test('compares packs of different sizes, by the kilogram', ({ assert }) => {
 		const half = { ...KILOGRAM, quantity: 500, size: 500 };
-		const book = priceBook([purchase('b', 990), purchase('a', 445, { amount: half, shop: 'Lidl' })], 'EUR', TODAY);
+		const book = priceBook([purchase('b', 990), purchase('a', 445, { amount: half, shop: LIDL })], 'EUR', TODAY);
 
 		const history = book.historyOf(CHICKEN);
 
 		assert.equal(history?.cents, 990);
 		assert.equal(history?.change, 100);
 		assert.containsSubset(history?.shops, [
-			{ shop: 'Lidl', cents: 890, isCheapest: true },
-			{ shop: 'Carrefour', cents: 990, isCheapest: false },
+			{ shop: LIDL, cents: 890, isCheapest: true },
+			{ shop: CARREFOUR, cents: 990, isCheapest: false },
 		]);
 	});
 
@@ -117,20 +121,37 @@ test.group('Prices', () => {
 	test('forgets the shops of more than a year ago, and keeps one name for each', ({ assert }) => {
 		const book = priceBook(
 			[
-				purchase('c', 990, { shop: 'LIDL' }),
-				purchase('b', 900, { shop: 'Lidl', boughtOn: '2026-11-01' }),
+				purchase('c', 990, { shop: { name: 'LIDL', town: 'AUCH' } }),
+				purchase('b', 900, { shop: LIDL, boughtOn: '2026-11-01' }),
 				purchase('a', 500, { boughtOn: '2025-12-29' }),
 			],
 			'EUR',
 			TODAY,
 		);
 
-		assert.deepEqual(book.shops, ['LIDL']);
+		assert.deepEqual(book.shops, [{ name: 'LIDL', town: 'AUCH' }]);
 		assert.deepEqual(
-			book.historyOf(CHICKEN)?.shops.map(({ shop, cents }) => [shop, cents]),
+			book.historyOf(CHICKEN)?.shops.map(({ shop, cents }) => [shop.name, cents]),
 			[['LIDL', 990]],
 		);
 		assert.lengthOf(book.historyOf(CHICKEN)?.purchases ?? [], 3);
+	});
+
+	test('takes two shops of a chain for two shops, in the comparison and for a rise', ({ assert }) => {
+		const elsewhere = { ...CARREFOUR, town: 'Toulouse Purpan' };
+
+		const book = priceBook(
+			[purchase('b', 990), purchase('a', 800, { shop: elsewhere, boughtOn: '2026-11-19' })],
+			'EUR',
+			TODAY,
+		);
+
+		assert.deepEqual(book.shops, [CARREFOUR, elsewhere]);
+		assert.containsSubset(book.historyOf(CHICKEN)?.shops, [
+			{ shop: elsewhere, cents: 800, isCheapest: true },
+			{ shop: CARREFOUR, cents: 990, isCheapest: false },
+		]);
+		assert.isNull(book.riseOf(CHICKEN, 'b'));
 	});
 
 	test('takes {next} beside 1000 for a deal: {isDeal}')
@@ -139,11 +160,11 @@ test.group('Prices', () => {
 			{ next: 1090, isDeal: false },
 		])
 		.run(({ assert }, { next, isDeal }) => {
-			const book = priceBook([purchase('b', 1000, { shop: 'Lidl' }), purchase('a', next)], 'EUR', TODAY);
+			const book = priceBook([purchase('b', 1000, { shop: LIDL }), purchase('a', next)], 'EUR', TODAY);
 			const shops = book.historyOf(CHICKEN)?.shops ?? [];
 
-			assert.equal(dealIn(shops, 'Lidl') !== null, isDeal);
-			assert.isNull(dealIn(shops, 'Carrefour'));
+			assert.equal(dealIn(shops, LIDL) !== null, isDeal);
+			assert.isNull(dealIn(shops, CARREFOUR));
 		});
 
 	test('tells the usual price, a low one and the extremes of the last three years', ({ assert }) => {
@@ -236,7 +257,7 @@ test.group('Prices', () => {
 
 	test('points out a rise in the same shop only', ({ assert }) => {
 		const before = purchase('a', 800, { boughtOn: '2026-11-19' });
-		const book = priceBook([purchase('c', 990), purchase('b', 500, { shop: 'Lidl' }), before], 'EUR', TODAY);
+		const book = priceBook([purchase('c', 990), purchase('b', 500, { shop: LIDL }), before], 'EUR', TODAY);
 		const slight = priceBook([purchase('b', 850), before], 'EUR', TODAY);
 
 		assert.deepEqual(book.riseOf(CHICKEN, 'c'), {
@@ -268,7 +289,7 @@ async function storeReceipt(
 
 	const stored = await action.execute(user, {
 		householdId: householdId.toString(),
-		shop,
+		shop: { name: shop, town: null },
 		boughtOn,
 		total: price,
 		isStocked: false,
@@ -306,7 +327,7 @@ test.group('Prices of a household', (group) => {
 		const prices = await shoppingPrices.execute(ada, household);
 		const trip = await shoppingTrip.execute(ada, household, lastTrip);
 
-		assert.containsSubset(prices?.items, [{ unit: 'g', shops: [{ shop: 'Lidl', cents: 1000 }] }]);
+		assert.containsSubset(prices?.items, [{ unit: 'g', shops: [{ shop: { name: 'Lidl' }, cents: 1000 }] }]);
 		assert.equal(trip?.items[0].rise?.percent, 25);
 	});
 
@@ -396,12 +417,17 @@ test.group('Prices of a household', (group) => {
 
 		const chicken = valueOf(listed).added[0].id;
 		const prices = await shoppingPrices.execute(ada, household);
-		const lidl = prices?.shops.find(({ shop }) => shop === 'Lidl');
-		const superU = prices?.shops.find(({ shop }) => shop === 'Super U');
+		const lidl = prices?.shops.find(({ shop }) => shop.name === 'Lidl');
+		const superU = prices?.shops.find(({ shop }) => shop.name === 'Super U');
 
 		assert.containsSubset(lidl, { bestItemIds: [], elsewhereItemIds: [chicken], gain: 100 });
 		assert.containsSubset(lidl?.deals, [
-			{ name: 'Riz basmati', cents: 200, stock: { quantity: 1500, unit: 'g' }, next: { shop: 'Super U', cents: 300 } },
+			{
+				name: 'Riz basmati',
+				cents: 200,
+				stock: { quantity: 1500, unit: 'g' },
+				next: { shop: { name: 'Super U' }, cents: 300 },
+			},
 		]);
 		assert.containsSubset(superU, { bestItemIds: [chicken], elsewhereItemIds: [], gain: 0 });
 		assert.lengthOf(superU?.deals ?? [], 0);

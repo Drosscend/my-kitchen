@@ -1,7 +1,7 @@
 {
 	"translation": "This page is a translation: only the French version is binding.",
 	"title": "Legal notice",
-	"updated": "Updated on 30 December 2026",
+	"updated": "Updated on 31 December 2026",
 	"publisher": {
 		"title": "Publisher",
 		"text": "Mon Garde-Manger is published on a personal basis by Kévin Véronési, who is also its publication director.",
@@ -48,7 +48,7 @@
 		"deletion_title": "Deleting the account",
 		"deletion": "When you delete your account, you can say why. Your answer is sent by email to the publisher with the age of the account, without your name or address, and the reason you chose is counted in the audience measurement. It is only used to improve the application.",
 		"content_title": "Pantry, shopping and recipes",
-		"content": "Ingredients, their packs and expiry dates, the shopping list, your purchases with their shop and price, and the recipes belong to your household. Only its members and the assistants they allow have access to them, apart from what you share yourself in cooking mode.",
+		"content": "Ingredients, their packs and expiry dates, the shopping list, your purchases with their shop, its town or district, their price and the text of their line on the receipt, and the recipes belong to your household. Only its members and the assistants they allow have access to them, apart from what you share yourself in cooking mode.",
 		"cooking_title": "Shared cooking mode",
 		"cooking": "Starting a cooking session creates a copy of the recipe, which anyone who knows its six-digit code can read without an account. It stops being accessible six hours after its last change, or after the end of the last timer if that comes later, and is then deleted.",
 		"google_title": "Signing in with Google",
@@ -56,7 +56,7 @@
 		"assistants_title": "Connected assistants",
 		"assistants": "When you allow an assistant (Claude, ChatGPT…) on the consent page, it can read and change, on your behalf, the pantry, the shopping list, the purchases and the recipes of all your households. The application keeps this authorisation, the name of the assistant, the dates it was allowed and last used, and its tokens as hashes. What the assistant reads is then processed by its publisher, according to its own privacy policy, sometimes outside the European Union. You can revoke this access at any time from your account.",
 		"receipts_title": "Reading receipts",
-		"receipts": "When you scan a receipt, the picture or the PDF and the names of the products of your household are sent to Anthropic, in the United States, whose Claude model reads the lines. Your name and address are not attached, but what is printed on the receipt can be seen: hide a card number if you do not want to send it. The application deletes the file as soon as it is read and only keeps the lines. Anthropic may keep what was sent for 30 days, and longer if it detects abuse. You can record your purchases without scanning a receipt.",
+		"receipts": "When you scan a receipt, the picture or the PDF and the names of the products and shops of your household, with their towns, are sent to Anthropic, in the United States, whose Claude model reads the lines. Your name and address are not attached, but what is printed on the receipt can be seen: hide a card number if you do not want to send it. The application deletes the file as soon as it is read and only keeps the shop, its town or district, the date, the total and the lines. Anthropic may keep what was sent for 30 days, and longer if it detects abuse. You can record your purchases without scanning a receipt.",
 		"mails_title": "Emails",
 		"mails": "Your address is only used for emails about your account: address confirmation, password reset, security alerts, household invitations and expiry reminders. These reminders are on by default and can be turned off from your account or with the one-click unsubscribe of your mailbox. You are sent no newsletter and no commercial message.",
 		"mails_memory": "So as not to send you the same reminder twice, the application remembers the packs already mentioned and the date of sending.",

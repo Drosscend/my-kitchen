@@ -1,5 +1,6 @@
 import { DateTime } from 'luxon';
 import type { Locale } from '#core/domain/locale';
+import type { Shop } from '#inventory/domain/shop';
 
 export const CURRENCY_VALUES = ['EUR', 'PLN', 'BRL', 'GBP', 'USD', 'CHF', 'CAD'] as const;
 
@@ -40,8 +41,10 @@ const COMMON_SHOPS: Record<Locale, string[]> = {
 /**
  * The shops of the household, the last one first, then those of the country.
  */
-export function suggestedShops(recent: string[], locale: Locale) {
-	return [...new Set([...recent, ...COMMON_SHOPS[locale]])].slice(0, 3);
+export function suggestedShops(recent: Shop[], locale: Locale): Shop[] {
+	const others = COMMON_SHOPS[locale].filter((common) => recent.every(({ name }) => name !== common));
+
+	return [...recent, ...others.map((name) => ({ name, town: null }))];
 }
 
 interface PaidTrip {

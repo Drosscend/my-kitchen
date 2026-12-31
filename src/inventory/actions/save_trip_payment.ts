@@ -23,7 +23,12 @@ export class SaveTripPayment {
 	static readonly validator = vine.create({
 		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
 		id: vine.string(),
-		shop: vine.string().trim().minLength(1).maxLength(60).nullable(),
+		shop: vine
+			.object({
+				name: vine.string().trim().minLength(1).maxLength(60),
+				town: vine.string().trim().minLength(1).maxLength(60).nullable(),
+			})
+			.nullable(),
 		total: vine.number().withoutDecimals().min(1).max(100_000_000).nullable(),
 		nonFoodTotal: vine.number().withoutDecimals().min(0).nullable(),
 	});

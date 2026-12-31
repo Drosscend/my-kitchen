@@ -1,7 +1,7 @@
 {
 	"translation": "Diese Seite ist eine Übersetzung: Rechtlich verbindlich ist allein die französische Fassung.",
 	"title": "Impressum",
-	"updated": "Stand: 30. Dezember 2026",
+	"updated": "Stand: 31. Dezember 2026",
 	"publisher": {
 		"title": "Anbieter der Website",
 		"text": "Mon Garde-Manger wird privat von Kévin Véronési betrieben, zugleich verantwortlich für den Inhalt.",
@@ -48,7 +48,7 @@
 		"deletion_title": "Löschung des Kontos",
 		"deletion": "Wenn du dein Konto löschst, kannst du sagen, warum. Deine Antwort geht per E-Mail an den Anbieter, zusammen mit dem Alter des Kontos, aber ohne deinen Namen und deine Adresse, und der gewählte Grund wird in der Reichweitenmessung gezählt. Sie dient nur dazu, die Anwendung zu verbessern.",
 		"content_title": "Vorrat, Einkauf und Rezepte",
-		"content": "Zutaten, ihre Packungen und Ablaufdaten, die Einkaufsliste, deine Einkäufe mit Geschäft und Preis und die Rezepte gehören zu deinem Haushalt. Zugriff haben nur seine Mitglieder und die Assistenten, denen sie es erlauben, abgesehen von dem, was du selbst im Kochmodus teilst.",
+		"content": "Zutaten, ihre Packungen und Ablaufdaten, die Einkaufsliste, deine Einkäufe mit Geschäft, dessen Ort oder Stadtteil, Preis und dem Text ihrer Zeile auf dem Kassenbon und die Rezepte gehören zu deinem Haushalt. Zugriff haben nur seine Mitglieder und die Assistenten, denen sie es erlauben, abgesehen von dem, was du selbst im Kochmodus teilst.",
 		"cooking_title": "Geteilter Kochmodus",
 		"cooking": "Beim Start einer Kochsitzung entsteht eine Kopie des Rezepts, die alle, die den sechsstelligen Code kennen, ohne Konto aufrufen können. Sechs Stunden nach der letzten Änderung, oder nach dem Ende des letzten Timers, falls dieser später abläuft, ist sie nicht mehr zugänglich und wird anschließend gelöscht.",
 		"google_title": "Anmeldung mit Google",
@@ -56,7 +56,7 @@
 		"assistants_title": "Verbundene Assistenten",
 		"assistants": "Wenn du einem Assistenten (Claude, ChatGPT…) auf der Freigabeseite den Zugriff erlaubst, kann er in deinem Namen Vorrat, Einkaufsliste, Einkäufe und Rezepte aller deiner Haushalte lesen und ändern. Die Anwendung speichert diese Freigabe, den Namen des Assistenten, das Datum der Freigabe und der letzten Nutzung sowie seine Tokens als Hash. Was der Assistent liest, verarbeitet anschließend sein Anbieter gemäß seiner eigenen Datenschutzerklärung, teils außerhalb der Europäischen Union. Du kannst diesen Zugriff jederzeit über dein Konto widerrufen.",
 		"receipts_title": "Lesen der Kassenbons",
-		"receipts": "Wenn du einen Kassenbon scannst, werden das Bild oder die PDF-Datei und die Namen der Produkte deines Haushalts an Anthropic in den USA gesendet, dessen Modell Claude die Zeilen liest. Dein Name und deine Adresse werden nicht mitgeschickt, aber alles auf dem Bon Gedruckte ist sichtbar: Verdecke eine Kartennummer, wenn du sie nicht senden möchtest. Die Anwendung löscht die Datei, sobald sie gelesen ist, und behält nur die Zeilen. Anthropic kann das Gesendete 30 Tage aufbewahren, bei erkanntem Missbrauch länger. Du kannst deine Einkäufe auch ohne Scan notieren.",
+		"receipts": "Wenn du einen Kassenbon scannst, werden das Bild oder die PDF-Datei und die Namen der Produkte und der Geschäfte deines Haushalts mit ihrem Ort an Anthropic in den USA gesendet, dessen Modell Claude die Zeilen liest. Dein Name und deine Adresse werden nicht mitgeschickt, aber alles auf dem Bon Gedruckte ist sichtbar: Verdecke eine Kartennummer, wenn du sie nicht senden möchtest. Die Anwendung löscht die Datei, sobald sie gelesen ist, und behält nur das Geschäft, dessen Ort oder Stadtteil, das Datum, die Summe und die Zeilen. Anthropic kann das Gesendete 30 Tage aufbewahren, bei erkanntem Missbrauch länger. Du kannst deine Einkäufe auch ohne Scan notieren.",
 		"mails_title": "E-Mails",
 		"mails": "Deine Adresse wird nur für E-Mails zu deinem Konto verwendet: Bestätigung der Adresse, Zurücksetzen des Passworts, Sicherheitshinweise, Einladungen in einen Haushalt und Ablaufwarnungen. Diese Warnungen sind standardmäßig eingeschaltet und lassen sich über dein Konto oder die Ein-Klick-Abmeldung deines E-Mail-Programms abschalten. Du bekommst weder Newsletter noch Werbung.",
 		"mails_memory": "Damit du dieselbe Warnung nicht zweimal bekommst, merkt sich die Anwendung die bereits gemeldeten Packungen und das Versanddatum.",

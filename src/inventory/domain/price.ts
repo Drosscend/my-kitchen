@@ -1,14 +1,15 @@
 import { DateTime } from 'luxon';
-import { normalizeText, productKey } from '#core/text';
+import { productKey } from '#core/text';
 import { addAmounts, type Amount } from '#inventory/domain/amount';
 import { NO_PACK, quantityInUnit, type Pack } from '#inventory/domain/ingredient';
+import { isSameShop, shopKey, type Shop } from '#inventory/domain/shop';
 import { isComparedWith, type Currency } from '#inventory/domain/spending';
 import type { Container, IngredientCategory, IngredientUnit } from '#inventory/domain/catalog';
 
 export interface PricedPurchase {
 	tripId: string;
 	boughtOn: string;
-	shop: string | null;
+	shop: Shop | null;
 	ingredientId: string | null;
 	name: string;
 	category: IngredientCategory;
@@ -49,7 +50,7 @@ export interface PriceComparison extends UnitPrice {
 	/**
 	 * The last price of each shop over a year, the cheapest first.
 	 */
-	shops: { shop: string; boughtOn: string; cents: number; isCheapest: boolean }[];
+	shops: { shop: Shop; boughtOn: string; cents: number; isCheapest: boolean }[];
 }
 
 export interface PriceHistory extends PriceComparison {
@@ -77,7 +78,7 @@ export interface PriceHistory extends PriceComparison {
 	purchases: {
 		tripId: string;
 		boughtOn: string;
-		shop: string | null;
+		shop: Shop | null;
 		amount: Amount;
 		price: number;
 		cents: number;
@@ -91,10 +92,6 @@ interface PricedProduct {
 
 function unitCents({ amount, price }: Pick<PricedPurchase, 'amount' | 'price'>) {
 	return Math.round((price / amount.quantity) * (amount.unit === 'piece' ? 1 : 1000));
-}
-
-function shopKey(shop: string | null) {
-	return normalizeText(shop ?? '');
 }
 
 /**
@@ -179,23 +176,23 @@ export function percentAbove(cents: number, base: number) {
 /**
  * Where a product stands in a shop: at its best price, cheaper elsewhere, or with nothing to compare.
  */
-export function shopStanding(shops: PriceComparison['shops'], shop: string) {
+export function shopStanding(shops: PriceComparison['shops'], shop: Shop) {
 	const [best, ...others] = shops;
 
 	if (others.length === 0) {
 		return 'uncompared';
 	}
 
-	return shops.find((candidate) => candidate.shop === shop)?.cents === best.cents ? 'best' : 'elsewhere';
+	return shops.find((candidate) => isSameShop(candidate.shop, shop))?.cents === best.cents ? 'best' : 'elsewhere';
 }
 
 /**
  * Null unless the shop is cheaper than every other one by enough to notice.
  */
-export function dealIn(shops: PriceComparison['shops'], shop: string) {
+export function dealIn(shops: PriceComparison['shops'], shop: Shop) {
 	const [best, next] = shops;
 
-	if (!next || best.shop !== shop) {
+	if (!next || !isSameShop(best.shop, shop)) {
 		return null;
 	}
 
@@ -344,10 +341,15 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency, today
 	const comparedSince = monthsBefore(today, COMPARED_MONTHS);
 	const curveSince = monthsBefore(today, CURVE_MONTHS);
 
-	const recentByShop = Map.groupBy(
-		purchases.filter(({ shop, boughtOn }) => shop !== null && boughtOn >= comparedSince),
-		({ shop }) => shopKey(shop),
-	);
+	/**
+	 * The last one visited first, each as it was last written.
+	 */
+	const shops = [
+		...Map.groupBy(
+			purchases.flatMap(({ shop, boughtOn }) => (shop !== null && boughtOn >= comparedSince ? [shop] : [])),
+			shopKey,
+		).values(),
+	].map(([last]) => last);
 
 	const ranks = new Map(purchases.map((purchase, index) => [purchase, index]));
 	const byIngredient = Map.groupBy(purchases, ({ ingredientId }) => ingredientId);
@@ -385,7 +387,7 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency, today
 						.filter(({ boughtOn }) => boughtOn >= comparedSince)
 						.map((purchase) => ({
 							...purchase,
-							shop: recentByShop.get(shopKey(purchase.shop))?.[0].shop ?? null,
+							shop: shops.find((shop) => purchase.shop !== null && isSameShop(shop, purchase.shop)) ?? null,
 						})),
 				),
 			}
@@ -454,12 +456,13 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency, today
 		const found = purchasesOf(product);
 		const index = found.findIndex((purchase) => purchase.tripId === tripId);
 		const purchase = found[index];
+		const visited = purchase?.shop;
 
-		if (index === -1 || purchase.shop === null) {
+		if (!visited) {
 			return null;
 		}
 
-		const previous = found.slice(index + 1).find(({ shop }) => shopKey(shop) === shopKey(purchase.shop));
+		const previous = found.slice(index + 1).find(({ shop }) => shop !== null && isSameShop(shop, visited));
 
 		if (!previous) {
 			return null;
@@ -528,11 +531,6 @@ export function priceBook(purchases: PricedPurchase[], currency: Currency, today
 				.map(({ name, category, paid }) => ({ name, category, paid })),
 		};
 	}
-
-	/**
-	 * The last one visited first, each under the name it was last given.
-	 */
-	const shops = [...recentByShop.values()].flatMap(([{ shop }]) => shop ?? []);
 
 	return { currency, shops, priceOf, comparisonOf, historyOf, costOf, riseOf, yearOf };
 }

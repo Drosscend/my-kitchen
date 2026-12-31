@@ -5,6 +5,7 @@ import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { PriceCurve } from '~/components/price_curve';
 import { PriceSeason } from '~/components/price_season';
 import { ShopMark } from '~/components/shop_mark';
+import { ShopName } from '~/components/shop_name';
 import { ShopPrices } from '~/components/shop_prices';
 import { Stamp } from '~/components/stamp';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
@@ -95,12 +96,14 @@ function PriceDetails({ history }: { history: PriceHistory }) {
 							<Link
 								route="purchases.show"
 								routeParams={{ household: household.id, id: tripId }}
-								className="flex min-h-14 items-center gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+								className="flex min-h-14 items-center gap-3 rounded-md py-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 							>
-								<ShopMark shop={shop} />
+								<ShopMark name={shop?.name} />
 								<span className="min-w-0 flex-1">
-									<span className="block truncate text-base font-semibold">{shop ?? t('spending.some_shop')}</span>
-									<span className="block truncate text-muted-foreground">
+									<span className="block text-base leading-snug font-semibold">
+										<ShopName shop={shop} />
+									</span>
+									<span className="block text-muted-foreground">
 										{dates.day(boughtOn)} · {quantities.toBuy(amount)}
 									</span>
 								</span>

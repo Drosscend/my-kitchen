@@ -13,8 +13,10 @@ import {
 	type ReceiptUnreadableError,
 } from '#inventory/domain/receipt';
 import { ReceiptReadingIdentifier } from '#inventory/domain/receipt_reading_identifier';
+import { KnownShopsQuery } from '#inventory/queries/known_shops_query';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ReceiptUsageQuery } from '#inventory/queries/receipt_usage_query';
+import { RememberedLinesQuery } from '#inventory/queries/remembered_lines_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
 import { ReceiptReadingRepository } from '#inventory/repositories/receipt_reading_repository';
 import { ShoppingTripRepository } from '#inventory/repositories/shopping_trip_repository';
@@ -56,6 +58,8 @@ export class ReadReceipt {
 		private readonly household: HouseholdLock,
 		private readonly pantryProducts: PantryProductsQuery,
 		private readonly shoppingList: ShoppingListQuery,
+		private readonly knownShops: KnownShopsQuery,
+		private readonly rememberedLines: RememberedLinesQuery,
 		private readonly usage: ReceiptUsageQuery,
 		private readonly readings: ReceiptReadingRepository,
 		private readonly trips: ShoppingTripRepository,
@@ -68,7 +72,12 @@ export class ReadReceipt {
 		const products = await this.pantryProducts.execute(actor, householdId);
 		const items = await this.shoppingList.execute(actor, householdId);
 
-		if (!products || !items) {
+		const shops = await this.knownShops.execute(actor, householdId);
+		const remembered = await this.rememberedLines.execute(actor, householdId);
+
+		const isMember = products && items && shops && remembered;
+
+		if (!isMember) {
 			return err({ type: 'household_not_found' });
 		}
 
@@ -92,7 +101,7 @@ export class ReadReceipt {
 		}
 
 		const names = new Set([...items, ...products].map(({ name }) => name));
-		const raw = await this.reader.read(file, [...names], actor.locale);
+		const raw = await this.reader.read(file, { products: [...names], shops }, actor.locale);
 
 		if (!raw.ok) {
 			if (raw.error.type === 'receipt_reader_unavailable') {
@@ -102,7 +111,7 @@ export class ReadReceipt {
 			return raw;
 		}
 
-		const receipt = checkedReceipt(raw.value, products, today(actor.timeZone));
+		const receipt = checkedReceipt(raw.value, products, remembered, today(actor.timeZone));
 		const { shop, boughtOn, total } = receipt;
 
 		const isStored = await this.trips.isRecorded(householdId, { shop, boughtOn, total });

@@ -12,14 +12,15 @@ import { ShoppingList } from '~/components/shopping_list';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
 import { type Catalog, type CommonProduct } from '~/lib/catalog';
 import { type ShoppingPrices } from '~/lib/prices';
-import { type PantryProduct, type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
+import { shopLabel } from '~/lib/shop';
+import { type PantryProduct, type PlannedRecipe, type Shop, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { type InertiaProps } from '~/types';
 
 type PageProps = InertiaProps<{
 	items: ShoppingItem[];
 	plannedRecipes: PlannedRecipe[];
-	shops: string[];
+	shops: Shop[];
 	canScan: boolean;
 	receiptCount: number;
 	prices: ShoppingPrices;
@@ -42,12 +43,12 @@ export default function Shopping({
 	const t = useTranslate();
 	const { flash } = usePage();
 	const [chosenShop, setChosenShop] = useRemember<string | null>(null, 'shop');
-	const shop = prices.shops.find((candidate) => candidate.shop === chosenShop);
+	const shop = prices.shops.find((candidate) => shopLabel(candidate.shop) === chosenShop);
 
 	const picker = {
 		shops: prices.shops.map((candidate) => candidate.shop),
 		shop: shop?.shop ?? null,
-		onChange: setChosenShop,
+		onChange: (choice: Shop | null) => setChosenShop(choice && shopLabel(choice)),
 	};
 
 	return (
@@ -85,7 +86,7 @@ export default function Shopping({
 				<div data-listed={items.length > 0 ? '' : undefined} className="data-listed:pb-24">
 					{shop ? (
 						<ShopView
-							key={shop.shop}
+							key={shopLabel(shop.shop)}
 							shop={shop}
 							items={items}
 							plannedRecipes={plannedRecipes}

@@ -1,7 +1,7 @@
 {
 	"translation": "Ta strona jest tłumaczeniem: wiążąca jest wyłącznie wersja francuska.",
 	"title": "Informacje prawne",
-	"updated": "Aktualizacja: 30 grudnia 2026",
+	"updated": "Aktualizacja: 31 grudnia 2026",
 	"publisher": {
 		"title": "Wydawca serwisu",
 		"text": "Wydawcą serwisu Mon Garde-Manger jest osoba prywatna, Kévin Véronési, odpowiedzialna także za publikację treści.",
@@ -48,7 +48,7 @@
 		"deletion_title": "Usunięcie konta",
 		"deletion": "Usuwając konto, możesz podać powód. Odpowiedź trafia e-mailem do wydawcy razem z wiekiem konta, bez twojego imienia i adresu, a wybrany powód jest liczony w statystykach odwiedzin. Służy to wyłącznie ulepszaniu aplikacji.",
 		"content_title": "Spiżarnia, zakupy i przepisy",
-		"content": "Produkty, ich opakowania i daty ważności, lista zakupów, twoje zakupy ze sklepem i ceną oraz przepisy są przypisane do twojego domu. Dostęp mają do nich tylko domownicy i asystenci, którym na to zezwolą, z wyjątkiem tego, co udostępnisz w trybie gotowania.",
+		"content": "Produkty, ich opakowania i daty ważności, lista zakupów, twoje zakupy ze sklepem, jego miastem lub dzielnicą, ceną i tekstem ich pozycji na paragonie oraz przepisy są przypisane do twojego domu. Dostęp mają do nich tylko domownicy i asystenci, którym na to zezwolą, z wyjątkiem tego, co udostępnisz w trybie gotowania.",
 		"cooking_title": "Udostępniony tryb gotowania",
 		"cooking": "Uruchomienie sesji gotowania tworzy kopię przepisu, którą bez konta może odczytać każdy, kto zna jej sześciocyfrowy kod. Kopia przestaje być dostępna sześć godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie jest usuwana.",
 		"google_title": "Logowanie przez Google",
@@ -56,7 +56,7 @@
 		"assistants_title": "Połączeni asystenci",
 		"assistants": "Gdy na stronie zgody zezwolisz asystentowi (Claude, ChatGPT…) na dostęp, może on w twoim imieniu odczytywać i zmieniać spiżarnię, listę zakupów, zakupy i przepisy wszystkich twoich domów. Aplikacja przechowuje tę zgodę, nazwę asystenta, daty udzielenia zgody i ostatniego użycia oraz jego tokeny w postaci skrótu. To, co asystent odczyta, przetwarza następnie jego dostawca, zgodnie z własną polityką prywatności, czasem poza Unią Europejską. Ten dostęp możesz cofnąć w każdej chwili na swoim koncie.",
 		"receipts_title": "Odczyt paragonów",
-		"receipts": "Gdy skanujesz paragon, obraz lub plik PDF oraz nazwy produktów twojego domu są wysyłane do firmy Anthropic w Stanach Zjednoczonych, której model Claude odczytuje pozycje. Twoje imię i adres nie są dołączane, ale to, co wydrukowano na paragonie, jest widoczne: zakryj numer karty, jeśli nie chcesz go wysyłać. Aplikacja usuwa plik zaraz po odczytaniu i zachowuje tylko pozycje. Anthropic może przechowywać wysłane dane przez 30 dni, a dłużej, jeśli wykryje nadużycie. Możesz zapisywać zakupy bez skanowania paragonu.",
+		"receipts": "Gdy skanujesz paragon, obraz lub plik PDF oraz nazwy produktów i sklepów twojego domu, wraz z ich miastem, są wysyłane do firmy Anthropic w Stanach Zjednoczonych, której model Claude odczytuje pozycje. Twoje imię i adres nie są dołączane, ale to, co wydrukowano na paragonie, jest widoczne: zakryj numer karty, jeśli nie chcesz go wysyłać. Aplikacja usuwa plik zaraz po odczytaniu i zachowuje tylko sklep, jego miasto lub dzielnicę, datę, sumę i pozycje. Anthropic może przechowywać wysłane dane przez 30 dni, a dłużej, jeśli wykryje nadużycie. Możesz zapisywać zakupy bez skanowania paragonu.",
 		"mails_title": "E-maile",
 		"mails": "Twój adres służy wyłącznie do wiadomości związanych z kontem: potwierdzenia adresu, resetowania hasła, alertów bezpieczeństwa, zaproszeń do domu i przypomnień o datach ważności. Przypomnienia są domyślnie włączone, a wyłączysz je na swoim koncie lub jednym kliknięciem w swojej poczcie. Nie wysyłamy newslettera ani żadnych informacji handlowych.",
 		"mails_memory": "Aby nie wysyłać ci dwa razy tego samego przypomnienia, aplikacja zapamiętuje zgłoszone już opakowania i datę wysyłki.",

@@ -4,6 +4,7 @@ import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { Amount } from '#inventory/domain/amount';
 import type { IngredientCategory } from '#inventory/domain/catalog';
+import type { Shop } from '#inventory/domain/shop';
 import type { ShoppingTripIdentifier } from '#inventory/domain/shopping_trip_identifier';
 
 interface NewShoppingTrip {
@@ -13,6 +14,10 @@ interface NewShoppingTrip {
 	payment?: TripPayment;
 	items: {
 		ingredientId: string | null;
+		/**
+		 * As the receipt printed it.
+		 */
+		text?: string | null;
 		name: string;
 		category: IngredientCategory;
 		isFood: boolean;
@@ -22,7 +27,7 @@ interface NewShoppingTrip {
 }
 
 export interface TripPayment {
-	shop: string | null;
+	shop: Shop | null;
 	total: number | null;
 	nonFoodTotal: number | null;
 }
@@ -40,7 +45,8 @@ export class ShoppingTripRepository {
 				id: id.toString(),
 				household_id: householdId.toString(),
 				bought_on: boughtOn,
-				shop: payment?.shop,
+				shop: payment?.shop?.name,
+				town: payment?.shop?.town,
 				total: payment?.total,
 				non_food_total: payment?.nonFoodTotal,
 				created_at: new Date(),
@@ -50,9 +56,10 @@ export class ShoppingTripRepository {
 		await database
 			.insertInto('shopping_trip_items')
 			.values(
-				items.map(({ ingredientId, name, category, isFood, amount, price }) => ({
+				items.map(({ ingredientId, text, name, category, isFood, amount, price }) => ({
 					trip_id: id.toString(),
 					ingredient_id: ingredientId,
+					text,
 					name,
 					category,
 					is_food: isFood,
@@ -66,9 +73,12 @@ export class ShoppingTripRepository {
 			.execute();
 	}
 
+	/**
+	 * The town does not count: one reading may miss it, and the same receipt must not be stored twice.
+	 */
 	async isRecorded(
 		householdId: HouseholdIdentifier,
-		{ shop, boughtOn, total }: { shop: string | null; boughtOn: string; total: number | null },
+		{ shop, boughtOn, total }: { shop: Shop | null; boughtOn: string; total: number | null },
 	) {
 		if (total === null) {
 			return false;
@@ -83,14 +93,14 @@ export class ShoppingTripRepository {
 			.where('total', '=', total)
 			.execute();
 
-		return trips.some((trip) => normalizeText(trip.shop ?? '') === normalizeText(shop ?? ''));
+		return trips.some((trip) => normalizeText(trip.shop ?? '') === normalizeText(shop?.name ?? ''));
 	}
 
 	async savePayment(householdId: HouseholdIdentifier, id: string, { shop, total, nonFoodTotal }: TripPayment) {
 		const result = await this.transactions
 			.currentDatabase()
 			.updateTable('shopping_trips')
-			.set({ shop, total, non_food_total: nonFoodTotal })
+			.set({ shop: shop?.name ?? null, town: shop?.town ?? null, total, non_food_total: nonFoodTotal })
 			.where('household_id', '=', householdId.toString())
 			.where('id', '=', id)
 			.executeTakeFirst();

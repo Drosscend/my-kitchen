@@ -13,6 +13,7 @@ import type { Infer } from '@vinejs/vine/types';
 export const rawReceiptValidator = vine.create({
 	isReceipt: vine.boolean({ strict: true }),
 	shop: vine.string().nullable(),
+	town: vine.string().nullable(),
 	boughtOn: vine.string().nullable(),
 	total: vine.number().withoutDecimals().nullable(),
 	lines: vine.array(

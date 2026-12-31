@@ -126,7 +126,23 @@ test.group('Monthly spending', () => {
 	});
 
 	test('suggests the shops of the household before those of the country', ({ assert }) => {
-		assert.deepEqual(suggestedShops(['Biocoop', 'Lidl'], 'fr'), ['Biocoop', 'Lidl', 'Carrefour']);
+		assert.deepEqual(
+			suggestedShops(
+				[
+					{ name: 'Biocoop', town: null },
+					{ name: 'Carrefour', town: 'Auch' },
+				],
+				'fr',
+			),
+			[
+				{ name: 'Biocoop', town: null },
+				{ name: 'Carrefour', town: 'Auch' },
+				{ name: 'Lidl', town: null },
+				{ name: 'E.Leclerc', town: null },
+				{ name: 'Auchan', town: null },
+				{ name: 'Intermarché', town: null },
+			],
+		);
 	});
 });
 
@@ -164,7 +180,7 @@ test.group('Shopping trips', (group) => {
 		const monthSpending = await app.container.make(MonthSpendingQuery);
 		const yearSpending = await app.container.make(YearSpendingQuery);
 		const suggested = await app.container.make(SuggestedShopsQuery);
-		const payment = { householdId, id: tripId, shop: 'Biocoop', total: 2995 };
+		const payment = { householdId, id: tripId, shop: { name: 'Biocoop', town: 'Auch' }, total: 2995 };
 
 		const refused = await savePayment.execute(bob, { ...payment, nonFoodTotal: 3000 });
 		const withoutTotal = await savePayment.execute(bob, { ...payment, total: null, nonFoodTotal: 100 });
@@ -179,7 +195,7 @@ test.group('Shopping trips', (group) => {
 		assert.deepEqual(withoutTotal, { ok: false, error: { type: 'non_food_over_total' } });
 		assert.deepEqual(unknown, { ok: false, error: { type: 'shopping_trip_not_found' } });
 		assert.deepEqual(month?.spending, { total: 2995, food: 2345, nonFood: 650 });
-		assert.equal(shops?.[0], 'Biocoop');
+		assert.deepEqual(shops?.[0], { name: 'Biocoop', town: 'Auch' });
 	});
 
 	test('lists a product without a price, even once it left the pantry', async ({ assert }) => {
@@ -239,7 +255,13 @@ test.group('Shopping trips', (group) => {
 		const suggested = await app.container.make(SuggestedShopsQuery);
 
 		const refusals = [
-			await savePayment.execute(eve, { householdId, id: tripId, shop: 'Lidl', total: 100, nonFoodTotal: null }),
+			await savePayment.execute(eve, {
+				householdId,
+				id: tripId,
+				shop: { name: 'Lidl', town: null },
+				total: 100,
+				nonFoodTotal: null,
+			}),
 			await removeTrip.execute(eve, { householdId, id: tripId }),
 		];
 

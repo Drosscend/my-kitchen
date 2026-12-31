@@ -52,13 +52,19 @@ export class StoreReceipt {
 	static readonly validator = vine.create({
 		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
 		readingId: vine.string().optional(),
-		shop: vine.string().trim().minLength(1).maxLength(60).nullable(),
+		shop: vine
+			.object({
+				name: vine.string().trim().minLength(1).maxLength(60),
+				town: vine.string().trim().minLength(1).maxLength(60).nullable(),
+			})
+			.nullable(),
 		boughtOn: vine.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 		total: vine.number().withoutDecimals().min(1).max(100_000_000).nullable(),
 		isStocked: vine.boolean(),
 		lines: vine
 			.array(
 				vine.object({
+					text: vine.string().trim().maxLength(200).nullable().optional(),
 					name: vine.string().trim().minLength(1).maxLength(100),
 					productId: vine.string().nullable().optional(),
 					category: vine.enum(INGREDIENT_CATEGORY_VALUES),
@@ -144,7 +150,7 @@ export class StoreReceipt {
 			const items = [];
 
 			for (const line of lines) {
-				const { name, category, state, isFood, amount, price, expiresOn = null } = line;
+				const { text, name, category, state, isFood, amount, price, expiresOn = null } = line;
 				const product = isFood ? products.find(({ id }) => id === line.productId) : undefined;
 				let ingredientId = product?.id ?? null;
 
@@ -166,7 +172,7 @@ export class StoreReceipt {
 					);
 				}
 
-				items.push({ ingredientId, name: product?.name ?? name, category, isFood, amount, price });
+				items.push({ ingredientId, text: text || null, name: product?.name ?? name, category, isFood, amount, price });
 			}
 
 			const nonFood = items.filter(({ isFood }) => !isFood).reduce((sum, { price }) => sum + (price ?? 0), 0);

@@ -9,6 +9,7 @@ import { localeOf } from '#core/domain/locale';
 import { defaultTimeZone } from '#core/domain/time_zone';
 import type { Amount } from '#inventory/domain/amount';
 import type { ExpiryKind } from '#inventory/domain/catalog';
+import type { Shop } from '#inventory/domain/shop';
 import type { RemovedShoppingItem } from '#inventory/domain/shopping_item';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { NextFn } from '@adonisjs/core/types/http';
@@ -71,7 +72,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 				| undefined,
 			stored: session?.flashMessages.get('stored') as { id: string } | undefined,
 			purchased: session?.flashMessages.get('purchased') as
-				| { tripId: string; count: number; payment?: { shop: string | null; total: number | null } }
+				| { tripId: string; count: number; payment?: { shop: Shop | null; total: number | null } }
 				| undefined,
 		};
 	}

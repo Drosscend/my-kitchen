@@ -24,6 +24,7 @@ export const CHICKEN_LINE: RawReceipt['lines'][number] = {
 export const RECEIPT: RawReceipt = {
 	isReceipt: true,
 	shop: 'Lidl',
+	town: 'Auch',
 	boughtOn: '2026-12-17',
 	total: 899,
 	lines: [CHICKEN_LINE],
@@ -36,7 +37,12 @@ export async function addReading(user: User, householdId: HouseholdIdentifier) {
 	const readings = await app.container.make(ReceiptReadingRepository);
 	const id = ReceiptReadingIdentifier.generate();
 	await readings.insert(householdId, user.getIdentifier(), id);
-	await readings.saveContent(id, { shop: 'Lidl', boughtOn: '2026-12-17', total: null, lines: [] });
+	await readings.saveContent(id, {
+		shop: { name: 'Lidl', town: null },
+		boughtOn: '2026-12-17',
+		total: null,
+		lines: [],
+	});
 
 	return id.toString();
 }
@@ -48,10 +54,10 @@ type Answer = Awaited<ReturnType<ReceiptReader['read']>>;
  */
 export function fakeReceiptReader(answer: Answer) {
 	class FakeReceiptReader extends ReceiptReader {
-		knownProducts: string[] = [];
+		known: Parameters<ReceiptReader['read']>[1] = { products: [], shops: [] };
 
-		override async read(...[, knownProducts]: Parameters<ReceiptReader['read']>) {
-			this.knownProducts = knownProducts;
+		override async read(...[, known]: Parameters<ReceiptReader['read']>) {
+			this.known = known;
 
 			return answer;
 		}

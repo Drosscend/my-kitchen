@@ -30,6 +30,10 @@ import { ShoppingTripsQuery } from '#inventory/queries/shopping_trips_query';
 import type { ShoppingItem } from '#inventory/domain/shopping_item';
 import type { ShoppingItemView } from '#inventory/queries/shopping_list_query';
 
+const shopTownHint = {
+	description: 'The town or the district of this shop, as the receipt or the user says; null when unknown',
+};
+
 const amountOutput = vine.object({
 	quantity: vine.number(),
 	unit: vine.enum(INGREDIENT_UNIT_VALUES),
@@ -265,7 +269,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 						vine.object({
 							id: vine.string(),
 							boughtOn: vine.string(),
-							shop: vine.string().nullable(),
+							shop: vine.object({ name: vine.string(), town: vine.string().nullable() }).nullable(),
 							itemCount: vine.number(),
 							total: vine.number().nullable(),
 							nonFoodTotal: vine.number().nullable(),
@@ -293,9 +297,11 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 			title: toolbox.i18n.t('tools.add_shopping_trip'),
 			description: `Adds a shopping trip from a receipt the user gives you, with the price of each line. For an old receipt, isStocked is false: the trip joins the history and changes neither the stock nor the list. With isStocked, the food is also stored in the pantry, and what was bought leaves the list. A receipt already stored, of the same shop, day and total, is refused. Name the products as list_ingredients does, and take each discount off its product. Categories: ${toolbox.categoryHelp}`,
 			inputSchema: operationInput(vine.create(StoreReceipt.validator.schema.omit(['readingId'])), {
-				'shop': { description: 'The name of the chain, null when unknown' },
+				'shop.name': { description: 'The name of the chain, without the town' },
+				'shop.town': shopTownHint,
 				'boughtOn': { description: 'The day printed, as yyyy-MM-dd' },
 				'total': { description: 'What was paid, in cents: 2995 is 29.95' },
+				'lines.text': { description: 'The line as printed, without its price' },
 				'lines.productId': { description: 'The id of the ingredient it is, from list_ingredients' },
 				'lines.isFood': { description: 'false for detergent, hygiene, bags or deposits' },
 				'lines.state': stateHint,
@@ -325,10 +331,11 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 			description:
 				'Says where a shopping trip was made and what it cost, only as the user tells it. It replaces what was said before: null is unknown.',
 			inputSchema: operationInput(SaveTripPayment.validator, {
-				id: { description: 'The id of the trip, from store_purchases or list_shopping_trips' },
-				shop: { description: 'The name of the shop' },
-				total: { description: 'What was paid, in cents: 2995 is 29.95' },
-				nonFoodTotal: { description: 'The part of the total that is not food, in cents' },
+				'id': { description: 'The id of the trip, from store_purchases or list_shopping_trips' },
+				'shop.name': { description: 'The name of the shop, without the town' },
+				'shop.town': shopTownHint,
+				'total': { description: 'What was paid, in cents: 2995 is 29.95' },
+				'nonFoodTotal': { description: 'The part of the total that is not food, in cents' },
 			}),
 			outputSchema: toolSchema(vine.create({ recorded: vine.boolean({ strict: true }) })),
 			annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },

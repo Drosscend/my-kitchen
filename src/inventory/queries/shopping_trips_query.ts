@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
+import { parseShop, type Shop } from '#inventory/domain/shop';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
@@ -7,7 +8,7 @@ import type { User } from '#identity/domain/user';
 export interface ShoppingTripSummary {
 	id: string;
 	boughtOn: string;
-	shop: string | null;
+	shop: Shop | null;
 	itemCount: number;
 	total: number | null;
 	nonFoodTotal: number | null;
@@ -37,6 +38,7 @@ export class ShoppingTripsQuery {
 				'id',
 				'bought_on as boughtOn',
 				'shop',
+				'town',
 				'total',
 				'non_food_total as nonFoodTotal',
 				eb
@@ -50,6 +52,10 @@ export class ShoppingTripsQuery {
 			.orderBy('created_at', 'desc')
 			.execute();
 
-		return records.map(({ item_count: itemCount, ...trip }) => ({ ...trip, itemCount: Number(itemCount) }));
+		return records.map(({ item_count: itemCount, shop, town, ...trip }) => ({
+			...trip,
+			shop: parseShop({ shop, town }),
+			itemCount: Number(itemCount),
+		}));
 	}
 }

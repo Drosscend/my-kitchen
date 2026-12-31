@@ -19,6 +19,7 @@ import { Switch } from '~/components/ui/switch';
 import { type Catalog } from '~/lib/catalog';
 import { parseMoney, useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
+import { shopChoiceOf, shopOfChoice } from '~/lib/shop';
 import { type PantryProduct, type Receipt, type ReceiptLine } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
@@ -80,7 +81,7 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 	const { money, field, symbol } = useMoneyFormat(settings.currency);
 
 	const [lines, setLines] = useState(() => receipt.lines.map((line, index) => ({ ...line, key: String(index) })));
-	const [shop, setShop] = useState(receipt.shop ?? '');
+	const [shop, setShop] = useState(() => shopChoiceOf(receipt.shop));
 	const [boughtOn, setBoughtOn] = useState(receipt.boughtOn);
 	const [total, setTotal] = useState(() => (receipt.total ? field(receipt.total) : ''));
 	const [isStocked, setStocked] = useState(() => daysUntil(today, receipt.boughtOn) <= STOCKED_DAYS);
@@ -110,11 +111,12 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 			{ route: 'receipts.store', routeParams: { household: household.id, id: receipt.id } },
 			{
 				data: {
-					shop: shop.trim() || null,
+					shop: shopOfChoice(shop),
 					boughtOn,
 					total: cents,
 					isStocked,
-					lines: lines.map(({ name, productId, category, state, isFood, amount, price, key }) => ({
+					lines: lines.map(({ text, name, productId, category, state, isFood, amount, price, key }) => ({
+						text,
 						name,
 						productId,
 						category,
@@ -173,11 +175,24 @@ export default function CheckReceipt({ receipt, pantry, catalog }: PageProps) {
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-[22rem_minmax(0,1fr)]">
 					<section className="flex flex-col gap-4 rounded-[14px] border bg-card p-4 sm:p-6 lg:sticky lg:top-6">
 						<div className="flex items-end gap-3">
-							<ShopMark shop={shop} className="size-11" />
+							<ShopMark name={shop.name} className="size-11" />
 							<FormField label={t('spending.shop')} className="flex-1">
-								<Input maxLength={60} value={shop} onChange={(event) => setShop(event.target.value)} className="h-11" />
+								<Input
+									maxLength={60}
+									value={shop.name}
+									onChange={(event) => setShop({ ...shop, name: event.target.value })}
+									className="h-11"
+								/>
 							</FormField>
 						</div>
+						<FormField label={t('spending.town')}>
+							<Input
+								maxLength={60}
+								value={shop.town}
+								onChange={(event) => setShop({ ...shop, town: event.target.value })}
+								className="h-11"
+							/>
+						</FormField>
 						<FormField label={t('receipts.bought_on')}>
 							<Input
 								type="date"

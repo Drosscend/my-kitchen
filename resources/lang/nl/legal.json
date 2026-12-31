@@ -1,7 +1,7 @@
 {
 	"translation": "Deze pagina is een vertaling: alleen de Franse versie is bindend.",
 	"title": "Juridische informatie",
-	"updated": "Bijgewerkt op 30 december 2026",
+	"updated": "Bijgewerkt op 31 december 2026",
 	"publisher": {
 		"title": "Uitgever van de site",
 		"text": "Mon Garde-Manger wordt op persoonlijke titel uitgegeven door Kévin Véronési, die ook verantwoordelijk is voor de publicatie.",
@@ -48,7 +48,7 @@
 		"deletion_title": "Verwijdering van het account",
 		"deletion": "Als je je account verwijdert, kun je zeggen waarom. Je antwoord gaat per e-mail naar de uitgever, met hoe lang het account bestond, zonder je naam of adres, en de gekozen reden telt mee in de bezoekersstatistieken. Het wordt alleen gebruikt om de app te verbeteren.",
 		"content_title": "Voorraad, boodschappen en recepten",
-		"content": "De ingrediënten, hun verpakkingen en houdbaarheidsdatums, de boodschappenlijst, je aankopen met winkel en prijs, en de recepten horen bij je huishouden. Alleen de leden en de assistenten die zij toestaan, hebben er toegang toe, behalve tot wat je zelf deelt in de kookmodus.",
+		"content": "De ingrediënten, hun verpakkingen en houdbaarheidsdatums, de boodschappenlijst, je aankopen met de winkel, de plaats of wijk ervan, de prijs en de tekst van hun regel op de bon, en de recepten horen bij je huishouden. Alleen de leden en de assistenten die zij toestaan, hebben er toegang toe, behalve tot wat je zelf deelt in de kookmodus.",
 		"cooking_title": "Gedeelde kookmodus",
 		"cooking": "Als je een kooksessie start, wordt er een kopie van het recept gemaakt die iedereen met de code van zes cijfers zonder account kan bekijken. Die is niet meer toegankelijk zes uur na de laatste wijziging, of na het einde van de laatste timer als die later afloopt, en wordt daarna verwijderd.",
 		"google_title": "Inloggen met Google",
@@ -56,7 +56,7 @@
 		"assistants_title": "Gekoppelde assistenten",
 		"assistants": "Als je een assistent (Claude, ChatGPT…) toegang geeft op de toestemmingspagina, kan die namens jou de voorraad, de boodschappenlijst, de aankopen en de recepten van al je huishoudens lezen en wijzigen. De app bewaart deze toestemming, de naam van de assistent, de datums van toestemming en laatste gebruik, en de tokens als hash. Wat de assistent leest, wordt daarna verwerkt door de aanbieder ervan, volgens diens eigen privacybeleid, soms buiten de Europese Unie. Je kunt deze toegang op elk moment intrekken via je account.",
 		"receipts_title": "Lezen van kassabonnen",
-		"receipts": "Als je een kassabon scant, worden de afbeelding of de pdf en de namen van de producten van je huishouden naar Anthropic in de Verenigde Staten gestuurd, waarvan het model Claude de regels leest. Je naam en adres worden niet meegestuurd, maar wat op de bon staat is zichtbaar: dek een kaartnummer af als je het niet wilt versturen. De app verwijdert het bestand zodra het gelezen is en bewaart alleen de regels. Anthropic kan het verstuurde 30 dagen bewaren, en langer als het misbruik vaststelt. Je kunt je aankopen ook noteren zonder een bon te scannen.",
+		"receipts": "Als je een kassabon scant, worden de afbeelding of de pdf en de namen van de producten en winkels van je huishouden, met hun plaats, naar Anthropic in de Verenigde Staten gestuurd, waarvan het model Claude de regels leest. Je naam en adres worden niet meegestuurd, maar wat op de bon staat is zichtbaar: dek een kaartnummer af als je het niet wilt versturen. De app verwijdert het bestand zodra het gelezen is en bewaart alleen de winkel, de plaats of wijk ervan, de datum, het totaal en de regels. Anthropic kan het verstuurde 30 dagen bewaren, en langer als het misbruik vaststelt. Je kunt je aankopen ook noteren zonder een bon te scannen.",
 		"mails_title": "E-mails",
 		"mails": "Je adres wordt alleen gebruikt voor e-mails over je account: bevestiging van je adres, een nieuw wachtwoord instellen, beveiligingswaarschuwingen, uitnodigingen voor een huishouden en houdbaarheidsherinneringen. Deze herinneringen staan standaard aan en zet je uit via je account of door je met één klik uit te schrijven in je mailprogramma. Je krijgt geen nieuwsbrief en geen commerciële berichten.",
 		"mails_memory": "Om je niet twee keer dezelfde herinnering te sturen, onthoudt de app welke verpakkingen al zijn gemeld en wanneer.",

@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core';
 import { today } from '#core/dates';
 import { dealIn, isOldPrice, shopStanding, type PriceComparison, type UnitPrice } from '#inventory/domain/price';
+import { isSameShop, type Shop } from '#inventory/domain/shop';
 import { InventoryQuery, type IngredientView } from '#inventory/queries/inventory_query';
 import { PriceBookQuery } from '#inventory/queries/price_book_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
@@ -27,7 +28,7 @@ export interface ShoppingPricesView {
 	 * The list as seen from each shop, the last one visited first. Empty while the household only knows one.
 	 */
 	shops: {
-		shop: string;
+		shop: Shop;
 		bestItemIds: string[];
 		elsewhereItemIds: string[];
 		/**
@@ -94,7 +95,7 @@ export class ShoppingPricesQuery {
 				const elsewhere = priced.filter(({ comparison }) => shopStanding(comparison.shops, shop) === 'elsewhere');
 
 				const gain = elsewhere.reduce((sum, { comparison, cost }) => {
-					const here = comparison.shops.find((candidate) => candidate.shop === shop);
+					const here = comparison.shops.find((candidate) => isSameShop(candidate.shop, shop));
 
 					return here && cost !== null ? sum + costAt(here.cents - comparison.shops[0].cents, cost, comparison) : sum;
 				}, 0);

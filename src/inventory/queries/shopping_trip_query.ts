@@ -2,6 +2,7 @@ import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { parseAmount, type Amount } from '#inventory/domain/amount';
 import { parseCategory, type IngredientCategory } from '#inventory/domain/catalog';
+import { parseShop, type Shop } from '#inventory/domain/shop';
 import { PriceBookQuery } from '#inventory/queries/price_book_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -11,7 +12,7 @@ import type { PriceRise } from '#inventory/domain/price';
 export interface ShoppingTripView {
 	id: string;
 	boughtOn: string;
-	shop: string | null;
+	shop: Shop | null;
 	total: number | null;
 	nonFoodTotal: number | null;
 	storedCount: number;
@@ -49,7 +50,7 @@ export class ShoppingTripQuery {
 		const trip = await this.transactions
 			.currentDatabase()
 			.selectFrom('shopping_trips')
-			.select(['id', 'bought_on as boughtOn', 'shop', 'total', 'non_food_total as nonFoodTotal'])
+			.select(['id', 'bought_on as boughtOn', 'shop', 'town', 'total', 'non_food_total as nonFoodTotal'])
 			.where('household_id', '=', householdId.toString())
 			.where('id', '=', id)
 			.executeTakeFirst();
@@ -68,8 +69,11 @@ export class ShoppingTripQuery {
 
 		const book = await this.priceBook.execute(actor, householdId);
 
+		const { shop, town, ...paid } = trip;
+
 		return {
-			...trip,
+			...paid,
+			shop: parseShop({ shop, town }),
 			storedCount: items.filter((item) => item.is_food).length,
 			items: items.map((item) => ({
 				name: item.name,

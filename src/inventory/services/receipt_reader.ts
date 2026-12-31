@@ -7,6 +7,7 @@ import env from '#start/env';
 import type { Locale } from '#core/domain/locale';
 import type { ReceiptReaderUnavailableError, ReceiptUnreadableError } from '#inventory/domain/receipt';
 import type { RawReceipt } from '#inventory/domain/receipt_schema';
+import type { Shop } from '#inventory/domain/shop';
 
 export const RECEIPT_FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'] as const;
 
@@ -44,7 +45,7 @@ Give one line per product bought, in the order of the receipt:
 
 Totals, payments, taxes, loyalty points and messages are not products. Every amount of money is in cents: 3,80 is 380. Then add up your prices: when the sum is not the total printed, look for the line you missed, read twice or misread.
 
-shop is the name of the chain as people write it, such as "Carrefour", "Lidl" or "Super U", without the town. boughtOn is the day printed, as yyyy-MM-dd. Give null for what cannot be read. When it shows no receipt, isReceipt is false and lines is empty.`;
+shop is the name of the chain as people write it, such as "Carrefour", "Lidl" or "Super U", without the town: a receipt headed "MARKET GIMONT" is from "Carrefour Market". town tells this shop from the others of its chain: the town, or the district when it is printed with it, without street or postcode, such as "Gimont" or "Toulouse Purpan". When the receipt comes from one of the known shops, copy its name and its town exactly. boughtOn is the day printed, as yyyy-MM-dd. Give null for what cannot be read. When it shows no receipt, isReceipt is false and lines is empty.`;
 
 type JsonSchema = ReturnType<typeof rawReceiptValidator.toJSONSchema>;
 
@@ -84,7 +85,7 @@ export class ReceiptReader {
 
 	async read(
 		file: ReceiptFile,
-		knownProducts: string[],
+		known: { products: string[]; shops: Shop[] },
 		locale: Locale,
 	): Promise<Result<RawReceipt, ReceiptUnreadableError | ReceiptReaderUnavailableError>> {
 		const client = new Anthropic({ apiKey: env.get('ANTHROPIC_API_KEY')?.release(), timeout: 90_000, maxRetries: 1 });
@@ -102,7 +103,7 @@ export class ReceiptReader {
 							contentOf(file),
 							{
 								type: 'text',
-								text: `Language of the names: ${LANGUAGES[locale]}\n\nKnown products:\n${knownProducts.join('\n')}`,
+								text: `Language of the names: ${LANGUAGES[locale]}\n\nKnown shops, as name | town:\n${known.shops.map(({ name, town }) => `${name} | ${town ?? 'unknown'}`).join('\n')}\n\nKnown products:\n${known.products.join('\n')}`,
 							},
 						],
 					},

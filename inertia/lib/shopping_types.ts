@@ -12,6 +12,8 @@ export type InventorySettings = Data.Inventory.InventorySettings;
 
 export type ShoppingTripSummary = Data.Inventory.ShoppingTripSummary;
 
+export type Shop = NonNullable<ShoppingTripSummary['shop']>;
+
 export type Receipt = Data.Inventory.Receipt;
 
 export type ReceiptLine = Receipt['lines'][number];

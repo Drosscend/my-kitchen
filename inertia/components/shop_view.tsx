@@ -11,6 +11,7 @@ import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { type ShoppingPrices, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
+import { shopLabel } from '~/lib/shop';
 import { type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
@@ -25,7 +26,7 @@ type Part = (typeof PARTS)[number];
 function HereLine({ shop, ...line }: Omit<ShoppingLineProps, 'children'> & { shop: Shop }) {
 	const t = useTranslate();
 	const { item, prices } = line;
-	const here = prices?.shops.find((candidate) => candidate.shop === shop.shop);
+	const here = prices?.shops.find((candidate) => shopLabel(candidate.shop) === shopLabel(shop.shop));
 
 	return (
 		<ShoppingLine {...line}>
@@ -56,11 +57,11 @@ function PriceHere({
 	);
 }
 
-function PriceElsewhere({ prices, shop }: { prices: ShoppingPrices['items'][number]; shop: string }) {
+function PriceElsewhere({ prices, shop }: { prices: ShoppingPrices['items'][number]; shop: Shop['shop'] }) {
 	const t = useTranslate();
 	const { money, perUnit } = usePriceFormat(prices);
 	const [best] = prices.shops;
-	const here = prices.shops.find((candidate) => candidate.shop === shop);
+	const here = prices.shops.find((candidate) => shopLabel(candidate.shop) === shopLabel(shop));
 
 	return (
 		<ShopPrice
@@ -100,7 +101,7 @@ function DealRow({ deal }: { deal: Shop['deals'][number] }) {
 			<span className="max-w-2/5 shrink-0 text-right tabular-nums">
 				<b className="block text-base">{perUnit(deal.cents)}</b>
 				<span className="block text-sm text-balance text-muted-foreground">
-					{t('shopping.shops.price_at', { shop: deal.next.shop, price: money(deal.next.cents) })}
+					{t('shopping.shops.price_at', { shop: shopLabel(deal.next.shop), price: money(deal.next.cents) })}
 				</span>
 			</span>
 			<Button
@@ -188,7 +189,7 @@ export function ShopView({ shop, items, plannedRecipes, prices, catalog }: ShopV
 
 	return (
 		<>
-			<fieldset aria-label={shop.shop} className="mb-3.5 flex min-w-0 border-b border-input lg:hidden">
+			<fieldset aria-label={shopLabel(shop.shop)} className="mb-3.5 flex min-w-0 border-b border-input lg:hidden">
 				{PARTS.map((part) => (
 					<button
 						key={part}

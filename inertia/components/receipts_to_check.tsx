@@ -1,6 +1,7 @@
 import { Link } from '@adonisjs/inertia/react';
 import { ChevronRightIcon } from 'lucide-react';
 import { ShopMark } from '~/components/shop_mark';
+import { ShopName } from '~/components/shop_name';
 import { useDateFormat } from '~/lib/dates';
 import { type ReceiptToCheck } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
@@ -24,12 +25,12 @@ export function ReceiptsToCheck({ receipts }: { receipts: ReceiptToCheck[] }) {
 						<Link
 							route="receipts.show"
 							routeParams={{ household: household.id, id: receipt.id }}
-							className="flex min-h-14 items-center gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+							className="flex min-h-14 items-center gap-3 rounded-md py-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 						>
-							<ShopMark shop={receipt.shop} />
+							<ShopMark name={receipt.shop?.name} />
 							<span className="min-w-0 flex-1">
-								<span className="block truncate text-base font-semibold">
-									{receipt.shop ?? t('spending.some_shop')}
+								<span className="block text-base leading-snug font-semibold">
+									<ShopName shop={receipt.shop} />
 								</span>
 								<span className="block text-warning-foreground">
 									{dates.day(receipt.boughtOn)} · {t('spending.item_count', { count: receipt.lineCount })}

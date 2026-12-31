@@ -13,6 +13,8 @@ import { Button } from '~/components/ui/button';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
+import { shopLabel } from '~/lib/shop';
+import { type Shop } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
@@ -20,7 +22,7 @@ import { type InertiaProps } from '~/types';
 
 type ShoppingTrip = Data.Inventory.ShoppingTrip;
 
-type PageProps = InertiaProps<{ trip: ShoppingTrip; shops: string[] }>;
+type PageProps = InertiaProps<{ trip: ShoppingTrip; shops: Shop[] }>;
 
 interface TripItemsProps {
 	title: string;
@@ -71,14 +73,14 @@ export default function ShowPurchases({ trip, shops }: PageProps) {
 	const settings = useInventorySettings();
 	const { money } = useMoneyFormat(settings.currency);
 	const [isEditing, setEditing] = useState(false);
-	const shop = trip.shop ?? t('spending.some_shop');
+	const shop = trip.shop ?? { name: t('spending.some_shop'), town: null };
 	const stored = trip.items.filter(({ isFood }) => isFood);
 	const others = trip.items.filter(({ isFood }) => !isFood);
 	const total = settings.tracksPrices ? trip.total : null;
 
 	return (
 		<>
-			<Head title={`${shop}, ${dates.day(trip.boughtOn)}`} />
+			<Head title={`${shopLabel(shop)}, ${dates.day(trip.boughtOn)}`} />
 			<Page>
 				<div className="-mt-2 mb-4 flex items-center justify-between sm:mb-6">
 					<Button
@@ -109,9 +111,10 @@ export default function ShowPurchases({ trip, shops }: PageProps) {
 					</div>
 				</div>
 				<header className="mb-6 flex items-center gap-3.5">
-					<ShopMark shop={trip.shop} className="size-13.5" />
+					<ShopMark name={trip.shop?.name} className="size-13.5" />
 					<div className="min-w-0 flex-1">
-						<h1 className="truncate text-3xl leading-none">{shop}</h1>
+						<h1 className="text-3xl leading-none max-sm:text-2xl">{shop.name}</h1>
+						{shop.town && <p className="mt-1 text-base leading-snug font-semibold">{shop.town}</p>}
 						<p className="mt-1 text-muted-foreground">{dates.longDay(trip.boughtOn)}</p>
 					</div>
 					{total !== null && (

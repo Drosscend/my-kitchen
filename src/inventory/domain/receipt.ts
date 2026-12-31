@@ -1,9 +1,10 @@
-import { capitalize, productKey } from '#core/text';
+import { capitalize, normalizeText, productKey } from '#core/text';
 import { amountOf, type Amount } from '#inventory/domain/amount';
 import { validateExpiryDate } from '#inventory/domain/expiry';
 import type { IngredientCategory, IngredientState } from '#inventory/domain/catalog';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 import type { RawReceipt } from '#inventory/domain/receipt_schema';
+import type { Shop } from '#inventory/domain/shop';
 
 export interface ReceiptLine {
 	/**
@@ -21,7 +22,7 @@ export interface ReceiptLine {
 }
 
 export interface Receipt {
-	shop: string | null;
+	shop: Shop | null;
 	boughtOn: string;
 	total: number | null;
 	lines: ReceiptLine[];
@@ -64,6 +65,18 @@ export interface ReceiptNotFoundError {
 	type: 'receipt_not_found';
 }
 
+/**
+ * A line stored before, as the member who checked it left it.
+ */
+export interface RememberedLine {
+	shop: string;
+	text: string;
+	ingredientId: string | null;
+	name: string;
+	category: IngredientCategory;
+	isFood: boolean;
+}
+
 export const MONTHLY_RECEIPTS_PER_ACCOUNT = 60;
 
 /**
@@ -76,33 +89,51 @@ function readAmount({ quantity, unit, container, size }: RawReceipt['lines'][num
 	return packed.ok ? packed.value : { ...said, container: null, size: null };
 }
 
+function printedKey({ shop, text }: Pick<RememberedLine, 'shop' | 'text'>) {
+	return `${normalizeText(shop)}, ${normalizeText(text)}`;
+}
+
 /**
- * The model never decides alone: a product it names must exist, a date to come is the one of today, and a total cut off
- * the picture is the sum of the lines.
+ * The model never decides alone: what a member stored under the same text wins over its guess, a product it names must
+ * exist, and a date to come is the one of today. The remembered lines come the last one first.
  */
-export function checkedReceipt(raw: RawReceipt, products: PantryProduct[], today: string): Receipt {
+export function checkedReceipt(
+	raw: RawReceipt,
+	products: PantryProduct[],
+	remembered: RememberedLine[],
+	today: string,
+): Receipt {
+	const shop = raw.shop?.trim().slice(0, 60) || null;
+	const byText = new Map(remembered.toReversed().map((line) => [printedKey(line), line]));
 	const byName = Map.groupBy(products, ({ name }) => productKey(name));
 	const sum = raw.lines.reduce((amount, { price }) => amount + Math.max(0, price), 0);
 	const boughtOn = raw.boughtOn && validateExpiryDate(raw.boughtOn).ok && raw.boughtOn <= today ? raw.boughtOn : today;
 
 	return {
-		shop: raw.shop?.trim().slice(0, 60) || null,
+		shop: shop === null ? null : { name: shop, town: raw.town?.trim().slice(0, 60) || null },
 		boughtOn,
 		total: raw.total && raw.total > 0 ? raw.total : sum || null,
 		lines: raw.lines.map((line) => {
-			const namesakes = line.isFood ? (byName.get(productKey(line.product ?? line.name)) ?? []) : [];
-			const product = namesakes.find(({ state }) => state === line.state) ?? namesakes[0];
+			const text = line.text.trim().slice(0, 200);
+			const known = shop === null || text === '' ? undefined : byText.get(printedKey({ shop, text }));
+			const { name, category, isFood } = known ?? { ...line, name: line.product ?? line.name };
+			const namesakes = isFood ? (byName.get(productKey(name)) ?? []) : [];
+
+			const product =
+				products.find(({ id }) => isFood && id === known?.ingredientId) ??
+				namesakes.find(({ state }) => state === line.state) ??
+				namesakes[0];
 
 			return {
-				text: line.text,
-				name: product?.name ?? capitalize((line.product ?? line.name).trim()).slice(0, 100),
+				text,
+				name: product?.name ?? capitalize(name.trim()).slice(0, 100),
 				productId: product?.id ?? null,
-				category: product?.category ?? line.category,
+				category: product?.category ?? category,
 				state: product?.state ?? line.state,
-				isFood: line.isFood,
+				isFood,
 				amount: readAmount(line),
 				price: Math.max(0, line.price),
-				isSure: line.isSure,
+				isSure: line.isSure || known !== undefined,
 			};
 		}),
 	};

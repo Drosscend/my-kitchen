@@ -8,7 +8,7 @@ import { Checkbox } from '~/components/ui/checkbox';
 import { type Catalog } from '~/lib/catalog';
 import { type ShoppingPrices } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type PlannedRecipe, type ShoppingItem } from '~/lib/shopping_types';
+import { type PlannedRecipe, type Shop, type ShoppingItem } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useShoppingItemActions } from '~/lib/use_shopping_item_actions';
 
@@ -99,12 +99,13 @@ function TakenAmount({ taken, wanted }: { taken: string; wanted: string | null }
 	);
 }
 
-export function ShopPrice({ shop, price }: { shop: string; price: string }) {
+export function ShopPrice({ shop, price }: { shop: Shop; price: string }) {
 	return (
 		<span className="flex flex-wrap items-center gap-x-1.5">
-			<ShopMark shop={shop} className="peer size-5 rounded-md" />
-			<span className="peer-data-logo:sr-only">{shop}</span>
-			<span>{price}</span>
+			<ShopMark name={shop.name} className="peer size-5 rounded-md" />
+			<span className="peer-data-logo:sr-only">{shop.name}</span>
+			{shop.town && <span>{shop.town}</span>}
+			<span className="font-semibold text-foreground">{price}</span>
 		</span>
 	);
 }

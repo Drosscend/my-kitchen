@@ -1,7 +1,7 @@
 {
 	"translation": "Esta página es una traducción: solo la versión francesa es vinculante.",
 	"title": "Aviso legal",
-	"updated": "Actualizado el 30 de diciembre de 2026",
+	"updated": "Actualizado el 31 de diciembre de 2026",
 	"publisher": {
 		"title": "Titular del sitio",
 		"text": "Mon Garde-Manger es un sitio editado a título personal por Kévin Véronési, que es también responsable de la publicación.",
@@ -48,7 +48,7 @@
 		"deletion_title": "Eliminación de la cuenta",
 		"deletion": "Cuando eliminas tu cuenta, puedes decir por qué. Tu respuesta se envía por correo electrónico al titular con la antigüedad de la cuenta, sin tu nombre ni tu dirección, y el motivo elegido se contabiliza en la medición de audiencia. Solo sirve para mejorar la aplicación.",
 		"content_title": "Despensa, compra y recetas",
-		"content": "Los ingredientes, sus lotes y fechas de caducidad, la lista de la compra, tus compras con su tienda y su precio, y las recetas están asociados a tu hogar. Solo tienen acceso sus miembros y los asistentes que estos autoricen, salvo lo que tú compartas en modo cocina.",
+		"content": "Los ingredientes, sus lotes y fechas de caducidad, la lista de la compra, tus compras con su tienda, la ciudad o el barrio de esta, su precio y el texto de su línea en el tique, y las recetas están asociados a tu hogar. Solo tienen acceso sus miembros y los asistentes que estos autoricen, salvo lo que tú compartas en modo cocina.",
 		"cooking_title": "Modo cocina compartido",
 		"cooking": "Iniciar una sesión de cocina crea una copia de la receta, que puede consultar sin cuenta cualquiera que conozca su código de seis cifras. Deja de estar accesible seis horas después de su última modificación, o al terminar el último temporizador si acaba más tarde, y después se elimina.",
 		"google_title": "Inicio de sesión con Google",
@@ -56,7 +56,7 @@
 		"assistants_title": "Asistentes conectados",
 		"assistants": "Cuando autorizas a un asistente (Claude, ChatGPT…) en la página de consentimiento, puede leer y modificar en tu nombre la despensa, la lista de la compra, las compras y las recetas de todos tus hogares. La aplicación conserva esta autorización, el nombre del asistente, sus fechas de autorización y de último uso, y sus tokens en forma de hash. Lo que el asistente lee lo trata después la empresa que lo ofrece, según su propia política de privacidad, a veces fuera de la Unión Europea. Puedes revocar este acceso en cualquier momento desde tu cuenta.",
 		"receipts_title": "Lectura de los tiques",
-		"receipts": "Cuando escaneas un tique, la imagen o el PDF y los nombres de los productos de tu hogar se envían a Anthropic, en Estados Unidos, cuyo modelo Claude lee las líneas. Tu nombre y tu dirección no se adjuntan, pero lo impreso en el tique es visible: tapa un número de tarjeta si no quieres enviarlo. La aplicación elimina el archivo en cuanto se lee y solo guarda las líneas. Anthropic puede conservar lo enviado 30 días, y más tiempo si detecta un abuso. Puedes anotar tus compras sin escanear un tique.",
+		"receipts": "Cuando escaneas un tique, la imagen o el PDF y los nombres de los productos y de las tiendas de tu hogar, con su ciudad, se envían a Anthropic, en Estados Unidos, cuyo modelo Claude lee las líneas. Tu nombre y tu dirección no se adjuntan, pero lo impreso en el tique es visible: tapa un número de tarjeta si no quieres enviarlo. La aplicación elimina el archivo en cuanto se lee y solo guarda la tienda, su ciudad o barrio, la fecha, el total y las líneas. Anthropic puede conservar lo enviado 30 días, y más tiempo si detecta un abuso. Puedes anotar tus compras sin escanear un tique.",
 		"mails_title": "Correos electrónicos",
 		"mails": "Tu dirección solo se usa para los correos relacionados con tu cuenta: confirmación de la dirección, restablecimiento de la contraseña, avisos de seguridad, invitaciones a un hogar y recordatorios de caducidad. Estos recordatorios están activados por defecto y se desactivan desde tu cuenta o con la baja en un clic de tu servicio de correo. No se te envía ningún boletín ni mensaje comercial.",
 		"mails_memory": "Para no enviarte dos veces el mismo recordatorio, la aplicación recuerda los lotes ya señalados y la fecha de envío.",

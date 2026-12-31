@@ -4,13 +4,15 @@ import { useState } from 'react';
 import { TripPaymentDialog } from '~/components/trip_payment_dialog';
 import { Button } from '~/components/ui/button';
 import { useMoneyFormat } from '~/lib/money';
+import { shopLabel } from '~/lib/shop';
+import { type Shop } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 interface PurchasesStoredProps {
-	purchased: { tripId: string; count: number; payment?: { shop: string | null; total: number | null } };
-	shops: string[];
+	purchased: { tripId: string; count: number; payment?: { shop: Shop | null; total: number | null } };
+	shops: Shop[];
 }
 
 export function PurchasesStored({ purchased, shops }: PurchasesStoredProps) {
@@ -20,7 +22,10 @@ export function PurchasesStored({ purchased, shops }: PurchasesStoredProps) {
 	const settings = useInventorySettings();
 	const { money } = useMoneyFormat(settings.currency);
 	const [isAsking, setAsking] = useState(settings.tracksPrices && !payment);
-	const paid = [payment?.total && money(payment.total), payment?.shop].filter(Boolean).join(' · ');
+
+	const paid = [payment?.total && money(payment.total), payment?.shop && shopLabel(payment.shop)]
+		.filter(Boolean)
+		.join(' · ');
 
 	return (
 		<output className="mb-8 flex flex-col items-center gap-4 rounded-xl border bg-card px-5 py-10 text-center">

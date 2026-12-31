@@ -283,6 +283,7 @@ export interface ShoppingTripItems {
   price: number | null;
   quantity: number | null;
   size: number | null;
+  text: string | null;
   trip_id: string;
   unit: string | null;
 }
@@ -295,6 +296,7 @@ export interface ShoppingTrips {
   non_food_total: number | null;
   shop: string | null;
   total: number | null;
+  town: string | null;
 }
 
 export interface Users {

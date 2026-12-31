@@ -1,6 +1,7 @@
 import { Link } from '@adonisjs/inertia/react';
 import { ChevronRightIcon } from 'lucide-react';
 import { ShopMark } from '~/components/shop_mark';
+import { ShopName } from '~/components/shop_name';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { type ShoppingTripSummary } from '~/lib/shopping_types';
@@ -25,10 +26,12 @@ export function TripList({ trips }: { trips: ShoppingTripSummary[] }) {
 							routeParams={{ household: household.id, id: trip.id }}
 							className="flex min-h-15.5 items-center gap-3 rounded-md py-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 						>
-							<ShopMark shop={trip.shop} />
+							<ShopMark name={trip.shop?.name} />
 							<span className="min-w-0 flex-1">
-								<span className="block truncate text-base font-semibold">{trip.shop ?? t('spending.some_shop')}</span>
-								<span className="block truncate text-muted-foreground">
+								<span className="block text-base leading-snug font-semibold">
+									<ShopName shop={trip.shop} />
+								</span>
+								<span className="block text-muted-foreground">
 									{dates.weekday(trip.boughtOn)} · {t('spending.item_count', { count: trip.itemCount })}
 								</span>
 							</span>
