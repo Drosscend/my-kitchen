@@ -86,7 +86,7 @@ Part of the inventory capability.
 
 **Shop** ("Magasin"): a chain and the town or district it stands in ("Ville ou quartier"), known from the receipt or a member. Two shops of a chain are two shops: their prices are not compared as one. One without a town stands apart from those that have one.
 
-**Receipt** ("Ticket"): what a shop printed, read by the application from a photo or a file, or by an assistant. It has the last word on what was bought and paid. An old one joins the history and changes neither the stock nor the list. One of the same chain, day and total as a trip is refused: it would count twice. Its lines are stored with their printed text: on the next receipt of the chain, the same text takes the name, the category and the product a member last stored it under, and needs no check.
+**Receipt** ("Ticket"): what a shop printed, read by the application from a photo or a file, or by an assistant. It has the last word on what was bought and paid. An old one joins the history and changes neither the stock nor the list. One of the same chain, day and total as a trip is refused: it would count twice. Its lines are stored with their printed text: on the next receipt of the chain, the same text takes the name, the category and the product a member last stored it under, and needs no check. The shops of a group, such as Carrefour, Carrefour Market and Carrefour City, count as one chain for this, never for prices.
 
 **Receipt to check** ("Ticket à vérifier"): a receipt read, waiting for a member to store it or to throw it away. A line the reading is not sure of comes first.
 

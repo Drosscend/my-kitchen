@@ -113,6 +113,25 @@ test.group('Reading checked', () => {
 		]);
 	});
 
+	test('knows a line stored from another shop of the group, not from another group', ({ assert }) => {
+		const line = { ...CHICKEN_LINE, product: null, name: 'Volaille', isSure: false };
+
+		const remembered = {
+			shop: 'Carrefour Market',
+			text: line.text,
+			ingredientId: null,
+			name: 'Pintade',
+			category: 'meat',
+			isFood: true,
+		} as const;
+
+		const linesOf = (shop: string) =>
+			checkedReceipt({ ...RECEIPT, shop, lines: [line] }, [], [remembered], '2026-12-30').lines;
+
+		assert.containsSubset(linesOf('CARREFOUR CITY'), [{ name: 'Pintade', isSure: true }]);
+		assert.containsSubset(linesOf('Lidl'), [{ name: 'Volaille', isSure: false }]);
+	});
+
 	test('takes the sum of the lines for a total cut off the picture', ({ assert }) => {
 		const lines = [CHICKEN_LINE, { ...CHICKEN_LINE, price: 101 }];
 
