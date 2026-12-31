@@ -22,7 +22,7 @@ export interface ReceiptLine {
 	price: number;
 	isSure: boolean;
 	/**
-	 * The item of the list it brings, when the reading tells so whatever their names.
+	 * The item of the basket the model recognized, under another name or not.
 	 */
 	itemId: string | null;
 }
@@ -109,7 +109,7 @@ function printedKey({ shop, text }: Pick<RememberedLine, 'shop' | 'text'>) {
 }
 
 /**
- * The model never decides alone: what a member stored under the same text wins over its guess, a product it names must
+ * The model never decides alone: what a member stored under the same text wins over the name it gives, a product it names must
  * exist, and a date to come is the one of today. The remembered lines come the last one first.
  */
 export function checkedReceipt(
@@ -152,7 +152,7 @@ export function checkedReceipt(
 				amount: readAmount(line),
 				price: Math.max(0, line.price),
 				isSure: line.isSure || known !== undefined,
-				itemId: (!known && basket.find((item) => item.name === line.basketItem)?.id) || null,
+				itemId: basket.find(({ name: listedName }) => listedName === line.basketItem)?.id ?? null,
 			};
 		}),
 	};

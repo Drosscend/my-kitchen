@@ -138,7 +138,7 @@ test.group('Reading checked', () => {
 				'2026-12-30',
 			).lines;
 
-		assert.containsSubset(linesOf('CARREFOUR CITY'), [{ name: 'Pintade', isSure: true, itemId: null }]);
+		assert.containsSubset(linesOf('CARREFOUR CITY'), [{ name: 'Pintade', isSure: true, itemId: 'item' }]);
 		assert.containsSubset(linesOf('Lidl'), [{ name: 'Volaille', isSure: false, itemId: 'item' }]);
 	});
 
@@ -400,6 +400,32 @@ test.group('Receipts', (group) => {
 		assert.containsSubset(receipt, { lines: [{ name: 'Emmental', itemId }], basket: [{ id: itemId, name: 'Râpé' }] });
 		assert.deepEqual(listed, ['Lait', 'Lessive', 'Poulet']);
 		assert.containsSubset(toCheck, [{ lines: [{ name: 'Râpé', itemId: null }] }]);
+	});
+
+	test('links a line to the item that bears its name before the one the model gives', async ({ assert }) => {
+		const { ada, household, householdId } = await kitchen();
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const receiptQuery = await app.container.make(ReceiptQuery);
+		const items = await db.selectFrom('shopping_items').select(['id', 'name']).execute();
+		const [milk, detergent] = ['Lait', 'Lessive'].map((name) => items.find((item) => item.name === name)?.id ?? '');
+		await updateItem.execute(ada, { householdId, id: detergent, taken: { quantity: 1, unit: 'piece' } });
+		const line = { ...CHICKEN_LINE, product: null, basketItem: 'Lessive' };
+
+		const lines = [
+			{ ...line, name: 'Lait' },
+			{ ...line, name: 'Savon' },
+		];
+
+		fakeReceiptReader(ok({ ...RECEIPT, boughtOn: today(ada.timeZone), lines }));
+		const readReceipt = await app.container.make(ReadReceipt);
+		const reading = await readReceipt.execute(ada, { householdId, files: FILES });
+
+		const receipt = await receiptQuery.execute(ada, household, valueOf(reading).id);
+
+		assert.deepEqual(
+			receipt?.lines.map(({ itemId }) => itemId),
+			[milk, detergent],
+		);
 	});
 
 	test('stores in the pantry the lines a member chose, food or not', async ({ assert }) => {

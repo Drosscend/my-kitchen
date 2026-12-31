@@ -55,7 +55,7 @@ export class ReceiptQuery {
 			lines: receipt.lines.map((line) => {
 				const { productId, name, isFood } = line;
 				const [namesake] = itemsBoughtAs(items, { ingredientId: productId, name });
-				const itemId = (items.find(({ id: listedId }) => listedId === line.itemId) ?? namesake)?.id ?? null;
+				const itemId = (namesake ?? items.find(({ id: listedId }) => listedId === line.itemId))?.id ?? null;
 
 				return { ...line, itemId, isStocked: isRecent && (isFood || itemId !== null || productId !== null) };
 			}),
