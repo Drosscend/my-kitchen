@@ -19,6 +19,7 @@ import { UpdateIngredientBatch } from '#inventory/actions/update_ingredient_batc
 import { UpdateInventorySettings } from '#inventory/actions/update_inventory_settings';
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
 import { ExpiryWarningsQuery } from '#inventory/queries/expiry_warnings_query';
+import { FiledProductQuery } from '#inventory/queries/filed_product_query';
 import { InventoryQuery } from '#inventory/queries/inventory_query';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
@@ -301,7 +302,7 @@ test.group('Inventory operations', (group) => {
 		const removeItems = await app.container.make(RemoveShoppingItems);
 		const shoppingList = await app.container.make(ShoppingListQuery);
 
-		const names = ['Tomates', 'Pâtes', 'Yuzu', 'Gyozas', 'Éponges', 'Steaks', 'Gomasio'];
+		const names = ['Tomates', 'Pâtes', 'Machin', 'Truc', 'Éponges', 'Steaks', 'Bidule'];
 
 		async function addAll() {
 			const result = await addItems.execute(ada, { householdId, items: names.map((name) => ({ name })) });
@@ -320,9 +321,9 @@ test.group('Inventory operations', (group) => {
 			});
 
 		await move('Steaks', 'grocery');
-		await move('Gomasio', 'grocery', 'Steaks');
-		await move('Yuzu', 'produce', 'Tomates');
-		await move('Gyozas', 'frozen');
+		await move('Bidule', 'grocery', 'Steaks');
+		await move('Machin', 'produce', 'Tomates');
+		await move('Truc', 'frozen');
 		await move('Éponges', 'grocery', 'Pâtes');
 
 		const listed = async () => {
@@ -333,13 +334,13 @@ test.group('Inventory operations', (group) => {
 
 		const expected = [
 			['Tomates', 'vegetables', 'produce'],
-			['Yuzu', 'vegetables', 'produce'],
+			['Machin', 'vegetables', 'produce'],
 			['Lait', 'dairy', 'chilled'],
 			['Steaks', 'meat', 'grocery'],
-			['Gomasio', 'starches', 'grocery'],
+			['Bidule', 'starches', 'grocery'],
 			['Pâtes', 'starches', 'grocery'],
 			['Éponges', 'other', 'grocery'],
-			['Gyozas', 'other', 'frozen'],
+			['Truc', 'other', 'frozen'],
 		];
 
 		const moved = await listed();
@@ -349,6 +350,34 @@ test.group('Inventory operations', (group) => {
 		await addAll();
 		const nextShop = await listed();
 		assert.deepEqual(nextShop, expected);
+	});
+
+	test('files a name where the household put it last, for its members only', async ({ assert }) => {
+		const { ada, bob, household, householdId } = await sharedKitchen();
+		const eve = await createUser('eve@example.com');
+		const addItems = await app.container.make(AddShoppingItems);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+		const moveItem = await app.container.make(MoveShoppingItem);
+		const filedProduct = await app.container.make(FiledProductQuery);
+
+		const added = await addItems.execute(ada, {
+			householdId,
+			items: [{ name: 'Farine', category: 'starches' }, { name: 'Pâtes' }],
+		});
+
+		const [flour] = valueOf(added).added;
+		await moveItem.execute(ada, { householdId, id: flour.id, aisle: 'grocery', previousId: null });
+		await shoppingList.execute(ada, household);
+
+		const known = await filedProduct.execute(bob, household, { name: 'farine' });
+		const guess = await filedProduct.execute(bob, household, { name: 'Gratin de blettes' });
+		const unknown = await filedProduct.execute(bob, household, { name: 'Bidule' });
+		const refused = await filedProduct.execute(eve, household, { name: 'farine' });
+
+		assert.containsSubset(known, { category: 'starches', isGuess: false });
+		assert.containsSubset(guess, { category: 'meals', isGuess: true });
+		assert.isNull(unknown);
+		assert.isNull(refused);
 	});
 
 	test('applies one rule to a name and a quantity, whichever door they come through', async ({ assert }) => {
@@ -566,11 +595,11 @@ test.group('Inventory operations', (group) => {
 
 		const [butter, thing, yogurt, sponge] = valueOf(added).added;
 
-		const rename = (item: { id: string }, name: string, category?: 'spices') =>
+		const rename = (item: { id: string }, name: string, category?: 'condiments') =>
 			updateItem.execute(ada, { householdId, id: item.id, name, category });
 
 		await rename(butter, 'beurre');
-		await rename(thing, 'Truc', 'spices');
+		await rename(thing, 'Truc', 'condiments');
 		await rename(thing, 'Bidule');
 		await rename(sponge, 'Éponges');
 		const linked = await rename(yogurt, 'yaourt');
@@ -585,7 +614,7 @@ test.group('Inventory operations', (group) => {
 				.map(({ name, category, wanted }) => [name, category, wanted?.quantity]),
 			[
 				['Beurre', 'dairy', 2],
-				['Bidule', 'spices', 2],
+				['Bidule', 'condiments', 2],
 				['Yaourts', 'dairy', 2],
 				['Éponges', 'other', 2],
 			],

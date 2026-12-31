@@ -51,6 +51,7 @@ export const controllers = {
     AddShoppingItem: () => import('#app/inventory/controllers/add_shopping_item_controller'),
     AdjustIngredientBatch: () => import('#app/inventory/controllers/adjust_ingredient_batch_controller'),
     DiscardReceipt: () => import('#app/inventory/controllers/discard_receipt_controller'),
+    FiledProduct: () => import('#app/inventory/controllers/filed_product_controller'),
     Inventory: () => import('#app/inventory/controllers/inventory_controller'),
     MonthSpending: () => import('#app/inventory/controllers/month_spending_controller'),
     MoveShoppingItem: () => import('#app/inventory/controllers/move_shopping_item_controller'),

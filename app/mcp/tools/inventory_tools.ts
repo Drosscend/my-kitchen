@@ -152,7 +152,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'list_ingredients',
 		{
 			title: toolbox.i18n.t('tools.list_ingredients'),
-			description: `Lists the ingredients of the pantry with their quantity, their state (fresh, frozen or long-life), the low stock alerts and their batches, in the order to eat them. expiryStatus, expiresOn and daysLeft sum up the most urgent batch. Categories: ${toolbox.categoryHelp}.`,
+			description: `Lists the ingredients of the pantry with their quantity, their state (fresh, frozen or long-life), the low stock alerts and their batches, in the order to eat them. expiryStatus, expiresOn and daysLeft sum up the most urgent batch. Categories: ${toolbox.categoryHelp}`,
 			inputSchema: operationInput(InventoryQuery.validator, {
 				search: { description: 'Filters on the name, whatever its case and accents' },
 				state: stateHint,
@@ -211,7 +211,7 @@ export async function registerInventoryTools(toolbox: McpToolbox) {
 		'add_ingredients',
 		{
 			title: toolbox.i18n.t('tools.add_ingredients'),
-			description: `Adds one or several ingredients to the pantry, all in a single call. If one is refused, none is added. An ingredient of the same name and state receives the quantity, in its batch of the same date and container or in a new one; if they cannot be counted together, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp}. A tinned product goes in canned, even a vegetable or a fish; fresh or frozen, it keeps its own family. Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none, unless tracksExpiry of list_ingredients is false.`,
+			description: `Adds one or several ingredients to the pantry, all in a single call. If one is refused, none is added. An ingredient of the same name and state receives the quantity, in its batch of the same date and container or in a new one; if they cannot be counted together, another ingredient is created. For an item of the shopping list, prefer store_purchases. Categories: ${toolbox.categoryHelp} Without state, the ingredient takes the usual state of its category. Without expiryKind, a date takes the usual kind of the product. A fresh product requires expiresOn: ask for the date, or pass null if it has none, unless tracksExpiry of list_ingredients is false.`,
 			inputSchema: operationInput(AddIngredients.validator, {
 				'ingredients': { minItems: 1 },
 				'ingredients.quantity': { exclusiveMinimum: 0 },

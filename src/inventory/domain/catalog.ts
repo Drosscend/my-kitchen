@@ -72,19 +72,19 @@ export const INGREDIENT_CATEGORIES = {
 		shelfStableWarningDays: 30,
 		defaultExpiryKind: 'best_before',
 	},
-	spices: {
-		isPerishable: false,
-		defaultState: 'dry',
-		perishableWarningDays: 2,
-		shelfStableWarningDays: 30,
-		defaultExpiryKind: 'best_before',
-	},
 	sweets: {
 		isPerishable: false,
 		defaultState: 'dry',
 		perishableWarningDays: 3,
 		shelfStableWarningDays: 14,
 		defaultExpiryKind: 'best_before',
+	},
+	snacks: {
+		isPerishable: true,
+		defaultState: 'dry',
+		perishableWarningDays: 3,
+		shelfStableWarningDays: 14,
+		defaultExpiryKind: 'use_by',
 	},
 	drinks: {
 		isPerishable: false,
@@ -101,6 +101,12 @@ export const INGREDIENT_CATEGORIES = {
 		defaultExpiryKind: 'best_before',
 	},
 } as const;
+
+/**
+ * What the names of the categories leave open, for the models that file a product.
+ */
+export const CATEGORY_GUIDE =
+	'What one bakes with, such as flour, sugar, yeast, bitter cocoa or ground almonds, goes in bakery with the bread. Coconut milk and plant milks go in dairy. A vegetable, a fish or a pulse in a can or a jar goes in canned; jam, compote and fruit in syrup in sweets. Salt, spices, herbs, oils and sauces go in condiments. Crisps, crackers, nuts, olives and dips go in snacks. Only what nobody eats or drinks goes in other.';
 
 export const INGREDIENT_UNIT_VALUES = ['g', 'mL', 'piece'] as const;
 

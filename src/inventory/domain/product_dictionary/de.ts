@@ -1,0 +1,2682 @@
+import type { ProductList } from '#inventory/domain/product_dictionary/product_list';
+
+export const germanProducts: ProductList = {
+	vegetables: {
+		usual: [
+			{ name: 'Aubergine', quantity: 1, unit: 'piece', aliases: ['Auberginen', 'Melanzani'] },
+			{ name: 'Avocados', quantity: 2, unit: 'piece' },
+			{ name: 'Blumenkohl', quantity: 1, unit: 'piece', aliases: ['Karfiol'] },
+			{ name: 'Brokkoli', quantity: 500, unit: 'g', aliases: ['Broccoli'] },
+			{ name: 'Champignons', quantity: 400, unit: 'g', aliases: ['Pilze'] },
+			{ name: 'Eisbergsalat', quantity: 1, unit: 'piece' },
+			{ name: 'Feldsalat', quantity: 150, unit: 'g', aliases: ['Rapunzel', 'Vogerlsalat'] },
+			{ name: 'Frühlingszwiebeln', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Lauchzwiebeln'] },
+			{ name: 'Grüne Bohnen', quantity: 500, unit: 'g', aliases: ['Bohnen', 'Buschbohnen'] },
+			{ name: 'Gurke', quantity: 1, unit: 'piece', aliases: ['Gurken', 'Salatgurke'] },
+			{ name: 'Hokkaidokürbis', quantity: 1, unit: 'piece', aliases: ['Kürbis', 'Hokkaido'] },
+			{ name: 'Ingwer', quantity: 1, unit: 'piece' },
+			{
+				name: 'Karotten',
+				quantity: 1000,
+				unit: 'g',
+				aliases: ['Möhren', 'Möhre', 'Karotte', 'Mohrrüben', 'Gelbe Rüben'],
+			},
+			{ name: 'Kartoffeln', quantity: 2500, unit: 'g', aliases: ['Kartoffel', 'Erdäpfel'] },
+			{ name: 'Kirschtomaten', quantity: 250, unit: 'g', aliases: ['Cherrytomaten', 'Cocktailtomaten'] },
+			{ name: 'Knoblauch', quantity: 1, unit: 'piece', aliases: ['Knoblauchknolle'] },
+			{ name: 'Kohlrabi', quantity: 1, unit: 'piece' },
+			{ name: 'Lauch', quantity: 2, unit: 'piece', aliases: ['Porree'] },
+			{ name: 'Paprika', quantity: 3, unit: 'piece', aliases: ['Paprikaschoten', 'rote Paprika'] },
+			{ name: 'Radieschen', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Rote Bete', quantity: 500, unit: 'g', aliases: ['Rote Beete', 'Rote Rüben'] },
+			{ name: 'Rote Zwiebeln', quantity: 500, unit: 'g', aliases: ['Rote Zwiebel'] },
+			{ name: 'Rotkohl', quantity: 1, unit: 'piece', aliases: ['Blaukraut'] },
+			{ name: 'Rucola', quantity: 125, unit: 'g', aliases: ['Rauke'] },
+			{ name: 'Salatmischung', quantity: 150, unit: 'g', aliases: ['Schnittsalat', 'Salatmix'] },
+			{ name: 'Spargel', quantity: 500, unit: 'g', aliases: ['weißer Spargel', 'grüner Spargel'] },
+			{ name: 'Spinat', quantity: 250, unit: 'g', aliases: ['Babyspinat', 'Blattspinat'] },
+			{ name: 'Suppengrün', quantity: 1, unit: 'piece', aliases: ['Suppengemüse'] },
+			{ name: 'Süßkartoffeln', quantity: 2, unit: 'piece', aliases: ['Süßkartoffel'] },
+			{ name: 'TK-Erbsen', quantity: 450, unit: 'g', state: 'frozen', aliases: ['Tiefkühlerbsen', 'Erbsen'] },
+			{
+				name: 'TK-Gemüse',
+				quantity: 750,
+				unit: 'g',
+				state: 'frozen',
+				aliases: ['Tiefkühlgemüse', 'Gemüsemischung', 'Buttergemüse'],
+			},
+			{ name: 'TK-Spinat', quantity: 450, unit: 'g', state: 'frozen', aliases: ['Tiefkühlspinat', 'Rahmspinat'] },
+			{ name: 'Tomaten', quantity: 500, unit: 'g', aliases: ['Tomate', 'Rispentomaten', 'Paradeiser'] },
+			{ name: 'Weißkohl', quantity: 1, unit: 'piece', aliases: ['Weißkraut', 'Kraut'] },
+			{ name: 'Wirsing', quantity: 1, unit: 'piece' },
+			{ name: 'Zucchini', quantity: 2, unit: 'piece' },
+			{ name: 'Zwiebeln', quantity: 1000, unit: 'g', aliases: ['Zwiebel'] },
+		],
+		names: {
+			fresh: `
+				Artischocken
+				Austernpilze
+				Braune Champignons
+				Brokkoli Röschen
+				Butternutkürbis
+				Chicorée
+				Chilischote
+				Chinakohl
+				Drillinge
+				Eierschwammerl
+				Endiviensalat
+				Feldsalat Beutel
+				Fenchel
+				Festkochende Kartoffeln
+				Fisolen
+				Frischer Ingwer
+				Gelbe Paprika
+				Grüne Paprika
+				Grünkohl
+				Knollensellerie
+				Kopfsalat
+				Kräuterseitlinge
+				Kresse
+				Kurkuma frisch
+				Lollo Rosso
+				Maiskolben
+				Mangold
+				Mehligkochende Kartoffeln
+				Minigurke
+				Okra
+				Pak Choi
+				Pastinaken
+				Peperoni
+				Petersilienwurzel
+				Pfifferlinge
+				Pflücksalat
+				Portobello
+				Radicchio
+				Rettich
+				Rhabarber
+				Roma-Tomaten
+				Romanesco
+				Römersalat
+				Rosenkohl
+				Rotkraut
+				Schalotten
+				Sellerie
+				Shiitake
+				Snackgurke
+				Sojasprossen
+				Speisekartoffeln
+				Spitzkohl
+				Spitzpaprika
+				Stangenbohnen
+				Staudensellerie
+				Steinpilze
+				Strauchtomaten
+				Topinambur
+				Zuckererbsen
+				Zuckerhut
+				Zuckerschoten
+			`,
+			frozen: `
+				Blumenkohl TK
+				Brokkoli TK
+				Gemüsepfanne TK
+				Rosenkohl TK
+				Suppengemüse TK
+				Tiefkühl-Gemüse
+				Tiefkühl-Pilze
+				Tiefkühlbohnen
+			`,
+		},
+		examples: {
+			fresh: `
+				1 kg Möhren
+				1 Zehe Knoblauch
+				2 Zehen Knoblauch
+				Beutel Feldsalat
+				Beutel Spinat
+				Blumenk.
+				Blumenkol
+				Brokk.
+				Brokoli
+				Bund Frühlingszwiebeln
+				Bund Lauchzwiebeln
+				Bund Möhren
+				Bund Radicchio
+				Bund Radieschen
+				Bund Rhabarber
+				Bund Rucola
+				Bund Spargel
+				Bund Suppengrün
+				Champ.
+				Champinions
+				Eine Zwiebel
+				Karott.
+				Karottten
+				Kartofeln
+				Kartoff.
+				Kartoffeln fest.
+				Kartofflen
+				Kiste Tomaten
+				Knolle Fenchel
+				Knolle Sellerie
+				Kohlraby
+				Kopf Blumenkohl
+				Kopf Chinakohl
+				Kopf Eisbergsalat
+				Kopf Knoblauch
+				Kopf Kohlrabi
+				Kopf Salat
+				Kopf Weißkohl
+				Kopf Wirsing
+				Körbchen Tomaten
+				Kürbiss
+				Netz Kartoffeln
+				Netz Zwiebeln
+				Paprica
+				Paprk.
+				Pfund Kartoffeln
+				Pfund Tomaten
+				Pfund Zwiebeln
+				Radies.
+				Radiesschen
+				Rucoala
+				Schale Tomaten
+				Sellerei
+				Stange Lauch
+				Stange Porree
+				Stange Sellerie
+				Stangen Lauch
+				Stück Ingwer
+				Zucc.
+				Zuccini
+				Zuckini
+				Zwibeln
+				Zwiebl.
+			`,
+			frozen: `
+				Iglo Erbsen
+				Iglo Frischgemüse
+				Iglo Spinat
+				Packung TK Erbsen
+				TK Gem.
+				TK Rahmgemüse
+				TK Rahmspinat
+				TK Rahmspinat Blockform
+				Tüte Erbsen TK
+			`,
+		},
+	},
+	fruits: {
+		usual: [
+			{ name: 'Ananas', quantity: 1, unit: 'piece' },
+			{ name: 'Äpfel', quantity: 1000, unit: 'g' },
+			{ name: 'Bananen', quantity: 5, unit: 'piece', aliases: ['Banane'] },
+			{ name: 'Birnen', quantity: 4, unit: 'piece', aliases: ['Birne'] },
+			{ name: 'Clementinen', quantity: 1000, unit: 'g', aliases: ['Mandarinen', 'Mandarine', 'Clementine'] },
+			{ name: 'Erdbeeren', quantity: 500, unit: 'g', aliases: ['Erdbeere'] },
+			{ name: 'Heidelbeeren', quantity: 250, unit: 'g', aliases: ['Blaubeeren'] },
+			{ name: 'Himbeeren', quantity: 125, unit: 'g' },
+			{ name: 'Honigmelone', quantity: 1, unit: 'piece', aliases: ['Melone'] },
+			{ name: 'Kirschen', quantity: 500, unit: 'g' },
+			{ name: 'Kiwis', quantity: 6, unit: 'piece' },
+			{ name: 'Limetten', quantity: 3, unit: 'piece', aliases: ['Limette'] },
+			{ name: 'Mango', quantity: 1, unit: 'piece' },
+			{ name: 'Orangen', quantity: 1000, unit: 'g', aliases: ['Orange', 'Apfelsinen'] },
+			{ name: 'Pfirsiche', quantity: 4, unit: 'piece', aliases: ['Pfirsich'] },
+			{ name: 'Pflaumen', quantity: 500, unit: 'g', aliases: ['Zwetschgen', 'Zwetschen'] },
+			{ name: 'Rosinen', quantity: 200, unit: 'g', state: 'dry' },
+			{ name: 'TK-Beeren', quantity: 750, unit: 'g', state: 'frozen', aliases: ['Beerenmischung', 'Tiefkühlbeeren'] },
+			{ name: 'Wassermelone', quantity: 1, unit: 'piece' },
+			{ name: 'Weintrauben', quantity: 500, unit: 'g', aliases: ['Trauben'] },
+			{ name: 'Zitronen', quantity: 3, unit: 'piece', aliases: ['Zitrone'] },
+		],
+		names: {
+			fresh: `
+				Aprikosen
+				Brombeeren
+				Feigen
+				Granatapfel
+				Grapefruit
+				Johannisbeeren
+				Kaki
+				Kernlose Trauben
+				Kokosnuss
+				Litschi
+				Maracuja
+				Marillen
+				Nektarine
+				Papaya
+				Passionsfrucht
+				Physalis
+				Quitte
+				Sauerkirschen
+				Stachelbeeren
+				Zwetschken
+			`,
+			frozen: `
+				Tiefkühl-Beeren
+				TK Erdbeeren
+				TK Heidelbeeren
+				TK Himbeeren
+				TK Kirschen
+				TK Mango
+			`,
+			dry: `
+				Apfelringe getrocknet
+				Datteln
+				Getrocknete Aprikosen
+				Getrocknete Bananen
+				Getrocknete Cranberries
+				Getrocknete Feigen
+				Getrocknete Mango
+				Sultaninen
+				Trockenpflaumen
+			`,
+		},
+		examples: {
+			fresh: `
+				Bannanen
+				Erdbeern
+				Himbern
+				Kiste Äpfel
+				Kiste Bananen
+				Kiste Orangen
+				Mandarienen
+				Melonne
+				Netz Äpfel
+				Netz Orangen
+				Netz Zitronen
+				Pfund Äpfel
+				Schale Erdbeeren
+				Schale Heidelbeeren
+				Schale Himbeeren
+				Schale Kirschen
+				Zitr.
+				Zittrone
+			`,
+			dry: `
+				Apfelchips
+				Bananenchips
+			`,
+		},
+	},
+	meat: {
+		usual: [
+			{ name: 'Bacon', quantity: 150, unit: 'g', aliases: ['Frühstücksspeck'] },
+			{ name: 'Bratwürste', quantity: 5, unit: 'piece', aliases: ['Bratwurst', 'Rostbratwürste', 'Grillwürste'] },
+			{ name: 'Fleischwurst', quantity: 400, unit: 'g', aliases: ['Lyoner'] },
+			{ name: 'Gemischtes Hackfleisch', quantity: 500, unit: 'g', aliases: ['Hackfleisch', 'Hack', 'Gehacktes'] },
+			{ name: 'Gulasch', quantity: 500, unit: 'g', aliases: ['Rindergulasch'] },
+			{ name: 'Hähnchen', quantity: 1, unit: 'piece', aliases: ['Brathähnchen', 'Hendl'] },
+			{ name: 'Hähnchenbrustfilet', quantity: 400, unit: 'g', aliases: ['Hähnchenbrust', 'Hühnerbrust'] },
+			{ name: 'Hähnchenschenkel', quantity: 1000, unit: 'g', aliases: ['Hähnchenkeulen'] },
+			{ name: 'Kochschinken', quantity: 150, unit: 'g', aliases: ['Schinken', 'gekochter Schinken'] },
+			{ name: 'Leberkäse', quantity: 200, unit: 'g', aliases: ['Fleischkäse'] },
+			{ name: 'Leberwurst', quantity: 150, unit: 'g', aliases: ['Streichwurst'] },
+			{ name: 'Mett', quantity: 250, unit: 'g', aliases: ['Hackepeter', 'Thüringer Mett'] },
+			{ name: 'Putenbrust', quantity: 400, unit: 'g', aliases: ['Putenschnitzel', 'Pute'] },
+			{ name: 'Rinderhackfleisch', quantity: 500, unit: 'g', aliases: ['Rinderhack'] },
+			{ name: 'Rindersteaks', quantity: 2, unit: 'piece', aliases: ['Steak', 'Rumpsteak', 'Hüftsteak'] },
+			{ name: 'Salami', quantity: 100, unit: 'g' },
+			{ name: 'Schinkenwürfel', quantity: 250, unit: 'g', aliases: ['Speckwürfel', 'Speck'] },
+			{ name: 'Schweinefilet', quantity: 500, unit: 'g' },
+			{ name: 'Schweinekoteletts', quantity: 2, unit: 'piece', aliases: ['Kotelett'] },
+			{ name: 'Schweineschnitzel', quantity: 4, unit: 'piece', aliases: ['Schnitzel'] },
+			{ name: 'Wiener Würstchen', quantity: 6, unit: 'piece', aliases: ['Würstchen', 'Wiener', 'Frankfurter'] },
+		],
+		names: {
+			fresh: `
+				Aspik
+				Aufschnitt
+				Bauchspeck
+				Bierschinken
+				Blutwurst
+				Bockwurst
+				Bratspeck
+				Bresaola
+				Cabanossi
+				Chorizo
+				Coppa
+				Currywurst
+				Eisbein
+				Entenbrust
+				Faschiertes
+				Filetsteak
+				Frankfurter Würstchen
+				Gans
+				Gänseleberpastete
+				Ganzes Hähnchen
+				Geflügelwurst
+				Gelbwurst
+				Grieben
+				Hähnchenbrustaufschnitt
+				Hähnchenflügel
+				Hähnchenleber
+				Hühnerleber
+				Jagdwurst
+				Kabanos
+				Kalbsbraten
+				Kalbsleber
+				Kalbsschnitzel
+				Käsewurst
+				Kasseler
+				Kassler
+				Krakauer
+				Lachsschinken
+				Lammkeule
+				Lammkoteletts
+				Landjäger
+				Leberpastete
+				Mettwurst
+				Milano Salami
+				Mortadella
+				Nürnberger
+				Parmaschinken
+				Pastrami
+				Pfälzer
+				Presssack
+				Prosciutto
+				Putenaufschnitt
+				Putenbrustfilet
+				Putenkeule
+				Putenschinken
+				Rinderbraten
+				Rinderroulade
+				Rindfleisch
+				Ringelwurst
+				Rohschinken
+				Salamistreifen
+				Schinkenspeck
+				Schinkenspeck Würfel
+				Schwarzwälder Schinken
+				Schweinebauch
+				Schweinebraten
+				Schweinegulasch
+				Schweinenacken
+				Schweinshaxe
+				Serrano
+				Serranoschinken
+				Spareribs
+				Sülze
+				Suppenfleisch
+				Tafelspitz
+				Teewurst
+				Thüringer
+				Weißwurst
+				Wurstaufschnitt
+				Zwiebelmett
+			`,
+			frozen: `
+				Tiefkühl-Hähnchenbrust
+				TK Bratwurst
+				TK Entenbrust
+				TK Hähnchenflügel
+				TK Hähnchenschenkel
+				TK Putenschnitzel
+				TK Rinderhack
+				TK Schweineschnitzel
+			`,
+		},
+		examples: {
+			fresh: `
+				3 Scheiben Schinken
+				4 Scheiben Salami
+				Bratwust
+				Hack gem.
+				Hack gemischt
+				Hähnchenbrustf.
+				Hähnchenbrustfile
+				Hänchen
+				Herta
+				Herta Schinken
+				Leberaufstrich
+				Leberkaese
+				Leberkas
+				Meica
+				Packung Bacon
+				Packung Hack
+				Packung Schinken
+				Pfund Hack
+				Rügenwalder
+				Schweinebr.
+				Schwienefilet
+				Stange Wurst
+				Wiesenhof
+			`,
+		},
+	},
+	fish: {
+		usual: [
+			{ name: 'Forelle', quantity: 1, unit: 'piece', aliases: ['Forellenfilet'] },
+			{ name: 'Garnelen', quantity: 200, unit: 'g', aliases: ['Shrimps', 'Krabben'] },
+			{ name: 'Kabeljaufilet', quantity: 300, unit: 'g', aliases: ['Kabeljau', 'Dorsch'] },
+			{ name: 'Lachsfilet', quantity: 250, unit: 'g', aliases: ['Lachs'] },
+			{ name: 'Räucherlachs', quantity: 100, unit: 'g', aliases: ['geräucherter Lachs'] },
+			{
+				name: 'TK-Fischfilet',
+				quantity: 400,
+				unit: 'g',
+				state: 'frozen',
+				aliases: ['Seelachsfilet', 'Seelachs', 'Alaska-Seelachs'],
+			},
+			{ name: 'TK-Garnelen', quantity: 225, unit: 'g', state: 'frozen', aliases: ['Tiefkühlgarnelen'] },
+		],
+		names: {
+			fresh: `
+				Bismarckhering
+				Calamari
+				Dorade
+				Graved Lachs
+				Heilbutt
+				Hering
+				Jakobsmuscheln
+				Karpfen
+				Makrele
+				Matjes
+				Miesmuscheln
+				Muscheln
+				Nordseekrabben
+				Oktopus
+				Pangasius
+				Räucherfisch
+				Räuchermakrele
+				Riesengarnelen
+				Rotbarsch
+				Scholle
+				Seezunge
+				Thunfischsteak
+				Tintenfisch
+				Wolfsbarsch
+				Zander
+			`,
+			frozen: `
+				Tiefkühl-Lachs
+				TK Kabeljau
+				TK Krabben
+				TK Lachsfilet
+				TK Miesmuscheln
+				TK Rotbarschfilet
+				TK Scholle
+				TK Seelachsfilet
+				TK Tintenfisch
+			`,
+		},
+		examples: {
+			fresh: `
+				Garnellen
+				Lachsfile
+			`,
+		},
+	},
+	dairy: {
+		usual: [
+			{ name: 'Butter', quantity: 250, unit: 'g', aliases: ['Süßrahmbutter'] },
+			{ name: 'Camembert', quantity: 250, unit: 'g' },
+			{ name: 'Crème fraîche', quantity: 200, unit: 'g' },
+			{ name: 'Eier', quantity: 10, unit: 'piece', aliases: ['Ei'] },
+			{ name: 'Emmentaler', quantity: 250, unit: 'g' },
+			{ name: 'Feta', quantity: 200, unit: 'g', aliases: ['Hirtenkäse', 'Schafskäse'] },
+			{ name: 'Frischkäse', quantity: 200, unit: 'g', aliases: ['Philadelphia'] },
+			{ name: 'Fruchtjoghurt', quantity: 4, unit: 'piece' },
+			{ name: 'Gouda', quantity: 400, unit: 'g', aliases: ['Käse', 'Käsescheiben', 'Schnittkäse'] },
+			{ name: 'H-Milch', quantity: 1000, unit: 'mL', state: 'dry', aliases: ['haltbare Milch'] },
+			{ name: 'Haferdrink', quantity: 1000, unit: 'mL', state: 'dry', aliases: ['Hafermilch'] },
+			{ name: 'Hüttenkäse', quantity: 200, unit: 'g', aliases: ['körniger Frischkäse'] },
+			{ name: 'Kochsahne', quantity: 200, unit: 'mL', aliases: ['Kochcreme', 'Cremefine'] },
+			{ name: 'Kokosmilch', quantity: 400, unit: 'mL', state: 'dry' },
+			{ name: 'Margarine', quantity: 500, unit: 'g' },
+			{ name: 'Mascarpone', quantity: 250, unit: 'g' },
+			{ name: 'Milch', quantity: 1000, unit: 'mL', aliases: ['Frischmilch', 'Vollmilch', 'fettarme Milch'] },
+			{ name: 'Mozzarella', quantity: 125, unit: 'g' },
+			{ name: 'Naturjoghurt', quantity: 500, unit: 'g', aliases: ['Joghurt', 'Jogurt'] },
+			{ name: 'Parmesan', quantity: 200, unit: 'g', aliases: ['Grana Padano'] },
+			{ name: 'Quark', quantity: 500, unit: 'g', aliases: ['Magerquark', 'Speisequark', 'Topfen'] },
+			{ name: 'Reibekäse', quantity: 200, unit: 'g', aliases: ['geriebener Käse', 'Streukäse', 'Pizzakäse'] },
+			{ name: 'Sahne', quantity: 200, unit: 'mL', aliases: ['Schlagsahne', 'Schlagobers'] },
+			{ name: 'Saure Sahne', quantity: 200, unit: 'g', aliases: ['Sauerrahm'] },
+			{ name: 'Schmand', quantity: 200, unit: 'g' },
+			{ name: 'Skyr', quantity: 450, unit: 'g' },
+			{ name: 'Ziegenkäse', quantity: 150, unit: 'g', aliases: ['Ziegenfrischkäse'] },
+		],
+		names: {
+			fresh: `
+				Allgäuer Bergkäse
+				Bergkäse
+				Bio-Eier
+				Brie
+				Büffelmozzarella
+				Burrata
+				Butterkäse
+				Buttermilch
+				Creme brûlée
+				Crème dessert
+				Dessert Vanille
+				Edamer
+				Freilandeier
+				Frische Milch 1,5%
+				Gorgonzola
+				Griechischer Joghurt
+				Grießpudding
+				Halloumi
+				Handkäse
+				Harzer
+				Harzer Käse
+				Joghurtdessert
+				Junger Gouda
+				Kaffeesahne
+				Kefir
+				Länger haltbare Milch
+				Limburger
+				Magermilch
+				Obers
+				Panna cotta
+				Parmigiano
+				Pecorino
+				Pflanzenjoghurt
+				Pudding
+				Quarkspeise
+				Raclette
+				Raclettekäse
+				Ricotta
+				Scheibenkäse
+				Schmelzkäse
+				Schokoladenpudding
+				Soja-Joghurt
+				Tilsiter
+				Vanillepudding
+				Vegane Butter
+				Vegane Margarine
+				Veganer Käse
+			`,
+			dry: `
+				Butterschmalz
+				Dinkeldrink
+				Dosenmilch
+				Ghee
+				Kokosdrink
+				Kondensmilch
+				Mandeldrink
+				Mandelmilch
+				Reisdrink
+				Reismilch
+				Sojadrink
+				Sojamilch
+			`,
+		},
+		examples: {
+			fresh: `
+				1 Liter Frischmilch
+				1 Liter Milch
+				2 Liter Milch
+				2 Scheiben Käse
+				Activia
+				Bananenmilch
+				Becher Crème fraîche
+				Becher Frischkäse
+				Becher Joghurt
+				Becher Pudding
+				Becher Quark
+				Becher Sahne
+				Becher Schmand
+				Camenbert
+				Cr. fraîche
+				Crème caramel
+				Creme frch
+				Danone
+				Dutzend Eier
+				Ehrmann
+				Eierpackung
+				Erdbeerjogh.
+				Erdbeerjoghurt
+				Erdbeermilch
+				Frischk.
+				Frischli
+				Gorgonzolla
+				Grießbrei
+				Grießpudding mit Kirschen
+				Hafermilch frisch
+				Joghur
+				Joghurd
+				Joghurt nat.
+				Kakaomilch
+				Kerrygold
+				Kerrygold Butter
+				Knoblauchbutter
+				Kräuterbutter
+				Kräuterq.
+				Kräuterquark
+				Landliebe
+				Milchreis mit Zimt
+				Milram
+				Mousse au Chocolat
+				Mozarella
+				Müller Joghurt
+				Müller Milchreis
+				Müllermilch
+				Packung Butter
+				Packung Käse
+				Paneer
+				Parmesan ger.
+				Parmesan gerieb.
+				Parmeson
+				Pfund Butter
+				Sa. Rahm
+				Sahne 30%
+				Sahne 32%
+				Sahnepudding
+				Scheibe Käse
+				Schmand 24%
+				Schnittlauchquark
+				Schokoladenmousse
+				Schokomilch
+				Schokomousse
+				Stück Butter
+				Stück Käse
+				Stück Parmesan
+				Vanillemilch
+				Vanillesauce
+				Vanillesoße
+				Vollm.
+				Vollmilch 3,5%
+				Weihenstephan
+			`,
+			dry: `
+				1 l Milch H
+				Alpro
+				Alpro Sojadrink
+				Bärenmarke
+				Bärenmarke Kakao
+				Dose Kokosmilch
+				Hafermilch Barista
+				Kokoscreme
+				Kokosmilch Dose
+				Kokosmilch Tetra
+				Kokosnusscreme
+				Kokusmilch
+			`,
+		},
+	},
+	bakery: {
+		usual: [
+			{ name: 'Aufbackbrötchen', quantity: 6, unit: 'piece' },
+			{ name: 'Backpulver', quantity: 6, unit: 'piece', state: 'dry' },
+			{ name: 'Baguette', quantity: 1, unit: 'piece' },
+			{ name: 'Brezeln', quantity: 4, unit: 'piece', aliases: ['Brezel', 'Brezn', 'Laugenbrezeln'] },
+			{ name: 'Brötchen', quantity: 6, unit: 'piece', aliases: ['Semmeln', 'Schrippen', 'Wecken'] },
+			{ name: 'Burgerbrötchen', quantity: 4, unit: 'piece', aliases: ['Hamburgerbrötchen', 'Burger Buns'] },
+			{ name: 'Croissants', quantity: 4, unit: 'piece' },
+			{ name: 'Gemahlene Mandeln', quantity: 200, unit: 'g', state: 'dry' },
+			{ name: 'Hefe', quantity: 1, unit: 'piece', aliases: ['frische Hefe', 'Hefewürfel'] },
+			{ name: 'Kakaopulver', quantity: 250, unit: 'g', state: 'dry', aliases: ['Backkakao', 'Kakao'] },
+			{ name: 'Knäckebrot', quantity: 250, unit: 'g', state: 'dry' },
+			{ name: 'Mehl', quantity: 1000, unit: 'g', state: 'dry', aliases: ['Weizenmehl', 'Mehl Typ 405'] },
+			{ name: 'Mischbrot', quantity: 1, unit: 'piece', aliases: ['Brot', 'Graubrot', 'Bauernbrot'] },
+			{ name: 'Puderzucker', quantity: 250, unit: 'g', state: 'dry' },
+			{ name: 'Roggenbrot', quantity: 1, unit: 'piece' },
+			{ name: 'Speisestärke', quantity: 400, unit: 'g', state: 'dry', aliases: ['Stärke', 'Maisstärke', 'Mondamin'] },
+			{ name: 'Toastbrot', quantity: 1, unit: 'piece', aliases: ['Toast', 'Buttertoast'] },
+			{ name: 'Trockenhefe', quantity: 3, unit: 'piece', state: 'dry' },
+			{ name: 'Vanillezucker', quantity: 8, unit: 'piece', state: 'dry', aliases: ['Vanillinzucker'] },
+			{ name: 'Vollkornbrot', quantity: 1, unit: 'piece' },
+			{ name: 'Wraps', quantity: 6, unit: 'piece', aliases: ['Tortillas', 'Weizentortillas'] },
+			{ name: 'Zucker', quantity: 1000, unit: 'g', state: 'dry', aliases: ['Haushaltszucker'] },
+		],
+		names: {
+			fresh: `
+				Bagel
+				Burgerbuns
+				Butterhörnchen
+				Ciabatta
+				Dinkelbrot
+				Dinkelbrötchen
+				Fladenbrot
+				Fladenbrote
+				Frischhefe
+				Frühstücksbrot
+				Hefezopf
+				Hot-Dog-Brötchen
+				Kaisersemmel
+				Kartoffelbrot
+				Käsestange
+				Körnerbrötchen
+				Kürbiskernbrot
+				Landbrot
+				Laugenbrezel
+				Laugenbrötchen
+				Laugencroissant
+				Laugenstange
+				Laugenstangen
+				Mehrkornbrot
+				Milchbrötchen
+				Mohnbrötchen
+				Naan
+				Pita
+				Pizzabrötchen
+				Plunder
+				Pumpernickel
+				Roggenmischbrot
+				Sandwichtoast
+				Sauerteigbrot
+				Schwarzbrot
+				Semmel
+				Striezel
+				Stutenkerl
+				Toastbrötchen
+				Tortilla Wraps
+				Vollkornbrötchen
+				Weckerl
+				Weizenbrot
+				Weizenmischbrot
+				Würfelhefe
+				Zopf
+			`,
+			dry: `
+				Bittermandelaroma
+				Blaumohn
+				Brauner Zucker
+				Buchweizenmehl
+				Dinkelknäcke
+				Dinkelmehl
+				Feinkristallzucker
+				Fondant
+				Früchtebrot
+				Gelierzucker
+				Grissini
+				Hagelzucker
+				Hellbrauner Zucker
+				Hirschhornsalz
+				Kandiszucker
+				Kartoffelmehl
+				Kartoffelstärke
+				Knäckebrote
+				Kokosblütenzucker
+				Kokosflocken
+				Kokosraspel
+				Kristallzucker
+				Maismehl
+				Mandelstifte
+				Marzipanrohmasse
+				Mehl 550
+				Mehl Typ 1050
+				Mehl Typ 550
+				Mehl Type 00
+				Mehl Type 405
+				Mohn
+				Muscovado
+				Orangenschale
+				Pizzamehl
+				Reiswaffeln
+				Roggenmehl
+				Rohrzucker
+				Rosenwasser
+				Schnittknäcke
+				Schokodrops
+				Schokoraspel
+				Schokostreusel
+				Schokotropfen
+				Staubzucker
+				Tapioka
+				Tapiokastärke
+				Tipo 00
+				Tortenguss
+				Vanilleschote
+				Vanilleschoten
+				Vanillestange
+				Vanillin
+				Vollkorn Knäcke
+				Vollkornmehl
+				Weißer Zucker
+				Weizenmehl Typ 405
+				Zartbitterdrops
+				Zitronenschale
+				Zuckerguss
+				Zwieback
+			`,
+		},
+		examples: {
+			fresh: `
+				2 Scheiben Brot
+				2 Scheiben Toast
+				Käsebrot
+				Käsebrötchen
+				Knoblauchbrot
+				Kräuterbrot
+				Maisbrot
+				Mandelcroissant
+				Rosinenbrot
+				Schinkenbrötchen
+				Schinkencroissant
+				Schmalzbrot
+				Schokocroissant
+				Tomatenbrot
+				Würfel Hefe
+				Zucchinibrot
+				Zwiebelbrot
+			`,
+			dry: `
+				Brotcroûtons
+				Croûtons
+				Dr. Oetker Backin
+				Dr. Oetker Vanillin
+				Knoblauchcroûtons
+				Kokosraspeln
+				Mehel
+				Mehl T405
+				Mehl Ty. 405
+				Päckchen Backpulver
+				Päckchen Gelatine
+				Päckchen Hefe
+				Päckchen Vanillezucker
+				Packung Backpulver
+				Packung Mehl
+				Packung Zucker
+				Pck Backpulver
+				Pck Hefe
+				Pck. Vanillezucker
+				Pfund Mehl
+				Schoko Streusel
+				Schokoladenstreusel Dose
+				Schokostr.
+				Stück Zucker
+				Tüte Mehl
+				Tüte Zucker
+				Wasa
+				Wasa Knäcke
+			`,
+		},
+	},
+	meals: {
+		usual: [
+			{ name: 'Blätterteig', quantity: 1, unit: 'piece' },
+			{ name: 'Chicken Nuggets', quantity: 250, unit: 'g', state: 'frozen', aliases: ['Nuggets'] },
+			{ name: 'Fischstäbchen', quantity: 15, unit: 'piece', state: 'frozen' },
+			{ name: 'Flammkuchen', quantity: 1, unit: 'piece', aliases: ['Flammkuchenteig'] },
+			{ name: 'Frikadellen', quantity: 4, unit: 'piece', aliases: ['Buletten', 'Fleischpflanzerl'] },
+			{ name: 'Kartoffelsalat', quantity: 400, unit: 'g' },
+			{ name: 'Lasagne', quantity: 400, unit: 'g' },
+			{ name: 'Maultaschen', quantity: 300, unit: 'g' },
+			{ name: 'Pizza', quantity: 1, unit: 'piece' },
+			{ name: 'Pizzateig', quantity: 1, unit: 'piece' },
+			{ name: 'Suppe', quantity: 400, unit: 'g', aliases: ['frische Suppe'] },
+			{ name: 'Tiefkühlpizza', quantity: 1, unit: 'piece', state: 'frozen', aliases: ['TK-Pizza'] },
+			{ name: 'Tofu', quantity: 200, unit: 'g', aliases: ['Räuchertofu'] },
+		],
+		names: {
+			fresh: `
+				Antipasti
+				Blätterteig frisch
+				Bolognese
+				Brokkolisuppe
+				Chili con Carne
+				Coleslaw
+				Cordon bleu
+				Crêpes
+				Döner
+				Dönerfleisch
+				Eierkuchen
+				Eiersalat
+				Erbsensuppe
+				Falafel
+				Falafelbällchen
+				Filoteig
+				Fischfrikadellen
+				Fleischbällchen
+				Fleischsalat
+				Frische Lasagne
+				Frische Maultaschen
+				Gefüllte Paprika
+				Gemüse Antipasti
+				Gemüsebratlinge
+				Gemüsefrikadellen
+				Gemüselasagne
+				Gemüsesuppe
+				Gulaschsuppe
+				Gyros
+				Hackbällchen
+				Hähnchenspieß
+				Hefeteig
+				Hühnerbrust paniert
+				Hühnerfrikassee
+				Hühnersuppe
+				Kartoffelsuppe
+				Kebab
+				Kohlrouladen
+				Königsberger Klopse
+				Krautsalat
+				Kürbissuppe
+				Lauchsuppe
+				Linsensuppe
+				Mürbeteig
+				Naturtofu
+				Nudelsalat
+				Obatzda
+				Obatzter
+				Pfannkuchen
+				Pizza Margherita
+				Pizza Salami
+				Pizzateig frisch
+				Pizzateig Kugeln
+				Quiche
+				Ratatouille
+				Reissalat
+				Rouladen
+				Schaschlik
+				Schnitzel paniert
+				Seidentofu
+				Seitan
+				Semmelknödel
+				Serviettenknödel
+				Spaghetti Bolognese
+				Strudelteig
+				Suppe frisch
+				Sushi
+				Tempeh
+				Tofuwürfel
+				Tomatensuppe
+				Veggie Burger
+				Wiener Schnitzel
+				Wurstsalat
+				Yufka
+			`,
+			frozen: `
+				Dumplings
+				Frühlingsrollen
+				Gyoza
+				Maultaschen TK
+				Pfannengerichte TK
+				Tiefkühl-Blätterteig
+				Tiefkühl-Maultaschen
+				Tiefkühl-Pizza
+				Tiefkühl-Strudel
+				TK Blätterteig
+				TK Chicken Nuggets
+				TK Fischstäbchen
+				TK Frikadellen
+				TK Frühlingsrollen
+				TK Gemüsepfanne
+				TK Gratin
+				TK Gyros
+				TK Lasagne
+				TK Pizzateig
+			`,
+		},
+		examples: {
+			fresh: `
+				Bánh mì
+				Bärlauchsuppe
+				Bauernfrühstück
+				Bibimbap
+				Biryani
+				Blumenkohlsuppe
+				Bohneneintopf
+				Börek
+				Borschtsch
+				Bratkartoffeln
+				Bratkartoffeln mit Spiegelei
+				Brotsuppe
+				Burrito
+				Butter Chicken
+				Ceviche
+				Chicken Tikka Masala
+				Chilisuppe
+				Chow Mein
+				Dal
+				Dal Makhani
+				Dim Sum
+				Eierpfannkuchen
+				Eintopf
+				Eisbein mit Sauerkraut
+				Enchiladas
+				Erbsenpüree
+				Erbsensuppe Eintopf
+				Erbsensuppe mit Würstchen
+				Erdbeersuppe
+				Fattoush
+				Frittatensuppe
+				Gazpacho
+				Gebratene Nudeln
+				Gemüsebrühe mit Einlage
+				Gemüseeintopf
+				Geschnetzeltes
+				Grießklößchensuppe
+				Grünkohl mit Pinkel
+				Gua Bao
+				Gulasch mit Nudeln
+				Gurkensalat
+				Gyoza frisch
+				Hackbraten
+				Heringssalat
+				Hühnerbrühe mit Nudeln
+				Hühnerfrikassee mit Reis
+				Hühnernudelsuppe
+				Ingwer-Möhren-Suppe
+				Jägerschnitzel
+				Kalbsgeschnetzeltes
+				Karottensuppe
+				Kartoffelauflauf
+				Kartoffelcremesuppe
+				Kartoffelgratin
+				Kartoffeln mit Quark
+				Kartoffelpfanne
+				Kartoffelpuffer mit Apfelmus
+				Kartoffelsalat mit Speck
+				Kartoffelsuppe mit Speck
+				Kartoffelsuppe mit Würstchen
+				Käsespätzle
+				Käsesuppe
+				Kasseler mit Sauerkraut
+				Kässpatzen
+				Kirschsuppe
+				Köfte
+				Kohleintopf
+				Kohlrabisuppe
+				Krautspätzle
+				Krautwickel
+				Kung Pao Hähnchen
+				Kürbiscremesuppe
+				Labskaus
+				Lahmacun
+				Leberkäsesemmel
+				Leberknödelsuppe
+				Linseneintopf mit Würstchen
+				Mapo Tofu
+				Matjes mit Salzkartoffeln
+				Minestrone
+				Miso-Suppe
+				Moussaka
+				Nasi Goreng
+				Nudelauflauf
+				Omelette
+				Packung Tofu
+				Pad Thai
+				Paella
+				Palak Paneer
+				Pastinakensuppe
+				Pastitsio
+				Pellkartoffeln
+				Pho
+				Pho Bo
+				Pico de Gallo
+				Pide
+				Pilzcremesuppe
+				Poke Bowl
+				Quesadilla
+				Ramen
+				Reispfanne
+				Reste Braten
+				Reste Gulasch
+				Reste Nudeln
+				Reste Suppe
+				Ribollita
+				Rinderbraten mit Soße
+				Rinderrouladen
+				Risotto
+				Rote Linsensuppe
+				Rote-Bete-Salat
+				Rotkohl mit Äpfeln
+				Rügenwalder Mühle Vegane Wurst
+				Rührei
+				Salzkartoffeln
+				Samosa
+				Sauerbraten
+				Sauerkrautauflauf
+				Schmorgurken
+				Schnitzel Holstein
+				Schnitzel Wiener Art
+				Schwäbische Maultaschen
+				Schweinebraten mit Knödel
+				Semmelkloß
+				Shakshuka
+				Souvlaki
+				Spargelcremesuppe
+				Spiegelei
+				Süßsauer Hähnchen
+				Tabouleh
+				Tacos
+				Tandoori Hähnchen
+				Teriyaki-Hähnchen
+				Tom Kha Gai
+				Tom Yum
+				Tomatencremesuppe
+				Wan Tan
+				Zigeunerschnitzel
+				Zucchinisuppe
+				Zürcher Geschnetzeltes
+				Zwiebelrostbraten
+				Zwiebelsuppe
+			`,
+			frozen: `
+				Dr. Oetker Ristorante
+				Dr. Oetker Ristorante Pizza
+				Fertigpizza
+				Frosta Gemüsepfanne
+				Frosta Hähnchenpfanne
+				Iglo Fischstäbchen
+				Pizza Hawaii TK
+				Pizza Quattro Formaggi TK
+				Pizza Salami TK
+				Samosas TK
+				Tiefkühl-Lachsfilet in Sahne
+				Tiefkühl-Lasagne
+				Tiefkühlpizza Salami
+				TK Burrito
+				TK Currywurst mit Pommes
+				TK Dim Sum
+				TK Erbseneintopf
+				TK Fischfilet in Kräutersauce
+				TK Frühlingsrollen mit Gemüse
+				TK Gulasch
+				TK Hühnerfrikassee
+				TK Kartoffelgratin
+				TK Kässpatzen
+				TK Königsberger Klopse
+				TK Lachs in Sahnesauce
+				TK Lasagne Bolognese
+				TK Linseneintopf
+				TK Pad Thai
+				TK Reispfanne
+				TK Rinderroulade
+				TK Semmelknödel
+				TK Spinatknödel
+				TK Tacos
+				TK Wraps
+				Wagner
+				Wagner Pizza
+			`,
+			dry: `
+				Päckchen Suppe
+			`,
+		},
+	},
+	starches: {
+		usual: [
+			{ name: 'Basmatireis', quantity: 1000, unit: 'g' },
+			{ name: 'Bulgur', quantity: 500, unit: 'g' },
+			{ name: 'Couscous', quantity: 500, unit: 'g' },
+			{ name: 'Gnocchi', quantity: 500, unit: 'g', state: 'fresh' },
+			{ name: 'Grieß', quantity: 500, unit: 'g', aliases: ['Weichweizengrieß', 'Hartweizengrieß'] },
+			{ name: 'Haferflocken', quantity: 500, unit: 'g', aliases: ['zarte Haferflocken', 'kernige Haferflocken'] },
+			{ name: 'Kartoffelklöße', quantity: 750, unit: 'g', state: 'fresh', aliases: ['Klöße', 'Knödel', 'Kloßteig'] },
+			{ name: 'Lasagneplatten', quantity: 500, unit: 'g', aliases: ['Lasagneblätter'] },
+			{ name: 'Mie-Nudeln', quantity: 250, unit: 'g', aliases: ['Asianudeln', 'Eiernudeln'] },
+			{ name: 'Milchreis', quantity: 500, unit: 'g', aliases: ['Rundkornreis'] },
+			{
+				name: 'Nudeln',
+				quantity: 500,
+				unit: 'g',
+				aliases: ['Pasta', 'Fusilli', 'Spiralnudeln', 'Hörnchennudeln', 'Makkaroni', 'Tagliatelle'],
+			},
+			{ name: 'Penne', quantity: 500, unit: 'g' },
+			{ name: 'Pommes frites', quantity: 1000, unit: 'g', state: 'frozen', aliases: ['Pommes'] },
+			{ name: 'Quinoa', quantity: 500, unit: 'g' },
+			{ name: 'Reis', quantity: 1000, unit: 'g', aliases: ['Langkornreis', 'weißer Reis', 'Parboiled Reis'] },
+			{ name: 'Risottoreis', quantity: 500, unit: 'g', aliases: ['Arborio-Reis'] },
+			{ name: 'Rote Linsen', quantity: 500, unit: 'g' },
+			{ name: 'Spaghetti', quantity: 500, unit: 'g' },
+			{ name: 'Spätzle', quantity: 500, unit: 'g', state: 'fresh' },
+			{ name: 'Tellerlinsen', quantity: 500, unit: 'g', aliases: ['Linsen', 'Berglinsen'] },
+		],
+		names: {
+			fresh: `
+				Frische Eiernudeln
+				Frische Gnocchi
+				Frische Nudeln
+				Frische Pasta
+				Frische Ravioli
+				Frische Schupfnudeln
+				Frische Spätzle
+				Frische Tagliatelle
+				Frische Tortellini
+				Kartoffelknödel
+				Kartoffelpuffer
+				Reibekuchen
+				Schupfnudeln
+				Tortellini
+				Tortellini frisch
+			`,
+			frozen: `
+				Gnocchi TK
+				Kartoffelkroketten
+				Kartoffelpuffer TK
+				Kartoffelpüree TK
+				Kartoffelrösti
+				Kartoffelspalten TK
+				Kartoffelwaffeln
+				Kartoffelwürfel TK
+				Kroketten
+				Rösti
+				Tiefkühl-Pommes
+				TK Gnocchi
+				TK Kroketten
+				TK Pommes
+				Waffelfritten
+			`,
+			dry: `
+				Amaranth
+				Arborio
+				Bandnudeln
+				Basmati
+				Belugalinsen
+				Bohnen getrocknet
+				Buchstabennudeln
+				Buchweizen
+				Buchweizengrütze
+				Dinkel
+				Dinkelflocken
+				Dinkelkörner
+				Dinkelnudeln
+				Einkorn
+				Emmer
+				Erbsen getrocknet
+				Fadennudeln
+				Farfalle
+				Fettuccine
+				Gabelspaghetti
+				Gelbe Erbsen
+				Gerste
+				Gerstengraupen
+				Glasnudeln
+				Graupen
+				Grüne Linsen
+				Grünkern
+				Haferflocken zart
+				Hirse
+				Instant Kartoffelpüree
+				Jasminreis
+				Kamut
+				Kartoffelpüree Pulver
+				Kartoffelpüreeflocken
+				Klebreis
+				Maccheroni
+				Mais Grieß
+				Maisgrieß
+				Naturreis
+				Penne rigate
+				Perlgraupen
+				Polenta
+				Porridge
+				Porridge Haferflocken
+				Reisbandnudeln
+				Reisnudeln
+				Rigatoni
+				Risotto Reis
+				Sago
+				Schälerbsen
+				Sojabohnen
+				Spaghettini
+				Suppennudeln
+				Sushireis
+				Vollkorncouscous
+				Vollkornnudeln
+				Vollkornreis
+				Vollkornspaghetti
+				Weiße Bohnen
+				Weizengrieß
+				Wildreis
+			`,
+		},
+		examples: {
+			fresh: `
+				Gnochi
+				Schupfnudel
+				Spinatspätzle
+				Tortelini
+			`,
+			frozen: `
+				Beutel Kroketten
+				TK Kartoffelknödel
+				TK Pommes Fr.
+				TK Pommes Schranke
+				TK Schupfnudeln
+				TK Spätzle
+				Tüte Pommes
+			`,
+			dry: `
+				Barilla
+				Barilla Spaghetti
+				Haferfl.
+				Haferfl. zart
+				Instantnudeln
+				Kartoffelpuffer Mix
+				Kölln
+				Kölln Haferflocken
+				Nudeln Vollk.
+				Packung Haferflocken
+				Packung Nudeln
+				Packung Reis
+				Packung Spaghetti
+				Paella Reis
+				Pck Kartoffelpüree
+				Pfanni
+				Pfanni Kartoffelpüree
+				Ramen Nudeln
+				Reis Basm.
+				Spagetti
+				Spagheti
+			`,
+		},
+	},
+	canned: {
+		usual: [
+			{
+				name: 'Gehackte Tomaten',
+				quantity: 1,
+				unit: 'piece',
+				container: 'box',
+				aliases: ['Dosentomaten', 'stückige Tomaten'],
+			},
+			{ name: 'Geschälte Tomaten', quantity: 1, unit: 'piece', container: 'box', aliases: ['Schältomaten'] },
+			{ name: 'Kichererbsen', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Kidneybohnen', quantity: 1, unit: 'piece', container: 'box', aliases: ['rote Bohnen'] },
+			{ name: 'Mais', quantity: 1, unit: 'piece', container: 'box', aliases: ['Dosenmais'] },
+			{ name: 'Passierte Tomaten', quantity: 500, unit: 'g', aliases: ['Passata'] },
+			{ name: 'Sardinen', quantity: 1, unit: 'piece', container: 'box', aliases: ['Ölsardinen'] },
+			{ name: 'Sauerkraut', quantity: 1, unit: 'piece', container: 'box', aliases: ['Weinsauerkraut'] },
+			{ name: 'Thunfisch', quantity: 1, unit: 'piece', container: 'box' },
+		],
+		names: {
+			dry: `
+				Anchovis
+				Artischocken Glas
+				Bohnen Glas
+				Champignons Glas
+				Corned Beef
+				Erbsen Dose
+				Gemüsemais
+				Hering Glas
+				Heringsfilets
+				Heringssalat Glas
+				Kichererbsen Dose
+				Kidneybohnen Dose
+				Krabben Dose
+				Lachs Dose
+				Linsen Dose
+				Mais Dose
+				Maiskörner Dose
+				Makrele Dose
+				Matjesfilets Glas
+				Muscheln Dose
+				Paprika Glas
+				Peperoni Glas
+				Pizzatomaten
+				Ravioli
+				Rote Bete Glas
+				Rotkohl Glas
+				Sardellen
+				Sardinen Dose
+				Spargel Glas
+				Thunfisch Dose
+				Thunfisch im eigenen Saft
+				Thunfisch in Öl
+				Tomaten Dose
+				Weiße Bohnen Dose
+			`,
+		},
+		examples: {
+			dry: `
+				2 Dosen Kichererbsen
+				2 Dosen Tomaten
+				3 Dosen Mais
+				Dose Erbsen
+				Dose Kichererbsen
+				Dose Mais
+				Dose Sardinen
+				Dose Thunfisch
+				Dose Tomaten
+				Glas Rote Bete
+				Glas Rotkohl
+				Hengstenberg Sauerkraut
+				Sardienen
+				Thunfish
+			`,
+		},
+	},
+	condiments: {
+		usual: [
+			{ name: 'Balsamico', quantity: 500, unit: 'mL', aliases: ['Balsamessig', 'Aceto Balsamico'] },
+			{ name: 'Basilikum', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{
+				name: 'Brühe',
+				quantity: 1,
+				unit: 'piece',
+				container: 'packet',
+				aliases: ['Gemüsebrühe', 'Brühwürfel', 'Hühnerbrühe', 'Rinderbrühe'],
+			},
+			{ name: 'Currypulver', quantity: 50, unit: 'g', aliases: ['Curry'] },
+			{ name: 'Dill', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{
+				name: 'Essig',
+				quantity: 750,
+				unit: 'mL',
+				aliases: ['Weißweinessig', 'Weinessig', 'Branntweinessig', 'Essigessenz'],
+			},
+			{ name: 'Gewürzgurken', quantity: 670, unit: 'g', aliases: ['Essiggurken', 'Cornichons', 'saure Gurken'] },
+			{ name: 'Italienische Kräuter', quantity: 20, unit: 'g', aliases: ['Kräuter der Provence'] },
+			{ name: 'Ketchup', quantity: 500, unit: 'mL', aliases: ['Tomatenketchup', 'Currywurst-Ketchup'] },
+			{ name: 'Kreuzkümmel', quantity: 40, unit: 'g', aliases: ['Cumin'] },
+			{ name: 'Kurkuma', quantity: 40, unit: 'g' },
+			{ name: 'Lorbeerblätter', quantity: 10, unit: 'g', aliases: ['Lorbeer'] },
+			{ name: 'Mayonnaise', quantity: 500, unit: 'mL', aliases: ['Mayo'] },
+			{ name: 'Minze', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Muskatnuss', quantity: 30, unit: 'g', aliases: ['Muskat'] },
+			{ name: 'Olivenöl', quantity: 750, unit: 'mL' },
+			{ name: 'Oregano', quantity: 15, unit: 'g' },
+			{ name: 'Paniermehl', quantity: 400, unit: 'g', aliases: ['Semmelbrösel'] },
+			{ name: 'Paprikapulver', quantity: 50, unit: 'g', aliases: ['Paprika edelsüß', 'Paprika rosenscharf'] },
+			{ name: 'Pesto', quantity: 190, unit: 'g' },
+			{ name: 'Petersilie', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Rapsöl', quantity: 1000, unit: 'mL', aliases: ['Öl', 'Speiseöl', 'Pflanzenöl'] },
+			{ name: 'Salz', quantity: 500, unit: 'g', aliases: ['Speisesalz', 'Jodsalz', 'Meersalz'] },
+			{ name: 'Schnittlauch', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Schwarzer Pfeffer', quantity: 50, unit: 'g', aliases: ['Pfeffer'] },
+			{ name: 'Senf', quantity: 250, unit: 'mL', aliases: ['mittelscharfer Senf', 'süßer Senf'] },
+			{ name: 'Sojasoße', quantity: 150, unit: 'mL', aliases: ['Sojasauce'] },
+			{ name: 'Sonnenblumenöl', quantity: 1000, unit: 'mL' },
+			{ name: 'Thymian', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Tomatenmark', quantity: 200, unit: 'g' },
+			{ name: 'Tomatensoße', quantity: 400, unit: 'g', aliases: ['Nudelsoße', 'Tomatensauce', 'Pastasoße'] },
+			{ name: 'Zimt', quantity: 40, unit: 'g' },
+		],
+		names: {
+			fresh: `
+				Bärlauch
+				Basilikum frisch
+				Currykraut
+				Dillspitzen
+				Estragon
+				Frischer Koriander
+				Frischer Pesto
+				Glatte Petersilie
+				Kerbel
+				Koriandergrün
+				Krause Petersilie
+				Kräuterbündel
+				Liebstöckel frisch
+				Pesto frisch
+				Pfefferminze
+				Salbei
+				Thai-Basilikum
+				Zitronengras
+				Zitronenthymian
+			`,
+			dry: `
+				Aioli
+				Ajvar
+				Ajvar scharf
+				Anis
+				Anis gemahlen
+				Apfelessig
+				Austernsauce
+				Baharat
+				Balsamico-Creme
+				Balsamicoessig
+				Barbecuesauce
+				Basilikum getrocknet
+				BBQ Sauce
+				Bohnenkraut
+				Bratensauce
+				Bratensoße
+				Brezelsalz
+				Bunter Pfeffer
+				Cajun Gewürz
+				Cayennepfeffer
+				Chili
+				Chili Flocken
+				Chili gemahlen
+				Chili-Öl
+				Chiliflocken
+				Chiliöl
+				Chilipaste
+				Chilipulver
+				Chilisauce
+				Cocktailsauce
+				Cranberrysauce
+				Curry Madras
+				Currypaste
+				Dijon-Senf
+				Dressing
+				Düsseldorfer Senf
+				Eingelegte Artischocken
+				Eingelegte Peperoni
+				Erdnussöl
+				Essiggurke
+				Fenchelsamen
+				Fenchelsamen gemahlen
+				Fischfond Glas
+				Fischsauce
+				Fleischbrühe
+				Fleur de Sel
+				French Dressing
+				Frittieröl
+				Fünf-Gewürze-Pulver
+				Garam Masala
+				Gelbwurz
+				Gemüsebrühe Würfel
+				Gemüsefond
+				Getrocknete Tomaten
+				Gewürzgurke
+				Gewürzketchup
+				Gewürzmischung
+				Gewürznelken
+				Gewürzsalz
+				Grillgewürz
+				Grillgewürz Mix
+				Grillsauce
+				Grüne Currypaste
+				Grüner Pfeffer
+				Grünes Pesto
+				Harissa
+				Haselnussöl
+				Himbeeressig
+				Hoisinsauce
+				Ingwer gemahlen
+				Ingwerpulver
+				Joghurtdressing
+				Kaffirlimettenblätter
+				Kapern
+				Kardamom
+				Kardamomkapseln
+				Knoblauchgranulat
+				Knoblauchpulver
+				Knoblauchsalz
+				Knoblauchsoße
+				Kokosöl
+				Koriander
+				Koriander gemahlen
+				Koriandersamen
+				Körniger Senf
+				Kräuteressig
+				Kräutermischung
+				Kräutersalz
+				Kreuzkümmel gemahlen
+				Kürbiskernöl
+				Lauch Pulver
+				Lavendel
+				Lebkuchengewürz
+				Leinöl
+				Liebstöckel
+				Löwensenf
+				Majoran
+				Meerrettich
+				Meerrettich Glas
+				Muskatblüte
+				Natives Olivenöl
+				Natron
+				Nelken
+				Olivenöl extra vergine
+				Oregano getrocknet
+				Panko
+				Paprikapaste
+				Paprikapulver edelsüß
+				Pepperoni eingelegt
+				Perlzwiebeln
+				Petersilie getrocknet
+				Pfeffer gemahlen
+				Pfefferkörner
+				Piment
+				Piment gemahlen
+				Pizza Gewürz
+				Pizzagewürz
+				Pizzasauce
+				Ras el Hanout
+				Reisessig
+				Reisweinessig
+				Remoulade
+				Rosenpaprika
+				Rosmarin
+				Rosmarin getrocknet
+				Rote Currypaste
+				Rotes Pesto
+				Rotweinessig
+				Safran
+				Safranfäden
+				Sahnemeerrettich
+				Salatcreme
+				Salatdressing
+				Salatsoße
+				Sambal Oelek
+				Sauce Béarnaise
+				Sauce Hollandaise
+				Saucenbinder
+				Scharfer Senf
+				Schmalz
+				Selleriesalz
+				Semmelbrößel
+				Senfkörner
+				Senfpulver
+				Sesamöl
+				Sherryessig
+				Silberzwiebeln
+				Sonnengetrocknete Tomaten
+				Soßenbinder
+				Spekulatiusgewürz
+				Sriracha
+				Steinsalz
+				Sternanis
+				Sumach
+				Suppengewürz
+				Süß-saure Sauce
+				Sweet Chili Sauce
+				Tabasco
+				Teriyakisauce
+				Thymian getrocknet
+				Tomaten in Öl
+				Tomatenmark Tube
+				Traubenkernöl
+				Trüffelöl
+				Vinaigrette
+				Walnussöl
+				Weißer Pfeffer
+				Worcestershire-Sauce
+				Zaatar
+				Zimtpulver
+				Zimtstange
+				Zimtstangen
+				Zitronenpfeffer
+				Zwiebelgranulat
+				Zwiebelpulver
+			`,
+		},
+		examples: {
+			fresh: `
+				Bund Basilikum
+				Bund Dill
+				Bund Koriander
+				Bund Minze
+				Bund Petersilie
+				Bund Schnittlauch
+				Kimchi
+			`,
+			dry: `
+				1 Liter Öl
+				Bautz’ner
+				Brotaufstrich Gemüse
+				Develey
+				Erdnusssauce
+				Flasche Essig
+				Flasche Ketchup
+				Flasche Öl
+				Flasche Sojasauce
+				Glas Gewürzgurken
+				Glas Gurken
+				Glas Pesto
+				Gochujang
+				Griebenschmalz
+				Heinz
+				Hellmann’s
+				Honigsenf
+				Ketch.
+				Ketchop
+				Ketchup Heinz
+				Ketschup
+				Kikkoman
+				Kikkoman Sojasauce
+				Knorr Bratensauce
+				Knorr Fix
+				Kühne
+				Kühne Essig
+				Kürbiskernöl Glas
+				Maggi
+				Maggi Fix Gulasch
+				Maggi Würze
+				Miracel Whip
+				Mirin
+				Miso-Paste
+				Muskatnus
+				Packung Pfeffer
+				Packung Salz
+				Pastasauce
+				Pizzasoße
+				Ponzu
+				Röstzwiebeln
+				Röstzwiebeln Dose
+				Salsa
+				Sojasauce Kikkoman
+				Sojasoße dunkel
+				Sojasoße hell
+				Sriracha Hot Chili
+				Stange Zimt
+				Stangen Zimt
+				Tabasco Sauce
+				Thomy
+				Thomy Mayo
+				Tomatenketchup Heinz
+				Tomatenmark Glas
+				Tomatenpaste
+				Tomatensoße Glas
+				Tomatensoße Pasta
+				Zimmet
+				Zimmt
+			`,
+		},
+	},
+	sweets: {
+		usual: [
+			{ name: 'Apfelmus', quantity: 700, unit: 'g', aliases: ['Apfelmark'] },
+			{ name: 'Eis', quantity: 1000, unit: 'mL', state: 'frozen', aliases: ['Speiseeis', 'Eiscreme', 'Vanilleeis'] },
+			{ name: 'Erdnussbutter', quantity: 350, unit: 'g', aliases: ['Erdnussmus'] },
+			{ name: 'Gummibärchen', quantity: 200, unit: 'g', aliases: ['Haribo', 'Fruchtgummi'] },
+			{ name: 'Honig', quantity: 500, unit: 'g' },
+			{ name: 'Kekse', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Plätzchen'] },
+			{ name: 'Konfitüre', quantity: 450, unit: 'g', aliases: ['Marmelade', 'Erdbeerkonfitüre'] },
+			{ name: 'Kuchen', quantity: 1, unit: 'piece', state: 'fresh' },
+			{ name: 'Milchschokolade', quantity: 100, unit: 'g', aliases: ['Schokolade', 'Vollmilchschokolade'] },
+			{ name: 'Müsli', quantity: 500, unit: 'g', aliases: ['Granola', 'Knuspermüsli'] },
+			{ name: 'Nuss-Nougat-Creme', quantity: 400, unit: 'g', aliases: ['Nutella', 'Schokocreme'] },
+			{ name: 'Zartbitterschokolade', quantity: 100, unit: 'g', aliases: ['dunkle Schokolade'] },
+		],
+		names: {
+			fresh: `
+				Apfelkuchen
+				Berliner
+				Biskuitrolle
+				Donauwelle
+				Donuts
+				Eierlikörkuchen
+				Gugelhupf
+				Käsekuchen
+				Krapfen
+				Marmorkuchen
+				Muffins
+				Napfkuchen
+				Obstkuchen
+				Rührkuchen
+				Sahnetorte
+				Sandkuchen
+				Schokoladenkuchen
+				Schwarzwälder Kirschtorte
+				Streuselkuchen
+				Tiramisu
+				Torte
+				Zupfkuchen
+			`,
+			frozen: `
+				Eis am Stiel
+				Eisbecher
+				Eistorte
+				Erdbeereis
+				Fruchteis
+				Schokoeis
+				Schokoladeneis
+				Softeis
+				Sorbet
+				Tiefkühl-Eis
+			`,
+			dry: `
+				Agavendicksaft
+				Agavensirup
+				Ahornsirup
+				Akazienhonig
+				Amarettini
+				Ananasringe Dose
+				Ananasstücke Dose
+				Apfelgelee
+				Aprikosenmarmelade
+				Baumkuchen
+				Birnenhälften Dose
+				Biskuit
+				Bitterschokolade
+				Blütenhonig
+				Bonbons
+				Butterkekse
+				Cashewmus
+				Cerealien
+				Chocos
+				Cornflakes
+				Dattelsirup
+				Eiswaffeln
+				Erdbeermarmelade
+				Fruchtaufstrich
+				Fruchtbonbons
+				Früchtecocktail Dose
+				Früchtemüsli
+				Frühstücksflocken
+				Gebäck
+				Gelee
+				Haferkekse
+				Haselnussaufstrich
+				Haselnusscreme
+				Haselnussmus
+				Himbeermarmelade
+				Hustenbonbons
+				Johannisbeergelee
+				Karamell
+				Karamellbonbons
+				Kaubonbons
+				Kaugummi
+				Keks
+				Kirschen Glas
+				Kirschmarmelade
+				Kokosmakronen
+				Kokosmus
+				Kuvertüre
+				Lakritz
+				Lakritzschnecken
+				Lebkuchen
+				Lebkuchenbrot
+				Lebkuchenherzen
+				Löffelbiskuit
+				Lutscher
+				Makronen
+				Mandarinen Dose
+				Mandelmus
+				Marshmallows
+				Marzipan
+				Melasse
+				Müsli Basis
+				Müsliriegel
+				Nougat
+				Nougatcreme
+				Nussmus
+				Nussnougatcreme
+				Orangenmarmelade
+				Pfefferminzbonbons
+				Pfirsiche Dose
+				Pflaumenmus
+				Praline
+				Pralinen
+				Preiselbeeren
+				Preiselbeerkompott
+				Printen
+				Puddingpulver
+				Reissirup
+				Sauerkirschen Glas
+				Schaumzucker
+				Schokoaufstrich
+				Schokokekse
+				Schokoladentafel
+				Schokopuddingpulver
+				Schokoriegel
+				Schokotafel
+				Sesampaste
+				Spekulatius
+				Stollen
+				Tahin
+				Toffee
+				Vanillepuddingpulver
+				Waffeln
+				Waffelröllchen
+				Waldhonig
+				Weihnachtsplätzchen
+				Weingummi
+				Weiße Schokolade
+				Zartbitterkuvertüre
+				Zuckerrübensirup
+				Zwetschgenmus
+			`,
+		},
+		examples: {
+			fresh: `
+				Ananaskuchen
+				Apfelmuffin
+				Apfelstrudel
+				Bananenbrot
+				Bananenkuchen
+				Bananenmuffin
+				Bienenstich
+				Blechkuchen
+				Dampfnudeln
+				Erdbeerkuchen
+				Erdbeertorte
+				Frankfurter Kranz
+				Frankfurter Kranz Stück
+				Germknödel
+				Götterspeise
+				Hefekuchen
+				Himbeertorte
+				Kaiserschmarrn
+				Käsesahnetorte
+				Kirschkuchen
+				Kirschstrudel
+				Linzer Torte
+				Mohnkuchen
+				Mohnstrudel
+				Nusskuchen
+				Obstsalat
+				Obstsalat frisch
+				Orangenkuchen
+				Pflaumenkuchen
+				Prinzregententorte
+				Quarkkuchen
+				Rhabarberkuchen
+				Rote Grütze
+				Sachertorte
+				Schokoladentorte
+				Schokomuffin
+				Topfenstrudel
+				Wackelpudding
+				Zimtschnecke
+				Zitronenkuchen
+				Zitronentorte
+			`,
+			frozen: `
+				Ben & Jerry’s
+				Ben & Jerry’s Eis
+				Coppenrath
+				Cornetto
+				Eimer Eis
+				Eisbecher Erdbeer
+				Frozen Yogurt
+				Langnese Eis
+				Magnum
+				Packung Eis
+				Solero
+				Stieleis
+			`,
+			dry: `
+				100 g Zartbitter
+				2 Tafeln Schokolade
+				Apfelkompott
+				Apfelmus Glas
+				Balisto
+				Dose Ananas
+				Dr. Oetker Puddingpulver
+				Duplo
+				Eierlikör Pralinen
+				Erdbeersoße
+				Erdnussbutter crunchy
+				Ferrero Rocher
+				Glas Honig
+				Glas Marmelade
+				Glas Nutella
+				Haferflockenkekse
+				Haferflockenriegel
+				Hanuta
+				Haribo Goldbären
+				Himbeersoße
+				Honigkuchen
+				Karamellsauce
+				Karamellsoße
+				Kinder Bueno
+				Kinder Schokolade
+				Kirschkompott
+				Knoppers
+				Krokant
+				Leibniz
+				Leibniz Butterkeks
+				Lindt
+				Lindt Schokolade
+				Mandelkrokant
+				Mandelsplitter
+				Mentos
+				Milka
+				Milka Schokolade
+				Mon Chéri
+				Müsliriegel Erdbeer
+				Müsly
+				Nussecken
+				Nusskrokant
+				Oreo
+				Päckchen Puddingpulver
+				Packung Gummibärchen
+				Packung Kekse
+				Packung Schokolade
+				Pck Puddingpulver
+				Pfirsichkompott
+				Raffaello
+				Riegel Müsli
+				Riegel Schokolade
+				Ritter Sport
+				Schoko
+				Schokobananen
+				Schokoladenkekse
+				Schokoladensauce
+				Schokoladensoße
+				Schokolae
+				Schokolate
+				Schokoriegel Müsli
+				Schokoriegel Nuss
+				Schwartau
+				Seitenbacher
+				Stück Schokolade
+				Tafel Milka
+				Tafel Schokolade
+				Tafel Zartbitter
+				Tic Tac
+				Toblerone
+				Tüte Gummibärchen
+				Vanillekipferl
+				Wackelpudding Pulver
+				Werther’s Echte
+				Zentis
+				Zimtsterne
+				Zwetschgenkompott
+			`,
+		},
+	},
+	snacks: {
+		usual: [
+			{ name: 'Cashewkerne', quantity: 200, unit: 'g', aliases: ['Cashews', 'Cashewnüsse'] },
+			{ name: 'Erdnüsse', quantity: 200, unit: 'g' },
+			{ name: 'Grüne Oliven', quantity: 350, unit: 'g', aliases: ['Oliven'] },
+			{ name: 'Haselnüsse', quantity: 200, unit: 'g', aliases: ['gemahlene Haselnüsse'] },
+			{ name: 'Hummus', quantity: 200, unit: 'g', state: 'fresh' },
+			{ name: 'Kartoffelchips', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Chips'] },
+			{ name: 'Mandeln', quantity: 200, unit: 'g' },
+			{ name: 'Tzatziki', quantity: 200, unit: 'g', state: 'fresh', aliases: ['Zaziki'] },
+			{ name: 'Walnüsse', quantity: 200, unit: 'g', aliases: ['Walnusskerne'] },
+		],
+		names: {
+			dry: `
+				Blanchierte Mandeln
+				Chiasamen
+				Erdnussflips
+				Flips
+				Geröstete Erdnüsse
+				Kalamata Oliven
+				Kürbiskerne
+				Leinsamen
+				Macadamia
+				Macadamianüsse
+				Mikrowellenpopcorn
+				Nachos
+				Oliven entsteint
+				Paprikachips
+				Paranüsse
+				Pekannüsse
+				Pinienkerne
+				Pistazien
+				Popcorn
+				Salzerdnüsse
+				Salzgebäck
+				Salzstangen
+				Schwarze Oliven
+				Sesam
+				Sesamsamen
+				Sonnenblumenkerne
+				Tacochips
+				Tortilla Chips
+				Tortillachips
+			`,
+		},
+		examples: {
+			fresh: `
+				Guacamole
+			`,
+			dry: `
+				100 g Nüsse
+				Brezelsticks
+				Chio Chips
+				Cracker
+				Funny-Frisch
+				Glas Oliven
+				Käsecracker
+				Käsestangen Snack
+				Kokoschips
+				Nussmischung
+				Packung Chips
+				Pringles
+				Salzbrezelsticks
+				Studentenfutter
+				Studentenfutter gesalzen
+				Tüte Chips
+				Tüte Kartoffelchips
+				Tüte Popcorn
+				Tüte Salzstangen
+				Zwiebelcrisps
+			`,
+		},
+	},
+	drinks: {
+		usual: [
+			{ name: 'Apfelsaft', quantity: 1000, unit: 'mL' },
+			{ name: 'Apfelschorle', quantity: 1500, unit: 'mL' },
+			{ name: 'Bier', quantity: 6, unit: 'piece', aliases: ['Pils', 'Weizenbier', 'Helles'] },
+			{ name: 'Cola', quantity: 1500, unit: 'mL', aliases: ['Coca-Cola', 'Limo'] },
+			{ name: 'Filterkaffee', quantity: 500, unit: 'g', aliases: ['Kaffee', 'gemahlener Kaffee'] },
+			{ name: 'Grüner Tee', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Grüntee'] },
+			{ name: 'Kaffeebohnen', quantity: 1000, unit: 'g', aliases: ['ganze Bohnen'] },
+			{ name: 'Kaffeekapseln', quantity: 10, unit: 'piece', aliases: ['Kaffeepads'] },
+			{ name: 'Kräutertee', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Limonade', quantity: 1500, unit: 'mL', aliases: ['Fanta', 'Sprite'] },
+			{ name: 'Mineralwasser', quantity: 1500, unit: 'mL', aliases: ['Sprudel', 'Sprudelwasser', 'Wasser'] },
+			{ name: 'Orangensaft', quantity: 1000, unit: 'mL', aliases: ['O-Saft'] },
+			{ name: 'Rotwein', quantity: 750, unit: 'mL', aliases: ['Wein'] },
+			{ name: 'Schwarzer Tee', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Tee', 'Schwarztee'] },
+			{ name: 'Sekt', quantity: 750, unit: 'mL', aliases: ['Prosecco'] },
+			{ name: 'Weißwein', quantity: 750, unit: 'mL' },
+		],
+		names: {
+			fresh: `
+				Ayran
+				Buttermilchgetränk
+				Frischer Orangensaft
+				Molke
+				Multivitamin Smoothie
+				Orangensaft frisch
+				Smoothie
+			`,
+			dry: `
+				Alkoholfreies Bier
+				Alsterwasser
+				Amaretto
+				Ananassaft
+				Apfelsaft naturtrüb
+				Apfelwein
+				Bier alkoholfrei
+				Bitter Lemon
+				Brandy
+				Cappuccino
+				Caro Kaffee
+				Cassis
+				Cava
+				Chai
+				Champagner
+				Chardonnay
+				Cidre
+				Cognac
+				Cola Zero
+				Craft Bier
+				Direktsaft
+				Earl Grey
+				Eierlikör
+				Eistee
+				Eistee Pfirsich
+				Energy Drink
+				Energydrink
+				Entkoffeinierter Kaffee
+				Erdbeersirup
+				Espresso
+				Espressobohnen
+				Fencheltee
+				Feuerzangenbowle
+				Früchtetee
+				Fruchtsirup
+				Gemüsesaft
+				Getreidekaffee
+				Gin
+				Ginger Ale
+				Ginger Beer
+				Glühwein
+				Glühweinbasis
+				Grapefruitsaft
+				Grauburgunder
+				Grenadine
+				Hagebuttentee
+				Heiße Schokolade
+				Himbeersirup
+				Holundersaft
+				Holundersirup
+				Hugo
+				Ingwertee
+				Instantkaffee
+				Johannisbeersaft
+				Johannisbeersirup
+				Kaffee gemahlen
+				Kaffee-Pads
+				Kaffeepulver
+				Kakaogetränk
+				Kamillentee
+				Karottensaft
+				Kirschsaft
+				Kirschsirup
+				Kirschwasser
+				Kokoswasser
+				Korn
+				Kräuterlikör
+				Leitungswasser
+				Likör
+				Lindenblütentee
+				Löslicher Kaffee
+				Malzbier
+				Malzkaffee
+				Mangosaft
+				Merlot
+				Met
+				Mojito
+				Molkegetränk
+				Multivitamin Saft
+				Multivitaminsaft
+				Obstler
+				Orangenlimonade
+				Orangensaftkonzentrat
+				Orangensirup
+				Pfefferminztee
+				Portwein
+				Punsch
+				Radler
+				Riesling
+				Rooibos
+				Rooibostee
+				Rosé
+				Roséwein
+				Rote Bete Saft
+				Rum
+				Saft
+				Saftkonzentrat
+				Sangria
+				Sauvignon Blanc
+				Schaumwein
+				Schnaps
+				Schorle
+				Sherry
+				Sirup
+				Sirupkonzentrat
+				Spätburgunder
+				Stilles Wasser
+				Teebeutel
+				Tequila
+				Tomatensaft
+				Tonic
+				Tonic Water
+				Traubensaft
+				Trinkschokolade
+				Vermouth
+				Weinbrand
+				Weißbier
+				Wermut
+				Whiskey
+				Whisky
+				Wodka
+				Zitronenlimonade
+			`,
+		},
+		examples: {
+			fresh: `
+				Eiskaffee
+				Latte macchiato
+				Milchkaffee
+				Wasser mit Zitrone
+			`,
+			frozen: `
+				Beutel Eiswürfel
+				Eiswürfel
+				Eiswürfel Beutel
+			`,
+			dry: `
+				1 Liter Saft
+				1,5 Liter Wasser
+				2 Liter Cola
+				2 Liter Wasser
+				3 Liter Wasser
+				Almdudler
+				Apfelsaftschorle Flasche
+				Apfelschorle Flasche
+				Bierkasten
+				Brause Pulver
+				Brausetablette
+				Capri-Sun
+				Caro
+				Dallmayr
+				Dose Bier
+				Dose Cola
+				Eistee Pfirsich Dose
+				Eistee Zitrone
+				Flasche Rum
+				Flasche Sekt
+				Flasche Wasser
+				Flasche Wein
+				Hafermilch-Schokodrink
+				Holunderlimonade
+				Holundersaft Konzentrat
+				Jacobs
+				Jacobs Krönung
+				Johannisbeersaft Konzentrat
+				Kaba
+				Kaffeekonzentrat
+				Kakaopulver Schoko
+				Kasten Bier
+				Kasten Wasser
+				Kirschlikör
+				Kiste Bier
+				Kiste Limo
+				Kokoswasser Tetra
+				Lavazza
+				Malzmilch
+				Multivitamin Saftschorle
+				Nescafé
+				Nesquik
+				Ovomaltine
+				Päckchen Kaffee
+				Päckchen Tee
+				Packung Kaffee
+				Packung Tee
+				Pflaumensaft
+				Preiselbeersaft
+				Red Bull
+				Reiswein
+				Sake
+				Schokoladenpulver
+				Schokopulver
+				Sixpack Bier
+				Sixpack Wasser
+				Sprudelwasser Zitrone
+				Tchibo
+				Teekanne
+				Traubenlimonade
+				Zitronenlikör
+				Zitronensaft
+				Zitronensaft Flasche
+				Zitronensirup
+				Zitronentee
+				Zitronenwasser
+			`,
+		},
+	},
+	other: {
+		usual: [
+			{ name: 'Alufolie', quantity: 1, unit: 'piece' },
+			{ name: 'Backpapier', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Frischhaltefolie', quantity: 1, unit: 'piece' },
+			{ name: 'Gefrierbeutel', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Kaffeefilter', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Filtertüten'] },
+			{
+				name: 'Küchenrolle',
+				quantity: 1,
+				unit: 'piece',
+				container: 'packet',
+				aliases: ['Küchenpapier', 'Küchentücher'],
+			},
+			{ name: 'Müllbeutel', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Müllsäcke'] },
+			{
+				name: 'Schwämme',
+				quantity: 1,
+				unit: 'piece',
+				container: 'packet',
+				aliases: ['Schwamm', 'Topfschwämme', 'Spülschwämme'],
+			},
+			{ name: 'Seife', quantity: 1, unit: 'piece', aliases: ['Handseife'] },
+			{
+				name: 'Spülmaschinentabs',
+				quantity: 1,
+				unit: 'piece',
+				container: 'packet',
+				aliases: ['Geschirrspültabs', 'Spülmaschinensalz'],
+			},
+			{ name: 'Spülmittel', quantity: 1, unit: 'piece' },
+			{ name: 'Taschentücher', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Toilettenpapier', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Klopapier'] },
+			{ name: 'Waschmittel', quantity: 1, unit: 'piece' },
+			{ name: 'Zahnpasta', quantity: 1, unit: 'piece', aliases: ['Zahncreme'] },
+		],
+		names: {
+			dry: `
+				Abfallbeutel
+				Abflussreiniger
+				Allzweckreiniger
+				Aluminiumfolie
+				Ameisenspray
+				Anzündwürfel
+				Babywindeln
+				Backförmchen
+				Backofenreiniger
+				Badreiniger
+				Batterien
+				Batterien AA
+				Batterien AAA
+				Batteriezellen
+				Besen
+				Binden
+				Bindfaden
+				Bleistift
+				Blumendünger
+				Blumenerde
+				Bodenreiniger
+				Bodylotion
+				Bratfolie
+				Briefumschläge
+				Briketts
+				Büroklammern
+				Colorwaschmittel
+				Conditioner
+				Damenbinden
+				Deo
+				Deodorant
+				Deostift
+				Desinfektionsmittel
+				Dosenöffner
+				Duftkerzen
+				Duftspender
+				Duschbad
+				Duschgel
+				Eimer
+				Einmachgläser
+				Einmachgummis
+				Einmachzange
+				Einweckgläser
+				Einwegbecher
+				Einwegbesteck
+				Einweggeschirr
+				Einweghandschuhe
+				Entfetter
+				Entkalker
+				Entkalkungsmittel
+				Essigreiniger
+				Feinwaschmittel
+				Fensterreiniger
+				Fettlöser
+				Feuchttücher
+				Feuchttücher Baby
+				Feuerzeug
+				Filterpatronen
+				Fischfutter
+				Fleckensalz
+				Fliegenfalle
+				Fliegenspray
+				Flüssigseife
+				Flüssigwaschmittel
+				Frostschutz
+				Gartenhandschuhe
+				Gefrierdosen
+				Gelbe Säcke
+				Geschirrspülertabs
+				Geschirrspülmittel
+				Geschirrtücher
+				Gesichtscreme
+				Glasreiniger
+				Glühbirne
+				Glühbirnen
+				Grillanzünder
+				Grillkohle
+				Grillpapier
+				Gummibänder
+				Gummihandschuhe
+				Haarspülung
+				Haushaltshandschuhe
+				Haushaltspapier
+				Hautcreme
+				Heu
+				Holzspieße
+				Hundefutter
+				Hundekuchen
+				Hundeleckerli
+				Hundenassfutter
+				Hygienetücher
+				Imprägnierspray
+				Insektenspray
+				Kabelbinder
+				Kaffeemaschinenentkalker
+				Kalkentferner
+				Kanarienfutter
+				Kaninchenfutter
+				Katzenfutter
+				Katzenklumpstreu
+				Katzennassfutter
+				Katzenstreu
+				Kehrschaufel
+				Kernseife
+				Kerzen
+				Kerzenständer
+				Klammern
+				Klarsichtfolie
+				Klarspüler
+				Klebeband
+				Klebestreifen
+				Kleintierstreu
+				Knopfzellen
+				Kochlöffel
+				Kohle
+				Kompost
+				Körperlotion
+				Kosmetiktücher
+				Kronkorken
+				Küchenhandtücher
+				Küchenreiniger
+				Küchenschere
+				Kugelschreiber
+				Kühlerfrostschutz
+				LED-Lampe
+				Lederpflege
+				Lufterfrischer
+				Mausefallen
+				Microfasertücher
+				Möbelpolitur
+				Mopp
+				Motoröl
+				Mottenkugeln
+				Mottenschutz
+				Muffinförmchen
+				Müllbeutel 60 Liter
+				Mülleimerbeutel
+				Mundspülung
+				Nassrasierer
+				Papierförmchen
+				Papierhandtücher
+				Papierservietten
+				Papiertaschentücher
+				Pappbecher
+				Pappteller
+				Parkettreiniger
+				Pfannenwender
+				Pflanzenerde
+				Pflaster
+				Pflegetücher
+				Plastikbecher
+				Plastikbesteck
+				Plastikteller
+				Post-it
+				Putzlappen
+				Putztücher
+				Rasensamen
+				Rasierer
+				Rasiergel
+				Rasierklingen
+				Rasierschaum
+				Rattengift
+				Raumspray
+				Reinigungstabs
+				Restmüllbeutel
+				Rohrreiniger
+				Scheibenreiniger
+				Scheuermilch
+				Scheuerpulver
+				Scheuerschwamm
+				Schmierseife
+				Schneebesen
+				Schneeschaufel
+				Schnur
+				Schraubgläser
+				Schreibpapier
+				Schuhcreme
+				Schuhputzmittel
+				Schwammtuch
+				Seifenspender
+				Servietten
+				Shampoo
+				Slipeinlagen
+				Sonnencreme
+				Sonnenmilch
+				Spüli
+				Spüllappen
+				Spülmaschinenpflege
+				Spülmittel Zitrone
+				Spülschwamm
+				Stahlwolle
+				Staubtücher
+				Streichhölzer
+				Streusalz
+				Strohhalme
+				Tampons
+				Teelichter
+				Thermoskanne
+				Toilettenpapier 3-lagig
+				Topfreiniger
+				Trinkhalme
+				Trockenfutter Hund
+				Universalreiniger
+				Vakuumbeutel
+				Verbandsmaterial
+				Vogelfutter
+				Vollwaschmittel
+				Waschgel
+				Waschlappen
+				Waschmaschinenreiniger
+				Waschmittelpulver
+				Waschpulver
+				Waschpulver Color
+				Waschtabs
+				Wasserfilter
+				Watte
+				Wattepads
+				Wattestäbchen
+				WC-Reiniger
+				WC-Stein
+				Weichspüler
+				Weichspüler Konzentrat
+				Windeln
+				Wischmopp
+				Wischtücher
+				Wundpflaster
+				Zahnbürste
+				Zahnbürsten
+				Zahnseide
+				Zahnstocher
+				Zahnstocher Holz
+			`,
+		},
+		examples: {
+			dry: `
+				2 Rollen Küchenpapier
+				Ajax
+				Alufolie Toppits
+				Always
+				Ariel
+				Bref
+				Colgate
+				Domestos
+				Dove
+				Duschdas
+				Felix Katzenfutter
+				Finish Tabs
+				Frischhaltefolie Glad
+				Frolic
+				Frosch
+				Frosch Spülmittel
+				Gefrierbeutel Toppits
+				Glad Frischhaltefolie
+				Glade
+				Gourmet Katzenfutter
+				Hakle
+				Hakle Toilettenpapier
+				Kleenex
+				Labello
+				Lenor
+				Nivea
+				Nivea Creme
+				Oral-B
+				Packung Müllbeutel
+				Packung Taschentücher
+				Palmolive
+				Pampers
+				Pedigree
+				Persil
+				Pril
+				Rolle Alufolie
+				Rolle Frischhaltefolie
+				Rolle Klopapier
+				Rolle Küchenpapier
+				Scotch-Brite
+				Sheba
+				Sidolin
+				Somat
+				Tampax
+				Tempo
+				Toppits
+				Vileda
+				Weichspüler Lenor
+				Whiskas
+				Zewa
+			`,
+		},
+	},
+};

@@ -3,13 +3,12 @@ import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { AISLE_VALUES, type Aisle } from '#inventory/domain/aisle';
 import { parseAmount, parseNeededAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
 import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
-import { findCommonProduct, isHouseholdProduct } from '#inventory/domain/common_products';
 import { batchAmount, parsePack, usualAmount } from '#inventory/domain/ingredient';
+import { isHouseholdProduct, ONE_PIECE, recognizeProduct } from '#inventory/domain/product_dictionary';
 import { amountToBuy } from '#inventory/domain/shopping_item';
 import { placesWith } from '#inventory/domain/shopping_place';
 import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
-import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
 import type { IngredientCategory, IngredientState } from '#inventory/domain/catalog';
@@ -33,12 +32,6 @@ export interface ShoppingItemView {
 	 */
 	isNeeded: boolean;
 	stock: Amount[];
-}
-
-function commonAmount(name: string, locale: Locale): Amount {
-	const { quantity = 1, unit = 'piece', container = null, size = null } = findCommonProduct(name, locale) ?? {};
-
-	return { quantity, unit, container, size };
 }
 
 @inject()
@@ -134,9 +127,12 @@ export class ShoppingListQuery {
 					record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
 				),
 				taken: parseTakenAmount(record),
-				usualAmount: stockUnit ? usualAmount(stockUnit, lastPack) : commonAmount(record.name, actor.locale),
+				usualAmount: stockUnit
+					? usualAmount(stockUnit, lastPack)
+					: (recognizeProduct(record.name, actor.locale)?.amount ?? ONE_PIECE),
 				isNeeded: record.is_needed,
-				isHousehold: record.ingredient_id === null && isHouseholdProduct(record.name),
+				isHousehold:
+					record.ingredient_id === null && category === 'other' && isHouseholdProduct(record.name, actor.locale),
 				stock: stockUnit
 					? (batchesByIngredient.get(record.ingredient_id ?? '') ?? []).map((batch) =>
 							batchAmount({ quantity: batch.quantity, ...parsePack(batch) }, stockUnit),

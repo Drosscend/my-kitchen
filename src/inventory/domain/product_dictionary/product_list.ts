@@ -1,0 +1,32 @@
+import type { Container, IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog';
+
+/**
+ * A product with the amount people usually buy. The state is left out when the one of the category fits.
+ */
+interface UsualProduct {
+	name: string;
+	quantity: number;
+	unit: IngredientUnit;
+	container?: Container;
+	aliases?: string[];
+	state?: IngredientState;
+}
+
+/**
+ * One name per line.
+ */
+type Names = Partial<Record<IngredientState, string>>;
+
+interface CategoryProducts {
+	usual: UsualProduct[];
+	/**
+	 * What a shop sells, suggested while somebody types.
+	 */
+	names: Names;
+	/**
+	 * Dishes, brands, abbreviations and slips: never suggested, they only teach where such a name goes.
+	 */
+	examples: Names;
+}
+
+export type ProductList = Record<IngredientCategory, CategoryProducts>;

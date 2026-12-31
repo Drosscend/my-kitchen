@@ -63,10 +63,10 @@ test.group('Expiry', () => {
 		} as const;
 
 		const cumin = {
-			category: 'spices',
+			category: 'condiments',
 			state: 'dry',
 			today: TODAY,
-			warningDays: warningDaysFor('spices'),
+			warningDays: warningDaysFor('condiments'),
 		} as const;
 
 		assert.equal(expiryStatus({ on: '2026-03-24', kind: 'best_before' }, pasta), 'soon');

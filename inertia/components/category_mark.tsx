@@ -141,14 +141,6 @@ const CATEGORY_DRAWINGS = {
 			/>
 		</>
 	),
-	spices: (
-		<>
-			<path d="M11.8 15.6C7.6 13.2 6.6 8.8 8.4 5.2 12.4 6.8 14.4 11 13.6 15.6Z" fill="#8cb267" />
-			<path d="M16.4 16.6 23.2 4.4A2.3 2.3 0 0 1 27.2 6.7L20.6 18Z" fill="#f3dfc0" />
-			<path d="M4 15H28C28 20.8 24.8 24.8 20.4 26.2L21.6 29H10.4L11.6 26.2C7.2 24.8 4 20.8 4 15Z" fill="#b8733d" />
-			<path d="M8 18.6C8.6 20.6 9.8 22 11.4 22.8" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1.9" />
-		</>
-	),
 	sweets: (
 		<g transform="rotate(-32 16 16)">
 			<path d="M10 16 2.4 10.4C3.8 13.8 3.8 18.2 2.4 21.6Z" fill="#f4b3cb" />
@@ -162,6 +154,20 @@ const CATEGORY_DRAWINGS = {
 			/>
 			<circle cx="16" cy="16" r="7.6" fill="none" />
 		</g>
+	),
+	snacks: (
+		<>
+			<path
+				d="M8.2 5.4 10.4 7 12.6 5.4 14.8 7 17 5.4 19.2 7 21.4 5.4 23.8 7 25 27.4 22.6 26 20.4 27.4 18.2 26 16 27.4 13.8 26 11.6 27.4 9.4 26 7 27.4Z"
+				fill="#e2a33c"
+			/>
+			<path d="M8 11.4H24.2L24.8 21.6H7.4Z" fill="#fffefb" />
+			<path
+				d="M11 18.6C11 14.8 14.4 12.8 17.6 13.4 20.4 14 21.6 16.4 20.8 18.4 18 17.2 14 17.2 11 18.6Z"
+				fill="#f5c84e"
+			/>
+			<path d="M10.6 24 10.8 22.8" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="1.9" />
+		</>
 	),
 	drinks: (
 		<g transform="translate(1.3 0)">

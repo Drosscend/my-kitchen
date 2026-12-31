@@ -7,7 +7,7 @@ import ShoppingItemTransformer from '#app/inventory/transformers/shopping_item_t
 import ShoppingPricesTransformer from '#app/inventory/transformers/shopping_prices_transformer';
 import PlannedRecipeTransformer from '#app/recipes/transformers/planned_recipe_transformer';
 import { catalogOptions } from '#inventory/domain/catalog';
-import { COMMON_PRODUCTS } from '#inventory/domain/common_products';
+import { commonProducts } from '#inventory/domain/product_dictionary';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ReceiptsToCheckQuery } from '#inventory/queries/receipts_to_check_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
@@ -58,7 +58,7 @@ export default class ShoppingListController {
 			receiptCount: receipts.length,
 			prices: ShoppingPricesTransformer.transform(prices),
 			shops,
-			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS[user.locale]), {
+			commonProducts: inertia.once(() => CommonProductTransformer.transform(commonProducts(user.locale)), {
 				key: `commonProducts.${user.locale}`,
 			}),
 			catalog: CatalogTransformer.transform(catalogOptions()),

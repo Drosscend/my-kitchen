@@ -131,16 +131,16 @@ test.group('Shopping list', (group) => {
 	test('fills in a common product and leaves an unknown one to the other aisle', async ({ assert }) => {
 		const user = await createUser('ada@example.com');
 
-		await listItems(user, [{ name: 'pommes de terre' }, { name: 'gomasio' }]);
+		await listItems(user, [{ name: 'pommes de terre' }, { name: 'bidule' }]);
 
-		const [potatoes, gomasio] = await storedItems(user);
+		const [potatoes, unknown] = await storedItems(user);
 		assert.include(potatoes, {
 			name: 'Pommes de terre',
 			quantity: null,
 			category: 'vegetables',
 			ingredient_id: null,
 		});
-		assert.include(gomasio, { name: 'Gomasio', category: 'other' });
+		assert.include(unknown, { name: 'Bidule', category: 'other' });
 	});
 
 	test('lists a product when it runs out or falls under its threshold, once', async ({ client, assert }) => {

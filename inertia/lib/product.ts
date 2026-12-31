@@ -8,11 +8,8 @@ export interface Product {
 	category: string;
 	state: string;
 	amount: Amount;
-	expiryKind: string | null;
 	ingredient: Ingredient | null;
 }
-
-type Recognize = (name: string) => CommonProduct | undefined;
 
 function findIngredient(ingredients: Ingredient[], name: string, state: string) {
 	return findByName(
@@ -21,27 +18,21 @@ function findIngredient(ingredients: Ingredient[], name: string, state: string) 
 	);
 }
 
-function toProduct(ingredient: Ingredient, recognize: Recognize): Product {
+function toProduct(ingredient: Ingredient): Product {
 	return {
 		name: ingredient.name,
 		category: ingredient.category,
 		state: ingredient.state,
 		amount: ingredient.usualAmount,
-		expiryKind: recognize(ingredient.name)?.expiryKind ?? null,
 		ingredient,
 	};
 }
 
-function fromCommon({ name, category, state, expiryKind, quantity, unit, container, size }: CommonProduct): Product {
-	return { name, category, state, expiryKind, amount: { quantity, unit, container, size }, ingredient: null };
+function fromCommon({ name, category, state, quantity, unit, container, size }: CommonProduct): Product {
+	return { name, category, state, amount: { quantity, unit, container, size }, ingredient: null };
 }
 
-export function suggestProducts(
-	name: string,
-	ingredients: Ingredient[],
-	commonProducts: CommonProduct[],
-	recognize: Recognize,
-): Product[] {
+export function suggestProducts(name: string, ingredients: Ingredient[], commonProducts: CommonProduct[]): Product[] {
 	if (!normalizeText(name)) {
 		return [];
 	}
@@ -49,31 +40,31 @@ export function suggestProducts(
 	return [
 		...search(ingredients, name, (ingredient) => [ingredient.name])
 			.slice(0, 4)
-			.map((ingredient) => toProduct(ingredient, recognize)),
+			.map((ingredient) => toProduct(ingredient)),
 		...search(commonProducts, name, (product) => [product.name, ...product.aliases])
 			.filter((product) => !findIngredient(ingredients, product.name, product.state))
 			.map(fromCommon),
 	].slice(0, 5);
 }
 
-export function recognizeProduct(name: string, ingredients: Ingredient[], recognize: Recognize): Product {
-	const common = recognize(name);
-	const ingredient = findIngredient(ingredients, name, common?.state ?? 'fresh') ?? findByName(ingredients, name);
+/**
+ * What the pantry already holds under this name, the fresh one first.
+ */
+export function findStocked(name: string, ingredients: Ingredient[]): Product | null {
+	const ingredient = findIngredient(ingredients, name, 'fresh') ?? findByName(ingredients, name);
 
-	if (ingredient) {
-		return toProduct(ingredient, recognize);
-	}
+	return ingredient ? toProduct(ingredient) : null;
+}
 
-	if (common) {
-		return { ...fromCommon(common), name: name.trim() };
-	}
-
+/**
+ * Without a category when nothing tells where the name goes: the person chooses it.
+ */
+export function newProduct(name: string, filed: Pick<Product, 'category' | 'state' | 'amount'> | null): Product {
 	return {
 		name: name.trim(),
-		category: '',
-		state: 'fresh',
-		amount: { quantity: 1, unit: 'piece', container: null, size: null },
-		expiryKind: null,
+		category: filed?.category ?? '',
+		state: filed?.state ?? 'fresh',
+		amount: filed?.amount ?? { quantity: 1, unit: 'piece', container: null, size: null },
 		ingredient: null,
 	};
 }
@@ -81,8 +72,8 @@ export function recognizeProduct(name: string, ingredients: Ingredient[], recogn
 /**
  * Frozen butter and fresh butter are two lines of the pantry.
  */
-export function inState(product: Product, state: string, ingredients: Ingredient[], recognize: Recognize): Product {
+export function inState(product: Product, state: string, ingredients: Ingredient[]): Product {
 	const ingredient = findIngredient(ingredients, product.name, state);
 
-	return ingredient ? toProduct(ingredient, recognize) : { ...product, state, ingredient: null };
+	return ingredient ? toProduct(ingredient) : { ...product, state, ingredient: null };
 }

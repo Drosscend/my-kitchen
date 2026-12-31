@@ -1,11 +1,10 @@
-import { Form } from '@adonisjs/inertia/react';
+import { Form, useHttp } from '@adonisjs/inertia/react';
 import { type Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/react';
 import { CheckIcon, PlusIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { daysUntil } from '#core/dates';
-import { nameRecognizer } from '#core/text';
 import { AddedList, type Addition } from '~/components/added_list';
 import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
@@ -22,7 +21,7 @@ import { ToggleGroup } from '~/components/ui/toggle-group';
 import { amountOfChoice, choiceOf, type AmountChoice } from '~/lib/amount_choice';
 import { defaultState, type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
-import { inState, recognizeProduct, suggestProducts, type Product } from '~/lib/product';
+import { findStocked, inState, newProduct, suggestProducts, type Product } from '~/lib/product';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
@@ -73,7 +72,7 @@ interface IngredientFormProps {
 export function IngredientForm({ ingredients, catalog, commonProducts }: IngredientFormProps) {
 	const household = useHousehold();
 	const settings = useInventorySettings();
-	const { today, locale } = usePage().props;
+	const { today } = usePage().props;
 	const options = useCatalogOptions(catalog);
 	const format = useQuantityFormat();
 	const t = useTranslate();
@@ -81,8 +80,8 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 	const [draft, setDraft] = useState(EMPTY_DRAFT);
 	const [additions, setAdditions] = useState<Addition[]>([]);
 	const [addedName, setAddedName] = useState<string | null>(null);
-	const recognize = nameRecognizer(commonProducts, locale);
 	const { name, product, choice, expiresOn, step, missing } = draft;
+	const filing = useHttp({ route: 'inventory.filing', routeParams: { household: household.id } });
 	const ingredient = product?.ingredient;
 	const isJustAdded = Boolean(addedName) && !name;
 
@@ -100,7 +99,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 
 	function changeState(nextState: string) {
 		if (product && nextState !== product.state) {
-			const next = inState(product, nextState, ingredients, recognize);
+			const next = inState(product, nextState, ingredients);
 
 			if (next.ingredient) {
 				setDraft({ ...draftOf(next), step: 'product' });
@@ -110,11 +109,40 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 		}
 	}
 
+	/**
+	 * A guess stays on this step, its category already chosen, for the person to check.
+	 */
+	async function identify() {
+		if (!name.trim()) {
+			return;
+		}
+
+		const stocked = findStocked(name, ingredients);
+
+		if (stocked) {
+			setDraft(draftOf(stocked));
+
+			return;
+		}
+
+		filing.transform(() => ({ name }));
+
+		const filed = await filing
+			.submit()
+			.then((answer) => answer.product)
+			.catch(() => null);
+
+		const next: Draft = {
+			...draftOf(newProduct(name, filed)),
+			step: filed && !filed.isGuess ? 'batch' : 'product',
+		};
+
+		setDraft((current) => (current.name === name ? next : current));
+	}
+
 	function isComplete() {
 		if (!product) {
-			if (name.trim()) {
-				setDraft(draftOf(recognizeProduct(name, ingredients, recognize)));
-			}
+			void identify();
 
 			return false;
 		}
@@ -198,7 +226,6 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 					category: product?.category,
 					state: product?.state,
 					expiresOn,
-					expiryKind: product?.expiryKind ?? undefined,
 				})}
 				onBefore={isComplete}
 				onSuccess={remember}
@@ -210,7 +237,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 							<div className="flex flex-col gap-3">
 								<ProductField
 									name={name}
-									suggestions={product ? [] : suggestProducts(name, ingredients, commonProducts, recognize)}
+									suggestions={product ? [] : suggestProducts(name, ingredients, commonProducts)}
 									error={errors.name}
 									inputRef={nameInput}
 									onNameChange={(value) => setDraft({ ...EMPTY_DRAFT, name: value })}
@@ -231,7 +258,6 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 													...product,
 													category,
 													state: defaultState(catalog, category),
-													expiryKind: null,
 												})
 											}
 										/>
@@ -296,7 +322,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 						<Button
 							type="submit"
 							size="lg"
-							disabled={processing}
+							disabled={processing || filing.processing}
 							data-added={isJustAdded ? '' : undefined}
 							className="w-full data-added:bg-sage data-added:text-foreground"
 						>

@@ -1,8 +1,7 @@
 import { Entity } from '#core/domain/entity';
 import { capitalize } from '#core/text';
 import { defaultState, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
-import { findCommonProduct } from '#inventory/domain/common_products';
-import { findClosestProduct, findProduct } from '#inventory/domain/pantry_product';
+import { fileProduct, findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -99,17 +98,6 @@ export function findListed<TItem extends Pick<ShoppingItem, 'ingredientId' | 'na
 	);
 }
 
-/**
- * What the name of an item says of it. The state of a common product goes with its category: green beans asked for in a
- * can are no longer fresh. A product that is not common only takes the category of the closest one the household knows.
- */
-function detailsOf(name: string, locale: Locale, products: Pick<PantryProduct, 'name' | 'category'>[]) {
-	const common = findCommonProduct(name, locale);
-	const category = (common ?? findClosestProduct(products, name))?.category;
-
-	return category && { category, state: common?.state ?? defaultState(category) };
-}
-
 export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	get id() {
 		return this.getIdentifier().toString();
@@ -194,6 +182,9 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		});
 	}
 
+	/**
+	 * The state of a known product goes with its category: green beans asked for in a can are no longer fresh.
+	 */
 	static unlinked(
 		householdId: HouseholdIdentifier,
 		input: NewShoppingItem,
@@ -201,8 +192,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		products: Pick<PantryProduct, 'name' | 'category'>[],
 	) {
 		const name = input.name.trim();
-		const details = detailsOf(name, locale, products);
-		const category = input.category ?? details?.category ?? 'other';
+		const filed = fileProduct(name, locale, products);
+		const category = input.category ?? filed?.category ?? 'other';
 
 		return new ShoppingItem({
 			id: ShoppingItemIdentifier.generate(),
@@ -210,7 +201,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			ingredientId: null,
 			name: capitalize(name),
 			category,
-			state: input.state ?? (details?.category === category ? details.state : defaultState(category)),
+			state: input.state ?? (filed?.category === category ? filed.state : defaultState(category)),
 			wanted: input.amount ?? null,
 			taken: null,
 			isAsked: true,
@@ -245,18 +236,19 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * The new name brings its category and its state, unless nobody knows it, or a member chose those of the item.
+	 * The new name brings its category and its state, unless nobody knows it, or a member chose those of the item:
+	 * what the household files apart from the dictionary is such a choice.
 	 */
 	renamed(name: string, locale: Locale, products: Pick<PantryProduct, 'name' | 'category'>[]) {
-		const { category, state } = detailsOf(this.name, locale, products) ?? {
-			category: 'other',
-			state: defaultState('other'),
-		};
+		const usual = fileProduct(this.name, locale, []) ?? { category: 'other', state: defaultState('other') };
+		const isChosen = usual.category !== this.category || usual.state !== this.state;
+		const filed = isChosen ? null : fileProduct(name, locale, products);
 
-		const isChosen = category !== this.category || state !== this.state;
-		const details = isChosen ? undefined : detailsOf(name, locale, products);
-
-		return new ShoppingItem({ ...this.props, name: capitalize(name), ...details });
+		return new ShoppingItem({
+			...this.props,
+			name: capitalize(name),
+			...(filed && { category: filed.category, state: filed.state }),
+		});
 	}
 
 	/**

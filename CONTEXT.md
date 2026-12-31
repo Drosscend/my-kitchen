@@ -32,7 +32,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Ingredient** ("Produit" on its own sheet): an item of the pantry, with a name, a unit, a category, a state, a low stock threshold and its batches. Its quantity is the sum of its batches, in grams, millilitres or pieces: grams or millilitres as soon as every batch has a weight or a volume.
 
-**Category**: what an ingredient is, such as a vegetable, a drink or a cooked meal. A canned product belongs to "Conserves", whatever it holds; eggs go with dairy.
+**Category**: what an ingredient is, such as a vegetable, a drink or a cooked meal. What stands in a can or a jar belongs to "Conserves", even a vegetable or a fish, but jam, compote and fruit in syrup go with "Produits sucrés", and sauces, oils, salt and spices with "Condiments et épices". Eggs, plant milks and coconut milk go with dairy, what one bakes with goes with bread, and crisps, nuts and olives with "Apéritif".
 
 **State** ("Conservation"): how an ingredient is kept: fresh, frozen or dry ("Longue conservation"). Dry means kept long outside the fridge, a can or a bottle of oil as well as pasta.
 
@@ -54,7 +54,9 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Catalog**: the fixed categories, units, states and expiry kinds, with the defaults of each category. Constants of the code.
 
-**Common product**: a product most kitchens buy, with its usual unit, category, state and quantity. It is recognized in a longer name, "Lasagnes maison", unless a linking word makes another product of it, "Tarte au citron"; a number, a container or a portion before it is skipped, "Boîte de 6 œufs". It fills in a new ingredient or shopping item. Those of the "other" category are household products, which never reach the pantry unless asked. A shopping item that is not common takes the category of the pantry product its name starts with.
+**Product dictionary**: the names of each language, each with its category and state. The most usual ones also have the amount people buy, and are suggested with the basic products while somebody types; dishes, brands and slips only teach where such a name goes. A name goes where the household already files it, else where the dictionary does, a number, a container or a portion before it aside, "Boîte de 6 œufs". Those of the "other" category are household products, which never reach the pantry unless asked.
+
+**Guess**: the category and state of a name the dictionary does not hold, given by the names that look the most like it. The form of the pantry shows it for the person to check. A name that looks like none goes to "Autres".
 
 ## Shopping list
 

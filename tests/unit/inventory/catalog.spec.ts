@@ -5,7 +5,7 @@ test.group('Inventory catalog', () => {
 	test('freezing suspends perishability', ({ assert }) => {
 		assert.isTrue(isPerishable('fresh', 'fish'));
 		assert.isFalse(isPerishable('frozen', 'fish'));
-		assert.isFalse(isPerishable('fresh', 'spices'));
+		assert.isFalse(isPerishable('fresh', 'condiments'));
 	});
 
 	test('keeps dry products out of the perishables', ({ assert }) => {
@@ -22,6 +22,6 @@ test.group('Inventory catalog', () => {
 	test('dates dry products with a best before date', ({ assert }) => {
 		assert.equal(defaultExpiryKind('fish', 'fresh'), 'use_by');
 		assert.equal(defaultExpiryKind('fish', 'dry'), 'best_before');
-		assert.equal(defaultExpiryKind('spices', 'fresh'), 'best_before');
+		assert.equal(defaultExpiryKind('condiments', 'fresh'), 'best_before');
 	});
 });

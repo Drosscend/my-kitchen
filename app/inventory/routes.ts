@@ -5,6 +5,7 @@ import { receiptThrottle } from '#start/limiter';
 
 const InventoryController = () => import('#app/inventory/controllers/inventory_controller');
 const AddIngredientController = () => import('#app/inventory/controllers/add_ingredient_controller');
+const FiledProductController = () => import('#app/inventory/controllers/filed_product_controller');
 const UpdateIngredientController = () => import('#app/inventory/controllers/update_ingredient_controller');
 
 const RemoveIngredientController = () => import('#app/inventory/controllers/remove_ingredient_controller');
@@ -42,6 +43,7 @@ router
 	.group(() => {
 		router.get('inventory', [InventoryController, 'render']).as('inventory.index');
 		router.post('inventory', [AddIngredientController, 'execute']).as('inventory.store');
+		router.get('inventory/filing', [FiledProductController, 'execute']).as('inventory.filing');
 		router.patch('inventory/:id', [UpdateIngredientController, 'execute']).as('inventory.update');
 		router.delete('inventory/:id', [RemoveIngredientController, 'execute']).as('inventory.destroy');
 		router.post('inventory/:id/batches', [AddIngredientBatchController, 'execute']).as('inventory.batches.store');

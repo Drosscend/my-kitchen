@@ -5,7 +5,7 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
 import { AISLE_VALUES, aisleOf } from '#inventory/domain/aisle';
-import { isHouseholdProduct } from '#inventory/domain/common_products';
+import { isHouseholdProduct } from '#inventory/domain/product_dictionary';
 import { neighbourCategory, placesAfterMove, placesWith } from '#inventory/domain/shopping_place';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
@@ -62,7 +62,9 @@ export class MoveShoppingItem {
 				return err({ type: 'shopping_item_not_found' });
 			}
 
-			const isUnknown = item.ingredientId === null && item.category === 'other' && !isHouseholdProduct(item.name);
+			const isUnknown =
+				item.ingredientId === null && item.category === 'other' && !isHouseholdProduct(item.name, actor.locale);
+
 			const moved = isUnknown ? item.with({ category: neighbourCategory(places, aisle, previous) }) : item;
 
 			if (moved.category !== item.category) {

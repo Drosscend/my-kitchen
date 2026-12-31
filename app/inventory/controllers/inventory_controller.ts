@@ -4,7 +4,7 @@ import CatalogTransformer from '#app/inventory/transformers/catalog_transformer'
 import CommonProductTransformer from '#app/inventory/transformers/common_product_transformer';
 import IngredientTransformer from '#app/inventory/transformers/ingredient_transformer';
 import { catalogOptions } from '#inventory/domain/catalog';
-import { COMMON_PRODUCTS } from '#inventory/domain/common_products';
+import { commonProducts } from '#inventory/domain/product_dictionary';
 import { InventoryQuery } from '#inventory/queries/inventory_query';
 import { PriceBookQuery } from '#inventory/queries/price_book_query';
 
@@ -33,7 +33,7 @@ export default class InventoryController {
 				ingredients.map((ingredient) => ({ ...ingredient, price: prices.priceOf(ingredient) })),
 			),
 			catalog: CatalogTransformer.transform(catalogOptions()),
-			commonProducts: inertia.once(() => CommonProductTransformer.transform(COMMON_PRODUCTS[user.locale]), {
+			commonProducts: inertia.once(() => CommonProductTransformer.transform(commonProducts(user.locale)), {
 				key: `commonProducts.${user.locale}`,
 			}),
 			showWelcome: ingredients.length === 0 && !request.plainCookie('pantry-welcome', { encoded: false }),

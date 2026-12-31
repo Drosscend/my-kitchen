@@ -1,7 +1,7 @@
 import { errors as vineErrors, type VineValidator } from '@vinejs/vine';
 import { refusalText, type Refusal } from '#app/shared/refusals';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
-import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog';
+import { CATEGORY_GUIDE, INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog';
 import type { MemberHousehold } from '#households/queries/member_households_query';
 import type { InvalidRecipeError } from '#recipes/domain/recipe';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -113,9 +113,11 @@ export class McpToolbox {
 	}
 
 	get categoryHelp() {
-		return INGREDIENT_CATEGORY_VALUES.map((value) => `${value} (${this.i18n.t(`catalog.categories.${value}`)})`).join(
-			', ',
+		const categories = INGREDIENT_CATEGORY_VALUES.map(
+			(value) => `${value} (${this.i18n.t(`catalog.categories.${value}`)})`,
 		);
+
+		return `${categories.join(', ')}. ${CATEGORY_GUIDE}`;
 	}
 
 	async inHousehold(

@@ -16,13 +16,13 @@ import {
 	type IngredientState,
 	type IngredientUnit,
 } from '#inventory/domain/catalog';
-import { usualExpiryKind } from '#inventory/domain/common_products';
 import {
 	expiryStatus,
 	isMoreUrgent,
 	isUrgent,
 	parseExpiry,
 	urgencyOf,
+	usualExpiryKind,
 	warningDaysFor,
 	type ExpiryStatus,
 } from '#inventory/domain/expiry';

@@ -1,0 +1,2073 @@
+import type { ProductList } from '#inventory/domain/product_dictionary/product_list';
+
+export const englishProducts: ProductList = {
+	vegetables: {
+		usual: [
+			{ name: 'Asparagus', quantity: 250, unit: 'g' },
+			{ name: 'Aubergine', quantity: 1, unit: 'piece', aliases: ['eggplant', 'aubergines'] },
+			{ name: 'Avocados', quantity: 2, unit: 'piece' },
+			{ name: 'Beetroot', quantity: 4, unit: 'piece', aliases: ['beet', 'beets'] },
+			{ name: 'Bok choy', quantity: 2, unit: 'piece', aliases: ['pak choi'] },
+			{ name: 'Broccoli', quantity: 1, unit: 'piece' },
+			{ name: 'Brussels sprouts', quantity: 500, unit: 'g' },
+			{ name: 'Butternut squash', quantity: 1, unit: 'piece', aliases: ['squash'] },
+			{ name: 'Cabbage', quantity: 1, unit: 'piece' },
+			{ name: 'Carrots', quantity: 1000, unit: 'g' },
+			{ name: 'Cauliflower', quantity: 1, unit: 'piece' },
+			{ name: 'Celery', quantity: 1, unit: 'piece' },
+			{ name: 'Cherry tomatoes', quantity: 250, unit: 'g' },
+			{ name: 'Chestnut mushrooms', quantity: 250, unit: 'g' },
+			{ name: 'Corn on the cob', quantity: 2, unit: 'piece' },
+			{ name: 'Courgettes', quantity: 3, unit: 'piece', aliases: ['zucchini'] },
+			{ name: 'Cucumber', quantity: 1, unit: 'piece' },
+			{ name: 'Fennel', quantity: 1, unit: 'piece' },
+			{ name: 'Frozen mixed vegetables', quantity: 1000, unit: 'g', state: 'frozen' },
+			{ name: 'Frozen peas', quantity: 1000, unit: 'g', state: 'frozen', aliases: ['peas'] },
+			{ name: 'Frozen spinach', quantity: 500, unit: 'g', state: 'frozen' },
+			{ name: 'Garlic', quantity: 1, unit: 'piece' },
+			{ name: 'Green beans', quantity: 200, unit: 'g' },
+			{ name: 'Iceberg lettuce', quantity: 1, unit: 'piece' },
+			{ name: 'Kale', quantity: 200, unit: 'g' },
+			{ name: 'Leeks', quantity: 3, unit: 'piece' },
+			{ name: 'Lettuce', quantity: 1, unit: 'piece', aliases: ['salad'] },
+			{ name: 'Mushrooms', quantity: 250, unit: 'g' },
+			{ name: 'Onions', quantity: 3, unit: 'piece', aliases: ['brown onions'] },
+			{ name: 'Parsnips', quantity: 500, unit: 'g' },
+			{ name: 'Peppers', quantity: 3, unit: 'piece', aliases: ['bell peppers'] },
+			{ name: 'Potatoes', quantity: 1000, unit: 'g' },
+			{ name: 'Pumpkin', quantity: 1, unit: 'piece' },
+			{ name: 'Radishes', quantity: 1, unit: 'piece' },
+			{ name: 'Red cabbage', quantity: 1, unit: 'piece' },
+			{ name: 'Red onions', quantity: 3, unit: 'piece' },
+			{ name: 'Rocket', quantity: 60, unit: 'g', aliases: ['arugula'] },
+			{ name: 'Salad leaves', quantity: 120, unit: 'g', aliases: ['mixed salad'] },
+			{ name: 'Shallots', quantity: 3, unit: 'piece' },
+			{ name: 'Spinach', quantity: 250, unit: 'g' },
+			{ name: 'Spring onions', quantity: 1, unit: 'piece', aliases: ['scallions'] },
+			{ name: 'Swede', quantity: 1, unit: 'piece', aliases: ['rutabaga'] },
+			{ name: 'Sweet potatoes', quantity: 2, unit: 'piece' },
+			{ name: 'Tomatoes', quantity: 500, unit: 'g' },
+			{ name: 'Turnips', quantity: 500, unit: 'g' },
+		],
+		names: {
+			fresh: `
+				artichokes
+				baby carrots
+				baby spinach
+				baking potatoes
+				bean sprouts
+				beansprouts
+				beef tomatoes
+				button mushrooms
+				cavolo nero
+				celeriac
+				chard
+				charlotte potatoes
+				chicory
+				chillies
+				cos lettuce
+				french beans
+				fresh peas
+				garlic bulb
+				green chilli
+				green peppers
+				king edward potatoes
+				kohlrabi
+				ladies fingers
+				little gem lettuce
+				mangetout
+				maris piper potatoes
+				mixed salad leaves
+				new potatoes
+				okra
+				oyster mushrooms
+				plum tomatoes
+				portobello mushrooms
+				purple sprouting broccoli
+				radicchio
+				red chilli
+				red peppers
+				romaine lettuce
+				runner beans
+				salad bag
+				salad potatoes
+				savoy cabbage
+				shiitake mushrooms
+				sprouts
+				sugar snap peas
+				swiss chard
+				tenderstem broccoli
+				vine tomatoes
+				watercress
+				white cabbage
+				white onions
+				yams
+				yellow pepper
+			`,
+			frozen: `
+				frozen broccoli
+				frozen carrots
+				frozen cauliflower
+				frozen green beans
+				frozen leeks
+				frozen mixed peppers
+				frozen mushrooms
+				frozen okra
+				frozen onions
+				frozen peppers
+				frozen sprouts
+				frozen stir fry vegetables
+				frozen sweetcorn
+			`,
+		},
+		examples: {
+			fresh: `
+				1 bulb of garlic
+				aubergene
+				avacado
+				bag of onions 1kg
+				brocoli
+				brocolli
+				carots
+				cauliflour
+				cauliflower rice
+				celary
+				courgete
+				courgetti
+				garlick
+				half a cabbage
+				head of broccoli
+				head of cauliflower
+				head of lettuce
+				lettuse
+				musrooms
+				onnions
+				punnet of cherry tomatoes
+				spinnach
+				veg noodles
+				veggie noodles
+				x2 onions
+			`,
+			frozen: `
+				1kg frozen veg
+				edamame
+			`,
+		},
+	},
+	fruits: {
+		usual: [
+			{ name: 'Apples', quantity: 4, unit: 'piece' },
+			{ name: 'Apricots', quantity: 500, unit: 'g' },
+			{ name: 'Bananas', quantity: 5, unit: 'piece' },
+			{ name: 'Blackberries', quantity: 150, unit: 'g' },
+			{ name: 'Blueberries', quantity: 150, unit: 'g' },
+			{ name: 'Cherries', quantity: 300, unit: 'g' },
+			{ name: 'Clementines', quantity: 600, unit: 'g', aliases: ['mandarins', 'satsumas', 'tangerines'] },
+			{ name: 'Dates', quantity: 250, unit: 'g', state: 'dry' },
+			{ name: 'Dried apricots', quantity: 250, unit: 'g', state: 'dry' },
+			{ name: 'Figs', quantity: 4, unit: 'piece' },
+			{ name: 'Frozen berries', quantity: 500, unit: 'g', state: 'frozen' },
+			{ name: 'Grapefruit', quantity: 1, unit: 'piece' },
+			{ name: 'Grapes', quantity: 500, unit: 'g' },
+			{ name: 'Kiwis', quantity: 6, unit: 'piece', aliases: ['kiwi fruit'] },
+			{ name: 'Lemons', quantity: 3, unit: 'piece' },
+			{ name: 'Limes', quantity: 3, unit: 'piece' },
+			{ name: 'Lychees', quantity: 300, unit: 'g' },
+			{ name: 'Mango', quantity: 1, unit: 'piece' },
+			{ name: 'Melon', quantity: 1, unit: 'piece' },
+			{ name: 'Nectarines', quantity: 4, unit: 'piece' },
+			{ name: 'Oranges', quantity: 4, unit: 'piece' },
+			{ name: 'Passion fruit', quantity: 3, unit: 'piece' },
+			{ name: 'Peaches', quantity: 4, unit: 'piece' },
+			{ name: 'Pears', quantity: 4, unit: 'piece' },
+			{ name: 'Pineapple', quantity: 1, unit: 'piece' },
+			{ name: 'Plums', quantity: 400, unit: 'g' },
+			{ name: 'Pomegranate', quantity: 1, unit: 'piece' },
+			{ name: 'Raisins', quantity: 500, unit: 'g', state: 'dry', aliases: ['sultanas'] },
+			{ name: 'Raspberries', quantity: 150, unit: 'g' },
+			{ name: 'Rhubarb', quantity: 400, unit: 'g' },
+			{ name: 'Strawberries', quantity: 400, unit: 'g' },
+			{ name: 'Watermelon', quantity: 1, unit: 'piece' },
+		],
+		names: {
+			fresh: `
+				braeburn apples
+				cantaloupe melon
+				coconut
+				conference pears
+				cranberries
+				dragon fruit
+				gala apples
+				gooseberries
+				green grapes
+				honeydew melon
+				papaya
+				red grapes
+				redcurrants
+			`,
+			frozen: `
+				frozen blackcurrants
+				frozen blueberries
+				frozen cherries
+				frozen mango chunks
+				frozen mixed berries
+				frozen pineapple
+				frozen raspberries
+				frozen strawberries
+				frozen summer fruits
+			`,
+			dry: `
+				banana chips
+				currants
+				dried apple rings
+				dried cranberries
+				dried dates
+				dried figs
+				dried mango
+				dried pineapple
+				mixed dried fruit
+				prunes
+			`,
+		},
+		examples: {
+			fresh: `
+				appels
+				bananna
+				pinapple
+				punnet of raspberries
+				punnet of strawberries
+				rasberries
+				strawbery
+				x3 apples
+			`,
+			dry: `
+				rasins
+			`,
+		},
+	},
+	meat: {
+		usual: [
+			{ name: 'Bacon', quantity: 200, unit: 'g', aliases: ['streaky bacon'] },
+			{ name: 'Beef joint', quantity: 1000, unit: 'g', aliases: ['roast beef'] },
+			{ name: 'Burgers', quantity: 4, unit: 'piece', aliases: ['beef burgers'] },
+			{ name: 'Chicken breasts', quantity: 400, unit: 'g', aliases: ['chicken'] },
+			{ name: 'Chicken drumsticks', quantity: 4, unit: 'piece' },
+			{ name: 'Chicken thighs', quantity: 500, unit: 'g' },
+			{ name: 'Chicken wings', quantity: 500, unit: 'g' },
+			{ name: 'Chorizo', quantity: 200, unit: 'g' },
+			{ name: 'Cooked ham', quantity: 120, unit: 'g', aliases: ['ham'] },
+			{ name: 'Diced beef', quantity: 400, unit: 'g', aliases: ['stewing beef'] },
+			{ name: 'Duck breasts', quantity: 2, unit: 'piece' },
+			{ name: 'Frozen burgers', quantity: 8, unit: 'piece', state: 'frozen' },
+			{ name: 'Lamb chops', quantity: 4, unit: 'piece' },
+			{ name: 'Leg of lamb', quantity: 2000, unit: 'g' },
+			{ name: 'Minced beef', quantity: 500, unit: 'g', aliases: ['ground beef', 'mince'] },
+			{ name: 'Minced turkey', quantity: 500, unit: 'g', aliases: ['ground turkey'] },
+			{ name: 'Pancetta', quantity: 150, unit: 'g' },
+			{ name: 'Pork belly', quantity: 500, unit: 'g' },
+			{ name: 'Pork chops', quantity: 2, unit: 'piece' },
+			{ name: 'Pork joint', quantity: 1000, unit: 'g', aliases: ['roast pork'] },
+			{ name: 'Pork tenderloin', quantity: 500, unit: 'g', aliases: ['pork fillet'] },
+			{ name: 'Prosciutto', quantity: 80, unit: 'g', aliases: ['parma ham'] },
+			{ name: 'Pulled pork', quantity: 400, unit: 'g' },
+			{ name: 'Salami', quantity: 100, unit: 'g' },
+			{ name: 'Sausages', quantity: 6, unit: 'piece' },
+			{ name: 'Sliced chicken', quantity: 150, unit: 'g' },
+			{ name: 'Sliced turkey', quantity: 120, unit: 'g', aliases: ['turkey'] },
+			{ name: 'Steaks', quantity: 2, unit: 'piece', aliases: ['steak', 'sirloin steak', 'rump steak'] },
+			{ name: 'Whole chicken', quantity: 1, unit: 'piece' },
+		],
+		names: {
+			fresh: `
+				back bacon
+				bacon rashers
+				beef brisket
+				beef mince
+				beef sausages
+				beef shin
+				black pudding
+				braising steak
+				bresaola
+				chicken escalopes
+				chicken fillets
+				chicken legs
+				chicken liver pate
+				chicken mince
+				chicken slices
+				chicken thigh fillets
+				chipolatas
+				cooking chorizo
+				coppa
+				cumberland sausages
+				diced chicken
+				diced lamb
+				duck legs
+				faggots
+				fillet steak
+				flank steak
+				frankfurters
+				gammon
+				gammon steaks
+				haggis
+				honey roast ham
+				hot dogs
+				kidneys
+				lamb leg
+				lamb mince
+				lamb neck fillet
+				lamb shoulder
+				lambs liver
+				lardons
+				lean beef mince
+				liver
+				mortadella
+				oxtail
+				pastrami
+				pate
+				pepperoni
+				pork loin
+				pork mince
+				pork ribs
+				pork sausages
+				pork shoulder
+				rabbit
+				ribeye steak
+				serrano ham
+				silverside
+				sliced ham
+				smoked bacon
+				spare ribs
+				spicy sausages
+				stewing steak
+				topside
+				toulouse sausages
+				turkey breast
+				turkey crown
+				turkey mince
+				turkey slices
+				venison
+				wafer thin ham
+				white pudding
+				wiener sausages
+			`,
+			frozen: `
+				frozen bacon
+				frozen beef mince
+				frozen chicken
+				frozen chicken breasts
+				frozen lamb
+				frozen mince
+				frozen sausages
+				frozen steak
+				frozen turkey
+			`,
+		},
+		examples: {
+			fresh: `
+				1kg lamb
+				chicen breast
+				chiken breast
+				chix breast
+				chix thighs
+				leftover roast chicken
+				roast chicken
+				x4 chicken breasts
+			`,
+		},
+	},
+	fish: {
+		usual: [
+			{ name: 'Cod', quantity: 300, unit: 'g' },
+			{ name: 'Crab sticks', quantity: 250, unit: 'g' },
+			{ name: 'Frozen fish fillets', quantity: 400, unit: 'g', state: 'frozen' },
+			{ name: 'Frozen prawns', quantity: 300, unit: 'g', state: 'frozen' },
+			{ name: 'Haddock', quantity: 300, unit: 'g' },
+			{ name: 'Mackerel', quantity: 300, unit: 'g' },
+			{ name: 'Mussels', quantity: 1000, unit: 'g' },
+			{ name: 'Prawns', quantity: 200, unit: 'g', aliases: ['shrimp'] },
+			{ name: 'Salmon', quantity: 250, unit: 'g', aliases: ['salmon fillets'] },
+			{ name: 'Scallops', quantity: 200, unit: 'g' },
+			{ name: 'Sea bass', quantity: 200, unit: 'g' },
+			{ name: 'Smoked mackerel', quantity: 200, unit: 'g' },
+			{ name: 'Smoked salmon', quantity: 100, unit: 'g' },
+			{ name: 'Trout', quantity: 250, unit: 'g' },
+			{ name: 'Tuna steaks', quantity: 250, unit: 'g' },
+		],
+		names: {
+			fresh: `
+				calamari
+				cod fillet
+				cod loin
+				crab
+				crab meat
+				hake
+				halibut
+				king prawns
+				kippers
+				langoustines
+				lobster
+				monkfish
+				plaice
+				pollock
+				raw prawns
+				salmon steaks
+				sea bream
+				smoked haddock
+				squid
+				swordfish
+				tiger prawns
+				undyed smoked haddock
+				whitebait
+			`,
+			frozen: `
+				frozen cod
+				frozen cod fillets
+				frozen haddock
+				frozen hake
+				frozen king prawns
+				frozen mussels
+				frozen salmon
+				frozen sea bass
+				frozen seafood mix
+				frozen squid
+				frozen tiger prawns
+			`,
+		},
+		examples: {
+			fresh: `
+				haddok
+				mackrel
+				musels
+				prwns
+				salmon fillit
+			`,
+		},
+	},
+	dairy: {
+		usual: [
+			{ name: 'Almond milk', quantity: 1000, unit: 'mL', state: 'dry' },
+			{ name: 'Blue cheese', quantity: 150, unit: 'g', aliases: ['stilton'] },
+			{ name: 'Brie', quantity: 200, unit: 'g' },
+			{ name: 'Butter', quantity: 250, unit: 'g', aliases: ['salted butter'] },
+			{ name: 'Camembert', quantity: 1, unit: 'piece' },
+			{ name: 'Cheddar', quantity: 350, unit: 'g', aliases: ['cheese', 'cheddar cheese'] },
+			{ name: 'Coconut milk', quantity: 400, unit: 'mL', state: 'dry' },
+			{ name: 'Cottage cheese', quantity: 300, unit: 'g' },
+			{ name: 'Cream cheese', quantity: 200, unit: 'g' },
+			{ name: 'Crème fraîche', quantity: 300, unit: 'g' },
+			{ name: 'Double cream', quantity: 300, unit: 'mL', aliases: ['cream', 'heavy cream'] },
+			{ name: 'Eggs', quantity: 6, unit: 'piece' },
+			{ name: 'Feta', quantity: 200, unit: 'g' },
+			{ name: 'Goat’s cheese', quantity: 150, unit: 'g' },
+			{ name: 'Grated cheese', quantity: 250, unit: 'g' },
+			{ name: 'Greek yoghurt', quantity: 500, unit: 'g', aliases: ['greek yogurt'] },
+			{ name: 'Halloumi', quantity: 225, unit: 'g' },
+			{ name: 'Kefir', quantity: 500, unit: 'mL' },
+			{ name: 'Margarine', quantity: 500, unit: 'g', aliases: ['spread'] },
+			{ name: 'Mascarpone', quantity: 250, unit: 'g' },
+			{ name: 'Milk', quantity: 2000, unit: 'mL', aliases: ['semi-skimmed milk', 'whole milk', 'skimmed milk'] },
+			{ name: 'Mozzarella', quantity: 125, unit: 'g' },
+			{ name: 'Oat milk', quantity: 1000, unit: 'mL', state: 'dry' },
+			{ name: 'Parmesan', quantity: 200, unit: 'g' },
+			{ name: 'Ricotta', quantity: 250, unit: 'g' },
+			{ name: 'Single cream', quantity: 300, unit: 'mL' },
+			{ name: 'Skyr', quantity: 450, unit: 'g' },
+			{ name: 'Sour cream', quantity: 300, unit: 'mL', aliases: ['soured cream'] },
+			{ name: 'Soy milk', quantity: 1000, unit: 'mL', state: 'dry', aliases: ['soya milk'] },
+			{ name: 'UHT milk', quantity: 1000, unit: 'mL', state: 'dry', aliases: ['long-life milk'] },
+			{ name: 'Unsalted butter', quantity: 250, unit: 'g' },
+			{ name: 'Yoghurts', quantity: 4, unit: 'piece', aliases: ['yogurt', 'yoghurt', 'yogurts'] },
+		],
+		names: {
+			fresh: `
+				babybel
+				buffalo mozzarella
+				cathedral city
+				cheese slices
+				cheese string
+				clotted cream
+				creme caramel
+				custard
+				dairy free spread
+				dairylea
+				drinking yogurt
+				edam
+				emmental
+				extra mature cheddar
+				feta cheese
+				flora
+				free range eggs
+				fresh custard
+				fresh milk
+				fromage frais
+				full fat milk
+				goats cheese
+				gorgonzola
+				gouda
+				grated cheddar
+				grated mozzarella
+				grated parmesan
+				gruyere
+				kerrygold
+				large eggs
+				low fat yogurt
+				lurpak
+				mature cheddar
+				medium eggs
+				mild cheddar
+				muller corner
+				natural yoghurt
+				natural yogurt
+				organic eggs
+				panna cotta
+				parmigiano reggiano
+				pecorino
+				philadelphia
+				plant based yogurt
+				quail eggs
+				red leicester
+				spreadable butter
+				stork
+				strawberry yogurt
+				strong cheddar
+				vanilla yogurt
+				vegan butter
+				vegan cheese
+				wensleydale
+				whipped cream
+				whipping cream
+				yakult
+			`,
+			dry: `
+				condensed milk
+				evaporated milk
+				oat drink
+				rice milk
+				rice pudding tin
+				tinned coconut milk
+				tinned custard
+				tinned rice pudding
+			`,
+		},
+		examples: {
+			fresh: `
+				1 block of cheddar
+				activia
+				alpro
+				anchor butter
+				apricot yogurt
+				butta
+				cheddr
+				cheestrings
+				chocolate custard
+				coconut yogurt
+				dairy lea
+				dozen eggs
+				frubes
+				garlic butter
+				granola pot
+				granola yogurt
+				greek yoghourt
+				half dozen eggs
+				half pint milk
+				herb butter
+				i can’t believe it’s not butter
+				laughing cow
+				lurpak spreadable
+				margerine
+				mini babybels
+				mozz
+				mozzerella
+				muller
+				oatly
+				paneer
+				parm
+				parmesen
+				philly
+				pint of milk
+				rice pudding
+				x6 eggs
+				yeo valley
+				yoghourt
+				yoghurt pot
+			`,
+			dry: `
+				clarified butter
+				coconut cream
+				ghee
+			`,
+		},
+	},
+	bakery: {
+		usual: [
+			{ name: 'Bagels', quantity: 5, unit: 'piece' },
+			{ name: 'Baguette', quantity: 1, unit: 'piece' },
+			{ name: 'Baking powder', quantity: 170, unit: 'g', state: 'dry' },
+			{ name: 'Bread', quantity: 1, unit: 'piece', aliases: ['sliced bread', 'loaf'] },
+			{ name: 'Brioche', quantity: 1, unit: 'piece' },
+			{ name: 'Brown sugar', quantity: 500, unit: 'g', state: 'dry' },
+			{ name: 'Burger buns', quantity: 4, unit: 'piece', aliases: ['buns'] },
+			{ name: 'Caster sugar', quantity: 1000, unit: 'g', state: 'dry', aliases: ['sugar'] },
+			{ name: 'Cocoa powder', quantity: 250, unit: 'g', state: 'dry', aliases: ['cocoa'] },
+			{ name: 'Cornflour', quantity: 250, unit: 'g', state: 'dry', aliases: ['cornstarch'] },
+			{ name: 'Croissants', quantity: 4, unit: 'piece' },
+			{ name: 'Crumpets', quantity: 6, unit: 'piece' },
+			{ name: 'Dried yeast', quantity: 1, unit: 'piece', container: 'packet', state: 'dry', aliases: ['yeast'] },
+			{ name: 'English muffins', quantity: 4, unit: 'piece' },
+			{ name: 'Ground almonds', quantity: 150, unit: 'g', state: 'dry' },
+			{ name: 'Hot cross buns', quantity: 4, unit: 'piece' },
+			{ name: 'Hot dog rolls', quantity: 6, unit: 'piece' },
+			{ name: 'Icing sugar', quantity: 500, unit: 'g', state: 'dry', aliases: ['powdered sugar'] },
+			{ name: 'Naan bread', quantity: 2, unit: 'piece', aliases: ['naan'] },
+			{ name: 'Pains au chocolat', quantity: 4, unit: 'piece' },
+			{ name: 'Pitta bread', quantity: 6, unit: 'piece', aliases: ['pita', 'pitta'] },
+			{ name: 'Plain flour', quantity: 1500, unit: 'g', state: 'dry', aliases: ['flour', 'all-purpose flour'] },
+			{ name: 'Rolls', quantity: 6, unit: 'piece', aliases: ['bread rolls'] },
+			{ name: 'Rye bread', quantity: 1, unit: 'piece' },
+			{ name: 'Self-raising flour', quantity: 1500, unit: 'g', state: 'dry' },
+			{ name: 'Sourdough', quantity: 1, unit: 'piece' },
+			{ name: 'Strong bread flour', quantity: 1500, unit: 'g', state: 'dry', aliases: ['bread flour'] },
+			{ name: 'Tortilla wraps', quantity: 8, unit: 'piece', aliases: ['tortillas', 'wraps'] },
+			{ name: 'Vanilla extract', quantity: 40, unit: 'mL', state: 'dry' },
+			{ name: 'Wholemeal bread', quantity: 1, unit: 'piece', aliases: ['brown bread'] },
+			{ name: 'Wholemeal flour', quantity: 1500, unit: 'g', state: 'dry' },
+		],
+		names: {
+			fresh: `
+				bloomer
+				ciabatta
+				cob loaf
+				crusty rolls
+				flatbread
+				fresh yeast
+				granary bread
+				muffins
+				multiseed bread
+				pancakes
+				pita bread
+				pizza base
+				rustic loaf
+				scones
+				seeded bread
+				sliced brown bread
+				sliced white bread
+				soda bread
+				soft wraps
+				sourdough loaf
+				teacakes
+				white bread
+				wholemeal sliced bread
+			`,
+			frozen: `
+				frozen bagels
+				frozen bread
+				frozen croissants
+				frozen naan
+			`,
+			dry: `
+				almond flour
+				besan
+				chickpea flour
+				coconut flour
+				corn flour
+				cream of tartar
+				crispbread
+				custard powder
+				dark brown sugar
+				demerara sugar
+				desiccated coconut
+				flaked almonds
+				food colouring
+				gelatin
+				gelatine
+				gluten free flour
+				gram flour
+				granulated sugar
+				hundreds and thousands
+				icing
+				instant yeast
+				light brown sugar
+				marzipan
+				muscovado sugar
+				pizza flour
+				ready to roll icing
+				rice flour
+				rusks
+				rye flour
+				ryvita
+				soft brown sugar
+				spelt flour
+				sprinkles
+				sugar cubes
+				vanilla essence
+				vanilla pod
+				wholewheat flour
+			`,
+		},
+		examples: {
+			fresh: `
+				apple danish
+				apple turnover
+				banana bread
+				banana muffins
+				blueberry muffins
+				chapatis
+				choc chip muffins
+				cinnamon buns
+				cinnamon swirls
+				croissant aux amandes
+				doughnuts
+				eccles cakes
+				garlic naan
+				hovis
+				jam doughnuts
+				kingsmill
+				pain aux raisins
+				paratha
+				warburtons
+				x6 bagels
+			`,
+			dry: `
+				1kg strong white flour
+				500g strong flour
+				bread mix
+				brownie mix
+				cake mix
+				caster suger
+				melba toast
+				muffin mix
+				pancake mix
+				panettone
+				pizza base mix
+				plain flour bag
+				ryvita thins
+				self raising flour bag
+				suet
+				sugr
+				yorkshire pudding mix
+			`,
+		},
+	},
+	meals: {
+		usual: [
+			{ name: 'Chicken nuggets', quantity: 300, unit: 'g' },
+			{ name: 'Coleslaw', quantity: 300, unit: 'g' },
+			{ name: 'Falafel', quantity: 200, unit: 'g' },
+			{ name: 'Fish fingers', quantity: 10, unit: 'piece', state: 'frozen', aliases: ['fish sticks'] },
+			{ name: 'Fresh soup', quantity: 600, unit: 'g', aliases: ['soup'] },
+			{ name: 'Frozen pizza', quantity: 1, unit: 'piece', state: 'frozen' },
+			{ name: 'Frozen ready meal', quantity: 1, unit: 'piece', state: 'frozen' },
+			{ name: 'Lasagne', quantity: 400, unit: 'g' },
+			{ name: 'Pizza', quantity: 1, unit: 'piece' },
+			{ name: 'Pizza dough', quantity: 1, unit: 'piece' },
+			{ name: 'Puff pastry', quantity: 1, unit: 'piece', aliases: ['pastry'] },
+			{ name: 'Quiche', quantity: 1, unit: 'piece' },
+			{ name: 'Ready meal', quantity: 1, unit: 'piece' },
+			{ name: 'Sandwich', quantity: 1, unit: 'piece' },
+			{ name: 'Sausage rolls', quantity: 4, unit: 'piece' },
+			{ name: 'Shortcrust pastry', quantity: 1, unit: 'piece' },
+			{ name: 'Spring rolls', quantity: 4, unit: 'piece' },
+			{ name: 'Sushi', quantity: 1, unit: 'piece' },
+			{ name: 'Tofu', quantity: 300, unit: 'g' },
+		],
+		names: {
+			fresh: `
+				cookie dough
+				filo pastry
+				fresh pizza
+				pie crust
+				ready to roll pastry
+				vegetarian sausages
+			`,
+			frozen: `
+				frozen garlic bread
+				frozen puff pastry
+				frozen shortcrust pastry
+			`,
+		},
+		examples: {
+			fresh: `
+				aloo gobi
+				bacon butty
+				bangers and mash
+				banh mi
+				battered cod
+				beans on toast
+				beef and dumplings
+				beef bourguignon
+				beef casserole
+				beef stew
+				beef stir fry
+				beef tacos
+				bibimbap
+				boiled eggs
+				bolognese
+				bolognese leftovers
+				bombay potatoes
+				bread and dripping
+				broccoli and stilton soup
+				bubble and squeak
+				bulgogi
+				butternut squash soup
+				california roll
+				calzone
+				cannelloni
+				carrot and coriander soup
+				cauliflower cheese
+				chana masala
+				cheese and onion pie
+				cheese on toast
+				chicken and mushroom pie
+				chicken balti
+				chicken biryani
+				chicken burrito
+				chicken casserole
+				chicken curry
+				chicken fajitas
+				chicken fried rice
+				chicken jalfrezi
+				chicken korma
+				chicken madras
+				chicken noodle soup
+				chicken pie
+				chicken pilaf
+				chicken quesadilla
+				chicken satay
+				chicken shawarma
+				chicken soup leftover
+				chicken souvlaki
+				chicken stir fry
+				chicken tagine
+				chicken tikka masala
+				chicken tikka wrap
+				chicken wrap
+				chickpea curry
+				chilli con carne
+				chocolate spread sandwich
+				chow mein
+				chunky vegetable soup
+				coconut rice
+				cold pasta
+				cooked rice
+				coq au vin
+				cornish pasty
+				coronation chicken
+				cottage pie
+				crispy duck
+				croque monsieur
+				dal makhani
+				dhal
+				doner kebab
+				egg fried rice
+				egg noodle stir fry
+				eggs benedict
+				firm tofu
+				fish cakes
+				fish chowder
+				fish pie
+				fish pie ready meal
+				french onion soup
+				frittata
+				full english
+				garlic bread
+				gazpacho
+				greek salad
+				gyoza
+				hot and sour soup
+				irish stew
+				jam sandwich
+				jambalaya
+				katsu curry
+				laksa
+				lamb bhuna
+				lamb kofta
+				lamb rogan josh
+				lamb stew
+				lamb tagine
+				lasagne ready meal
+				leek and potato soup
+				leftover curry
+				leftover lasagne
+				leftover rice
+				lentil dhal
+				lentil soup
+				lobster bisque
+				mac n cheese
+				macaroni cheese
+				massaman curry
+				minestrone
+				miso soup
+				moussaka
+				mulligatawny
+				mushroom risotto
+				mushroom soup
+				nasi goreng
+				noodle stir fry
+				nut roast
+				nutella toast
+				okonomiyaki
+				onion bhajis
+				overnight oats
+				pad see ew
+				pad thai
+				pakora
+				palak paneer
+				panini
+				pasta bake
+				pasta salad
+				pastry sheets
+				pea and ham soup
+				pea and potato curry
+				pepperoni pizza
+				pesto pasta
+				pho
+				ploughman’s lunch
+				pork pie
+				prawn curry
+				prawn toast
+				quiche lorraine
+				quorn mince
+				ramen
+				ready made pastry
+				ready meal curry
+				rendang
+				roast dinner
+				roast potatoes
+				sag paneer
+				samosas
+				scotch broth
+				scotch egg
+				scrambled eggs
+				seafood paella
+				shakshuka
+				shepherd’s pie
+				silken tofu
+				singapore noodles
+				smoked tofu
+				soup and bread
+				spag bol
+				spaghetti bolognese
+				spaghetti carbonara
+				steak and kidney pie
+				stir fry
+				sunday roast
+				sweet and sour chicken
+				sweet and sour pork
+				tabbouleh
+				tandoori chicken
+				tempeh
+				tempura
+				teriyaki chicken
+				thai green curry
+				thai red curry
+				toad in the hole
+				toast with honey
+				toastie
+				tom yum soup
+				tonkatsu
+				tortilla espanola
+				vegan sausages
+				vegetable curry
+				vegetable lasagne
+				vegetable pilaf
+				vegetable stir fry kit
+				vegetarian chilli
+				veggie burgers
+				wonton soup
+				yakitori
+				yorkshire puddings
+			`,
+			frozen: `
+				fishfingers
+				frozen dumplings
+				frozen falafel
+				frozen fish fingers
+				frozen lasagne
+				frozen pepperoni pizza
+				frozen samosas
+				frozen sausage rolls
+				frozen spring rolls
+				frozen veggie burgers
+			`,
+			dry: `
+				cream of tomato soup
+				cup a soup
+				cup noodles
+				instant noodles
+				mug shot
+				oxtail soup
+				pastry case
+				pot noodle
+				risotto kit
+				soup kit
+				tomato soup
+			`,
+		},
+	},
+	starches: {
+		usual: [
+			{ name: 'Arborio rice', quantity: 500, unit: 'g', aliases: ['risotto rice'] },
+			{ name: 'Basmati rice', quantity: 1000, unit: 'g' },
+			{ name: 'Brown rice', quantity: 500, unit: 'g' },
+			{ name: 'Bulgur wheat', quantity: 500, unit: 'g' },
+			{ name: 'Couscous', quantity: 500, unit: 'g' },
+			{ name: 'Dried chickpeas', quantity: 500, unit: 'g' },
+			{ name: 'Egg noodles', quantity: 250, unit: 'g', aliases: ['noodles'] },
+			{ name: 'Fresh gnocchi', quantity: 500, unit: 'g', state: 'fresh', aliases: ['gnocchi'] },
+			{ name: 'Fresh pasta', quantity: 300, unit: 'g', state: 'fresh' },
+			{ name: 'Frozen chips', quantity: 1000, unit: 'g', state: 'frozen', aliases: ['french fries', 'oven chips'] },
+			{ name: 'Fusilli', quantity: 500, unit: 'g', aliases: ['pasta'] },
+			{ name: 'Lasagne sheets', quantity: 500, unit: 'g' },
+			{ name: 'Macaroni', quantity: 500, unit: 'g', aliases: ['pasta'] },
+			{ name: 'Mashed potato mix', quantity: 200, unit: 'g' },
+			{ name: 'Pasta', quantity: 500, unit: 'g' },
+			{ name: 'Penne', quantity: 500, unit: 'g', aliases: ['pasta'] },
+			{ name: 'Polenta', quantity: 500, unit: 'g' },
+			{ name: 'Porridge oats', quantity: 1000, unit: 'g', aliases: ['oats', 'rolled oats'] },
+			{ name: 'Quinoa', quantity: 300, unit: 'g' },
+			{ name: 'Red lentils', quantity: 500, unit: 'g', aliases: ['lentils'] },
+			{ name: 'Rice', quantity: 1000, unit: 'g', aliases: ['long grain rice', 'white rice'] },
+			{ name: 'Rice noodles', quantity: 250, unit: 'g' },
+			{ name: 'Spaghetti', quantity: 500, unit: 'g', aliases: ['pasta'] },
+			{ name: 'Split peas', quantity: 500, unit: 'g' },
+			{ name: 'Tagliatelle', quantity: 500, unit: 'g', aliases: ['pasta'] },
+		],
+		names: {
+			fresh: `
+				fresh tagliatelle
+				tortellini
+			`,
+			frozen: `
+				chips
+				fries
+				frozen fries
+				frozen gnocchi
+				frozen mash
+				frozen mixed grains
+				frozen rice
+				frozen wedges
+				hash browns
+				potato waffles
+				potato wedges
+			`,
+			dry: `
+				barley
+				black eyed peas
+				brown lentils
+				buckwheat
+				bulgar wheat
+				conchiglie
+				cornmeal
+				dried black beans
+				dried borlotti beans
+				dried butter beans
+				dried haricot beans
+				dried kidney beans
+				dried potato flakes
+				easy cook rice
+				farfalle
+				farro
+				freekeh
+				glass noodles
+				green lentils
+				instant mash
+				jasmine rice
+				jumbo oats
+				linguine
+				mashed potato powder
+				microwave rice
+				millet
+				mung beans
+				oat bran
+				oat flakes
+				orzo
+				pearl barley
+				pearl couscous
+				pilau rice
+				puy lentils
+				ramen noodles
+				rice pudding rice
+				rigatoni
+				semolina
+				soba noodles
+				spelt
+				split red lentils
+				sushi rice
+				udon noodles
+				wheat bran
+				wholegrain rice
+				wild rice
+				yellow split peas
+			`,
+		},
+		examples: {
+			fresh: `
+				creamy mash
+				fresh ravioli
+				mashed potato
+				stir fry noodles
+			`,
+			dry: `
+				instant porridge
+				oatmeal
+				porridge
+				porridge pot
+				porridge sachets
+				uncle bens
+			`,
+		},
+	},
+	canned: {
+		usual: [
+			{ name: 'Baked beans', quantity: 1, unit: 'piece', container: 'box', aliases: ['beans'] },
+			{ name: 'Black beans', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Butter beans', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Chickpeas', quantity: 1, unit: 'piece', container: 'box' },
+			{
+				name: 'Chopped tomatoes',
+				quantity: 1,
+				unit: 'piece',
+				container: 'box',
+				aliases: ['tinned tomatoes', 'canned tomatoes'],
+			},
+			{ name: 'Kidney beans', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Lentils in water', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Passata', quantity: 500, unit: 'g' },
+			{ name: 'Peeled plum tomatoes', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Sweetcorn', quantity: 1, unit: 'piece', container: 'box', aliases: ['corn'] },
+			{ name: 'Tinned mackerel', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Tinned mushrooms', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Tinned peas', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Tinned sardines', quantity: 1, unit: 'piece', container: 'box', aliases: ['sardines'] },
+			{ name: 'Tinned soup', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Tinned tuna', quantity: 1, unit: 'piece', container: 'box', aliases: ['tuna', 'tuna chunks'] },
+			{ name: 'Tomato purée', quantity: 200, unit: 'g', aliases: ['tomato paste'] },
+		],
+		names: {
+			dry: `
+				anchovies
+				artichoke hearts
+				bamboo shoots
+				beetroot in vinegar
+				cannellini beans
+				chilli con carne tin
+				chopped tomatoes tin
+				corned beef
+				flageolet beans
+				haricot beans
+				heinz baked beans
+				jarred roasted red peppers
+				mixed beans
+				mushy peas
+				new potatoes tinned
+				peas tinned
+				peppers in brine
+				pilchards
+				plum tomatoes tin
+				processed peas
+				ravioli in tin
+				red kidney beans
+				roasted peppers in jar
+				sardines in tomato sauce
+				spaghetti hoops
+				spaghetti in tomato sauce
+				sweetcorn tin
+				tinned beetroot
+				tinned chickpeas
+				tinned chilli
+				tinned chopped tomatoes
+				tinned hominy
+				tinned potatoes
+				tinned ravioli
+				tinned salmon
+				tinned spaghetti
+				tinned sweetcorn
+				tomatoes tinned
+				tuna in brine
+				tuna in oil
+				water chestnuts
+			`,
+		},
+		examples: {
+			dry: `
+				heinz beans
+				passatta
+				tom puree
+				tunna
+			`,
+		},
+	},
+	condiments: {
+		usual: [
+			{ name: 'Balsamic vinegar', quantity: 250, unit: 'mL' },
+			{ name: 'Barbecue sauce', quantity: 450, unit: 'g', aliases: ['bbq sauce'] },
+			{ name: 'Basil', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Bay leaves', quantity: 5, unit: 'g' },
+			{ name: 'Bicarbonate of soda', quantity: 200, unit: 'g', aliases: ['baking soda'] },
+			{ name: 'Black pepper', quantity: 50, unit: 'g', aliases: ['pepper'] },
+			{ name: 'Breadcrumbs', quantity: 250, unit: 'g' },
+			{ name: 'Brown sauce', quantity: 450, unit: 'g' },
+			{ name: 'Capers', quantity: 100, unit: 'g' },
+			{ name: 'Chilli flakes', quantity: 30, unit: 'g', aliases: ['chilli'] },
+			{ name: 'Chives', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Chutney', quantity: 300, unit: 'g' },
+			{ name: 'Cider vinegar', quantity: 350, unit: 'mL' },
+			{ name: 'Cinnamon', quantity: 40, unit: 'g' },
+			{ name: 'Cloves', quantity: 30, unit: 'g' },
+			{ name: 'Coriander', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh', aliases: ['cilantro'] },
+			{ name: 'Cumin', quantity: 40, unit: 'g' },
+			{ name: 'Curry powder', quantity: 80, unit: 'g', aliases: ['curry'] },
+			{ name: 'Dill', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Garlic powder', quantity: 50, unit: 'g' },
+			{ name: 'Gherkins', quantity: 340, unit: 'g', aliases: ['pickles'] },
+			{ name: 'Ginger', quantity: 1, unit: 'piece', state: 'fresh' },
+			{ name: 'Gravy granules', quantity: 200, unit: 'g', aliases: ['gravy'] },
+			{ name: 'Ground ginger', quantity: 40, unit: 'g' },
+			{ name: 'Horseradish sauce', quantity: 180, unit: 'g' },
+			{ name: 'Hot sauce', quantity: 150, unit: 'mL' },
+			{ name: 'Ketchup', quantity: 460, unit: 'g', aliases: ['tomato ketchup'] },
+			{ name: 'Malt vinegar', quantity: 350, unit: 'mL' },
+			{ name: 'Mayonnaise', quantity: 400, unit: 'g', aliases: ['mayo'] },
+			{ name: 'Mint', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Mixed herbs', quantity: 20, unit: 'g' },
+			{ name: 'Mustard', quantity: 200, unit: 'g' },
+			{ name: 'Nutmeg', quantity: 30, unit: 'g' },
+			{ name: 'Olive oil', quantity: 500, unit: 'mL' },
+			{ name: 'Oregano', quantity: 20, unit: 'g' },
+			{ name: 'Paprika', quantity: 40, unit: 'g', aliases: ['smoked paprika'] },
+			{ name: 'Parsley', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Pasta sauce', quantity: 500, unit: 'g', aliases: ['tomato sauce'] },
+			{ name: 'Pesto', quantity: 190, unit: 'g' },
+			{ name: 'Rapeseed oil', quantity: 1000, unit: 'mL', aliases: ['canola oil'] },
+			{ name: 'Rosemary', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Sage', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Salad dressing', quantity: 250, unit: 'mL', aliases: ['dressing'] },
+			{ name: 'Salt', quantity: 750, unit: 'g' },
+			{ name: 'Sesame oil', quantity: 250, unit: 'mL' },
+			{ name: 'Soy sauce', quantity: 150, unit: 'mL' },
+			{ name: 'Stock cubes', quantity: 8, unit: 'piece', aliases: ['stock', 'bouillon cubes'] },
+			{ name: 'Sun-dried tomatoes', quantity: 280, unit: 'g' },
+			{ name: 'Sunflower oil', quantity: 1000, unit: 'mL' },
+			{ name: 'Tahini', quantity: 300, unit: 'g' },
+			{ name: 'Thyme', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
+			{ name: 'Turmeric', quantity: 40, unit: 'g' },
+			{ name: 'Vegetable oil', quantity: 1000, unit: 'mL', aliases: ['oil'] },
+			{ name: 'White wine vinegar', quantity: 350, unit: 'mL', aliases: ['vinegar'] },
+			{ name: 'Worcestershire sauce', quantity: 150, unit: 'mL' },
+		],
+		names: {
+			fresh: `
+				basil pot
+				bay leaf plant
+				coriander pot
+				fresh basil
+				fresh chives
+				fresh coriander
+				fresh dill
+				fresh mint
+				fresh parsley
+				fresh rosemary
+				fresh sage
+				fresh thyme
+				ginger root
+				herb pot
+				lemongrass
+				mint pot
+				parsley pot
+			`,
+			dry: `
+				allspice
+				american mustard
+				apple cider vinegar
+				apple sauce
+				bbq rub
+				beef stock
+				beef stock cubes
+				bicarb
+				bicarbonate
+				bisto
+				bolognese sauce
+				bouillon
+				bovril
+				branston pickle
+				cajun seasoning
+				carbonara sauce
+				cardamom
+				cardamom pods
+				cayenne pepper
+				celery salt
+				chicken broth
+				chicken stock
+				chicken stock cubes
+				chilli powder
+				chilli sauce
+				chilli seasoning
+				chinese five spice
+				cinnamon sticks
+				coconut oil
+				cooking oil
+				coriander seeds
+				cranberry sauce
+				cumin seeds
+				curry paste
+				dark soy sauce
+				dijon mustard
+				dried basil
+				dried bay leaves
+				dried breadcrumbs
+				dried chilli
+				dried dill
+				dried mint
+				dried mixed herbs
+				dried oregano
+				dried parsley
+				dried rosemary
+				dried sage
+				dried thyme
+				english mustard
+				extra virgin olive oil
+				fajita seasoning
+				fennel seeds
+				fish sauce
+				five spice
+				flaky sea salt
+				garam masala
+				ginger powder
+				granulated garlic
+				green pesto
+				ground cinnamon
+				ground cloves
+				ground coriander
+				ground cumin
+				ground turmeric
+				groundnut oil
+				hellmanns
+				hoisin sauce
+				horseradish
+				hot curry powder
+				hp
+				hp sauce
+				italian seasoning
+				jerk seasoning
+				korma paste
+				light olive oil
+				light soy sauce
+				mango chutney
+				marinara sauce
+				marmite
+				mild curry powder
+				mint sauce
+				mixed spice
+				mustard seeds
+				onion powder
+				oxo
+				oyster sauce
+				panko
+				panko breadcrumbs
+				peppercorns
+				piccalilli
+				pickled onions
+				pizza sauce
+				red pesto
+				red wine vinegar
+				relish
+				rice vinegar
+				rock salt
+				saffron
+				salad cream
+				sea salt
+				sriracha
+				stock pots
+				stuffing mix
+				sundried tomatoes
+				sundried tomatoes in oil
+				sweet chilli sauce
+				tabasco
+				table salt
+				taco seasoning
+				tarragon
+				teriyaki sauce
+				tikka masala paste
+				tikka masala sauce
+				truffle oil
+				vegemite
+				vegetable stock
+				vegetable stock cubes
+				white pepper
+				wholegrain mustard
+				worcester sauce
+			`,
+		},
+		examples: {
+			fresh: `
+				bechamel sauce
+				corriander
+				dripping
+				garlic aioli
+				hollandaise sauce
+				kimchi
+				lard
+				parsly
+				rosemery
+				tub of pesto
+			`,
+			dry: `
+				arrabbiata sauce
+				baking spray
+				balsamic glaze
+				black bean sauce
+				branston
+				caesar dressing
+				caynne pepper
+				chili flakes
+				chilli powdr
+				cinamon
+				cooking spray
+				cummin
+				dolmio
+				frylight
+				heinz ketchup
+				heinz salad cream
+				kechup
+				knorr
+				lea and perrins
+				mayonaise
+				musterd
+				oil spray
+				oilve oil
+				oregeno
+				parsley sauce
+				pataks
+				peanut oil
+				ragu sauce
+				ranch dressing
+				satay sauce
+				sharwoods
+				spaghetti sauce
+				stir fry sauce
+				sweet and sour sauce
+				thousand island
+				tumeric
+				vinager
+			`,
+		},
+	},
+	sweets: {
+		usual: [
+			{ name: 'Biscuits', quantity: 1, unit: 'piece', container: 'packet', aliases: ['cookies'] },
+			{ name: 'Cake', quantity: 1, unit: 'piece' },
+			{ name: 'Cereal', quantity: 500, unit: 'g', aliases: ['muesli', 'granola'] },
+			{ name: 'Cereal bars', quantity: 6, unit: 'piece' },
+			{ name: 'Chocolate chips', quantity: 100, unit: 'g' },
+			{ name: 'Chocolate spread', quantity: 400, unit: 'g', aliases: ['nutella'] },
+			{ name: 'Cooking chocolate', quantity: 150, unit: 'g' },
+			{ name: 'Dark chocolate', quantity: 100, unit: 'g', aliases: ['chocolate'] },
+			{ name: 'Honey', quantity: 340, unit: 'g' },
+			{ name: 'Ice cream', quantity: 900, unit: 'mL', state: 'frozen' },
+			{ name: 'Jam', quantity: 370, unit: 'g', aliases: ['strawberry jam'] },
+			{ name: 'Maple syrup', quantity: 250, unit: 'mL' },
+			{ name: 'Marmalade', quantity: 450, unit: 'g' },
+			{ name: 'Milk chocolate', quantity: 100, unit: 'g' },
+			{ name: 'Peanut butter', quantity: 340, unit: 'g' },
+			{ name: 'Sweets', quantity: 200, unit: 'g', aliases: ['candy'] },
+			{ name: 'Tinned peaches', quantity: 1, unit: 'piece', container: 'box' },
+			{ name: 'Tinned pineapple', quantity: 1, unit: 'piece', container: 'box' },
+		],
+		names: {
+			fresh: `
+				banana cake
+				carrot cake
+				cheesecake
+				chocolate cake
+				cupcakes
+				lemon drizzle cake
+				victoria sponge
+			`,
+			frozen: `
+				choc ice
+				chocolate ice cream
+				cornetto
+				frozen dessert
+				frozen yogurt
+				gelato
+				ice cream tub
+				ice lollies
+				ice lolly
+				magnum
+				sorbet
+				strawberry ice cream
+				vanilla ice cream
+			`,
+			dry: `
+				agave syrup
+				all bran
+				almond butter
+				apricot jam
+				black treacle
+				blackcurrant jam
+				bounty
+				bourbon biscuits
+				bourbons
+				bournville
+				bran flakes
+				brownies
+				bubble gum
+				cadbury
+				cadbury dairy milk
+				cashew butter
+				cheerios
+				chewing gum
+				chocolate buttons
+				chocolate chip cookies
+				christmas cake
+				clear honey
+				coco pops
+				corn flakes
+				cornflakes
+				crunchy peanut butter
+				custard creams
+				dairy milk
+				dessert jelly
+				digestive biscuits
+				digestives
+				energy bars
+				extra strong mints
+				ferrero rocher
+				fig rolls
+				flapjacks
+				fox’s glacier mints
+				fruit cake
+				fruit cocktail
+				fruit pastilles
+				fudge
+				galaxy
+				garibaldi
+				ginger nuts
+				gingernut biscuits
+				golden syrup
+				granola bars
+				gummy bears
+				haribo
+				hazelnut spread
+				hobnobs
+				jaffa cakes
+				jelly
+				jelly beans
+				jelly crystals
+				jelly sweets
+				kit kat
+				kitkat
+				lemon curd
+				lime marmalade
+				lincoln biscuits
+				lindt
+				liquorice
+				liquorice allsorts
+				lollipops
+				lychees in syrup
+				madeira cake
+				malted milk biscuits
+				maltesers
+				mandarin segments
+				manuka honey
+				mars bar
+				marshmallows
+				milk chocolate bar
+				nice biscuits
+				orange marmalade
+				oreos
+				party rings
+				peach halves
+				pear halves
+				pineapple chunks
+				plain chocolate
+				polo mints
+				protein bars
+				raspberry jam
+				ready brek
+				rhubarb and custard sweets
+				rice krispies
+				rich tea
+				rich tea biscuits
+				runny honey
+				sherbet
+				sherbet lemons
+				shortbread
+				shortbread fingers
+				shreddies
+				smooth peanut butter
+				snickers
+				special k
+				swiss roll
+				tinned fruit
+				toblerone
+				toffee
+				treacle
+				twix
+				weetabix
+				wheat biscuits
+				white chocolate
+				white chocolate chips
+				wine gums
+			`,
+		},
+		examples: {
+			fresh: `
+				apple crumble
+				bakewell tart
+				banoffee pie
+				black forest gateau
+				cheesecake pot
+				cherry bakewell
+				chocolate mousse
+				chocolate tart
+				coffee and walnut cake
+				cream slice
+				custard slice
+				custard tart
+				eclairs
+				energy balls
+				eton mess
+				fruit flan
+				fruit salad pot
+				fruit tart
+				key lime pie
+				lemon curd tart
+				lemon drizzle
+				lemon meringue pie
+				lemon tart
+				mini cheesecakes
+				pavlova
+				profiteroles
+				protein balls
+				red velvet cake
+				rhubarb crumble
+				spotted dick
+				sticky toffee pudding
+				tiramisu
+				trifle
+			`,
+			frozen: `
+				ben & jerry’s
+				ben and jerrys
+				calippo
+				carte d’or
+				choc ice cream
+				cookies and cream ice cream
+				feast ice cream
+				frozen waffles
+				haagen dazs
+				icecream
+				solero
+				tub of ice cream
+			`,
+			dry: `
+				advent calendar
+				aero
+				amaretti
+				angel delight
+				angel slices
+				apple pie filling
+				bar of dark chocolate
+				biscotti
+				bounty bar
+				caramac
+				cherry pie filling
+				choc chips
+				chocolate brownie
+				chocolate eggs
+				chocolate fingers
+				chocolate orange
+				christmas pudding
+				coconut macaroons
+				cola bottles
+				creme eggs
+				crunchie
+				dark chocolate chips
+				double decker
+				dulce de leche
+				easter eggs
+				fizzy cola bottles
+				fizzy sweets
+				flake
+				fruit gums
+				fruit winders
+				ginger biscuits
+				haribo starmix
+				honney
+				jelly tots
+				kellogg’s
+				kit kat chunky
+				macarons
+				marmelade
+				mars
+				mcvitie’s
+				mcvities
+				mcvities digestives
+				meringue nests
+				mince pie
+				mini eggs
+				mini rolls
+				nutela
+				oat cookies
+				peanut brittle
+				peanut butter biscuits
+				pick and mix
+				pick n mix
+				picnic bar
+				pizzelle
+				protein powder
+				ripple
+				salted caramel sauce
+				selection box
+				sour sweets
+				sponge fingers
+				starmix
+				stollen
+				sweet jar
+				topic
+				weetbix
+				wispa
+				yorkie
+			`,
+		},
+	},
+	snacks: {
+		usual: [
+			{ name: 'Almonds', quantity: 200, unit: 'g' },
+			{ name: 'Black olives', quantity: 330, unit: 'g' },
+			{ name: 'Cashews', quantity: 200, unit: 'g', aliases: ['cashew nuts'] },
+			{ name: 'Crackers', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Crisps', quantity: 1, unit: 'piece', container: 'packet', aliases: ['potato chips'] },
+			{ name: 'Green olives', quantity: 330, unit: 'g', aliases: ['olives'] },
+			{ name: 'Guacamole', quantity: 200, unit: 'g', state: 'fresh' },
+			{ name: 'Hazelnuts', quantity: 200, unit: 'g' },
+			{ name: 'Hummus', quantity: 200, unit: 'g', state: 'fresh', aliases: ['houmous'] },
+			{ name: 'Peanuts', quantity: 200, unit: 'g' },
+			{ name: 'Popcorn', quantity: 90, unit: 'g' },
+			{ name: 'Rice cakes', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Walnuts', quantity: 200, unit: 'g' },
+		],
+		names: {
+			dry: `
+				brazil nuts
+				breadsticks
+				cheese and onion crisps
+				chia seeds
+				coconut chips
+				doritos
+				dried fruit and nut mix
+				flaxseeds
+				garlic crisps
+				grissini
+				kalamata olives
+				kettle chips
+				linseeds
+				macadamia nuts
+				mixed fruit and nut
+				mixed nuts
+				monster munch
+				nachos
+				oatcakes
+				onion crisps
+				pecans
+				pine nuts
+				pistachios
+				poppadoms
+				pretzels
+				pringles
+				pumpkin seeds
+				quavers
+				ready salted crisps
+				salt and vinegar crisps
+				salted peanuts
+				sesame seeds
+				sunflower seeds
+				sweet popcorn
+				tortilla chips
+				trail mix
+				walkers
+				walkers crisps
+				wotsits
+			`,
+		},
+		examples: {
+			fresh: `
+				baba ganoush
+				pico de gallo
+				taramasalata
+				tub of houmous
+				tzatziki
+			`,
+			dry: `
+				cheese puffs
+				cheese straws
+				frisps
+				hula hoops
+				jacob’s cream crackers
+				pom bears
+				prawn crackers
+				ritz
+				toffee popcorn
+				triscuits
+				water biscuits
+			`,
+		},
+	},
+	drinks: {
+		usual: [
+			{ name: 'Apple juice', quantity: 1000, unit: 'mL' },
+			{ name: 'Beer', quantity: 6, unit: 'piece', aliases: ['lager'] },
+			{ name: 'Cider', quantity: 500, unit: 'mL' },
+			{ name: 'Coffee beans', quantity: 250, unit: 'g' },
+			{ name: 'Coffee pods', quantity: 10, unit: 'piece', aliases: ['coffee capsules'] },
+			{ name: 'Cola', quantity: 2000, unit: 'mL', aliases: ['coke', 'soda'] },
+			{ name: 'Cordial', quantity: 1000, unit: 'mL', aliases: ['squash drink'] },
+			{ name: 'Ground coffee', quantity: 250, unit: 'g', aliases: ['coffee'] },
+			{ name: 'Herbal tea', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Hot chocolate', quantity: 300, unit: 'g', aliases: ['drinking chocolate'] },
+			{ name: 'Instant coffee', quantity: 200, unit: 'g' },
+			{ name: 'Lemonade', quantity: 2000, unit: 'mL' },
+			{ name: 'Orange juice', quantity: 1000, unit: 'mL' },
+			{ name: 'Red wine', quantity: 750, unit: 'mL', aliases: ['wine'] },
+			{ name: 'Rosé wine', quantity: 750, unit: 'mL' },
+			{ name: 'Sparkling water', quantity: 1500, unit: 'mL' },
+			{ name: 'Still water', quantity: 1500, unit: 'mL', aliases: ['water'] },
+			{ name: 'Tea bags', quantity: 1, unit: 'piece', container: 'packet', aliases: ['tea'] },
+			{ name: 'Tonic water', quantity: 1000, unit: 'mL' },
+			{ name: 'White wine', quantity: 750, unit: 'mL' },
+		],
+		names: {
+			fresh: `
+				smoothie
+			`,
+			dry: `
+				7up
+				ale
+				bitter
+				blackcurrant cordial
+				bottled water
+				brandy
+				camomile tea
+				cava
+				chamomile tea
+				champagne
+				chocolate milk
+				coca cola
+				coconut water
+				coke zero
+				cranberry juice
+				decaf coffee
+				diet coke
+				earl grey
+				elderflower cordial
+				energy drink
+				english breakfast tea
+				espresso
+				fanta
+				fruit juice
+				gin
+				ginger ale
+				ginger beer
+				grape juice
+				green tea
+				grenadine
+				horlicks
+				irn bru
+				kenco
+				kombucha
+				kombucha drink
+				lemon syrup
+				lime cordial
+				lucozade
+				malted drink
+				mineral water
+				monster energy
+				nescafe
+				orange squash
+				ovaltine
+				peppermint tea
+				pepsi
+				pepsi max
+				pg tips
+				pineapple juice
+				port
+				prosecco
+				red bull
+				redbush tea
+				ribena
+				robinsons
+				rooibos
+				root beer
+				rose syrup
+				rum
+				sake
+				sherry
+				soda water
+				sparkling lemonade
+				spring water
+				sprite
+				stout
+				tango
+				teabags
+				tetley
+				tomato juice
+				tonic
+				twinings
+				vermouth
+				vimto
+				vodka
+				whiskey
+				whisky
+				yorkshire tea
+			`,
+		},
+		examples: {
+			fresh: `
+				innocent smoothie
+				strawberry milkshake
+			`,
+			dry: `
+				baileys
+				barley water
+				champers
+				cofee
+				earl grey tea
+				fever tree
+				ginger tea
+				gordons gin
+				greentea
+				guinness
+				instant cofee
+				jack daniels
+				lemon tea
+				lemonde
+				lipton
+				lucozade sport
+				malibu
+				nescafe gold
+				nespresso pods
+				nesquik
+				oj
+				peroni
+				ribena squash
+				robinsons squash
+				schweppes
+				sparklin water
+				stella artois
+				strongbow
+				tango orange
+				typhoo
+				vodkka
+				wiskey
+			`,
+		},
+	},
+	other: {
+		usual: [
+			{ name: 'Bin bags', quantity: 1, unit: 'piece', container: 'packet', aliases: ['bin liners', 'trash bags'] },
+			{ name: 'Cling film', quantity: 1, unit: 'piece', aliases: ['plastic wrap'] },
+			{ name: 'Dishwasher tablets', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Foil', quantity: 1, unit: 'piece', aliases: ['aluminium foil'] },
+			{ name: 'Kitchen roll', quantity: 1, unit: 'piece', container: 'packet', aliases: ['paper towels'] },
+			{ name: 'Laundry detergent', quantity: 1, unit: 'piece', aliases: ['washing powder'] },
+			{ name: 'Soap', quantity: 1, unit: 'piece', aliases: ['hand soap'] },
+			{ name: 'Sponges', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Toilet roll', quantity: 1, unit: 'piece', container: 'packet', aliases: ['toilet paper'] },
+			{ name: 'Toothpaste', quantity: 1, unit: 'piece' },
+			{ name: 'Washing-up liquid', quantity: 1, unit: 'piece', aliases: ['dish soap'] },
+		],
+		names: {
+			dry: `
+				air freshener
+				antibacterial spray
+				baking paper
+				bandages
+				batteries
+				bird seed
+				bleach
+				candles
+				cat food
+				cat litter
+				charcoal
+				clingfilm
+				conditioner
+				cotton buds
+				deodorant
+				dishcloths
+				dishwasher powder
+				dishwasher salt
+				dog food
+				dog treats
+				fabric conditioner
+				fairy
+				fairy liquid
+				floor cleaner
+				freezer bags
+				glass cleaner
+				greaseproof paper
+				hand wash
+				kitchen towel
+				light bulbs
+				limescale remover
+				matches
+				mouthwash
+				multipurpose cleaner
+				napkins
+				nappies
+				oven cleaner
+				paper cups
+				paper plates
+				plasters
+				razor blades
+				rinse aid
+				sandwich bags
+				sanitary towels
+				scourers
+				shampoo
+				shaving foam
+				shower gel
+				surface spray
+				tissues
+				toothbrush
+				washing liquid
+				wet wipes
+				zip lock bags
+			`,
+		},
+		examples: {
+			dry: `
+				aa batteries
+				andrex
+				ariel
+				cat litre
+				cif
+				cillit bang
+				colgate
+				dettol
+				dog fod
+				domestos
+				fairy liq
+				febreze
+				felix
+				finish tablets
+				gillette
+				harpic
+				kleenex
+				led bulbs
+				loo roll
+				mr muscle
+				nappys
+				pampers
+				pedigree
+				persil
+				pet food
+				shampo
+				tinfoil
+				toothpast
+				vanish
+				whiskas
+			`,
+		},
+	},
+};

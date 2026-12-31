@@ -25,14 +25,14 @@ const CATEGORY_AISLES = {
 	starches: 'grocery',
 	canned: 'grocery',
 	condiments: 'grocery',
-	spices: 'grocery',
 	sweets: 'grocery',
+	snacks: 'grocery',
 	drinks: 'grocery',
 	other: 'other',
 } satisfies Record<IngredientCategory, Aisle>;
 
 /**
- * Raisins and almonds are fruits that stand with the groceries.
+ * Raisins stand with the groceries, and so does long life milk.
  */
 export function aisleOf(category: IngredientCategory, state: IngredientState): Aisle {
 	if (state === 'frozen') {
@@ -41,5 +41,5 @@ export function aisleOf(category: IngredientCategory, state: IngredientState): A
 
 	const aisle = CATEGORY_AISLES[category];
 
-	return state === 'dry' && aisle === 'produce' ? 'grocery' : aisle;
+	return state === 'dry' && (aisle === 'produce' || aisle === 'chilled') ? 'grocery' : aisle;
 }

@@ -20,8 +20,8 @@ export const CATEGORY_SWATCHES = {
 	starches: 'mustard',
 	canned: 'sage',
 	condiments: 'sage',
-	spices: 'cinnamon',
 	sweets: 'mustard',
+	snacks: 'cinnamon',
 	drinks: 'cornflower',
 	other: 'neutral',
 } satisfies Record<Ingredient['category'], Swatch>;

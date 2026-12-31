@@ -10,7 +10,7 @@ import {
 	type InvalidPackError,
 } from '#inventory/domain/amount';
 import { parseContainer } from '#inventory/domain/catalog';
-import { usualExpiryKind } from '#inventory/domain/common_products';
+import { usualExpiryKind, type Expiry } from '#inventory/domain/expiry';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type {
 	Container,
@@ -19,7 +19,6 @@ import type {
 	IngredientState,
 	IngredientUnit,
 } from '#inventory/domain/catalog';
-import type { Expiry } from '#inventory/domain/expiry';
 import type { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 
 /**

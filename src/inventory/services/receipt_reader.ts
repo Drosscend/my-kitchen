@@ -1,6 +1,7 @@
 import logger from '@adonisjs/core/services/logger';
 import Anthropic from '@anthropic-ai/sdk';
 import { err, ok, type Result } from '#core/result';
+import { CATEGORY_GUIDE } from '#inventory/domain/catalog';
 import { rawReceiptValidator } from '#inventory/domain/receipt_schema';
 import env from '#start/env';
 import type { Locale } from '#core/domain/locale';
@@ -36,6 +37,7 @@ Give one line per product bought, in the order of the receipt:
 - name: what it is, in the language asked, as a person would write it on a shopping list: no abbreviation, no brand, no size, but the flavour, the variety or the cut that tells it apart.
 - isSure: false when a person could not tell from the printed text what the product is. An abbreviation with one likely meaning, such as "PIZZA BBQ POULET C", is no doubt.
 - isFood: false for what nobody eats or drinks, such as cleaning, hygiene, pet or kitchen supplies, bags and deposits. The tax of the line helps when it is printed: in France 5.5% marks food, so "ALLUMETTES" at 5.5% are bacon matchsticks, not matches.
+- category: where the product is filed. ${CATEGORY_GUIDE}
 - state: frozen when the receipt says so or the product is only sold frozen, fresh for what is kept in a fridge or spoils within days, dry otherwise.
 - quantity, unit, container, size: all that was bought on the line. "SAUCE 420G" twice is quantity 840, unit g, container jar, size 420. Milk "6X1L" is quantity 6000, unit mL, container carton, size 1000. A packaged product always has a container; what is sold loose by weight has neither container nor size. When no weight or volume is printed, count pieces: 12 eggs are quantity 12, unit piece, container null, size null.
 - price: what was paid for the whole line, after its discounts. A discount, a voucher or a loyalty reduction is taken off the product it follows, and never makes a line.

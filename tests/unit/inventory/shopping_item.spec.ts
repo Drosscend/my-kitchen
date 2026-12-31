@@ -2,7 +2,7 @@ import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
 import { addAmounts, amountOf, changedAmount } from '#inventory/domain/amount';
-import { ShoppingItem } from '#inventory/domain/shopping_item';
+import { ShoppingItem, type NewShoppingItem } from '#inventory/domain/shopping_item';
 import { placesAfterRename, placesWith, type ShoppingPlace } from '#inventory/domain/shopping_place';
 import { recipeAmount } from '#recipes/domain/recipe_amount';
 import type { IngredientCategory } from '#inventory/domain/catalog';
@@ -58,33 +58,18 @@ test.group('Shopping item', () => {
 		assert.equal(asked.state, 'fresh');
 	});
 
-	test('files an uncommon product with the closest one of the pantry', ({ assert }) => {
+	test('files an item by its name, unless somebody says where it goes', ({ assert }) => {
 		const householdId = HouseholdIdentifier.generate();
+		const add = (item: NewShoppingItem) => ShoppingItem.unlinked(householdId, item, 'fr', []);
 
-		const products: { name: string; category: IngredientCategory }[] = [
-			{ name: 'Gomasio', category: 'spices' },
-			{ name: 'Champignons', category: 'vegetables' },
-			{ name: 'Lait', category: 'drinks' },
-		];
-
-		const gomasio = ShoppingItem.unlinked(householdId, { name: 'gomasio aux algues' }, 'fr', products);
-		const mushrooms = ShoppingItem.unlinked(householdId, { name: 'champignons des champs' }, 'fr', products);
-		const soup = ShoppingItem.unlinked(householdId, { name: 'Soupe de champignons' }, 'fr', products);
-		const asked = ShoppingItem.unlinked(householdId, { name: 'Gomasio', category: 'other' }, 'fr', products);
-		const milk = ShoppingItem.unlinked(householdId, { name: 'Lait de coco bio' }, 'fr', products);
-		const yuzu = ShoppingItem.unlinked(householdId, { name: 'Yuzu' }, 'fr', products);
-
-		assert.containsSubset(gomasio, {
-			name: 'Gomasio aux algues',
-			category: 'spices',
-			state: 'dry',
+		assert.containsSubset(add({ name: 'soupe de champignons' }), {
+			name: 'Soupe de champignons',
+			category: 'meals',
+			state: 'fresh',
 			ingredientId: null,
 		});
-		assert.equal(mushrooms.category, 'vegetables');
-		assert.equal(soup.category, 'other');
-		assert.equal(asked.category, 'other');
-		assert.equal(milk.category, 'canned');
-		assert.equal(yuzu.category, 'other');
+		assert.equal(add({ name: 'Farine', category: 'other' }).category, 'other');
+		assert.equal(add({ name: 'Bidule' }).category, 'other');
 	});
 
 	test('adds up the amounts that measure the same thing', ({ assert }) => {
@@ -102,7 +87,7 @@ test.group('Shopping item', () => {
 		const basil = ShoppingItem.unlinked(HouseholdIdentifier.generate(), { name: 'basilic' }, 'fr', []);
 
 		assert.equal(basil.state, 'fresh');
-		assert.containsSubset(basil.with({ category: 'spices' }), { state: 'fresh' });
+		assert.containsSubset(basil.with({ category: 'condiments' }), { state: 'fresh' });
 		assert.containsSubset(basil.with({ category: 'canned' }), { state: 'dry' });
 	});
 
@@ -113,6 +98,7 @@ test.group('Shopping item', () => {
 		const typo = ShoppingItem.unlinked(householdId, { name: 'Bure' }, 'fr', []);
 
 		assert.containsSubset(milk.renamed('Lait bio', 'fr', []), { category: 'drinks', state: 'dry' });
+		assert.containsSubset(milk.renamed('Lait bio', 'fr', [placed('lait', 'drinks')]), { category: 'drinks' });
 		assert.containsSubset(beans.renamed('Haricots verts extra fins', 'fr', []), { state: 'frozen' });
 		assert.containsSubset(typo.renamed('beurre', 'fr', []), { name: 'Beurre', category: 'dairy', state: 'fresh' });
 	});

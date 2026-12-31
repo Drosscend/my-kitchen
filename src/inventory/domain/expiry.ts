@@ -1,7 +1,9 @@
 import { DateTime } from 'luxon';
 import { daysUntil } from '#core/dates';
 import { err, ok, type Result } from '#core/result';
+import { productKey } from '#core/text';
 import {
+	defaultExpiryKind,
 	INGREDIENT_CATEGORIES,
 	isExpiryKind,
 	isPerishable,
@@ -139,4 +141,29 @@ export function parseExpiry({ id, expires_on: on, expiry_kind: kind }: ExpiryRec
 	}
 
 	return { on, kind };
+}
+
+const EGG_WORDS = new Set(
+	['œuf', 'egg', 'ei', 'eier', 'eieren', 'huevo', 'uovo', 'uova', 'ovo', 'jajko', 'jajka'].map(productKey),
+);
+
+/**
+ * Eggs are the only fresh dairy product with a best before date.
+ */
+export function usualExpiryKind({
+	name,
+	category,
+	state,
+}: {
+	name: string;
+	category: IngredientCategory;
+	state: IngredientState;
+}): ExpiryKind {
+	const isEgg =
+		category === 'dairy' &&
+		productKey(name)
+			.split(' ')
+			.some((word) => EGG_WORDS.has(word));
+
+	return isEgg ? 'best_before' : defaultExpiryKind(category, state);
 }
