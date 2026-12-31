@@ -136,7 +136,7 @@ Part of the inventory capability.
 
 **Expiry digest** ("Point du matin"): the morning mail and push listing the batches of the households a user follows that became expiring soon, expired or to check since the previous one, named by household once there are several.
 
-**Followed household**: a household whose expiry alerts and household cooking alerts reach a member, every one until they mute it from its page ("Alertes de ce foyer"). Leaving it forgets the choice.
+**Followed household**: a household whose expiry alerts and household cooking alerts reach a member, every one until they mute it from its page ("Alertes de ce foyer"), which offers it only when one of these alerts can arrive. Leaving it forgets the choice.
 
 **Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once; when the push left and the mail failed, the next digest sends the mail alone.
 

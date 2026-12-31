@@ -22,6 +22,7 @@ type PageProps = InertiaProps<{
 	expiryWarnings: Data.Inventory.ExpiryWarning[];
 	currencies: InventorySettings['currency'][];
 	isFollowed: boolean;
+	hasCookingAlerts: boolean;
 	invitationLink?: string;
 }>;
 
@@ -87,11 +88,13 @@ export default function ShowHousehold({
 	expiryWarnings,
 	currencies,
 	isFollowed,
+	hasCookingAlerts,
 	invitationLink,
 }: PageProps) {
 	const t = useTranslate();
 	const settings = useInventorySettings();
 	const { households = [] } = usePage().props;
+	const canReceiveAlerts = settings.tracksExpiry || (hasCookingAlerts && details.members.length > 1);
 
 	return (
 		<>
@@ -122,7 +125,9 @@ export default function ShowHousehold({
 							<SettingsCard>
 								<ExpirySwitch />
 								{settings.tracksExpiry && <ExpiryWarningSettings warnings={expiryWarnings} isReadOnly={!canManage} />}
-								{households.length > 1 && <FollowSwitch details={details} isFollowed={isFollowed} />}
+								{households.length > 1 && canReceiveAlerts && (
+									<FollowSwitch details={details} isFollowed={isFollowed} />
+								)}
 							</SettingsCard>
 						</SettingsSection>
 						<SettingsSection id="spending" title={t('spending.settings')}>
