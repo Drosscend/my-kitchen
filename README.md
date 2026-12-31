@@ -58,7 +58,7 @@ Create a user with an already confirmed address from the command line:
 node ace create:user --name='Ada' --email='ada@example.com' --password='a-secure-password'
 ```
 
-Then replace its pantry, shopping list and recipes with about a hundred sample ingredients, nine items and sixteen recipes (disabled in production):
+Then replace its pantry, shopping list, shopping trips and recipes with about a hundred sample ingredients, nine items, two years of receipts from invented shops and sixteen recipes (disabled in production):
 
 ```bash
 npm run db:seed -- --email=ada@example.com

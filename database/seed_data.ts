@@ -1,9 +1,11 @@
 import {
 	defaultState,
+	type Container,
 	type IngredientCategory,
 	type IngredientState,
 	type IngredientUnit,
 } from '#inventory/domain/catalog';
+import type { Amount } from '#inventory/domain/amount';
 import type { NewShoppingItem } from '#inventory/domain/shopping_item';
 import type { RecipeInput } from '#recipes/domain/recipe_schema';
 
@@ -21,6 +23,7 @@ interface SeedIngredient {
 	unit: IngredientUnit;
 	state: IngredientState;
 	lowStockThreshold: number;
+	pack: { container: Container; size: number } | null;
 	batches: SeedBatch[];
 }
 
@@ -36,8 +39,13 @@ function ingredient(
 		unit,
 		state: defaultState(category),
 		lowStockThreshold: 0,
+		pack: null,
 		batches: batches.map(([quantity, inDays]) => ({ quantity, inDays })),
 	};
+}
+
+function packed(product: SeedIngredient, container: Container, size: number): SeedIngredient {
+	return { ...product, pack: { container, size } };
 }
 
 export const SEED_INGREDIENTS: SeedIngredient[] = [
@@ -60,14 +68,20 @@ export const SEED_INGREDIENTS: SeedIngredient[] = [
 	ingredient('Salade batavia', 'vegetables', 'g', [[300, 2]]),
 	ingredient('Concombre', 'vegetables', 'g', [[350, 5]]),
 	ingredient('Céleri branche', 'vegetables', 'g', [[400, 8]]),
-	{ ...ingredient('Haricots verts', 'vegetables', 'g', [[600, 180]]), state: 'frozen' },
-	{ ...ingredient('Petits pois', 'vegetables', 'g', [[450, 200]]), state: 'frozen' },
+	{
+		...packed(ingredient('Haricots verts', 'vegetables', 'g', [[600, 180]]), 'packet', 600),
+		state: 'frozen',
+	},
+	{
+		...packed(ingredient('Petits pois', 'vegetables', 'g', [[450, 200]]), 'packet', 450),
+		state: 'frozen',
+	},
 	ingredient('Butternut', 'vegetables', 'g', [[1200, 45]]),
 	{ ...ingredient('Radis', 'vegetables', 'g', []), lowStockThreshold: 200 },
 	ingredient('Chou-fleur', 'vegetables', 'g', [[800, 7]]),
 	ingredient('Patate douce', 'vegetables', 'g', [[700, 18]]),
-	{ ...ingredient('Persil plat', 'vegetables', 'g', [[40, 3]]), lowStockThreshold: 50 },
-	ingredient('Menthe fraîche', 'vegetables', 'g', [[25, 2]]),
+	{ ...ingredient('Persil plat', 'condiments', 'g', [[40, 3]]), lowStockThreshold: 50, state: 'fresh' },
+	{ ...ingredient('Menthe fraîche', 'condiments', 'g', [[25, 2]]), state: 'fresh' },
 
 	ingredient('Pommes', 'fruits', 'g', [[1500, 20]]),
 	ingredient('Bananes', 'fruits', 'g', [[600, 2]]),
@@ -75,10 +89,10 @@ export const SEED_INGREDIENTS: SeedIngredient[] = [
 	ingredient('Citrons verts', 'fruits', 'g', [[150, 12]]),
 	ingredient('Oranges', 'fruits', 'g', [[1000, 14]]),
 	ingredient('Fraises', 'fruits', 'g', [[250, -2]]),
-	ingredient('Avocats', 'fruits', 'g', [[400, 1]]),
+	ingredient('Avocats', 'vegetables', 'g', [[400, 1]]),
 	ingredient('Poires', 'fruits', 'g', [[500, 6]]),
-	{ ...ingredient('Framboises', 'fruits', 'g', [[300, 240]]), state: 'frozen' },
-	{ ...ingredient('Raisins secs', 'fruits', 'g', [[120, 150]]), state: 'dry' },
+	{ ...packed(ingredient('Framboises', 'fruits', 'g', [[300, 240]]), 'packet', 300), state: 'frozen' },
+	{ ...packed(ingredient('Raisins secs', 'fruits', 'g', [[120, 150]]), 'packet', 250), state: 'dry' },
 	ingredient('Kiwis', 'fruits', 'g', [[450, 10]]),
 	{ ...ingredient('Mangue', 'fruits', 'g', []), lowStockThreshold: 200 },
 
@@ -91,8 +105,11 @@ export const SEED_INGREDIENTS: SeedIngredient[] = [
 		]),
 		state: 'frozen',
 	},
-	ingredient('Lardons fumés', 'meat', 'g', [[200, 4]]),
-	{ ...ingredient('Jambon blanc', 'meat', 'g', [[160, 3]]), lowStockThreshold: 200 },
+	packed(ingredient('Lardons fumés', 'meat', 'g', [[200, 4]]), 'packet', 200),
+	{
+		...packed(ingredient('Jambon blanc', 'meat', 'g', [[160, 3]]), 'packet', 160),
+		lowStockThreshold: 200,
+	},
 	{ ...ingredient('Saucisses de Toulouse', 'meat', 'g', [[600, 120]]), state: 'frozen' },
 	ingredient('Côtes de porc', 'meat', 'g', [[600, -1]]),
 	ingredient('Chorizo', 'meat', 'g', [[150, 25]]),
@@ -101,27 +118,38 @@ export const SEED_INGREDIENTS: SeedIngredient[] = [
 	{ ...ingredient('Filets de cabillaud', 'fish', 'g', [[400, 150]]), state: 'frozen' },
 	ingredient('Pavés de saumon', 'fish', 'g', [[300, 1]]),
 	{ ...ingredient('Crevettes décortiquées', 'fish', 'g', [[250, 100]]), state: 'frozen' },
-	ingredient('Thon au naturel', 'canned', 'g', [[420, 600]]),
-	ingredient('Sardines à l’huile', 'canned', 'g', [[135, 500]]),
+	packed(ingredient('Thon au naturel', 'canned', 'g', [[420, 600]]), 'box', 140),
+	packed(ingredient('Sardines à l’huile', 'canned', 'g', [[135, 500]]), 'box', 135),
 
-	ingredient('Lait demi-écrémé', 'dairy', 'mL', [
-		[1000, 5],
-		[1000, 12],
-	]),
-	ingredient('Beurre doux', 'dairy', 'g', [
-		[250, 20],
-		[250, 35],
-	]),
-	{ ...ingredient('Crème fraîche épaisse', 'dairy', 'mL', [[200, 3]]), lowStockThreshold: 250 },
-	ingredient('Yaourts nature', 'dairy', 'g', [[500, 6]]),
+	packed(
+		ingredient('Lait demi-écrémé', 'dairy', 'mL', [
+			[1000, 5],
+			[1000, 12],
+		]),
+		'carton',
+		1000,
+	),
+	packed(
+		ingredient('Beurre doux', 'dairy', 'g', [
+			[250, 20],
+			[250, 35],
+		]),
+		'packet',
+		250,
+	),
+	{
+		...packed(ingredient('Crème fraîche épaisse', 'dairy', 'mL', [[200, 3]]), 'jar', 200),
+		lowStockThreshold: 250,
+	},
+	packed(ingredient('Yaourts nature', 'dairy', 'g', [[500, 6]]), 'jar', 125),
 	ingredient('Comté', 'dairy', 'g', [[350, 25]]),
 	ingredient('Parmesan', 'dairy', 'g', [[180, 40]]),
-	ingredient('Mozzarella', 'dairy', 'g', [[125, -1]]),
-	ingredient('Emmental râpé', 'dairy', 'g', [[400, 2]]),
+	packed(ingredient('Mozzarella', 'dairy', 'g', [[125, -1]]), 'packet', 125),
+	packed(ingredient('Emmental râpé', 'dairy', 'g', [[400, 2]]), 'packet', 200),
 	ingredient('Feta', 'dairy', 'g', [[200, 10]]),
-	ingredient('Mascarpone', 'dairy', 'g', [[250, 8]]),
+	packed(ingredient('Mascarpone', 'dairy', 'g', [[250, 8]]), 'jar', 250),
 	ingredient('Fromage de chèvre', 'dairy', 'g', [[150, 4]]),
-	ingredient('Crème liquide entière', 'dairy', 'mL', [[500, 9]]),
+	packed(ingredient('Crème liquide entière', 'dairy', 'mL', [[500, 9]]), 'carton', 500),
 
 	ingredient('Cumin moulu', 'condiments', 'g', [[40, -60]]),
 	ingredient('Paprika fumé', 'condiments', 'g', [[80, 200]]),
@@ -140,39 +168,46 @@ export const SEED_INGREDIENTS: SeedIngredient[] = [
 	{ ...ingredient('Graines de coriandre', 'condiments', 'g', []), lowStockThreshold: 30 },
 	ingredient('Garam masala', 'condiments', 'g', [[55, 150]]),
 
-	ingredient('Riz basmati', 'starches', 'g', [[2000, 300]]),
-	ingredient('Pâtes penne', 'starches', 'g', [
-		[500, 200],
-		[500, 260],
-	]),
-	ingredient('Spaghetti', 'starches', 'g', [[350, 180]]),
-	ingredient('Farine T55', 'starches', 'g', [[1500, 120]]),
-	ingredient('Semoule fine', 'starches', 'g', [[600, 10]]),
-	ingredient('Lentilles corail', 'starches', 'g', [[800, 400]]),
-	ingredient('Pois chiches', 'starches', 'g', [[500, 365]]),
-	ingredient('Quinoa', 'starches', 'g', [[300, -20]]),
-	ingredient('Pain de mie', 'bakery', 'g', [[400, 4]]),
-	ingredient('Flocons d’avoine', 'starches', 'g', [[750, 150]]),
-	ingredient('Riz arborio', 'starches', 'g', [[1000, 280]]),
-	{ ...ingredient('Tagliatelles fraîches', 'starches', 'g', [[250, 2]]), state: 'fresh' },
-	{ ...ingredient('Polenta', 'starches', 'g', []), lowStockThreshold: 250 },
-	ingredient('Chapelure', 'starches', 'g', [[200, 90]]),
-	ingredient('Pâte brisée', 'bakery', 'g', [[230, 6]]),
+	packed(ingredient('Riz basmati', 'starches', 'g', [[2000, 300]]), 'packet', 1000),
+	packed(
+		ingredient('Pâtes penne', 'starches', 'g', [
+			[500, 200],
+			[500, 260],
+		]),
+		'packet',
+		500,
+	),
+	packed(ingredient('Spaghetti', 'starches', 'g', [[350, 180]]), 'packet', 500),
+	{ ...packed(ingredient('Farine T55', 'bakery', 'g', [[1500, 120]]), 'packet', 1000), state: 'dry' },
+	packed(ingredient('Semoule fine', 'starches', 'g', [[600, 10]]), 'packet', 500),
+	packed(ingredient('Lentilles corail', 'starches', 'g', [[800, 400]]), 'packet', 500),
+	packed(ingredient('Pois chiches', 'canned', 'g', [[530, 365]]), 'box', 265),
+	packed(ingredient('Quinoa', 'starches', 'g', [[300, -20]]), 'packet', 400),
+	packed(ingredient('Pain de mie', 'bakery', 'g', [[400, 4]]), 'packet', 500),
+	packed(ingredient('Flocons d’avoine', 'starches', 'g', [[750, 150]]), 'packet', 500),
+	packed(ingredient('Riz arborio', 'starches', 'g', [[1000, 280]]), 'packet', 500),
+	{
+		...packed(ingredient('Tagliatelles fraîches', 'starches', 'g', [[250, 2]]), 'packet', 250),
+		state: 'fresh',
+	},
+	{ ...packed(ingredient('Polenta', 'starches', 'g', []), 'packet', 500), lowStockThreshold: 250 },
+	ingredient('Chapelure', 'condiments', 'g', [[200, 90]]),
+	ingredient('Pâte brisée', 'meals', 'g', [[230, 6]]),
 
-	ingredient('Huile d’olive', 'condiments', 'mL', [[750, 400]]),
-	ingredient('Huile de tournesol', 'condiments', 'mL', [[1000, 300]]),
-	ingredient('Vinaigre balsamique', 'condiments', 'mL', [[250, null]]),
-	ingredient('Moutarde de Dijon', 'condiments', 'g', [[200, 60]]),
-	ingredient('Sucre en poudre', 'sweets', 'g', [[1000, null]]),
-	ingredient('Sucre roux', 'sweets', 'g', [[500, null]]),
-	ingredient('Miel', 'sweets', 'g', [[350, null]]),
-	ingredient('Chocolat noir 70 %', 'sweets', 'g', [[200, 120]]),
+	packed(ingredient('Huile d’olive', 'condiments', 'mL', [[750, 400]]), 'bottle', 750),
+	packed(ingredient('Huile de tournesol', 'condiments', 'mL', [[1000, 300]]), 'bottle', 1000),
+	packed(ingredient('Vinaigre balsamique', 'condiments', 'mL', [[250, null]]), 'bottle', 250),
+	packed(ingredient('Moutarde de Dijon', 'condiments', 'g', [[200, 60]]), 'jar', 200),
+	{ ...packed(ingredient('Sucre en poudre', 'bakery', 'g', [[1000, null]]), 'packet', 1000), state: 'dry' },
+	{ ...packed(ingredient('Sucre roux', 'bakery', 'g', [[500, null]]), 'packet', 500), state: 'dry' },
+	packed(ingredient('Miel', 'sweets', 'g', [[350, null]]), 'jar', 350),
+	packed(ingredient('Chocolat noir 70 %', 'sweets', 'g', [[200, 120]]), 'packet', 100),
 	{ ...ingredient('Levure chimique', 'bakery', 'g', [[40, 200]]), lowStockThreshold: 50 },
 	ingredient('Bouillon de volaille', 'condiments', 'g', [[80, 180]]),
-	ingredient('Concentré de tomates', 'condiments', 'g', [[140, 5]]),
-	ingredient('Tomates pelées', 'canned', 'g', [[800, 500]]),
-	ingredient('Lait de coco', 'canned', 'mL', [[400, 365]]),
-	ingredient('Sauce soja', 'condiments', 'mL', [[150, 250]]),
+	ingredient('Concentré de tomates', 'canned', 'g', [[140, 5]]),
+	packed(ingredient('Tomates pelées', 'canned', 'g', [[800, 500]]), 'box', 400),
+	{ ...packed(ingredient('Lait de coco', 'dairy', 'mL', [[400, 365]]), 'box', 400), state: 'dry' },
+	packed(ingredient('Sauce soja', 'condiments', 'mL', [[150, 250]]), 'bottle', 150),
 	{
 		...ingredient('Œufs', 'dairy', 'piece', [
 			[6, 9],
@@ -180,32 +215,33 @@ export const SEED_INGREDIENTS: SeedIngredient[] = [
 		]),
 		lowStockThreshold: 6,
 	},
-	ingredient('Confiture d’abricots', 'sweets', 'g', [[370, 200]]),
-	ingredient('Café moulu', 'drinks', 'g', [[250, 90]]),
+	packed(ingredient('Confiture d’abricots', 'sweets', 'g', [[370, 200]]), 'jar', 370),
+	packed(ingredient('Café moulu', 'drinks', 'g', [[250, 90]]), 'packet', 250),
 	ingredient('Thé noir', 'drinks', 'g', [[60, 300]]),
-	{ ...ingredient('Jus d’orange', 'drinks', 'mL', [[1000, 5]]), state: 'fresh' },
+	{ ...packed(ingredient('Jus d’orange', 'drinks', 'mL', [[1000, 5]]), 'carton', 1000), state: 'fresh' },
 	ingredient('Lasagnes maison', 'meals', 'g', [[800, 2]]),
 	{ ...ingredient('Soupe de potiron', 'meals', 'mL', [[1000, 60]]), state: 'frozen' },
-	{ ...ingredient('Amandes effilées', 'fruits', 'g', [[100, 120]]), state: 'dry' },
-	{ ...ingredient('Noix de cajou', 'fruits', 'g', []), state: 'dry' },
-	ingredient('Pesto', 'condiments', 'g', [[190, -3]]),
+	{ ...ingredient('Amandes effilées', 'bakery', 'g', [[100, 120]]), state: 'dry' },
+	{ ...packed(ingredient('Noix de cajou', 'snacks', 'g', []), 'packet', 150), state: 'dry' },
+	packed(ingredient('Pesto', 'condiments', 'g', [[190, -3]]), 'jar', 190),
 ];
 
-export const SEED_SHOPPING_ITEMS: NewShoppingItem[] = [
-	{ name: 'Poireaux' },
+export const SEED_SHOPPING_ITEMS: (NewShoppingItem & { taken?: Amount })[] = [
+	{ name: 'Poireaux', taken: { quantity: 640, unit: 'g', container: null, size: null } },
 	{ name: 'Clémentines' },
 	{ name: 'Jambon blanc' },
-	{ name: 'Mozzarella' },
+	{ name: 'Mozzarella', taken: { quantity: 250, unit: 'g', container: 'packet', size: 125 } },
 	{ name: 'Noix de cajou' },
-	{ name: 'Pain de mie' },
+	{ name: 'Pain de mie', taken: { quantity: 500, unit: 'g', container: 'packet', size: 500 } },
 	{ name: 'Riz arborio', amount: { quantity: 500, unit: 'g', container: 'packet', size: 500 } },
 	{ name: 'Haricots verts' },
 	{ name: 'Éponges' },
 ];
 
-export const SEED_RECIPES: RecipeInput[] = [
+export const SEED_RECIPES: (RecipeInput & { isPlanned?: boolean })[] = [
 	{
 		title: 'Ratatouille au four',
+		isPlanned: true,
 		description: 'Les légumes du soleil confits lentement au four.',
 		baseServings: 4,
 		ingredients: [
@@ -381,6 +417,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 	},
 	{
 		title: 'Spaghetti bolognaise',
+		isPlanned: true,
 		baseServings: 4,
 		ingredients: [
 			{ ref: 'spaghetti', name: 'Spaghetti', amount: 350, unit: 'g' },
@@ -593,6 +630,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 	},
 	{
 		title: 'Chili con carne',
+		isPlanned: true,
 		baseServings: 6,
 		ingredients: [
 			{ ref: 'boeuf', name: 'Bœuf haché', amount: 500, unit: 'g' },
