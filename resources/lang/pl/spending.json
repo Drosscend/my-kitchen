@@ -17,6 +17,7 @@
 	"food": "Żywność",
 	"non_food": "Reszta",
 	"store_item": "Dodaj do spiżarni: {name}",
+	"item_details": "Szczegóły: {name}",
 	"trips": "Wizyty w sklepie",
 	"no_trip": "Brak zakupów w tym miesiącu",
 	"no_purchase": "Twoje zakupy pojawią się tutaj po odłożeniu",

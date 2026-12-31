@@ -12,7 +12,7 @@
 		"dates": "Datums van de verse producten",
 		"confirm": "Opbergen",
 		"confirm_undated": "{count, plural, one {Opbergen, # zonder datum} other {Opbergen, # zonder datum}}",
-		"keep": "In voorraad houden",
+		"keep": "Aan de voorraad toevoegen",
 		"expiry_of": "Houdbaarheid: {name}"
 	},
 	"title": "Boodschappen",

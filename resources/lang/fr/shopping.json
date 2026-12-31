@@ -12,7 +12,7 @@
 		"dates": "Dates des produits frais",
 		"confirm": "Ranger",
 		"confirm_undated": "{count, plural, one {Ranger, # sans date} other {Ranger, # sans date}}",
-		"keep": "Garder en stock",
+		"keep": "Ajouter au garde-manger",
 		"expiry_of": "Péremption : {name}"
 	},
 	"title": "Courses",

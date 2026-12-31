@@ -79,7 +79,7 @@ export function StorePurchases({ items, variant }: StorePurchasesProps) {
 										{supplies.map((item) => (
 											<li key={item.id}>
 												<label className="flex min-h-14 cursor-pointer items-center gap-2 text-muted-foreground">
-													<span className="min-w-0 flex-1 truncate text-lg font-semibold text-foreground">
+													<span className="min-w-0 flex-1 text-lg leading-snug font-semibold wrap-break-word text-foreground">
 														{item.name}
 													</span>
 													<Checkbox

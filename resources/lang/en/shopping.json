@@ -12,7 +12,7 @@
 		"dates": "Dates of the fresh products",
 		"confirm": "Put away",
 		"confirm_undated": "{count, plural, one {Put away, # without a date} other {Put away, # without a date}}",
-		"keep": "Keep in stock",
+		"keep": "Add to the pantry",
 		"expiry_of": "Expiry: {name}"
 	},
 	"title": "Shopping",

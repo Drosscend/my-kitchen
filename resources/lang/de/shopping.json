@@ -12,7 +12,7 @@
 		"dates": "Daten der frischen Produkte",
 		"confirm": "Einräumen",
 		"confirm_undated": "{count, plural, one {Einräumen, # ohne Datum} other {Einräumen, # ohne Datum}}",
-		"keep": "Im Vorrat behalten",
+		"keep": "In den Vorrat aufnehmen",
 		"expiry_of": "Ablaufdatum: {name}"
 	},
 	"title": "Einkauf",

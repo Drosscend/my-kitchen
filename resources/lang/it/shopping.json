@@ -12,7 +12,7 @@
 		"dates": "Date dei prodotti freschi",
 		"confirm": "Riponi",
 		"confirm_undated": "{count, plural, one {Riponi, # senza data} other {Riponi, # senza data}}",
-		"keep": "Tieni in dispensa",
+		"keep": "Aggiungi alla dispensa",
 		"expiry_of": "Scadenza: {name}"
 	},
 	"title": "Spesa",

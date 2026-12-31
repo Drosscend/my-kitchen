@@ -12,7 +12,7 @@
 		"dates": "Fechas de los productos frescos",
 		"confirm": "Guardar",
 		"confirm_undated": "{count, plural, one {Guardar, # sin fecha} other {Guardar, # sin fecha}}",
-		"keep": "Mantener en stock",
+		"keep": "Añadir a la despensa",
 		"expiry_of": "Caducidad: {name}"
 	},
 	"title": "Compra",

@@ -17,6 +17,7 @@
 	"food": "Food",
 	"non_food": "The rest",
 	"store_item": "Add {name} to the pantry",
+	"item_details": "Details: {name}",
 	"trips": "Shopping trips",
 	"no_trip": "No purchase this month",
 	"no_purchase": "Your purchases will show here once put away",

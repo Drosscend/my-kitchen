@@ -12,7 +12,7 @@
 		"dates": "Daty świeżych produktów",
 		"confirm": "Schowaj",
 		"confirm_undated": "{count, plural, one {Schowaj, # bez daty} few {Schowaj, # bez daty} many {Schowaj, # bez daty} other {Schowaj, # bez daty}}",
-		"keep": "Trzymaj w zapasach",
+		"keep": "Dodaj do spiżarni",
 		"expiry_of": "Data ważności: {name}"
 	},
 	"title": "Zakupy",
