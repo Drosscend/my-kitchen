@@ -14,7 +14,7 @@ export function useShoppingItemActions(item: ShoppingItem) {
 	const router = useRouter();
 	const routeParams = { household: household.id, id: item.id };
 
-	function update({ category, ...shown }: Partial<Pick<ShoppingItem, 'wanted' | 'taken'>> & ItemDetails) {
+	function change({ category, ...shown }: Partial<Pick<ShoppingItem, 'wanted' | 'taken'>> & ItemDetails) {
 		router.visit(
 			{ route: 'shopping.update', routeParams },
 			{
@@ -34,9 +34,9 @@ export function useShoppingItemActions(item: ShoppingItem) {
 	}
 
 	return {
-		want: (wanted: Amount, details: ItemDetails) => update({ wanted, ...details }),
-		take: (taken: Amount) => update({ taken }),
-		putBack: () => update({ taken: null }),
+		change,
+		take: (taken: Amount) => change({ taken }),
+		putBack: () => change({ taken: null }),
 		remove,
 	};
 }

@@ -3,7 +3,7 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
 import { addAmounts, amountOf, changedAmount } from '#inventory/domain/amount';
 import { ShoppingItem } from '#inventory/domain/shopping_item';
-import { placesWith, type ShoppingPlace } from '#inventory/domain/shopping_place';
+import { placesAfterRename, placesWith, type ShoppingPlace } from '#inventory/domain/shopping_place';
 import { recipeAmount } from '#recipes/domain/recipe_amount';
 import type { IngredientCategory } from '#inventory/domain/catalog';
 
@@ -106,6 +106,17 @@ test.group('Shopping item', () => {
 		assert.containsSubset(basil.with({ category: 'canned' }), { state: 'dry' });
 	});
 
+	test('keeps under a new name the category and the state a member chose', ({ assert }) => {
+		const householdId = HouseholdIdentifier.generate();
+		const milk = ShoppingItem.unlinked(householdId, { name: 'Lait', category: 'drinks' }, 'fr', []);
+		const beans = ShoppingItem.unlinked(householdId, { name: 'Haricots verts', state: 'frozen' }, 'fr', []);
+		const typo = ShoppingItem.unlinked(householdId, { name: 'Bure' }, 'fr', []);
+
+		assert.containsSubset(milk.renamed('Lait bio', 'fr', []), { category: 'drinks', state: 'dry' });
+		assert.containsSubset(beans.renamed('Haricots verts extra fins', 'fr', []), { state: 'frozen' });
+		assert.containsSubset(typo.renamed('beurre', 'fr', []), { name: 'Beurre', category: 'dairy', state: 'fresh' });
+	});
+
 	test('changes an amount as a whole, or refuses a pack nothing counts', ({ assert }) => {
 		const packets = { quantity: 2000, unit: 'g', container: 'packet', size: 1000 } as const;
 
@@ -179,6 +190,28 @@ test.group('Shopping item', () => {
 
 		assert.equal(same.placeOf.get(tofu)?.aisle, 'produce');
 		assert.equal(changed.placeOf.get(canned)?.aisle, 'grocery');
+	});
+
+	test('gives the place of a product to its new name, and leaves it to a namesake', ({ assert }) => {
+		const onions = { name: 'Oignons', category: 'vegetables', state: 'fresh' } as const;
+		const moved = { ...placed('oignons', 'vegetables'), usualAisle: 'produce' } as const;
+		const leeks = { ...moved, name: 'poireaux', aisle: 'produce' } as const;
+		const places = [placed('beurre', 'dairy'), moved, leeks];
+
+		assert.deepEqual(placesAfterRename(places, onions, { ...onions, name: 'Oignons rouges' }), [
+			places[0],
+			{ ...moved, name: 'oignons rouges' },
+			moved,
+			leeks,
+		]);
+		assert.deepEqual(placesAfterRename(places, onions, { ...onions, name: 'Poireau' }), [
+			places[0],
+			{ ...moved, name: 'poireau' },
+			moved,
+		]);
+		assert.deepEqual(placesAfterRename(places, onions, { ...onions, name: 'OIGNONS' }), places);
+		assert.isNull(placesAfterRename(places, onions, { ...onions, name: 'Confit', category: 'canned', state: 'dry' }));
+		assert.isNull(placesAfterRename([], onions, { ...onions, name: 'Oignons rouges' }));
 	});
 
 	test('reads what to buy in the amounts of a recipe', ({ assert }) => {

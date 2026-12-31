@@ -60,7 +60,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 Part of the inventory capability.
 
-**Shopping item** ("Article"): something to buy. An item linked to an ingredient takes its name, its category and its state from it; an ingredient has one item at most. A member renames any other, unless a planned recipe needs it. The new name counts as in an item just added: it links the item to the ingredient that bears it, brings the category of a common product, and gives way to an item already on the list. An item written by hand is linked in turn once its product reaches the pantry.
+**Shopping item** ("Article"): something to buy. An item linked to an ingredient takes its name, its category and its state from it; an ingredient has one item at most. A member renames any other, unless a planned recipe needs it. The new name links the item to the ingredient that bears it, gives way to an item already on the list, and brings the category and state of a product somebody knows, unless a member chose others. An item written by hand is linked in turn once its product reaches the pantry.
 
 **Wanted quantity** ("à acheter"): how much to buy, once somebody says it, and at least what the planned recipes need, unless a member says less knowing it. The list never guesses one.
 
@@ -74,7 +74,7 @@ Part of the inventory capability.
 
 **Aisle** ("Rayon"): where an item is found in a shop, from its category and state, until a member moves it to another one. Its items are grouped by category, until a member places them otherwise.
 
-**Place** ("Place dans le rayon"): the aisle where the household finds a product and its rank there, for every member and every shop. It is kept by name once the item is bought: a product renamed, or whose category sends it to another aisle, loses it. A product nobody placed comes after the last one of its category. Moving a product leaves its category as it is, except for one of no known category, which takes the category of its closest neighbour.
+**Place** ("Place dans le rayon"): the aisle where the household finds a product and its rank there, for every member and every shop. It is kept by name once the item is bought. A product renamed, on the list or in the pantry, stays where it is, even if its new name had another place; one whose category sends it to another aisle loses it. A product nobody placed comes after the last one of its category. Moving a product leaves its category as it is, except for one of no known category, which takes the category of its closest neighbour.
 
 **Basket** ("Panier"): the items taken in the shop, still on the list.
 

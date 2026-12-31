@@ -48,29 +48,34 @@ function keyOf({ usualAisle, name }: ShoppingPlace) {
 	return `${usualAisle} ${name}`;
 }
 
+function usualPlace({ name, category, state }: Product): ShoppingPlace {
+	const usualAisle = aisleOf(category, state);
+
+	return { name: spellingOf(name), category, usualAisle, aisle: usualAisle };
+}
+
 /**
- * Gives a place to every product of the list, among those the household remembers. The very spelling comes first, then
- * a close one: "Steak" takes the place of "Steaks".
+ * The very spelling comes first, then a close one: "Steak" takes the place of "Steaks".
+ */
+function findPlace(places: ShoppingPlace[], { name, usualAisle }: ShoppingPlace) {
+	const inAisle = places.filter((place) => place.usualAisle === usualAisle);
+
+	return inAisle.find((place) => place.name === name) ?? inAisle.find((place) => isSameName(place.name, name));
+}
+
+/**
+ * Gives a place to every product of the list, among those the household remembers.
  */
 export function placesWith<TProduct extends Product>(remembered: ShoppingPlace[], products: TProduct[]) {
 	const places = remembered.map((place) => ({ ...place }));
 	const placeOf = new Map<TProduct, ShoppingPlace>();
 
 	const wanted = products
-		.map((product) => {
-			const usualAisle = aisleOf(product.category, product.state);
-
-			return {
-				product,
-				place: { name: spellingOf(product.name), category: product.category, usualAisle, aisle: usualAisle },
-			};
-		})
+		.map((product) => ({ product, place: usualPlace(product) }))
 		.toSorted((a, b) => categoryRank(a.place) - categoryRank(b.place));
 
 	for (const { product, place } of wanted) {
-		const known =
-			places.find((candidate) => keyOf(candidate) === keyOf(place)) ??
-			places.find((candidate) => candidate.usualAisle === place.usualAisle && isSameName(candidate.name, place.name));
+		const known = findPlace(places, place);
 
 		if (known) {
 			placeOf.set(product, Object.assign(known, { name: place.name, category: place.category }));
@@ -108,6 +113,25 @@ export function placesAfterMove(
 	const index = previous ? others.indexOf(previous) + 1 : firstIndex;
 
 	return others.toSpliced(index === -1 ? others.length : index, 0, to);
+}
+
+/**
+ * A product renamed stays where it is, whatever the place its new name had. The old name stays behind it: another product
+ * may bear it. Null when there is no place to keep, or when the new category sends the product to another aisle.
+ */
+export function placesAfterRename(places: ShoppingPlace[], before: Product, after: Product) {
+	const known = findPlace(places, usualPlace(before));
+	const renamed = usualPlace(after);
+
+	if (known?.usualAisle !== renamed.usualAisle) {
+		return null;
+	}
+
+	const former = findPlace(places, renamed);
+
+	return places
+		.toSpliced(places.indexOf(known), 0, { ...renamed, aisle: known.aisle })
+		.filter((place) => place !== former);
 }
 
 /**

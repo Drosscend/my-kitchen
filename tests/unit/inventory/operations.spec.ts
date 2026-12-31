@@ -256,6 +256,42 @@ test.group('Inventory operations', (group) => {
 		}
 	});
 
+	test('keeps the place of a product renamed, from the list or from the pantry', async ({ assert }) => {
+		const { ada, household, householdId, id, itemId: milkId } = await sharedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const moveItem = await app.container.make(MoveShoppingItem);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const updateIngredient = await app.container.make(UpdateIngredient);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+		const names = ['Yaourts', 'Beurre', 'Crème', 'Tomates'];
+		const added = await addItems.execute(ada, { householdId, items: names.map((name) => ({ name })) });
+		const [yogurts, , cream] = valueOf(added).added;
+		await moveItem.execute(ada, { householdId, id: yogurts.id, aisle: 'chilled', previousId: null });
+		await moveItem.execute(ada, { householdId, id: cream.id, aisle: 'chilled', previousId: yogurts.id });
+
+		const listed = async () => {
+			const items = await shoppingList.execute(ada, household);
+
+			return items?.map(({ name }) => name);
+		};
+
+		const moved = await listed();
+		await updateItem.execute(ada, { householdId, id: cream.id, name: 'Mascarpone' });
+		await updateIngredient.execute(ada, { householdId, id, name: 'Skyr' });
+		const renamed = await listed();
+		await updateItem.execute(ada, { householdId, id: milkId, name: 'Carottes' });
+		const elsewhere = await listed();
+		const addition = await addItems.execute(ada, { householdId, items: [{ name: 'Mozzarella' }] });
+		const [late] = valueOf(addition).added;
+		await updateItem.execute(ada, { householdId, id: late.id, name: 'Crème' });
+		const unplaced = await listed();
+
+		assert.deepEqual(moved, ['Tomates', 'Yaourts', 'Crème', 'Lait', 'Beurre']);
+		assert.deepEqual(renamed, ['Tomates', 'Skyr', 'Mascarpone', 'Lait', 'Beurre']);
+		assert.deepEqual(elsewhere, ['Tomates', 'Carottes', 'Skyr', 'Mascarpone', 'Beurre']);
+		assert.deepEqual(unplaced, ['Tomates', 'Carottes', 'Skyr', 'Mascarpone', 'Beurre', 'Crème']);
+	});
+
 	test('keeps a product in the aisle it was moved to, and gives an unknown one the category found there', async ({
 		assert,
 	}) => {

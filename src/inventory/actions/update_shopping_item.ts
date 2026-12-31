@@ -12,6 +12,7 @@ import {
 } from '#inventory/domain/catalog';
 import { findProduct } from '#inventory/domain/pantry_product';
 import { findListed } from '#inventory/domain/shopping_item';
+import { placesAfterRename, placesWith } from '#inventory/domain/shopping_place';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ShoppingItemRepository } from '#inventory/repositories/shopping_item_repository';
 import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
@@ -122,10 +123,16 @@ export class UpdateShoppingItem {
 				return this.#save(twin.backToList(item.with(amounts).askedAmount));
 			}
 
-			const places = await this.shoppingPlaces.listForHousehold(householdId);
-			const renamed = product ? item.linkedTo(product) : item.renamed(name, actor.locale, [...products, ...places]);
+			const remembered = await this.shoppingPlaces.listForHousehold(householdId);
+			const named = product ? item.linkedTo(product) : item.renamed(name, actor.locale, [...products, ...remembered]);
+			const renamed = named.with({ ...changes, ...amounts });
+			const places = placesAfterRename(placesWith(remembered, listed).places, item, renamed);
 
-			return this.#save(renamed.with({ ...changes, ...amounts }));
+			if (places) {
+				await this.shoppingPlaces.replace(householdId, places);
+			}
+
+			return this.#save(renamed);
 		});
 	}
 
