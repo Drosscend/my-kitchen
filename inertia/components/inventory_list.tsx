@@ -58,7 +58,7 @@ export function InventoryList({ ingredients, sort, onSort, showsPrices, total, c
 		<div
 			data-prices={showsPrices || undefined}
 			data-undated={settings.tracksExpiry ? undefined : ''}
-			className="mb-2.5 overflow-hidden rounded-xl bg-card paper-stack [--row-columns:minmax(0,1fr)_8.5rem_4.5rem_10.5rem_10rem_8rem_2.25rem] data-undated:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_2.25rem] min-[75rem]:data-prices:[--row-columns:minmax(0,1fr)_8.5rem_5rem_10.5rem_10rem_8rem_8rem_2.25rem] min-[75rem]:data-prices:data-undated:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem] xl:[--row-columns:minmax(0,1fr)_8.5rem_6rem_11rem_10rem_8rem_2.25rem]"
+			className="mb-2.5 overflow-hidden rounded-xl bg-card paper-stack [--row-columns:minmax(0,1fr)_8.5rem_4.5rem_10.5rem_10rem_8rem_2.25rem] data-undated:[--row-columns:minmax(0,1fr)_8.5rem_8.5rem_11rem_10rem_2.25rem] min-[75rem]:[--row-columns:minmax(0,1fr)_8.5rem_8.5rem_11rem_10rem_8rem_2.25rem] min-[75rem]:data-prices:[--row-columns:minmax(0,1fr)_8.5rem_6rem_10.5rem_10rem_8rem_8rem_2.25rem] min-[75rem]:data-prices:data-undated:[--row-columns:minmax(0,1fr)_8.5rem_8.5rem_11rem_10rem_8rem_2.25rem]"
 		>
 			<fieldset
 				aria-label={t('common.sort')}

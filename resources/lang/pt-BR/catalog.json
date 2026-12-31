@@ -31,6 +31,16 @@
 		"carton": "{count, plural, one {caixa} other {caixas}}"
 	},
 	"containers_of_size": "{containers} de {size}",
+	"of_size": "de {size}",
+	"in_containers": "em {containers}",
+	"opened_containers": {
+		"jar": "{count, plural, one {# pote aberto} other {# potes abertos}}",
+		"packet": "{count, plural, one {# pacote aberto} other {# pacotes abertos}}",
+		"box": "{count, plural, one {# lata aberta} other {# latas abertas}}",
+		"bottle": "{count, plural, one {# garrafa aberta} other {# garrafas abertas}}",
+		"carton": "{count, plural, one {# caixa aberta} other {# caixas abertas}}"
+	},
+	"including": "com {containers}",
 	"loose": "a granel",
 	"states": {
 		"fresh": "Fresco",

@@ -74,3 +74,33 @@ export function totalAmount<TAmount extends PackedQuantity>(
 		container: unit === 'piece' ? container : null,
 	};
 }
+
+/**
+ * What several batches come in together, or null when one is loose, has no known size or comes in another container.
+ * The size is null as soon as two differ or a container is opened: a count alone would then mislead.
+ */
+export function packsOf<TAmount extends PackedQuantity>(amounts: TAmount[]) {
+	const [first] = amounts;
+	const shared: TAmount['container'] | undefined = first?.container;
+
+	if (!first || !shared) {
+		return null;
+	}
+
+	let count = 0;
+	let openedCount = 0;
+
+	for (const { quantity, container, size } of amounts) {
+		if (container !== shared || size === null) {
+			return null;
+		}
+
+		const containers = roundQuantity(quantity / size);
+		count += Math.ceil(containers);
+		openedCount += Number.isInteger(containers) ? 0 : 1;
+	}
+
+	const isUniform = openedCount === 0 && amounts.every(({ size }) => size === first.size);
+
+	return { container: shared, count, openedCount, size: isUniform ? first.size : null };
+}

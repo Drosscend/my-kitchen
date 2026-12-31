@@ -10,6 +10,20 @@ export const VISIT_OPTIONS = { preserveScroll: true, preserveState: true } as co
 
 type IngredientChanges = Partial<Pick<Ingredient, 'name' | 'quantity' | 'lowStockThreshold'>>;
 
+/**
+ * Several batches share a new quantity by rules of the server: only a batch alone shows it at once.
+ */
+function withQuantity({ unit, batches }: Ingredient, quantity: number | undefined) {
+	const [batch, ...others] = batches;
+	const isCountedAlone = batch && others.length === 0 && batch.unit === unit;
+
+	return isCountedAlone && quantity !== undefined ? [{ ...batch, quantity }] : batches;
+}
+
+function withBatches(ingredient: Ingredient, batches: Batch[]): Ingredient {
+	return { ...ingredient, quantity: 0, ...totalAmount(batches), batches };
+}
+
 export function useIngredientActions(ingredient: Ingredient) {
 	const household = useHousehold();
 	const router = useRouter();
@@ -22,7 +36,11 @@ export function useIngredientActions(ingredient: Ingredient) {
 			{
 				...VISIT_OPTIONS,
 				data: changes,
-				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({ ...current, ...changes })),
+				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({
+					...current,
+					...changes,
+					batches: withQuantity(current, changes.quantity),
+				})),
 				onStart: () => setErrors({}),
 				onError: setErrors,
 			},
@@ -53,13 +71,16 @@ export function useIngredientActions(ingredient: Ingredient) {
 			{
 				...VISIT_OPTIONS,
 				data: { delta },
-				optimistic: withItemChanged('ingredients', ingredient.id, (current) => {
-					const batches = current.batches
-						.map((item) => (item.id === batch.id ? { ...item, quantity: roundQuantity(item.quantity + delta) } : item))
-						.filter(({ quantity }) => quantity > 0);
-
-					return { ...current, quantity: 0, ...totalAmount(batches), batches };
-				}),
+				optimistic: withItemChanged('ingredients', ingredient.id, (current) =>
+					withBatches(
+						current,
+						current.batches
+							.map((item) =>
+								item.id === batch.id ? { ...item, quantity: roundQuantity(item.quantity + delta) } : item,
+							)
+							.filter(({ quantity }) => quantity > 0),
+					),
+				),
 			},
 		);
 	}
@@ -70,10 +91,12 @@ export function useIngredientActions(ingredient: Ingredient) {
 			{
 				...VISIT_OPTIONS,
 				data: { isFinished },
-				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({
-					...current,
-					batches: current.batches.filter(({ id }) => id !== batchId),
-				})),
+				optimistic: withItemChanged('ingredients', ingredient.id, (current) =>
+					withBatches(
+						current,
+						current.batches.filter(({ id }) => id !== batchId),
+					),
+				),
 			},
 		);
 	}

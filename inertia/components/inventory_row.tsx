@@ -1,7 +1,7 @@
 import { usePage } from '@inertiajs/react';
 import { MinusIcon, PlusIcon, SlidersHorizontalIcon } from 'lucide-react';
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { readableUnit, roundQuantity } from '#core/quantity';
+import { roundQuantity } from '#core/quantity';
 import { CatalogSelect } from '~/components/catalog_select';
 import { CategoryMark } from '~/components/category_mark';
 import { ExpiryStamp } from '~/components/expiry_stamp';
@@ -62,12 +62,10 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 	const { errors, update, updateField, adjustBatch } = useIngredientActions(ingredient);
 	const catalogOptions = useCatalogOptions(catalog);
 	const t = useTranslate();
-	const { props, flash } = usePage();
-	const { locale } = props;
+	const { flash } = usePage();
 	const format = useQuantityFormat();
-	const readable = readableUnit(ingredient.quantity, ingredient.unit, locale);
-	const shownQuantity = roundQuantity(ingredient.quantity / readable.scale);
-	const unitLabel = format.unitLabel({ ...ingredient, unit: readable.unit }, shownQuantity);
+	const stock = format.stockParts(ingredient);
+	const unitLabel = format.unitLabel(stock, stock.count);
 	const [isDialogOpen, setDialogOpen] = useState(false);
 	const [editedField, setEditing] = useState<EditableField>(null);
 	const [leftField, setLeftField] = useState<EditableField>(null);
@@ -75,7 +73,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 	const [firstBatch, ...otherBatches] = ingredient.batches;
 	const onlyBatch = otherBatches.length === 0 ? firstBatch : undefined;
 	const [draftName, setDraftName] = useState(ingredient.name);
-	const [draftQuantity, setDraftQuantity] = useState(String(shownQuantity));
+	const [draftQuantity, setDraftQuantity] = useState(String(stock.count));
 	const isFrozen = ingredient.state === 'frozen';
 	const isOut = ingredient.quantity === 0;
 	const isJustListed = flash.listed?.isAdded === true && flash.listed.ingredientId === ingredient.id;
@@ -87,7 +85,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 
 	function startEditing(field: EditableField) {
 		setDraftName(ingredient.name);
-		setDraftQuantity(String(shownQuantity));
+		setDraftQuantity(String(stock.count));
 		setLeftField(null);
 		setEditing(field);
 	}
@@ -114,7 +112,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 	}
 
 	function commitQuantity() {
-		const quantity = roundQuantity(Number(draftQuantity) * readable.scale);
+		const quantity = roundQuantity(Number(draftQuantity) * stock.scale);
 
 		if (draftQuantity !== '' && quantity !== ingredient.quantity) {
 			update({ quantity });
@@ -226,8 +224,9 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 						</span>
 					</span>
 					{!isOut && (
-						<span className="shrink-0 text-base font-bold whitespace-nowrap tabular-nums">
-							{format.stock(ingredient)}
+						<span className="flex shrink-0 flex-col items-end whitespace-nowrap tabular-nums">
+							<span className="text-base font-bold">{stock.text}</span>
+							<span className="text-xs text-muted-foreground">{stock.detail}</span>
 						</span>
 					)}
 				</button>
@@ -282,7 +281,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 						aria-label={t('inventory.quantity_of', { name: ingredient.name, unit: unitLabel })}
 						aria-invalid={Boolean(errors.quantity)}
 						aria-describedby={errors.quantity && quantityErrorId}
-						value={editedField === 'quantity' ? draftQuantity : String(shownQuantity)}
+						value={editedField === 'quantity' ? draftQuantity : String(stock.count)}
 						readOnly={!onlyBatch}
 						onClick={() => onlyBatch || setDialogOpen(true)}
 						onFocus={() => onlyBatch && startEditing('quantity')}
@@ -291,7 +290,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 							setDraftQuantity(event.target.value);
 						}}
 						onBlur={commitQuantity}
-						onKeyDown={(event) => onKeyDown(event, commitQuantity, () => setDraftQuantity(String(shownQuantity)))}
+						onKeyDown={(event) => onKeyDown(event, commitQuantity, () => setDraftQuantity(String(stock.count)))}
 						className="text-center font-semibold tabular-nums"
 					/>
 					<InputGroupAddon align="inline-end">
@@ -307,7 +306,10 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 				</InputGroup>
 			</div>
 
-			<span className="hidden truncate text-sm text-muted-foreground lg:block">{unitLabel}</span>
+			<div className="hidden min-w-0 text-sm text-muted-foreground lg:block">
+				<span className="block truncate">{unitLabel}</span>
+				<span className="block text-xs">{stock.detail}</span>
+			</div>
 			<div className="hidden min-w-0 lg:block">
 				{selectCell({
 					field: 'category',

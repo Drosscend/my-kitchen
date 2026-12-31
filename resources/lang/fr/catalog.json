@@ -31,6 +31,16 @@
 		"carton": "{count, plural, one {brique} other {briques}}"
 	},
 	"containers_of_size": "{containers} de {size}",
+	"of_size": "de {size}",
+	"in_containers": "en {containers}",
+	"opened_containers": {
+		"jar": "{count, plural, one {# pot entamé} other {# pots entamés}}",
+		"packet": "{count, plural, one {# sachet entamé} other {# sachets entamés}}",
+		"box": "{count, plural, one {# boîte entamée} other {# boîtes entamées}}",
+		"bottle": "{count, plural, one {# bouteille entamée} other {# bouteilles entamées}}",
+		"carton": "{count, plural, one {# brique entamée} other {# briques entamées}}"
+	},
+	"including": "dont {containers}",
 	"loose": "vrac",
 	"states": {
 		"fresh": "Frais",

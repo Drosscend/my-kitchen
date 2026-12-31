@@ -1,6 +1,5 @@
 import { usePage } from '@inertiajs/react';
 import { useState } from 'react';
-import { readableUnit } from '#core/quantity';
 import { type Ingredient } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
 import { search } from '~/lib/search';
@@ -96,18 +95,14 @@ function compare(
 export function useInventoryFilter(ingredients: Ingredient[]) {
 	const t = useTranslate();
 	const { locale } = usePage().props;
-	const { unitLabel } = useQuantityFormat();
+	const { stockParts, unitLabel } = useQuantityFormat();
 	const [filters, setFilters] = useState(DEFAULT_FILTERS);
 	const [sort, setSort] = useState<InventorySort>({ field: 'name', isDescending: false });
 
 	function labelOf(ingredient: Ingredient, field: 'unit' | 'category' | 'state') {
 		switch (field) {
-			case 'unit': {
-				const { unit } = readableUnit(ingredient.quantity, ingredient.unit, locale);
-
-				return unitLabel({ ...ingredient, unit }, 1);
-			}
-
+			case 'unit':
+				return unitLabel(stockParts(ingredient), 1);
 			case 'category':
 				return t(`catalog.categories.${ingredient.category}`);
 			case 'state':

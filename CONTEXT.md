@@ -40,7 +40,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Batch** ("Lot", or "Achat" when it is edited): a part of the stock of an ingredient sharing one expiry date, or none. One added by hand to a fresh product needs its date, or the explicit choice of none. Its sheet gives each batch its own "−" and "+", and "J’en ai racheté" adds one. "Fini", offered only once its date is short or past, takes the whole of it out; "Retirer", in its form, does so at any time. Both can be undone for a moment.
 
-**Container** ("Contenant"): what a batch comes in: a jar, a packet, a box, a bottle or a carton, or none ("vrac" for a loose weight). Its **size** ("Taille") is what one of them holds, when it is known: 840 g in jars of 420 g are two jars. The same product keeps one ingredient, whatever the sizes.
+**Container** ("Contenant"): what a batch comes in: a jar, a packet, a box, a bottle or a carton, or none ("vrac" for a loose weight). Its **size** ("Taille") is what one of them holds, when it is known: 840 g in jars of 420 g are two jars, and the pantry says so ("2 pots", "de 420 g"). Once one is opened, or two sizes differ, it says the weight first ("600 g", "dont 1 pot entamé"). The same product keeps one ingredient, whatever the sizes.
 
 **Expiry date**: a use by date (DLC), a safety limit, or a best before date (DDM), a quality one. A calendar day, reached by the clock of each member.
 

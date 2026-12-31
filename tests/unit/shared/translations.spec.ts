@@ -66,6 +66,7 @@ test.group('Translations', () => {
 			...INGREDIENT_UNIT_VALUES.map((unit) => `catalog.units.${unit}`),
 			...['kg', 'cL', 'L'].map((unit) => `catalog.units.${unit}`),
 			...CONTAINER_VALUES.map((container) => `catalog.containers.${container}`),
+			...CONTAINER_VALUES.map((container) => `catalog.opened_containers.${container}`),
 			...INGREDIENT_STATE_VALUES.map((state) => `catalog.states.${state}`),
 			...EXPIRY_KIND_VALUES.map((kind) => `catalog.expiry_kinds.${kind}`),
 			...AISLE_VALUES.map((aisle) => `catalog.aisles.${aisle}`),

@@ -31,6 +31,16 @@
 		"carton": "{count, plural, one {karton} other {kartons}}"
 	},
 	"containers_of_size": "{containers} van {size}",
+	"of_size": "van {size}",
+	"in_containers": "in {containers}",
+	"opened_containers": {
+		"jar": "{count, plural, one {# geopende pot} other {# geopende potten}}",
+		"packet": "{count, plural, one {# geopend pak} other {# geopende pakken}}",
+		"box": "{count, plural, one {# geopend blik} other {# geopende blikken}}",
+		"bottle": "{count, plural, one {# geopende fles} other {# geopende flessen}}",
+		"carton": "{count, plural, one {# geopend karton} other {# geopende kartons}}"
+	},
+	"including": "waarvan {containers}",
 	"loose": "los",
 	"states": {
 		"fresh": "Vers",

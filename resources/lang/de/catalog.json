@@ -31,6 +31,16 @@
 		"carton": "{count, plural, one {Karton} other {Kartons}}"
 	},
 	"containers_of_size": "{containers} à {size}",
+	"of_size": "à {size}",
+	"in_containers": "auf {containers}",
+	"opened_containers": {
+		"jar": "{count, plural, one {# angebrochenes Glas} other {# angebrochene Gläser}}",
+		"packet": "{count, plural, one {# angebrochenes Päckchen} other {# angebrochene Päckchen}}",
+		"box": "{count, plural, one {# angebrochene Dose} other {# angebrochene Dosen}}",
+		"bottle": "{count, plural, one {# angebrochene Flasche} other {# angebrochene Flaschen}}",
+		"carton": "{count, plural, one {# angebrochener Karton} other {# angebrochene Kartons}}"
+	},
+	"including": "davon {containers}",
 	"loose": "lose",
 	"states": {
 		"fresh": "Frisch",
