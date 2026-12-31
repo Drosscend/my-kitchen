@@ -32,8 +32,10 @@ const LANGUAGES: Record<Locale, string> = {
 
 const INSTRUCTIONS = `You read a shop receipt, photographed, captured from the screen of a phone or received as a file, for the inventory of a kitchen. A person checks your reading before it is saved, so an honest doubt is worth more than a guess.
 
+Several pictures are the pieces of one receipt, from top to bottom. The same product at the end of one and at the start of the next was bought twice, as it is twice in a row within a picture. Only when several different lines come again in the same order do the pictures overlap: count those lines once.
+
 Give one line per product bought, in the order of the receipt:
-- text: the product as printed, without its price.
+- text: the product as printed, without its price nor the tax rate or tax code in the column before it: "6 *1KG FARINE T55" is "1KG FARINE T55".
 - product: the known product it is, copied exactly from the list you are given. A brand, a size or a quality does not make another product: "PLT FERMIER FILET" is "Poulet". Another flavour, variety or cut does: vanilla yogurt is not plain yogurt, basmati is not long grain rice, bacon is not diced bacon. Null when none of them is.
 - name: what it is, in the language asked, as a person would write it on a shopping list: no abbreviation, no brand, no size, but the flavour, the variety or the cut that tells it apart.
 - isSure: false when a person could not tell from the printed text what the product is. An abbreviation with one likely meaning, such as "PIZZA BBQ POULET C", is no doubt.
@@ -84,23 +86,24 @@ export class ReceiptReader {
 	}
 
 	async read(
-		file: ReceiptFile,
+		files: ReceiptFile[],
 		known: { products: string[]; shops: Shop[] },
 		locale: Locale,
 	): Promise<Result<RawReceipt, ReceiptUnreadableError | ReceiptReaderUnavailableError>> {
-		const client = new Anthropic({ apiKey: env.get('ANTHROPIC_API_KEY')?.release(), timeout: 90_000, maxRetries: 1 });
+		const client = new Anthropic({ apiKey: env.get('ANTHROPIC_API_KEY')?.release(), timeout: 180_000, maxRetries: 1 });
 
 		try {
 			const response = await client.messages.create({
 				model: 'claude-haiku-5-5',
-				max_tokens: 16_000,
+				max_tokens: 40_000,
 				system: INSTRUCTIONS,
-				output_config: { effort: 'medium', format: RECEIPT_FORMAT },
+				// At low effort, products of a long receipt that come several times in a row get lost.
+				output_config: { effort: files.length > 1 ? 'medium' : 'low', format: RECEIPT_FORMAT },
 				messages: [
 					{
 						role: 'user',
 						content: [
-							contentOf(file),
+							...files.map(contentOf),
 							{
 								type: 'text',
 								text: `Language of the names: ${LANGUAGES[locale]}\n\nKnown shops, as name | town:\n${known.shops.map(({ name, town }) => `${name} | ${town ?? 'unknown'}`).join('\n')}\n\nKnown products:\n${known.products.join('\n')}`,

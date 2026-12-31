@@ -1,12 +1,14 @@
 import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { sql } from 'kysely';
+import { ok } from '#core/result';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { db } from '#shared/services/db';
 import { inDays } from '#tests/helpers/dates';
 import { householdPath, ownHousehold } from '#tests/helpers/households';
 import { assertRedirectedTo } from '#tests/helpers/http';
+import { fakeReceiptReader, RECEIPT, restoreReceiptReader } from '#tests/helpers/receipts';
 import { addRecipe, BREAD } from '#tests/helpers/recipes';
 import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
@@ -14,6 +16,11 @@ import { createUser } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
 import type { AmountInput } from '#inventory/domain/amount';
 import type { NewShoppingItem } from '#inventory/domain/shopping_item';
+
+/**
+ * What the server recognises a photo by, whatever its name.
+ */
+const JPEG_START = Buffer.from([0xff, 0xd8, 0xff, 0xe0]);
 
 async function addMilk(user: User, quantity = 2000) {
 	const addIngredient = await app.container.make(AddIngredient);
@@ -538,5 +545,27 @@ test.group('Shopping list', (group) => {
 		assert.containsSubset(adaItems, [{ name: 'Poireaux', taken_quantity: null }]);
 		const bobItems = await storedItems(bob);
 		assert.lengthOf(bobItems, 0);
+	});
+
+	test('reads the pictures of a long receipt as one, in their order', async ({ client, assert, cleanup }) => {
+		cleanup(() => restoreReceiptReader());
+		const ada = await createUser('ada@example.com');
+		const path = await householdPath(ada);
+		const reader = fakeReceiptReader(ok(RECEIPT));
+		const pictures = [1, 2, 3, 4, 5, 6].map((part) => Buffer.concat([JPEG_START, Buffer.from([part])]));
+		const request = client.post(`${path}/shopping/receipts`).loginAs(ada).field('isLast', 'true');
+
+		for (const picture of pictures) {
+			request.file('receipt[]', picture, { filename: 'receipt.jpg' });
+		}
+
+		await request;
+
+		const readings = await db.selectFrom('receipt_readings').select('id').execute();
+		assert.lengthOf(readings, 1);
+		assert.deepEqual(
+			reader.files.map(({ data }) => data),
+			pictures.map((picture) => picture.toString('base64')),
+		);
 	});
 });

@@ -48,10 +48,14 @@ const MAX_BASE64_LENGTH = 8_388_608;
 export class ReadReceipt {
 	static readonly validator = vine.create({
 		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
-		file: vine.object({
-			mediaType: vine.enum(RECEIPT_FILE_TYPES),
-			data: vine.string().minLength(1).maxLength(MAX_BASE64_LENGTH),
-		}),
+		files: vine
+			.array(
+				vine.object({
+					mediaType: vine.enum(RECEIPT_FILE_TYPES),
+					data: vine.string().minLength(1).maxLength(MAX_BASE64_LENGTH),
+				}),
+			)
+			.minLength(1),
 	});
 
 	constructor(
@@ -68,7 +72,7 @@ export class ReadReceipt {
 	) {}
 
 	async execute(actor: User, input: InferInput<typeof ReadReceipt.validator>): Promise<ReadReceiptResult> {
-		const { householdId, file } = await ReadReceipt.validator.validate(input);
+		const { householdId, files } = await ReadReceipt.validator.validate(input);
 		const products = await this.pantryProducts.execute(actor, householdId);
 		const items = await this.shoppingList.execute(actor, householdId);
 
@@ -101,7 +105,7 @@ export class ReadReceipt {
 		}
 
 		const names = new Set([...items, ...products].map(({ name }) => name));
-		const raw = await this.reader.read(file, { products: [...names], shops }, actor.locale);
+		const raw = await this.reader.read(files, { products: [...names], shops }, actor.locale);
 
 		if (!raw.ok) {
 			if (raw.error.type === 'receipt_reader_unavailable') {

@@ -1,7 +1,10 @@
 {
 	"scan": "Scansiona uno scontrino",
+	"how_many": "Queste foto mostrano…",
+	"one_in_parts": "Un solo scontrino, in più parti",
+	"one_per_photo": "{count, plural, one {# scontrino} other {# scontrini diversi}}",
 	"reading": "Lettura dello scontrino",
-	"wait": "Meno di un minuto",
+	"wait": "Fino a due minuti per uno scontrino lungo",
 	"progress": "Scontrino {current} di {total}",
 	"bad_photo": "Questo file non si apre",
 	"to_check": "{count, plural, one {# scontrino da controllare} other {# scontrini da controllare}}",
@@ -22,5 +25,5 @@
 	"title": "Scontrini",
 	"scanned_this_month": "Scansionati questo mese",
 	"usage": "{count} su {limit}",
-	"too_large": "Questo file è troppo pesante: al massimo 6 MB"
+	"too_large": "Questo scontrino è troppo pesante: al massimo 6 MB"
 }

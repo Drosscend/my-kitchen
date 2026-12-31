@@ -1,7 +1,10 @@
 {
 	"scan": "Scan a receipt",
+	"how_many": "These photos show…",
+	"one_in_parts": "One receipt, in several parts",
+	"one_per_photo": "{count, plural, one {# receipt} other {# different receipts}}",
 	"reading": "Reading the receipt",
-	"wait": "Less than a minute",
+	"wait": "Up to two minutes for a long receipt",
 	"progress": "Receipt {current} of {total}",
 	"bad_photo": "This file does not open",
 	"to_check": "{count, plural, one {# receipt to check} other {# receipts to check}}",
@@ -22,5 +25,5 @@
 	"title": "Receipts",
 	"scanned_this_month": "Scanned this month",
 	"usage": "{count} of {limit}",
-	"too_large": "This file is too large: 6 MB at most"
+	"too_large": "This receipt is too large: 6 MB at most"
 }

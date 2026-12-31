@@ -19,7 +19,7 @@ import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 
-const FILE = { mediaType: 'image/jpeg', data: 'cGhvdG8=' } as const;
+const FILES = [{ mediaType: 'image/jpeg', data: 'cGhvdG8=' } as const];
 
 const BOUGHT_CHICKEN = {
 	name: 'Poulet',
@@ -154,7 +154,7 @@ test.group('Receipts', (group) => {
 		const readReceipt = await app.container.make(ReadReceipt);
 		const receipts = await app.container.make(ReceiptsToCheckQuery);
 
-		const read = await readReceipt.execute(ada, { householdId, file: FILE });
+		const read = await readReceipt.execute(ada, { householdId, files: FILES });
 
 		const toCheck = await receipts.execute(bob, household);
 		assert.sameMembers(reader.known.products, ['Poulet', 'Lessive', 'Lait']);
@@ -167,12 +167,12 @@ test.group('Receipts', (group) => {
 		const { ada, householdId } = await kitchen();
 		fakeReceiptReader({ ok: false, error: { type: 'receipt_reader_unavailable' } });
 		const unavailable = await app.container.make(ReadReceipt);
-		const first = await unavailable.execute(ada, { householdId, file: FILE });
+		const first = await unavailable.execute(ada, { householdId, files: FILES });
 		const afterFirst = await db.selectFrom('receipt_readings').select('id').execute();
 		fakeReceiptReader({ ok: false, error: { type: 'receipt_unreadable' } });
 		const unreadable = await app.container.make(ReadReceipt);
 
-		const second = await unreadable.execute(ada, { householdId, file: FILE });
+		const second = await unreadable.execute(ada, { householdId, files: FILES });
 
 		const afterSecond = await db.selectFrom('receipt_readings').select('content').execute();
 		assert.deepEqual(first, { ok: false, error: { type: 'receipt_reader_unavailable' } });
@@ -198,14 +198,14 @@ test.group('Receipts', (group) => {
 		const { id } = await db.selectFrom('receipt_readings').select('id').executeTakeFirstOrThrow();
 		await discard.execute(ada, { householdId, id });
 
-		const refused = await readReceipt.execute(ada, { householdId, file: FILE });
-		const elsewhere = await readReceipt.execute(ada, { householdId: otherHousehold.toString(), file: FILE });
-		const byBob = await readReceipt.execute(bob, { householdId, file: FILE });
+		const refused = await readReceipt.execute(ada, { householdId, files: FILES });
+		const elsewhere = await readReceipt.execute(ada, { householdId: otherHousehold.toString(), files: FILES });
+		const byBob = await readReceipt.execute(bob, { householdId, files: FILES });
 		await db
 			.updateTable('receipt_readings')
 			.set({ created_at: new Date('2026-01-15') })
 			.execute();
-		const nextMonth = await readReceipt.execute(ada, { householdId, file: FILE });
+		const nextMonth = await readReceipt.execute(ada, { householdId, files: FILES });
 
 		assert.deepEqual(refused, {
 			ok: false,
@@ -308,7 +308,7 @@ test.group('Receipts', (group) => {
 			lines: [BOUGHT_CHICKEN],
 		});
 
-		const readAgain = await readReceipt.execute(bob, { householdId, file: FILE });
+		const readAgain = await readReceipt.execute(bob, { householdId, files: FILES });
 
 		const nextDay = await storeReceipt.execute(bob, {
 			...receipt,
@@ -351,7 +351,7 @@ test.group('Receipts', (group) => {
 
 		const reader = fakeReceiptReader(ok({ ...RECEIPT, lines }));
 		const readReceipt = await app.container.make(ReadReceipt);
-		await readReceipt.execute(bob, { householdId, file: FILE });
+		await readReceipt.execute(bob, { householdId, files: FILES });
 
 		const toCheck = await receipts.execute(bob, household);
 		assert.deepEqual(reader.known.shops, [
@@ -395,7 +395,7 @@ test.group('Receipts', (group) => {
 		const before = await stockAndList();
 
 		const refusals = [
-			await readReceipt.execute(eve, { householdId, file: FILE }),
+			await readReceipt.execute(eve, { householdId, files: FILES }),
 			await discard.execute(eve, { householdId, id }),
 			await storeReceipt.execute(eve, {
 				householdId,

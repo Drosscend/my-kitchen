@@ -1,7 +1,10 @@
 {
 	"scan": "Scanner un ticket",
+	"how_many": "Ces photos montrent…",
+	"one_in_parts": "Un seul ticket, en plusieurs parties",
+	"one_per_photo": "{count, plural, one {# ticket} other {# tickets différents}}",
 	"reading": "Lecture du ticket",
-	"wait": "Moins d’une minute",
+	"wait": "Jusqu’à deux minutes pour un long ticket",
 	"progress": "Ticket {current} sur {total}",
 	"bad_photo": "Ce fichier ne s’ouvre pas",
 	"to_check": "{count, plural, one {# ticket à vérifier} other {# tickets à vérifier}}",
@@ -22,5 +25,5 @@
 	"title": "Tickets de caisse",
 	"scanned_this_month": "Scannés ce mois-ci",
 	"usage": "{count} sur {limit}",
-	"too_large": "Ce fichier est trop lourd : 6 Mo au plus"
+	"too_large": "Ce ticket est trop lourd : 6 Mo au plus"
 }

@@ -1,7 +1,10 @@
 {
 	"scan": "Escanear un tique",
+	"how_many": "Estas fotos muestran…",
+	"one_in_parts": "Un solo tique, en varias partes",
+	"one_per_photo": "{count, plural, one {# tique} other {# tiques distintos}}",
 	"reading": "Leyendo el tique",
-	"wait": "Menos de un minuto",
+	"wait": "Hasta dos minutos para un tique largo",
 	"progress": "Tique {current} de {total}",
 	"bad_photo": "Este archivo no se abre",
 	"to_check": "{count, plural, one {# tique por revisar} other {# tiques por revisar}}",
@@ -22,5 +25,5 @@
 	"title": "Tiques de compra",
 	"scanned_this_month": "Escaneados este mes",
 	"usage": "{count} de {limit}",
-	"too_large": "Este archivo pesa demasiado: 6 MB como máximo"
+	"too_large": "Este tique pesa demasiado: 6 MB como máximo"
 }

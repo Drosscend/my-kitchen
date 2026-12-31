@@ -17,19 +17,31 @@ export default class ReadReceiptController {
 	constructor(private readonly readReceipt: ReadReceipt) {}
 
 	async execute({ request, response, auth, householdId, session, params }: HttpContext) {
-		const file = request.file('receipt', { size: '6mb', extnames: Object.keys(MEDIA_TYPES) });
-		const mediaType = Object.entries(MEDIA_TYPES).find(([extname]) => extname === file?.extname)?.[1];
+		const uploads = request.files('receipt', { size: '6mb', extnames: Object.keys(MEDIA_TYPES) });
+		const files = [];
 
-		if (!file?.isValid || !file.tmpPath || !mediaType) {
+		for (const { extname, isValid, tmpPath } of uploads) {
+			const mediaType = Object.entries(MEDIA_TYPES).find(([name]) => name === extname)?.[1];
+
+			if (!tmpPath) {
+				continue;
+			}
+
+			const data = await readFile(tmpPath, 'base64');
+			await unlink(tmpPath);
+
+			if (isValid && mediaType) {
+				files.push({ mediaType, data });
+			}
+		}
+
+		if (files.length === 0 || files.length < uploads.length) {
 			throw new OperationRefused({ type: 'receipt_unreadable' });
 		}
 
-		const data = await readFile(file.tmpPath, 'base64');
-		await unlink(file.tmpPath);
-
 		const result = await this.readReceipt.execute(auth.getUserOrFail(), {
 			householdId: householdId.toString(),
-			file: { mediaType, data },
+			files,
 		});
 
 		session.flash('event', { name: 'receipt-read', data: { outcome: result.ok ? 'ok' : result.error.type } });

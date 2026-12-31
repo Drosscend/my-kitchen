@@ -50,7 +50,7 @@
 	"already_taken_out": "De ingrediënten van dit recept zijn al uit de voorraad gehaald",
 	"shopping_trip_not_found": "Winkelbezoek niet gevonden",
 	"non_food_over_total": "Non-food is meer dan het totaal",
-	"receipt_unreadable": "Deze kassabon is niet te lezen. Leg hem plat en goed verlicht neer en fotografeer hem helemaal.",
+	"receipt_unreadable": "Deze kassabon is niet te lezen. Leg hem plat en goed verlicht neer en maak meerdere foto’s als hij lang is.",
 	"receipt_reader_unavailable": "Kassabonnen kunnen nu niet worden gelezen. Je kunt je aankopen zonder kassabon opruimen.",
 	"receipt_quota_reached": "Je hebt deze maand {limit} kassabonnen gelezen, het maximum. Volgende maand kan het weer.",
 	"receipt_not_found": "Deze kassabon is al opgeruimd of weggegooid",

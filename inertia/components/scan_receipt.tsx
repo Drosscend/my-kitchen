@@ -1,34 +1,41 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { CameraIcon } from 'lucide-react';
 import { type ComponentProps, useRef, useState } from 'react';
+import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { ReceiptReading } from '~/components/receipt_reading';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { toast } from '~/components/ui/toast';
-import { shrinkPhoto } from '~/lib/receipt_photo';
+import { receiptPictures } from '~/lib/receipt_photo';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 
 /**
  * A little under the 6 MB the server lets through, which count the whole form.
  */
-const MAX_FILE_BYTES = 6_000_000;
+const MAX_RECEIPT_BYTES = 6_000_000;
 
 type ScanReceiptProps = Omit<ComponentProps<typeof Button>, 'onClick' | 'children'>;
 
 /**
- * Several files are several receipts, read one after the other: old ones come in a pile.
+ * Several photos are one long receipt taken in parts, or a pile of old ones read one after the other: only the member knows.
  */
 export function ScanReceipt(props: ScanReceiptProps) {
 	const t = useTranslate();
 	const household = useHousehold();
 	const router = useRouter();
 	const input = useRef<HTMLInputElement>(null);
+	const [photos, setPhotos] = useState<File[]>([]);
+	const [isAsking, setAsking] = useState(false);
 	const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
 
-	async function send(file: Blob, isLast: boolean) {
+	async function send(pictures: Blob[], isLast: boolean) {
 		const data = new FormData();
-		data.append('receipt', file, file.type === 'application/pdf' ? 'receipt.pdf' : 'receipt.jpg');
+
+		for (const picture of pictures) {
+			data.append('receipt[]', picture, picture.type === 'application/pdf' ? 'receipt.pdf' : 'receipt.jpg');
+		}
+
 		data.append('isLast', String(isLast));
 
 		return new Promise<boolean>((resolve) => {
@@ -46,22 +53,24 @@ export function ScanReceipt(props: ScanReceiptProps) {
 		});
 	}
 
-	async function read(files: File[]) {
-		for (const [index, file] of files.entries()) {
-			setProgress({ current: index + 1, total: files.length });
-			const photo = await shrinkPhoto(file).catch(() => null);
+	async function read(receipts: File[][]) {
+		setAsking(false);
 
-			if (!photo) {
+		for (const [index, files] of receipts.entries()) {
+			setProgress({ current: index + 1, total: receipts.length });
+			const pictures = await receiptPictures(files).catch(() => null);
+
+			if (!pictures) {
 				toast.error(t('receipts.bad_photo'));
 				break;
 			}
 
-			if (photo.size > MAX_FILE_BYTES) {
+			if (pictures.reduce((bytes, { size }) => bytes + size, 0) > MAX_RECEIPT_BYTES) {
 				toast.error(t('receipts.too_large'));
 				break;
 			}
 
-			const isRead = await send(photo, index === files.length - 1);
+			const isRead = await send(pictures, index === receipts.length - 1);
 
 			if (!isRead) {
 				break;
@@ -87,9 +96,33 @@ export function ScanReceipt(props: ScanReceiptProps) {
 				onChange={(event) => {
 					const files = [...(event.target.files ?? [])];
 					event.target.value = '';
-					void read(files);
+
+					if (files.length > 1 && files.every(({ type }) => type.startsWith('image/'))) {
+						setPhotos(files);
+						setAsking(true);
+					} else {
+						void read(files.map((file) => [file]));
+					}
 				}}
 			/>
+			<DialogSheet open={isAsking} onOpenChange={setAsking}>
+				<DialogSheetContent>
+					<DialogHeader>
+						<DialogTitle className="pr-8 text-xl font-extrabold">{t('receipts.how_many')}</DialogTitle>
+					</DialogHeader>
+					<div className="grid gap-3">
+						<Button
+							size="lg"
+							onClick={() => void read([photos.toSorted((first, second) => first.lastModified - second.lastModified)])}
+						>
+							{t('receipts.one_in_parts')}
+						</Button>
+						<Button size="lg" variant="outline" onClick={() => void read(photos.map((photo) => [photo]))}>
+							{t('receipts.one_per_photo', { count: photos.length })}
+						</Button>
+					</div>
+				</DialogSheetContent>
+			</DialogSheet>
 			<Dialog open={progress !== null}>
 				<DialogContent showCloseButton={false}>
 					<DialogHeader>

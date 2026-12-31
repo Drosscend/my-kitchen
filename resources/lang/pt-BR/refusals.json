@@ -50,7 +50,7 @@
 	"already_taken_out": "Os ingredientes desta receita já foram retirados da despensa",
 	"shopping_trip_not_found": "Compra não encontrada",
 	"non_food_over_total": "Os não alimentares passam do total",
-	"receipt_unreadable": "Não consigo ler este cupom. Coloque-o esticado, bem iluminado, e fotografe-o inteiro.",
+	"receipt_unreadable": "Não consigo ler este cupom. Coloque-o esticado, bem iluminado, e tire várias fotos se ele for comprido.",
 	"receipt_reader_unavailable": "A leitura de cupons não está disponível no momento. Você pode guardar suas compras sem cupom.",
 	"receipt_quota_reached": "Você escaneou {limit} cupons neste mês, o máximo. A leitura volta no mês que vem.",
 	"receipt_not_found": "Este cupom já foi guardado ou descartado",

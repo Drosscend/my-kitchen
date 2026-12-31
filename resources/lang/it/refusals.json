@@ -50,7 +50,7 @@
 	"already_taken_out": "Gli ingredienti di questa ricetta sono già stati tolti dalla dispensa",
 	"shopping_trip_not_found": "Spesa non trovata",
 	"non_food_over_total": "I non alimentari superano il totale",
-	"receipt_unreadable": "Non riesco a leggere questo scontrino. Appoggialo in piano, ben illuminato, e fotografalo intero.",
+	"receipt_unreadable": "Non riesco a leggere questo scontrino. Appoggialo in piano, ben illuminato, e fai più foto se è lungo.",
 	"receipt_reader_unavailable": "La lettura degli scontrini non è disponibile al momento. Puoi riporre gli acquisti senza scontrino.",
 	"receipt_quota_reached": "Hai scansionato {limit} scontrini questo mese, il massimo. La lettura riprende il mese prossimo.",
 	"receipt_not_found": "Questo scontrino è già stato riposto o buttato",

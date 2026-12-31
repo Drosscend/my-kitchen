@@ -1,7 +1,10 @@
 {
 	"scan": "Skanuj paragon",
+	"how_many": "Te zdjęcia pokazują…",
+	"one_in_parts": "Jeden paragon w kilku częściach",
+	"one_per_photo": "{count, plural, one {# paragon} few {# różne paragony} many {# różnych paragonów} other {# różnego paragonu}}",
 	"reading": "Odczytywanie paragonu",
-	"wait": "Mniej niż minuta",
+	"wait": "Do dwóch minut przy długim paragonie",
 	"progress": "Paragon {current} z {total}",
 	"bad_photo": "Tego pliku nie da się otworzyć",
 	"to_check": "{count, plural, one {# paragon do sprawdzenia} few {# paragony do sprawdzenia} many {# paragonów do sprawdzenia} other {# paragonu do sprawdzenia}}",
@@ -22,5 +25,5 @@
 	"title": "Paragony",
 	"scanned_this_month": "Zeskanowane w tym miesiącu",
 	"usage": "{count} z {limit}",
-	"too_large": "Ten plik jest za duży: najwyżej 6 MB"
+	"too_large": "Ten paragon jest za duży: najwyżej 6 MB"
 }

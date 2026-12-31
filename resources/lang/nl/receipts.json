@@ -1,7 +1,10 @@
 {
 	"scan": "Kassabon scannen",
+	"how_many": "Deze foto’s tonen…",
+	"one_in_parts": "Eén kassabon, in delen",
+	"one_per_photo": "{count, plural, one {# kassabon} other {# verschillende kassabonnen}}",
 	"reading": "Kassabon wordt gelezen",
-	"wait": "Minder dan een minuut",
+	"wait": "Tot twee minuten voor een lange kassabon",
 	"progress": "Kassabon {current} van {total}",
 	"bad_photo": "Dit bestand gaat niet open",
 	"to_check": "{count, plural, one {# kassabon te controleren} other {# kassabonnen te controleren}}",
@@ -22,5 +25,5 @@
 	"title": "Kassabonnen",
 	"scanned_this_month": "Deze maand gescand",
 	"usage": "{count} van {limit}",
-	"too_large": "Dit bestand is te groot: hoogstens 6 MB"
+	"too_large": "Deze kassabon is te groot: hoogstens 6 MB"
 }

@@ -50,7 +50,7 @@
 	"already_taken_out": "Die Zutaten dieses Rezepts sind schon aus dem Vorrat genommen",
 	"shopping_trip_not_found": "Einkauf nicht gefunden",
 	"non_food_over_total": "Non-Food übersteigt die Summe",
-	"receipt_unreadable": "Dieser Kassenbon ist nicht lesbar. Leg ihn flach und gut beleuchtet hin und fotografiere ihn ganz.",
+	"receipt_unreadable": "Dieser Kassenbon ist nicht lesbar. Leg ihn flach und gut beleuchtet hin und mach mehrere Fotos, wenn er lang ist.",
 	"receipt_reader_unavailable": "Kassenbons können gerade nicht gelesen werden. Du kannst deine Einkäufe ohne einräumen.",
 	"receipt_quota_reached": "Du hast diesen Monat {limit} Kassenbons gelesen, mehr geht nicht. Nächsten Monat geht es weiter.",
 	"receipt_not_found": "Dieser Kassenbon wurde schon eingeräumt oder verworfen",

@@ -15,7 +15,7 @@ const bodyParserConfig = defineConfig({
 		types: ['multipart/form-data'],
 		autoProcess: ['/households/:household/shopping/receipts'],
 		limit: '6mb',
-		maxFields: 5,
+		maxFields: 20,
 	},
 });
 

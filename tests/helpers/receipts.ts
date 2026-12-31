@@ -54,9 +54,11 @@ type Answer = Awaited<ReturnType<ReceiptReader['read']>>;
  */
 export function fakeReceiptReader(answer: Answer) {
 	class FakeReceiptReader extends ReceiptReader {
+		files: Parameters<ReceiptReader['read']>[0] = [];
 		known: Parameters<ReceiptReader['read']>[1] = { products: [], shops: [] };
 
-		override async read(...[, known]: Parameters<ReceiptReader['read']>) {
+		override async read(...[files, known]: Parameters<ReceiptReader['read']>) {
+			this.files = files;
 			this.known = known;
 
 			return answer;

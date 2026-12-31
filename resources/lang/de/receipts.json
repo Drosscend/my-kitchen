@@ -1,7 +1,10 @@
 {
 	"scan": "Kassenbon scannen",
+	"how_many": "Diese Fotos zeigen…",
+	"one_in_parts": "Einen Kassenbon in mehreren Teilen",
+	"one_per_photo": "{count, plural, one {# Kassenbon} other {# verschiedene Kassenbons}}",
 	"reading": "Kassenbon wird gelesen",
-	"wait": "Weniger als eine Minute",
+	"wait": "Bis zu zwei Minuten bei einem langen Kassenbon",
 	"progress": "Kassenbon {current} von {total}",
 	"bad_photo": "Diese Datei lässt sich nicht öffnen",
 	"to_check": "{count, plural, one {# Kassenbon zu prüfen} other {# Kassenbons zu prüfen}}",
@@ -22,5 +25,5 @@
 	"title": "Kassenbons",
 	"scanned_this_month": "Diesen Monat gescannt",
 	"usage": "{count} von {limit}",
-	"too_large": "Diese Datei ist zu groß: höchstens 6 MB"
+	"too_large": "Dieser Kassenbon ist zu groß: höchstens 6 MB"
 }

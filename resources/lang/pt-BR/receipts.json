@@ -1,7 +1,10 @@
 {
 	"scan": "Escanear um cupom",
+	"how_many": "Estas fotos mostram…",
+	"one_in_parts": "Um só cupom, em várias partes",
+	"one_per_photo": "{count, plural, one {# cupom} other {# cupons diferentes}}",
 	"reading": "Lendo o cupom",
-	"wait": "Menos de um minuto",
+	"wait": "Até dois minutos para um cupom longo",
 	"progress": "Cupom {current} de {total}",
 	"bad_photo": "Este arquivo não abre",
 	"to_check": "{count, plural, one {# cupom para conferir} other {# cupons para conferir}}",
@@ -22,5 +25,5 @@
 	"title": "Cupons fiscais",
 	"scanned_this_month": "Escaneados neste mês",
 	"usage": "{count} de {limit}",
-	"too_large": "Este arquivo é grande demais: no máximo 6 MB"
+	"too_large": "Este cupom é grande demais: no máximo 6 MB"
 }
