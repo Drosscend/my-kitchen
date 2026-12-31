@@ -10,6 +10,7 @@ import {
 } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { valueOf } from '#tests/helpers/results';
+import type { IngredientUnit } from '#inventory/domain/catalog';
 
 const CREATED_AT = new Date('2026-01-01T00:00:00Z');
 
@@ -21,12 +22,12 @@ function packets(id: string, quantity: number): IngredientBatchProperties {
 	return { ...batch(id, quantity, id === 'a' ? '2026-03-12' : '2026-03-20'), container: 'packet' };
 }
 
-function makeIngredient(batches: IngredientBatchProperties[]) {
+function makeIngredient(batches: IngredientBatchProperties[], unit: IngredientUnit = 'piece') {
 	return Ingredient.create({
 		id: IngredientIdentifier.generate(),
 		householdId: HouseholdIdentifier.generate(),
 		name: 'Yaourts',
-		unit: 'piece',
+		unit,
 		category: 'dairy',
 		state: 'fresh',
 		lowStockThreshold: 0,
@@ -211,6 +212,46 @@ test.group('Ingredient', () => {
 			['joined', 7],
 			['other', 2],
 		]);
+	});
+
+	test('adjusts one batch in its own unit, without touching the others or its date', ({ assert }) => {
+		const tins = { container: 'box', size: 400, sizeUnit: 'g' } as const;
+
+		const spinach = makeIngredient(
+			[
+				{ ...batch('old', 800, '2022-12-01'), ...tins },
+				{ ...batch('new', 800, '2027-01-01'), ...tins },
+			],
+			'g',
+		);
+
+		const flour = makeIngredient([{ ...batch('a', 3, null), container: 'packet', size: 1000, sizeUnit: 'g' }]);
+
+		const opened = valueOf(spinach.withBatchAdjusted('new', -400, new Date()));
+		const restocked = valueOf(spinach.withBatchAdjusted('old', 400, new Date()));
+		const emptied = valueOf(spinach.withBatchAdjusted('old', -1000, new Date()));
+		const weighed = valueOf(flour.withBatchAdjusted('a', -1000, new Date()));
+
+		assert.deepEqual(quantities(opened.ingredient), [
+			['old', 800],
+			['new', 400],
+		]);
+		assert.deepEqual(opened.taken, {
+			quantity: 400,
+			unit: 'g',
+			container: 'box',
+			size: 400,
+			expiry: { on: '2027-01-01', kind: 'use_by' },
+		});
+		assert.deepEqual(quantities(restocked.ingredient)[0], ['old', 1200]);
+		assert.equal(restocked.taken.quantity, 0);
+		assert.deepEqual(quantities(emptied.ingredient), [['new', 800]]);
+		assert.equal(emptied.taken.quantity, 800);
+		assert.equal(weighed.taken.quantity, 1000);
+		assert.deepEqual(spinach.withBatchAdjusted('nope', -1, new Date()), {
+			ok: false,
+			error: { type: 'batch_not_found' },
+		});
 	});
 
 	test('gives a new date the default kind of the category', ({ assert }) => {

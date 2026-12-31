@@ -10,7 +10,7 @@ function pressed(quantity: number, button: 'minus' | 'plus', times: number) {
 
 	for (let press = 0; press < times; press++) {
 		const current = quantities.at(-1) ?? 0;
-		const step = stockStep({ quantity: current, unit: 'g', batches: [LOOSE] }, button);
+		const step = stockStep({ quantity: current, unit: 'g', ...LOOSE }, button);
 		quantities.push(button === 'minus' ? current - step : current + step);
 	}
 
@@ -31,14 +31,13 @@ test.group('Stock step', () => {
 		assert.deepEqual(pressed(3, 'minus', 1), [3, 0]);
 	});
 
-	test('counts by whole packs until one is opened or differs', ({ assert }) => {
-		assert.equal(stockStep({ quantity: 840, unit: 'g', batches: [JAR, JAR] }, 'minus'), 420);
-		assert.equal(stockStep({ quantity: 420, unit: 'g', batches: [JAR] }, 'plus'), 420);
-		assert.equal(stockStep({ quantity: 700, unit: 'g', batches: [JAR, JAR] }, 'minus'), 100);
-		assert.equal(stockStep({ quantity: 840, unit: 'g', batches: [JAR, LOOSE] }, 'minus'), 40);
+	test('counts by whole packs until one is opened', ({ assert }) => {
+		assert.equal(stockStep({ quantity: 840, unit: 'g', ...JAR }, 'minus'), 420);
+		assert.equal(stockStep({ quantity: 420, unit: 'g', ...JAR }, 'plus'), 420);
+		assert.equal(stockStep({ quantity: 700, unit: 'g', ...JAR }, 'minus'), 100);
 	});
 
 	test('counts pieces one by one', ({ assert }) => {
-		assert.equal(stockStep({ quantity: 60, unit: 'piece', batches: [LOOSE] }, 'minus'), 1);
+		assert.equal(stockStep({ quantity: 60, unit: 'piece', ...LOOSE }, 'minus'), 1);
 	});
 });

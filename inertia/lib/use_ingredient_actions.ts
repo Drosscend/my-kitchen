@@ -1,8 +1,9 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { useState } from 'react';
-import { roundQuantity } from '#core/quantity';
+import { roundQuantity, totalAmount } from '#core/quantity';
 import { type Batch, type Ingredient } from '~/lib/catalog';
 import { withItemChanged, withItemRemoved } from '~/lib/optimistic';
+import { stockStep } from '~/lib/stock_step';
 import { useHousehold } from '~/lib/use_household';
 
 export const VISIT_OPTIONS = { preserveScroll: true, preserveState: true } as const;
@@ -43,16 +44,22 @@ export function useIngredientActions(ingredient: Ingredient) {
 		);
 	}
 
-	function adjust(delta: number) {
+	function adjustBatch(batch: Batch, button: 'minus' | 'plus') {
+		const step = stockStep(batch, button);
+		const delta = button === 'minus' ? -step : step;
+
 		router.visit(
-			{ route: 'inventory.adjust', routeParams },
+			{ route: 'inventory.batches.adjust', routeParams: { ...routeParams, batchId: batch.id } },
 			{
 				...VISIT_OPTIONS,
 				data: { delta },
-				optimistic: withItemChanged('ingredients', ingredient.id, (current) => ({
-					...current,
-					quantity: Math.max(0, roundQuantity(current.quantity + delta)),
-				})),
+				optimistic: withItemChanged('ingredients', ingredient.id, (current) => {
+					const batches = current.batches
+						.map((item) => (item.id === batch.id ? { ...item, quantity: roundQuantity(item.quantity + delta) } : item))
+						.filter(({ quantity }) => quantity > 0);
+
+					return { ...current, quantity: 0, ...totalAmount(batches), batches };
+				}),
 			},
 		);
 	}
@@ -85,5 +92,5 @@ export function useIngredientActions(ingredient: Ingredient) {
 		);
 	}
 
-	return { errors, update, updateField, adjust, removeBatch, addToShoppingList, destroy };
+	return { errors, update, updateField, adjustBatch, removeBatch, addToShoppingList, destroy };
 }

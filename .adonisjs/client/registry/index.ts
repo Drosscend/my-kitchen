@@ -440,12 +440,6 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"inventory"],[1,"id"]],
     types: placeholder as Registry['inventory.update']['types'],
   },
-  'inventory.adjust': {
-    methods: ["POST"],
-    pattern: '/households/:household/inventory/:id/adjust',
-    tokens: [[0,"households"],[1,"household"],[0,"inventory"],[1,"id"],[0,"adjust"]],
-    types: placeholder as Registry['inventory.adjust']['types'],
-  },
   'inventory.destroy': {
     methods: ["DELETE"],
     pattern: '/households/:household/inventory/:id',
@@ -463,6 +457,12 @@ const routes = {
     pattern: '/households/:household/inventory/:id/batches/:batchId',
     tokens: [[0,"households"],[1,"household"],[0,"inventory"],[1,"id"],[0,"batches"],[1,"batchId"]],
     types: placeholder as Registry['inventory.batches.update']['types'],
+  },
+  'inventory.batches.adjust': {
+    methods: ["POST"],
+    pattern: '/households/:household/inventory/:id/batches/:batchId/adjust',
+    tokens: [[0,"households"],[1,"household"],[0,"inventory"],[1,"id"],[0,"batches"],[1,"batchId"],[0,"adjust"]],
+    types: placeholder as Registry['inventory.batches.adjust']['types'],
   },
   'inventory.batches.destroy': {
     methods: ["DELETE"],

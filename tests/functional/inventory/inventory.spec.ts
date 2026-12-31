@@ -72,9 +72,21 @@ test.group('Inventory', (group) => {
 		assert.equal(ingredient.name, 'Tomates cerises');
 
 		await client.patch(`${path}/inventory/${ingredient.id}`).loginAs(user).form({ name: 'Tomates', state: 'frozen' });
-		await client.post(`${path}/inventory/${ingredient.id}/adjust`).loginAs(user).form({ delta: -300 });
-		const [adjusted] = await storedIngredients(user);
-		assert.include(adjusted, { name: 'Tomates', state: 'frozen', quantity: 0 });
+		const [batch] = await storedBatches(ingredient.id);
+
+		const adjusted = await client
+			.post(`${path}/inventory/${ingredient.id}/batches/${batch.id}/adjust`)
+			.loginAs(user)
+			.form({ delta: -300 });
+
+		const [emptied] = await storedIngredients(user);
+		assert.include(emptied, { name: 'Tomates', state: 'frozen', quantity: 0 });
+		adjusted.assertFlashMessage('removedBatch', {
+			isFinished: false,
+			ingredientId: ingredient.id,
+			name: 'Tomates',
+			batch: { quantity: 250, unit: 'g', container: null, size: null, expiresOn: null, expiryKind: undefined },
+		});
 
 		await client.delete(`${path}/inventory/${ingredient.id}`).loginAs(user);
 		const ingredients = await storedIngredients(user);
@@ -138,7 +150,12 @@ test.group('Inventory', (group) => {
 
 		const update = await client.patch(`${bobPath}/inventory/${ingredient.id}`).loginAs(bob).form({ name: 'Volées' });
 
-		const adjust = await client.post(`${bobPath}/inventory/${ingredient.id}/adjust`).loginAs(bob).form({ delta: -100 });
+		const [batch] = await storedBatches(ingredient.id);
+
+		const adjust = await client
+			.post(`${bobPath}/inventory/${ingredient.id}/batches/${batch.id}/adjust`)
+			.loginAs(bob)
+			.form({ delta: -100 });
 
 		const remove = await client.delete(`${bobPath}/inventory/${ingredient.id}`).loginAs(bob);
 
@@ -306,7 +323,7 @@ test.group('Inventory', (group) => {
 			ingredients: [{ name: 'Yaourts', quantity: 8, expiryStatus: 'soon', expiresOn: inDays(1), daysLeft: 1 }],
 		});
 
-		await client.post(`${path}/inventory/${ingredient.id}/adjust`).loginAs(user).form({ delta: -5 });
+		await client.patch(`${path}/inventory/${ingredient.id}`).loginAs(user).form({ quantity: 3 });
 		const [batch] = await storedBatches(ingredient.id);
 		const batches = await storedBatches(ingredient.id);
 		assert.deepEqual(batches, [{ id: batch.id, quantity: 3, expiresOn: inDays(10), expiry_kind: 'use_by' }]);

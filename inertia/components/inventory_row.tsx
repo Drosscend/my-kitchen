@@ -20,7 +20,6 @@ import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { type UnitPrice, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
-import { stockStep } from '~/lib/stock_step';
 import { useTranslate } from '~/lib/translate';
 import { useIngredientActions } from '~/lib/use_ingredient_actions';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
@@ -59,7 +58,7 @@ function PriceButton({ ingredient, price }: { ingredient: Ingredient; price: Uni
 
 export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowProps) {
 	const settings = useInventorySettings();
-	const { errors, update, updateField, adjust } = useIngredientActions(ingredient);
+	const { errors, update, updateField, adjustBatch } = useIngredientActions(ingredient);
 	const catalogOptions = useCatalogOptions(catalog);
 	const t = useTranslate();
 	const { props, flash } = usePage();
@@ -72,6 +71,8 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 	const [editedField, setEditing] = useState<EditableField>(null);
 	const [leftField, setLeftField] = useState<EditableField>(null);
 	const quantityErrorId = useId();
+	const [firstBatch, ...otherBatches] = ingredient.batches;
+	const onlyBatch = otherBatches.length === 0 ? firstBatch : undefined;
 	const [draftName, setDraftName] = useState(ingredient.name);
 	const [draftQuantity, setDraftQuantity] = useState(String(shownQuantity));
 	const isFrozen = ingredient.state === 'frozen';
@@ -98,6 +99,17 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 		}
 
 		setEditing(null);
+	}
+
+	/**
+	 * With several batches, or none left, only the sheet tells which date changes.
+	 */
+	function press(button: 'minus' | 'plus') {
+		if (onlyBatch) {
+			adjustBatch(onlyBatch, button);
+		} else {
+			setDialogOpen(true);
+		}
 	}
 
 	function commitQuantity() {
@@ -194,16 +206,16 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 	return (
 		<li
 			ref={row}
-			className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-3.5 py-2.75 transition-colors hover:bg-muted/60 lg:grid-cols-(--row-columns) lg:px-5 lg:py-1.75 xl:gap-x-4"
+			className="grid grid-cols-1 items-center gap-x-2 px-3.5 py-2.75 transition-colors hover:bg-muted/60 lg:grid-cols-(--row-columns) lg:px-5 lg:py-1.75 xl:gap-x-4"
 		>
 			<div className="min-w-0">
 				<button
 					type="button"
 					onClick={() => setDialogOpen(true)}
-					className="flex w-full min-w-0 items-center gap-2.5 text-left lg:hidden"
+					className="flex min-h-11 w-full min-w-0 items-center gap-2.5 text-left lg:hidden"
 				>
 					<CategoryMark category={ingredient.category} className="size-7" />
-					<span className="flex min-w-0 flex-col items-start gap-1">
+					<span className="flex min-w-0 flex-1 flex-col items-start gap-1">
 						<span className="max-w-full truncate text-base font-semibold">{ingredient.name}</span>
 						<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
 							{expiry}
@@ -216,6 +228,11 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 							)}
 						</span>
 					</span>
+					{!isOut && (
+						<span className="shrink-0 text-base font-bold whitespace-nowrap tabular-nums">
+							{format.stock(ingredient)}
+						</span>
+					)}
 				</button>
 
 				<div className="hidden min-w-0 items-center gap-2.5 lg:flex">
@@ -248,14 +265,14 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 				</div>
 			</div>
 
-			<div className="flex flex-col items-center lg:flex-row lg:gap-1.5">
-				<InputGroup className="h-9 w-30 rounded-full bg-card max-lg:h-8 max-lg:w-auto max-lg:border-transparent max-lg:bg-transparent max-lg:shadow-none">
-					<InputGroupAddon align="inline-start" className="max-lg:pl-0">
+			<div className="hidden lg:block">
+				<InputGroup className="h-9 w-30 rounded-full bg-card">
+					<InputGroupAddon align="inline-start">
 						<InputGroupButton
 							size="icon-sm"
-							className="rounded-full text-muted-foreground max-lg:size-7"
+							className="rounded-full text-muted-foreground"
 							aria-label={t('inventory.remove_one', { name: ingredient.name })}
-							onClick={() => adjust(-stockStep(ingredient, 'minus'))}
+							onClick={() => press('minus')}
 							disabled={ingredient.quantity <= 0}
 						>
 							<MinusIcon />
@@ -269,27 +286,28 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 						aria-invalid={Boolean(errors.quantity)}
 						aria-describedby={errors.quantity && quantityErrorId}
 						value={editedField === 'quantity' ? draftQuantity : String(shownQuantity)}
-						onFocus={() => startEditing('quantity')}
+						readOnly={!onlyBatch}
+						onClick={() => onlyBatch || setDialogOpen(true)}
+						onFocus={() => onlyBatch && startEditing('quantity')}
 						onChange={(event) => {
 							setEditing('quantity');
 							setDraftQuantity(event.target.value);
 						}}
 						onBlur={commitQuantity}
 						onKeyDown={(event) => onKeyDown(event, commitQuantity, () => setDraftQuantity(String(shownQuantity)))}
-						className="text-center font-semibold tabular-nums max-lg:w-11 max-lg:flex-none max-lg:px-0! max-lg:text-base max-lg:font-bold"
+						className="text-center font-semibold tabular-nums"
 					/>
-					<InputGroupAddon align="inline-end" className="max-lg:pr-0">
+					<InputGroupAddon align="inline-end">
 						<InputGroupButton
 							size="icon-sm"
-							className="rounded-full bg-muted max-lg:size-7"
+							className="rounded-full bg-muted"
 							aria-label={t('inventory.add_one', { name: ingredient.name })}
-							onClick={() => adjust(stockStep(ingredient, 'plus'))}
+							onClick={() => press('plus')}
 						>
 							<PlusIcon />
 						</InputGroupButton>
 					</InputGroupAddon>
 				</InputGroup>
-				<span className="-mt-0.5 text-[11px] leading-none text-muted-foreground lg:hidden">{unitLabel}</span>
 			</div>
 
 			<span className="hidden truncate text-sm text-muted-foreground lg:block">{unitLabel}</span>

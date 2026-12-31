@@ -150,7 +150,13 @@ test.group('Shopping list', (group) => {
 		async function adjust(delta: number) {
 			const path = await householdPath(user);
 
-			return client.post(`${path}/inventory/${milk.id}/adjust`).loginAs(user).form({ delta });
+			const batch = await db
+				.selectFrom('ingredient_batches')
+				.select('id')
+				.where('ingredient_id', '=', milk.id)
+				.executeTakeFirstOrThrow();
+
+			return client.post(`${path}/inventory/${milk.id}/batches/${batch.id}/adjust`).loginAs(user).form({ delta });
 		}
 
 		const stillEnough = await adjust(-2);
@@ -172,7 +178,7 @@ test.group('Shopping list', (group) => {
 
 		const path = await householdPath(user);
 		await client.delete(`${path}/shopping/${items[0].id}`).loginAs(user);
-		await adjust(0);
+		await client.patch(`${path}/inventory/${milk.id}`).loginAs(user).form({ name: 'Lait entier' });
 		const remaining = await storedItems(user);
 		assert.lengthOf(remaining, 0);
 	});
@@ -183,7 +189,7 @@ test.group('Shopping list', (group) => {
 		await client.post(`${path}/shopping`).loginAs(user).form({ name: 'lait' });
 		const milk = await addMilk(user, 1);
 
-		await client.post(`${path}/inventory/${milk.id}/adjust`).loginAs(user).form({ delta: -1 });
+		await client.patch(`${path}/inventory/${milk.id}`).loginAs(user).form({ quantity: 0 });
 
 		const items = await storedItems(user);
 		assert.lengthOf(items, 1);

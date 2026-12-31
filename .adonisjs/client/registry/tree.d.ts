@@ -142,11 +142,11 @@ export interface ApiDefinition {
     store: typeof routes['inventory.store']
     markdown: typeof routes['inventory.markdown']
     update: typeof routes['inventory.update']
-    adjust: typeof routes['inventory.adjust']
     destroy: typeof routes['inventory.destroy']
     batches: {
       store: typeof routes['inventory.batches.store']
       update: typeof routes['inventory.batches.update']
+      adjust: typeof routes['inventory.batches.adjust']
       destroy: typeof routes['inventory.batches.destroy']
     }
     settings: {

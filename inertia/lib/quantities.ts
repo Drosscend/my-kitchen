@@ -1,7 +1,7 @@
 import { usePage } from '@inertiajs/react';
 import { amountText } from '#core/amount_text';
 import { containerCount } from '#core/quantity';
-import { formatAmount } from '#core/text';
+import { capitalize, formatAmount } from '#core/text';
 import { type Amount } from '~/lib/amount_choice';
 import { useTranslate } from '~/lib/translate';
 
@@ -30,6 +30,33 @@ export function useQuantityFormat() {
 			return value.unit === 'piece' && value.container === null
 				? formatAmount(value.quantity, locale)
 				: amount(count === null ? value : { ...value, quantity: count, unit: 'piece', size: null });
+		},
+		/**
+		 * What a batch is made of, its number apart: "Boîtes de 400 g".
+		 */
+		packs: ({ quantity, unit, container, size }: Amount) => {
+			if (container === null) {
+				return capitalize(unit === 'piece' ? t('catalog.units.piece', { count: quantity }) : t('catalog.loose'));
+			}
+
+			const containers = t(`catalog.containers.${container}`, { count: quantity / (size ?? 1) });
+
+			return capitalize(
+				size === null
+					? containers
+					: t('catalog.containers_of_size', {
+							containers,
+							size: amount({ quantity: size, unit, container: null, size: null }),
+						}),
+			);
+		},
+		/**
+		 * The number beside `packs`, or the weight once a pack is opened.
+		 */
+		packCount: (value: Amount) => {
+			const count = value.unit === 'piece' ? value.quantity : containerCount(value);
+
+			return count === null ? amount({ ...value, container: null, size: null }) : formatAmount(count, locale);
 		},
 		inStock: (value: Stock) =>
 			value.unit === 'piece' && !value.container ? formatAmount(value.quantity, locale) : stock(value),

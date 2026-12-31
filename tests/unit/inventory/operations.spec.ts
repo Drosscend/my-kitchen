@@ -5,7 +5,7 @@ import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { AddIngredientBatch } from '#inventory/actions/add_ingredient_batch';
 import { AddIngredients } from '#inventory/actions/add_ingredients';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
-import { AdjustIngredientQuantity } from '#inventory/actions/adjust_ingredient_quantity';
+import { AdjustIngredientBatch } from '#inventory/actions/adjust_ingredient_batch';
 import { ConsumeIngredients } from '#inventory/actions/consume_ingredients';
 import { MoveShoppingItem } from '#inventory/actions/move_shopping_item';
 import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
@@ -68,8 +68,12 @@ async function storedKitchens() {
 	};
 }
 
+async function storedBatches() {
+	return db.selectFrom('ingredient_batches').select(['id', 'quantity']).orderBy('expires_on').execute();
+}
+
 async function storedQuantities() {
-	const batches = await db.selectFrom('ingredient_batches').select('quantity').orderBy('expires_on').execute();
+	const batches = await storedBatches();
 
 	return batches.map(({ quantity }) => quantity);
 }
@@ -86,7 +90,7 @@ test.group('Inventory operations', (group) => {
 		const addIngredient = await app.container.make(AddIngredient);
 		const addBatch = await app.container.make(AddIngredientBatch);
 		const addIngredients = await app.container.make(AddIngredients);
-		const adjust = await app.container.make(AdjustIngredientQuantity);
+		const adjust = await app.container.make(AdjustIngredientBatch);
 		const consume = await app.container.make(ConsumeIngredients);
 		const remove = await app.container.make(RemoveIngredient);
 		const removeBatch = await app.container.make(RemoveIngredientBatch);
@@ -113,8 +117,8 @@ test.group('Inventory operations', (group) => {
 			await addIngredient.execute(eve, flour),
 			await addIngredients.execute(eve, { householdId, ingredients: [flour] }),
 			await addBatch.execute(eve, { householdId, id, quantity: 1, expiresOn: null }),
-			await adjust.execute(eve, { householdId, id, delta: -1 }),
-			await adjust.execute(eve, { householdId, id: 'unknown', delta: -1 }),
+			await adjust.execute(eve, { householdId, id, batchId: batch.id, delta: -1 }),
+			await adjust.execute(eve, { householdId, id: 'unknown', batchId: batch.id, delta: -1 }),
 			await consume.execute(eve, { householdId, items: [{ id, quantity: 1 }] }),
 			await remove.execute(eve, { householdId, id }),
 			await removeBatch.execute(eve, { householdId, id, batchId: batch.id }),
@@ -426,14 +430,15 @@ test.group('Inventory operations', (group) => {
 
 	test('keeps both changes when two members change the same stock at once', async ({ assert }) => {
 		const { ada, bob, householdId, id } = await sharedKitchen();
-		const adjust = await app.container.make(AdjustIngredientQuantity);
+		const adjust = await app.container.make(AdjustIngredientBatch);
 		const addBatch = await app.container.make(AddIngredientBatch);
 		const consume = await app.container.make(ConsumeIngredients);
 		const update = await app.container.make(UpdateIngredient);
+		const [soonest, latest] = await storedBatches();
 
 		await overlap(
-			() => adjust.execute(ada, { householdId, id, delta: -1 }),
-			() => adjust.execute(bob, { householdId, id, delta: -1 }),
+			() => adjust.execute(ada, { householdId, id, batchId: soonest.id, delta: -1 }),
+			() => adjust.execute(bob, { householdId, id, batchId: soonest.id, delta: -1 }),
 		);
 		const adjusted = await storedQuantities();
 
@@ -444,14 +449,14 @@ test.group('Inventory operations', (group) => {
 		const restocked = await storedQuantities();
 
 		await overlap(
-			() => adjust.execute(ada, { householdId, id, delta: -1 }),
+			() => adjust.execute(ada, { householdId, id, batchId: latest.id, delta: -1 }),
 			() => update.execute(bob, { householdId, id, name: 'Yaourts nature' }),
 		);
 		const renamed = await storedQuantities();
 
 		assert.deepEqual(adjusted, [2, 4]);
 		assert.deepEqual(restocked, [1, 4, 6]);
-		assert.deepEqual(renamed, [4, 6]);
+		assert.deepEqual(renamed, [1, 3, 6]);
 	});
 
 	test('stores the same purchases once when two members put them away together', async ({ assert }) => {
@@ -512,14 +517,14 @@ test.group('Inventory operations', (group) => {
 
 	test('says an item is already listed when its ingredient ran out in the meantime', async ({ assert }) => {
 		const { ada, bob, householdId, id } = await sharedKitchen();
-		const adjust = await app.container.make(AdjustIngredientQuantity);
+		const consume = await app.container.make(ConsumeIngredients);
 		const addBatch = await app.container.make(AddIngredientBatch);
 		const addItems = await app.container.make(AddShoppingItems);
 		const removeItems = await app.container.make(RemoveShoppingItems);
 		const restoreItem = await app.container.make(RestoreShoppingItem);
 
 		const second = await overlap(
-			() => adjust.execute(ada, { householdId, id, delta: -8 }),
+			() => consume.execute(ada, { householdId, items: [{ id, quantity: 8 }] }),
 			() => addItems.execute(bob, { householdId, items: [{ name: 'Yaourts' }] }),
 		);
 
@@ -536,7 +541,7 @@ test.group('Inventory operations', (group) => {
 		const [removed] = valueOf(removal);
 
 		const restored = await overlap(
-			() => adjust.execute(ada, { householdId, id, delta: -1 }),
+			() => consume.execute(ada, { householdId, items: [{ id, quantity: 1 }] }),
 			() =>
 				restoreItem.execute(bob, {
 					householdId,

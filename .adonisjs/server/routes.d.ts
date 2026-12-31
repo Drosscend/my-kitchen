@@ -76,10 +76,10 @@ export type ScannedRoutes = {
     'inventory.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
-    'inventory.adjust': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.batches.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.batches.update': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
+    'inventory.batches.adjust': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
     'inventory.batches.destroy': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
     'inventory.settings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'expiry_warnings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -257,8 +257,8 @@ export type ScannedRoutes = {
     'invitations.accept': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'account.invitations.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'inventory.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'inventory.adjust': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.batches.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'inventory.batches.adjust': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue,'batchId': ParamValue} }
     'shopping.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.purchases.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.restore': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }

@@ -75,6 +75,13 @@ type BatchInput = AmountInput & ExpiryInput;
 type BatchChanges = Partial<BatchInput>;
 
 /**
+ * What left a batch, with what `AddIngredientBatch` needs to put it back.
+ */
+export interface RemovedBatch extends Amount {
+	expiry: Expiry | null;
+}
+
+/**
  * A batch before it is counted in the unit its ingredient ends up with.
  */
 type CountedBatch = IngredientBatchProperties & { unit: IngredientUnit };
@@ -391,19 +398,60 @@ export class Ingredient extends Entity<IngredientProperties> {
 		);
 	}
 
+	/**
+	 * In the unit of the batch itself. Taking more than it holds empties it.
+	 */
+	withBatchAdjusted(
+		batchId: string,
+		delta: number,
+		at: Date,
+	): Result<
+		{ ingredient: Ingredient; taken: RemovedBatch },
+		BatchNotFoundError | InvalidPackError | IncompatibleUnitError
+	> {
+		const target = this.props.batches.find((batch) => batch.id === batchId);
+
+		if (!target) {
+			return err({ type: 'batch_not_found' });
+		}
+
+		const amount = batchAmount(target, this.unit);
+		const quantity = roundQuantity(Math.max(0, amount.quantity + delta));
+
+		const adjusted =
+			quantity === 0 ? ok(this.#withoutBatch(target, at)) : this.withBatchChanges(batchId, { quantity }, at);
+
+		if (!adjusted.ok) {
+			return adjusted;
+		}
+
+		return ok({
+			ingredient: adjusted.value,
+			taken: { ...amount, quantity: roundQuantity(Math.max(0, amount.quantity - quantity)), expiry: target.expiry },
+		});
+	}
+
 	withoutBatch(
 		batchId: string,
 		at: Date,
-	): Result<{ ingredient: Ingredient; removed: IngredientBatchProperties }, BatchNotFoundError> {
+	): Result<{ ingredient: Ingredient; removed: RemovedBatch }, BatchNotFoundError> {
 		const removed = this.props.batches.find((batch) => batch.id === batchId);
 
 		if (!removed) {
 			return err({ type: 'batch_not_found' });
 		}
 
-		const left = this.props.batches.filter((batch) => batch !== removed);
+		return ok({
+			ingredient: this.#withoutBatch(removed, at),
+			removed: { ...batchAmount(removed, this.unit), expiry: removed.expiry },
+		});
+	}
 
-		return ok({ ingredient: this.#withBatches(left, at), removed });
+	#withoutBatch(removed: IngredientBatchProperties, at: Date) {
+		return this.#withBatches(
+			this.props.batches.filter((batch) => batch !== removed),
+			at,
+		);
 	}
 
 	#countedBatches(): CountedBatch[] {

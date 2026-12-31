@@ -1,7 +1,5 @@
 import { containerCount } from '#core/quantity';
-import { type Batch, type Ingredient } from '~/lib/catalog';
-
-type Stock = Pick<Ingredient, 'quantity' | 'unit'> & { batches: Pick<Batch, 'container' | 'size'>[] };
+import { type Batch } from '~/lib/catalog';
 
 const SMALLEST_STEP = 5;
 
@@ -24,22 +22,18 @@ function roundQuantityAbove(quantity: number) {
 }
 
 /**
- * How much one press of a button takes out or adds: a whole pack while they are all alike and none is opened, otherwise
- * what leads to the next round quantity.
+ * How much one press of a button takes out of a batch or adds to it: a whole pack while none is opened, otherwise what
+ * leads to the next round quantity.
  */
-export function stockStep({ quantity, unit, batches }: Stock, button: 'minus' | 'plus') {
+export function stockStep(batch: Pick<Batch, 'quantity' | 'unit' | 'container' | 'size'>, button: 'minus' | 'plus') {
+	const { quantity, unit, size } = batch;
+
 	if (unit === 'piece') {
 		return 1;
 	}
 
-	const [first] = batches;
-
-	if (
-		first?.size &&
-		batches.every(({ size }) => size === first.size) &&
-		containerCount({ ...first, quantity }) !== null
-	) {
-		return first.size;
+	if (size !== null && containerCount(batch) !== null) {
+		return size;
 	}
 
 	return button === 'minus' ? quantity - roundQuantityBelow(quantity) : roundQuantityAbove(quantity) - quantity;
