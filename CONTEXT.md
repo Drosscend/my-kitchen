@@ -30,6 +30,8 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 ## Inventory
 
+**Pantry** ("Garde-manger"): the food a household keeps at home, in the fridge, the freezer and the cupboards.
+
 **Ingredient** ("Produit" on its own sheet): an item of the pantry, with a name, a unit, a category, a state, a low stock threshold and its batches. Its quantity is the sum of its batches, in grams, millilitres or pieces: grams or millilitres as soon as every batch has a weight or a volume.
 
 **Category**: what an ingredient is, such as a vegetable, a drink or a cooked meal. What stands in a can or a jar belongs to "Conserves", even a vegetable or a fish, but jam, compote and fruit in syrup go with "Produits sucrés", and sauces, oils, salt and spices with "Condiments et épices". Eggs, plant milks and coconut milk go with dairy, what one bakes with goes with bread, and crisps, nuts and olives with "Apéritif".
@@ -76,7 +78,7 @@ Part of the inventory capability.
 
 **Aisle** ("Rayon"): where an item is found in a shop, from its category and state, until a member moves it to another one. Its items are grouped by category, until a member places them otherwise.
 
-**Place** ("Place dans le rayon"): the aisle where the household finds a product and its rank there, for every member and every shop. It is kept by name once the item is bought. A product renamed, on the list or in the pantry, stays where it is, even if its new name had another place; one whose category sends it to another aisle loses it. A product nobody placed comes after the last one of its category. Moving a product leaves its category as it is, except for one of no known category, which takes the category of its closest neighbour.
+**Place**: the aisle where the household finds a product and its rank there, for every member and every shop. It is kept by name once the item is bought. A product renamed, on the list or in the pantry, stays where it is, even if its new name had another place; one whose category sends it to another aisle loses it. A product nobody placed comes after the last one of its category. Moving a product leaves its category as it is, except for one of no known category, which takes the category of its closest neighbour.
 
 **Basket** ("Panier"): the items taken in the shop, still on the list.
 
@@ -120,7 +122,7 @@ Part of the inventory capability.
 
 **Ref**: the short key of a recipe ingredient or step, kept when the ingredient is renamed. A step mentions an ingredient as `{ref}` and its timer as `{timer}`.
 
-**Linked ingredient** ("Relié au garde-manger"): the product of the pantry an ingredient of a recipe stands for, confirmed by a member. The application suggests one by a close name. The link holds while the ingredient keeps its ref and its name, and goes with the product.
+**Linked ingredient** ("Relier au garde-manger"): the product of the pantry an ingredient of a recipe stands for, confirmed by a member. The application suggests one by a close name. The link holds while the ingredient keeps its ref and its name, and goes with the product.
 
 **Planned recipe** ("Recette prévue"): a recipe the household means to cook, with no day. It ends when the recipe is taken out of the pantry, or when a member takes it off the shopping list.
 
@@ -146,8 +148,8 @@ Part of the inventory capability.
 
 **Notification settings**: the channels, mail and push, a user chose for each alert. Security mails cannot be turned off.
 
-**Cooking alert** ("Recettes lancées"): the push a recipe started on one device sends to the other devices of the account, dropped when it cannot arrive within fifteen minutes.
+**Cooking alert** ("Mes recettes lancées"): the push a recipe started on one device sends to the other devices of the account, dropped when it cannot arrive within fifteen minutes.
 
-**Household cooking alert** ("Recettes du foyer"): the push a recipe started by a member sends to the other members of the household who turned it on, off by default and offered once a household is shared. It lasts fifteen minutes too.
+**Household cooking alert** ("Recettes lancées par le foyer"): the push a recipe started by a member sends to the other members of the household who turned it on, off by default and offered once a household is shared. It lasts fifteen minutes too.
 
 **Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system. Signing out of it removes it.

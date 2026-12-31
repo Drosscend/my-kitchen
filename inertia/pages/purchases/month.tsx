@@ -134,7 +134,7 @@ export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 				<ReceiptsToCheck receipts={receipts} />
 				<PurchaseViews current="month" />
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
-					<section className="rounded-[14px] border bg-card px-4 pt-1.5 pb-4 sm:px-6">
+					<section className="rounded-xl border bg-card px-4 pt-1.5 pb-4 sm:px-6">
 						<div className="flex items-center justify-between">
 							<MonthArrow month={spending.previousMonth} label={t('spending.previous_month')}>
 								<ArrowLeftIcon aria-hidden className="size-4.5" />
@@ -194,12 +194,12 @@ export default function MonthSpendingPage({ spending, receipts }: PageProps) {
 					</section>
 
 					{spending.trips.length > 0 ? (
-						<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
+						<section className="rounded-xl border bg-card px-4 pt-4 pb-1 sm:px-6">
 							<h2 className="mb-1 text-xl">{t('spending.trips')}</h2>
 							<TripList trips={spending.trips} />
 						</section>
 					) : (
-						<Empty className="rounded-[14px] border bg-card">
+						<Empty className="rounded-xl border bg-card">
 							<EmptyHeader>
 								<EmptyMedia variant="icon">
 									<ReceiptTextIcon />

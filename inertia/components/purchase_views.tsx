@@ -19,7 +19,7 @@ export function PurchaseViews({ current }: { current: (typeof VIEWS)[number]['vi
 	return (
 		<nav
 			aria-label={t('shopping.tabs.purchases')}
-			className="mb-5 grid auto-cols-fr grid-flow-col gap-0.75 rounded-[10px] border bg-card p-0.75 sm:w-fit"
+			className="mb-5 grid auto-cols-fr grid-flow-col gap-0.75 rounded-lg border bg-card p-0.75 sm:w-fit"
 		>
 			{views.map(({ view, route }) => (
 				<Link

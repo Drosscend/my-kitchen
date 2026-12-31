@@ -17,7 +17,7 @@ export function SettingsCard({ destructive, children }: { destructive?: boolean;
 	return (
 		<div
 			data-destructive={destructive}
-			className="min-w-0 divide-y rounded-[14px] border bg-card data-destructive:border-destructive/35"
+			className="min-w-0 divide-y rounded-xl border bg-card data-destructive:border-destructive/35"
 		>
 			{children}
 		</div>

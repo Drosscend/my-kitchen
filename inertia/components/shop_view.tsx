@@ -141,7 +141,7 @@ function PartCard({
 	return (
 		<section
 			data-open={isOpen ? '' : undefined}
-			className="@container rounded-[14px] border bg-card px-4 pt-3.5 pb-1.5 max-lg:not-data-open:hidden"
+			className="@container rounded-xl border bg-card px-4 pt-3.5 pb-1.5 max-lg:not-data-open:hidden"
 		>
 			<h2 className="mb-1 text-xl max-lg:sr-only">{t(`shopping.shops.parts.${part}`)}</h2>
 			{isEmpty ? (

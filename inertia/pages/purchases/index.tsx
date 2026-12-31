@@ -36,7 +36,7 @@ export default function Purchases({ months, canScan, receipts }: PageProps) {
 				<PurchaseViews current="trips" />
 				{canScan && <ScanReceipt className="mb-5 max-sm:w-full" />}
 				{months.length === 0 && (
-					<Empty className="rounded-[14px] border bg-card">
+					<Empty className="rounded-xl border bg-card">
 						<EmptyHeader>
 							<EmptyMedia variant="icon">
 								<ReceiptTextIcon />
@@ -47,7 +47,7 @@ export default function Purchases({ months, canScan, receipts }: PageProps) {
 				)}
 				<div className="flex flex-col gap-5.5">
 					{months.map(({ month, total, trips }) => (
-						<section key={month} className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
+						<section key={month} className="rounded-xl border bg-card px-4 pt-4 pb-1 sm:px-6">
 							<div className="flex items-baseline justify-between gap-3">
 								<h2 className="text-xl">{dates.month(month)}</h2>
 								{settings.tracksPrices && total > 0 && <b className="text-lg tabular-nums">{money(total)}</b>}

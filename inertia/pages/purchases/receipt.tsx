@@ -227,7 +227,7 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 				</div>
 				<h1 className="mb-6 text-4xl leading-none">{t('receipts.check')}</h1>
 				<div className="grid grid-cols-1 items-start gap-5.5 pb-24 lg:grid-cols-[22rem_minmax(0,1fr)]">
-					<section className="flex flex-col gap-3 rounded-[14px] border bg-card p-4 lg:sticky lg:top-6">
+					<section className="flex flex-col gap-3 rounded-xl border bg-card p-4 lg:sticky lg:top-6">
 						<div className="flex items-center gap-3">
 							<ShopMark name={payment.shop?.name} className="size-11" />
 							<p className="min-w-0 flex-1 text-base leading-snug text-muted-foreground">
@@ -256,7 +256,7 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 					</section>
 					<div className="flex min-w-0 flex-col gap-5.5">
 						{unsure.length > 0 && (
-							<section className="rounded-[14px] border border-warning bg-note-soon px-4 pt-4 pb-1 sm:px-6">
+							<section className="rounded-xl border border-warning bg-note-soon px-4 pt-4 pb-1 sm:px-6">
 								<h2 className="mb-1 text-xl">{t('receipts.lines_to_check', { count: unsure.length })}</h2>
 								{rowsOf(unsure)}
 							</section>
@@ -274,7 +274,7 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 								}
 							/>
 						)}
-						<section className="rounded-[14px] border bg-card px-4 pt-3 pb-1 sm:px-6">
+						<section className="rounded-xl border bg-card px-4 pt-3 pb-1 sm:px-6">
 							<h2 className="text-xl">{t('receipts.to_store')}</h2>
 							{listed.length > 0 && (
 								<>

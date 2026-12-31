@@ -2,6 +2,7 @@
 paths:
   - 'src/**'
   - 'commands/**'
+  - 'resources/views/**'
 ---
 
 # Operations, queries and domain
@@ -16,7 +17,7 @@ Every operation you add or change takes the form of [ADR 0018](../../docs/adr/00
 - It builds Value Objects from its validated input and loads whole aggregates before asking them to decide.
 - Only Actions and services open a transaction, with `TransactionManager.run`; nested work joins it.
 - It knows nothing of HTTP, and `src` writes no text a person reads: a mail, a push or a default name takes its messages from `resources/lang`, with `i18nManager.locale` in the language of whoever reads it. A name of the domain, such as a category or a departure reason, has no label: its reader translates it.
-- A mail extends `ApplicationMail` and only gives its `content`. The queue renders its views later, out of JSON: hand them texts, never an object with methods such as `I18n`.
+- A mail extends `ApplicationMail` and only gives its `content`. Its views write the colours of the theme in full, since a mail reads no CSS variable. The queue renders its views later, out of JSON: hand them texts, never an object with methods such as `I18n`.
 - A mail leaves with `mail.sendLater`, in the transaction that writes what it tells: both are saved, or neither is.
 - It may call another Action that is an operation on its own. Shared implementation details go in a private method or in `src/<capability>/services`.
 - An Ace command that changes the data of the application calls an Action, as `create:user` calls `RegisterUser`. `db:seed`, a development tool, also writes directly.

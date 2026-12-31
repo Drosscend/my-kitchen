@@ -77,7 +77,7 @@ export function AmountField({ choice, catalog, measure, error, onChange }: Amoun
 				>
 					<div
 						aria-hidden
-						className="absolute inset-x-0 top-11 h-11 rounded-[10px] bg-card shadow-[0_0_0_1.5px_var(--color-input)]"
+						className="absolute inset-x-0 top-11 h-11 rounded-lg bg-card shadow-[0_0_0_1.5px_var(--color-input)]"
 					/>
 					<Columns>
 						<WheelColumn

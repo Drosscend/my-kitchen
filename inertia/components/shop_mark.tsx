@@ -27,7 +27,7 @@ export function ShopMark({ name = '', className }: { name?: string; className?: 
 			aria-hidden
 			data-logo={logo ? '' : undefined}
 			className={cn(
-				'grid size-9.5 shrink-0 place-items-center rounded-[10px] border bg-muted text-muted-foreground data-logo:bg-white',
+				'grid size-9.5 shrink-0 place-items-center rounded-lg border bg-muted text-muted-foreground data-logo:bg-white',
 				className,
 			)}
 		>

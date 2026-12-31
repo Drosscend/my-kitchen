@@ -81,7 +81,7 @@ function YearBars({ months, currency }: { months: YearSpending['months']; curren
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
 	return (
-		<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
+		<section className="rounded-xl border bg-card px-4 pt-4 pb-1 sm:px-6">
 			<h2 className="mb-1 text-xl">{title}</h2>
 			<ul className="divide-y divide-dashed">{children}</ul>
 		</section>
@@ -158,7 +158,7 @@ export default function YearSpendingPage({ spending, receipts }: PageProps) {
 				<PurchaseViews current="year" />
 				<div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-2">
 					<div className="flex flex-col gap-5.5">
-						<section className="rounded-[14px] border bg-card px-4 pt-1.5 pb-4 sm:px-6">
+						<section className="rounded-xl border bg-card px-4 pt-1.5 pb-4 sm:px-6">
 							<div className="flex items-center justify-between">
 								{spending.previousYear ? (
 									<YearArrow year={spending.previousYear} label={t('spending.year.previous')}>

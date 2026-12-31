@@ -110,6 +110,14 @@ test.group('Translations', () => {
 		}
 	});
 
+	test('writes a curved apostrophe between two letters', ({ assert }) => {
+		for (const locale of locales) {
+			for (const [identifier, message] of Object.entries(i18nManager.getTranslationsFor(locale))) {
+				assert.notMatch(message, /\p{L}'\p{L}/u, `a straight apostrophe is left in ${locale} ${identifier}`);
+			}
+		}
+	});
+
 	test('counts the units in words from two on', ({ assert }) => {
 		const i18n = i18nManager.locale('fr');
 

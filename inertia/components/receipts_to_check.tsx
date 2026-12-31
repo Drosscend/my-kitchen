@@ -17,7 +17,7 @@ export function ReceiptsToCheck({ receipts }: { receipts: ReceiptToCheck[] }) {
 	}
 
 	return (
-		<section className="mb-6 rounded-[14px] border border-warning bg-note-soon px-4 pt-4 pb-1 sm:px-6">
+		<section className="mb-6 rounded-xl border border-warning bg-note-soon px-4 pt-4 pb-1 sm:px-6">
 			<h2 className="mb-1 text-xl">{t('receipts.to_check', { count: receipts.length })}</h2>
 			<ul className="divide-y divide-dashed divide-warning/50">
 				{receipts.map((receipt) => (

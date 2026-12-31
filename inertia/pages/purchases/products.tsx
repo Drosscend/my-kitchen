@@ -111,7 +111,7 @@ function ProductsByCategory({ products }: { products: PurchasedProduct[] }) {
 		<div className="card-columns grid-cols-1 gap-x-5.5 lg:grid-cols-2">
 			{[...categories].map(([category, bought]) => (
 				<div key={category} ref={fitRows} className="pb-5.5">
-					<section className="rounded-[14px] border bg-card px-4 pt-4 pb-1 sm:px-6">
+					<section className="rounded-xl border bg-card px-4 pt-4 pb-1 sm:px-6">
 						<div className="mb-1 flex items-center gap-3">
 							<CategoryMark category={category} className="size-8.5" />
 							<h2 className="text-xl">{t(`catalog.categories.${category}`)}</h2>
@@ -132,7 +132,7 @@ function ProductsByCategory({ products }: { products: PurchasedProduct[] }) {
 
 function ProductList({ products }: { products: PurchasedProduct[] }) {
 	return (
-		<section className="@container rounded-[14px] border bg-card px-4 py-1 sm:px-6">
+		<section className="@container rounded-xl border bg-card px-4 py-1 sm:px-6">
 			<ul className="grid grid-cols-1 gap-x-12 @3xl:grid-cols-2">
 				{products.map((product) => (
 					<li
@@ -186,7 +186,7 @@ export default function PurchasedProducts({ products, receipts }: PageProps) {
 					</div>
 				)}
 				{found.length === 0 && (
-					<Empty className="rounded-[14px] border bg-card">
+					<Empty className="rounded-xl border bg-card">
 						<EmptyHeader>
 							<EmptyMedia variant="icon">{products.length > 0 ? <SearchXIcon /> : <ReceiptTextIcon />}</EmptyMedia>
 							<EmptyTitle>{t(products.length > 0 ? 'spending.no_match' : 'spending.no_purchase')}</EmptyTitle>

@@ -24,7 +24,7 @@ export function BasketNotFound<TLine extends ReceiptLine & { key: string }>({
 	const [linkedId, setLinkedId] = useState<string | null>(null);
 
 	return (
-		<section className="rounded-[14px] border border-warning bg-note-soon px-4 pt-4 pb-1 sm:px-6">
+		<section className="rounded-xl border border-warning bg-note-soon px-4 pt-4 pb-1 sm:px-6">
 			<h2 className="mb-1 text-xl">{t('receipts.not_found')}</h2>
 			<ul className="divide-y divide-dashed">
 				{items.map((item) => (

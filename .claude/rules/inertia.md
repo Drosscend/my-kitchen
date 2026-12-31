@@ -12,20 +12,19 @@ paths:
 - `inertia/components/ui/` is shadcn registry code built on UI SDK: never reformat, lint or clean it. Only an import path and a text the user gets are adapted, and `toast.tsx` and `button.tsx` carry our look ([ADR 0006](../../docs/adr/0006-vendor-shadcn-components-instead-of-a-design-system.md)). Look there before writing a component.
 - Import a part of UI SDK directly only when `ui/` has no component for it, as the suggestions of a field do, or in a wrapper such as `FormField` and `DialogSheet`. Read `node_modules/@ui-sdk/react/docs/llms.txt` and the page of the component first.
 - A list or a menu renders in place, above the page: it inherits the styles of its parent and its events bubble there.
-- A page of the kitchen or of the settings goes in `Page`, and a settings page is made of the parts of `components/settings.tsx`.
+- A page of the kitchen or of the settings goes in `Page`, and a settings page is made of the parts of `components/settings.tsx`. The title of the browser tab names the page as its heading or its tab does.
+- A control says what it changes, and shows only while it changes something: when it could touch several things, such as the batches of a product, it opens the sheet where each has its own. What a stamp or a heading says is not written again beside it.
 - A control with its label is a `FormField`, or a `TextField` for an input: it ties the label and the error to the control.
 - A dialog is a `DialogSheet`, docked to the bottom on phones; a confirmation is an `AlertSheetContent`, or a `ConfirmDeleteDialog` when it deletes. A dialog with a form closes only once its submission succeeds.
 - A button is `lg` in a dialog, in a form that fills its page and in the bar at the bottom of a phone, and keeps its default height elsewhere. On a phone, two buttons side by side share the whole width of the page, as `PageHeader` does. Something to choose is a `Chip`. What leaves a list shows a bin, what leaves its own sheet a red link.
 - A search box is a `SearchBox`, and filters with `search` of `inertia/lib/search.ts`.
 - Recipe steps and notes are edited with TipTap.
-- React Compiler is on: no `useMemo`, `useCallback` or `memo`.
-
 - A text is written with `useTranslate`, or `RichText` when it holds a link or a bold part, from `resources/lang` ([texts](translations.md)); a quantity with its unit with `useQuantityFormat`, a date with `useDateFormat`.
 
 ## Styles
 
-- The theme lives in `inertia/css/app.css`, light only: no `dark:` class. Use its colours and its utilities, such as `magnet`, `pinned`, `highlight`, `paper-stack`, `ruled` and `page-width`.
-- Tailwind classes live in `className` only, never in a constant or a lookup table: a variant goes through a `data-*` attribute, a colour through `data-swatch`, a grid shared by siblings through a CSS variable on their parent, a recurring block through an `@utility`.
+- The theme lives in `inertia/css/app.css`, light only: no `dark:` class. Use its colours, its sizes of text, its radiuses and its utilities, such as `magnet`, `pinned`, `highlight`, `paper-stack`, `ruled` and `page-width`: a value between brackets is for a drawing or a layout. A text keeps a contrast of 4.5 with its background.
+- Tailwind classes live in `className` only, never in a constant or a lookup table: a variant goes through a `data-*` attribute, a colour through `data-swatch`, a grid shared by siblings through a CSS variable on their parent, a recurring block through an `@utility`. Merge them with `cn`.
 
 ## Animations
 
