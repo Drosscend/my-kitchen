@@ -63,7 +63,8 @@ export function ShoppingRow({ isJustAdded, isDragged, onDragStart, onDrop, ...li
 				}
 			}}
 			onClickCapture={(event) => {
-				if (wasDragged.current) {
+				// A click of the keyboard counts none: the drag only stands in the way of the click of its own pointer.
+				if (wasDragged.current && event.detail > 0) {
 					event.preventDefault();
 					event.stopPropagation();
 				}
