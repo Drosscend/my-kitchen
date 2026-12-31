@@ -34,7 +34,7 @@
 		"receipts_title": "Receipts and prices",
 		"receipts": "A receipt is read automatically, and the reading may be wrong: check the lines before saving them. Prices, costs and estimates come from the receipts of your household and are for guidance only. The number of receipts read each month is limited for each account.",
 		"liability_title": "Liability",
-		"liability": "The publisher cannot be held liable for the service being unavailable, for a loss of data or for the consequences of incorrect information. Remember to copy your inventory if it matters to you.",
+		"liability": "The publisher cannot be held liable for the service being unavailable, for a loss of data or for the consequences of incorrect information.",
 		"suspension_title": "Suspension and deletion",
 		"suspension": "The publisher may suspend or delete an account that does not respect these terms. You can delete yours at any time from the account page.",
 		"changes_title": "Changes and applicable law",
@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Your rights",
-		"text": "You have the right to access, correct, erase, port, object to and restrict the processing of your data. Most of these are exercised directly in the application: change your first name or address and delete your account from the <account>My account</account> page, copy your inventory as Markdown from the inventory, on a computer. For the rest, write to <contact></contact>.",
+		"text": "You have the right to access, correct, erase, port, object to and restrict the processing of your data. Most of these are exercised directly in the application: change your first name or address and delete your account from the <account>My account</account> page. For the rest, write to <contact></contact>.",
 		"complaint": "You can also lodge a complaint with the <cnil>CNIL</cnil>, the French data protection authority."
 	}
 }

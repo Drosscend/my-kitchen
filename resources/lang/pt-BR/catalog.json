@@ -47,6 +47,5 @@
 		"grocery": "Mercearia",
 		"frozen": "Congelados",
 		"other": "Outros"
-	},
-	"perishable": "perecível"
+	}
 }

@@ -47,6 +47,5 @@
 		"grocery": "Alimentación",
 		"frozen": "Congelados",
 		"other": "Otros"
-	},
-	"perishable": "perecedero"
+	}
 }

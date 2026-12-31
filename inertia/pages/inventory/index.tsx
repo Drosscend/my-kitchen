@@ -1,7 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import { AddIngredientDialog } from '~/components/add_ingredient_dialog';
-import { CopyPantryButton } from '~/components/copy_pantry_button';
 import { InventoryList } from '~/components/inventory_list';
 import { InventoryToolbar } from '~/components/inventory_toolbar';
 import { Page, PageHeader } from '~/components/page';
@@ -39,16 +38,13 @@ export default function Inventory({ ingredients, catalog, commonProducts, showWe
 							: t('common.filtered_count', { shown: filtered.length, total: ingredients.length })
 					}
 					actions={
-						<>
-							<CopyPantryButton disabled={ingredients.length === 0} />
-							<AddIngredientDialog
-								ingredients={ingredients}
-								catalog={catalog}
-								commonProducts={commonProducts}
-								open={adding}
-								onOpenChange={setAdding}
-							/>
-						</>
+						<AddIngredientDialog
+							ingredients={ingredients}
+							catalog={catalog}
+							commonProducts={commonProducts}
+							open={adding}
+							onOpenChange={setAdding}
+						/>
 					}
 				/>
 

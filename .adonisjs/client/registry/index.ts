@@ -428,12 +428,6 @@ const routes = {
     tokens: [[0,"households"],[1,"household"],[0,"inventory"]],
     types: placeholder as Registry['inventory.store']['types'],
   },
-  'inventory.markdown': {
-    methods: ["GET","HEAD"],
-    pattern: '/households/:household/inventory/markdown',
-    tokens: [[0,"households"],[1,"household"],[0,"inventory"],[0,"markdown"]],
-    types: placeholder as Registry['inventory.markdown']['types'],
-  },
   'inventory.update': {
     methods: ["PATCH"],
     pattern: '/households/:household/inventory/:id',

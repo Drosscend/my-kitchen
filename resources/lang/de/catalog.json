@@ -47,6 +47,5 @@
 		"grocery": "Haltbares",
 		"frozen": "Tiefkühlregal",
 		"other": "Sonstiges"
-	},
-	"perishable": "verderblich"
+	}
 }

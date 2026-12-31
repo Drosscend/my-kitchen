@@ -34,7 +34,7 @@
 		"receipts_title": "Scontrini e prezzi",
 		"receipts": "La lettura di uno scontrino è automatica e può sbagliare: controlla le righe prima di salvarle. I prezzi, i costi e le stime vengono dagli scontrini della tua casa e sono indicativi. Il numero di scontrini letti ogni mese è limitato per ogni account.",
 		"liability_title": "Responsabilità",
-		"liability": "Il gestore non può essere ritenuto responsabile dell’indisponibilità del servizio, della perdita di dati o delle conseguenze di un’informazione errata. Ricordati di copiare il tuo inventario se ci tieni.",
+		"liability": "Il gestore non può essere ritenuto responsabile dell’indisponibilità del servizio, della perdita di dati o delle conseguenze di un’informazione errata.",
 		"suspension_title": "Sospensione ed eliminazione",
 		"suspension": "Il gestore può sospendere o eliminare un account che non rispetta queste condizioni. Puoi eliminare il tuo in qualsiasi momento dalla pagina dell’account.",
 		"changes_title": "Modifiche e legge applicabile",
@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "I tuoi diritti",
-		"text": "Hai diritto di accesso, rettifica, cancellazione, portabilità, opposizione e limitazione del trattamento dei tuoi dati. La maggior parte si esercita direttamente nell’applicazione: modificare il tuo nome o il tuo indirizzo ed eliminare il tuo account dalla pagina <account>Il mio account</account>, copiare il tuo inventario in formato Markdown dall’inventario, sul computer. Per il resto, scrivi a <contact></contact>.",
+		"text": "Hai diritto di accesso, rettifica, cancellazione, portabilità, opposizione e limitazione del trattamento dei tuoi dati. La maggior parte si esercita direttamente nell’applicazione: modificare il tuo nome o il tuo indirizzo ed eliminare il tuo account dalla pagina <account>Il mio account</account>. Per il resto, scrivi a <contact></contact>.",
 		"complaint": "Puoi anche presentare un reclamo alla <cnil>CNIL</cnil>, l’autorità francese per la protezione dei dati."
 	}
 }

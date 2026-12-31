@@ -34,7 +34,7 @@
 		"receipts_title": "Kassabonnen en prijzen",
 		"receipts": "Een kassabon wordt automatisch gelezen en daarbij kunnen fouten ontstaan: controleer de regels voor je ze opslaat. Prijzen, kosten en schattingen komen van de bonnen van je huishouden en zijn indicatief. Het aantal bonnen dat per maand wordt gelezen, is per account beperkt.",
 		"liability_title": "Aansprakelijkheid",
-		"liability": "De uitgever is niet aansprakelijk voor het niet beschikbaar zijn van de dienst, voor verlies van gegevens of voor de gevolgen van onjuiste informatie. Maak een kopie van je voorraad als die belangrijk voor je is.",
+		"liability": "De uitgever is niet aansprakelijk voor het niet beschikbaar zijn van de dienst, voor verlies van gegevens of voor de gevolgen van onjuiste informatie.",
 		"suspension_title": "Opschorting en verwijdering",
 		"suspension": "De uitgever kan een account waarmee deze voorwaarden worden overtreden, opschorten of verwijderen. Je kunt je eigen account op elk moment verwijderen op de accountpagina.",
 		"changes_title": "Wijzigingen en toepasselijk recht",
@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Jouw rechten",
-		"text": "Je hebt recht op inzage, rectificatie, wissing, overdraagbaarheid, bezwaar en beperking van de verwerking van je gegevens. Het meeste regel je zelf in de app: je voornaam of adres wijzigen en je account verwijderen op de pagina <account>Mijn account</account>, en je voorraad als Markdown kopiëren vanuit de voorraad, op een computer. Voor al het andere schrijf je naar <contact></contact>.",
+		"text": "Je hebt recht op inzage, rectificatie, wissing, overdraagbaarheid, bezwaar en beperking van de verwerking van je gegevens. Het meeste regel je zelf in de app: je voornaam of adres wijzigen en je account verwijderen op de pagina <account>Mijn account</account>. Voor al het andere schrijf je naar <contact></contact>.",
 		"complaint": "Je kunt ook een klacht indienen bij de <cnil>CNIL</cnil>, de Franse privacytoezichthouder."
 	}
 }

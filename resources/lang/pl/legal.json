@@ -34,7 +34,7 @@
 		"receipts_title": "Paragony i ceny",
 		"receipts": "Paragon jest odczytywany automatycznie i odczyt może zawierać błędy: sprawdź pozycje przed zapisaniem. Ceny, koszty i szacunki pochodzą z paragonów twojego domu i mają charakter orientacyjny. Liczba paragonów odczytywanych w miesiącu jest ograniczona dla każdego konta.",
 		"liability_title": "Odpowiedzialność",
-		"liability": "Wydawca nie ponosi odpowiedzialności za niedostępność usługi, utratę danych ani skutki błędnych informacji. Jeśli zależy ci na zapasach, pamiętaj o zrobieniu ich kopii.",
+		"liability": "Wydawca nie ponosi odpowiedzialności za niedostępność usługi, utratę danych ani skutki błędnych informacji.",
 		"suspension_title": "Zawieszenie i usunięcie",
 		"suspension": "Wydawca może zawiesić lub usunąć konto, które narusza ten regulamin. Swoje konto możesz usunąć w każdej chwili na stronie konta.",
 		"changes_title": "Zmiany i prawo właściwe",
@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Twoje prawa",
-		"text": "Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia i przenoszenia, a także prawo do sprzeciwu i do ograniczenia przetwarzania. Z większości skorzystasz bezpośrednio w aplikacji: imię i adres zmienisz, a konto usuniesz na stronie <account>Moje konto</account>, zapasy skopiujesz w formacie Markdown na stronie zapasów, na komputerze. W pozostałych sprawach napisz na adres <contact></contact>.",
+		"text": "Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia i przenoszenia, a także prawo do sprzeciwu i do ograniczenia przetwarzania. Z większości skorzystasz bezpośrednio w aplikacji: imię i adres zmienisz, a konto usuniesz na stronie <account>Moje konto</account>. W pozostałych sprawach napisz na adres <contact></contact>.",
 		"complaint": "Możesz też wnieść skargę do <cnil>CNIL</cnil>, francuskiego organu ochrony danych."
 	}
 }

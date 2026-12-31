@@ -47,6 +47,5 @@
 		"grocery": "Groceries",
 		"frozen": "Frozen",
 		"other": "Other"
-	},
-	"perishable": "perishable"
+	}
 }

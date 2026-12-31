@@ -140,7 +140,6 @@ export interface ApiDefinition {
   inventory: {
     index: typeof routes['inventory.index']
     store: typeof routes['inventory.store']
-    markdown: typeof routes['inventory.markdown']
     update: typeof routes['inventory.update']
     destroy: typeof routes['inventory.destroy']
     batches: {

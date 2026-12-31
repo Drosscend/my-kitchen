@@ -47,6 +47,5 @@
 		"grocery": "Alimentari",
 		"frozen": "Surgelati",
 		"other": "Altro"
-	},
-	"perishable": "deperibile"
+	}
 }

@@ -34,7 +34,7 @@
 		"receipts_title": "Tickets et prix",
 		"receipts": "La lecture d’un ticket est automatique et peut se tromper : vérifie les lignes avant de les enregistrer. Les prix, les coûts et les estimations viennent des tickets de ton foyer et sont donnés à titre indicatif. Le nombre de tickets lus chaque mois est limité pour chaque compte.",
 		"liability_title": "Responsabilité",
-		"liability": "L’éditeur ne saurait être tenu responsable d’une indisponibilité du service, d’une perte de données ou des conséquences d’une information erronée. Pense à copier ton inventaire si tu y tiens.",
+		"liability": "L’éditeur ne saurait être tenu responsable d’une indisponibilité du service, d’une perte de données ou des conséquences d’une information erronée.",
 		"suspension_title": "Suspension et suppression",
 		"suspension": "L’éditeur peut suspendre ou supprimer un compte qui ne respecte pas ces conditions. Tu peux supprimer le tien à tout moment depuis la page compte.",
 		"changes_title": "Modifications et droit applicable",
@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Tes droits",
-		"text": "Tu disposes d’un droit d’accès, de rectification, d’effacement, de portabilité, d’opposition et de limitation sur tes données. La plupart s’exercent directement dans l’application : modifier ton prénom ou ton adresse et supprimer ton compte depuis la page <account>Mon compte</account>, copier ton inventaire au format Markdown depuis l’inventaire, sur ordinateur. Pour le reste, écris à <contact></contact>.",
+		"text": "Tu disposes d’un droit d’accès, de rectification, d’effacement, de portabilité, d’opposition et de limitation sur tes données. La plupart s’exercent directement dans l’application : modifier ton prénom ou ton adresse et supprimer ton compte depuis la page <account>Mon compte</account>. Pour le reste, écris à <contact></contact>.",
 		"complaint": "Tu peux aussi adresser une réclamation à la <cnil>CNIL</cnil>."
 	}
 }

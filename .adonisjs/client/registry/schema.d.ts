@@ -918,19 +918,6 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/add_ingredient_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
-  'inventory.markdown': {
-    methods: ["GET","HEAD"]
-    pattern: '/households/:household/inventory/markdown'
-    types: {
-      body: {}
-      paramsTuple: [ParamValue]
-      params: { household: ParamValue }
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/inventory/controllers/inventory_markdown_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/inventory/controllers/inventory_markdown_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/inventory/controllers/inventory_markdown_controller').default['execute']>>>
-    }
-  }
   'inventory.update': {
     methods: ["PATCH"]
     pattern: '/households/:household/inventory/:id'

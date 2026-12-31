@@ -34,7 +34,7 @@
 		"receipts_title": "Kassenbons und Preise",
 		"receipts": "Ein Kassenbon wird automatisch gelesen, dabei sind Fehler möglich: Prüf die Zeilen, bevor du sie speicherst. Preise, Kosten und Schätzungen stammen aus den Kassenbons deines Haushalts und sind unverbindliche Richtwerte. Die Zahl der Kassenbons, die pro Monat gelesen werden, ist für jedes Konto begrenzt.",
 		"liability_title": "Haftung",
-		"liability": "Der Anbieter haftet nicht für die Nichtverfügbarkeit des Dienstes, für Datenverluste oder für die Folgen fehlerhafter Informationen. Kopier deinen Vorrat, wenn er dir wichtig ist.",
+		"liability": "Der Anbieter haftet nicht für die Nichtverfügbarkeit des Dienstes, für Datenverluste oder für die Folgen fehlerhafter Informationen.",
 		"suspension_title": "Sperrung und Löschung",
 		"suspension": "Der Anbieter kann ein Konto sperren oder löschen, das gegen diese Bedingungen verstößt. Dein eigenes kannst du jederzeit auf der Kontoseite löschen.",
 		"changes_title": "Änderungen und anwendbares Recht",
@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Deine Rechte",
-		"text": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Widerspruch und Einschränkung der Verarbeitung deiner Daten. Das meiste erledigst du direkt in der Anwendung: Auf der Seite <account>Mein Konto</account> änderst du deinen Vornamen oder deine Adresse und löschst dein Konto, und am Computer kopierst du deinen Vorrat im Markdown-Format. Für alles andere schreib an <contact></contact>.",
+		"text": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Widerspruch und Einschränkung der Verarbeitung deiner Daten. Das meiste erledigst du direkt in der Anwendung: Auf der Seite <account>Mein Konto</account> änderst du deinen Vornamen oder deine Adresse und löschst dein Konto. Für alles andere schreib an <contact></contact>.",
 		"complaint": "Du kannst dich auch bei der französischen Datenschutzbehörde <cnil>CNIL</cnil> beschweren."
 	}
 }

@@ -74,7 +74,6 @@ export type ScannedRoutes = {
     'account.invitations.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'inventory.batches.store': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
@@ -162,7 +161,6 @@ export type ScannedRoutes = {
     'households.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'invitations.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -220,7 +218,6 @@ export type ScannedRoutes = {
     'households.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'invitations.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
-    'inventory.markdown': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'shopping.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'spending.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }

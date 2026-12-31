@@ -34,7 +34,7 @@
 		"receipts_title": "Cupons e preços",
 		"receipts": "A leitura de um cupom é automática e pode errar: confira as linhas antes de salvá-las. Os preços, os custos e as estimativas vêm dos cupons da sua casa e são indicativos. O número de cupons lidos por mês é limitado para cada conta.",
 		"liability_title": "Responsabilidade",
-		"liability": "O responsável pelo site não responde por indisponibilidade do serviço, por perda de dados nem pelas consequências de uma informação incorreta. Lembre-se de copiar seu estoque, se ele for importante para você.",
+		"liability": "O responsável pelo site não responde por indisponibilidade do serviço, por perda de dados nem pelas consequências de uma informação incorreta.",
 		"suspension_title": "Suspensão e exclusão",
 		"suspension": "O responsável pode suspender ou excluir uma conta que não respeite estes termos. Você pode excluir a sua a qualquer momento na página da conta.",
 		"changes_title": "Alterações e lei aplicável",
@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Seus direitos",
-		"text": "Você tem direito de acesso, correção, eliminação, portabilidade, oposição e limitação do tratamento dos seus dados. A maioria é exercida diretamente no aplicativo: alterar seu nome ou seu e-mail e excluir sua conta na página <account>Minha conta</account>, copiar seu estoque em formato Markdown na página do estoque, no computador. Para o restante, escreva para <contact></contact>.",
+		"text": "Você tem direito de acesso, correção, eliminação, portabilidade, oposição e limitação do tratamento dos seus dados. A maioria é exercida diretamente no aplicativo: alterar seu nome ou seu e-mail e excluir sua conta na página <account>Minha conta</account>. Para o restante, escreva para <contact></contact>.",
 		"complaint": "Você também pode apresentar uma reclamação à <cnil>CNIL</cnil>, a autoridade francesa de proteção de dados."
 	}
 }

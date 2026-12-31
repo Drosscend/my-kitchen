@@ -404,15 +404,4 @@ test.group('Inventory', (group) => {
 		const batches = await storedBatches(ingredient.id);
 		assert.deepEqual(batches, [{ id: batch.id, quantity: 4, expiresOn: null, expiry_kind: null }]);
 	});
-
-	test('renders the pantry as Markdown for an assistant', async ({ client, assert }) => {
-		const user = await createUser('ada@example.com');
-		const path = await householdPath(user);
-		await client.post(`${path}/inventory`).loginAs(user).form(TOMATOES);
-
-		const markdown = await client.get(`${path}/inventory/markdown`).loginAs(user);
-
-		markdown.assertStatus(200);
-		assert.include(markdown.body().markdown, 'Tomates cerises');
-	});
 });

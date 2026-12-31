@@ -34,7 +34,7 @@
 		"receipts_title": "Tiques y precios",
 		"receipts": "La lectura de un tique es automática y puede equivocarse: revisa las líneas antes de guardarlas. Los precios, los costes y las estimaciones salen de los tiques de tu hogar y son orientativos. El número de tiques leídos cada mes está limitado por cuenta.",
 		"liability_title": "Responsabilidad",
-		"liability": "El titular no será responsable de la falta de disponibilidad del servicio, de la pérdida de datos ni de las consecuencias de una información errónea. Acuérdate de copiar tu inventario si es importante para ti.",
+		"liability": "El titular no será responsable de la falta de disponibilidad del servicio, de la pérdida de datos ni de las consecuencias de una información errónea.",
 		"suspension_title": "Suspensión y eliminación",
 		"suspension": "El titular puede suspender o eliminar una cuenta que no respete estas condiciones. Puedes eliminar la tuya en cualquier momento desde la página de la cuenta.",
 		"changes_title": "Modificaciones y legislación aplicable",
@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Tus derechos",
-		"text": "Tienes derecho de acceso, rectificación, supresión, portabilidad, oposición y limitación del tratamiento de tus datos. La mayoría se ejercen directamente en la aplicación: modificar tu nombre o tu correo y eliminar tu cuenta desde la página <account>Mi cuenta</account>, copiar tu inventario en formato Markdown desde el inventario, en el ordenador. Para lo demás, escribe a <contact></contact>.",
+		"text": "Tienes derecho de acceso, rectificación, supresión, portabilidad, oposición y limitación del tratamiento de tus datos. La mayoría se ejercen directamente en la aplicación: modificar tu nombre o tu correo y eliminar tu cuenta desde la página <account>Mi cuenta</account>. Para lo demás, escribe a <contact></contact>.",
 		"complaint": "También puedes presentar una reclamación ante la <cnil>CNIL</cnil>, la autoridad francesa de protección de datos."
 	}
 }

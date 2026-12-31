@@ -12,7 +12,6 @@ const AddIngredientBatchController = () => import('#app/inventory/controllers/ad
 const AdjustIngredientBatchController = () => import('#app/inventory/controllers/adjust_ingredient_batch_controller');
 const UpdateIngredientBatchController = () => import('#app/inventory/controllers/update_ingredient_batch_controller');
 const RemoveIngredientBatchController = () => import('#app/inventory/controllers/remove_ingredient_batch_controller');
-const InventoryMarkdownController = () => import('#app/inventory/controllers/inventory_markdown_controller');
 const UpdateExpiryWarningsController = () => import('#app/inventory/controllers/update_expiry_warnings_controller');
 
 const ShoppingListController = () => import('#app/inventory/controllers/shopping_list_controller');
@@ -43,7 +42,6 @@ router
 	.group(() => {
 		router.get('inventory', [InventoryController, 'render']).as('inventory.index');
 		router.post('inventory', [AddIngredientController, 'execute']).as('inventory.store');
-		router.get('inventory/markdown', [InventoryMarkdownController, 'execute']).as('inventory.markdown');
 		router.patch('inventory/:id', [UpdateIngredientController, 'execute']).as('inventory.update');
 		router.delete('inventory/:id', [RemoveIngredientController, 'execute']).as('inventory.destroy');
 		router.post('inventory/:id/batches', [AddIngredientBatchController, 'execute']).as('inventory.batches.store');
