@@ -34,12 +34,12 @@ export function PickForm({ item, catalog, onDone }: PickFormProps) {
 			data-picking
 			className="flex flex-col gap-4"
 		>
-			<p className="flex items-baseline justify-between gap-3 text-base">
-				<b>{t('shopping.taken')}</b>
-				{item.wanted && (
-					<span className="text-muted-foreground">{t('shopping.i_wanted', { amount: format.short(item.wanted) })}</span>
-				)}
-			</p>
+			{item.wanted && (
+				<p className="-mt-5 text-base text-muted-foreground">
+					{t('shopping.i_wanted', { amount: format.short(item.wanted) })}
+				</p>
+			)}
+			<b className="text-base">{t('shopping.taken')}</b>
 			<AmountField choice={choice} catalog={catalog} measure={measureOf(item)} onChange={setChoice} />
 			{!item.isHousehold && (
 				<p className="flex items-center justify-center gap-3.5 rounded-lg bg-note-ok px-3 py-2.5 text-base text-sage-foreground">
