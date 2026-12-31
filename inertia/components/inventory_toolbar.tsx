@@ -1,13 +1,11 @@
-import { SearchIcon, SlidersHorizontalIcon, XIcon } from 'lucide-react';
-import { useState } from 'react';
+import { SlidersHorizontalIcon, XIcon } from 'lucide-react';
 import { CatalogSelect } from '~/components/catalog_select';
 import { Chip } from '~/components/chip';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { categoryIcon, stateIcon } from '~/components/option_icons';
-import { SearchShortcut } from '~/components/search_shortcut';
+import { SearchBox } from '~/components/search_box';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
 import { ToggleGroup } from '~/components/ui/toggle-group';
 import { type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
@@ -43,7 +41,6 @@ export function InventoryToolbar({
 	const settings = useInventorySettings();
 	const t = useTranslate();
 	const options = useCatalogOptions(catalog);
-	const [searchBox, setSearchBox] = useState<HTMLInputElement | null>(null);
 
 	const flags: { value: Flag; label: string; count: number }[] = [
 		...(settings.tracksExpiry
@@ -104,19 +101,13 @@ export function InventoryToolbar({
 	return (
 		<div className="flex flex-col gap-3">
 			<div className="flex gap-2 sm:grid sm:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_15.5rem_13.5rem_10rem]">
-				<InputGroup className="flex-1 bg-card sm:col-span-full lg:col-span-1">
-					<InputGroupAddon align="inline-start">
-						<SearchIcon />
-					</InputGroupAddon>
-					<InputGroupInput
-						ref={setSearchBox}
-						type="search"
-						aria-label={t('inventory.search')}
-						placeholder={t('inventory.search')}
-						value={filters.search}
-						onChange={(event) => onUpdateFilters({ search: event.target.value })}
-					/>
-				</InputGroup>
+				<SearchBox
+					label={t('inventory.search')}
+					placeholder={t('inventory.search')}
+					value={filters.search}
+					onValueChange={(search) => onUpdateFilters({ search })}
+					className="sm:col-span-full lg:col-span-1"
+				/>
 				<div className="hidden sm:contents">{selects}</div>
 				<DialogSheet>
 					<DialogTrigger
@@ -161,7 +152,6 @@ export function InventoryToolbar({
 					</Button>
 				)}
 			</div>
-			<SearchShortcut searchBox={searchBox} label={t('inventory.search')} />
 		</div>
 	);
 }

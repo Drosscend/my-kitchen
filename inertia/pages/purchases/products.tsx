@@ -1,6 +1,6 @@
 import { Link } from '@adonisjs/inertia/react';
 import { Head, usePage } from '@inertiajs/react';
-import { ChevronRightIcon, ReceiptTextIcon, SearchIcon, SearchXIcon } from 'lucide-react';
+import { ChevronRightIcon, ReceiptTextIcon, SearchXIcon } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { type Data } from '@generated/data';
 import { CatalogSelect } from '~/components/catalog_select';
@@ -9,9 +9,9 @@ import { Page } from '~/components/page';
 import { PriceDialog } from '~/components/price_dialog';
 import { PurchaseViews } from '~/components/purchase_views';
 import { ReceiptsToCheck } from '~/components/receipts_to_check';
+import { SearchBox } from '~/components/search_box';
 import { ShoppingHeader } from '~/components/shopping_header';
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
 import { fitRows } from '~/lib/card_columns';
 import { useDateFormat } from '~/lib/dates';
 import { type UnitPrice, usePriceFormat } from '~/lib/prices';
@@ -170,18 +170,12 @@ export default function PurchasedProducts({ products, receipts }: PageProps) {
 				<PurchaseViews current="products" />
 				{products.length > 0 && (
 					<div className="mb-5 flex gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_13rem] lg:max-w-2xl">
-						<InputGroup className="flex-1 bg-card">
-							<InputGroupAddon align="inline-start">
-								<SearchIcon />
-							</InputGroupAddon>
-							<InputGroupInput
-								type="search"
-								aria-label={t('spending.search')}
-								placeholder={t('common.search')}
-								value={query}
-								onChange={(event) => setQuery(event.target.value)}
-							/>
-						</InputGroup>
+						<SearchBox
+							label={t('spending.search')}
+							placeholder={t('common.search')}
+							value={query}
+							onValueChange={setQuery}
+						/>
 						<CatalogSelect
 							options={sorts.map((value) => ({ value, label: t(`spending.sort.${value}`) }))}
 							value={sort}

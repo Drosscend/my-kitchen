@@ -5,7 +5,6 @@ import {
 	CarrotIcon,
 	CheckIcon,
 	PlusIcon,
-	SearchIcon,
 	SearchXIcon,
 	ShoppingBasketIcon,
 	TimerIcon,
@@ -13,9 +12,9 @@ import {
 } from 'lucide-react';
 import { CatalogSelect } from '~/components/catalog_select';
 import { Chip } from '~/components/chip';
+import { SearchBox } from '~/components/search_box';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
 import { UnitConverter } from '~/components/unit_converter';
 import { formatDuration, formatSince } from '~/lib/recipe_format';
 import { type RecipeSummary } from '~/lib/recipe_types';
@@ -132,18 +131,12 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_13rem] lg:max-w-2xl">
-				<InputGroup className="flex-1 bg-card">
-					<InputGroupAddon align="inline-start">
-						<SearchIcon />
-					</InputGroupAddon>
-					<InputGroupInput
-						type="search"
-						aria-label={t('recipes.search')}
-						placeholder={t('common.search')}
-						value={search}
-						onChange={(event) => setSearch(event.target.value)}
-					/>
-				</InputGroup>
+				<SearchBox
+					label={t('recipes.search')}
+					placeholder={t('common.search')}
+					value={search}
+					onValueChange={setSearch}
+				/>
 				<CatalogSelect
 					options={SORTS.map((value) => ({ value, label: t(`recipes.sort.${value}`) }))}
 					value={sort}
