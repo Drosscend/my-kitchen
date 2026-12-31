@@ -460,6 +460,25 @@ test.group('Recipe operations', (group) => {
 		assert.lengthOf(left, 0);
 	});
 
+	test('lists apart two products of the recipes only an accent tells apart', async ({ assert }) => {
+		const { ada, householdId, ids, plan, listed } = await plannedKitchen();
+		const updateRecipe = await app.container.make(UpdateRecipe);
+
+		const ingredients = [
+			{ ref: 'pasta', name: 'Pâtes', amount: 200, unit: 'g' },
+			{ ref: 'spread', name: 'Pâté', amount: 100, unit: 'g' },
+		];
+
+		await updateRecipe.execute(ada, { householdId, id: ids.stew, recipe: { ...STEW, ingredients } });
+		await plan('stew', true);
+
+		const items = await listed();
+		assert.sameDeepMembers(items, [
+			['Pâtes', 200, 'g'],
+			['Pâté', 100, 'g'],
+		]);
+	});
+
 	test('lists what a purchase too small still lacks, and forgets the plan once cooked', async ({ assert }) => {
 		const { ada, household, householdId, ids, plan, listed, itemOf, pantry } = await plannedKitchen();
 		const storePurchases = await app.container.make(StorePurchases);

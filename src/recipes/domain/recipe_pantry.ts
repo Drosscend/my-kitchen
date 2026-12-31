@@ -1,5 +1,5 @@
 import { roundQuantity } from '#core/quantity';
-import { productKey } from '#core/text';
+import { isSameName } from '#core/text';
 import { addAmounts, type Amount } from '#inventory/domain/amount';
 import { quantityInUnit } from '#inventory/domain/ingredient';
 import { isTapWater, plainName, type ProductMatcher } from '#inventory/domain/product_match';
@@ -59,7 +59,7 @@ function purchase(amount: Amount) {
 }
 
 export function missingProducts(matches: PantryMatch[]): MissingProduct[] {
-	const missing = new Map<string, MissingProduct>();
+	const missing: MissingProduct[] = [];
 
 	for (const { ingredient, product = null, amount, lacking, isMissing } of matches) {
 		if (!isMissing) {
@@ -67,8 +67,12 @@ export function missingProducts(matches: PantryMatch[]): MissingProduct[] {
 		}
 
 		const name = plainName(ingredient.name).slice(0, 100);
-		const key = product?.id ?? productKey(name);
-		const said = addAmounts(missing.get(key)?.amount ?? undefined, amount ?? undefined) ?? null;
+
+		const same = missing.find((entry) =>
+			product ? entry.product === product : !entry.product && isSameName(entry.name, name),
+		);
+
+		const said = addAmounts(same?.amount ?? undefined, amount ?? undefined) ?? null;
 
 		const counted: Amount | null =
 			product && lacking > 0
@@ -80,10 +84,14 @@ export function missingProducts(matches: PantryMatch[]): MissingProduct[] {
 					}
 				: said;
 
-		missing.set(key, { product, name: product?.name ?? name, amount: counted });
+		if (same) {
+			same.amount = counted;
+		} else {
+			missing.push({ product, name: product?.name ?? name, amount: counted });
+		}
 	}
 
-	return [...missing.values()].map((entry) => ({ ...entry, amount: entry.amount && purchase(entry.amount) }));
+	return missing.map((entry) => ({ ...entry, amount: entry.amount && purchase(entry.amount) }));
 }
 
 /**
