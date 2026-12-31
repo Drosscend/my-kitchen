@@ -1,10 +1,11 @@
+import { groupKey } from '#core/shop_group';
 import { capitalize, normalizeText, productKey } from '#core/text';
 import { amountOf, type Amount } from '#inventory/domain/amount';
 import { validateExpiryDate } from '#inventory/domain/expiry';
-import { groupKey, type Shop } from '#inventory/domain/shop';
 import type { IngredientCategory, IngredientState } from '#inventory/domain/catalog';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 import type { RawReceipt } from '#inventory/domain/receipt_schema';
+import type { Shop } from '#inventory/domain/shop';
 
 export interface ReceiptLine {
 	/**

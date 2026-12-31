@@ -1,7 +1,7 @@
 import { test } from '@japa/runner';
-import { groupKey } from '#inventory/domain/shop';
+import { groupKey } from '#core/shop_group';
 
-test.group('Shop', () => {
+test.group('Shop group', () => {
 	test('puts together {0}')
 		.with([
 			['Carrefour', 'Carrefour Market', 'Carrefour City', 'Carrefour Bairro'],

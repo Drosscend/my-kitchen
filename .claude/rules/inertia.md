@@ -5,7 +5,7 @@ paths:
 
 # Interface
 
-`inertia/pages` holds the pages, `inertia/components/ui` the components of the shadcn registry, `inertia/components` every other component, unclassified, and `inertia/lib` the hooks and helpers, one file per subject.
+`inertia/pages` holds the pages, `inertia/components/ui` the components of the shadcn registry, `inertia/components` every other component, unclassified, `inertia/lib` the hooks and helpers, one file per subject, and `inertia/shops` the logos of the shops, one file per chain, named after it.
 
 ## Components
 
