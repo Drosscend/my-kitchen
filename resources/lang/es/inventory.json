@@ -53,7 +53,10 @@
 		"name": "Por nombre",
 		"expiry": "Por caducidad",
 		"quantity": "Por cantidad",
+		"unit": "Por unidad",
 		"category": "Por categoría",
+		"state": "Por conservación",
+		"price": "Por precio",
 		"updatedAt": "Recientes"
 	},
 	"count": "{count, plural, one {# ingrediente} other {# ingredientes}}",

@@ -23,6 +23,8 @@
 	"state": "Conservación",
 	"search": "Buscar",
 	"sort": "Orden",
+	"ascending": "ascendente",
+	"descending": "descendente",
 	"or": "o",
 	"remove": "Quitar",
 	"notes": "Notas",

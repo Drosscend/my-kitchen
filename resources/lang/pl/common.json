@@ -23,6 +23,8 @@
 	"state": "Przechowywanie",
 	"search": "Szukaj",
 	"sort": "Sortowanie",
+	"ascending": "rosnąco",
+	"descending": "malejąco",
 	"or": "lub",
 	"remove": "Usuń",
 	"notes": "Notatki",

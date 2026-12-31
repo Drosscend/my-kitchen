@@ -23,9 +23,10 @@ export default function Inventory({ ingredients, catalog, commonProducts, showWe
 	const t = useTranslate();
 	const { url } = usePage();
 
-	const { filters, sort, filtered, hasActiveFilters, updateFilters, setSort, resetFilters } =
+	const { filters, sort, filtered, hasActiveFilters, updateFilters, sortBy, resetFilters } =
 		useInventoryFilter(ingredients);
 
+	const showsPrices = ingredients.some(({ price }) => price !== null);
 	const [adding, setAdding] = useState(false);
 	const [linkedId] = useState(() => new URLSearchParams(url.split('?')[1]).get('ingredient'));
 	const [isLinkedOpen, setLinkedOpen] = useState(true);
@@ -59,18 +60,21 @@ export default function Inventory({ ingredients, catalog, commonProducts, showWe
 					{ingredients.length > 0 && (
 						<InventoryToolbar
 							ingredients={ingredients}
+							showsPrices={showsPrices}
 							catalog={catalog}
 							filters={filters}
-							sort={sort}
+							sort={sort.field}
 							hasActiveFilters={hasActiveFilters}
 							onUpdateFilters={updateFilters}
-							onSort={setSort}
+							onSort={sortBy}
 							onResetFilters={resetFilters}
 						/>
 					)}
 					<InventoryList
 						ingredients={filtered}
-						showsPrices={ingredients.some(({ price }) => price !== null)}
+						sort={sort}
+						onSort={sortBy}
+						showsPrices={showsPrices}
 						total={ingredients.length}
 						catalog={catalog}
 						onAdd={() => setAdding(true)}

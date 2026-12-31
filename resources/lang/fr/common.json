@@ -23,6 +23,8 @@
 	"state": "Conservation",
 	"search": "Rechercher",
 	"sort": "Tri",
+	"ascending": "croissant",
+	"descending": "décroissant",
 	"or": "ou",
 	"remove": "Retirer",
 	"notes": "Notes",

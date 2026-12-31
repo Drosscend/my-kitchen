@@ -15,10 +15,9 @@ import { useInventorySettings } from '~/lib/use_inventory_settings';
 
 type Flag = 'expiringOnly' | 'perishableOnly' | 'lowStockOnly';
 
-const SORT_FIELDS: SortField[] = ['name', 'expiry', 'quantity', 'category', 'updatedAt'];
-
 interface InventoryToolbarProps {
 	ingredients: Ingredient[];
+	showsPrices: boolean;
 	catalog: Catalog;
 	filters: InventoryFilters;
 	sort: SortField;
@@ -30,6 +29,7 @@ interface InventoryToolbarProps {
 
 export function InventoryToolbar({
 	ingredients,
+	showsPrices,
 	catalog,
 	filters,
 	sort,
@@ -41,6 +41,17 @@ export function InventoryToolbar({
 	const settings = useInventorySettings();
 	const t = useTranslate();
 	const options = useCatalogOptions(catalog);
+
+	const sortFields: SortField[] = [
+		'name',
+		...(settings.tracksExpiry ? ['expiry' as const] : []),
+		'quantity',
+		'unit',
+		'category',
+		'state',
+		...(showsPrices ? ['price' as const] : []),
+		'updatedAt',
+	];
 
 	const flags: { value: Flag; label: string; count: number }[] = [
 		...(settings.tracksExpiry
@@ -87,12 +98,10 @@ export function InventoryToolbar({
 				onValueChange={(state) => onUpdateFilters({ state })}
 			/>
 			<CatalogSelect
-				options={SORT_FIELDS.flatMap((value) =>
-					value === 'expiry' && !settings.tracksExpiry ? [] : [{ value, label: t(`inventory.sort.${value}`) }],
-				)}
+				options={sortFields.map((value) => ({ value, label: t(`inventory.sort.${value}`) }))}
 				value={sort}
 				ariaLabel={t('common.sort')}
-				triggerClassName="w-full bg-card"
+				triggerClassName="w-full bg-card lg:hidden"
 				onValueChange={onSort}
 			/>
 		</>
@@ -100,7 +109,7 @@ export function InventoryToolbar({
 
 	return (
 		<div className="flex flex-col gap-3">
-			<div className="flex gap-2 sm:grid sm:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_15.5rem_13.5rem_10rem]">
+			<div className="flex gap-2 sm:grid sm:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_15.5rem_13.5rem]">
 				<SearchBox
 					label={t('inventory.search')}
 					placeholder={t('inventory.search')}

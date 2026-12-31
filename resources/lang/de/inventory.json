@@ -53,7 +53,10 @@
 		"name": "Nach Name",
 		"expiry": "Nach Ablaufdatum",
 		"quantity": "Nach Menge",
+		"unit": "Nach Einheit",
 		"category": "Nach Kategorie",
+		"state": "Nach Aufbewahrung",
+		"price": "Nach Preis",
 		"updatedAt": "Neueste"
 	},
 	"count": "{count, plural, one {# Zutat} other {# Zutaten}}",

@@ -23,6 +23,8 @@
 	"state": "Bewaarwijze",
 	"search": "Zoeken",
 	"sort": "Sorteren",
+	"ascending": "oplopend",
+	"descending": "aflopend",
 	"or": "of",
 	"remove": "Weghalen",
 	"notes": "Notities",

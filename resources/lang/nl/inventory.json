@@ -53,7 +53,10 @@
 		"name": "Op naam",
 		"expiry": "Op houdbaarheid",
 		"quantity": "Op hoeveelheid",
+		"unit": "Op eenheid",
 		"category": "Op categorie",
+		"state": "Op bewaarwijze",
+		"price": "Op prijs",
 		"updatedAt": "Recent"
 	},
 	"count": "{count, plural, one {# ingrediënt} other {# ingrediënten}}",

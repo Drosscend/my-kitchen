@@ -53,7 +53,10 @@
 		"name": "Według nazwy",
 		"expiry": "Według daty ważności",
 		"quantity": "Według ilości",
+		"unit": "Według jednostki",
 		"category": "Według kategorii",
+		"state": "Według przechowywania",
+		"price": "Według ceny",
 		"updatedAt": "Ostatnio zmienione"
 	},
 	"count": "{count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}",
