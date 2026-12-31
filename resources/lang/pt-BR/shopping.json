@@ -33,9 +33,14 @@
 	"stored": "{count, plural, one {# produto guardado} other {# produtos guardados}}",
 	"see_pantry": "Ver minha despensa",
 	"out_of_stock": "Nada em estoque",
-	"picked": "{amount} no carrinho",
-	"instead_of": "em vez de {amount}",
-	"take": "{name}: já peguei",
+	"take": "Pegar",
+	"put_back": "Voltar para a lista",
+	"columns": {
+		"wanted": "Quero",
+		"taken": "Peguei"
+	},
+	"wanted_of": "{name}: quantidade desejada",
+	"taken_of": "{name}: quantidade no carrinho",
 	"move": "{name}: mover com Espaço e as setas",
 	"planned_recipes": "Receitas planejadas",
 	"unplan": "Remover {name}",

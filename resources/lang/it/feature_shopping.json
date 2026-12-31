@@ -1,6 +1,6 @@
 {
 	"title": "Una lista della spesa collegata alla tua dispensa.",
-	"lead": "Quando finisci un prodotto, Mon Garde-Manger lo aggiunge alla lista. Di ritorno dal supermercato, quello che hai spuntato passa nella dispensa: non devi scrivere niente due volte.",
+	"lead": "Quando finisci un prodotto, Mon Garde-Manger lo aggiunge alla lista. Di ritorno dal supermercato, quello che hai preso passa nella dispensa: non devi scrivere niente due volte.",
 	"list_alt": "Lista di 23 articoli ordinata per reparto, con il negozio più economico e il suo prezzo accanto a quasi tutti, e a destra la ricetta prevista.",
 	"fills": {
 		"title": "Una lista che si riempie prima della spesa.",
@@ -16,10 +16,10 @@
 	},
 	"store": {
 		"title": "Al supermercato, un reparto dopo l’altro.",
-		"text": "La lista segue i reparti: frutta e verdura, banco frigo, alimentari, surgelati. Spunti un articolo e viene barrato senza cambiare posto, con la quantità che hai preso.",
+		"text": "La lista segue i reparti: frutta e verdura, banco frigo, alimentari, surgelati. Ogni articolo ha due colonne: quello che volevi e quello che hai preso. Una volta preso, viene barrato senza cambiare posto.",
 		"move": "<strong>Un prodotto sta in un altro reparto nel tuo negozio?</strong> Tienilo premuto e trascinalo in quello giusto: la lista se lo ricorda.",
 		"hesitate": "<strong>Non sai se riprenderlo?</strong> Apri l’articolo: la sua scheda dice quanto te ne resta a casa.",
-		"mistake": "<strong>Un articolo spuntato per sbaglio?</strong> Togli la spunta e torna da comprare.",
+		"mistake": "<strong>Un articolo preso per sbaglio?</strong> Rimettilo nella lista e torna da comprare.",
 		"together": "<strong>Fate la spesa insieme?</strong> <sharing>Condividi la lista in famiglia</sharing>: ognuno aggiunge quello che manca.",
 		"phone_alt": "Lista della spesa sul telefono: 15 articoli ancora da comprare, reparto per reparto, con il negozio più economico, e 8 nel carrello."
 	},

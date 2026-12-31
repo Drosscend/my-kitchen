@@ -77,7 +77,7 @@ export function ShoppingRow({ isJustAdded, isDragged, onDragStart, onDrop, ...li
 		>
 			<div
 				{...handleProps}
-				className="flex touch-pan-y items-center gap-3 border-t border-dashed select-none [-webkit-touch-callout:none] in-[li:first-child]:border-transparent"
+				className="flex touch-pan-y items-center gap-3 border-t border-dashed select-none [-webkit-touch-callout:none] in-[li:first-child]:border-transparent @2xl:gap-4"
 			>
 				<ShoppingLine {...line}>{prices && <BestShop prices={prices} />}</ShoppingLine>
 				<GripVerticalIcon aria-hidden className="size-5 shrink-0 cursor-grab text-input pointer-coarse:hidden" />

@@ -64,7 +64,7 @@ Part of the inventory capability.
 
 **Shopping item** ("Article"): something to buy. An item linked to an ingredient takes its name, its category and its state from it; an ingredient has one item at most. A member renames any other, unless a planned recipe needs it. The new name links the item to the ingredient that bears it, gives way to an item already on the list, and brings the category and state of a product somebody knows, unless a member chose others. An item written by hand is linked in turn once its product reaches the pantry.
 
-**Wanted quantity** ("à acheter"): how much to buy, once somebody says it, and at least what the planned recipes need, unless a member says less knowing it. The list never guesses one.
+**Wanted quantity** ("voulu"): how much to buy, once somebody says it, and at least what the planned recipes need, unless a member says less knowing it. The list never guesses one.
 
 **Need** ("Pour …"): what the planned recipes lack together, the stock deducted. It follows the stock. An item only they need leaves the list with them, unless it is in the basket.
 

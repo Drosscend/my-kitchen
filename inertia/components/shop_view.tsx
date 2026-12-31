@@ -2,6 +2,7 @@ import { useRouter } from '@adonisjs/inertia/react';
 import { PlusIcon } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { CategoryMark } from '~/components/category_mark';
+import { ShoppingColumns } from '~/components/shopping_amount';
 import { ShoppingLine, type ShoppingLineProps, ShopPrice } from '~/components/shopping_line';
 import { Stamp } from '~/components/stamp';
 import { Button } from '~/components/ui/button';
@@ -140,14 +141,17 @@ function PartCard({
 	return (
 		<section
 			data-open={isOpen ? '' : undefined}
-			className="rounded-[14px] border bg-card px-4 pt-3.5 pb-1.5 max-lg:not-data-open:hidden"
+			className="@container rounded-[14px] border bg-card px-4 pt-3.5 pb-1.5 max-lg:not-data-open:hidden"
 		>
 			<h2 className="mb-1 text-xl max-lg:sr-only">{t(`shopping.shops.parts.${part}`)}</h2>
 			{isEmpty ? (
 				<p className="py-4 text-base text-muted-foreground">{t(`shopping.shops.empty.${part}`)}</p>
 			) : (
 				<>
-					<p className="min-h-lh text-base text-muted-foreground tabular-nums">{summary}</p>
+					<div className="flex items-end gap-2">
+						<p className="min-h-lh min-w-0 flex-1 text-base text-muted-foreground tabular-nums">{summary}</p>
+						{part !== 'deals' && <ShoppingColumns />}
+					</div>
 					{children}
 				</>
 			)}

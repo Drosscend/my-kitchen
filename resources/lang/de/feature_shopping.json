@@ -1,6 +1,6 @@
 {
 	"title": "Eine Einkaufsliste, die deinen Vorrat kennt.",
-	"lead": "Ist etwas aufgebraucht, setzt Mon Garde-Manger es auf deine Liste. Nach dem Einkauf wandert alles, was du abgehakt hast, in deinen Vorrat: Du tippst nichts zweimal.",
+	"lead": "Ist etwas aufgebraucht, setzt Mon Garde-Manger es auf deine Liste. Nach dem Einkauf wandert alles, was du genommen hast, in deinen Vorrat: Du tippst nichts zweimal.",
 	"list_alt": "Liste mit 23 Artikeln, nach Abteilung sortiert, fast überall mit dem günstigsten Geschäft und seinem Preis, rechts das geplante Rezept.",
 	"fills": {
 		"title": "Eine Liste, die sich vor dem Einkauf füllt.",
@@ -16,10 +16,10 @@
 	},
 	"store": {
 		"title": "Im Laden eine Abteilung nach der anderen.",
-		"text": "Die Liste geht nach Abteilungen: Obst und Gemüse, Kühlregal, Haltbares, Tiefkühlregal. Du hakst einen Artikel ab, und er wird an Ort und Stelle durchgestrichen, mit der Menge, die du genommen hast.",
+		"text": "Die Liste geht nach Abteilungen: Obst und Gemüse, Kühlregal, Haltbares, Tiefkühlregal. Jeder Artikel hat zwei Spalten: was du wolltest und was du genommen hast. Liegt er im Korb, wird er an Ort und Stelle durchgestrichen.",
 		"move": "<strong>Steht ein Produkt in deinem Laden woanders?</strong> Halte es gedrückt und zieh es in die richtige Abteilung: Die Liste merkt es sich.",
 		"hesitate": "<strong>Unsicher, ob du noch etwas brauchst?</strong> Öffne den Artikel: Dort steht, wie viel du davon zu Hause hast.",
-		"mistake": "<strong>Aus Versehen abgehakt?</strong> Entferne den Haken, und der Artikel ist wieder zu kaufen.",
+		"mistake": "<strong>Aus Versehen genommen?</strong> Setz den Artikel zurück auf die Liste, und er ist wieder zu kaufen.",
 		"together": "<strong>Ihr kauft zu mehreren ein?</strong> <sharing>Teilt die Liste in der Familie</sharing>: Alle setzen darauf, was fehlt.",
 		"phone_alt": "Einkaufsliste auf dem Handy: noch 15 Artikel zu kaufen, nach Abteilung sortiert, mit dem günstigsten Geschäft, und 8 im Korb."
 	},

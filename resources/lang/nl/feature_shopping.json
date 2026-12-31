@@ -1,6 +1,6 @@
 {
 	"title": "Een boodschappenlijst die je voorraadkast kent.",
-	"lead": "Is een product op, dan zet Mon Garde-Manger het op je lijst. Terug van de winkel gaat wat je hebt afgevinkt naar je voorraad: je hoeft niets dubbel in te voeren.",
+	"lead": "Is een product op, dan zet Mon Garde-Manger het op je lijst. Terug van de winkel gaat wat je hebt gepakt naar je voorraad: je hoeft niets dubbel in te voeren.",
 	"list_alt": "Lijst van 23 artikelen, gesorteerd per schap, bijna overal met de goedkoopste winkel en de prijs daar, met rechts het geplande recept.",
 	"fills": {
 		"title": "Een lijst die zich vult voordat je gaat.",
@@ -16,10 +16,10 @@
 	},
 	"store": {
 		"title": "In de winkel, schap voor schap.",
-		"text": "De lijst volgt de schappen: groente en fruit, koeling, houdbaar, diepvries. Vink je een artikel af, dan wordt het op zijn plek doorgestreept, met de hoeveelheid die je hebt gepakt.",
+		"text": "De lijst volgt de schappen: groente en fruit, koeling, houdbaar, diepvries. Elk artikel heeft twee kolommen: wat je wilde en wat je hebt gepakt. Heb je het gepakt, dan wordt het op zijn plek doorgestreept.",
 		"move": "<strong>Ligt een product in jouw winkel ergens anders?</strong> Houd het ingedrukt en sleep het naar het juiste schap: de lijst onthoudt het.",
 		"hesitate": "<strong>Twijfel je of je nog hebt?</strong> Open het artikel: daar staat hoeveel er thuis ligt.",
-		"mistake": "<strong>Per ongeluk iets afgevinkt?</strong> Haal het vinkje weg en je moet het weer kopen.",
+		"mistake": "<strong>Per ongeluk iets gepakt?</strong> Zet het terug op de lijst en je moet het weer kopen.",
 		"together": "<strong>Doen jullie samen boodschappen?</strong> <sharing>Deel de lijst met je gezin</sharing>: iedereen zet erop wat ontbreekt.",
 		"phone_alt": "Boodschappenlijst op een telefoon: nog 15 artikelen te kopen, schap voor schap, met de goedkoopste winkel, en 8 in het mandje."
 	},

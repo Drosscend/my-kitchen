@@ -1,6 +1,6 @@
 {
 	"title": "Uma lista de compras ligada à sua despensa.",
-	"lead": "Quando você termina um produto, o Mon Garde-Manger o adiciona à sua lista. Na volta do mercado, o que você marcou vai para a despensa: nada para digitar duas vezes.",
+	"lead": "Quando você termina um produto, o Mon Garde-Manger o adiciona à sua lista. Na volta do mercado, o que você pegou vai para a despensa: nada para digitar duas vezes.",
 	"list_alt": "Lista de 23 itens organizada por seção, com a loja mais barata e o preço dela ao lado de quase todos, e à direita a receita planejada.",
 	"fills": {
 		"title": "Uma lista que se preenche antes das compras.",
@@ -16,10 +16,10 @@
 	},
 	"store": {
 		"title": "No mercado, uma seção depois da outra.",
-		"text": "A lista segue as seções: hortifrúti, refrigerados, mercearia, congelados. Você marca um item e ele fica riscado no mesmo lugar, com a quantidade que você pegou.",
+		"text": "A lista segue as seções: hortifrúti, refrigerados, mercearia, congelados. Cada item tem duas colunas: o que você queria e o que você pegou. Depois de pego, ele fica riscado no mesmo lugar.",
 		"move": "<strong>Um produto fica em outra seção no seu mercado?</strong> Segure-o e arraste para a seção certa: a lista se lembra.",
 		"hesitate": "<strong>Na dúvida se precisa levar mais?</strong> Abra o item: a ficha mostra quanto ainda tem em casa.",
-		"mistake": "<strong>Um item marcado por engano?</strong> Desmarque e ele volta a ficar para comprar.",
+		"mistake": "<strong>Um item pego por engano?</strong> Coloque de volta na lista e ele volta a ficar para comprar.",
 		"together": "<strong>Vai às compras com mais gente?</strong> <sharing>Compartilhe a lista com a família</sharing>: cada um adiciona o que falta.",
 		"phone_alt": "Lista de compras no celular: 15 itens ainda para comprar, seção por seção, com a loja mais barata, e 8 no carrinho."
 	},

@@ -1,6 +1,6 @@
 {
 	"title": "Lista zakupów połączona z twoją spiżarnią.",
-	"lead": "Gdy produkt się skończy, Mon Garde-Manger dopisze go do listy. Po powrocie ze sklepu odhaczone produkty trafiają do spiżarni: niczego nie wpisujesz dwa razy.",
+	"lead": "Gdy produkt się skończy, Mon Garde-Manger dopisze go do listy. Po powrocie ze sklepu produkty z koszyka trafiają do spiżarni: niczego nie wpisujesz dwa razy.",
 	"list_alt": "Lista 23 produktów według działów, prawie wszędzie z najtańszym sklepem i jego ceną, a po prawej zaplanowany przepis.",
 	"fills": {
 		"title": "Lista, która wypełnia się przed zakupami.",
@@ -16,10 +16,10 @@
 	},
 	"store": {
 		"title": "W sklepie, dział po dziale.",
-		"text": "Lista idzie według działów: warzywa i owoce, chłodzone, spożywcze, mrożonki. Odhaczasz produkt, a on zostaje na swoim miejscu, przekreślony, z ilością, którą masz w koszyku.",
+		"text": "Lista idzie według działów: warzywa i owoce, chłodzone, spożywcze, mrożonki. Każdy produkt ma dwie kolumny: ile chcesz i ile masz w koszyku. Gdy go weźmiesz, zostaje na swoim miejscu, przekreślony.",
 		"move": "<strong>W twoim sklepie produkt leży gdzie indziej?</strong> Przytrzymaj go i przeciągnij do właściwego działu: lista to zapamięta.",
 		"hesitate": "<strong>Nie wiesz, czy dokupić?</strong> Otwórz produkt: zobaczysz, ile masz jeszcze w domu.",
-		"mistake": "<strong>Produkt odhaczony przez pomyłkę?</strong> Usuń zaznaczenie, a znów będzie do kupienia.",
+		"mistake": "<strong>Produkt wzięty przez pomyłkę?</strong> Przywróć go na listę, a znów będzie do kupienia.",
 		"together": "<strong>Robicie zakupy razem?</strong> <sharing>Podziel się listą z rodziną</sharing>: każdy dopisze, czego brakuje.",
 		"phone_alt": "Lista zakupów na telefonie: jeszcze 15 produktów do kupienia, dział po dziale, z najtańszym sklepem, i 8 w koszyku."
 	},

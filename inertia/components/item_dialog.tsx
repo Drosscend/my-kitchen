@@ -2,6 +2,7 @@ import { Link } from '@adonisjs/inertia/react';
 import { CheckIcon } from 'lucide-react';
 import { useState } from 'react';
 import { AmountField } from '~/components/amount_field';
+import { AmountQuestion } from '~/components/amount_question';
 import { CatalogSelect } from '~/components/catalog_select';
 import { CategoryMark } from '~/components/category_mark';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
@@ -55,8 +56,11 @@ function ItemForm({ item, recipes, prices, catalog, onOpenChange }: Omit<ItemDia
 				event.preventDefault();
 				save();
 			}}
+			data-wanting
 			className="flex flex-col gap-4"
 		>
+			<AmountQuestion kind="wanted" />
+			<AmountField choice={choice} catalog={catalog} measure={measureOf(item)} onChange={setChoice} />
 			<div className="flex items-center gap-3">
 				<CategoryMark category={item.category} className="size-9" />
 				<p className="min-w-0 flex-1 text-muted-foreground">
@@ -110,8 +114,6 @@ function ItemForm({ item, recipes, prices, catalog, onOpenChange }: Omit<ItemDia
 				</>
 			)}
 			{prices && prices.shops.length > 0 && <ShopPrices prices={prices} />}
-			<b className="text-base">{t('shopping.wanted')}</b>
-			<AmountField choice={choice} catalog={catalog} measure={measureOf(item)} onChange={setChoice} />
 			<Button type="submit" size="lg">
 				<CheckIcon data-icon="inline-start" />
 				{t('common.save')}

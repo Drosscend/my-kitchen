@@ -33,9 +33,14 @@
 	"stored": "{count, plural, one {# produit rangé} other {# produits rangés}}",
 	"see_pantry": "Voir mon garde-manger",
 	"out_of_stock": "Rien en stock",
-	"picked": "{amount} pris",
-	"instead_of": "au lieu de {amount}",
-	"take": "{name} : j’en ai pris",
+	"take": "Prendre",
+	"put_back": "Remettre dans la liste",
+	"columns": {
+		"wanted": "Voulu",
+		"taken": "Pris"
+	},
+	"wanted_of": "{name} : quantité voulue",
+	"taken_of": "{name} : quantité prise",
 	"move": "{name} : déplacer avec Espace puis les flèches",
 	"planned_recipes": "Recettes prévues",
 	"unplan": "Retirer {name}",

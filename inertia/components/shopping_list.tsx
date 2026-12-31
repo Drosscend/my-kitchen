@@ -104,11 +104,11 @@ export function ShoppingList({ items, plannedRecipes, prices, catalog }: Shoppin
 	return (
 		<div
 			data-planned={plannedRecipes.length > 0 ? '' : undefined}
-			className="grid grid-cols-[minmax(0,40rem)] items-start justify-center gap-8 lg:data-planned:grid-cols-[minmax(0,40rem)_20rem]"
+			className="grid grid-cols-[minmax(0,68rem)] items-start justify-center gap-8 lg:data-planned:grid-cols-[minmax(0,68rem)_20rem]"
 		>
 			{items.length > 0 && (
 				<Reorder.Board>
-					<div data-dragging={isDragging ? '' : undefined} className="pinned bg-card pb-2">
+					<div data-dragging={isDragging ? '' : undefined} className="@container pinned bg-card pb-2">
 						{AISLES.map((aisle) => (
 							<ShoppingAisle
 								key={aisle}

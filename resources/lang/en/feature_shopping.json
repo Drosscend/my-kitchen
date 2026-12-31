@@ -1,6 +1,6 @@
 {
 	"title": "A shopping list tied to your pantry.",
-	"lead": "When you finish a product, Mon Garde-Manger adds it to your list. Back from the shop, what you ticked goes into your pantry: nothing to type twice.",
+	"lead": "When you finish a product, Mon Garde-Manger adds it to your list. Back from the shop, what you took goes into your pantry: nothing to type twice.",
 	"list_alt": "List of 23 items sorted by aisle, with the cheapest shop and its price next to almost all of them, and the planned recipe on the right.",
 	"fills": {
 		"title": "A list that fills up before you shop.",
@@ -16,10 +16,10 @@
 	},
 	"store": {
 		"title": "In the shop, one aisle after the other.",
-		"text": "The list goes aisle by aisle: fruit and vegetables, chilled, groceries, frozen. You tick an item and it is crossed out where it stands, with the quantity you took.",
+		"text": "The list goes aisle by aisle: fruit and vegetables, chilled, groceries, frozen. Each item has two columns: what you wanted and what you took. Once taken, it is crossed out where it stands.",
 		"move": "<strong>A product shelved elsewhere in your shop?</strong> Hold it and drag it to the right aisle: the list remembers.",
 		"hesitate": "<strong>Not sure whether to buy more?</strong> Open the item: it says how much you have left at home.",
-		"mistake": "<strong>An item ticked by mistake?</strong> Untick it, and it is to buy again.",
+		"mistake": "<strong>An item taken by mistake?</strong> Put it back on the list, and it is to buy again.",
 		"together": "<strong>Shopping together?</strong> <sharing>Share the list with your family</sharing>: everyone adds what is missing.",
 		"phone_alt": "Shopping list on a phone: 15 items still to buy, aisle by aisle, with the cheapest shop, and 8 in the basket."
 	},

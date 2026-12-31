@@ -1,6 +1,6 @@
 {
 	"title": "Une liste de courses reliée à ton garde-manger.",
-	"lead": "Quand tu termines un produit, Mon Garde-Manger l’ajoute à ta liste. Au retour du magasin, ce que tu as coché passe dans ton garde-manger : tu n’as rien à saisir une deuxième fois.",
+	"lead": "Quand tu termines un produit, Mon Garde-Manger l’ajoute à ta liste. Au retour du magasin, ce que tu as pris passe dans ton garde-manger : tu n’as rien à saisir une deuxième fois.",
 	"list_alt": "Liste de 23 articles triée par rayon, avec le magasin le moins cher et son prix à côté de presque tous, et la recette prévue sur la droite.",
 	"fills": {
 		"title": "Une liste qui se remplit avant les courses.",
@@ -16,10 +16,10 @@
 	},
 	"store": {
 		"title": "En magasin, un rayon après l’autre.",
-		"text": "La liste va de rayon en rayon : fruits et légumes, frais, épicerie, surgelés. Tu coches un article, il est barré sans changer de place, avec la quantité que tu as prise.",
+		"text": "La liste va de rayon en rayon : fruits et légumes, frais, épicerie, surgelés. Chaque article a deux colonnes : ce que tu voulais, et ce que tu as pris. Une fois pris, il est barré sans changer de place.",
 		"move": "<strong>Un produit rangé ailleurs dans ton magasin ?</strong> Maintiens-le appuyé et glisse-le dans le bon rayon : la liste s’en souvient.",
 		"hesitate": "<strong>Tu hésites à en reprendre ?</strong> Ouvre l’article : sa fiche indique ce qu’il t’en reste chez toi.",
-		"mistake": "<strong>Un article coché par erreur ?</strong> Décoche-le : il est de nouveau à acheter.",
+		"mistake": "<strong>Un article pris par erreur ?</strong> Remets-le dans la liste : il est de nouveau à acheter.",
 		"together": "<strong>Vous faites les courses à plusieurs ?</strong> <sharing>Partage la liste en famille</sharing> : chacun y ajoute ce qui manque.",
 		"phone_alt": "Liste de courses sur téléphone : 15 articles encore à acheter, rayon par rayon, avec le magasin le moins cher, et 8 dans le panier."
 	},

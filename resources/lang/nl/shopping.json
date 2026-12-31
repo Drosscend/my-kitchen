@@ -33,9 +33,14 @@
 	"stored": "{count, plural, one {# product opgeborgen} other {# producten opgeborgen}}",
 	"see_pantry": "Mijn voorraad bekijken",
 	"out_of_stock": "Niets in voorraad",
-	"picked": "{amount} gepakt",
-	"instead_of": "in plaats van {amount}",
-	"take": "{name}: gepakt",
+	"take": "Pakken",
+	"put_back": "Terug op de lijst",
+	"columns": {
+		"wanted": "Gewenst",
+		"taken": "Gepakt"
+	},
+	"wanted_of": "{name}: gewenste hoeveelheid",
+	"taken_of": "{name}: gepakte hoeveelheid",
 	"move": "{name}: verplaatsen met spatie en de pijltjes",
 	"planned_recipes": "Geplande recepten",
 	"unplan": "{name} verwijderen",

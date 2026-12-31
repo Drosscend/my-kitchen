@@ -33,9 +33,14 @@
 	"stored": "{count, plural, one {Schowano # produkt} few {Schowano # produkty} many {Schowano # produktów} other {Schowano # produktu}}",
 	"see_pantry": "Zobacz moją spiżarnię",
 	"out_of_stock": "Brak w zapasach",
-	"picked": "{amount} w koszyku",
-	"instead_of": "zamiast {amount}",
-	"take": "{name}: mam w koszyku",
+	"take": "Weź",
+	"put_back": "Przywróć na listę",
+	"columns": {
+		"wanted": "Chcę",
+		"taken": "Mam"
+	},
+	"wanted_of": "{name}: ile chcesz",
+	"taken_of": "{name}: ile masz w koszyku",
 	"move": "{name}: przenieś spacją i strzałkami",
 	"planned_recipes": "Zaplanowane przepisy",
 	"unplan": "Usuń: {name}",

@@ -33,9 +33,14 @@
 	"stored": "{count, plural, one {# product put away} other {# products put away}}",
 	"see_pantry": "See my pantry",
 	"out_of_stock": "None in stock",
-	"picked": "{amount} taken",
-	"instead_of": "instead of {amount}",
-	"take": "{name}: I took some",
+	"take": "Take",
+	"put_back": "Put back on the list",
+	"columns": {
+		"wanted": "Wanted",
+		"taken": "Taken"
+	},
+	"wanted_of": "{name}: quantity wanted",
+	"taken_of": "{name}: quantity taken",
 	"move": "{name}: move with Space, then the arrows",
 	"planned_recipes": "Planned recipes",
 	"unplan": "Remove {name}",
