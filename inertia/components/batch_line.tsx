@@ -35,7 +35,7 @@ export function BatchLine({ ingredient, batch, onEdit, onFinished }: BatchLinePr
 					{settings.tracksExpiry && (
 						<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
 							<ExpiryStamp {...batch} />
-							{batch.expiresOn && batch.expiryStatus !== 'none' && dates.day(batch.expiresOn)}
+							{batch.isUrgent && batch.expiresOn && dates.day(batch.expiresOn)}
 						</span>
 					)}
 				</button>
