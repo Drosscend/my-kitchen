@@ -1,9 +1,21 @@
 import { cn } from 'cn';
 import { type ReactNode } from 'react';
 import { CategoryMark } from '~/components/category_mark';
-import { Door } from '~/components/fridge_compare';
 import { type Swatch } from '~/lib/swatch';
 import { useTranslate } from '~/lib/translate';
+
+function Door() {
+	return (
+		<div
+			aria-hidden
+			className="absolute inset-0 overflow-hidden rounded-[1.25rem_1.25rem_0.875rem_0.875rem] bg-linear-90 from-[#e6e1d6] via-[#f7f5f0] via-14% to-[#e6e1d6] shadow-[inset_0_0_0_3px_rgb(255_255_255/0.55)]"
+		>
+			<span className="absolute inset-x-0 top-[27%] h-0.5 bg-[#d0c9b9] shadow-[0_1px_0_rgb(255_255_255/0.9)]" />
+			<span className="absolute top-[9%] left-3.5 h-[12%] w-2 rounded-md bg-linear-90 from-[#a49c8b] via-[#e9e5dc] to-[#a49c8b] shadow-[0_4px_6px_-3px_rgb(41_35_30/0.5)]" />
+			<span className="absolute top-[32%] left-3.5 h-[20%] w-2 rounded-md bg-linear-90 from-[#a49c8b] via-[#e9e5dc] to-[#a49c8b] shadow-[0_4px_6px_-3px_rgb(41_35_30/0.5)]" />
+		</div>
+	);
+}
 
 interface HouseholdFridgeProps {
 	name: string;

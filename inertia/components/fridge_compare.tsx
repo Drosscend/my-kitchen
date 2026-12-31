@@ -1,12 +1,9 @@
 import { usePage } from '@inertiajs/react';
-import { cn } from 'cn';
 import { ChevronsLeftRightIcon } from 'lucide-react';
-import { type CSSProperties, type ReactNode, useState } from 'react';
+import { type ComponentProps, useState } from 'react';
 import { RichText } from '~/components/rich_text';
-import { StickyNote } from '~/components/sticky_note';
 import { type Ingredient } from '~/lib/catalog';
-import { dateIn } from '~/lib/expiry';
-import { type Swatch } from '~/lib/swatch';
+import { dateIn, expiryLabel } from '~/lib/expiry';
 import { useTranslate } from '~/lib/translate';
 
 declare module 'react' {
@@ -15,118 +12,34 @@ declare module 'react' {
 	}
 }
 
-const notes: (Pick<Ingredient, 'category' | 'expiryStatus' | 'daysLeft'> & {
+/** Where the arrows of `public/landing/fridge.svg` start. */
+const notes: (Pick<Ingredient, 'expiryStatus' | 'daysLeft'> & {
 	product: string;
-	left: string;
+	side: 'left' | 'right';
 	top: string;
 	rotate: string;
 })[] = [
-	{
-		product: 'strawberries',
-		category: 'fruits',
-		expiryStatus: 'expired',
-		daysLeft: -1,
-		left: '5%',
-		top: '4%',
-		rotate: '-1.5deg',
-	},
-	{
-		product: 'spinach',
-		category: 'vegetables',
-		expiryStatus: 'soon',
-		daysLeft: 0,
-		left: '51%',
-		top: '4%',
-		rotate: '1deg',
-	},
-	{
-		product: 'cream',
-		category: 'dairy',
-		expiryStatus: 'soon',
-		daysLeft: 1,
-		left: '5%',
-		top: '33%',
-		rotate: '1deg',
-	},
-	{
-		product: 'aubergine',
-		category: 'vegetables',
-		expiryStatus: 'soon',
-		daysLeft: 2,
-		left: '51%',
-		top: '33%',
-		rotate: '-1deg',
-	},
-	{
-		product: 'yogurts',
-		category: 'dairy',
-		expiryStatus: 'soon',
-		daysLeft: 3,
-		left: '5%',
-		top: '57%',
-		rotate: '-0.5deg',
-	},
-	{
-		product: 'mozzarella',
-		category: 'dairy',
-		expiryStatus: 'none',
-		daysLeft: 5,
-		left: '51%',
-		top: '57%',
-		rotate: '1.5deg',
-	},
+	{ product: 'strawberries', expiryStatus: 'expired', daysLeft: -1, side: 'left', top: '32%', rotate: '-3deg' },
+	{ product: 'spinach', expiryStatus: 'soon', daysLeft: 0, side: 'right', top: '28%', rotate: '2deg' },
+	{ product: 'cream', expiryStatus: 'soon', daysLeft: 1, side: 'left', top: '51.5%', rotate: '2deg' },
+	{ product: 'aubergine', expiryStatus: 'soon', daysLeft: 2, side: 'right', top: '49.5%', rotate: '-2deg' },
+	{ product: 'yogurts', expiryStatus: 'soon', daysLeft: 3, side: 'left', top: '71%', rotate: '-2deg' },
+	{ product: 'mozzarella', expiryStatus: 'none', daysLeft: 5, side: 'right', top: '69.5%', rotate: '3deg' },
 ];
 
-export function Door({ children, className }: { children?: ReactNode; className?: string }) {
+function Note({ side, ...props }: ComponentProps<'li'> & { side: 'left' | 'right' }) {
 	return (
-		<div
-			aria-hidden
-			className={cn(
-				'absolute inset-0 overflow-hidden rounded-[1.25rem_1.25rem_0.875rem_0.875rem] bg-linear-90 from-[#e6e1d6] via-[#f7f5f0] via-14% to-[#e6e1d6] shadow-[inset_0_0_0_3px_rgb(255_255_255/0.55)]',
-				className,
-			)}
-		>
-			<span className="absolute inset-x-0 top-[27%] h-0.5 bg-[#d0c9b9] shadow-[0_1px_0_rgb(255_255_255/0.9)]" />
-			<span className="absolute top-[9%] left-3.5 h-[12%] w-2 rounded-md bg-linear-90 from-[#a49c8b] via-[#e9e5dc] to-[#a49c8b] shadow-[0_4px_6px_-3px_rgb(41_35_30/0.5)]" />
-			<span className="absolute top-[32%] left-3.5 h-[20%] w-2 rounded-md bg-linear-90 from-[#a49c8b] via-[#e9e5dc] to-[#a49c8b] shadow-[0_4px_6px_-3px_rgb(41_35_30/0.5)]" />
-			{children}
-		</div>
-	);
-}
-
-function PostIt({
-	tint,
-	swatch,
-	style,
-	className,
-	children,
-}: {
-	tint?: 'pink' | 'blue' | 'green';
-	swatch?: Swatch;
-	style: CSSProperties;
-	className?: string;
-	children: ReactNode;
-}) {
-	return (
-		<p
-			data-tint={tint}
-			style={style}
-			className={cn(
-				'absolute w-[40%] bg-[#fff3a6] px-[5%] pt-[7%] pb-[6%] font-hand text-[clamp(1rem,4.4vw,1.3rem)] leading-none font-bold text-[#2f2a24] shadow-[0_8px_10px_-8px_rgb(41_35_30/0.55)] data-[tint=blue]:bg-[#d6e9f6] data-[tint=green]:bg-[#dcefc9] data-[tint=pink]:bg-[#ffd9c9] [&_s]:text-[#8b7d6b] [&_s]:decoration-2',
-				className,
-			)}
-		>
-			{swatch && (
-				<span aria-hidden data-swatch={swatch} className="absolute -top-2 left-1/2 size-3.5 -translate-x-1/2 magnet" />
-			)}
-			{children}
-		</p>
+		<li
+			{...props}
+			data-side={side}
+			className="absolute w-[21%] -translate-y-1/2 wrap-break-word hyphens-auto data-[side=left]:left-[3.5%] data-[side=right]:left-[76.5%]"
+		/>
 	);
 }
 
 export function FridgeCompare() {
 	const t = useTranslate();
-	const { today } = usePage().props;
+	const { locale, today } = usePage().props;
 	const [cut, setCut] = useState(50);
 	const [moved, setMoved] = useState(false);
 	const [glide, setGlide] = useState(false);
@@ -142,66 +55,55 @@ export function FridgeCompare() {
 	}
 
 	return (
-		<figure className="mx-auto grid w-full max-w-95 gap-4.5">
+		<figure className="mx-auto grid w-full max-w-xl gap-4.5">
 			<div
 				data-hint={moved ? undefined : ''}
 				data-glide={glide ? '' : undefined}
 				style={{ '--cut': `${cut}%` }}
-				className="relative isolate aspect-5/7 rounded-[1.375rem_1.375rem_1rem_1rem] border-2 border-[#d5cebf] shadow-[0_34px_40px_-30px_rgb(41_35_30/0.65)] select-none before:absolute before:-bottom-2.25 before:left-5.5 before:-z-10 before:h-2.25 before:w-6.5 before:rounded-b-[5px] before:bg-[#a79f8e] after:absolute after:right-5.5 after:-bottom-2.25 after:-z-10 after:h-2.25 after:w-6.5 after:rounded-b-[5px] after:bg-[#a79f8e] data-glide:transition-[--cut] data-glide:duration-700 data-hint:animate-fridge-nudge motion-reduce:animate-none motion-reduce:transition-none"
+				className="@container relative select-none data-glide:transition-[--cut] data-glide:duration-700 data-hint:animate-fridge-nudge motion-reduce:animate-none motion-reduce:transition-none"
 			>
-				<Door>
-					<PostIt
-						style={{ left: '9%', top: '5%', rotate: '-3deg' }}
-						tint="blue"
-						className="before:absolute before:-top-2.25 before:left-1/2 before:h-4.5 before:w-[46%] before:-translate-x-1/2 before:rotate-4 before:bg-mustard/55"
-					>
-						{t('fridge.note_yogurt')}
-					</PostIt>
-					<PostIt style={{ left: '53%', top: '5%', rotate: '2.5deg' }} tint="pink" swatch="sage">
-						<RichText id="fridge.note_mozzarella" values={{ s: (chunks) => <s>{chunks}</s> }} />
-					</PostIt>
-					<PostIt style={{ left: '8%', top: '34%', rotate: '-4deg' }} swatch="tomato">
-						<RichText
-							id="fridge.note_cream"
-							values={{ span: (chunks) => <span className="text-tomato">{chunks}</span> }}
-						/>
-					</PostIt>
-					<PostIt style={{ left: '53%', top: '37%', rotate: '3deg' }} tint="pink" swatch="mustard">
-						<RichText id="fridge.note_strawberries" values={{ struck: (chunks) => <s>{chunks}</s> }} />
-					</PostIt>
-					<PostIt style={{ left: '11%', top: '64%', rotate: '2deg' }} tint="green" swatch="sage">
-						{t('fridge.note_spinach')}
-					</PostIt>
-					<PostIt style={{ left: '54%', top: '67%', rotate: '-2deg' }} swatch="cornflower">
-						{t('fridge.note_aubergine')}
-					</PostIt>
-				</Door>
-
-				<Door className="[clip-path:inset(0_0_0_var(--cut))]">
-					<ul>
-						{notes.map(({ left, top, rotate, product, ...note }) => (
-							<StickyNote
-								key={product}
-								ingredient={{
-									...note,
-									name: t(`fridge.products.${product}.name`),
-									expiresOn: dateIn({ days: note.daysLeft ?? 0 }, today),
-								}}
-								amount={t(`fridge.products.${product}.amount`)}
-								style={{ left, top, rotate }}
-								className="absolute min-h-0 w-[44%] gap-1.5 px-2 pt-3.5 pb-2 text-sm sm:px-2.5 sm:pt-3.5"
-							/>
+				<img
+					src="/landing/fridge.svg"
+					width={680}
+					height={664}
+					alt=""
+					className="h-auto w-full drop-shadow-[0_14px_12px_rgb(74_55_40/0.3)]"
+				/>
+				<span aria-hidden data-swatch="tomato" className="absolute -top-1 left-[36%] size-6 magnet" />
+				<div aria-hidden className="absolute inset-0 font-hand text-[4.4cqw] leading-[1.05] font-bold">
+					<ul className="absolute inset-0 text-muted-foreground [clip-path:inset(0_calc(100%-var(--cut))_0_0)]">
+						{notes.map(({ product, side, top, rotate }) => (
+							<Note key={product} side={side} style={{ top, rotate }}>
+								<RichText
+									id={`fridge.notes.${product}`}
+									values={{
+										s: (chunks) => <s className="decoration-2">{chunks}</s>,
+										doubt: (chunks) => <span className="text-destructive">{chunks}</span>,
+									}}
+								/>
+							</Note>
 						))}
 					</ul>
-					<p className="absolute right-[9%] bottom-[17%] -rotate-3 font-hand text-xl font-bold text-primary/80">
-						{t('fridge.most_urgent')}
-					</p>
-				</Door>
+					<ul className="absolute inset-0 text-primary [clip-path:inset(0_0_0_var(--cut))]">
+						{notes.map(({ product, side, top, expiryStatus, daysLeft }) => (
+							<Note key={product} side={side} style={{ top }}>
+								{t(`fridge.products.${product}`)}
+								<br />
+								<span
+									data-status={expiryStatus}
+									className="-ml-[0.2em] box-decoration-clone px-[0.2em] data-[status=expired]:[--highlight:var(--color-tomato)] data-[status=expired]:highlight data-[status=soon]:highlight"
+								>
+									{expiryLabel(
+										{ expiryStatus, daysLeft, expiresOn: dateIn({ days: daysLeft ?? 0 }, today) },
+										t,
+										locale,
+									)}
+								</span>
+							</Note>
+						))}
+					</ul>
+				</div>
 
-				<span
-					aria-hidden
-					className="pointer-events-none absolute inset-0 z-10 rounded-[1.25rem_1.25rem_0.875rem_0.875rem] bg-linear-115 from-white/50 via-white/0 via-22% to-white/0"
-				/>
 				<span
 					aria-hidden
 					className="pointer-events-none absolute -inset-y-2 left-(--cut) z-20 w-0.75 -translate-x-1/2 rounded-full bg-primary"
