@@ -91,7 +91,7 @@ function DealRow({ deal }: { deal: Shop['deals'][number] }) {
 				<span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-muted-foreground">
 					{deal.stock.quantity === 0 && <Stamp tone="expired">{t('inventory.out_of_stock')}</Stamp>}
 					{deal.stock.quantity > 0 && deal.isLowStock && (
-						<Stamp tone="soon">{t('shopping.shops.low_stock', { amount: stock })}</Stamp>
+						<Stamp tone="low">{t('shopping.shops.low_stock', { amount: stock })}</Stamp>
 					)}
 					{deal.stock.quantity > 0 && !deal.isLowStock && t('shopping.in_stock', { amount: stock })}
 					{deal.isOld && <span>{t('shopping.shops.old_price', { month: dates.monthName(deal.boughtOn) })}</span>}
@@ -107,7 +107,7 @@ function DealRow({ deal }: { deal: Shop['deals'][number] }) {
 				variant="outline"
 				size="icon"
 				aria-label={t('shopping.shops.add_deal', { name: deal.name })}
-				className="-mr-1 size-10 shrink-0 bg-card text-primary"
+				className="-mr-1 size-10 shrink-0 text-primary"
 				onClick={() =>
 					router.visit(
 						{ route: 'shopping.store', routeParams: { household: household.id } },

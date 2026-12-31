@@ -106,7 +106,7 @@ export function IngredientOverview({
 			<Button
 				variant="outline"
 				size="lg"
-				className="h-12 border-input bg-card text-base"
+				className="h-12 text-base"
 				onClick={() => {
 					addToShoppingList();
 					onDone();

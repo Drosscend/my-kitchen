@@ -16,12 +16,7 @@ export function SignupActions({ location }: { location: 'hero' | 'footer' }) {
 			>
 				{t('signup.create')}
 			</Button>
-			<Button
-				variant="outline"
-				size="lg"
-				className="h-13 bg-card px-6 text-base"
-				render={<Link route="session.create" />}
-			>
+			<Button variant="outline" size="lg" className="h-13 px-6 text-base" render={<Link route="session.create" />}>
 				{t('signup.sign_in')}
 			</Button>
 		</div>

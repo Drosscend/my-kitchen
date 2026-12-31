@@ -11,6 +11,7 @@ import { categoryIcon, stateIcon } from '~/components/option_icons';
 import { PriceDialog } from '~/components/price_dialog';
 import { ShoppingSlip } from '~/components/shopping_slip';
 import { SlammedStamp } from '~/components/slammed_stamp';
+import { Stamp } from '~/components/stamp';
 import { StateMark } from '~/components/state_mark';
 import { Button } from '~/components/ui/button';
 import { FieldError } from '~/components/ui/field';
@@ -195,11 +196,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 			<SlammedStamp isShown={isOut} tone="expired">
 				{t('inventory.out_of_stock')}
 			</SlammedStamp>
-			{ingredient.isLowStock && !isOut && (
-				<span className="shrink-0 px-0.75 text-[13px] font-bold text-destructive [--highlight-color:var(--color-tomato)] highlight">
-					{t('inventory.low_stock')}
-				</span>
-			)}
+			{ingredient.isLowStock && !isOut && <Stamp tone="low">{t('inventory.low_stock')}</Stamp>}
 		</>
 	);
 

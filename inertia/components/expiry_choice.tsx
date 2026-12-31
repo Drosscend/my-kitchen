@@ -39,7 +39,7 @@ function Chip(props: ComponentProps<typeof Button>) {
 		<Button
 			variant="outline"
 			size="lg"
-			className="rounded-full border-input bg-card font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+			className="rounded-full font-semibold aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
 			{...props}
 		/>
 	);

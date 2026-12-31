@@ -56,7 +56,7 @@ export function BatchLine({ ingredient, batch, onEdit, onFinished }: BatchLinePr
 			<Button
 				variant="outline"
 				size="icon"
-				className="size-11 rounded-full border-input bg-card"
+				className="size-11 rounded-full"
 				aria-label={t('inventory.remove_one', { name })}
 				onClick={() => adjustBatch(batch, 'minus')}
 			>
@@ -73,7 +73,7 @@ export function BatchLine({ ingredient, batch, onEdit, onFinished }: BatchLinePr
 			<Button
 				variant="outline"
 				size="icon"
-				className="size-11 rounded-full border-input bg-card"
+				className="size-11 rounded-full"
 				aria-label={t('inventory.add_one', { name })}
 				onClick={() => adjustBatch(batch, 'plus')}
 			>

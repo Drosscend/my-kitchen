@@ -51,6 +51,7 @@
 	--color-note-expired: var(--note-expired);
 	--color-note-soon: var(--note-soon);
 	--color-note-ok: var(--note-ok);
+	--color-note-low: var(--note-low);
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -95,6 +96,7 @@
 	--note-expired: #fde6dd;
 	--note-soon: #fff1c4;
 	--note-ok: #eef3e6;
+	--note-low: #e9edf8;
 }
 
 @layer base {
@@ -156,8 +158,8 @@
 	background: linear-gradient(
 			100deg,
 			transparent 1%,
-			color-mix(in srgb, var(--highlight-color, #f4cd46) 55%, transparent) 3%,
-			color-mix(in srgb, var(--highlight-color, #f4cd46) 40%, transparent) 96%,
+			color-mix(in srgb, #f4cd46 55%, transparent) 3%,
+			color-mix(in srgb, #f4cd46 40%, transparent) 96%,
 			transparent 99%
 		)
 		0 62% / 100% 62% no-repeat;

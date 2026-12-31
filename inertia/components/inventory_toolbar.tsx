@@ -120,7 +120,7 @@ export function InventoryToolbar({
 				<DialogSheet>
 					<DialogTrigger
 						render={
-							<Button variant="outline" size="icon" aria-label={t('inventory.filters')} className="bg-card sm:hidden">
+							<Button variant="outline" size="icon" aria-label={t('inventory.filters')} className="sm:hidden">
 								<SlidersHorizontalIcon />
 							</Button>
 						}

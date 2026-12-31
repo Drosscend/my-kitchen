@@ -16,7 +16,7 @@ export function EditActions({ disabled, onCancel }: { disabled: boolean; onCance
 
 	return (
 		<div className="grid grid-cols-[2fr_3fr] gap-2.5">
-			<Button variant="outline" size="lg" className="h-12 border-input bg-card text-base" onClick={onCancel}>
+			<Button variant="outline" size="lg" className="h-12 text-base" onClick={onCancel}>
 				{t('common.cancel')}
 			</Button>
 			<Button type="submit" size="lg" className="h-12 text-base" disabled={disabled}>

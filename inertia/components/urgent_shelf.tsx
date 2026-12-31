@@ -82,7 +82,6 @@ export function UrgentShelf({ ingredients, catalog }: { ingredients: Ingredient[
 						aria-label={t('inventory.previous_notes')}
 						disabled={edges.isAtStart}
 						onClick={() => scroll(-1)}
-						className="bg-card"
 					>
 						<ChevronLeftIcon />
 					</Button>
@@ -92,7 +91,6 @@ export function UrgentShelf({ ingredients, catalog }: { ingredients: Ingredient[
 						aria-label={t('inventory.next_notes')}
 						disabled={edges.isAtEnd}
 						onClick={() => scroll(1)}
-						className="bg-card"
 					>
 						<ChevronRightIcon />
 					</Button>

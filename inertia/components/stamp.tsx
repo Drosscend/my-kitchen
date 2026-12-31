@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { type ReactNode } from 'react';
 
 interface StampProps {
-	tone: 'expired' | 'soon' | 'check' | 'ok' | 'none';
+	tone: 'expired' | 'soon' | 'check' | 'ok' | 'low' | 'none';
 	className?: string;
 	children: ReactNode;
 }
@@ -17,6 +17,7 @@ export function Stamp({ tone, className, children }: StampProps) {
 				'data-[tone=soon]:border-warning data-[tone=soon]:text-warning-foreground data-[tone=soon]:[--stamp-bg:var(--color-note-soon)]',
 				'data-[tone=check]:border-dashed data-[tone=check]:border-warning data-[tone=check]:text-warning-foreground data-[tone=check]:shadow-none',
 				'data-[tone=ok]:border-sage data-[tone=ok]:text-sage-foreground data-[tone=ok]:[--stamp-bg:var(--color-note-ok)]',
+				'data-[tone=low]:border-primary data-[tone=low]:text-primary data-[tone=low]:[--stamp-bg:var(--color-note-low)]',
 				'data-[tone=none]:border-transparent data-[tone=none]:bg-transparent data-[tone=none]:px-0 data-[tone=none]:font-medium data-[tone=none]:text-muted-foreground data-[tone=none]:shadow-none',
 				className,
 			)}

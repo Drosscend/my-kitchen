@@ -205,7 +205,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 								setTitleMissing(false);
 								change({ title: event.target.value });
 							}}
-							className="w-full border-b-2 border-dashed border-input bg-transparent pb-1 text-4xl leading-tight font-extrabold tracking-tight font-stretch-80% outline-none placeholder:text-muted-foreground/70 focus:border-solid focus:border-primary aria-invalid:border-destructive sm:text-5xl"
+							className="w-full border-b-2 border-dashed border-input bg-transparent pb-1 text-4xl leading-tight font-extrabold tracking-tight font-stretch-80% outline-none placeholder:text-muted-foreground focus:border-solid focus:border-primary aria-invalid:border-destructive sm:text-5xl"
 						/>
 						{titleMissing && (
 							<p id="recipe-title-error" role="alert" className="text-sm text-destructive">
@@ -218,7 +218,7 @@ export function RecipeEditor({ recipe }: { recipe?: Recipe }) {
 							maxLength={20_000}
 							value={draft.description}
 							onChange={(event) => change({ description: event.target.value })}
-							className="mt-2 w-full border-b border-dashed border-input bg-transparent pb-1 text-lg text-muted-foreground outline-none placeholder:text-muted-foreground/70 focus:border-solid focus:border-primary"
+							className="mt-2 w-full border-b border-dashed border-input bg-transparent pb-1 text-lg outline-none placeholder:text-muted-foreground focus:border-solid focus:border-primary"
 						/>
 					</div>
 					<div className="hidden shrink-0 gap-2 md:flex">{actions}</div>
