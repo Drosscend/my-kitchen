@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { CatalogSelect } from '~/components/catalog_select';
 import { Chip } from '~/components/chip';
+import { JoinSessionDialog } from '~/components/join_session_dialog';
 import { SearchBox } from '~/components/search_box';
 import { Button } from '~/components/ui/button';
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty';
@@ -123,6 +124,7 @@ export function RecipeLibrary({ recipes }: { recipes: RecipeSummary[] }) {
 						<PlusIcon data-icon="inline-start" />
 						{t('recipes.create')}
 					</Button>
+					<JoinSessionDialog />
 				</EmptyContent>
 			</Empty>
 		);

@@ -1,4 +1,4 @@
-import { QRCodeSVG } from 'qrcode.react';
+import encodeQR from 'qr';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { useTranslate } from '~/lib/translate';
@@ -20,7 +20,7 @@ export function ShareSessionDialog({ code, url, open, onOpenChange }: ShareSessi
 					<DialogTitle className="text-xl font-extrabold">{t('cooking.scan')}</DialogTitle>
 				</DialogHeader>
 				<div className="flex justify-center rounded-lg bg-white p-4">
-					<QRCodeSVG value={url} size={200} level="M" />
+					<img alt="" className="size-50" src={`data:image/svg+xml,${encodeURIComponent(encodeQR(url, 'svg'))}`} />
 				</div>
 				<p className="text-3xl font-bold tracking-[0.3em] tabular-nums">{code}</p>
 				<p className="text-xs break-all text-muted-foreground">{url}</p>

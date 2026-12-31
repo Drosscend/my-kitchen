@@ -33,7 +33,7 @@
 	"recipe_not_found": "Receta no encontrada",
 	"ingredients_changed": "Los ingredientes de la receta han cambiado, vuelve a elegirlos",
 	"code_exhausted": "No se ha podido crear la sesión, inténtalo de nuevo",
-	"session_not_found": "Sesión no encontrada o caducada",
+	"session_not_found": "No hay ninguna receta en curso con este código",
 	"invalid_recipe": "{reason, select, no_content {Receta no válida: no tiene ni ingredientes ni pasos} other {Receta no válida: dos ingredientes o dos pasos tienen el mismo id}}",
 	"google_email_unverified": "Tu dirección de Google no está confirmada",
 	"account_email_unverified": "Ya existe una cuenta con esta dirección, pero sin confirmar: inicia sesión con tu contraseña para confirmarla antes",

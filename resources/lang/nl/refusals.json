@@ -33,7 +33,7 @@
 	"recipe_not_found": "Recept niet gevonden",
 	"ingredients_changed": "De ingrediënten van het recept zijn veranderd, kies ze opnieuw",
 	"code_exhausted": "Een sessie starten is niet gelukt, probeer het opnieuw",
-	"session_not_found": "Sessie niet gevonden of verlopen",
+	"session_not_found": "Er is geen recept bezig met deze code",
 	"invalid_recipe": "{reason, select, no_content {Ongeldig recept: er staan geen ingrediënten en geen stappen in} other {Ongeldig recept: twee ingrediënten of twee stappen hebben dezelfde id}}",
 	"google_email_unverified": "Je Google-adres is niet bevestigd",
 	"account_email_unverified": "Er bestaat al een account voor dit adres, maar het is niet bevestigd: log in met je wachtwoord om het eerst te bevestigen",

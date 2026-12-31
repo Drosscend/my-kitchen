@@ -19,7 +19,11 @@ export function PageHeader({ title, titleAction, meta, actions }: PageHeaderProp
 				{titleAction && <div className="self-center">{titleAction}</div>}
 				{meta && <span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums">{meta}</span>}
 			</div>
-			{actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+			{actions && (
+				<div className="flex flex-wrap items-center gap-2 max-sm:*:grow max-sm:*:basis-[calc(50%-0.25rem)] max-sm:has-[>[data-slot=button]~[data-slot=button]]:w-full">
+					{actions}
+				</div>
+			)}
 		</div>
 	);
 }

@@ -12,32 +12,37 @@ export function OngoingCookingSessions({ sessions }: { sessions: OngoingCookingS
 	}
 
 	return (
-		<section aria-labelledby="ongoing-cooking-sessions" className="mb-8 flex flex-col gap-3">
-			<h2 id="ongoing-cooking-sessions" className="text-xl">
-				{t('cooking.ongoing')}
-			</h2>
-			<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-				{sessions.map((session) => (
-					<li
-						key={session.code}
-						className="flex items-center gap-3 rounded-xl border-2 border-primary/30 bg-card py-3 pr-3 pl-4"
-					>
-						<CookingPotIcon aria-hidden className="size-5 shrink-0 text-primary" />
+		<ul aria-label={t('cooking.ongoing')} className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+			{sessions.map(({ code, recipeTitle, currentStepIndex, stepCount, startedBy }) => (
+				<li key={code} className="flex flex-col overflow-hidden pinned bg-card">
+					<div className="flex items-center gap-3 px-4 py-3">
+						<CookingPotIcon aria-hidden className="size-5 shrink-0 text-primary max-sm:hidden" />
 						<div className="min-w-0 flex-1">
-							<p className="truncate font-semibold">{session.recipeTitle}</p>
+							<p className="truncate text-lg leading-snug font-extrabold tracking-tight font-stretch-80%">
+								{recipeTitle}
+							</p>
 							<p className="truncate text-sm text-muted-foreground tabular-nums">
-								{session.currentStepIndex === -1
+								{currentStepIndex === -1
 									? t('common.ingredients')
-									: t('cooking.step_of', { number: session.currentStepIndex + 1, total: session.stepCount })}
-								{session.startedBy && t('cooking.started_by', { name: session.startedBy })}
+									: t('cooking.step_of', { number: currentStepIndex + 1, total: stepCount })}
+								{startedBy && t('cooking.started_by', { name: startedBy })}
 							</p>
 						</div>
-						<Button variant="outline" render={<Link route="cooking.show" routeParams={{ code: session.code }} />}>
-							{t('cooking.resume')}
+						<Button render={<Link route="cooking.show" routeParams={{ code }} />}>
+							{startedBy ? t('cooking.join.action') : t('cooking.resume')}
 						</Button>
-					</li>
-				))}
-			</ul>
-		</section>
+					</div>
+					<div aria-hidden className="mt-auto flex gap-0.5">
+						{Array.from({ length: stepCount }, (_, index) => (
+							<span
+								key={index}
+								data-reached={index <= currentStepIndex ? '' : undefined}
+								className="h-1 flex-1 bg-secondary data-reached:bg-tomato"
+							/>
+						))}
+					</div>
+				</li>
+			))}
+		</ul>
 	);
 }

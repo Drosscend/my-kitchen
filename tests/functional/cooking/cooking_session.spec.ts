@@ -93,7 +93,7 @@ test.group('Cooking sessions', (group) => {
 			state: { currentStepIndex: 0, activeTimers: { rest: { total: 3600 } } },
 		});
 		unknown.assertStatus(404);
-		unknown.assertBodyContains({ error: 'Session introuvable ou expirée' });
+		unknown.assertBodyContains({ error: 'Aucune recette en cours avec ce code' });
 	});
 
 	test('joins by code and rejects unknown or expired ones', async ({ client }) => {
@@ -101,7 +101,7 @@ test.group('Cooking sessions', (group) => {
 		const { code } = await startSession(client, user);
 
 		const joined = await client.post('/cook/join').form({ code });
-		const unknown = await client.post('/cook/join').form({ code: '000000' });
+		const unknown = await client.post('/cook/join').header('referer', '/recipes').form({ code: '000000' });
 		await db
 			.updateTable('cooking_sessions')
 			.set({ expires_at: new Date(Date.now() - 1000) })
@@ -111,8 +111,8 @@ test.group('Cooking sessions', (group) => {
 
 		assertRedirectedTo(joined, `/cook/${code}`);
 		joined.assertFlashMessage('event', { name: 'cooking-join' });
-		assertRedirectedTo(unknown, '/cook/join');
-		unknown.assertFlashMessage('inputErrorsBag', { code: ['Session introuvable ou expirée'] });
+		assertRedirectedTo(unknown, '/recipes');
+		unknown.assertFlashMessage('inputErrorsBag', { code: ['Aucune recette en cours avec ce code'] });
 		expired.assertStatus(404);
 	});
 

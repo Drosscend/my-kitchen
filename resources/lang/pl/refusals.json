@@ -33,7 +33,7 @@
 	"recipe_not_found": "Nie znaleziono przepisu",
 	"ingredients_changed": "Składniki przepisu się zmieniły, wybierz je ponownie",
 	"code_exhausted": "Nie udało się utworzyć sesji, spróbuj ponownie",
-	"session_not_found": "Sesja nie istnieje lub wygasła",
+	"session_not_found": "Żaden przepis w toku nie ma tego kodu",
 	"invalid_recipe": "{reason, select, no_content {Nieprawidłowy przepis: nie ma ani składników, ani kroków} other {Nieprawidłowy przepis: dwa składniki lub dwa kroki mają to samo id}}",
 	"google_email_unverified": "Twój adres Google nie jest potwierdzony",
 	"account_email_unverified": "Konto z tym adresem już istnieje, ale nie jest potwierdzone: najpierw zaloguj się hasłem, aby je potwierdzić",

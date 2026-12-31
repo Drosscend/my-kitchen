@@ -15,11 +15,13 @@
 	"sync_failed": "Synchronisation error",
 	"demo_title": "Cooking mode demo",
 	"join": {
-		"title": "Join a session",
+		"title": "Join a recipe",
 		"code": "Session code",
-		"submit": "Join"
+		"action": "Join",
+		"scan": "Scan the QR code",
+		"no_code": "No recipe to join in this picture"
 	},
-	"expired": "Session not found or expired",
+	"expired": "This recipe is no longer in progress",
 	"closed": "Session over",
 	"step_out_of": "Step {number} of {total}"
 }

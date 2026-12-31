@@ -15,11 +15,13 @@
 	"sync_failed": "Błąd synchronizacji",
 	"demo_title": "Demo trybu gotowania",
 	"join": {
-		"title": "Dołącz do sesji",
+		"title": "Dołącz do gotowania",
 		"code": "Kod sesji",
-		"submit": "Dołącz"
+		"action": "Dołącz",
+		"scan": "Skanuj kod QR",
+		"no_code": "Na tym obrazie nie ma przepisu, do którego można dołączyć"
 	},
-	"expired": "Sesja nie istnieje lub wygasła",
+	"expired": "Ten przepis nie jest już w toku",
 	"closed": "Sesja zakończona",
 	"step_out_of": "Krok {number} z {total}"
 }

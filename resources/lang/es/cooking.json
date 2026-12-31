@@ -15,11 +15,13 @@
 	"sync_failed": "Error de sincronización",
 	"demo_title": "Demo del modo cocina",
 	"join": {
-		"title": "Unirse a una sesión",
+		"title": "Unirse a una receta",
 		"code": "Código de la sesión",
-		"submit": "Unirme"
+		"action": "Unirme",
+		"scan": "Escanear el código QR",
+		"no_code": "No hay ninguna receta a la que unirse en esta imagen"
 	},
-	"expired": "Sesión no encontrada o caducada",
+	"expired": "Esta receta ya no está en curso",
 	"closed": "Sesión terminada",
 	"step_out_of": "Paso {number} de {total}"
 }

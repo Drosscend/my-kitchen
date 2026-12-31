@@ -1,6 +1,7 @@
 import { Link } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { PlusIcon } from 'lucide-react';
+import { JoinSessionDialog } from '~/components/join_session_dialog';
 import { OngoingCookingSessions } from '~/components/ongoing_cooking_sessions';
 import { Page, PageHeader } from '~/components/page';
 import { RecipeLibrary } from '~/components/recipe_library';
@@ -28,10 +29,15 @@ export default function Recipes({ recipes, ongoingSessions }: PageProps) {
 					title={t('recipes.title')}
 					meta={recipes.length > 0 && t('recipes.count', { count: recipes.length })}
 					actions={
-						<Button render={<Link route="recipes.create" routeParams={{ household: household.id }} />}>
-							<PlusIcon data-icon="inline-start" />
-							{t('recipes.create')}
-						</Button>
+						recipes.length > 0 && (
+							<>
+								<JoinSessionDialog />
+								<Button render={<Link route="recipes.create" routeParams={{ household: household.id }} />}>
+									<PlusIcon data-icon="inline-start" />
+									{t('recipes.create')}
+								</Button>
+							</>
+						)
 					}
 				/>
 				<OngoingCookingSessions sessions={ongoingSessions} />

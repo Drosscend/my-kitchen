@@ -18,7 +18,7 @@ export default class JoinCookingSessionController {
 		if (!cookingSession) {
 			session.flashInputErrors({ code: i18n.t('refusals.session_not_found') });
 
-			return response.redirect().toRoute('cooking.join');
+			return response.redirect().back();
 		}
 
 		session.flash('event', { name: 'cooking-join' });

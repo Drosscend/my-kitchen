@@ -17,9 +17,11 @@
 	"join": {
 		"title": "Mitkochen",
 		"code": "Code der Sitzung",
-		"submit": "Beitreten"
+		"action": "Beitreten",
+		"scan": "QR-Code scannen",
+		"no_code": "Kein Rezept zum Mitkochen auf diesem Bild"
 	},
-	"expired": "Sitzung nicht gefunden oder abgelaufen",
+	"expired": "Dieses Rezept läuft nicht mehr",
 	"closed": "Sitzung beendet",
 	"step_out_of": "Schritt {number} von {total}"
 }

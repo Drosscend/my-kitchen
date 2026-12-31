@@ -15,7 +15,7 @@ paths:
 - A page of the kitchen or of the settings goes in `Page`, and a settings page is made of the parts of `components/settings.tsx`.
 - A control with its label is a `FormField`, or a `TextField` for an input: it ties the label and the error to the control.
 - A dialog is a `DialogSheet`, docked to the bottom on phones; a confirmation is an `AlertSheetContent`, or a `ConfirmDeleteDialog` when it deletes. A dialog with a form closes only once its submission succeeds.
-- A button is `lg` in a dialog, in a form that fills its page and in the bar at the bottom of a phone, and keeps its default height elsewhere. Something to choose is a `Chip`. What leaves a list shows a bin, what leaves its own sheet a red link.
+- A button is `lg` in a dialog, in a form that fills its page and in the bar at the bottom of a phone, and keeps its default height elsewhere. On a phone, two buttons side by side share the whole width of the page, as `PageHeader` does. Something to choose is a `Chip`. What leaves a list shows a bin, what leaves its own sheet a red link.
 - A search box is a `SearchBox`, and filters with `search` of `inertia/lib/search.ts`.
 - Recipe steps and notes are edited with TipTap.
 - React Compiler is on: no `useMemo`, `useCallback` or `memo`.
