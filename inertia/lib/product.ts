@@ -1,4 +1,4 @@
-import { findByName, nameRecognizer, normalizeText } from '#core/text';
+import { findByName, normalizeText } from '#core/text';
 import { type Amount } from '~/lib/amount_choice';
 import { type CommonProduct, type Ingredient } from '~/lib/catalog';
 import { search } from './search.js';
@@ -12,6 +12,8 @@ export interface Product {
 	ingredient: Ingredient | null;
 }
 
+type Recognize = (name: string) => CommonProduct | undefined;
+
 function findIngredient(ingredients: Ingredient[], name: string, state: string) {
 	return findByName(
 		ingredients.filter((ingredient) => ingredient.state === state),
@@ -19,7 +21,7 @@ function findIngredient(ingredients: Ingredient[], name: string, state: string) 
 	);
 }
 
-function toProduct(ingredient: Ingredient, recognize: (name: string) => CommonProduct | undefined): Product {
+function toProduct(ingredient: Ingredient, recognize: Recognize): Product {
 	return {
 		name: ingredient.name,
 		category: ingredient.category,
@@ -34,12 +36,15 @@ function fromCommon({ name, category, state, expiryKind, quantity, unit, contain
 	return { name, category, state, expiryKind, amount: { quantity, unit, container, size }, ingredient: null };
 }
 
-export function suggestProducts(name: string, ingredients: Ingredient[], commonProducts: CommonProduct[]): Product[] {
+export function suggestProducts(
+	name: string,
+	ingredients: Ingredient[],
+	commonProducts: CommonProduct[],
+	recognize: Recognize,
+): Product[] {
 	if (!normalizeText(name)) {
 		return [];
 	}
-
-	const recognize = nameRecognizer(commonProducts);
 
 	return [
 		...search(ingredients, name, (ingredient) => [ingredient.name])
@@ -51,8 +56,7 @@ export function suggestProducts(name: string, ingredients: Ingredient[], commonP
 	].slice(0, 5);
 }
 
-export function recognizeProduct(name: string, ingredients: Ingredient[], commonProducts: CommonProduct[]): Product {
-	const recognize = nameRecognizer(commonProducts);
+export function recognizeProduct(name: string, ingredients: Ingredient[], recognize: Recognize): Product {
 	const common = recognize(name);
 	const ingredient = findIngredient(ingredients, name, common?.state ?? 'fresh') ?? findByName(ingredients, name);
 
@@ -77,13 +81,8 @@ export function recognizeProduct(name: string, ingredients: Ingredient[], common
 /**
  * Frozen butter and fresh butter are two lines of the pantry.
  */
-export function inState(
-	product: Product,
-	state: string,
-	ingredients: Ingredient[],
-	commonProducts: CommonProduct[],
-): Product {
+export function inState(product: Product, state: string, ingredients: Ingredient[], recognize: Recognize): Product {
 	const ingredient = findIngredient(ingredients, product.name, state);
 
-	return ingredient ? toProduct(ingredient, nameRecognizer(commonProducts)) : { ...product, state, ingredient: null };
+	return ingredient ? toProduct(ingredient, recognize) : { ...product, state, ingredient: null };
 }

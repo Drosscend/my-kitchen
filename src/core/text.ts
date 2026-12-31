@@ -1,3 +1,5 @@
+import type { Locale } from '#core/domain/locale';
+
 /**
  * The letters Unicode does not take apart into a base and an accent.
  */
@@ -66,10 +68,26 @@ export function findByName<TItem extends { name: string }>(items: TItem[], name:
 }
 
 /**
- * Failing the name and the aliases, the longest product the name holds: "Lasagnes maison" are lasagne. The keys of a
+ * "Brown rice" is rice, while "jus de citron" is no lemon.
+ */
+const LAST_WORD_LOCALES: Locale[] = ['en', 'de', 'nl'];
+
+/**
+ * What a product comes in is not the product: "Paquet de pâtes" is pasta. Polish declines the name that follows, which
+ * then is no longer the one of the list.
+ */
+const PACKAGES: Partial<Record<Locale, RegExp>> = {
+	'fr': /^(?:bo[iî]te|paquet|bouteille|sachet|pot|boca[lu]|brique|tranche|filet|tablette|rouleau|barquette|pack)[sx]? (?:de |d['’])/i,
+	'es': /^(?:lata|paquete|bolsa|botella|bote|brik|caja|tarro|loncha|filete|tableta|rollo|bandeja|pack)s? de /i,
+	'it': /^(?:scatol[ae]|pacc(?:o|hi)|bust[ae]|bottigli[ae]|barattol[oi]|vasett[oi]|carton[ei]|confezion[ei]|fett[ae]|filett[oi]|tavolett[ae]|rotol[oi]|vaschett[ae]) (?:di |d['’])/i,
+	'pt-BR': /^(?:lata|pacote|saco|garrafa|pote|vidro|caixa|fatia|filé|barra|rolo|bandeja)s? de /i,
+};
+
+/**
+ * Failing the name and the aliases, the longest product the name is about: "Lasagnes maison" are lasagne. The keys of a
  * list cost far more than a search in it: prepare them once for many names.
  */
-export function nameRecognizer<TItem extends { name: string; aliases: string[] }>(items: TItem[]) {
+export function nameRecognizer<TItem extends { name: string; aliases: string[] }>(items: TItem[], locale: Locale) {
 	const byKey = Map.groupBy(items, ({ name }) => productKey(name));
 
 	const byAlias = Map.groupBy(
@@ -79,18 +97,23 @@ export function nameRecognizer<TItem extends { name: string; aliases: string[] }
 
 	const longestFirst = items
 		.toSorted((a, b) => b.name.length - a.name.length)
-		.map((item) => ({ item, words: ` ${productKey(item.name)} ` }));
+		.map((item) => ({ item, key: productKey(item.name) }));
 
-	return (name: string): TItem | undefined => {
+	function recognize(name: string) {
 		const key = productKey(name);
-		const words = ` ${key} `;
 
 		return (
 			findByName(byKey.get(key) ?? [], name) ??
 			byAlias.get(key)?.[0].item ??
-			longestFirst.find((candidate) => words.includes(candidate.words))?.item
+			(LAST_WORD_LOCALES.includes(locale)
+				? longestFirst.find((candidate) => key.endsWith(` ${candidate.key}`))?.item
+				: undefined) ??
+			longestFirst.find((candidate) => key.startsWith(`${candidate.key} `))?.item
 		);
-	};
+	}
+
+	return (name: string): TItem | undefined =>
+		recognize(name) ?? recognize(name.trim().replace(PACKAGES[locale] ?? '', ''));
 }
 
 const FRACTIONS: [number, string][] = [

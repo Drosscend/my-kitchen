@@ -52,6 +52,32 @@ test.group('Pantry product', () => {
 		assert.equal(findCommonProduct('zucchini', 'en')?.name, 'Courgettes');
 	});
 
+	test('takes a product for what its name is about, not for a word it holds', ({ assert }) => {
+		const names = [
+			['Lasagnes maison', 'fr', 'Lasagnes'],
+			['Sirop de citron', 'fr', 'Sirop'],
+			['Filet de saumon au citron', 'fr', 'Saumon'],
+			['Huile essentielle de citron', 'fr', undefined],
+			['Zumo de limón', 'es', undefined],
+			['Wild rice', 'en', 'Rice'],
+			['Chicken stock cubes', 'en', 'Stock cubes'],
+			['Rice from Camargue', 'en', 'Rice'],
+			['Frische Milch', 'de', 'Milch'],
+			['Verse spinazie', 'nl', 'Spinazie'],
+			['Paquet de pâtes', 'fr', 'Pâtes'],
+			['Bouteille d’eau', 'fr', 'Eau plate'],
+			['Pot de pâté', 'fr', 'Pâté'],
+			['Filet mignon de porc', 'fr', 'Filet mignon de porc'],
+			['Paquete de arroz', 'es', 'Arroz'],
+			['Bottiglia d’olio extravergine d’oliva', 'it', 'Olio extravergine d’oliva'],
+			['Pacote de arroz', 'pt-BR', 'Arroz'],
+		] as const;
+
+		for (const [name, locale, expected] of names) {
+			assert.equal(findCommonProduct(name, locale)?.name, expected, name);
+		}
+	});
+
 	test('keeps dried fruits with the fruits, in the dry state', ({ assert }) => {
 		const driedFruits = [
 			['abricots secs', 'fr'],

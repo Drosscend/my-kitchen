@@ -1,5 +1,6 @@
 import '@japa/assert';
 import { test } from '@japa/runner';
+import { nameRecognizer } from '#core/text';
 import { type CommonProduct, type Ingredient } from './catalog.js';
 import { inState, recognizeProduct, suggestProducts } from './product.js';
 
@@ -50,11 +51,14 @@ const COMMON_PRODUCTS = [
 	common('Pâtes', { category: 'starches', state: 'dry', quantity: 500 }),
 	common('Pâté', { category: 'meat' }),
 	common('Lasagnes', { category: 'meals', quantity: 800 }),
+	common('Citrons', { category: 'fruits' }),
 ];
+
+const recognize = nameRecognizer(COMMON_PRODUCTS, 'fr');
 
 test.group('Product', () => {
 	test('suggests the pantry first, without repeating what it already keeps', ({ assert }) => {
-		const suggestions = suggestProducts('beurre', [ingredient('Beurre doux')], COMMON_PRODUCTS);
+		const suggestions = suggestProducts('beurre', [ingredient('Beurre doux')], COMMON_PRODUCTS, recognize);
 
 		assert.deepEqual(
 			suggestions.map((product) => [product.name, product.ingredient?.id ?? null]),
@@ -63,7 +67,7 @@ test.group('Product', () => {
 				['Beurre demi-sel', null],
 			],
 		);
-		assert.lengthOf(suggestProducts(' ', [ingredient('Beurre doux')], COMMON_PRODUCTS), 0);
+		assert.lengthOf(suggestProducts(' ', [ingredient('Beurre doux')], COMMON_PRODUCTS, recognize), 0);
 	});
 
 	test('recognizes "{name}" as {category}')
@@ -75,7 +79,7 @@ test.group('Product', () => {
 			{ name: 'Lasagnes maison', category: 'meals', quantity: 800 },
 		])
 		.run(({ assert }, { name, category, quantity }) => {
-			assert.containsSubset(recognizeProduct(name, [], COMMON_PRODUCTS), {
+			assert.containsSubset(recognizeProduct(name, [], recognize), {
 				name,
 				category,
 				amount: { quantity },
@@ -83,29 +87,31 @@ test.group('Product', () => {
 			});
 		});
 
-	test('leaves the category of an unknown product to choose', ({ assert }) => {
-		assert.containsSubset(recognizeProduct(' Gomasio ', [], COMMON_PRODUCTS), {
-			name: 'Gomasio',
-			category: '',
-			amount: { quantity: 1, unit: 'piece' },
+	test('leaves the category of "{$self}" to choose')
+		.with(['Gomasio', 'Tarte au citron'])
+		.run(({ assert }, name) => {
+			assert.containsSubset(recognizeProduct(` ${name} `, [], recognize), {
+				name,
+				category: '',
+				amount: { quantity: 1, unit: 'piece' },
+			});
 		});
-	});
 
 	test('restocks the ingredient in its usual state with its last purchase', ({ assert }) => {
 		const pantry = [ingredient('Beurre doux', 'frozen'), ingredient('Beurre doux')];
-		const butter = recognizeProduct('beurre doux', pantry, COMMON_PRODUCTS);
+		const butter = recognizeProduct('beurre doux', pantry, recognize);
 
 		assert.equal(butter.ingredient?.id, 'Beurre doux:fresh');
 		assert.equal(butter.amount.quantity, 250);
-		assert.equal(recognizeProduct('beurre doux', pantry.slice(0, 1), COMMON_PRODUCTS).state, 'frozen');
+		assert.equal(recognizeProduct('beurre doux', pantry.slice(0, 1), recognize).state, 'frozen');
 	});
 
 	test('targets another ingredient in another state', ({ assert }) => {
 		const pantry = [ingredient('Beurre doux', 'frozen'), ingredient('Beurre doux')];
-		const butter = recognizeProduct('Beurre doux', pantry, COMMON_PRODUCTS);
+		const butter = recognizeProduct('Beurre doux', pantry, recognize);
 
-		assert.equal(inState(butter, 'frozen', pantry, COMMON_PRODUCTS).ingredient?.id, 'Beurre doux:frozen');
-		assert.containsSubset(inState(butter, 'dry', pantry, COMMON_PRODUCTS), {
+		assert.equal(inState(butter, 'frozen', pantry, recognize).ingredient?.id, 'Beurre doux:frozen');
+		assert.containsSubset(inState(butter, 'dry', pantry, recognize), {
 			name: 'Beurre doux',
 			state: 'dry',
 			ingredient: null,

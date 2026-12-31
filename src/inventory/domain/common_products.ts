@@ -63,7 +63,7 @@ export const COMMON_PRODUCTS: Record<Locale, CommonProduct[]> = {
 	'nl': productsOf(dutchProducts),
 };
 
-const recognizers = new Map(locales.map((locale) => [locale, nameRecognizer(COMMON_PRODUCTS[locale])]));
+const recognizers = new Map(locales.map((locale) => [locale, nameRecognizer(COMMON_PRODUCTS[locale], locale)]));
 
 export function findCommonProduct(name: string, locale: Locale) {
 	return recognizers.get(locale)?.(name);

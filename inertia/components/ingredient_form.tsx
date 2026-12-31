@@ -5,6 +5,7 @@ import { CheckIcon, PlusIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { daysUntil } from '#core/dates';
+import { nameRecognizer } from '#core/text';
 import { AddedList, type Addition } from '~/components/added_list';
 import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
@@ -72,7 +73,7 @@ interface IngredientFormProps {
 export function IngredientForm({ ingredients, catalog, commonProducts }: IngredientFormProps) {
 	const household = useHousehold();
 	const settings = useInventorySettings();
-	const { today } = usePage().props;
+	const { today, locale } = usePage().props;
 	const options = useCatalogOptions(catalog);
 	const format = useQuantityFormat();
 	const t = useTranslate();
@@ -80,6 +81,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 	const [draft, setDraft] = useState(EMPTY_DRAFT);
 	const [additions, setAdditions] = useState<Addition[]>([]);
 	const [addedName, setAddedName] = useState<string | null>(null);
+	const recognize = nameRecognizer(commonProducts, locale);
 	const { name, product, choice, expiresOn, step, missing } = draft;
 	const ingredient = product?.ingredient;
 	const isJustAdded = Boolean(addedName) && !name;
@@ -98,7 +100,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 
 	function changeState(nextState: string) {
 		if (product && nextState !== product.state) {
-			const next = inState(product, nextState, ingredients, commonProducts);
+			const next = inState(product, nextState, ingredients, recognize);
 
 			if (next.ingredient) {
 				setDraft({ ...draftOf(next), step: 'product' });
@@ -111,7 +113,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 	function isComplete() {
 		if (!product) {
 			if (name.trim()) {
-				setDraft(draftOf(recognizeProduct(name, ingredients, commonProducts)));
+				setDraft(draftOf(recognizeProduct(name, ingredients, recognize)));
 			}
 
 			return false;
@@ -208,7 +210,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 							<div className="flex flex-col gap-3">
 								<ProductField
 									name={name}
-									suggestions={product ? [] : suggestProducts(name, ingredients, commonProducts)}
+									suggestions={product ? [] : suggestProducts(name, ingredients, commonProducts, recognize)}
 									error={errors.name}
 									inputRef={nameInput}
 									onNameChange={(value) => setDraft({ ...EMPTY_DRAFT, name: value })}
