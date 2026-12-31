@@ -18,6 +18,7 @@ export default class JoinHouseholdController {
 		}
 
 		session.flash('success', i18n.t('notices.household_joined'));
+		session.flash('event', { name: 'household-join' });
 
 		return response.redirect().toRoute('inventory.index', { household: result.value.toString() });
 	}

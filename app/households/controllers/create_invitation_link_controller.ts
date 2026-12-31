@@ -18,6 +18,7 @@ export default class CreateInvitationLinkController {
 
 		// The page shows the link once: only its hash is kept.
 		session.flash('invitationLink', result.value);
+		session.flash('event', { name: 'household-invite', data: { method: 'link' } });
 
 		return response.redirect().toRoute('households.show', { household: householdId.toString() });
 	}

@@ -42,7 +42,11 @@ export default function Authorize({ uid, clientName, redirectHost, isLocal }: Pa
 						</p>
 					)}
 					<div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-						<Form route="oauth.authorization.deny" routeParams={{ uid }}>
+						<Form
+							route="oauth.authorization.deny"
+							routeParams={{ uid }}
+							onStart={() => trackEvent('assistant-deny', { client: clientName })}
+						>
 							{({ processing }) => (
 								<Button type="submit" variant="ghost" size="lg" disabled={processing} className="w-full">
 									{t('oauth.authorize.deny')}

@@ -27,6 +27,7 @@ export default class InviteByEmailController {
 		}
 
 		session.flash('success', i18n.t('notices.invitation_sent'));
+		session.flash('event', { name: 'household-invite', data: { method: 'email' } });
 
 		return response.redirect().toRoute('households.show', { household: householdId.toString() });
 	}

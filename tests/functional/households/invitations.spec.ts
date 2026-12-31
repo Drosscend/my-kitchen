@@ -26,6 +26,7 @@ test.group('Household invitations', (group) => {
 		const invited = await client.post(`${adaPath}/invitations`).loginAs(ada).form({ email: ' Bob@Example.com ' });
 
 		assertRedirectedTo(invited, adaPath);
+		invited.assertFlashMessage('event', { name: 'household-invite', data: { method: 'email' } });
 		mailer.mails.assertQueued(HouseholdInvitationMail, (sent) => sent.message.hasTo('bob@example.com'));
 		const link = await queuedLink(mailer, /(\/invitations\/\S+)/);
 		assert.match(link, /^\/invitations\/[\w-]{43}$/);
@@ -50,6 +51,7 @@ test.group('Household invitations', (group) => {
 		const joined = await client.post(`/account/invitations/${invitation.id}`).loginAs(bob);
 
 		assertRedirectedTo(joined, `${adaPath}/inventory`);
+		joined.assertFlashMessage('event', { name: 'household-join' });
 		const adaMembers = await memberEmails(ada);
 		assert.deepEqual(adaMembers, ['ada@example.com', 'bob@example.com']);
 
@@ -68,6 +70,7 @@ test.group('Household invitations', (group) => {
 
 		const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada);
 
+		created.assertFlashMessage('event', { name: 'household-invite', data: { method: 'link' } });
 		const link = invitationPathOf(created);
 
 		const page = await client.get(link).loginAs(bob).withInertia();

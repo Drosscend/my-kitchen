@@ -372,6 +372,7 @@ test.group('Inventory', (group) => {
 			name: 'Yaourts',
 			batch: jars,
 		});
+		finished.assertFlashMessage('event', { name: 'batch-remove', data: { outcome: 'finished' } });
 		assert.isEmpty(left);
 		assert.deepEqual(restored, [{ ...batch, id: restored[0].id }]);
 	});

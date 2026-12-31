@@ -20,13 +20,16 @@ export default class RemoveIngredientBatchController {
 
 		const { ingredient, listed, removed } = result.value;
 		const { expiry, ...amount } = removed;
+		const isFinished = request.input('isFinished') === true;
 
 		session.flash('removedBatch', {
-			isFinished: request.input('isFinished') === true,
+			isFinished,
 			ingredientId: ingredient.id,
 			name: ingredient.name,
 			batch: { ...amount, expiresOn: expiry?.on ?? null, expiryKind: expiry?.kind },
 		});
+
+		session.flash('event', { name: 'batch-remove', data: { outcome: isFinished ? 'finished' : 'removed' } });
 
 		if (listed) {
 			const { id, name, ingredientId } = listed;
