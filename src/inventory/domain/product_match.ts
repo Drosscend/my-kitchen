@@ -1,10 +1,5 @@
-import { areAccentsApart, findByName, productKey } from '#core/text';
+import { areAccentsApart, findByName, LINKING_WORDS, productKey } from '#core/text';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
-
-/**
- * What follows one of them makes another product: coconut milk is no milk.
- */
-const LINKING_WORDS = new Set(['de', 'd', 'du', 'des', 'of', 'di', 'da', 'do', 'von', 'van', 'aux', 'au', 'a', 'with']);
 
 /**
  * What stands between brackets tells how to use the product, not which one it is.

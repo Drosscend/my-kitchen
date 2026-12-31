@@ -151,7 +151,7 @@ export const frenchProducts: CommonProductList = {
 		{ name: 'Steaks hachés surgelés', quantity: 10, unit: 'piece', state: 'frozen' },
 	],
 	fish: [
-		{ name: 'Anchois', quantity: 100, unit: 'g', aliases: ['filets d’anchois'] },
+		{ name: 'Anchois', quantity: 100, unit: 'g' },
 		{ name: 'Bâtonnets de surimi', quantity: 150, unit: 'g' },
 		{ name: 'Cabillaud', quantity: 300, unit: 'g', aliases: ['morue'] },
 		{ name: 'Calamars à la romaine', quantity: 400, unit: 'g', state: 'frozen', aliases: ['beignets de calamars'] },

@@ -64,13 +64,24 @@ test.group('Pantry product', () => {
 			['Wild rice', 'en', 'Rice'],
 			['Chicken stock cubes', 'en', 'Stock cubes'],
 			['Rice from Camargue', 'en', 'Rice'],
+			['Frozen sweet potatoes', 'en', 'Sweet potatoes'],
+			['Bag of rice', 'en', 'Rice'],
+			['Rice with salmon', 'en', 'Rice'],
 			['Frische Milch', 'de', 'Milch'],
 			['Verse spinazie', 'nl', 'Spinazie'],
 			['Paquet de pâtes', 'fr', 'Pâtes'],
 			['Bouteille d’eau', 'fr', 'Eau plate'],
 			['Pot de pâté', 'fr', 'Pâté'],
 			['Filet mignon de porc', 'fr', 'Filet mignon de porc'],
+			['6 œufs', 'fr', 'Œufs'],
+			['Boîte de 6 œufs', 'fr', 'Œufs'],
+			['500 g de farine', 'fr', 'Farine'],
+			['Botte de radis', 'fr', 'Radis'],
+			['Petits oignons', 'fr', 'Oignons'],
+			['Chips crème & oignon', 'fr', 'Chips'],
 			['Paquete de arroz', 'es', 'Arroz'],
+			['Docena de huevos', 'es', 'Huevos'],
+			['Duże jajka', 'pl', 'Jajka'],
 			['Bottiglia d’olio extravergine d’oliva', 'it', 'Olio extravergine d’oliva'],
 			['Pacote de arroz', 'pt-BR', 'Arroz'],
 		] as const;
@@ -102,6 +113,7 @@ test.group('Pantry product', () => {
 
 	test('dates eggs with a best before date, not the dishes that hold some', ({ assert }) => {
 		assert.equal(usualExpiryKind({ name: 'Œufs bio', category: 'dairy', state: 'fresh' }), 'best_before');
+		assert.equal(usualExpiryKind({ name: '6 œufs', category: 'dairy', state: 'fresh' }), 'best_before');
 		assert.equal(usualExpiryKind({ name: 'Yaourts', category: 'dairy', state: 'fresh' }), 'use_by');
 		assert.equal(usualExpiryKind({ name: 'Œufs mimosa', category: 'meals', state: 'fresh' }), 'use_by');
 	});
