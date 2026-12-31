@@ -33,7 +33,7 @@
 		"alt": "Lista de compras no supermercado, em três colunas: 15 itens para comprar aqui, 8 mais baratos em outra loja e 7 bons preços fora da lista."
 	},
 	"back": {
-		"store_alt": "Tela “Datas dos produtos frescos”: os tomates e o pepino já têm data, os avocados ainda esperam a deles.",
+		"store_alt": "Tela “Antes de guardar”: os tomates e o pepino já têm data, os avocados ainda esperam a deles.",
 		"pantry_alt": "Despensa depois de guardar as compras: os mesmos produtos, com a quantidade e a data de validade.",
 		"title": "Na volta, suas compras vão para a despensa.",
 		"text": "“Guardar” pega o seu carrinho, já com as quantidades. O aplicativo propõe uma data para os produtos frescos: três dias, uma semana, duas semanas ou a da embalagem.",

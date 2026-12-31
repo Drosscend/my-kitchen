@@ -33,7 +33,7 @@
 		"alt": "Einkaufsliste im Supermarkt, in drei Spalten: 15 Artikel hier zu kaufen, 8 in einem anderen Geschäft günstiger und 7 gute Preise, die nicht auf der Liste stehen."
 	},
 	"back": {
-		"store_alt": "Bildschirm „Daten der frischen Produkte“: Tomaten und Gurke haben ihr Datum, bei den Avocados fehlt es noch.",
+		"store_alt": "Bildschirm „Vor dem Einräumen“: Tomaten und Gurke haben ihr Datum, bei den Avocados fehlt es noch.",
 		"pantry_alt": "Vorrat nach dem Einräumen: dieselben Produkte mit Menge und Ablaufdatum.",
 		"title": "Zu Hause wandert dein Einkauf in den Vorrat.",
 		"text": "„Einräumen“ übernimmt deinen Korb samt Mengen. Bei frischen Produkten schlägt die App ein Datum vor: drei Tage, eine Woche, zwei Wochen oder das von der Packung.",

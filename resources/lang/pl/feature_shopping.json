@@ -33,7 +33,7 @@
 		"alt": "Lista zakupów w supermarkecie, w trzech kolumnach: 15 produktów do kupienia tutaj, 8 tańszych w innym sklepie i 7 okazji spoza listy."
 	},
 	"back": {
-		"store_alt": "Ekran „Daty świeżych produktów”: pomidory i ogórek mają już datę, awokado na nią czeka.",
+		"store_alt": "Ekran „Przed schowaniem”: pomidory i ogórek mają już datę, awokado na nią czeka.",
 		"pantry_alt": "Spiżarnia po rozpakowaniu: te same produkty, z ilością i datą ważności.",
 		"title": "W domu zakupy trafiają do spiżarni.",
 		"text": "„Schowaj” przenosi koszyk razem z ilościami. Aplikacja proponuje datę dla świeżych produktów: trzy dni, tydzień, dwa tygodnie albo ta z opakowania.",

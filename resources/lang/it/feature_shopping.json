@@ -33,7 +33,7 @@
 		"alt": "Lista della spesa al supermercato, in tre colonne: 15 articoli da prendere qui, 8 più economici in un altro negozio e 7 buoni prezzi fuori dalla lista."
 	},
 	"back": {
-		"store_alt": "Schermata “Date dei prodotti freschi”: i pomodori e il cetriolo hanno la loro data, gli avocado aspettano la loro.",
+		"store_alt": "Schermata “Prima di riporre”: i pomodori e il cetriolo hanno la loro data, gli avocado aspettano la loro.",
 		"pantry_alt": "Dispensa dopo aver messo via la spesa: gli stessi prodotti, con la loro quantità e la loro data di scadenza.",
 		"title": "Al ritorno, la spesa passa nella dispensa.",
 		"text": "“Riponi” riprende il carrello, quantità comprese. L’app propone una data per i prodotti freschi: tre giorni, una settimana, due settimane o quella della confezione.",

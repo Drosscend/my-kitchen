@@ -33,7 +33,7 @@
 		"alt": "Lista de la compra en el supermercado, en tres columnas: 15 artículos para comprar aquí, 8 más baratos en otra tienda y 7 buenos precios fuera de la lista."
 	},
 	"back": {
-		"store_alt": "Pantalla «Fechas de los productos frescos»: los tomates y el pepino tienen su fecha, los aguacates esperan la suya.",
+		"store_alt": "Pantalla «Antes de guardar»: los tomates y el pepino tienen su fecha, los aguacates esperan la suya.",
 		"pantry_alt": "Despensa después de colocar la compra: los mismos productos, con su cantidad y su fecha de caducidad.",
 		"title": "Al volver, tu compra pasa a la despensa.",
 		"text": "«Guardar» toma tu cesta, con las cantidades. La app te propone una fecha para los productos frescos: tres días, una semana, dos semanas o la del envase.",

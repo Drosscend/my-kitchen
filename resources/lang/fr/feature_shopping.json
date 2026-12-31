@@ -33,7 +33,7 @@
 		"alt": "Liste de courses au supermarché, en trois colonnes : 15 articles à prendre ici, 8 moins chers dans un autre magasin et 7 bons prix hors de la liste."
 	},
 	"back": {
-		"store_alt": "Écran « Dates des produits frais » : les tomates et le concombre ont leur date, les avocats attendent la leur.",
+		"store_alt": "Écran « Avant de ranger » : les tomates et le concombre ont leur date, les avocats attendent la leur.",
 		"pantry_alt": "Garde-manger après le rangement : les mêmes produits, avec leur quantité et leur date de péremption.",
 		"title": "Au retour, tes achats passent dans le garde-manger.",
 		"text": "« Ranger » reprend ton panier, avec les quantités. L’application te propose une date pour les produits frais : trois jours, une semaine, deux semaines ou celle du paquet.",
