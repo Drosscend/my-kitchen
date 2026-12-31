@@ -10,6 +10,8 @@
 
 @theme inline {
 	--font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+	/* Below, the table of the shopping list leaves no room for the names. */
+	--container-shopping: 52rem;
 	--font-hand: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
 	/* The curve of `SETTLE` in inertia/lib/motion.ts. */
 	--ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
@@ -197,6 +199,18 @@ input[type='number'] {
 		0 4px 0 0 var(--color-border),
 		0 9px 0 -2px #f1ebde,
 		0 9px 0 -1px var(--color-border);
+}
+
+/* What the headings of the shopping list and its lines share. */
+@utility shopping-columns {
+	--price-column: 16rem;
+	--amount-column: 3.625rem;
+	--column-gap: 0.375rem;
+
+	@variant @shopping {
+		--amount-column: 9.5rem;
+		--column-gap: 1rem;
+	}
 }
 
 /* A sheet of paper held by a magnet. */

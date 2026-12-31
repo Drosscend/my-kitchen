@@ -147,13 +147,13 @@ function PartCard({
 			{isEmpty ? (
 				<p className="py-4 text-base text-muted-foreground">{t(`shopping.shops.empty.${part}`)}</p>
 			) : (
-				<>
+				<div className="shopping-columns">
 					<div className="flex items-end gap-2">
 						<p className="min-h-lh min-w-0 flex-1 text-base text-muted-foreground tabular-nums">{summary}</p>
 						{part !== 'deals' && <ShoppingColumns />}
 					</div>
 					{children}
-				</>
+				</div>
 			)}
 		</section>
 	);

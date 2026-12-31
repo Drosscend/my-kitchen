@@ -27,16 +27,18 @@ export function ShoppingLine({ item, recipes, prices, catalog, children }: Shopp
 	});
 
 	return (
-		<div data-taken={isTaken ? '' : undefined} className="flex min-w-0 flex-1 items-center gap-1.5 @2xl:gap-4">
+		<div data-taken={isTaken ? '' : undefined} className="flex min-w-0 flex-1 items-center gap-(--column-gap)">
 			<button
 				type="button"
 				onClick={() => setDialog('edit')}
-				className="flex min-h-16 min-w-0 flex-1 cursor-pointer flex-col justify-center rounded-md py-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @2xl:min-h-13 @2xl:flex-row @2xl:items-center @2xl:gap-4"
+				className="flex min-h-16 min-w-0 flex-1 cursor-pointer flex-col justify-center rounded-md py-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @shopping:min-h-13 @shopping:flex-row @shopping:items-center @shopping:gap-4"
 			>
-				<span className="text-lg leading-snug font-semibold wrap-break-word @2xl:flex-1">
+				<span className="text-lg leading-snug font-semibold wrap-break-word @shopping:flex-1">
 					<span className="struck in-data-taken:text-muted-foreground">{item.name}</span>
 				</span>
-				<span className="flex min-w-0 text-base text-muted-foreground tabular-nums @2xl:w-64">{children}</span>
+				<span className="flex min-w-0 text-base text-muted-foreground tabular-nums @shopping:w-(--price-column)">
+					{children}
+				</span>
 			</button>
 			<ShoppingAmount item={item} kind="wanted" onOpen={() => setDialog('edit')} />
 			<span ref={drawing} className="shrink-0">

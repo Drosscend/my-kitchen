@@ -19,17 +19,17 @@ export function ShoppingAisle({ aisle, order, onReorder, children }: ShoppingAis
 	const t = useTranslate();
 
 	return (
-		<section data-swatch={AISLE_SWATCHES[aisle]} aria-labelledby={`aisle-${aisle}`}>
-			<div className="sticky top-0 z-1 flex h-11 items-center gap-3 border-card bg-muted px-4 in-[section+section]:border-t sm:px-5 @2xl:gap-4">
+		<section data-swatch={AISLE_SWATCHES[aisle]} aria-labelledby={`aisle-${aisle}`} className="shopping-columns">
+			<div className="sticky top-0 z-1 flex h-11 items-center gap-3 border-card bg-muted px-4 in-[section+section]:border-t sm:px-5 @shopping:gap-4">
 				<span aria-hidden className="size-4.5 shrink-0 magnet" />
-				<h2 id={`aisle-${aisle}`} className="flex-1 text-xl">
+				<h2 id={`aisle-${aisle}`} className="flex-1 text-xl leading-none">
 					{t(`catalog.aisles.${aisle}`)}
 				</h2>
 				{order.length === 0 ? (
 					<span className="text-base text-muted-foreground">{t('shopping.empty')}</span>
 				) : (
 					<>
-						<span className="hidden w-64 text-sm font-bold text-muted-foreground @2xl:inline">
+						<span className="hidden w-(--price-column) text-sm font-bold text-muted-foreground @shopping:inline">
 							{t('prices.cheapest')}
 						</span>
 						<ShoppingColumns />
