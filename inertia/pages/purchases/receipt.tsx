@@ -207,16 +207,7 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 							</section>
 						)}
 						<section className="rounded-[14px] border bg-card px-4 pt-3 pb-1 sm:px-6">
-							<label className="flex min-h-11 cursor-pointer items-center gap-3">
-								<Checkbox
-									checked={stocked.length === lines.length}
-									onCheckedChange={(checked) =>
-										setLines((current) => current.map((line) => ({ ...line, isStocked: checked === true })))
-									}
-									className="size-6 cursor-pointer bg-card"
-								/>
-								<h2 className="text-xl">{t('receipts.to_store')}</h2>
-							</label>
+							<h2 className="text-xl">{t('receipts.to_store')}</h2>
 							{listed.length > 0 && (
 								<>
 									<h3 className="mt-2 text-base text-muted-foreground">{t('receipts.on_list')}</h3>
