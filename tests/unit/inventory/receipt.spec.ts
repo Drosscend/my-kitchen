@@ -9,6 +9,7 @@ import { DiscardReceipt } from '#inventory/actions/discard_receipt';
 import { ReadReceipt } from '#inventory/actions/read_receipt';
 import { StoreReceipt } from '#inventory/actions/store_receipt';
 import { StoreTripItem } from '#inventory/actions/store_trip_item';
+import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
 import { checkedReceipt, MONTHLY_RECEIPTS_PER_ACCOUNT } from '#inventory/domain/receipt';
 import { MonthSpendingQuery } from '#inventory/queries/month_spending_query';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
@@ -97,7 +98,7 @@ test.group('Reading checked', () => {
 	};
 
 	test('takes the name, category and state of the product of the pantry', ({ assert }) => {
-		const { lines } = checkedReceipt(RECEIPT, [product], [], '2026-12-30');
+		const { lines } = checkedReceipt(RECEIPT, { products: [product], basket: [], remembered: [] }, '2026-12-30');
 
 		assert.containsSubset(lines, [{ productId: 'chicken', name: 'Poulet', state: 'frozen', price: 899 }]);
 	});
@@ -107,8 +108,7 @@ test.group('Reading checked', () => {
 
 		const receipt = checkedReceipt(
 			{ ...RECEIPT, boughtOn: '2027-01-02', total: 0, lines: [line] },
-			[product],
-			[],
+			{ products: [product], basket: [], remembered: [] },
 			'2026-12-30',
 		);
 
@@ -120,7 +120,7 @@ test.group('Reading checked', () => {
 	});
 
 	test('knows a line stored from another shop of the group, not from another group', ({ assert }) => {
-		const line = { ...CHICKEN_LINE, product: null, name: 'Volaille', isSure: false };
+		const line = { ...CHICKEN_LINE, product: null, basketItem: 'Volaille', name: 'Volaille', isSure: false };
 
 		const remembered = {
 			shop: 'Carrefour Market',
@@ -132,16 +132,24 @@ test.group('Reading checked', () => {
 		} as const;
 
 		const linesOf = (shop: string) =>
-			checkedReceipt({ ...RECEIPT, shop, lines: [line] }, [], [remembered], '2026-12-30').lines;
+			checkedReceipt(
+				{ ...RECEIPT, shop, lines: [line] },
+				{ products: [], basket: [{ id: 'item', name: 'Volaille' }], remembered: [remembered] },
+				'2026-12-30',
+			).lines;
 
-		assert.containsSubset(linesOf('CARREFOUR CITY'), [{ name: 'Pintade', isSure: true }]);
-		assert.containsSubset(linesOf('Lidl'), [{ name: 'Volaille', isSure: false }]);
+		assert.containsSubset(linesOf('CARREFOUR CITY'), [{ name: 'Pintade', isSure: true, itemId: null }]);
+		assert.containsSubset(linesOf('Lidl'), [{ name: 'Volaille', isSure: false, itemId: 'item' }]);
 	});
 
 	test('takes the sum of the lines for a total cut off the picture', ({ assert }) => {
 		const lines = [CHICKEN_LINE, { ...CHICKEN_LINE, price: 101 }];
 
-		assert.equal(checkedReceipt({ ...RECEIPT, total: null, lines }, [], [], '2026-12-30').total, 1000);
+		assert.equal(
+			checkedReceipt({ ...RECEIPT, total: null, lines }, { products: [], basket: [], remembered: [] }, '2026-12-30')
+				.total,
+			1000,
+		);
 	});
 });
 
@@ -298,7 +306,7 @@ test.group('Receipts', (group) => {
 			const reading = await readReceipt.execute(ada, { householdId, files: FILES });
 			const receipt = await receiptQuery.execute(ada, household, valueOf(reading).id);
 
-			return receipt?.lines.map(({ name, isListed, isStocked }) => ({ name, isListed, isStocked }));
+			return receipt?.lines.map(({ name, itemId, isStocked }) => ({ name, isListed: itemId !== null, isStocked }));
 		};
 
 		const recent = await read(today(ada.timeZone));
@@ -311,6 +319,62 @@ test.group('Receipts', (group) => {
 			{ name: 'Perceuse', isListed: false, isStocked: false },
 		]);
 		assert.isTrue(old?.every(({ isListed, isStocked }) => !isListed && !isStocked));
+	});
+
+	test('links a line to what the basket holds under another name, and keeps the name of the list', async ({
+		assert,
+	}) => {
+		const { ada, household, householdId } = await kitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const receiptQuery = await app.container.make(ReceiptQuery);
+		const storeReceipt = await app.container.make(StoreReceipt);
+		const taken = { quantity: 420, unit: 'g', container: 'packet', size: 70 } as const;
+		await addItems.execute(ada, { householdId, items: [{ name: 'Râpé (pour les pâtes)' }] });
+
+		const { id: itemId } = await db
+			.selectFrom('shopping_items')
+			.select('id')
+			.where('name', 'like', 'Râpé%')
+			.executeTakeFirstOrThrow();
+
+		await updateItem.execute(ada, { householdId, id: itemId, taken });
+
+		const line = {
+			...CHICKEN_LINE,
+			text: 'EMMENTAL 3X70G',
+			product: null,
+			basketItem: 'Râpé (pour les pâtes)',
+			name: 'Emmental',
+		};
+
+		const boughtOn = today(ada.timeZone);
+		const reader = fakeReceiptReader(ok({ ...RECEIPT, boughtOn, lines: [line] }));
+		const readReceipt = await app.container.make(ReadReceipt);
+		const reading = await readReceipt.execute(ada, { householdId, files: FILES });
+		const readingId = valueOf(reading).id;
+		const receipt = await receiptQuery.execute(ada, household, readingId);
+
+		await storeReceipt.execute(ada, {
+			householdId,
+			readingId,
+			shop: { name: 'Lidl', town: null },
+			boughtOn,
+			total: null,
+			lines: [{ ...BOUGHT_CHICKEN, text: line.text, name: 'Râpé', itemId }],
+		});
+
+		fakeReceiptReader(ok({ ...RECEIPT, boughtOn, total: 500, lines: [line] }));
+		const readAgain = await app.container.make(ReadReceipt);
+		await readAgain.execute(ada, { householdId, files: FILES });
+
+		const receipts = await app.container.make(ReceiptsToCheckQuery);
+		const { listed } = await stockAndList();
+		const toCheck = await receipts.execute(ada, household);
+		assert.containsSubset(reader.known.basket, [{ name: 'Râpé (pour les pâtes)', taken }]);
+		assert.containsSubset(receipt, { lines: [{ name: 'Emmental', itemId }], basket: [{ id: itemId, name: 'Râpé' }] });
+		assert.deepEqual(listed, ['Lait', 'Lessive', 'Poulet']);
+		assert.containsSubset(toCheck, [{ lines: [{ name: 'Râpé', itemId: null }] }]);
 	});
 
 	test('stores in the pantry the lines a member chose, food or not', async ({ assert }) => {

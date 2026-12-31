@@ -67,6 +67,7 @@ export class StoreReceipt {
 					text: vine.string().trim().maxLength(200).nullable().optional(),
 					name: vine.string().trim().minLength(1).maxLength(100),
 					productId: vine.string().nullable().optional(),
+					itemId: vine.string().nullable().optional(),
 					category: vine.enum(INGREDIENT_CATEGORY_VALUES),
 					state: vine.enum(INGREDIENT_STATE_VALUES),
 					isFood: vine.boolean(),
@@ -164,7 +165,8 @@ export class StoreReceipt {
 				}
 
 				if (isStocked || isRecent) {
-					const bought = itemsBoughtAs(listed, { ingredientId, name });
+					const namesakes = itemsBoughtAs(listed, { ingredientId, name });
+					const bought = listed.filter((item) => item.id === line.itemId || namesakes.includes(item));
 
 					await this.shoppingItems.delete(
 						householdId,

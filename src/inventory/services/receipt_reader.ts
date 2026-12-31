@@ -5,6 +5,7 @@ import { CATEGORY_GUIDE } from '#inventory/domain/catalog';
 import { rawReceiptValidator } from '#inventory/domain/receipt_schema';
 import env from '#start/env';
 import type { Locale } from '#core/domain/locale';
+import type { Amount } from '#inventory/domain/amount';
 import type { ReceiptReaderUnavailableError, ReceiptUnreadableError } from '#inventory/domain/receipt';
 import type { RawReceipt } from '#inventory/domain/receipt_schema';
 import type { Shop } from '#inventory/domain/shop';
@@ -37,6 +38,7 @@ Several pictures are the pieces of one receipt, from top to bottom. The same pro
 Give one line per product bought, in the order of the receipt:
 - text: the product as printed, without its price nor the tax rate or tax code in the column before it: "6 *1KG FARINE T55" is "1KG FARINE T55".
 - product: the known product it is, copied exactly from the list you are given. A brand, a size or a quality does not make another product: "PLT FERMIER FILET" is "Poulet". Another flavour, variety or cut does: vanilla yogurt is not plain yogurt, basmati is not long grain rice, bacon is not diced bacon. Null when none of them is.
+- basketItem: the item of the basket this line is, copied exactly from the list you are given. The basket holds what was taken in the shop, in the words of the household, which are not those of the shop: "Râpé" is "EMMENTAL 3X70G", and "Yaourts aux fruits" is "BRASSE MIX FRUITS X16". Compare the amounts too: they tell which item a line is, or that it is none. Null when the line is another product, such as provençal sauce for tomato sauce, or when several items could be it: a person then chooses.
 - name: what it is, in the language asked, as a person would write it on a shopping list: no abbreviation, no brand, no size, but the flavour, the variety or the cut that tells it apart.
 - isSure: false when a person could not tell from the printed text what the product is. An abbreviation with one likely meaning, such as "PIZZA BBQ POULET C", is no doubt.
 - isFood: false for what nobody eats or drinks, such as cleaning, hygiene, pet or kitchen supplies, bags and deposits. The tax of the line helps when it is printed: in France 5.5% marks food, so "ALLUMETTES" at 5.5% are bacon matchsticks, not matches.
@@ -87,7 +89,7 @@ export class ReceiptReader {
 
 	async read(
 		files: ReceiptFile[],
-		known: { products: string[]; shops: Shop[] },
+		known: { products: string[]; basket: { name: string; taken: Amount }[]; shops: Shop[] },
 		locale: Locale,
 	): Promise<Result<RawReceipt, ReceiptUnreadableError | ReceiptReaderUnavailableError>> {
 		const client = new Anthropic({ apiKey: env.get('ANTHROPIC_API_KEY')?.release(), timeout: 180_000, maxRetries: 1 });
@@ -106,7 +108,7 @@ export class ReceiptReader {
 							...files.map(contentOf),
 							{
 								type: 'text',
-								text: `Language of the names: ${LANGUAGES[locale]}\n\nKnown shops, as name | town:\n${known.shops.map(({ name, town }) => `${name} | ${town ?? 'unknown'}`).join('\n')}\n\nKnown products:\n${known.products.join('\n')}`,
+								text: `Language of the names: ${LANGUAGES[locale]}\n\nKnown shops, as name | town:\n${known.shops.map(({ name, town }) => `${name} | ${town ?? 'unknown'}`).join('\n')}\n\nBasket, as name | amount:\n${known.basket.map(({ name, taken }) => `${name} | ${taken.quantity} ${taken.unit}${taken.size ? ` in ${taken.container} of ${taken.size}` : ''}`).join('\n')}\n\nKnown products:\n${known.products.join('\n')}`,
 							},
 						],
 					},

@@ -54,7 +54,14 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 		const product = pantry.find((candidate) => candidate.name === name && candidate.state === state);
 
 		if (product) {
-			setDraft({ ...draft, name, productId: product.id, category: product.category, state: product.state });
+			setDraft({
+				...draft,
+				name,
+				productId: product.id,
+				itemId: null,
+				category: product.category,
+				state: product.state,
+			});
 		}
 	}
 
@@ -73,7 +80,7 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 			<ProductField
 				name={draft.name}
 				suggestions={suggestions}
-				onNameChange={(name) => setDraft({ ...draft, name, productId: null })}
+				onNameChange={(name) => setDraft({ ...draft, name, productId: null, itemId: null })}
 				onPick={pick}
 			/>
 			<label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold">

@@ -303,6 +303,10 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 				'total': { description: 'What was paid, in cents: 2995 is 29.95' },
 				'lines.text': { description: 'The line as printed, without its price' },
 				'lines.productId': { description: 'The id of the ingredient it is, from list_ingredients' },
+				'lines.itemId': {
+					description:
+						'The id of the item it brings, from list_shopping_items, when the list names it otherwise: "Râpé" for "EMMENTAL 3X70G". Then name the line as the list does',
+				},
 				'lines.isFood': { description: 'false for detergent, hygiene, bags or deposits' },
 				'lines.isStocked': {
 					description:

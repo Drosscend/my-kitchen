@@ -21,6 +21,10 @@ export interface ReceiptLine {
 	amount: Amount;
 	price: number;
 	isSure: boolean;
+	/**
+	 * The item of the list it brings, when the reading tells so whatever their names.
+	 */
+	itemId: string | null;
 }
 
 export interface Receipt {
@@ -110,8 +114,11 @@ function printedKey({ shop, text }: Pick<RememberedLine, 'shop' | 'text'>) {
  */
 export function checkedReceipt(
 	raw: RawReceipt,
-	products: PantryProduct[],
-	remembered: RememberedLine[],
+	{
+		products,
+		basket,
+		remembered,
+	}: { products: PantryProduct[]; basket: { id: string; name: string }[]; remembered: RememberedLine[] },
 	today: string,
 ): Receipt {
 	const shop = raw.shop?.trim().slice(0, 60) || null;
@@ -145,6 +152,7 @@ export function checkedReceipt(
 				amount: readAmount(line),
 				price: Math.max(0, line.price),
 				isSure: line.isSure || known !== undefined,
+				itemId: (!known && basket.find((item) => item.name === line.basketItem)?.id) || null,
 			};
 		}),
 	};

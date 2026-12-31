@@ -20,6 +20,7 @@ export const rawReceiptValidator = vine.create({
 		vine.object({
 			text: vine.string(),
 			product: vine.string().nullable(),
+			basketItem: vine.string().nullable(),
 			name: vine.string(),
 			isSure: vine.boolean({ strict: true }),
 			isFood: vine.boolean({ strict: true }),

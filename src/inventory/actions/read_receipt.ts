@@ -104,8 +104,9 @@ export class ReadReceipt {
 			return err({ type: 'receipt_quota_reached', limit: MONTHLY_RECEIPTS_PER_ACCOUNT });
 		}
 
-		const names = new Set([...items, ...products].map(({ name }) => name));
-		const raw = await this.reader.read(files, { products: [...names], shops }, actor.locale);
+		const names = new Set([...items.filter(({ taken }) => !taken), ...products].map(({ name }) => name));
+		const basket = items.flatMap(({ taken, ...item }) => (taken ? { id: item.id, name: item.name, taken } : []));
+		const raw = await this.reader.read(files, { products: [...names], basket, shops }, actor.locale);
 
 		if (!raw.ok) {
 			if (raw.error.type === 'receipt_reader_unavailable') {
@@ -115,7 +116,7 @@ export class ReadReceipt {
 			return raw;
 		}
 
-		const receipt = checkedReceipt(raw.value, products, remembered, today(actor.timeZone));
+		const receipt = checkedReceipt(raw.value, { products, basket, remembered }, today(actor.timeZone));
 		const { shop, boughtOn, total } = receipt;
 
 		const isStored = await this.trips.isRecorded(householdId, { shop, boughtOn, total });

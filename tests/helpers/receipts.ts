@@ -9,6 +9,7 @@ import type { RawReceipt } from '#inventory/domain/receipt_schema';
 export const CHICKEN_LINE: RawReceipt['lines'][number] = {
 	text: 'PLT FERMIER 1KG',
 	product: 'Poulet',
+	basketItem: null,
 	name: 'Poulet',
 	isSure: true,
 	isFood: true,
@@ -55,7 +56,7 @@ type Answer = Awaited<ReturnType<ReceiptReader['read']>>;
 export function fakeReceiptReader(answer: Answer) {
 	class FakeReceiptReader extends ReceiptReader {
 		files: Parameters<ReceiptReader['read']>[0] = [];
-		known: Parameters<ReceiptReader['read']>[1] = { products: [], shops: [] };
+		known: Parameters<ReceiptReader['read']>[1] = { products: [], basket: [], shops: [] };
 
 		override async read(...[files, known]: Parameters<ReceiptReader['read']>) {
 			this.files = files;

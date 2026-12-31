@@ -18,4 +18,6 @@ export type Receipt = Data.Inventory.Receipt;
 
 export type ReceiptLine = Receipt['lines'][number];
 
+export type BasketItem = Receipt['basket'][number];
+
 export type ReceiptToCheck = Data.Inventory.ReceiptToCheck;

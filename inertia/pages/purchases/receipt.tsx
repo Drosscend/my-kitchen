@@ -1,7 +1,9 @@
 import { Link, useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
-import { ArrowLeftIcon, PackageCheckIcon, PencilIcon, Trash2Icon } from 'lucide-react';
+import { ArrowLeftIcon, PackageCheckIcon, PencilIcon, Trash2Icon, UnlinkIcon } from 'lucide-react';
 import { useState } from 'react';
+import { isSameName } from '#core/text';
+import { BasketNotFound } from '~/components/basket_not_found';
 import { CategoryMark } from '~/components/category_mark';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
@@ -18,7 +20,7 @@ import { type Catalog } from '~/lib/catalog';
 import { useDateFormat } from '~/lib/dates';
 import { useMoneyFormat } from '~/lib/money';
 import { useQuantityFormat } from '~/lib/quantities';
-import { type PantryProduct, type Receipt, type ReceiptLine, type Shop } from '~/lib/shopping_types';
+import { type BasketItem, type PantryProduct, type Receipt, type ReceiptLine, type Shop } from '~/lib/shopping_types';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
@@ -31,13 +33,35 @@ type PageProps = InertiaProps<{
 	catalog: Catalog;
 }>;
 
-interface LineRowProps {
-	line: ReceiptLine;
-	onStock: (isStocked: boolean) => void;
-	onEdit: () => void;
+interface CheckedLine extends ReceiptLine {
+	key: string;
+	/**
+	 * As read, before it took the name of an item of the basket.
+	 */
+	unlinked: CheckedLine | null;
 }
 
-function LineRow({ line, onStock, onEdit }: LineRowProps) {
+function linkedTo(line: CheckedLine, { id, name, productId, category, state }: BasketItem): CheckedLine {
+	return {
+		...line,
+		itemId: id,
+		name,
+		productId,
+		category,
+		state,
+		isStocked: true,
+		unlinked: { ...line, itemId: null },
+	};
+}
+
+interface LineRowProps {
+	line: CheckedLine;
+	onStock: (isStocked: boolean) => void;
+	onEdit: () => void;
+	onUnlink: () => void;
+}
+
+function LineRow({ line, onStock, onEdit, onUnlink }: LineRowProps) {
 	const settings = useInventorySettings();
 	const t = useTranslate();
 	const quantities = useQuantityFormat();
@@ -63,11 +87,23 @@ function LineRow({ line, onStock, onEdit }: LineRowProps) {
 					<span className="block truncate text-muted-foreground">
 						{line.isSure ? quantities.toBuy(line.amount) : line.text}
 					</span>
+					{line.unlinked && line.isSure && <span className="block truncate text-muted-foreground">{line.text}</span>}
 				</span>
 				{settings.tracksPrices && (
 					<span className="shrink-0 text-base font-bold tabular-nums">{money(line.price)}</span>
 				)}
 			</button>
+			{line.unlinked && (
+				<Button
+					variant="ghost"
+					size="icon"
+					aria-label={t('receipts.unlink', { name: line.name })}
+					className="-mr-2 text-muted-foreground"
+					onClick={onUnlink}
+				>
+					<UnlinkIcon />
+				</Button>
+			)}
 		</li>
 	);
 }
@@ -80,7 +116,15 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 	const dayFormat = useDateFormat();
 	const { money } = useMoneyFormat(settings.currency);
 
-	const [lines, setLines] = useState(() => receipt.lines.map((line, index) => ({ ...line, key: String(index) })));
+	const [lines, setLines] = useState(() =>
+		receipt.lines.map((read, index): CheckedLine => {
+			const line = { ...read, key: String(index), unlinked: null };
+			const item = receipt.basket.find(({ id }) => id === line.itemId);
+
+			return item && !isSameName(item.name, line.name) ? linkedTo(line, item) : line;
+		}),
+	);
+
 	const [payment, setPayment] = useState<ReceiptPayment>(receipt);
 	const [isEditingPayment, setEditingPayment] = useState(false);
 	const [editedKey, setEditedKey] = useState<string | null>(null);
@@ -92,8 +136,13 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 	const sum = lines.reduce((amount, { price }) => amount + price, 0);
 	const stocked = lines.filter(({ isStocked }) => isStocked);
 	const unsure = lines.filter(({ isSure }) => !isSure);
-	const listed = lines.filter(({ isSure, isListed }) => isSure && isListed);
-	const others = lines.filter(({ isSure, isListed }) => isSure && !isListed);
+	const listed = lines.filter(({ isSure, itemId }) => isSure && itemId !== null);
+	const others = lines.filter(({ isSure, itemId }) => isSure && itemId === null);
+
+	const notFound = receipt.basket.filter((item) =>
+		lines.every(({ itemId, name }) => itemId !== item.id && !isSameName(name, item.name)),
+	);
+
 	const fresh = stocked.filter(({ state }) => state === 'fresh').map((line) => ({ ...line, id: line.key }));
 	const edited = lines.find(({ key }) => key === editedKey) ?? null;
 	const asksForDates = settings.tracksExpiry && fresh.length > 0;
@@ -106,18 +155,21 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 					shop: payment.shop,
 					boughtOn: payment.boughtOn,
 					total: payment.total,
-					lines: lines.map(({ text, name, productId, category, state, isFood, isStocked, amount, price, key }) => ({
-						text,
-						name,
-						productId,
-						category,
-						state,
-						isFood,
-						isStocked,
-						amount: { ...amount },
-						price,
-						expiresOn: dates[key] ?? null,
-					})),
+					lines: lines.map(
+						({ text, name, productId, itemId, category, state, isFood, isStocked, amount, price, key }) => ({
+							text,
+							name,
+							productId,
+							itemId,
+							category,
+							state,
+							isFood,
+							isStocked,
+							amount: { ...amount },
+							price,
+							expiresOn: dates[key] ?? null,
+						}),
+					),
 				},
 				preserveScroll: true,
 				preserveState: true,
@@ -138,6 +190,9 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 							setLines((current) => current.map((item) => (item.key === line.key ? { ...item, isStocked } : item)))
 						}
 						onEdit={() => setEditedKey(line.key)}
+						onUnlink={() =>
+							setLines((current) => current.map((item) => (item.key === line.key && item.unlinked) || item))
+						}
 					/>
 				))}
 			</ul>
@@ -206,6 +261,19 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 								{rowsOf(unsure)}
 							</section>
 						)}
+						{notFound.length > 0 && (
+							<BasketNotFound
+								items={notFound}
+								lines={lines.filter(({ itemId }) => itemId === null)}
+								onLink={(line, item) =>
+									setLines((current) =>
+										current.map((other) =>
+											other.key === line.key ? { ...linkedTo(other, item), isSure: true } : other,
+										),
+									)
+								}
+							/>
+						)}
 						<section className="rounded-[14px] border bg-card px-4 pt-3 pb-1 sm:px-6">
 							<h2 className="text-xl">{t('receipts.to_store')}</h2>
 							{listed.length > 0 && (
@@ -249,7 +317,13 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 					catalog={catalog}
 					onClose={() => setEditedKey(null)}
 					onSave={(line) => {
-						setLines((current) => current.map((item) => (item.key === editedKey ? { ...line, key: item.key } : item)));
+						setLines((current) =>
+							current.map((item) =>
+								item.key === editedKey
+									? { ...item, ...line, unlinked: line.itemId === item.itemId ? item.unlinked : null }
+									: item,
+							),
+						);
 						setEditedKey(null);
 					}}
 					onRemove={() => {
