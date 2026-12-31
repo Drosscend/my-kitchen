@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "I tuoi diritti",
-		"text": "Hai diritto di accesso, rettifica, cancellazione, portabilità, opposizione e limitazione del trattamento dei tuoi dati. La maggior parte si esercita direttamente nell’applicazione: modificare il tuo nome o il tuo indirizzo ed eliminare il tuo account dalla pagina <account>Il mio account</account>. Per il resto, scrivi a <contact></contact>.",
+		"text": "Hai diritto di accesso, rettifica, cancellazione, portabilità, opposizione e limitazione del trattamento dei tuoi dati. La maggior parte si esercita direttamente nell’applicazione: modificare il tuo nome o il tuo indirizzo ed eliminare il tuo account dalla pagina <account>Account</account>. Per il resto, scrivi a <contact></contact>.",
 		"complaint": "Puoi anche presentare un reclamo alla <cnil>CNIL</cnil>, l’autorità francese per la protezione dei dati."
 	}
 }

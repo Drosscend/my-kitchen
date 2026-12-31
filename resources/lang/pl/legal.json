@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Twoje prawa",
-		"text": "Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia i przenoszenia, a także prawo do sprzeciwu i do ograniczenia przetwarzania. Z większości skorzystasz bezpośrednio w aplikacji: imię i adres zmienisz, a konto usuniesz na stronie <account>Moje konto</account>. W pozostałych sprawach napisz na adres <contact></contact>.",
+		"text": "Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia i przenoszenia, a także prawo do sprzeciwu i do ograniczenia przetwarzania. Z większości skorzystasz bezpośrednio w aplikacji: imię i adres zmienisz, a konto usuniesz na stronie <account>Konto</account>. W pozostałych sprawach napisz na adres <contact></contact>.",
 		"complaint": "Możesz też wnieść skargę do <cnil>CNIL</cnil>, francuskiego organu ochrony danych."
 	}
 }

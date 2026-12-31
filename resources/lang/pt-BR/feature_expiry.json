@@ -10,7 +10,7 @@
 	},
 	"lots": {
 		"title": "Uma data por lote.",
-		"text": "Quando você tem dois potes de creme comprados com uma semana de diferença, cada lote guarda a sua data. Quando você retira uma quantidade, o estoque diminui começando pelo lote que vence primeiro.",
+		"text": "Quando você tem dois potes de creme comprados com uma semana de diferença, cada lote guarda a sua data. Quando você cozinha uma receita, o estoque diminui começando pelo lote que vence primeiro.",
 		"freeze": "<strong>Congelar pausa a data.</strong> O lote volta aos alertas quando você o tira do congelador.",
 		"threshold": "<strong>Um limite de estoque baixo</strong> adiciona o produto à sua <shopping>lista de compras</shopping>."
 	},

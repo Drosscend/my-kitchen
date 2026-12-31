@@ -10,7 +10,7 @@
 	},
 	"lots": {
 		"title": "Una fecha por paquete.",
-		"text": "Si tienes dos envases de nata comprados con una semana de diferencia, cada uno conserva su fecha. Cuando gastas una cantidad, se descuenta primero del que antes caduca.",
+		"text": "Si tienes dos envases de nata comprados con una semana de diferencia, cada uno conserva su fecha. Cuando cocinas una receta, se descuenta primero del que antes caduca.",
 		"freeze": "<strong>Congelar pone la fecha en pausa.</strong> El paquete vuelve a los avisos cuando lo sacas del congelador.",
 		"threshold": "<strong>Un umbral de stock bajo</strong> añade el producto a tu <shopping>lista de la compra</shopping>."
 	},

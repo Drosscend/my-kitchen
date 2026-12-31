@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Jouw rechten",
-		"text": "Je hebt recht op inzage, rectificatie, wissing, overdraagbaarheid, bezwaar en beperking van de verwerking van je gegevens. Het meeste regel je zelf in de app: je voornaam of adres wijzigen en je account verwijderen op de pagina <account>Mijn account</account>. Voor al het andere schrijf je naar <contact></contact>.",
+		"text": "Je hebt recht op inzage, rectificatie, wissing, overdraagbaarheid, bezwaar en beperking van de verwerking van je gegevens. Het meeste regel je zelf in de app: je voornaam of adres wijzigen en je account verwijderen op de pagina <account>Account</account>. Voor al het andere schrijf je naar <contact></contact>.",
 		"complaint": "Je kunt ook een klacht indienen bij de <cnil>CNIL</cnil>, de Franse privacytoezichthouder."
 	}
 }

@@ -10,7 +10,7 @@
 		"text": "Zapisujesz każdy produkt z ilością i datą. Gdy masz kilka opakowań, każde zachowuje swoją. To, co zaraz straci ważność, trafia na górę zapasów.",
 		"use_by": "<strong>Przekroczone „Należy zużyć do” wywołuje alert.</strong> „Najlepiej spożyć przed” zachęca tylko do sprawdzenia.",
 		"freeze": "<strong>Zamrożenie wstrzymuje datę.</strong> Opakowanie wraca do alertów, gdy je wyjmiesz.",
-		"oldest": "<strong>Najstarsze opakowania idą pierwsze.</strong> Gdy odejmujesz 200 g, zapas ubywa w kolejności dat.",
+		"oldest": "<strong>Najstarsze opakowania idą pierwsze.</strong> Gdy gotujesz z przepisu, zapas ubywa w kolejności dat.",
 		"finished": "<strong>Produkt, który się skończył</strong>, trafia na twoją <shopping>listę zakupów</shopping>.",
 		"more": "Więcej o pilnowaniu dat ważności"
 	},

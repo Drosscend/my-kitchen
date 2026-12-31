@@ -10,7 +10,7 @@
 	},
 	"lots": {
 		"title": "Ein Datum pro Packung.",
-		"text": "Hast du zwei Becher Sahne im Abstand von einer Woche gekauft, behält jeder sein Datum. Nimmst du etwas heraus, leert sich zuerst die Packung, die am frühesten abläuft.",
+		"text": "Hast du zwei Becher Sahne im Abstand von einer Woche gekauft, behält jeder sein Datum. Kochst du ein Rezept, leert sich zuerst die Packung, die am frühesten abläuft.",
 		"freeze": "<strong>Einfrieren hält das Datum an.</strong> Sobald du die Packung aus dem Gefrierfach nimmst, zählt sie wieder für die Warnungen.",
 		"threshold": "<strong>Ein Mindestbestand</strong> setzt das Produkt auf deine <shopping>Einkaufsliste</shopping>."
 	},

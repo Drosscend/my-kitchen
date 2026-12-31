@@ -14,7 +14,7 @@
 	},
 	"actions": {
 		"question": "Que peut faire l’assistant dans mon garde-manger ?",
-		"answer": "Il lit et modifie, à ta demande, l’inventaire, la liste de courses, les recettes et l’historique de tes achats. Il ne voit que les foyers dont tu fais partie, et tu lui retires l’accès quand tu veux."
+		"answer": "Il lit et modifie, à ta demande, le garde-manger, la liste de courses, les recettes et l’historique de tes achats. Il ne voit que les foyers dont tu fais partie, et tu lui retires l’accès quand tu veux."
 	},
 	"dates": {
 		"question": "Quelle différence entre une DLC et une DDM ?",
@@ -22,7 +22,7 @@
 	},
 	"alerts": {
 		"question": "Comment suis-je prévenu avant qu’un produit périme ?",
-		"answer": "Ce qui périme en premier remonte en haut de l’inventaire. Le matin, tu reçois un e-mail lorsque des produits approchent de leur date ou l’ont dépassée, et la même alerte peut arriver en notification. Le nombre de jours d’avance se règle par catégorie sur la page de ton foyer. La personne qui a créé le foyer peut aussi couper tout le suivi des dates."
+		"answer": "Ce qui périme en premier remonte en haut du garde-manger. Le matin, tu reçois un e-mail lorsque des produits approchent de leur date ou l’ont dépassée, et la même alerte peut arriver en notification. Le nombre de jours d’avance se règle par catégorie sur la page de ton foyer. La personne qui a créé le foyer peut aussi couper tout le suivi des dates."
 	},
 	"guests": {
 		"question": "Mes proches doivent-ils créer un compte pour cuisiner avec moi ?",
@@ -30,7 +30,7 @@
 	},
 	"family": {
 		"question": "Puis-je partager mon garde-manger avec ma famille ?",
-		"answer": "Oui. Tu invites les personnes de ton foyer par e-mail ou par lien, et vous partagez l’inventaire, la liste de courses et les recettes. Chacun a son propre compte, gratuit, et le nombre de personnes n’est pas limité."
+		"answer": "Oui. Tu invites les personnes de ton foyer par e-mail ou par lien, et vous partagez le garde-manger, la liste de courses et les recettes. Chacun a son propre compte, gratuit, et le nombre de personnes n’est pas limité."
 	},
 	"leaving": {
 		"question": "Que se passe-t-il quand quelqu’un quitte le foyer ?",

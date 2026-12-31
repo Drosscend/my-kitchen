@@ -10,7 +10,7 @@
 		"text": "Du trägst jede Zutat mit Menge und Datum ein. Hast du mehrere Packungen davon, behält jede ihr eigenes. Was bald abläuft, rückt im Vorrat nach oben.",
 		"use_by": "<strong>Ein überschrittenes Verbrauchsdatum löst eine Warnung aus.</strong> Beim MHD rät dir die App nur, kurz zu prüfen.",
 		"freeze": "<strong>Einfrieren hält das Datum an.</strong> Sobald du die Packung herausnimmst, zählt sie wieder für die Warnungen.",
-		"oldest": "<strong>Die ältesten Packungen gehen zuerst weg.</strong> Nimmst du 200 g heraus, leert sich der Vorrat in der Reihenfolge der Daten.",
+		"oldest": "<strong>Die ältesten Packungen gehen zuerst weg.</strong> Kochst du ein Rezept, leert sich der Vorrat in der Reihenfolge der Daten.",
 		"finished": "<strong>Was aufgebraucht ist</strong>, landet auf deiner <shopping>Einkaufsliste</shopping>.",
 		"more": "Mehr über die Ablaufdaten"
 	},

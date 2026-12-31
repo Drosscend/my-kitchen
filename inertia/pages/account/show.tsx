@@ -50,7 +50,7 @@ export default function ShowAccount({
 
 	return (
 		<>
-			<Head title={t('account.page_title')} />
+			<Head title={t('account.title')} />
 			<Page>
 				<PageHeader
 					title={t('account.title')}

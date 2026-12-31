@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Your rights",
-		"text": "You have the right to access, correct, erase, port, object to and restrict the processing of your data. Most of these are exercised directly in the application: change your first name or address and delete your account from the <account>My account</account> page. For the rest, write to <contact></contact>.",
+		"text": "You have the right to access, correct, erase, port, object to and restrict the processing of your data. Most of these are exercised directly in the application: change your first name or address and delete your account from the <account>Account</account> page. For the rest, write to <contact></contact>.",
 		"complaint": "You can also lodge a complaint with the <cnil>CNIL</cnil>, the French data protection authority."
 	}
 }

@@ -7,10 +7,10 @@
 	"shared": "Partagé en famille",
 	"expiry": {
 		"title": "Ce qui périme d’abord, en haut de la liste.",
-		"text": "Tu notes chaque ingrédient avec sa quantité et sa date. Quand tu en as plusieurs paquets, chacun garde la sienne. Ce qui arrive à péremption remonte en haut de l’inventaire.",
+		"text": "Tu notes chaque ingrédient avec sa quantité et sa date. Quand tu en as plusieurs lots, chacun garde la sienne. Ce qui arrive à péremption remonte en haut du garde-manger.",
 		"use_by": "<strong>Une DLC dépassée déclenche une alerte.</strong> Une date « à consommer de préférence » invite seulement à vérifier.",
-		"freeze": "<strong>Congeler met la date en pause.</strong> Le paquet revient dans les alertes quand tu le sors.",
-		"oldest": "<strong>Les paquets les plus anciens partent d’abord.</strong> Quand tu retires 200 g, le stock se vide dans l’ordre des dates.",
+		"freeze": "<strong>Congeler met la date en pause.</strong> Le lot revient dans les alertes quand tu le sors.",
+		"oldest": "<strong>Les lots les plus anciens partent d’abord.</strong> Quand tu cuisines une recette, le stock se vide dans l’ordre des dates.",
 		"finished": "<strong>Un produit terminé</strong> s’ajoute à ta <shopping>liste de courses</shopping>.",
 		"more": "Le suivi des dates de péremption en détail"
 	},
@@ -27,7 +27,7 @@
 	},
 	"household": {
 		"title": "Un garde-manger pour tout le foyer.",
-		"text": "Invite les personnes avec qui tu vis. Vous partagez l’inventaire, la liste de courses et les recettes, chacun avec son propre compte.",
+		"text": "Invite les personnes avec qui tu vis. Vous partagez le garde-manger, la liste de courses et les recettes, chacun avec son propre compte.",
 		"shopping": "<strong>La liste de courses</strong> rassemble ce que chacun a ajouté.",
 		"alert": "<strong>L’alerte du matin</strong> prévient tous les membres de ce qui périme.",
 		"own": "<strong>Tu as ton propre foyer</strong>, et tu peux en rejoindre d’autres, celui de tes parents par exemple.",
@@ -35,7 +35,7 @@
 	},
 	"assistant": {
 		"title": "Ton assistant IA tient le stock avec toi.",
-		"text": "Connecte Mon Garde-Manger à Claude ou à ChatGPT. L’assistant lit ton inventaire et tes recettes, et les met à jour quand tu le lui demandes, jusqu’à retirer du stock ce que tu viens de cuisiner.",
+		"text": "Connecte Mon Garde-Manger à Claude ou à ChatGPT. L’assistant lit ton garde-manger et tes recettes, et les met à jour quand tu le lui demandes, jusqu’à retirer du stock ce que tu viens de cuisiner.",
 		"groceries": "<strong>Au retour des courses</strong>, envoie-lui une photo : il ajoute les produits à ton garde-manger.",
 		"dinner": "<strong>Pour le repas du soir</strong>, il propose une recette avec ce qui périme et l’enregistre si elle te plaît.",
 		"before": "<strong>Avant de faire les courses</strong>, il prépare ta liste à partir du stock bas et des recettes que tu veux faire.",

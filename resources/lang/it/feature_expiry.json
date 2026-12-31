@@ -10,7 +10,7 @@
 	},
 	"lots": {
 		"title": "Una data per ogni confezione.",
-		"text": "Se hai due confezioni di panna comprate a una settimana di distanza, ognuna tiene la sua data. Quando togli una quantità, si comincia dalla confezione che scade prima.",
+		"text": "Se hai due confezioni di panna comprate a una settimana di distanza, ognuna tiene la sua data. Quando cucini una ricetta, si comincia dalla confezione che scade prima.",
 		"freeze": "<strong>Congelare mette in pausa la data.</strong> La confezione torna negli avvisi quando la togli dal congelatore.",
 		"threshold": "<strong>Una soglia di scorte basse</strong> aggiunge il prodotto alla tua <shopping>lista della spesa</shopping>."
 	},

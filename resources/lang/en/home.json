@@ -10,7 +10,7 @@
 		"text": "You note each ingredient with its quantity and its date. When you have several packs, each keeps its own. What is about to expire moves to the top of the inventory.",
 		"use_by": "<strong>A use-by date gone past raises an alert.</strong> A “best before” date only suggests you check.",
 		"freeze": "<strong>Freezing pauses the date.</strong> The pack comes back into the alerts when you take it out.",
-		"oldest": "<strong>The oldest packs go first.</strong> When you take out 200 g, the stock empties in the order of the dates.",
+		"oldest": "<strong>The oldest packs go first.</strong> When you cook a recipe, the stock empties in the order of the dates.",
 		"finished": "<strong>A finished product</strong> joins your <shopping>shopping list</shopping>.",
 		"more": "Expiry date tracking in detail"
 	},

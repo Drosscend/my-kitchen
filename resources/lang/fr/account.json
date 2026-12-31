@@ -1,8 +1,8 @@
 {
 	"departure_reasons": {
-		"unused": "Je n'utilise plus l'application",
+		"unused": "Je n’utilise plus l’application",
 		"unfit": "Elle ne correspond pas à mes besoins",
-		"tedious": "C'est trop long à remplir",
+		"tedious": "C’est trop long à remplir",
 		"curious": "Je voulais juste regarder",
 		"other": "Autre"
 	},
@@ -83,7 +83,6 @@
 		"decline": "Refuser",
 		"join": "Rejoindre"
 	},
-	"page_title": "Mon compte",
 	"title": "Compte",
 	"profile": "Profil",
 	"sign_in": "Connexion",

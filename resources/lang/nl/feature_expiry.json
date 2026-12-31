@@ -10,7 +10,7 @@
 	},
 	"lots": {
 		"title": "Eén datum per verpakking.",
-		"text": "Heb je twee bekers room die je een week na elkaar kocht, dan houdt elk zijn eigen datum. Haal je er iets uit, dan gaat dat eerst van de verpakking af die het eerst verloopt.",
+		"text": "Heb je twee bekers room die je een week na elkaar kocht, dan houdt elk zijn eigen datum. Kook je een recept, dan gaat dat eerst van de verpakking af die het eerst verloopt.",
 		"freeze": "<strong>Invriezen zet de datum op pauze.</strong> Je krijgt weer waarschuwingen zodra je de verpakking uit de vriezer haalt.",
 		"threshold": "<strong>Met een minimumvoorraad</strong> komt het product vanzelf op je <shopping>boodschappenlijst</shopping>."
 	},

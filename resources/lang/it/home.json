@@ -10,7 +10,7 @@
 		"text": "Annoti ogni ingrediente con la quantità e la data. Se ne hai più confezioni, ognuna tiene la sua. Quello che sta per scadere sale in cima all’inventario.",
 		"use_by": "<strong>Una data di scadenza superata fa scattare un avviso.</strong> Un TMC, “da consumarsi preferibilmente entro”, ti invita solo a controllare.",
 		"freeze": "<strong>Congelare mette in pausa la data.</strong> La confezione torna negli avvisi quando la tiri fuori.",
-		"oldest": "<strong>Le confezioni più vecchie si usano per prime.</strong> Quando togli 200 g, le scorte calano seguendo l’ordine delle date.",
+		"oldest": "<strong>Le confezioni più vecchie si usano per prime.</strong> Quando cucini una ricetta, le scorte calano seguendo l’ordine delle date.",
 		"finished": "<strong>Un prodotto finito</strong> si aggiunge alla tua <shopping>lista della spesa</shopping>.",
 		"more": "Il controllo delle scadenze in dettaglio"
 	},

@@ -10,7 +10,7 @@
 		"text": "Apuntas cada ingrediente con su cantidad y su fecha. Si tienes varios paquetes, cada uno conserva la suya. Lo que está a punto de caducar sube al principio del inventario.",
 		"use_by": "<strong>Una fecha de caducidad pasada hace saltar un aviso.</strong> Una de «consumo preferente» solo te invita a revisar.",
 		"freeze": "<strong>Congelar pone la fecha en pausa.</strong> El paquete vuelve a los avisos cuando lo sacas.",
-		"oldest": "<strong>Los paquetes más antiguos salen primero.</strong> Cuando gastas 200 g, el stock se vacía por orden de fecha.",
+		"oldest": "<strong>Los paquetes más antiguos salen primero.</strong> Cuando cocinas una receta, el stock se vacía por orden de fecha.",
 		"finished": "<strong>Un producto terminado</strong> se añade a tu <shopping>lista de la compra</shopping>.",
 		"more": "El control de las fechas de caducidad, en detalle"
 	},

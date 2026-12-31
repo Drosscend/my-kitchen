@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Seus direitos",
-		"text": "Você tem direito de acesso, correção, eliminação, portabilidade, oposição e limitação do tratamento dos seus dados. A maioria é exercida diretamente no aplicativo: alterar seu nome ou seu e-mail e excluir sua conta na página <account>Minha conta</account>. Para o restante, escreva para <contact></contact>.",
+		"text": "Você tem direito de acesso, correção, eliminação, portabilidade, oposição e limitação do tratamento dos seus dados. A maioria é exercida diretamente no aplicativo: alterar seu nome ou seu e-mail e excluir sua conta na página <account>Conta</account>. Para o restante, escreva para <contact></contact>.",
 		"complaint": "Você também pode apresentar uma reclamação à <cnil>CNIL</cnil>, a autoridade francesa de proteção de dados."
 	}
 }

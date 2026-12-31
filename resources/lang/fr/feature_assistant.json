@@ -1,6 +1,6 @@
 {
 	"title": "Ton garde-manger dans Claude et ChatGPT.",
-	"lead": "Mon Garde-Manger se branche à Claude ou à ChatGPT comme un connecteur. L’assistant lit ton inventaire et tes recettes, et les met à jour quand tu le lui demandes. Leurs offres gratuites suffisent.",
+	"lead": "Mon Garde-Manger se branche à Claude ou à ChatGPT comme un connecteur. L’assistant lit ton garde-manger et tes recettes, et les met à jour quand tu le lui demandes. Leurs offres gratuites suffisent.",
 	"ask": {
 		"title": "Ce que tu peux lui demander.",
 		"groceries": "<strong>Au retour des courses</strong>, envoie-lui une photo de tes courses : il ajoute les produits à ton garde-manger.",
@@ -12,7 +12,7 @@
 	},
 	"actions": {
 		"title": "Des actions à ta demande, dans tes foyers seulement.",
-		"list": "L’assistant peut lire et modifier l’inventaire, la liste de courses, les recettes et l’historique de tes achats. Il ne fait rien d’autre et ne voit que les foyers dont tu fais partie.",
+		"list": "L’assistant peut lire et modifier le garde-manger, la liste de courses, les recettes et l’historique de tes achats. Il ne fait rien d’autre et ne voit que les foyers dont tu fais partie.",
 		"revoke": "<strong>Tu l’autorises une fois</strong>, et tu lui retires l’accès quand tu veux depuis ton compte.",
 		"email": "<strong>Un e-mail te prévient</strong> chaque fois qu’un nouvel assistant est relié à ton compte.",
 		"households": "<strong>Avec plusieurs <sharing>foyers</sharing></strong>, il te demande dans lequel agir quand tu ne le précises pas."

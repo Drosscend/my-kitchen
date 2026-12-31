@@ -10,7 +10,7 @@
 	},
 	"lots": {
 		"title": "One date per pack.",
-		"text": "When you have two pots of cream bought a week apart, each keeps its own date. When you take some out, the stock empties starting with the pack that expires first.",
+		"text": "When you have two pots of cream bought a week apart, each keeps its own date. When you cook a recipe, the stock empties starting with the pack that expires first.",
 		"freeze": "<strong>Freezing pauses the date.</strong> The pack comes back into the alerts when you take it out of the freezer.",
 		"threshold": "<strong>A low stock threshold</strong> adds the product to your <shopping>shopping list</shopping>."
 	},

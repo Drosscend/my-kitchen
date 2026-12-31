@@ -15,7 +15,7 @@
 	"property": {
 		"title": "Propriété intellectuelle",
 		"site": "Le code, les textes et les visuels du site appartiennent à Kévin Véronési, sauf mention contraire. Toute reproduction demande son accord préalable.",
-		"yours": "L’inventaire, la liste de courses et les recettes que tu saisis restent les tiens : ils ne servent qu’à te rendre le service."
+		"yours": "Le garde-manger, la liste de courses et les recettes que tu saisis restent les tiens : ils ne servent qu’à te rendre le service."
 	},
 	"terms": {
 		"title": "Conditions d’utilisation",
@@ -47,14 +47,14 @@
 		"account": "Ton compte conserve ton adresse e-mail, ton prénom, ta langue, ton fuseau horaire et ton mot de passe, enregistré sous forme hachée et jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte. Les autres membres de tes foyers voient ton prénom et ton adresse.",
 		"deletion_title": "Suppression du compte",
 		"deletion": "Quand tu supprimes ton compte, tu peux dire pourquoi. Ta réponse est envoyée par e-mail à l’éditeur avec l’âge du compte, sans ton nom ni ton adresse, et la raison choisie est comptée dans la mesure d’audience. Elle ne sert qu’à améliorer l’application.",
-		"content_title": "Inventaire, courses et recettes",
+		"content_title": "Garde-manger, courses et recettes",
 		"content": "Les ingrédients, leurs lots et dates de péremption, la liste de courses, tes achats avec leur magasin et leur prix, et les recettes sont rattachés à ton foyer. Seuls ses membres et les assistants qu’ils autorisent y ont accès, sauf ce que tu partages toi-même en mode cuisine.",
 		"cooking_title": "Mode cuisine partagé",
 		"cooking": "Lancer une session de cuisine crée une copie de la recette, consultable sans compte par toute personne qui connaît son code à six chiffres. Elle cesse d’être accessible six heures après sa dernière modification, ou après la fin du dernier minuteur s’il se termine plus tard, puis est supprimée.",
 		"google_title": "Connexion avec Google",
 		"google": "Si tu choisis de te connecter avec Google ou de lier ton compte Google, Google transmet ton nom, ton adresse e-mail, l’indication qu’elle est vérifiée et ton identifiant Google. L’identifiant est conservé pour te reconnaître aux connexions suivantes, jusqu’à ce que tu le délies ou supprimes ton compte, ainsi que ton adresse et ton prénom si la connexion crée ton compte. L’application ne reçoit jamais ton mot de passe Google et n’accède à aucune autre donnée de ton compte Google. Google traite ces informations selon sa <policy>politique de confidentialité</policy>.",
 		"assistants_title": "Assistants connectés",
-		"assistants": "Quand tu autorises un assistant (Claude, ChatGPT…) sur la page de consentement, il peut lire et modifier en ton nom l’inventaire, la liste de courses, les achats et les recettes de tous tes foyers. L’application garde cette autorisation, le nom de l’assistant, ses dates d’autorisation et de dernière utilisation, et ses jetons sous forme hachée. Ce que l’assistant lit est ensuite traité par son éditeur, selon sa propre politique de confidentialité, parfois hors de l’Union européenne. Tu peux révoquer cet accès à tout moment depuis ton compte.",
+		"assistants": "Quand tu autorises un assistant (Claude, ChatGPT…) sur la page de consentement, il peut lire et modifier en ton nom le garde-manger, la liste de courses, les achats et les recettes de tous tes foyers. L’application garde cette autorisation, le nom de l’assistant, ses dates d’autorisation et de dernière utilisation, et ses jetons sous forme hachée. Ce que l’assistant lit est ensuite traité par son éditeur, selon sa propre politique de confidentialité, parfois hors de l’Union européenne. Tu peux révoquer cet accès à tout moment depuis ton compte.",
 		"receipts_title": "Lecture des tickets de caisse",
 		"receipts": "Quand tu scannes un ticket, l’image ou le PDF et les noms des produits de ton foyer sont envoyés à Anthropic, aux États-Unis, dont le modèle Claude lit les lignes. Ton nom et ton adresse ne sont pas joints, mais ce qui est imprimé sur le ticket est visible : cache un numéro de carte si tu ne veux pas l’envoyer. L’application supprime le fichier dès sa lecture et ne garde que les lignes lues. Anthropic peut conserver l’envoi 30 jours, et plus longtemps s’il y détecte un abus. Tu peux noter tes achats sans scanner de ticket.",
 		"mails_title": "E-mails",
@@ -80,7 +80,7 @@
 	"retention": {
 		"title": "Durées de conservation",
 		"account": "Compte : tant que tu ne le supprimes pas depuis la page compte, ce qui l’efface immédiatement et définitivement.",
-		"content": "Inventaire, liste de courses, achats et recettes : tant que leur foyer existe. Un foyer dont tu es le seul membre est supprimé avec ton compte. Un foyer partagé reste à ses autres membres, avec tout ce qu’il contient.",
+		"content": "Garde-manger, liste de courses, achats et recettes : tant que leur foyer existe. Un foyer dont tu es le seul membre est supprimé avec ton compte. Un foyer partagé reste à ses autres membres, avec tout ce qu’il contient.",
 		"links": "Liens de confirmation d’adresse : 24 heures. Liens de réinitialisation du mot de passe : 1 heure.",
 		"cooking": "Sessions de cuisine partagées : inaccessibles 6 heures après leur dernière modification, ou à la fin du dernier minuteur s’il se termine plus tard, puis supprimées au lancement d’une autre session.",
 		"devices": "Appareils notifiés : jusqu’à leur retrait, ou jusqu’à ce que le navigateur annule l’abonnement.",
@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Tes droits",
-		"text": "Tu disposes d’un droit d’accès, de rectification, d’effacement, de portabilité, d’opposition et de limitation sur tes données. La plupart s’exercent directement dans l’application : modifier ton prénom ou ton adresse et supprimer ton compte depuis la page <account>Mon compte</account>. Pour le reste, écris à <contact></contact>.",
+		"text": "Tu disposes d’un droit d’accès, de rectification, d’effacement, de portabilité, d’opposition et de limitation sur tes données. La plupart s’exercent directement dans l’application : modifier ton prénom ou ton adresse et supprimer ton compte depuis la page <account>Compte</account>. Pour le reste, écris à <contact></contact>.",
 		"complaint": "Tu peux aussi adresser une réclamation à la <cnil>CNIL</cnil>."
 	}
 }

@@ -9,9 +9,9 @@
 		"days": "<strong>Le délai se règle</strong> pour chaque catégorie sur la page de ton foyer."
 	},
 	"lots": {
-		"title": "Une date par paquet.",
-		"text": "Quand tu as deux paquets de crème achetés à une semaine d’écart, chacun garde sa date. Lorsque tu retires une quantité, le stock se vide en commençant par le paquet qui périme le plus tôt.",
-		"freeze": "<strong>Congeler met la date en pause.</strong> Le paquet revient dans les alertes quand tu le sors du congélateur.",
+		"title": "Une date par lot.",
+		"text": "Quand tu as deux lots de crème achetés à une semaine d’écart, chacun garde sa date. Quand tu cuisines une recette, le stock se vide en commençant par le lot qui périme le plus tôt.",
+		"freeze": "<strong>Congeler met la date en pause.</strong> Le lot revient dans les alertes quand tu le sors du congélateur.",
 		"threshold": "<strong>Un seuil de stock bas</strong> ajoute le produit à ta <shopping>liste de courses</shopping>."
 	},
 	"digest": {

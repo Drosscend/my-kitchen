@@ -89,7 +89,7 @@
 	},
 	"rights": {
 		"title": "Deine Rechte",
-		"text": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Widerspruch und Einschränkung der Verarbeitung deiner Daten. Das meiste erledigst du direkt in der Anwendung: Auf der Seite <account>Mein Konto</account> änderst du deinen Vornamen oder deine Adresse und löschst dein Konto. Für alles andere schreib an <contact></contact>.",
+		"text": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Widerspruch und Einschränkung der Verarbeitung deiner Daten. Das meiste erledigst du direkt in der Anwendung: Auf der Seite <account>Konto</account> änderst du deinen Vornamen oder deine Adresse und löschst dein Konto. Für alles andere schreib an <contact></contact>.",
 		"complaint": "Du kannst dich auch bei der französischen Datenschutzbehörde <cnil>CNIL</cnil> beschweren."
 	}
 }

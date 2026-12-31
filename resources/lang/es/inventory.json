@@ -48,7 +48,7 @@
 	"out_of_stock": "Agotado",
 	"previous_notes": "Notas anteriores",
 	"next_notes": "Notas siguientes",
-	"title": "Inventario",
+	"title": "Despensa",
 	"sort": {
 		"name": "Por nombre",
 		"expiry": "Por caducidad",

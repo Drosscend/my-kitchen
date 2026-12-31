@@ -10,7 +10,7 @@
 	},
 	"lots": {
 		"title": "Osobna data dla każdego opakowania.",
-		"text": "Masz dwie śmietany kupione w odstępie tygodnia? Każda zachowuje swoją datę. Gdy odejmujesz jakąś ilość, najpierw ubywa z opakowania, które najszybciej straci ważność.",
+		"text": "Masz dwie śmietany kupione w odstępie tygodnia? Każda zachowuje swoją datę. Gdy gotujesz z przepisu, najpierw ubywa z opakowania, które najszybciej straci ważność.",
 		"freeze": "<strong>Zamrożenie wstrzymuje datę.</strong> Opakowanie wraca do alertów, gdy wyjmiesz je z zamrażarki.",
 		"threshold": "<strong>Próg niskiego zapasu</strong> dopisuje produkt do twojej <shopping>listy zakupów</shopping>."
 	},

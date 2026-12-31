@@ -10,7 +10,7 @@
 		"text": "Je noteert elk ingrediënt met de hoeveelheid en de datum. Heb je meerdere verpakkingen, dan houdt elk zijn eigen datum. Wat bijna over datum is, komt boven aan de voorraad te staan.",
 		"use_by": "<strong>Is een TGT-datum voorbij, dan krijg je een waarschuwing.</strong> Bij “ten minste houdbaar tot” vraagt de app alleen om even te checken.",
 		"freeze": "<strong>Invriezen zet de datum op pauze.</strong> Je krijgt weer waarschuwingen zodra je de verpakking eruit haalt.",
-		"oldest": "<strong>De oudste verpakkingen gaan eerst.</strong> Haal je er 200 g uit, dan gaat dat van de voorraad af op volgorde van datum.",
+		"oldest": "<strong>De oudste verpakkingen gaan eerst.</strong> Kook je een recept, dan gaat dat van de voorraad af op volgorde van datum.",
 		"finished": "<strong>Een product dat op is</strong>, komt op je <shopping>boodschappenlijst</shopping>.",
 		"more": "Meer over houdbaarheidsdatums bijhouden"
 	},

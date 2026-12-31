@@ -1,6 +1,6 @@
 {
 	"title": "Une application pour ranger tes recettes et les cuisiner.",
-	"lead": "Mon Garde-Manger garde tes recettes au même endroit que ton inventaire. Chaque étape affiche les ingrédients qu’elle utilise, les minuteurs se lancent depuis la recette et tes proches la suivent sur leur téléphone pendant que tu cuisines.",
+	"lead": "Mon Garde-Manger range tes recettes au même endroit que tes produits. Chaque étape affiche les ingrédients qu’elle utilise, les minuteurs se lancent depuis la recette et tes proches la suivent sur leur téléphone pendant que tu cuisines.",
 	"library": {
 		"title": "Toutes tes recettes, en une recherche.",
 		"text": "La bibliothèque présente tes recettes en fiches. Tu les retrouves par leur nom ou par un de leurs ingrédients, et tu les tries par date, de A à Z ou des plus rapides aux plus longues.",
