@@ -51,12 +51,12 @@
 	"rename": "Naam wijzigen",
 	"name": "Naam van het huishouden",
 	"track_expiry": "Datums bijhouden",
-	"alerts_switch": "Waarschuwingen van dit huishouden",
+	"alerts_switch": "Meldingen van dit huishouden",
 	"nobody": {
 		"title": "Niemand beheert dit huishouden nog",
 		"text": "Wie het heeft aangemaakt, heeft het account verwijderd: niemand kan nog mensen uitnodigen of de termijnen wijzigen."
 	},
-	"alerts": "Waarschuwingen",
+	"alerts": "Meldingen",
 	"for_me": "Voor mij",
 	"mail_and_devices": "E-mail en apparaten",
 	"in_account": "In Account"

@@ -18,7 +18,7 @@
 	},
 	"test": {
 		"title": "Notifications on",
-		"body": "This device will receive the alerts of Mon Garde-Manger."
+		"body": "This device will receive the notifications of Mon Garde-Manger."
 	},
 	"security": {
 		"password_changed": {

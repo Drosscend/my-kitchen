@@ -51,12 +51,12 @@
 	"rename": "Cambiar el nombre del hogar",
 	"name": "Nombre del hogar",
 	"track_expiry": "Seguir las fechas",
-	"alerts_switch": "Avisos de este hogar",
+	"alerts_switch": "Notificaciones de este hogar",
 	"nobody": {
 		"title": "Ya nadie gestiona este hogar",
 		"text": "Quien lo creó ha eliminado su cuenta: nadie puede invitar ni cambiar la antelación."
 	},
-	"alerts": "Avisos",
+	"alerts": "Notificaciones",
 	"for_me": "Para mí",
 	"mail_and_devices": "Correo y dispositivos",
 	"in_account": "En Cuenta"

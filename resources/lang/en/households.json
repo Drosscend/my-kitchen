@@ -51,12 +51,12 @@
 	"rename": "Rename the household",
 	"name": "Name of the household",
 	"track_expiry": "Track dates",
-	"alerts_switch": "Alerts from this household",
+	"alerts_switch": "Notifications from this household",
 	"nobody": {
 		"title": "Nobody manages this household any more",
 		"text": "Its creator deleted their account: nobody can invite or change the notice."
 	},
-	"alerts": "Alerts",
+	"alerts": "Notifications",
 	"for_me": "For me",
 	"mail_and_devices": "Email and devices",
 	"in_account": "In Account"

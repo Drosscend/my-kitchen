@@ -18,7 +18,7 @@
 	},
 	"test": {
 		"title": "Mitteilungen eingeschaltet",
-		"body": "Dieses Gerät erhält jetzt die Warnungen von Mon Garde-Manger."
+		"body": "Dieses Gerät erhält jetzt die Mitteilungen von Mon Garde-Manger."
 	},
 	"security": {
 		"password_changed": {

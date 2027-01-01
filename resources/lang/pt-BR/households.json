@@ -51,12 +51,12 @@
 	"rename": "Renomear a casa",
 	"name": "Nome da casa",
 	"track_expiry": "Acompanhar as datas",
-	"alerts_switch": "Alertas desta casa",
+	"alerts_switch": "Notificações desta casa",
 	"nobody": {
 		"title": "Ninguém mais gerencia esta casa",
 		"text": "Quem criou a casa excluiu a própria conta: ninguém pode convidar nem mudar a antecedência dos alertas."
 	},
-	"alerts": "Alertas",
+	"alerts": "Notificações",
 	"for_me": "Para mim",
 	"mail_and_devices": "E-mail e aparelhos",
 	"in_account": "Em Conta"

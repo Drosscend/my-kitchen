@@ -51,12 +51,12 @@
 	"rename": "Haushalt umbenennen",
 	"name": "Name des Haushalts",
 	"track_expiry": "Haltbarkeitsdaten verfolgen",
-	"alerts_switch": "Warnungen dieses Haushalts",
+	"alerts_switch": "Mitteilungen dieses Haushalts",
 	"nobody": {
 		"title": "Niemand verwaltet diesen Haushalt mehr",
 		"text": "Das Konto, das ihn erstellt hat, wurde gelöscht: Niemand kann einladen oder den Vorlauf ändern."
 	},
-	"alerts": "Warnungen",
+	"alerts": "Mitteilungen",
 	"for_me": "Für mich",
 	"mail_and_devices": "E-Mail und Geräte",
 	"in_account": "Im Konto"

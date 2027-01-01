@@ -50,7 +50,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Expiring soon**: a batch whose date is past or falls within the warning days of its category. A past best before date reads "to check". An ingredient takes the status of its most urgent batch; freezing suspends expiry.
 
-**Warning days**: how many days before its date a batch is expiring soon, set per category, for perishable batches and for the others. The creator of a household may override them for it ("Alertes de péremption").
+**Warning days**: how many days before its date a batch is expiring soon, set per category, for perishable batches and for the others. The creator of a household may override them for it ("Délais avant la date").
 
 **Followed dates** ("Suivre les dates"): whether a household follows its expiry dates, on by default. Only the creator changes it. Off, the application asks and shows no date and alerts nobody. The dates said so far are kept, and come back with it.
 
@@ -154,7 +154,7 @@ Part of the inventory capability.
 
 **Expiry digest** ("Point du matin"): the morning mail, push and notification listing the batches of the households a user follows that became expiring soon, expired or to check since the previous one, named by household once there are several. The bell holds one for each household.
 
-**Followed household**: a household whose expiry alerts, household cooking alerts and household news reach a member, every one until they mute it from its page ("Alertes de ce foyer"), which offers it only when one of these alerts can arrive. Leaving it forgets the choice, and its notifications.
+**Followed household**: a household whose expiry alerts, household cooking alerts and household news reach a member, every one until they mute it from its page ("Notifications de ce foyer"), which offers it only when one of these alerts can arrive. Leaving it forgets the choice, and its notifications.
 
 **Expiry notice**: the memory that a batch was notified to a user with a given status and date. Each member is told once; when the push left and the mail failed, the next digest sends the mail alone.
 

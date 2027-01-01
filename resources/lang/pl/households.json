@@ -51,12 +51,12 @@
 	"rename": "Zmień nazwę domu",
 	"name": "Nazwa domu",
 	"track_expiry": "Śledź daty",
-	"alerts_switch": "Alerty z tego domu",
+	"alerts_switch": "Powiadomienia z tego domu",
 	"nobody": {
 		"title": "Nikt już nie zarządza tym domem",
 		"text": "Osoba, która go utworzyła, usunęła konto: nikt nie może zapraszać ani zmieniać wyprzedzenia alertów."
 	},
-	"alerts": "Alerty",
+	"alerts": "Powiadomienia",
 	"for_me": "Dla mnie",
 	"mail_and_devices": "E-mail i urządzenia",
 	"in_account": "Na koncie"

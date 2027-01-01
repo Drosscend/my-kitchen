@@ -18,7 +18,7 @@
 	},
 	"test": {
 		"title": "Notificações ativadas",
-		"body": "Este aparelho vai receber os alertas do Mon Garde-Manger."
+		"body": "Este aparelho vai receber as notificações do Mon Garde-Manger."
 	},
 	"security": {
 		"password_changed": {

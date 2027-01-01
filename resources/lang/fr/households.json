@@ -51,12 +51,12 @@
 	"rename": "Renommer le foyer",
 	"name": "Nom du foyer",
 	"track_expiry": "Suivre les dates",
-	"alerts_switch": "Alertes de ce foyer",
+	"alerts_switch": "Notifications de ce foyer",
 	"nobody": {
 		"title": "Plus personne ne gère ce foyer",
 		"text": "Son créateur a supprimé son compte : personne ne peut inviter ni changer les délais."
 	},
-	"alerts": "Alertes",
+	"alerts": "Notifications",
 	"for_me": "Pour moi",
 	"mail_and_devices": "E-mail et appareils",
 	"in_account": "Dans Compte"
