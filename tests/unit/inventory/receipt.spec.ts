@@ -94,6 +94,7 @@ test.group('Reading checked', () => {
 		category: 'meat',
 		state: 'frozen',
 		quantity: 500,
+		lowStockThreshold: 0,
 		lastPack: { container: null, size: null, sizeUnit: null },
 	};
 

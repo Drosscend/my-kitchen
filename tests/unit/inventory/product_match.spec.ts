@@ -4,7 +4,16 @@ import { isTapWater, productMatcher } from '#inventory/domain/product_match';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 
 function product(name: string, quantity = 1): PantryProduct {
-	return { id: name, name, unit: 'piece', category: 'other', state: 'dry', quantity, lastPack: NO_PACK };
+	return {
+		id: name,
+		name,
+		unit: 'piece',
+		category: 'other',
+		state: 'dry',
+		quantity,
+		lowStockThreshold: 0,
+		lastPack: NO_PACK,
+	};
 }
 
 test.group('Product match', () => {

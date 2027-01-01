@@ -31,6 +31,7 @@ export class PantryProductsQuery {
 				'ingredients.unit',
 				'ingredients.category',
 				'ingredients.state',
+				'ingredients.low_stock_threshold',
 				'ingredients.last_batch_container',
 				'ingredients.last_batch_size',
 				'ingredients.last_batch_size_unit',
@@ -47,6 +48,7 @@ export class PantryProductsQuery {
 			unit: parseUnit(record.unit),
 			...parseCatalogValues(record),
 			quantity: record.quantity,
+			lowStockThreshold: record.low_stock_threshold,
 			lastPack: parsePack({
 				container: record.last_batch_container,
 				size: record.last_batch_size,

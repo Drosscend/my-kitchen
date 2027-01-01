@@ -2,7 +2,7 @@ import { Entity } from '#core/domain/entity';
 import { roundQuantity } from '#core/quantity';
 import { capitalize } from '#core/text';
 import { defaultState, stateOf, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
-import { quantityInUnit, type Ingredient } from '#inventory/domain/ingredient';
+import { quantityInUnit, shortageOf, type Ingredient } from '#inventory/domain/ingredient';
 import { fileProduct, findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import type { Locale } from '#core/domain/locale';
@@ -20,12 +20,27 @@ interface Need {
 }
 
 /**
- * Buying less than what the recipes need takes a member who says so knowing it.
+ * Buying less than what the recipes need takes a member who says so knowing it. An amount nobody said is what the
+ * stock lacks, unless the recipes need more.
  */
-export function amountToBuy(said: Amount | null, need: Need | null) {
-	const isShort = said && need?.amount?.unit === said.unit && said.quantity < need.amount.quantity;
+export function amountToBuy({
+	wanted,
+	askedBy,
+	need,
+	shortage,
+}: Pick<ShoppingItemProperties, 'wanted' | 'askedBy' | 'need' | 'shortage'>) {
+	const needed = need?.amount ?? null;
+	const isShort = wanted && needed?.unit === wanted.unit && wanted.quantity < needed.quantity;
 
-	return (isShort && !need?.isAnswered ? null : said) ?? need?.amount ?? null;
+	if (wanted && (!isShort || need?.isAnswered)) {
+		return wanted;
+	}
+
+	if (!askedBy || !shortage) {
+		return needed;
+	}
+
+	return needed && (needed.unit !== shortage.unit || needed.quantity >= shortage.quantity) ? needed : shortage;
 }
 
 export const ASKER_VALUES = ['member', 'pantry'] as const;
@@ -58,9 +73,13 @@ interface ShoppingItemProperties {
 	category: IngredientCategory;
 	state: IngredientState;
 	/**
-	 * Null until somebody says how much: the list never guesses.
+	 * Null until a member says how much.
 	 */
 	wanted: Amount | null;
+	/**
+	 * What its ingredient lacks to be back at its threshold, read from the stock and never stored.
+	 */
+	shortage: Amount | null;
 	/**
 	 * What went in the basket, null while the item is still to buy.
 	 */
@@ -88,7 +107,7 @@ export interface MissingQuantityError {
 	name: string;
 }
 
-export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'householdId' | 'need'>;
+export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'householdId' | 'need' | 'shortage'>;
 
 type ShoppingItemChanges = Partial<Pick<ShoppingItemProperties, 'wanted' | 'taken' | 'category' | 'state'>>;
 
@@ -104,7 +123,10 @@ export interface NameFromRecipeError {
 	type: 'name_from_recipe';
 }
 
-type Product = Pick<PantryProduct, 'id' | 'name' | 'category' | 'state'>;
+type Product = Pick<
+	PantryProduct,
+	'id' | 'name' | 'category' | 'state' | 'quantity' | 'unit' | 'lowStockThreshold' | 'lastPack'
+>;
 
 /**
  * The item that stands for a product: the one linked to it, else one of the same name.
@@ -137,7 +159,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	get wanted() {
-		return amountToBuy(this.props.wanted, this.props.need);
+		return amountToBuy(this.props);
 	}
 
 	get askedAmount() {
@@ -201,6 +223,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			category: product.category,
 			state: product.state,
 			wanted,
+			shortage: shortageOf(product),
 			taken: null,
 			askedBy,
 			need: null,
@@ -229,6 +252,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			category,
 			state: stateOf(category, input.state ?? (filed?.category === category ? filed.state : undefined)),
 			wanted: input.amount ?? null,
+			shortage: null,
 			taken: null,
 			askedBy: 'member',
 			need: null,
@@ -246,6 +270,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			householdId,
 			askedBy: removed.askedBy ?? 'member',
 			need: null,
+			shortage: product ? shortageOf(product) : null,
 			...(product
 				? {
 						ingredientId: product.id,
@@ -257,8 +282,17 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		});
 	}
 
-	linkedTo({ id, name, category, state }: Product) {
-		return new ShoppingItem({ ...this.props, ingredientId: id, name, category, state });
+	linkedTo(product: Product) {
+		const { id, name, category, state } = product;
+
+		return new ShoppingItem({
+			...this.props,
+			ingredientId: id,
+			name,
+			category,
+			state,
+			shortage: shortageOf(product),
+		});
 	}
 
 	/**

@@ -1,7 +1,8 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { parseAmount, parseNeededAmount, parseTakenAmount } from '#inventory/domain/amount';
-import { parseCatalogValues } from '#inventory/domain/catalog';
+import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
+import { parsePack, shortageOf } from '#inventory/domain/ingredient';
 import { parseAsker, ShoppingItem } from '#inventory/domain/shopping_item';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -48,7 +49,7 @@ export class ShoppingItemRepository {
 			.currentDatabase()
 			.selectFrom('shopping_items')
 			.leftJoin('ingredients', 'ingredients.id', 'shopping_items.ingredient_id')
-			.select(({ fn }) => [
+			.select((eb) => [
 				'shopping_items.id',
 				'shopping_items.household_id',
 				'shopping_items.ingredient_id',
@@ -64,12 +65,22 @@ export class ShoppingItemRepository {
 				'shopping_items.needed_unit',
 				'shopping_items.needed_container',
 				'shopping_items.created_at',
-				fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
+				'ingredients.unit as stock_unit',
+				'ingredients.low_stock_threshold',
+				'ingredients.last_batch_container',
+				'ingredients.last_batch_size',
+				'ingredients.last_batch_size_unit',
+				eb
+					.selectFrom('ingredient_batches')
+					.select((batch) => batch.fn.sum<number | null>('ingredient_batches.quantity').as('quantity'))
+					.whereRef('ingredient_batches.ingredient_id', '=', 'ingredients.id')
+					.as('stock_quantity'),
+				eb.fn.coalesce('ingredients.name', 'shopping_items.name').as('name'),
 				'shopping_items.unit',
 				'shopping_items.container',
 				'shopping_items.size',
-				fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
-				fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
+				eb.fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
+				eb.fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
 			])
 			.where('shopping_items.household_id', '=', householdId.toString())
 			.orderBy('shopping_items.created_at')
@@ -84,6 +95,19 @@ export class ShoppingItemRepository {
 				name: record.name,
 				...parseCatalogValues(record),
 				wanted: parseAmount(record),
+				shortage:
+					record.stock_unit === null
+						? null
+						: shortageOf({
+								quantity: record.stock_quantity ?? 0,
+								unit: parseUnit(record.stock_unit),
+								lowStockThreshold: record.low_stock_threshold ?? 0,
+								lastPack: parsePack({
+									container: record.last_batch_container,
+									size: record.last_batch_size,
+									size_unit: record.last_batch_size_unit,
+								}),
+							}),
 				taken: parseTakenAmount(record),
 				askedBy: parseAsker(record.asked_by),
 				need: record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,

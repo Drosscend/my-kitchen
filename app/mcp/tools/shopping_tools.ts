@@ -48,7 +48,10 @@ const itemOutput = vine.object({
 		.nullable()
 		.meta({ description: 'The ingredient of the pantry to buy again, null if it is not in there yet' }),
 	name: vine.string(),
-	wanted: amountOutput.clone().nullable().meta({ description: 'How much to buy, null until somebody says it' }),
+	wanted: amountOutput.clone().nullable().meta({
+		description:
+			'How much to buy: what somebody said, or else what the planned recipes need or a low stock lacks; null if unknown',
+	}),
 	taken: amountOutput
 		.clone()
 		.nullable()
@@ -128,7 +131,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		'add_shopping_items',
 		{
 			title: toolbox.i18n.t('tools.add_shopping_items'),
-			description: `Adds items to the shopping list. A name the pantry knows takes its category. Without amount, the item says no quantity: give one only when the user does. An item already on the list is not added twice: it keeps its quantity, if it has one, and leaves the basket if it was in it. For a recipe, use plan_recipe instead: the list then holds what the pantry lacks. Categories: ${toolbox.categoryHelp}`,
+			description: `Adds items to the shopping list. A name the pantry knows takes its category. Give an amount only when the user does: without one, a product low in stock is wanted for what it lacks, and any other says no quantity. An item already on the list is not added twice: it keeps its quantity, if it has one, and leaves the basket if it was in it. For a recipe, use plan_recipe instead: the list then holds what the pantry lacks. Categories: ${toolbox.categoryHelp}`,
 			inputSchema: operationInput(AddShoppingItems.validator, {
 				'items': { minItems: 1 },
 				'items.amount': { description: 'Quantity to buy, not the one of the recipe when that is smaller' },

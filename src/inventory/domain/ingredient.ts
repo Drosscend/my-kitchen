@@ -202,6 +202,32 @@ export function quantityInUnit({ quantity, unit, container, size }: Amount, stoc
 }
 
 /**
+ * What brings a low stock back to its threshold, in whole packs of what was bought last: nobody buys half a jar.
+ */
+export function shortageOf({
+	quantity,
+	unit,
+	lowStockThreshold,
+	lastPack,
+}: Pick<Ingredient, 'quantity' | 'unit' | 'lowStockThreshold' | 'lastPack'>): Amount | null {
+	if (!isLowStock(quantity, lowStockThreshold)) {
+		return null;
+	}
+
+	const missing = roundQuantity(lowStockThreshold - quantity);
+	const packSize = lastPack.sizeUnit === unit ? lastPack.size : null;
+
+	if (unit !== 'piece' && packSize === null) {
+		return { quantity: missing, unit, container: null, size: null };
+	}
+
+	const size = packSize ?? 1;
+	const packs = Math.max(1, Math.ceil((missing - DUST_QUANTITY) / size));
+
+	return { quantity: roundQuantity(packs * size), unit, container: lastPack.container, size: packSize };
+}
+
+/**
  * One of what was bought last: where a choice starts, never what to buy.
  */
 export function usualAmount(unit: IngredientUnit, lastPack: Pack): Amount {

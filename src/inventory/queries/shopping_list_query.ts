@@ -3,9 +3,9 @@ import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { AISLE_VALUES, type Aisle } from '#inventory/domain/aisle';
 import { parseAmount, parseNeededAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
 import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
-import { batchAmount, parsePack, usualAmount } from '#inventory/domain/ingredient';
+import { batchAmount, parsePack, shortageOf, usualAmount } from '#inventory/domain/ingredient';
 import { ONE_PIECE, recognizeProduct } from '#inventory/domain/product_dictionary';
-import { amountToBuy } from '#inventory/domain/shopping_item';
+import { amountToBuy, parseAsker } from '#inventory/domain/shopping_item';
 import { placesWith } from '#inventory/domain/shopping_place';
 import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -57,6 +57,7 @@ export class ShoppingListQuery {
 				'shopping_items.id',
 				'shopping_items.ingredient_id',
 				'shopping_items.quantity',
+				'shopping_items.asked_by',
 				'shopping_items.taken_quantity',
 				'shopping_items.taken_unit',
 				'shopping_items.taken_container',
@@ -74,6 +75,7 @@ export class ShoppingListQuery {
 				'shopping_items.container',
 				'shopping_items.size',
 				'ingredients.unit as stock_unit',
+				'ingredients.low_stock_threshold',
 				eb.fn.coalesce('ingredients.category', 'shopping_items.category').as('category'),
 				eb.fn.coalesce('ingredients.state', 'shopping_items.state').as('state'),
 			])
@@ -109,6 +111,7 @@ export class ShoppingListQuery {
 		const items = records.map((record) => {
 			const { category, state } = parseCatalogValues(record);
 			const stockUnit = record.stock_unit === null ? null : parseUnit(record.stock_unit);
+			const stock = batchesByIngredient.get(record.ingredient_id ?? '') ?? [];
 
 			const lastPack = parsePack({
 				container: record.last_batch_container,
@@ -122,10 +125,19 @@ export class ShoppingListQuery {
 				name: record.name,
 				category,
 				state,
-				wanted: amountToBuy(
-					parseAmount(record),
-					record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
-				),
+				wanted: amountToBuy({
+					wanted: parseAmount(record),
+					askedBy: parseAsker(record.asked_by),
+					need: record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
+					shortage:
+						stockUnit &&
+						shortageOf({
+							quantity: stock.reduce((total, { quantity }) => total + quantity, 0),
+							unit: stockUnit,
+							lowStockThreshold: record.low_stock_threshold ?? 0,
+							lastPack,
+						}),
+				}),
 				taken: parseTakenAmount(record),
 				usualAmount: stockUnit
 					? usualAmount(stockUnit, lastPack)
@@ -133,9 +145,7 @@ export class ShoppingListQuery {
 				isNeeded: record.is_needed,
 				isHousehold: record.ingredient_id === null && category === 'household',
 				stock: stockUnit
-					? (batchesByIngredient.get(record.ingredient_id ?? '') ?? []).map((batch) =>
-							batchAmount({ quantity: batch.quantity, ...parsePack(batch) }, stockUnit),
-						)
+					? stock.map((batch) => batchAmount({ quantity: batch.quantity, ...parsePack(batch) }, stockUnit))
 					: [],
 			};
 		});

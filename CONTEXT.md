@@ -74,7 +74,9 @@ Part of the inventory capability.
 
 **Shopping item** ("Article"): something to buy. An item linked to an ingredient takes its name, its category and its state from it; an ingredient has one item at most. A member renames any other, unless a planned recipe needs it. The new name links the item to the ingredient that bears it, gives way to an item already on the list, and brings the category and state of a product somebody knows, unless a member chose others. An item written by hand is linked in turn once its product reaches the pantry.
 
-**Wanted quantity** ("voulu"): how much to buy, once somebody says it, and at least what the planned recipes need, unless a member says less knowing it. The list never guesses one.
+**Wanted quantity** ("voulu"): how much to buy, once somebody says it, and at least what the planned recipes need, unless a member says less knowing it. Until then, a product low in stock is wanted for its shortage, unless the recipes need more. The list never guesses any other.
+
+**Shortage**: what a low stock lacks to be back at its threshold, in whole containers of the last purchase. It follows the stock and is never stored. A product without a threshold has none.
 
 **Need** ("Pour …"): what the planned recipes lack together, the stock deducted. It follows the stock. An item only they need leaves the list with them, unless it is in the basket.
 
@@ -82,7 +84,7 @@ Part of the inventory capability.
 
 **Taken quantity** ("pris"): what went in the basket, which may differ from what was wanted.
 
-**Running out**: an ingredient reaching zero or falling under its threshold. It then joins the list, without a quantity.
+**Running out**: an ingredient reaching zero or falling under its threshold. It then joins the list, wanted for its shortage.
 
 **Asker**: who put an item on the list, a member or the pantry. What the pantry put there leaves once the stock is back at its threshold; naming a quantity makes the item that of a member.
 

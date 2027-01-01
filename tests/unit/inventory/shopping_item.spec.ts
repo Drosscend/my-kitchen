@@ -2,7 +2,7 @@ import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
 import { addAmounts, amountOf, changedAmount } from '#inventory/domain/amount';
-import { Ingredient, NO_PACK } from '#inventory/domain/ingredient';
+import { Ingredient, NO_PACK, shortageOf } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { ShoppingItem, type NewShoppingItem } from '#inventory/domain/shopping_item';
 import { placesAfterRename, placesWith, type ShoppingPlace } from '#inventory/domain/shopping_place';
@@ -14,6 +14,10 @@ const FLOUR = {
 	name: 'Farine',
 	category: 'starches',
 	state: 'dry',
+	quantity: 0,
+	unit: 'g',
+	lowStockThreshold: 0,
+	lastPack: NO_PACK,
 } as const;
 
 function placed(name: string, category: IngredientCategory): ShoppingPlace {
@@ -30,6 +34,26 @@ test.group('Shopping item', () => {
 		assert.isNull(flour.wanted);
 		assert.isNull(milk.wanted);
 		assert.deepEqual(ShoppingItem.forProduct(householdId, FLOUR, 'member', three).wanted, three);
+	});
+
+	test('counts what a low stock lacks in whole packs of the last purchase', ({ assert }) => {
+		const jar = { container: 'jar', size: 420, sizeUnit: 'g' } as const;
+		const sauce = { quantity: 400, unit: 'g', lowStockThreshold: 500, lastPack: jar } as const;
+		const eggs = { quantity: 0.5, unit: 'piece', lowStockThreshold: 2, lastPack: NO_PACK } as const;
+
+		assert.deepEqual(shortageOf(sauce), { quantity: 420, unit: 'g', container: 'jar', size: 420 });
+		assert.containsSubset(shortageOf({ ...sauce, quantity: 0 }), { quantity: 840 });
+		assert.deepEqual(shortageOf({ ...sauce, lastPack: NO_PACK }), {
+			quantity: 100,
+			unit: 'g',
+			container: null,
+			size: null,
+		});
+		assert.deepEqual(shortageOf(eggs), { quantity: 2, unit: 'piece', container: null, size: null });
+		assert.containsSubset(shortageOf({ ...eggs, quantity: 0.999999 }), { quantity: 1 });
+		assert.containsSubset(shortageOf({ ...eggs, quantity: 1.999999 }), { quantity: 1 });
+		assert.isNull(shortageOf({ ...eggs, quantity: 2 }));
+		assert.isNull(shortageOf({ ...eggs, quantity: 0, lowStockThreshold: 0 }));
 	});
 
 	test('leaves the basket when it is asked for again, with a quantity if it had none', ({ assert }) => {
