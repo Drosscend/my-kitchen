@@ -28,7 +28,10 @@ export function AddIngredientDialog({
 		<DialogSheet open={open} onOpenChange={onOpenChange}>
 			<DialogTrigger
 				render={
-					<Button className="max-md:fixed max-md:right-4 max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:z-30 max-md:size-14 max-md:rounded-full max-md:px-0! max-md:shadow-[0_12px_28px_-10px_rgb(41_35_30/0.5)]">
+					<Button
+						data-floating-action
+						className="max-md:fixed max-md:right-4 max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:z-30 max-md:size-14 max-md:rounded-full max-md:px-0! max-md:shadow-[0_12px_28px_-10px_rgb(41_35_30/0.5)]"
+					>
 						<PlusIcon data-icon="inline-start" className="max-md:size-6" />
 						<span className="max-md:sr-only">{t('common.add')}</span>
 					</Button>

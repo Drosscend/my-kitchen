@@ -54,7 +54,7 @@ export function SearchBox({ label, placeholder, value, onValueChange, className 
 						input?.scrollIntoView({ block: 'center' });
 						input?.focus({ preventScroll: true });
 					}}
-					className="fixed right-5 bottom-[calc(9.25rem+env(safe-area-inset-bottom))] z-30 size-12 rounded-full text-primary shadow-[0_12px_28px_-10px_rgb(41_35_30/0.5)] motion-safe:animate-appear md:hidden"
+					className="fixed right-5 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 size-12 rounded-full text-primary shadow-[0_12px_28px_-10px_rgb(41_35_30/0.5)] in-has-data-floating-action:bottom-[calc(9.25rem+env(safe-area-inset-bottom))] motion-safe:animate-appear md:hidden"
 				>
 					<SearchIcon className="size-5" />
 				</Button>
