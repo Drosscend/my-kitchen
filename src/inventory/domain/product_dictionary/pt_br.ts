@@ -59,8 +59,10 @@ export const brazilianProducts: ProductList = {
 		names: {
 			fresh: `
 				abóbora japonesa
+				abóbora menina
 				abóbora moranga
 				abobrinha italiana
+				acelga chinesa
 				aipo
 				alcachofra
 				alface roxa
@@ -71,9 +73,12 @@ export const brazilianProducts: ProductList = {
 				batata-yacon
 				brócolos
 				broto de bambu
+				broto de feijão
 				cará
 				cebola branca
 				cenoura ralada
+				cogumelo shiitake
+				couve kale
 				couve-de-bruxelas
 				ervilha fresca
 				ervilha torta
@@ -159,6 +164,7 @@ export const brazilianProducts: ProductList = {
 				damasco
 				figo
 				framboesa
+				fruta-do-conde
 				graviola
 				jabuticaba
 				laranja baía
@@ -170,7 +176,9 @@ export const brazilianProducts: ProductList = {
 				maçã gala
 				maçã verde
 				mamão papaia
+				marmelo
 				pera d’água
+				pera nashi
 				pera williams
 				physalis
 				pitanga
@@ -202,10 +210,14 @@ export const brazilianProducts: ProductList = {
 				ameixa seca
 				banana passa
 				coco seco
+				cranberry seco
 				damasco seco
 				figo seco
+				goji berry
 				maçã desidratada
+				tâmaras medjool
 				tamarindo
+				uva-passa branca
 			`,
 		},
 		examples: {},
@@ -253,9 +265,12 @@ export const brazilianProducts: ProductList = {
 				bacon em cubos
 				bife de chorizo
 				bife de costela
+				bochecha de boi
 				bresaola
 				carne de carneiro
 				carne de porco
+				codorna
+				coelho
 				copa
 				coração de frango
 				cordeiro
@@ -263,10 +278,15 @@ export const brazilianProducts: ProductList = {
 				costela de porco
 				costela suína
 				coxa de frango desossada
+				coxa de pato
 				coxão duro
 				cupim
+				dobradinha
+				foie gras
 				frango caipira
 				frango resfriado
+				galinha-d’angola
+				língua de boi
 				linguiça de frango
 				lombinho defumado
 				lombo canadense
@@ -274,11 +294,14 @@ export const brazilianProducts: ProductList = {
 				moela
 				morcela
 				mortadela defumada
+				paleta de cordeiro
 				paleta suína
+				pastrami
 				patê de frango
 				patinho
 				pato
 				pé de porco
+				peito de pato
 				peito de peru defumado
 				peito de peru fatiado
 				picanha em cubos
@@ -286,6 +309,7 @@ export const brazilianProducts: ProductList = {
 				presunto de peru
 				presunto fatiado
 				presunto parma
+				rabada
 				salame italiano
 				salsichão
 				sobrecoxa
@@ -353,19 +377,27 @@ export const brazilianProducts: ProductList = {
 		names: {
 			fresh: `
 				anchova
+				arraia
 				bacalhau dessalgado
 				badejo
 				cação
 				camarão descascado
+				caranguejo
 				cavala
 				corvina
+				dourada
 				dourado
+				escargot
 				garoupa
+				lagosta
+				lagostim
 				linguado
 				lula
 				matrinxã
 				mexilhão
 				namorado
+				ostras
+				ovas de lumpo
 				peixe defumado
 				peixe para moqueca
 				peixe-espada
@@ -375,10 +407,15 @@ export const brazilianProducts: ProductList = {
 				polvo
 				posta de salmão
 				robalo
+				siri
 				surimi
 				tainha
+				tamboril
 				truta
+				truta defumada
 				tucunaré
+				vieiras
+				vôngole
 			`,
 			frozen: `
 				bacalhau congelado
@@ -462,6 +499,7 @@ export const brazilianProducts: ProductList = {
 		names: {
 			fresh: `
 				bebida láctea
+				burrata
 				creme de queijo
 				creme de ricota
 				iogurte de morango
@@ -478,8 +516,11 @@ export const brazilianProducts: ProductList = {
 				ovos brancos
 				ovos caipira
 				ovos de galinha
+				panna cotta
+				pecorino
 				petit suisse
 				queijo camembert
+				queijo canastra
 				queijo cheddar
 				queijo colonial
 				queijo cottage light
@@ -489,17 +530,23 @@ export const brazilianProducts: ProductList = {
 				queijo estepe
 				queijo fatiado
 				queijo gouda
+				queijo halloumi
 				queijo meia cura
 				queijo minas frescal
 				queijo minas meia cura
 				queijo mussarela
 				queijo mussarela de búfala
 				queijo mussarela ralado
+				queijo para raclette
 				queijo parmesão ralado
 				queijo reino
 				queijo ricota
+				queijo vegano
 				requeijão cremoso
 				requeijão light
+				scamorza
+				skyr
+				sobremesa de soja
 				sobremesa láctea
 			`,
 			dry: `
@@ -608,10 +655,15 @@ export const brazilianProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				babka
+				bagel
 				baguete
+				blini
 				brioche
 				broa de milho
 				ciabatta
+				focaccia
+				pandoro
 				panini
 				pão australiano
 				pão de batata
@@ -628,7 +680,9 @@ export const brazilianProducts: ProductList = {
 				pão francês integral
 				pão italiano
 				pão multigrãos
+				pão naan
 				pão sovado
+				rosca de reis
 				tortilha de trigo
 			`,
 			frozen: `
@@ -638,8 +692,11 @@ export const brazilianProducts: ProductList = {
 				pão de queijo pronto para assar
 			`,
 			dry: `
+				ágar-ágar
+				biscoito de arroz
 				cristais de açúcar
 				essência de baunilha
+				extrato de baunilha
 				farinha de amêndoas
 				farinha de arroz
 				farinha de aveia
@@ -647,7 +704,11 @@ export const brazilianProducts: ProductList = {
 				fécula de batata
 				fermento biológico seco
 				fermento de bolo
+				fermento natural
 				fermento químico em pó
+				gelatina incolor
+				goma xantana
+				pão crocante
 				torradinha
 			`,
 		},
@@ -720,19 +781,31 @@ export const brazilianProducts: ProductList = {
 		names: {
 			fresh: `
 				caldo verde
+				canapés
+				charuto de folha de uva
 				creme de milho pronto
 				escondidinho pronto
+				falafel
 				feijoada pronta
+				gaspacho
+				guioza
+				hambúrguer vegano
 				maionese de batata pronta
 				massa para pizza
+				mussaca
 				pizza pronta
 				risoto pronto
+				rolinho primavera
 				salada pronta
 				salpicão pronto
+				salsicha vegana
+				samosa
+				seitan
 				sopa de abóbora pronta
 				sopa de ervilha
 				sopa de legumes
 				tabule pronto
+				tempeh
 				tofu defumado
 				tofu firme
 			`,
@@ -954,19 +1027,33 @@ export const brazilianProducts: ProductList = {
 				nhoque congelado
 			`,
 			dry: `
+				amaranto
 				arroz japonês
+				arroz negro
+				arroz selvagem
+				bifum
+				canelone
+				cevadinha
 				cuscuz de milho
 				espaguete integral
+				feijão azuki
 				feijão carioca seco
 				feijão mulatinho
+				feijão mungo
+				fonio
 				macarrão capellini
 				macarrão de arroz
 				macarrão espaguete
 				macarrão fusilli
+				macarrão konjac
 				macarrão penne
+				macarrão soba
 				macarrão talharim
+				macarrão udon
+				painço
 				sêmola
 				soja em grão
+				trigo espelta
 			`,
 		},
 		examples: {
@@ -1028,6 +1115,7 @@ export const brazilianProducts: ProductList = {
 				beterraba em conserva
 				brotos de bambu em conserva
 				caranguejo em lata
+				carne enlatada
 				cenoura em conserva
 				cogumelo em conserva
 				corned beef
@@ -1037,7 +1125,9 @@ export const brazilianProducts: ProductList = {
 				feijão cozido em lata
 				feijão em lata
 				feijão-fradinho cozido em lata
+				fígado de bacalhau
 				grão de bico em conserva
+				jaca em conserva
 				lentilha em conserva
 				mexilhão em conserva
 				milho verde em lata
@@ -1048,6 +1138,7 @@ export const brazilianProducts: ProductList = {
 				sardinha defumada em lata
 				sardinha em conserva de óleo
 				sardinha em molho de tomate
+				sopa de lagosta
 				tomate pelado em lata
 				tomate picado em lata
 			`,
@@ -1157,6 +1248,7 @@ export const brazilianProducts: ProductList = {
 				azeite extra virgem
 				caldo de peixe
 				caldo knorr
+				cebola crispy
 				cebola em pó
 				chili em pó
 				coentro em pó
@@ -1164,12 +1256,17 @@ export const brazilianProducts: ProductList = {
 				farinha de rosca integral
 				gengibre em pó
 				gordura vegetal
+				harissa
+				levedura nutricional
+				limão em conserva
 				manjericão seco
 				molho agridoce
 				molho de alho
 				molho de ostra
 				molho de peixe
 				molho de pimenta dedo de moça
+				molho hoisin
+				molho holandês
 				molho pronto para macarrão
 				molho shoyu
 				molho sriracha
@@ -1188,6 +1285,7 @@ export const brazilianProducts: ProductList = {
 				pimenta-do-reino em grão
 				pimenta-do-reino moída
 				pimenta-rosa
+				ras el hanout
 				sal aromatizado
 				sal de ervas
 				sal rosa
@@ -1195,6 +1293,8 @@ export const brazilianProducts: ProductList = {
 				sementes de funcho
 				sementes de mostarda
 				shoyu light
+				sriracha
+				sumagre
 				tempero baiano
 				tempero para arroz
 				tempero para frango
@@ -1203,6 +1303,7 @@ export const brazilianProducts: ProductList = {
 				vinagre branco
 				vinagre de arroz
 				vinagre de vinho tinto
+				wasabi
 			`,
 		},
 		examples: {
@@ -1336,13 +1437,19 @@ export const brazilianProducts: ProductList = {
 		names: {
 			fresh: `
 				bolo de cenoura
+				bomba de chocolate
+				cheesecake
 				gelatina de morango pronta
+				mil-folhas
+				profiteroles
 			`,
 			frozen: `
+				mochi de sorvete
 				picolé
 				picolé de coco
 				picolé de limão
 				picolé de morango
+				sorbet de limão
 				sorvete de baunilha
 				sorvete de chocolate
 				sorvete de coco
@@ -1353,6 +1460,9 @@ export const brazilianProducts: ProductList = {
 			`,
 			dry: `
 				abacaxi em calda
+				alcaçuz
+				amêndoas confeitadas
+				baklava
 				bala de goma
 				balas de menta
 				biscoito de aveia
@@ -1367,6 +1477,7 @@ export const brazilianProducts: ProductList = {
 				calda de caramelo
 				calda de chocolate
 				calda de morango
+				calendário do advento
 				caramelo
 				casquinha de sorvete
 				chiclete
@@ -1377,19 +1488,24 @@ export const brazilianProducts: ProductList = {
 				cobertura de chocolate
 				cocada
 				confeito
+				confeitos de açúcar
 				coquetel de frutas
 				doce de abóbora
 				doce de amendoim
 				doce de coco
 				drops
+				estévia
 				farinha láctea
 				figo em calda
 				frutas em calda
 				gelatina em pó
 				geleia de uva
 				gotas de chocolate
+				halva
 				jujuba
+				manjar turco
 				marmelada
+				marrom glacê
 				marshmallow
 				mel de abelha
 				melado
@@ -1398,6 +1514,9 @@ export const brazilianProducts: ProductList = {
 				pera em calda
 				pirulito
 				pó para pudim
+				torrone
+				xarope de agave
+				xarope de bordo
 			`,
 		},
 		examples: {
@@ -1532,14 +1651,20 @@ export const brazilianProducts: ProductList = {
 				biscoito cream cracker
 				biscoito de água e sal
 				biscoito salgado
+				carne seca em tiras
 				castanha de baru
 				chia
+				chips de camarão
 				gergelim
 				linhaça
+				macadâmia
 				noz-pecã
+				pinoli
 				pipoca doce
 				pistache
 				salgadinho de milho
+				semente de papoula
+				tremoço
 			`,
 		},
 		examples: {
@@ -1612,25 +1737,38 @@ export const brazilianProducts: ProductList = {
 				água de coco em caixinha
 				água sem gás
 				água tônica
+				bebida isotônica
 				café torrado e moído
+				cava
+				cerveja de gengibre
 				cerveja long neck
 				cerveja sem álcool
 				chá de erva-cidreira
 				chá de hibisco
+				chá matcha
 				chá mate gelado
 				chá verde
 				cidra
+				conhaque armagnac
 				espumante
 				gin
+				hidromel
+				kombucha
 				licor
+				limoncello
 				matcha
+				mojito
+				piña colada
+				prosecco
 				refrigerante de cola
 				refrigerante de guaraná
 				refrigerante de limão
 				refrigerante diet
 				refrigerante zero
 				rum
+				sangria
 				saquê
+				spritz
 				suco concentrado
 				suco de abacaxi
 				suco de goiaba
@@ -1638,6 +1776,7 @@ export const brazilianProducts: ProductList = {
 				suco de maracujá
 				suco de uva integral
 				tequila
+				vermute
 				vinho do porto
 				vodca
 				whisky
@@ -1726,6 +1865,8 @@ export const brazilianProducts: ProductList = {
 		names: {
 			dry: `
 				absorvente
+				absorvente para seios
+				acendedor de churrasqueira
 				adubo
 				álcool 70
 				álcool em gel
@@ -1733,32 +1874,53 @@ export const brazilianProducts: ProductList = {
 				alvejante
 				analgésico
 				areia para gato
+				árvore de Natal
 				aspirina
+				autobronzeador
+				bafômetro
+				balões de festa
 				bandeja de isopor
+				barbante de cozinha
 				barbeador
 				batom
+				blush
+				bolsa de água quente
 				brinquedo
 				bucha de banho
+				buchas de parede
 				buquê de flores
 				cabide
 				caderno
+				calcinha absorvente
+				calculadora
 				caneta
 				carregador
+				cartão de memória
 				cartucho de impressora
 				carvão
+				carvão para churrasco
 				cera para piso
+				chupeta
 				cigarro
 				cola branca
+				coleira antipulgas
+				coletor menstrual
 				colírio
 				condicionador
 				copo descartável
 				cotonete
+				creme depilatório
 				creme para as mãos
 				curativo
+				curativo para bolhas
+				delineador
+				descongestionante nasal
 				desengordurante
 				desodorante
 				detergente líquido
 				dipirona
+				edredom
+				elástico de cabelo
 				envelope
 				enxaguante bucal
 				escova de dente
@@ -1767,16 +1929,23 @@ export const brazilianProducts: ProductList = {
 				esponja de louça
 				esponja multiuso
 				extensão elétrica
+				feno
 				fio dental
 				fita adesiva
 				flores
+				fones de ouvido
 				forminha de doce
 				fósforo
 				fralda
+				fralda geriátrica
 				frigideira
 				fronha
+				gel de cabelo
+				graxa de sapato
 				guarda-chuva
 				guardanapo de papel
+				guia para cachorro
+				herbicida
 				hidratante corporal
 				ibuprofeno
 				inseticida
@@ -1785,16 +1954,25 @@ export const brazilianProducts: ProductList = {
 				lápis
 				lenço de papel
 				lenço umedecido
+				lenha
 				lentes de contato
 				limpa-vidro
 				limpador multiuso
+				lixa de unha
 				lustra móveis
 				luva de borracha
+				magnésio em comprimidos
+				mamadeira
 				maquiagem
 				marmita descartável
 				meia-calça
 				meias
+				naftalina
 				óculos de sol
+				óleo de massagem
+				óleo de motor
+				óleos essenciais
+				palheta de para-brisa
 				palito de dente
 				pano de chão
 				pano de prato
@@ -1803,21 +1981,30 @@ export const brazilianProducts: ProductList = {
 				papel filme
 				papel sulfite
 				paracetamol
+				pen drive
+				percarbonato
 				perfume
 				petisco para cachorro
 				pilha AA
 				pilha AAA
+				pinça
+				pisca-pisca
+				pomada para assadura
 				pote com tampa
 				pote de isopor
 				prato descartável
 				pregador de roupa
 				preservativo
+				protetor labial
 				ração para cachorro
 				ração para gato
+				ração para peixes
+				ratoeira
 				removedor de esmalte
 				removedor de manchas
 				repelente
 				rímel
+				roupa de cama
 				roupa íntima
 				sabonete líquido
 				saco de congelamento
@@ -1826,16 +2013,26 @@ export const brazilianProducts: ProductList = {
 				saco zip
 				sacola plástica
 				sacos de lixo de 30 litros
+				semente de grama
+				sementes de tomate
+				silicone para vedação
 				solução para lentes
+				sombra para olhos
+				suplemento alimentar
+				talco para bebê
 				talher descartável
 				tampa para copo
+				tapete de banheiro
 				termômetro
 				terra para vasos
 				tesoura
 				teste de gravidez
 				tinta de cabelo
+				toalha de banho
+				travesseiro
 				vela
 				vitaminas
+				xampu para piolho
 				xarope para tosse
 			`,
 		},

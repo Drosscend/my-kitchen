@@ -83,21 +83,27 @@ export const italianProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				agretti
 				asparagi verdi
 				barbabietola rossa
 				bieta
 				bietola da costa
 				broccoli di rapa
 				carciofi romani
+				cardi
 				carote novelle
 				cavolfiore romanesco
+				cavolo riccio
 				cipolle borettane
+				crescione
 				erbette
 				fave
+				finferli
 				funghi cardoncelli
 				funghi misti
 				funghi ostrica
 				funghi pioppini
+				funghi pleurotus
 				funghi shiitake
 				germogli di ravanello
 				germogli di soia
@@ -108,6 +114,7 @@ export const italianProducts: ProductList = {
 				melanzane tonde
 				pak choi
 				pannocchie di mais
+				pastinaca
 				patate gialle
 				patate novelle
 				patate rosse
@@ -123,12 +130,15 @@ export const italianProducts: ProductList = {
 				radicchio di Chioggia
 				radicchio rosso di Treviso
 				rape
+				salicornia
 				sedano rapa
 				spinaci baby
 				spinacini
 				taccole
 				topinambur
 				valerianella
+				zucca butternut
+				zucca spaghetti
 				zucca violina
 				zucchine gialle
 				zucchine trombetta
@@ -237,6 +247,7 @@ export const italianProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				alchechengi
 				arancia rossa
 				arancia tarocco
 				cocco
@@ -250,13 +261,19 @@ export const italianProducts: ProductList = {
 				mela pink lady
 				mela renetta
 				mela stark
+				mele cotogne
 				melone cantalupo
 				melone giallo
+				mirabelle
 				nespole
 				papaya
 				pera abate
+				pera nashi
 				pera williams
 				pesca gialla
+				pitaya
+				platano
+				pomelo
 				pompelmo rosa
 				ribes
 				uva fragola
@@ -279,12 +296,15 @@ export const italianProducts: ProductList = {
 			dry: `
 				albicocche secche
 				ananas essiccato
+				bacche di goji
 				banane essiccate
+				datteri medjoul
 				datteri secchi
 				fichi secchi
 				mango essiccato
 				mele essiccate
 				mirtilli essiccati
+				mirtilli rossi secchi
 				prugne secche
 			`,
 		},
@@ -370,8 +390,10 @@ export const italianProducts: ProductList = {
 				carne macinata di manzo
 				carne macinata di vitello
 				carne macinata mista
+				coda di bue
 				coniglio a pezzi
 				coppa
+				cosce d’anatra
 				cosce di tacchino
 				coscetti di pollo
 				costata di maiale
@@ -385,9 +407,12 @@ export const italianProducts: ProductList = {
 				fesa di vitello
 				filetto di manzo
 				finocchiona
+				foie gras
 				girello
+				guancia di manzo
 				hamburger di pollo
 				hamburger di tacchino
+				lampredotto
 				lardo
 				lingua di manzo
 				mortadella con pistacchio
@@ -397,6 +422,7 @@ export const italianProducts: ProductList = {
 				oca
 				pancetta arrotolata
 				pancetta dolce
+				pastrami
 				petto d’anatra
 				petto di pollo affettato
 				pollo ruspante
@@ -414,12 +440,14 @@ export const italianProducts: ProductList = {
 				salsiccia di maiale
 				salsiccia fresca
 				salsiccia stagionata
+				sanguinaccio
 				scamone
 				soppressata
 				sopressa vicentina
 				sovracoscia di pollo
 				spezzatino di maiale
 				spezzatino di vitello
+				stinco di agnello
 				tagliata di manzo
 				trippa
 				zampone
@@ -502,14 +530,19 @@ export const italianProducts: ProductList = {
 		names: {
 			fresh: `
 				alici marinate
+				astice
 				baccalà ammollato
 				calamaretti
 				capesante
 				cernia
+				coda di rospo
+				cosce di rana
 				dentice
 				gamberi rossi
 				granchio
 				granchio reale
+				lumache
+				lumachine di mare
 				merluzzo fresco
 				moscardini
 				ostriche
@@ -519,6 +552,7 @@ export const italianProducts: ProductList = {
 				pesce per zuppa
 				polpo fresco
 				rana pescatrice
+				razza
 				ricciola
 				salmone fresco
 				salmone marinato
@@ -527,6 +561,8 @@ export const italianProducts: ProductList = {
 				telline
 				trancio di tonno
 				triglie
+				trota affumicata
+				uova di lompo
 				vongole veraci
 			`,
 			frozen: `
@@ -635,10 +671,14 @@ export const italianProducts: ProductList = {
 				camembert
 				castelmagno
 				crema pasticcera
+				dessert di soia
 				fiordilatte
+				formaggio da raclette
+				formaggio vegano
 				gorgonzola dolce
 				gorgonzola piccante
 				grana padano grattugiato
+				halloumi
 				latte di capra
 				latte scremato
 				latticello
@@ -650,6 +690,7 @@ export const italianProducts: ProductList = {
 				parmigiano reggiano grattugiato
 				pecorino romano grattugiato
 				pecorino toscano
+				primo sale
 				provola affumicata
 				raclette
 				ricotta di pecora
@@ -837,6 +878,9 @@ export const italianProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				babka
+				bagel
+				blinis
 				brioche al burro
 				bun
 				ciabatta
@@ -848,6 +892,7 @@ export const italianProducts: ProductList = {
 				pane ai cereali
 				pane all’olio
 				pane bianco
+				pane carasau fresco
 				pane comune
 				pane di Altamura
 				pane di farro
@@ -855,6 +900,7 @@ export const italianProducts: ProductList = {
 				pane di grano duro
 				pane di segale
 				pane di semola
+				pane naan
 				pane nero
 				pane per hot dog
 				pane per tramezzini
@@ -866,6 +912,7 @@ export const italianProducts: ProductList = {
 				piadina integrale
 				piadina romagnola
 				rosetta
+				stollen
 				tortilla di grano
 			`,
 			frozen: `
@@ -894,11 +941,14 @@ export const italianProducts: ProductList = {
 				gallette di mais
 				gelatina in fogli
 				glassa
+				gomma di xantano
 				granella di nocciole
 				granella di zucchero
 				grissini stirati
+				lievito madre
 				mandorle in scaglie
 				pane azzimo
+				pane croccante
 				stevia
 				vaniglia in bacche
 				zucchero di cocco
@@ -974,6 +1024,7 @@ export const italianProducts: ProductList = {
 		names: {
 			fresh: `
 				burger di legumi
+				burger vegani
 				cannelloni
 				caponata
 				coleslaw
@@ -984,8 +1035,11 @@ export const italianProducts: ProductList = {
 				crocchette di patate
 				fagioli all’uccelletto
 				falafel
+				foglie di vite ripiene
 				frittata
 				frittata di patate
+				gazpacho
+				gyoza
 				hamburger vegetale
 				impasto per pizza
 				insalata caprese
@@ -994,9 +1048,11 @@ export const italianProducts: ProductList = {
 				insalata di pollo
 				insalata di riso
 				insalata greca
+				involtini primavera
 				lasagne alla bolognese
 				lasagne verdi
 				minestra
+				moussaka
 				pappa al pomodoro
 				parmigiana di melanzane
 				passato di verdura
@@ -1005,6 +1061,7 @@ export const italianProducts: ProductList = {
 				pasta per crostata
 				pasta per pizza
 				peperonata
+				pinsa
 				pizza al prosciutto
 				pizza margherita
 				pizzette
@@ -1017,6 +1074,8 @@ export const italianProducts: ProductList = {
 				polpette vegetali
 				ratatouille
 				ribollita
+				salsicce vegane
+				samosa
 				seitan
 				sformato di verdure
 				tempeh
@@ -1285,20 +1344,28 @@ export const italianProducts: ProductList = {
 				rösti surgelati
 			`,
 			dry: `
+				amaranto
 				anelli
 				bucatini
 				conchiglie
 				couscous integrale
+				fagioli azuki
 				fagioli borlotti secchi
 				fagioli cannellini secchi
+				fagioli dall’occhio
 				fagioli di Spagna
+				fagioli mung
 				fagioli neri
 				fave secche
+				fonio
 				fusilli integrali
 				lenticchie verdi
 				maccheroni
 				miglio
 				noodles di riso
+				noodles di soba
+				noodles istantanei
+				noodles udon
 				pasta di legumi
 				pasta di lenticchie
 				pasta senza glutine
@@ -1317,9 +1384,11 @@ export const italianProducts: ProductList = {
 				riso venere
 				riso vialone nano
 				semola di grano duro
+				shirataki di konjac
 				soba
 				soia secca
 				spaghetti al nero di seppia
+				spaghetti di riso
 				spaghetti integrali
 				spaghettoni
 				tagliatelle all’uovo
@@ -1419,17 +1488,21 @@ export const italianProducts: ProductList = {
 		names: {
 			dry: `
 				alici sott’olio
+				bisque di astice
 				carciofi sott’olio
 				ceci cotti
 				cipolline in agrodolce
 				cipolline sott’aceto
+				corned beef
 				cuori di palma
 				doppio concentrato di pomodoro
 				fagioli borlotti in scatola
 				fagioli cannellini in scatola
 				fagioli in scatola
 				fagioli rossi in scatola
+				fegato di merluzzo
 				filetti di alici
+				germogli di bambù
 				lenticchie cotte
 				melanzane sott’olio
 				passata rustica
@@ -1586,16 +1659,21 @@ export const italianProducts: ProductList = {
 				chili in polvere
 				cinque spezie
 				cipolla in polvere
+				cipolle fritte croccanti
 				colatura di alici
 				cumino in polvere
 				curry in polvere
 				dado da brodo
 				erbe di Provenza
 				garam masala
+				harissa
+				lievito alimentare in scaglie
+				limoni sotto sale
 				maggiorana
 				miso
 				mix di spezie
 				mostarda
+				mostarda di fichi
 				olio al peperoncino
 				olio di cocco
 				olio di mais
@@ -1622,6 +1700,8 @@ export const italianProducts: ProductList = {
 				salsa al formaggio
 				salsa di pesce
 				salsa di pomodoro
+				salsa hoisin
+				salsa olandese
 				salsa teriyaki
 				salsa Worcestershire
 				salvia secca
@@ -1634,7 +1714,10 @@ export const italianProducts: ProductList = {
 				sriracha
 				sugo all’arrabbiata
 				sugo in barattolo
+				sumac
 				timo secco
+				wasabi
+				zaatar
 				zenzero in polvere
 			`,
 		},
@@ -1749,10 +1832,15 @@ export const italianProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				babà
+				bignè
+				cassata
 				ciambella
 				crostata
 				crostata di marmellata
+				millefoglie
 				pan di spagna
+				profiteroles
 				torta
 				torta al cioccolato
 				torta di mele
@@ -1765,6 +1853,7 @@ export const italianProducts: ProductList = {
 				gelato alla nocciola
 				gelato alla vaniglia
 				ghiaccioli
+				mochi gelato
 				sorbetto
 				sorbetto al limone
 			`,
@@ -1772,6 +1861,7 @@ export const italianProducts: ProductList = {
 				albicocche sciroppate
 				amaretti
 				baci di dama
+				baklava
 				barretta di cioccolato
 				barrette ai cereali
 				biscotti ai cereali
@@ -1784,6 +1874,7 @@ export const italianProducts: ProductList = {
 				biscotti per la colazione
 				biscotti secchi
 				burro di mandorle
+				calendario dell’avvento
 				canditi
 				cantucci
 				caramelle alla menta
@@ -1798,6 +1889,7 @@ export const italianProducts: ProductList = {
 				cioccolato extra fondente
 				cocktail di frutta
 				colomba pasquale
+				confetti
 				confettura di albicocche
 				confettura di fragole
 				coni gelato
@@ -1808,12 +1900,16 @@ export const italianProducts: ProductList = {
 				frutta candita
 				frutta sciroppata
 				gomme da masticare
+				halva
 				liquirizia
+				lokum
 				marmellata di arance
 				marmellata di ciliegie
 				marmellata di frutti di bosco
 				marmellata di mirtilli
 				marmellata light
+				marron glacé
+				marshmallow
 				marzapane
 				miele di acacia
 				miele di castagno
@@ -1825,8 +1921,10 @@ export const italianProducts: ProductList = {
 				pere sciroppate
 				plumcake
 				pralinato
+				ricciarelli
 				riso soffiato
 				sciroppo d’acero
+				sciroppo d’agave
 				sciroppo di agave
 				torrone
 			`,
@@ -1974,6 +2072,9 @@ export const italianProducts: ProductList = {
 			dry: `
 				arachidi salate
 				arachidi tostate
+				carne secca
+				chips di banana
+				cracker di riso
 				cracker salati
 				crackers integrali
 				frutta secca mista
@@ -1982,9 +2083,11 @@ export const italianProducts: ProductList = {
 				nocciole sgusciate
 				nocciole tostate
 				noci del Brasile
+				noci di macadamia
 				noci macadamia
 				noci pecan
 				noci sgusciate
+				nuvole di drago
 				olive denocciolate
 				olive in salamoia
 				patatine al gusto di paprika
@@ -1998,6 +2101,7 @@ export const italianProducts: ProductList = {
 				semi di chia
 				semi di girasole
 				semi di lino
+				semi di papavero
 				semi di sesamo
 				semi di zucca
 				tortilla chips
@@ -2072,11 +2176,14 @@ export const italianProducts: ProductList = {
 				acqua tonica
 				amaro
 				aranciata amara
+				armagnac
+				bevanda isotonica
 				birra analcolica
 				birra chiara
 				birra scura
 				cacao zuccherato
 				caffè decaffeinato
+				cava
 				chinotto
 				cioccolato in polvere
 				energy drink
@@ -2084,18 +2191,23 @@ export const italianProducts: ProductList = {
 				gin
 				ginger beer
 				grappa
+				idromele
 				karkadè
 				kombucha
 				lambrusco
 				limonata
 				limoncello
 				liquore al caffè
+				mojito
 				nettare di albicocca
 				nettare di pesca
 				orzata
 				orzo solubile
+				piña colada
 				rooibos
 				rum
+				sake
+				sangria
 				sciroppo di fragola
 				sciroppo di limone
 				sciroppo di menta
@@ -2106,6 +2218,7 @@ export const italianProducts: ProductList = {
 				succo di pomodoro
 				succo multifrutta
 				tè alla menta
+				tè matcha
 				tequila
 				vermouth
 				vino rosé
@@ -2207,28 +2320,41 @@ export const italianProducts: ProductList = {
 		],
 		names: {
 			dry: `
+				accendifuoco
 				accendini
+				albero di Natale
 				ammorbidente
 				anticalcare
 				antizanzare
+				asciugamani
 				aspirina
 				assorbenti
 				assorbenti interni
+				assorbenti per incontinenza
+				auricolari
+				autoabbronzante
 				bagnoschiuma
 				balsamo
 				batterie
+				biancheria da letto
 				biancheria intima
+				biberon
 				bicchieri di plastica
 				bigiotteria
 				bloc-notes
 				bocconcini per cani
+				borotalco
+				borsa dell’acqua calda
 				brillantante
+				burro di cacao per labbra
 				buste da lettera
+				calcolatrice
 				calze
 				calzini
 				candeggina
 				candele
 				cannucce
+				carbonella
 				caricabatterie
 				carta asciugatutto
 				carta da regalo
@@ -2236,18 +2362,28 @@ export const italianProducts: ProductList = {
 				cartuccia per stampante
 				cera per pavimenti
 				cerotti
+				cerotti per vesciche
+				chiavetta USB
 				cibo per cani
 				cibo per gatti
+				ciuccio
 				colla
 				collant
+				collare antipulci
 				colliri
 				collutorio
 				concime
+				coppetta mestruale
+				coppette assorbilatte
 				cotton fioc
+				crema depilatoria
 				crema idratante
 				crema mani
+				crema per pannolino
 				crocchette per cani
 				crocchette per gatti
+				cuscino
+				decongelante
 				deodorante
 				deodorante per ambienti
 				deodorante spray
@@ -2257,41 +2393,68 @@ export const italianProducts: ProductList = {
 				detersivo lavastoviglie
 				detersivo per pavimenti
 				detersivo per vetri
+				diserbante
 				disincrostante
+				elastici per capelli
 				esca per topi
+				etilometro
+				eyeliner
+				fard
 				fertilizzante
 				fiammiferi
+				fieno
 				filo interdentale
 				filtri per caffè
 				fiori
 				forbici
 				francobolli
 				gel doccia
+				gel per capelli
 				giocattolo
+				gocce nasali
 				grucce
 				guanti in lattice
 				guanti monouso
+				guinzaglio
 				ibuprofene
 				insetticida
+				integratori alimentari
 				lampadine
+				legna da ardere
 				lenti a contatto
 				lettiera per gatti
+				lima per unghie
 				liquido per lenti a contatto
+				luci di Natale
+				lucido da scarpe
 				lucido per mobili
 				maglietta
+				magnesio in compresse
+				mangime per pesci
 				mascara
 				matite
 				mazzo di fiori
 				mollette per il bucato
+				naftalina
 				nastro adesivo
 				occhiali da sole
+				oli essenziali
+				olio motore
+				olio per massaggi
 				ombrello
+				ombretto
 				padella
+				palloncini
 				panno microfibra
+				pannolini
 				paracetamolo
+				pellet
 				penne a sfera
+				percarbonato
 				piatti di plastica
 				pile
+				pinzette
+				piumone
 				posate di plastica
 				preservativi
 				profumo
@@ -2310,24 +2473,34 @@ export const italianProducts: ProductList = {
 				salviette umidificate
 				sapone di Marsiglia
 				sapone liquido
+				scheda di memoria
 				sciroppo per la tosse
 				scopa
 				secchio
+				semi di pomodoro
+				semi per prato
 				sgrassatore
 				shampoo
+				shampoo antipidocchi
 				sigarette
+				silicone sigillante
 				smacchiatore
 				smalto per unghie
 				snack per cani
 				solvente per unghie
+				spago da cucina
 				spazzolino da denti
 				spazzolone
 				stracci
 				strofinacci
 				stuzzicadenti
+				tappetino da bagno
+				tasselli
+				tergicristalli
 				termometro
 				terriccio
 				test di gravidanza
+				trappole per topi
 				trucchi
 				vaschette per alimenti
 				vitamine

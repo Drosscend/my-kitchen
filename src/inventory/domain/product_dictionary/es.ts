@@ -61,12 +61,14 @@ export const spanishProducts: ProductList = {
 				acelgas
 				ajos tiernos
 				batata
+				berros
 				bok choy
 				boletus
 				boniato
 				brotes de soja
 				calabacín redondo
 				calabaza cacahuete
+				calabaza espagueti
 				canónigos
 				cardo
 				cebolla dulce
@@ -76,12 +78,14 @@ export const spanishProducts: ProductList = {
 				chirivía
 				col china
 				col de Bruselas
+				col kale
 				col lombarda
 				col rizada
 				endibia
 				escarola
 				espinacas baby
 				germinados
+				grelos
 				guindilla fresca
 				guisantes frescos
 				habas
@@ -99,14 +103,18 @@ export const spanishProducts: ProductList = {
 				pimiento California
 				pimiento de padrón
 				quingombó
+				rebozuelos
 				romanesco
+				salicornia
 				seta ostra
 				setas de cardo
+				setas shiitake
 				shiitake
 				tirabeque
 				tomate de rama
 				tomate raf
 				tomate rosa
+				tupinambo
 				yuca
 			`,
 			frozen: `
@@ -175,6 +183,7 @@ export const spanishProducts: ProductList = {
 				caqui
 				carambola
 				chirimoya
+				coco
 				fruta de la pasión
 				frutas del bosque
 				granada
@@ -199,9 +208,12 @@ export const spanishProducts: ProductList = {
 				níspero
 				papaya
 				pera conferencia
+				pera nashi
 				physalis
 				piña tropical
 				pitahaya
+				pitaya
+				plátano macho
 				pomelo
 				pomelo rosa
 				tamarillo
@@ -224,6 +236,7 @@ export const spanishProducts: ProductList = {
 			dry: `
 				albaricoques secos
 				arándanos deshidratados
+				arándanos secos
 				bayas de goji
 				ciruelas pasas
 				ciruelas secas
@@ -235,6 +248,7 @@ export const spanishProducts: ProductList = {
 				orejones
 				orejones de albaricoque
 				pasas de Corinto
+				pasas sultanas
 				piña deshidratada
 				plátano deshidratado
 				uvas pasas
@@ -356,11 +370,13 @@ export const spanishProducts: ProductList = {
 				alas de pollo
 				bacon ahumado
 				bacon en tiras
+				bresaola
 				butifarra
 				butifarra blanca
 				butifarra negra
 				cabrito
 				cadera de ternera
+				callos
 				carne de vaca
 				carne para estofar
 				carne picada de cerdo
@@ -376,6 +392,7 @@ export const spanishProducts: ProductList = {
 				chuletón
 				codorniz
 				conejo
+				confit de pato
 				cordero
 				costillar de cerdo
 				costillas de cerdo
@@ -415,6 +432,7 @@ export const spanishProducts: ProductList = {
 				mortadela de pistacho
 				mortadela en lonchas
 				muslo de pavo
+				muslos de pato
 				oreja de cerdo
 				ossobuco
 				paleta
@@ -430,11 +448,13 @@ export const spanishProducts: ProductList = {
 				pechuga de pavo en lonchas
 				pierna de cordero
 				pies de cerdo
+				pintada
 				pluma ibérica
 				pollo campero
 				pollo de corral
 				pollo troceado
 				presa ibérica
+				prosciutto
 				rabo de cerdo
 				rabo de toro
 				redondo de ternera
@@ -449,6 +469,7 @@ export const spanishProducts: ProductList = {
 				sobrasada de Mallorca
 				solomillo de ternera
 				tocino de cerdo
+				zarajos
 			`,
 			frozen: `
 				alitas de pollo congeladas
@@ -513,6 +534,7 @@ export const spanishProducts: ProductList = {
 			fresh: `
 				abadejo
 				almejas
+				ancas de rana
 				atún rojo
 				bacalao ahumado
 				bacalao desalado
@@ -522,11 +544,13 @@ export const spanishProducts: ProductList = {
 				bogavante
 				bonito
 				boquerón
+				buey de mar
 				caballa
 				calamares limpios
 				cangrejo
 				cangrejo de río
 				carabineros
+				caracoles
 				cazón
 				centollo
 				cherne
@@ -539,6 +563,8 @@ export const spanishProducts: ProductList = {
 				emperador
 				gallo
 				gambas blancas
+				gulas
+				huevas de lumpo
 				jurel
 				langosta
 				lenguadina
@@ -552,6 +578,7 @@ export const spanishProducts: ProductList = {
 				ostras
 				palitos de surimi
 				panga
+				percebes
 				pescadilla
 				pescado azul
 				pescado blanco
@@ -571,6 +598,7 @@ export const spanishProducts: ProductList = {
 				sepia
 				tiburón
 				tilapia
+				trucha ahumada
 				vieiras
 				zamburiñas
 			`,
@@ -679,16 +707,20 @@ export const spanishProducts: ProductList = {
 				mozzarella fresca
 				mozzarella rallada
 				nata agria
+				panna cotta
 				parmesano rallado
 				pecorino
 				petit suisse
 				postre de chocolate
+				postre de soja
 				postre de vainilla
 				queso brie
 				queso burgos
 				queso cheddar
 				queso cottage
+				queso de cabrales
 				queso de oveja
+				queso de tetilla
 				queso edam
 				queso emmental
 				queso emmental rallado
@@ -703,6 +735,7 @@ export const spanishProducts: ProductList = {
 				queso manchego curado
 				queso manchego semicurado
 				queso para fundir
+				queso para raclette
 				queso para untar
 				queso philadelphia
 				queso ricotta
@@ -714,6 +747,8 @@ export const spanishProducts: ProductList = {
 				queso vegano
 				requesón
 				ricotta
+				scamorza
+				skyr
 				tetilla
 				yakult
 				yema de huevo
@@ -1004,15 +1039,18 @@ export const spanishProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				babka
 				bagel
 				baguette
 				bimbo
+				blinis
 				bollo
 				bollo de leche
 				bollo suizo
 				brioche
 				chapata
 				croissants de mantequilla
+				focaccia
 				levadura fresca
 				napolitana
 				napolitanas de chocolate
@@ -1041,8 +1079,10 @@ export const spanishProducts: ProductList = {
 				pan naan
 				pan rústico
 				pan sin gluten
+				pandoro
 				panecillo
 				panecillos de hamburguesa
+				stollen
 				tortilla de maíz
 				wraps integrales
 			`,
@@ -1052,6 +1092,7 @@ export const spanishProducts: ProductList = {
 				pan congelado
 			`,
 			dry: `
+				agar agar
 				agua de azahar
 				agua de rosas
 				azúcar avainillado
@@ -1067,9 +1108,12 @@ export const spanishProducts: ProductList = {
 				colorante alimentario
 				cremor tártaro
 				edulcorante
+				extracto de vainilla
 				fécula de maíz
 				fécula de patata
 				fondant
+				gelatina en hojas
+				goma xantana
 				harina de arroz
 				harina de avena
 				harina de castaña
@@ -1082,6 +1126,8 @@ export const spanishProducts: ProductList = {
 				levadura en polvo
 				levadura seca
 				maicena
+				masa madre
+				pan crujiente
 				pan tostado integral
 				pasta de azúcar
 				picos de pan
@@ -1186,6 +1232,7 @@ export const spanishProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				canapés
 				canelones
 				cocido madrileño
 				crema de calabaza
@@ -1200,7 +1247,9 @@ export const spanishProducts: ProductList = {
 				ensalada de quinoa
 				ensalada mixta
 				gazpacho andaluz
+				hamburguesas veganas
 				hamburguesas vegetales
+				hojas de parra rellenas
 				lasagna
 				masa brisa
 				masa de empanada
@@ -1208,11 +1257,13 @@ export const spanishProducts: ProductList = {
 				masa de tarta
 				masa para pizza
 				masa quebrada
+				musaka
 				paella
 				pizza de jamón y queso
 				pizza fresca
 				pollo al ajillo
 				pollo asado
+				salchichas veganas
 				salmorejo
 				seitán
 				sopa
@@ -1605,13 +1656,20 @@ export const spanishProducts: ProductList = {
 				fideos de sopa
 				fideos de trigo
 				fideos finos
+				fideos konjac
+				fideos soba
+				fideos udon
 				fideuá
+				fonio
 				frijoles negros
 				frijoles pintos
 				fusilli
 				garbanzos secos
 				guisantes secos
 				habas secas
+				judías azuki
+				judías carillas
+				judías mungo
 				judías pintas
 				judiones
 				judiones de La Granja
@@ -1693,11 +1751,14 @@ export const spanishProducts: ProductList = {
 				atún al natural
 				atún claro en aceite
 				atún en aceite de oliva
+				berberechos al natural
 				berberechos en conserva
 				berberechos en lata
+				bisque de bogavante
 				bonito del norte
 				bonito del norte en aceite
 				bonito en aceite
+				brotes de bambú
 				caballa en aceite
 				caballa en lata
 				calamares en su tinta
@@ -1707,6 +1768,7 @@ export const spanishProducts: ProductList = {
 				champiñones en lata
 				cocido en lata
 				corazones de alcachofa
+				corned beef
 				espárragos blancos en bote
 				espárragos en lata
 				espárragos verdes en conserva
@@ -1716,6 +1778,7 @@ export const spanishProducts: ProductList = {
 				garbanzos guisados
 				guisantes en conserva
 				guisantes en lata
+				hígado de bacalao
 				judías blancas cocidas
 				judías verdes en bote
 				judías verdes en conserva
@@ -1729,6 +1792,7 @@ export const spanishProducts: ProductList = {
 				mejillones en conserva
 				mejillones en lata
 				menestra en lata
+				palmitos
 				paté de atún
 				paté de sardinas
 				pimiento morrón en bote
@@ -1931,6 +1995,8 @@ export const spanishProducts: ProductList = {
 				jalapeños
 				jalapeños en vinagre
 				jengibre molido
+				levadura nutricional
+				limones en conserva
 				mayonesa light
 				mejorana
 				mezcla de especias
@@ -1977,6 +2043,7 @@ export const spanishProducts: ProductList = {
 				salsa de soja baja en sal
 				salsa de tomate
 				salsa hoisin
+				salsa holandesa
 				salsa inglesa
 				salsa rosa
 				salsa teriyaki
@@ -2000,6 +2067,9 @@ export const spanishProducts: ProductList = {
 				vinagre de sidra
 				vinagre de vino blanco
 				vinagre de vino tinto
+				wasabi
+				zaatar
+				zumaque
 			`,
 		},
 		examples: {
@@ -2120,8 +2190,13 @@ export const spanishProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				buñuelos
 				churros
+				milhojas
+				petisús
+				profiteroles
 				tarta de queso
+				tarta de Santiago
 			`,
 			frozen: `
 				Calippo
@@ -2136,6 +2211,7 @@ export const spanishProducts: ProductList = {
 				helado de turrón
 				helado de vainilla
 				helado de yogur
+				helado mochi
 				Magnum
 				polo de fresa
 				polos
@@ -2145,7 +2221,9 @@ export const spanishProducts: ProductList = {
 				tarta helada
 			`,
 			dry: `
+				amaretti
 				arroz inflado
+				baklava
 				barquillos
 				bizcocho
 				bizcocho de limón
@@ -2155,6 +2233,7 @@ export const spanishProducts: ProductList = {
 				bombones
 				brownie
 				cabello de ángel
+				calendario de adviento
 				caramelos de café
 				caramelos de menta
 				cereales de chocolate
@@ -2178,10 +2257,12 @@ export const spanishProducts: ProductList = {
 				corn flakes
 				crema de avellanas
 				crema de cacao y avellanas
+				delicias turcas
 				donuts
 				dulce de leche
 				dulce de membrillo
 				ensaimada
+				estevia
 				Ferrero Rocher
 				frutas en almíbar
 				galletas con pepitas de chocolate
@@ -2197,6 +2278,7 @@ export const spanishProducts: ProductList = {
 				gelatina de sobre
 				gelatina en polvo
 				granola de chocolate
+				halva
 				Haribo
 				jarabe de maíz
 				Kinder
@@ -2205,6 +2287,7 @@ export const spanishProducts: ProductList = {
 				macedonia en lata
 				mandarinas en almíbar
 				mantecados
+				marrón glacé
 				mazapán
 				melaza
 				melocotón en almíbar
@@ -2220,6 +2303,7 @@ export const spanishProducts: ProductList = {
 				miel de flores
 				miel de romero
 				muesli de frutas
+				nubes
 				ositos de goma
 				palmeras
 				palmeras de chocolate
@@ -2559,6 +2643,7 @@ export const spanishProducts: ProductList = {
 				almendras laminadas
 				almendras marcona
 				almendras tostadas
+				altramuces
 				aperitivos de maíz
 				avellanas
 				avellanas tostadas
@@ -2566,6 +2651,7 @@ export const spanishProducts: ProductList = {
 				bolitas de maíz
 				cacahuetes salados
 				cacahuetes tostados
+				cecina de vacuno en tiras
 				Cheetos
 				chía
 				chicharrones
@@ -2584,6 +2670,7 @@ export const spanishProducts: ProductList = {
 				nueces peladas
 				palomitas de microondas
 				palomitas dulces
+				pan de gambas
 				patatas chips
 				patatas fritas de bolsa
 				patatas fritas de bolsa sabor queso
@@ -2723,6 +2810,7 @@ export const spanishProducts: ProductList = {
 				anís
 				anís del Mono
 				Aquarius
+				armañac
 				Baileys
 				bebida energética
 				bebida isotónica
@@ -2735,6 +2823,7 @@ export const spanishProducts: ProductList = {
 				café instantáneo
 				café molido descafeinado
 				cápsulas de café compatibles
+				cerveza de jengibre
 				cerveza de trigo
 				cerveza lager
 				cerveza negra
@@ -2755,6 +2844,7 @@ export const spanishProducts: ProductList = {
 				ginger ale
 				ginger beer
 				granadina
+				hidromiel
 				horchata
 				horchata de chufa
 				jarabe de granadina
@@ -2768,6 +2858,7 @@ export const spanishProducts: ProductList = {
 				Limoncello
 				matcha
 				mezcal
+				mojito
 				Monster
 				néctar
 				néctar de albaricoque
@@ -2775,6 +2866,8 @@ export const spanishProducts: ProductList = {
 				orujo
 				pacharán
 				Pepsi
+				piña colada
+				prosecco
 				Red Bull
 				refresco
 				ron
@@ -2999,48 +3092,81 @@ export const spanishProducts: ProductList = {
 			dry: `
 				abono para plantas
 				abrillantador
+				aceite de masaje
+				aceite de motor
+				aceites esenciales
 				acondicionador
+				alcoholímetro
+				alfombrilla de baño
 				algodón
 				alimento para pájaros
+				almohada
 				alpiste
 				ambientador
 				amoníaco
 				antimosquitos
 				antipolillas
+				apósitos para ampollas
+				árbol de Navidad
 				arena de gato
 				arena para gatos
 				aspirina
+				auriculares
+				autobronceador
+				bálsamo labial
 				bastoncillos de algodón
 				bayeta
+				betún
+				biberones
 				bolígrafos
+				bolsa de agua caliente
 				bolsas de cierre
 				bolsas de congelación
 				bolsas para congelar
 				bombillas
 				bombillas LED
+				bragas menstruales
 				bufanda
 				calcetines
+				calculadora
 				camiseta
 				cápsulas de lavavajillas
+				carbón para barbacoa
 				cargador
 				cartucho de tinta
 				cepillo de dientes
 				cerillas
+				champú antipiojos
+				chupete
 				cigarrillos
 				cinta adhesiva
+				collar antipulgas
 				colonia
+				colorete
 				comida para gatos
+				comida para peces
 				comida para perros
+				complementos alimenticios
 				compresas
+				compresas para incontinencia
+				copa menstrual
+				cordel de cocina
+				correa para perros
 				crema de manos
+				crema depilatoria
 				crema hidratante
+				crema para el pañal
 				crema solar
 				cuaderno
 				cubiertos desechables
+				delineador de ojos
+				descongelante
 				desinfectante
 				desodorante
 				detergente lavavajillas
 				detergente para ropa
+				discos de lactancia
+				edredón
 				enjuague bucal
 				esmalte de uñas
 				esponjas de cocina
@@ -3053,9 +3179,16 @@ export const spanishProducts: ProductList = {
 				gafas de sol
 				gel de afeitar
 				gel de ducha
+				globos
+				gomas para el pelo
+				gomina
+				gotas nasales
 				guantes de cocina
 				guantes de látex
 				guantes desechables
+				guirnalda de luces
+				heno
+				herbicida
 				hilo dental
 				ibuprofeno
 				insecticida
@@ -3064,18 +3197,24 @@ export const spanishProducts: ProductList = {
 				juguete
 				lápices
 				lentillas
+				leña
+				lima de uñas
 				limpiacristales
 				limpiador de suelos
 				limpiador multiusos
+				limpiaparabrisas
 				líquido de lentillas
+				magnesio en comprimidos
 				maquillaje
 				maquinilla de afeitar
 				máscara de pestañas
 				mechero
 				medias
+				memoria USB
 				pajitas
 				palillos
 				pañales
+				paño de microfibra
 				paños de cocina
 				pañuelos
 				pañuelos de papel
@@ -3085,7 +3224,10 @@ export const spanishProducts: ProductList = {
 				papel vegetal
 				paracetamol
 				paraguas
+				pastillas de encendido
 				pegamento
+				pellets de madera
+				percarbonato
 				perchas
 				perfume
 				pienso para gatos
@@ -3093,8 +3235,10 @@ export const spanishProducts: ProductList = {
 				pilas
 				pilas AA
 				pintalabios
+				pinzas de depilar
 				pinzas de la ropa
 				platos desechables
+				polvos de talco
 				preservativos
 				protegeslips
 				quitaesmalte
@@ -3103,23 +3247,32 @@ export const spanishProducts: ProductList = {
 				ramo de flores
 				regleta
 				repelente de mosquitos
+				ropa de cama
 				ropa interior
 				sal para lavavajillas
 				sartén
+				semillas de césped
+				semillas de tomate
 				servilletas de papel
+				silicona
 				snacks para perros
 				sobres
+				sombra de ojos
 				sustrato para plantas
 				tabaco
+				tacos de pared
 				tampones
+				tarjeta de memoria
 				termómetro
 				test de embarazo
 				tijeras
 				tiritas
+				toallas de baño
 				toallitas
 				toallitas húmedas
 				toallitas para bebé
 				tornillos
+				trampas para ratones
 				vasos desechables
 				velas
 				vitaminas

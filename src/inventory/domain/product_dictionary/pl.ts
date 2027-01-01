@@ -58,6 +58,7 @@ export const polishProducts: ProductList = {
 		names: {
 			fresh: `
 				boczniaki
+				boćwina
 				borowiki
 				bób
 				brukselka
@@ -65,14 +66,19 @@ export const polishProducts: ProductList = {
 				cebula czerwona
 				cebula dymka
 				chrzan korzeń
+				dynia makaronowa
+				dynia piżmowa
 				endywia
 				fasolka żółta
+				grzyby shiitake
 				jarmuż
 				kalarepa
 				kapusta czerwona
+				kapusta pak choi
 				kapusta włoska
 				karczochy
 				kiełki
+				kiełki fasoli mung
 				kiełki rzodkiewki
 				kukurydza cukrowa
 				kurki
@@ -88,11 +94,14 @@ export const polishProducts: ProductList = {
 				pomidor gruntowy
 				radicchio
 				roszponka
+				rukiew wodna
 				rzepa
 				rzodkiew czarna
 				sałata rzymska
 				seler naciowy
 				shiitake
+				skorzonera
+				soliród
 				szalotka
 				szczaw
 				szparagi białe
@@ -209,6 +218,7 @@ export const polishProducts: ProductList = {
 				figi świeże
 				granat
 				gruszka konferencja
+				gruszka nashi
 				guawa
 				jabłko antonówka
 				jabłko gala
@@ -218,16 +228,23 @@ export const polishProducts: ProductList = {
 				jeżyny
 				kaki
 				kiwi żółte
+				kokos
 				liczi
 				mandarynki hiszpańskie
 				marakuja
+				miechunka
+				mirabelki
 				morele
 				papaja
+				pigwa
+				pitaja
+				plantan
 				pomelo
 				porzeczka
 				porzeczki czarne
 				porzeczki czerwone
 				rambutan
+				renklody
 				śliwka węgierka
 				winogrona białe
 				winogrona czerwone
@@ -249,6 +266,8 @@ export const polishProducts: ProductList = {
 				ananas suszony
 				czarne porzeczki suszone
 				daktyle
+				daktyle medjool
+				jagody goji
 				mieszanka suszonych owoców
 				morele suszone
 				owoce goji
@@ -334,13 +353,16 @@ export const polishProducts: ProductList = {
 				boczek parzony
 				boczek surowy
 				boczek w plastrach
+				bresaola
 				chorizo
 				cielęcina
 				cielęcina na gulasz
 				filet z kaczki
+				foie gras
 				frankfurterki
 				gęś
 				golonka
+				golonka jagnięca
 				indyk cały
 				jagnięcina
 				kabanosy drobiowe
@@ -370,12 +392,16 @@ export const polishProducts: ProductList = {
 				pastrami
 				pasztet
 				pasztet drobiowy
+				perliczka
 				pieczeń rzymska
 				pierś indycza
+				pierś z kaczki
 				polędwica sopocka
 				polędwica wieprzowa
 				polędwica wołowa
+				policzki wołowe
 				prosciutto
+				przepiórka
 				rostbef
 				rumsztyk
 				salceson
@@ -394,6 +420,7 @@ export const polishProducts: ProductList = {
 				szynka wieprzowa gotowana
 				szynka z kością
 				udka kacze
+				udka z kaczki
 				udko indycze
 				udziec barani
 				wątróbka drobiowa
@@ -461,39 +488,50 @@ export const polishProducts: ProductList = {
 				dorada
 				flądra
 				halibut
+				homar
 				ikra czerwona
 				ikra pstrąga
 				kalmary
 				karp
+				kawior z tasza
 				krab
 				krewetki gotowane
 				krewetki królewskie
 				krewetki surowe
 				labraks
+				langustynki
 				leszcz
 				łosoś atlantycki
 				łosoś gravlax
 				łosoś w plastrach
 				małże
 				okoń
+				okoń morski
 				ostrygi
+				ośmiornica
 				paluszki krabowe
 				paluszki surimi
 				płastuga
+				płaszczka
+				przegrzebki
 				pstrąg wędzony
 				ryba wędzona
 				sandacz
+				sercówki
 				sum
 				szczupak
 				szprot wędzony
 				śledzie w zalewie octowej
 				śledź marynowany
 				śledź solony
+				ślimaki
 				tilapia
 				tuńczyk filet
 				tuńczyk świeży
 				tuńczyk w plastrach
 				węgorz wędzony
+				żabie udka
+				żabnica
 			`,
 			frozen: `
 				dorsz mrożony
@@ -551,16 +589,21 @@ export const polishProducts: ProductList = {
 				białka jaj w kartonie
 				budyń w kubku
 				bundz
+				burrata
 				cheddar
 				crème fraîche
 				deser mleczny
+				deser sojowy
 				edam
 				emmental
+				gorgonzola
+				halloumi
 				jajka ekologiczne
 				jajka przepiórcze
 				jajka wiejskie
 				jogurt pitny
 				jogurt wanilia
+				manchego
 				margaryna do smarowania
 				mascarpone
 				masło extra
@@ -574,12 +617,15 @@ export const polishProducts: ProductList = {
 				mozzarella light
 				pecorino
 				ricotta
+				scamorza
 				ser brie
 				ser cottage
+				ser do raclette
 				ser halloumi
 				ser kozi
 				ser topiony
 				ser topiony w plastrach
+				ser wegański
 				ser żółty tarty
 				serek Danio
 				serek mascarpone
@@ -776,8 +822,10 @@ export const polishProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				babka
 				bajgiel
 				bajgle
+				bliny
 				bułeczki do hot dogów
 				bułka do hamburgera
 				bułka do hot doga
@@ -800,6 +848,7 @@ export const polishProducts: ProductList = {
 				chleb kukurydziany
 				chleb orkiszowy
 				chleb pełnoziarnisty
+				chleb pita
 				chleb słonecznikowy
 				chleb tostowy pełnoziarnisty
 				chleb wiejski
@@ -807,17 +856,21 @@ export const polishProducts: ProductList = {
 				chleb z suszonymi pomidorami
 				chleb z ziarnami
 				chleb żytnio-pszenny
+				chlebek naan
 				ciabatta
 				ciabatta mini
 				croissant
 				focaccia
 				kajzerka pełnoziarnista
 				naan
+				pandoro
+				panettone
 				pieczywo żytnie
 				pita
 				pumpernikiel
 				rogal francuski
 				rogalik maślany
+				strucla
 				tortilla kukurydziana
 				tortilla pszenna
 				wrap
@@ -830,9 +883,11 @@ export const polishProducts: ProductList = {
 				cukier demerara
 				cukier kokosowy
 				cukier trzcinowy
+				ekstrakt waniliowy
 				erytrytol
 				groszek ptysiowy
 				grzanki
+				guma ksantanowa
 				kakao gorzkie
 				ksylitol
 				lukier
@@ -866,6 +921,7 @@ export const polishProducts: ProductList = {
 				wafle ryżowe
 				wanilia laska
 				wiórki czekoladowe
+				zakwas
 				żelatyna
 			`,
 		},
@@ -948,24 +1004,36 @@ export const polishProducts: ProductList = {
 				ciasto drożdżowe
 				ciasto na pierogi
 				flaki
+				gazpacho
+				gołąbki w liściach winogron
 				kotlet mielony
 				kotlety z tofu
 				krupnik
 				lasagne
+				musaka
 				naleśniki gotowe
 				pierogi z kapustą i grzybami
 				pierogi z kaszą
 				pierogi z serem
 				pierogi z soczewicą
 				pierogi z ziemniakami
+				pierożki gyoza
 				pizza margherita
 				pulpety
 				ravioli
+				sajgonki
 				sałatka cezar
 				sałatka grecka
+				samosy
+				seitan
+				sushi
+				tapas
+				tempeh
 				tofu jedwabne
 				tofu wędzone
 				tortellini
+				wegańskie burgery
+				wegańskie kiełbaski
 				zapiekanka makaronowa
 				zupa brokułowa
 				zupa grochowa
@@ -1241,11 +1309,15 @@ export const polishProducts: ProductList = {
 				amarantus
 				bób suszony
 				bulgur
+				cannelloni
+				dziki ryż
 				fasola adzuki
+				fasola azuki
 				fasola czarna
 				fasola jaś
 				fasola mung
 				fasola piękny jaś
+				fonio
 				groch łuskany
 				groch suchy
 				kasza kukurydziana
@@ -1259,6 +1331,7 @@ export const polishProducts: ProductList = {
 				makaron gniazdka
 				makaron jajeczny
 				makaron kokardki
+				makaron konjac
 				makaron lazanki
 				makaron linguine
 				makaron muszelki
@@ -1273,6 +1346,7 @@ export const polishProducts: ProductList = {
 				makaron udon
 				makaron wstążki
 				nudle chińskie
+				orkisz
 				otręby owsiane
 				otręby pszenne
 				płatki gryczane
@@ -1295,6 +1369,7 @@ export const polishProducts: ProductList = {
 				tapioka
 				zarodki pszenne
 				ziemniaki suszone
+				zupki instant
 			`,
 		},
 		examples: {
@@ -1363,6 +1438,7 @@ export const polishProducts: ProductList = {
 		],
 		names: {
 			dry: `
+				bisque z homara
 				bób w puszce
 				ciecierzyca gotowana w słoiku
 				fasola biała w puszce
@@ -1374,6 +1450,7 @@ export const polishProducts: ProductList = {
 				groszek cukrowy w puszce
 				groszek z marchewką w puszce
 				gulasz wieprzowy w puszce
+				jackfruit
 				karczochy w słoiku
 				łosoś różowy w puszce
 				łosoś w puszce
@@ -1382,6 +1459,7 @@ export const polishProducts: ProductList = {
 				paprykarz szczeciński
 				passata z bazylią
 				pasztet w puszce
+				pędy bambusa
 				pieczarki plastry w puszce
 				pieczarki w puszce
 				pomidory bez skórki w puszce
@@ -1391,11 +1469,14 @@ export const polishProducts: ProductList = {
 				sardynki w pomidorach
 				sardynki w puszce
 				sardynki w sosie pomidorowym
+				serca palmowe
 				soczewica w puszce
 				soczewica zielona w puszce
 				szparagi w puszce
 				szprot w puszce
 				tuńczyk w sosie własnym
+				wątróbka z dorsza
+				wołowina w puszce
 				zielony groszek w puszce
 			`,
 		},
@@ -1553,6 +1634,7 @@ export const polishProducts: ProductList = {
 				kapary
 				kardamon
 				ketchup pikantny
+				kiszone cytryny
 				kmin rzymski
 				kminek
 				kminek mielony
@@ -1588,6 +1670,8 @@ export const polishProducts: ProductList = {
 				pieprz cytrynowy
 				pieprz różowy
 				pieprz ziołowy
+				płatki drożdżowe
+				prażona cebulka
 				przyprawa do grilla
 				przyprawa do kurczaka
 				przyprawa do mięsa
@@ -1596,6 +1680,7 @@ export const polishProducts: ProductList = {
 				przyprawa do zup
 				przyprawa piernikowa
 				przyprawa Vegeta
+				ras el hanout
 				rozmaryn suszony
 				sos barbecue
 				sos BBQ
@@ -1606,6 +1691,7 @@ export const polishProducts: ProductList = {
 				sos do pizzy
 				sos do sushi
 				sos hoisin
+				sos holenderski
 				sos ketchupowy
 				sos ostry
 				sos ostrygowy
@@ -1621,11 +1707,13 @@ export const polishProducts: ProductList = {
 				sos z ananasem
 				sól himalajska
 				sól morska
+				sumak
 				szafran
 				szałwia
 				tahini
 				tymianek suszony
 				wasabi
+				zatar
 				zioła włoskie
 			`,
 		},
@@ -1742,13 +1830,23 @@ export const polishProducts: ProductList = {
 			{ name: 'Wafle', quantity: 1, unit: 'piece', container: 'packet', aliases: ['wafelki', 'prince polo'] },
 		],
 		names: {
+			fresh: `
+				eklery
+				karpatka
+				ptysie
+			`,
 			frozen: `
 				lody czekoladowe
+				lody mochi
+				lody na patyku
 				lody waniliowe
+				sorbet cytrynowy
 			`,
 			dry: `
+				amaretti
 				ananas w kawałkach w puszce
 				ananas w puszce
+				baklawa
 				baton musli
 				batonik
 				biszkopty
@@ -1770,13 +1868,17 @@ export const polishProducts: ProductList = {
 				dżem z czarnej porzeczki
 				gęsty dżem z pigwy
 				gumy do żucia
+				kalendarz adwentowy
+				kasztany kandyzowane
 				kompot w puszce
 				konfitura wiśniowa
 				krem kakaowy
 				lizaki
+				lukrecja
 				mandarynki w puszce
 				marmolada
 				melasa
+				migdały w cukrze
 				miód akacjowy
 				miód gryczany
 				miód rzepakowy
@@ -1784,10 +1886,12 @@ export const polishProducts: ProductList = {
 				morele w puszce
 				nugat
 				pianki marshmallow
+				pierniki
 				powidła śliwkowe
 				praliny
 				rachatłukum
 				rurki waflowe
+				stewia
 				syrop klonowy
 				syrop z agawy
 				wafelek
@@ -1927,10 +2031,14 @@ export const polishProducts: ProductList = {
 				tzatziki
 			`,
 			dry: `
+				chipsy bananowe
+				chipsy krewetkowe
 				chipsy ziemniaczane
 				chrupki kukurydziane
 				chrupki kukurydziane słone
 				chrupki ryżowe
+				krakersy ryżowe
+				łubin w zalewie
 				nasiona chia
 				nasiona dyni
 				nasiona konopi
@@ -1938,7 +2046,9 @@ export const polishProducts: ProductList = {
 				oliwki czarne
 				oliwki nadziewane
 				orzechy laskowe
+				orzechy makadamia
 				orzeszki arachidowe
+				orzeszki piniowe
 				orzeszki w miodzie
 				orzeszki ziemne solone
 				pestki arbuza
@@ -1950,6 +2060,7 @@ export const polishProducts: ProductList = {
 				prażynki
 				sezam
 				siemię lniane
+				suszona wołowina
 				ziarna słonecznika łuskane
 			`,
 		},
@@ -1998,7 +2109,9 @@ export const polishProducts: ProductList = {
 				smoothie owocowe
 			`,
 			dry: `
+				armaniak
 				bitter
+				cava
 				cola bez cukru
 				cola vanilla
 				cola zero
@@ -2025,28 +2138,38 @@ export const polishProducts: ProductList = {
 				kawa robusta
 				kawa zbożowa
 				kawa ziarnista Lavazza
+				kombucha
 				kompot
 				Kubuś
 				lemoniada
 				likier miętowy
+				limoncello
 				Lipton
+				miód pitny
 				Mirinda
+				mojito
 				nalewka
 				napój energetyczny
+				napój izotoniczny
 				nektar brzoskwiniowy
 				Nescafé
 				Nesquik
 				Oshee
 				Pepsi bez cukru
+				piña colada
 				piwo bezalkoholowe
 				piwo ciemne
+				piwo imbirowe
 				piwo jasne
 				piwo kraftowe
 				piwo mocne
 				piwo pszeniczne
 				prosecco
 				Red Bull
+				rooibos
 				rum
+				sake
+				sangria
 				Schweppes
 				shake proteinowy
 				sok ananasowy
@@ -2061,6 +2184,7 @@ export const polishProducts: ProductList = {
 				sok z czarnej porzeczki
 				sok z mango
 				Sprite
+				spritz
 				syrop cytrynowy
 				syrop grenadinowy
 				syrop miętowy
@@ -2071,6 +2195,7 @@ export const polishProducts: ProductList = {
 				tonik
 				tonik bez cukru
 				Tymbark
+				wermut
 				whisky
 				wino musujące
 				wino owocowe
@@ -2204,19 +2329,28 @@ export const polishProducts: ProductList = {
 		names: {
 			dry: `
 				Ajax
+				alkomat
 				Always wkładki
 				Ariel
 				aspiryna
+				balony
+				balsam do ust
 				baterie AA
 				baterie AAA
 				bielizna
 				bukiet kwiatów
+				butelki dla niemowląt
+				choinka
 				chusteczki dla dzieci
 				chusteczki nawilżane
+				cienie do powiek
 				dezodorant
 				długopisy
 				Domestos
 				doniczka
+				drewno opałowe
+				dywanik łazienkowy
+				eyeliner
 				Fairy
 				farba do włosów
 				Finish tabletki
@@ -2224,43 +2358,64 @@ export const polishProducts: ProductList = {
 				folia do zamrażania
 				foremki papierowe do muffinek
 				gąbka kuchenna
+				gumki do włosów
 				gumki recepturki
 				ibuprofen
+				kalkulator
 				karma dla kota
 				karma dla królika
 				karma dla psa
 				karma dla ptaków
 				karma dla rybek
+				karta pamięci
 				klamerki do bielizny
 				klej
+				kołdra
+				kołki rozporowe
 				koperty
 				kostka do WC
 				koszulka
 				krem do butów
+				krem do depilacji
 				krem do rąk
+				krem na odparzenia
 				krem przeciwsłoneczny
+				krople do nosa
 				krople do oczu
+				kubeczek menstruacyjny
 				kubki jednorazowe
+				kulki na mole
 				kwiaty
 				lakier do paznokci
+				lampki choinkowe
 				ładowarka
+				magnez w tabletkach
+				majtki menstruacyjne
 				maść
 				miotła
 				mop
 				mydło antybakteryjne
 				mydło w kostce
 				nabłyszczacz do zmywarki
+				nadwęglan sodu
+				nasiona pomidorów
+				nasiona trawy
 				nawóz do kwiatów
 				neutralizator zapachów
 				nici dentystyczne
 				nożyczki
 				nożyczki kuchenne
 				obroża
+				obroża przeciw pchłom
 				odkamieniacz
+				odmrażacz do szyb
 				odświeżacz do WC
 				odświeżacz powietrza
 				odżywka do włosów
 				okulary przeciwsłoneczne
+				olej silnikowy
+				olejek do masażu
+				olejki eteryczne
 				ołówki
 				Pampers
 				papier do drukarki
@@ -2270,13 +2425,19 @@ export const polishProducts: ProductList = {
 				papilotki
 				paracetamol
 				parasol
+				pasta do butów
 				patelnia
 				patyczki kosmetyczne
+				pellet
+				pendrive
 				perfumy
 				Persil
+				pęseta
 				pianka do mycia podłóg
 				pieluchy
+				pilnik do paznokci
 				plastry
+				plastry na pęcherze
 				płyn do dezynfekcji
 				płyn do dezynfekcji rąk
 				płyn do mebli
@@ -2289,43 +2450,59 @@ export const polishProducts: ProductList = {
 				płyn do WC
 				płyn do zmywarki
 				podkład do twarzy
+				poduszka
 				pojemniki na żywność
 				pomadka
+				pościel
 				prezerwatywy
 				proszek do zmywarki
 				przedłużacz
 				przysmaki dla kota
 				przysmaki dla psa
+				puder dla niemowląt
+				pułapki na myszy
 				rajstopy
+				ręczniki kąpielowe
 				rękaw do pieczenia
 				rękawice gumowe
 				rękawice jednorazowe
+				rozpałka
+				róż do policzków
+				samoopalacz
 				saszetki dla kota
 				serwetki
 				siano dla gryzoni
+				silikon
 				skarpetki
 				słomki
+				słuchawki
+				smoczek
 				smycz
 				soczewki kontaktowe
 				sól do zmywarki
 				spray na komary
+				suplementy diety
 				syrop na kaszel
 				szampon
 				szampon dla psa
+				szampon na wszy
 				szczoteczka do zębów
 				szczoteczki do butów
 				szczotka do WC
 				szmatka do podłogi
 				szminka
+				sznurek kuchenny
 				sztućce jednorazowe
 				ściereczki do kurzu
 				ścierki z mikrofibry
 				środek do czyszczenia piekarnika
+				środek na chwasty
 				śruby
 				świeczki
 				tabletki na gardło
 				talerze jednorazowe
 				taśma klejąca
+				termofor
 				termometr
 				test ciążowy
 				torebki do mrożenia
@@ -2334,13 +2511,17 @@ export const polishProducts: ProductList = {
 				tusz do rzęs
 				Vanish
 				wata kosmetyczna
+				węgiel do grilla
 				wiadro
 				wieszaki
 				witaminy
 				wkład do mopa
+				wkładki laktacyjne
+				wkładki na nietrzymanie moczu
 				wkłady do odświeżacza
 				woreczki strunowe
 				worki do kosza
+				wycieraczki samochodowe
 				zabawka
 				zapalniczka
 				zapałki
@@ -2351,6 +2532,7 @@ export const polishProducts: ProductList = {
 				znicze
 				żarówki
 				żel antybakteryjny
+				żel do włosów
 				żel pod prysznic
 				żwir do akwarium
 				żwirek dla kota

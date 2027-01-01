@@ -66,11 +66,13 @@ export const englishProducts: ProductList = {
 				chicory
 				chillies
 				cos lettuce
+				daikon
 				french beans
 				fresh peas
 				garlic bulb
 				green chilli
 				green peppers
+				jerusalem artichokes
 				king edward potatoes
 				kohlrabi
 				ladies fingers
@@ -91,8 +93,10 @@ export const englishProducts: ProductList = {
 				runner beans
 				salad bag
 				salad potatoes
+				samphire
 				savoy cabbage
 				shiitake mushrooms
+				spaghetti squash
 				sprouts
 				sugar snap peas
 				swiss chard
@@ -200,10 +204,18 @@ export const englishProducts: ProductList = {
 				gala apples
 				gooseberries
 				green grapes
+				greengages
 				honeydew melon
+				nashi pear
 				papaya
+				persimmon
+				physalis
+				plantain
+				pomelo
+				quince
 				red grapes
 				redcurrants
+				star fruit
 			`,
 			frozen: `
 				frozen blackcurrants
@@ -225,6 +237,8 @@ export const englishProducts: ProductList = {
 				dried figs
 				dried mango
 				dried pineapple
+				goji berries
+				medjool dates
 				mixed dried fruit
 				prunes
 			`,
@@ -296,6 +310,7 @@ export const englishProducts: ProductList = {
 				chicken slices
 				chicken thigh fillets
 				chipolatas
+				confit duck
 				cooking chorizo
 				coppa
 				cumberland sausages
@@ -305,9 +320,11 @@ export const englishProducts: ProductList = {
 				faggots
 				fillet steak
 				flank steak
+				foie gras
 				frankfurters
 				gammon
 				gammon steaks
+				guinea fowl
 				haggis
 				honey roast ham
 				hot dogs
@@ -315,12 +332,15 @@ export const englishProducts: ProductList = {
 				lamb leg
 				lamb mince
 				lamb neck fillet
+				lamb shanks
 				lamb shoulder
 				lambs liver
 				lardons
 				lean beef mince
 				liver
 				mortadella
+				nduja
+				ox cheeks
 				oxtail
 				pastrami
 				pate
@@ -330,17 +350,21 @@ export const englishProducts: ProductList = {
 				pork ribs
 				pork sausages
 				pork shoulder
+				quail
 				rabbit
 				ribeye steak
+				salt beef
 				serrano ham
 				silverside
 				sliced ham
 				smoked bacon
 				spare ribs
+				speck
 				spicy sausages
 				stewing steak
 				topside
 				toulouse sausages
+				tripe
 				turkey breast
 				turkey crown
 				turkey mince
@@ -396,6 +420,8 @@ export const englishProducts: ProductList = {
 		names: {
 			fresh: `
 				calamari
+				clams
+				cockles
 				cod fillet
 				cod loin
 				crab
@@ -406,17 +432,25 @@ export const englishProducts: ProductList = {
 				kippers
 				langoustines
 				lobster
+				lumpfish caviar
 				monkfish
+				octopus
+				oysters
 				plaice
 				pollock
+				potted shrimp
 				raw prawns
 				salmon steaks
 				sea bream
+				skate
 				smoked haddock
+				smoked trout
+				snails
 				squid
 				swordfish
 				tiger prawns
 				undyed smoked haddock
+				whelks
 				whitebait
 			`,
 			frozen: `
@@ -482,6 +516,7 @@ export const englishProducts: ProductList = {
 			fresh: `
 				babybel
 				buffalo mozzarella
+				burrata
 				cathedral city
 				cheese slices
 				cheese string
@@ -512,6 +547,7 @@ export const englishProducts: ProductList = {
 				large eggs
 				low fat yogurt
 				lurpak
+				manchego
 				mature cheddar
 				medium eggs
 				mild cheddar
@@ -526,8 +562,11 @@ export const englishProducts: ProductList = {
 				plant based yogurt
 				quail eggs
 				red leicester
+				scamorza
+				soya dessert
 				spreadable butter
 				stork
+				stracciatella cheese
 				strawberry yogurt
 				strong cheddar
 				vanilla yogurt
@@ -634,18 +673,24 @@ export const englishProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				babka
+				blinis
 				bloomer
+				brioche buns
 				ciabatta
 				cob loaf
 				crusty rolls
 				flatbread
+				focaccia
 				fresh yeast
 				granary bread
 				muffins
 				multiseed bread
 				pancakes
+				pandoro
 				pita bread
 				pizza base
+				potato farls
 				rustic loaf
 				scones
 				seeded bread
@@ -665,6 +710,7 @@ export const englishProducts: ProductList = {
 				frozen naan
 			`,
 			dry: `
+				agar agar
 				almond flour
 				besan
 				chickpea flour
@@ -696,12 +742,14 @@ export const englishProducts: ProductList = {
 				rye flour
 				ryvita
 				soft brown sugar
+				sourdough starter
 				spelt flour
 				sprinkles
 				sugar cubes
 				vanilla essence
 				vanilla pod
 				wholewheat flour
+				xanthan gum
 			`,
 		},
 		examples: {
@@ -772,11 +820,17 @@ export const englishProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				canapes
 				cookie dough
 				filo pastry
 				fresh pizza
 				pie crust
+				pierogi
 				ready to roll pastry
+				seitan
+				stuffed vine leaves
+				tapas
+				vegan burgers
 				vegetarian sausages
 			`,
 			frozen: `
@@ -1051,11 +1105,15 @@ export const englishProducts: ProductList = {
 				potato wedges
 			`,
 			dry: `
+				aduki beans
+				amaranth
 				barley
+				black eyed beans
 				black eyed peas
 				brown lentils
 				buckwheat
 				bulgar wheat
+				cannelloni tubes
 				conchiglie
 				cornmeal
 				dried black beans
@@ -1067,12 +1125,14 @@ export const englishProducts: ProductList = {
 				easy cook rice
 				farfalle
 				farro
+				fonio
 				freekeh
 				glass noodles
 				green lentils
 				instant mash
 				jasmine rice
 				jumbo oats
+				konjac noodles
 				linguine
 				mashed potato powder
 				microwave rice
@@ -1152,14 +1212,17 @@ export const englishProducts: ProductList = {
 				cannellini beans
 				chilli con carne tin
 				chopped tomatoes tin
+				cod liver
 				corned beef
 				flageolet beans
 				haricot beans
 				heinz baked beans
+				jackfruit
 				jarred roasted red peppers
 				mixed beans
 				mushy peas
 				new potatoes tinned
+				palm hearts
 				peas tinned
 				peppers in brine
 				pilchards
@@ -1168,6 +1231,7 @@ export const englishProducts: ProductList = {
 				ravioli in tin
 				red kidney beans
 				roasted peppers in jar
+				sardines in oil
 				sardines in tomato sauce
 				spaghetti hoops
 				spaghetti in tomato sauce
@@ -1308,6 +1372,7 @@ export const englishProducts: ProductList = {
 				cooking oil
 				coriander seeds
 				cranberry sauce
+				crispy fried onions
 				cumin seeds
 				curry paste
 				dark soy sauce
@@ -1328,6 +1393,7 @@ export const englishProducts: ProductList = {
 				extra virgin olive oil
 				fajita seasoning
 				fennel seeds
+				fig chutney
 				fish sauce
 				five spice
 				flaky sea salt
@@ -1341,6 +1407,7 @@ export const englishProducts: ProductList = {
 				ground cumin
 				ground turmeric
 				groundnut oil
+				harissa
 				hellmanns
 				hoisin sauce
 				horseradish
@@ -1359,6 +1426,7 @@ export const englishProducts: ProductList = {
 				mint sauce
 				mixed spice
 				mustard seeds
+				nutritional yeast
 				onion powder
 				oxo
 				oyster sauce
@@ -1368,6 +1436,8 @@ export const englishProducts: ProductList = {
 				piccalilli
 				pickled onions
 				pizza sauce
+				preserved lemons
+				ras el hanout
 				red pesto
 				red wine vinegar
 				relish
@@ -1379,6 +1449,7 @@ export const englishProducts: ProductList = {
 				sriracha
 				stock pots
 				stuffing mix
+				sumac
 				sundried tomatoes
 				sundried tomatoes in oil
 				sweet chilli sauce
@@ -1393,9 +1464,11 @@ export const englishProducts: ProductList = {
 				vegemite
 				vegetable stock
 				vegetable stock cubes
+				wasabi
 				white pepper
 				wholegrain mustard
 				worcester sauce
+				za’atar
 			`,
 		},
 		examples: {
@@ -1479,11 +1552,14 @@ export const englishProducts: ProductList = {
 				carrot cake
 				cheesecake
 				chocolate cake
+				cream cakes
 				cupcakes
 				lemon drizzle cake
+				millefeuille
 				victoria sponge
 			`,
 			frozen: `
+				arctic roll
 				choc ice
 				chocolate ice cream
 				cornetto
@@ -1493,7 +1569,9 @@ export const englishProducts: ProductList = {
 				ice cream tub
 				ice lollies
 				ice lolly
+				lemon sorbet
 				magnum
+				mochi ice cream
 				sorbet
 				strawberry ice cream
 				vanilla ice cream
@@ -1503,6 +1581,7 @@ export const englishProducts: ProductList = {
 				all bran
 				almond butter
 				apricot jam
+				baklava
 				black treacle
 				blackcurrant jam
 				bounty
@@ -1514,6 +1593,7 @@ export const englishProducts: ProductList = {
 				bubble gum
 				cadbury
 				cadbury dairy milk
+				candy canes
 				cashew butter
 				cheerios
 				chewing gum
@@ -1547,6 +1627,7 @@ export const englishProducts: ProductList = {
 				golden syrup
 				granola bars
 				gummy bears
+				halva
 				haribo
 				hazelnut spread
 				hobnobs
@@ -1565,15 +1646,18 @@ export const englishProducts: ProductList = {
 				liquorice allsorts
 				lollipops
 				lychees in syrup
+				macaroons
 				madeira cake
 				malted milk biscuits
 				maltesers
 				mandarin segments
 				manuka honey
+				marrons glacés
 				mars bar
 				marshmallows
 				milk chocolate bar
 				nice biscuits
+				nougat
 				orange marmalade
 				oreos
 				party rings
@@ -1598,11 +1682,14 @@ export const englishProducts: ProductList = {
 				smooth peanut butter
 				snickers
 				special k
+				stevia
+				sugared almonds
 				swiss roll
 				tinned fruit
 				toblerone
 				toffee
 				treacle
+				turkish delight
 				twix
 				weetabix
 				wheat biscuits
@@ -1750,6 +1837,7 @@ export const englishProducts: ProductList = {
 		],
 		names: {
 			dry: `
+				beef jerky
 				brazil nuts
 				breadsticks
 				cheese and onion crisps
@@ -1763,6 +1851,7 @@ export const englishProducts: ProductList = {
 				kalamata olives
 				kettle chips
 				linseeds
+				lupin beans
 				macadamia nuts
 				mixed fruit and nut
 				mixed nuts
@@ -1774,13 +1863,17 @@ export const englishProducts: ProductList = {
 				pine nuts
 				pistachios
 				poppadoms
+				poppy seeds
+				pork scratchings
 				pretzels
 				pringles
 				pumpkin seeds
 				quavers
 				ready salted crisps
+				rice crackers
 				salt and vinegar crisps
 				salted peanuts
+				seaweed snacks
 				sesame seeds
 				sunflower seeds
 				sweet popcorn
@@ -1844,6 +1937,7 @@ export const englishProducts: ProductList = {
 			dry: `
 				7up
 				ale
+				armagnac
 				bitter
 				blackcurrant cordial
 				bottled water
@@ -1874,14 +1968,19 @@ export const englishProducts: ProductList = {
 				grenadine
 				horlicks
 				irn bru
+				isotonic drink
 				kenco
 				kombucha
 				kombucha drink
 				lemon syrup
 				lime cordial
+				limoncello
 				lucozade
 				malted drink
+				matcha tea
+				mead
 				mineral water
+				mojito
 				monster energy
 				nescafe
 				orange squash
@@ -1890,6 +1989,7 @@ export const englishProducts: ProductList = {
 				pepsi
 				pepsi max
 				pg tips
+				pina colada
 				pineapple juice
 				port
 				prosecco
@@ -1898,18 +1998,22 @@ export const englishProducts: ProductList = {
 				ribena
 				robinsons
 				rooibos
+				rooibos tea
 				root beer
 				rose syrup
 				rum
 				sake
+				sangria
 				sherry
 				soda water
 				sparkling lemonade
 				spring water
 				sprite
+				spritz
 				stout
 				tango
 				teabags
+				tequila
 				tetley
 				tomato juice
 				tonic
@@ -1983,22 +2087,40 @@ export const englishProducts: ProductList = {
 				allergy tablets
 				antibacterial spray
 				aspirin
+				baby bottles
+				baby powder
 				baking paper
+				balloons
 				ballpoint pens
 				bandages
+				bath mat
+				bath towels
 				batteries
+				bed linen
 				bird seed
+				birthday candles
 				birthday card
 				bleach
+				blinds cleaner
+				blister plasters
+				blusher
 				body lotion
+				breast pads
+				breathalyser
 				bubble bath
 				bunch of flowers
+				calculator
 				candles
+				car air freshener
 				cat food
 				cat litter
 				charcoal
 				charger
+				chest rub
+				christmas crackers
+				christmas tree
 				cigarettes
+				citronella candles
 				clingfilm
 				clothes pegs
 				coat hangers
@@ -2008,57 +2130,99 @@ export const englishProducts: ProductList = {
 				contact lens solution
 				contact lenses
 				cotton buds
+				cotton pads
 				cough syrup
+				de-icer
 				deodorant
 				dishcloths
 				dishwasher powder
 				dishwasher salt
+				disposable cutlery
 				dog food
+				dog lead
 				dog treats
+				duvet
+				earphones
+				engine oil
 				envelopes
+				epilator wax
+				essential oils
 				extension lead
 				eye drops
+				eyeliner
+				eyeshadow
 				fabric conditioner
 				face cream
 				fairy
 				fairy liquid
+				false eyelashes
 				fertiliser
+				firelighters
+				firewood
+				fish food
+				flea collar
 				floor cleaner
 				flowers
+				fly spray
+				food bags
+				food supplements
 				foundation
 				freezer bags
 				frying pan
 				gift wrap
 				glass cleaner
 				glue
+				grass seed
 				greaseproof paper
+				hair bobbles
 				hair dye
+				hair gel
+				hair removal cream
 				hand cream
 				hand wash
+				hay
+				hot water bottle
 				ibuprofen
+				incontinence pads
 				insect repellent
 				kitchen towel
 				light bulbs
+				light string
 				lighter
 				limescale remover
+				lip balm
 				lipstick
+				magnesium tablets
 				make-up
 				mascara
+				massage oil
 				matches
+				memory card
+				menstrual cup
+				microfibre cloths
 				moisturiser
+				moth balls
+				mouse traps
 				mouthwash
 				multipurpose cleaner
 				nail polish
 				nail polish remover
 				napkins
 				nappies
+				nappy cream
+				nasal drops
+				nipple cream
 				notebook
 				oven cleaner
 				paper cups
 				paper plates
+				paper straws
 				paracetamol
 				pencils
 				perfume
+				period pants
+				pet shampoo
+				pillow
 				plant pot
 				plasters
 				potting soil
@@ -2071,31 +2235,45 @@ export const englishProducts: ProductList = {
 				sanitary towels
 				scissors
 				scourers
+				screen wash
 				screws
+				sealant
+				self tan
 				shampoo
 				shaving foam
+				shoe polish
 				shower gel
+				slug pellets
 				socks
+				soda crystals
 				stamps
 				sticky tape
+				string
 				sun cream
 				sunglasses
 				super glue
 				surface spray
 				t-shirt
 				tea towels
+				teething gel
 				thermometer
 				throat lozenges
 				tights
 				tissues
+				tomato seeds
 				toothbrush
 				toy
 				umbrella
 				underwear
+				usb stick
 				vitamins
+				wall plugs
 				washing liquid
 				water filter
+				weedkiller
 				wet wipes
+				windscreen wipers
+				wood pellets
 				wrapping paper
 				zip lock bags
 			`,

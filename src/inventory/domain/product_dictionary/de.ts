@@ -58,6 +58,8 @@ export const germanProducts: ProductList = {
 				Austernpilze
 				Braune Champignons
 				Brokkoli Röschen
+				Brunnenkresse
+				Butternusskürbis
 				Butternutkürbis
 				Chicorée
 				Chilischote
@@ -91,6 +93,7 @@ export const germanProducts: ProductList = {
 				Pfifferlinge
 				Pflücksalat
 				Portobello
+				Queller
 				Radicchio
 				Rettich
 				Rhabarber
@@ -100,10 +103,12 @@ export const germanProducts: ProductList = {
 				Rosenkohl
 				Rotkraut
 				Schalotten
+				Schwarzwurzeln
 				Sellerie
 				Shiitake
 				Snackgurke
 				Sojasprossen
+				Spaghettikürbis
 				Speisekartoffeln
 				Spitzkohl
 				Spitzpaprika
@@ -234,21 +239,28 @@ export const germanProducts: ProductList = {
 			fresh: `
 				Aprikosen
 				Brombeeren
+				Drachenfrucht
 				Feigen
 				Granatapfel
 				Grapefruit
 				Johannisbeeren
 				Kaki
 				Kernlose Trauben
+				Kochbananen
 				Kokosnuss
 				Litschi
 				Maracuja
 				Marillen
+				Mirabellen
+				Nashi
 				Nektarine
 				Papaya
 				Passionsfrucht
 				Physalis
+				Pomelo
 				Quitte
+				Quitten
+				Renekloden
 				Sauerkirschen
 				Stachelbeeren
 				Zwetschken
@@ -267,8 +279,11 @@ export const germanProducts: ProductList = {
 				Getrocknete Aprikosen
 				Getrocknete Bananen
 				Getrocknete Cranberries
+				getrocknete Cranberrys
 				Getrocknete Feigen
 				Getrocknete Mango
+				Gojibeeren
+				Medjool-Datteln
 				Sultaninen
 				Trockenpflaumen
 			`,
@@ -334,12 +349,15 @@ export const germanProducts: ProductList = {
 				Bockwurst
 				Bratspeck
 				Bresaola
+				Bündnerfleisch
 				Cabanossi
 				Chorizo
 				Coppa
 				Currywurst
 				Eisbein
 				Entenbrust
+				Entenkeulen
+				Entenleberpastete
 				Faschiertes
 				Filetsteak
 				Frankfurter Würstchen
@@ -358,11 +376,14 @@ export const germanProducts: ProductList = {
 				Kalbsbraten
 				Kalbsleber
 				Kalbsschnitzel
+				Kaninchen
 				Käsewurst
 				Kasseler
 				Kassler
 				Krakauer
+				Kutteln
 				Lachsschinken
+				Lammhaxe
 				Lammkeule
 				Lammkoteletts
 				Landjäger
@@ -371,8 +392,11 @@ export const germanProducts: ProductList = {
 				Milano Salami
 				Mortadella
 				Nürnberger
+				Ochsenbacken
+				Ochsenschwanz
 				Parmaschinken
 				Pastrami
+				Perlhuhn
 				Pfälzer
 				Presssack
 				Prosciutto
@@ -402,7 +426,9 @@ export const germanProducts: ProductList = {
 				Tafelspitz
 				Teewurst
 				Thüringer
+				Wachteln
 				Weißwurst
+				Wildschweinsalami
 				Wurstaufschnitt
 				Zwiebelmett
 			`,
@@ -463,14 +489,20 @@ export const germanProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				Austern
 				Bismarckhering
 				Calamari
 				Dorade
+				Froschschenkel
+				geräucherte Forelle
 				Graved Lachs
 				Heilbutt
 				Hering
+				Hummer
 				Jakobsmuscheln
 				Karpfen
+				Krebse
+				Langusten
 				Makrele
 				Matjes
 				Miesmuscheln
@@ -481,11 +513,16 @@ export const germanProducts: ProductList = {
 				Räucherfisch
 				Räuchermakrele
 				Riesengarnelen
+				Rochen
 				Rotbarsch
+				Schnecken
 				Scholle
+				Seehasenrogen
+				Seeteufel
 				Seezunge
 				Thunfischsteak
 				Tintenfisch
+				Venusmuscheln
 				Wolfsbarsch
 				Zander
 			`,
@@ -564,10 +601,13 @@ export const germanProducts: ProductList = {
 				Joghurtdessert
 				Junger Gouda
 				Kaffeesahne
+				Käsefondue
 				Kefir
 				Länger haltbare Milch
 				Limburger
 				Magermilch
+				Manchego
+				Munster
 				Obers
 				Panna cotta
 				Parmigiano
@@ -578,15 +618,18 @@ export const germanProducts: ProductList = {
 				Raclette
 				Raclettekäse
 				Ricotta
+				Scamorza
 				Scheibenkäse
 				Schmelzkäse
 				Schokoladenpudding
 				Soja-Joghurt
+				Sojadessert
 				Tilsiter
 				Vanillepudding
 				Vegane Butter
 				Vegane Margarine
 				Veganer Käse
+				Wachteleier
 			`,
 			dry: `
 				Butterschmalz
@@ -723,14 +766,18 @@ export const germanProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				Babka
 				Bagel
+				Blinis
 				Burgerbuns
 				Butterhörnchen
 				Ciabatta
 				Dinkelbrot
 				Dinkelbrötchen
+				Dreikönigskuchen
 				Fladenbrot
 				Fladenbrote
+				Focaccia
 				Frischhefe
 				Frühstücksbrot
 				Hefezopf
@@ -750,7 +797,10 @@ export const germanProducts: ProductList = {
 				Milchbrötchen
 				Mohnbrötchen
 				Naan
+				Pandoro
+				Panettone
 				Pita
+				Pitabrot
 				Pizzabrötchen
 				Plunder
 				Pumpernickel
@@ -771,6 +821,7 @@ export const germanProducts: ProductList = {
 				Zopf
 			`,
 			dry: `
+				Agar-Agar
 				Bittermandelaroma
 				Blaumohn
 				Brauner Zucker
@@ -780,6 +831,7 @@ export const germanProducts: ProductList = {
 				Feinkristallzucker
 				Fondant
 				Früchtebrot
+				Gelatine
 				Gelierzucker
 				Grissini
 				Hagelzucker
@@ -809,6 +861,7 @@ export const germanProducts: ProductList = {
 				Roggenmehl
 				Rohrzucker
 				Rosenwasser
+				Sauerteig
 				Schnittknäcke
 				Schokodrops
 				Schokoraspel
@@ -819,6 +872,7 @@ export const germanProducts: ProductList = {
 				Tapiokastärke
 				Tipo 00
 				Tortenguss
+				Vanilleextrakt
 				Vanilleschote
 				Vanilleschoten
 				Vanillestange
@@ -827,6 +881,7 @@ export const germanProducts: ProductList = {
 				Vollkornmehl
 				Weißer Zucker
 				Weizenmehl Typ 405
+				Xanthan
 				Zartbitterdrops
 				Zitronenschale
 				Zuckerguss
@@ -925,6 +980,7 @@ export const germanProducts: ProductList = {
 				Frische Lasagne
 				Frische Maultaschen
 				Gefüllte Paprika
+				gefüllte Weinblätter
 				Gemüse Antipasti
 				Gemüsebratlinge
 				Gemüsefrikadellen
@@ -951,6 +1007,7 @@ export const germanProducts: ProductList = {
 				Nudelsalat
 				Obatzda
 				Obatzter
+				Pelmeni
 				Pfannkuchen
 				Pizza Margherita
 				Pizza Salami
@@ -970,9 +1027,12 @@ export const germanProducts: ProductList = {
 				Strudelteig
 				Suppe frisch
 				Sushi
+				Tapas
 				Tempeh
 				Tofuwürfel
 				Tomatensuppe
+				vegane Burger
+				vegane Würstchen
 				Veggie Burger
 				Wiener Schnitzel
 				Wurstsalat
@@ -1254,6 +1314,8 @@ export const germanProducts: ProductList = {
 			dry: `
 				Amaranth
 				Arborio
+				Augenbohnen
+				Azukibohnen
 				Bandnudeln
 				Basmati
 				Belugalinsen
@@ -1261,6 +1323,7 @@ export const germanProducts: ProductList = {
 				Buchstabennudeln
 				Buchweizen
 				Buchweizengrütze
+				Cannelloni
 				Dinkel
 				Dinkelflocken
 				Dinkelkörner
@@ -1271,6 +1334,7 @@ export const germanProducts: ProductList = {
 				Fadennudeln
 				Farfalle
 				Fettuccine
+				Fonio
 				Gabelspaghetti
 				Gelbe Erbsen
 				Gerste
@@ -1287,9 +1351,11 @@ export const germanProducts: ProductList = {
 				Kartoffelpüree Pulver
 				Kartoffelpüreeflocken
 				Klebreis
+				Konjaknudeln
 				Maccheroni
 				Mais Grieß
 				Maisgrieß
+				Mungbohnen
 				Naturreis
 				Penne rigate
 				Perlgraupen
@@ -1302,10 +1368,12 @@ export const germanProducts: ProductList = {
 				Risotto Reis
 				Sago
 				Schälerbsen
+				Sobanudeln
 				Sojabohnen
 				Spaghettini
 				Suppennudeln
 				Sushireis
+				Udonnudeln
 				Vollkorncouscous
 				Vollkornnudeln
 				Vollkornreis
@@ -1378,14 +1446,18 @@ export const germanProducts: ProductList = {
 			dry: `
 				Anchovis
 				Artischocken Glas
+				Bambussprossen
 				Bohnen Glas
 				Champignons Glas
 				Corned Beef
+				Dorschleber
 				Erbsen Dose
 				Gemüsemais
 				Hering Glas
 				Heringsfilets
 				Heringssalat Glas
+				Hummersuppe
+				Jackfruit
 				Kichererbsen Dose
 				Kidneybohnen Dose
 				Krabben Dose
@@ -1396,6 +1468,7 @@ export const germanProducts: ProductList = {
 				Makrele Dose
 				Matjesfilets Glas
 				Muscheln Dose
+				Palmherzen
 				Paprika Glas
 				Peperoni Glas
 				Pizzatomaten
@@ -1409,6 +1482,7 @@ export const germanProducts: ProductList = {
 				Thunfisch im eigenen Saft
 				Thunfisch in Öl
 				Tomaten Dose
+				Wasserkastanien
 				Weiße Bohnen Dose
 			`,
 		},
@@ -1540,6 +1614,7 @@ export const germanProducts: ProductList = {
 				Eingelegte Peperoni
 				Erdnussöl
 				Essiggurke
+				Feigenchutney
 				Fenchelsamen
 				Fenchelsamen gemahlen
 				Fischfond Glas
@@ -1567,6 +1642,7 @@ export const germanProducts: ProductList = {
 				Grünes Pesto
 				Harissa
 				Haselnussöl
+				Hefeflocken
 				Himbeeressig
 				Hoisinsauce
 				Ingwer gemahlen
@@ -1634,6 +1710,7 @@ export const germanProducts: ProductList = {
 				Salatcreme
 				Salatdressing
 				Salatsoße
+				Salzzitronen
 				Sambal Oelek
 				Sauce Béarnaise
 				Sauce Hollandaise
@@ -1658,6 +1735,7 @@ export const germanProducts: ProductList = {
 				Süß-saure Sauce
 				Sweet Chili Sauce
 				Tabasco
+				Tahini
 				Teriyakisauce
 				Thymian getrocknet
 				Tomaten in Öl
@@ -1666,9 +1744,11 @@ export const germanProducts: ProductList = {
 				Trüffelöl
 				Vinaigrette
 				Walnussöl
+				Wasabi
 				Weißer Pfeffer
 				Worcestershire-Sauce
 				Zaatar
+				Zatar
 				Zimtpulver
 				Zimtstange
 				Zimtstangen
@@ -1770,8 +1850,10 @@ export const germanProducts: ProductList = {
 				Apfelkuchen
 				Berliner
 				Biskuitrolle
+				Cremeschnitten
 				Donauwelle
 				Donuts
+				Eclairs
 				Eierlikörkuchen
 				Gugelhupf
 				Käsekuchen
@@ -1780,6 +1862,7 @@ export const germanProducts: ProductList = {
 				Muffins
 				Napfkuchen
 				Obstkuchen
+				Profiteroles
 				Rührkuchen
 				Sahnetorte
 				Sandkuchen
@@ -1788,6 +1871,7 @@ export const germanProducts: ProductList = {
 				Streuselkuchen
 				Tiramisu
 				Torte
+				Windbeutel
 				Zupfkuchen
 			`,
 			frozen: `
@@ -1796,13 +1880,16 @@ export const germanProducts: ProductList = {
 				Eistorte
 				Erdbeereis
 				Fruchteis
+				Mochi-Eis
 				Schokoeis
 				Schokoladeneis
 				Softeis
 				Sorbet
 				Tiefkühl-Eis
+				Zitronensorbet
 			`,
 			dry: `
+				Adventskalender
 				Agavendicksaft
 				Agavensirup
 				Ahornsirup
@@ -1812,6 +1899,7 @@ export const germanProducts: ProductList = {
 				Ananasstücke Dose
 				Apfelgelee
 				Aprikosenmarmelade
+				Baklava
 				Baumkuchen
 				Birnenhälften Dose
 				Biskuit
@@ -1824,6 +1912,8 @@ export const germanProducts: ProductList = {
 				Chocos
 				Cornflakes
 				Dattelsirup
+				Dominosteine
+				Dragees
 				Eiswaffeln
 				Erdbeermarmelade
 				Fruchtaufstrich
@@ -1832,8 +1922,11 @@ export const germanProducts: ProductList = {
 				Früchtemüsli
 				Frühstücksflocken
 				Gebäck
+				gebrannte Mandeln
 				Gelee
+				glasierte Maronen
 				Haferkekse
+				Halva
 				Haselnussaufstrich
 				Haselnusscreme
 				Haselnussmus
@@ -1856,6 +1949,7 @@ export const germanProducts: ProductList = {
 				Lebkuchenbrot
 				Lebkuchenherzen
 				Löffelbiskuit
+				Lokum
 				Lutscher
 				Makronen
 				Mandarinen Dose
@@ -1890,6 +1984,7 @@ export const germanProducts: ProductList = {
 				Schokotafel
 				Sesampaste
 				Spekulatius
+				Stevia
 				Stollen
 				Tahin
 				Toffee
@@ -1901,6 +1996,7 @@ export const germanProducts: ProductList = {
 				Weingummi
 				Weiße Schokolade
 				Zartbitterkuvertüre
+				Zuckerdekor
 				Zuckerrübensirup
 				Zwetschgenmus
 			`,
@@ -2058,14 +2154,17 @@ export const germanProducts: ProductList = {
 		],
 		names: {
 			dry: `
+				Beef Jerky
 				Blanchierte Mandeln
 				Chiasamen
 				Erdnussflips
 				Flips
 				Geröstete Erdnüsse
 				Kalamata Oliven
+				Krabbenchips
 				Kürbiskerne
 				Leinsamen
+				Lupinenkerne
 				Macadamia
 				Macadamianüsse
 				Mikrowellenpopcorn
@@ -2077,6 +2176,7 @@ export const germanProducts: ProductList = {
 				Pinienkerne
 				Pistazien
 				Popcorn
+				Reiscracker
 				Salzerdnüsse
 				Salzgebäck
 				Salzstangen
@@ -2153,6 +2253,7 @@ export const germanProducts: ProductList = {
 				Ananassaft
 				Apfelsaft naturtrüb
 				Apfelwein
+				Armagnac
 				Bier alkoholfrei
 				Bitter Lemon
 				Brandy
@@ -2198,8 +2299,10 @@ export const germanProducts: ProductList = {
 				Holundersaft
 				Holundersirup
 				Hugo
+				Ingwerbier
 				Ingwertee
 				Instantkaffee
+				isotonisches Getränk
 				Johannisbeersaft
 				Johannisbeersirup
 				Kaffee gemahlen
@@ -2212,15 +2315,18 @@ export const germanProducts: ProductList = {
 				Kirschsirup
 				Kirschwasser
 				Kokoswasser
+				Kombucha
 				Korn
 				Kräuterlikör
 				Leitungswasser
 				Likör
+				Limoncello
 				Lindenblütentee
 				Löslicher Kaffee
 				Malzbier
 				Malzkaffee
 				Mangosaft
+				Matcha-Tee
 				Merlot
 				Met
 				Mojito
@@ -2232,6 +2338,7 @@ export const germanProducts: ProductList = {
 				Orangensaftkonzentrat
 				Orangensirup
 				Pfefferminztee
+				Piña Colada
 				Portwein
 				Punsch
 				Radler
@@ -2253,6 +2360,7 @@ export const germanProducts: ProductList = {
 				Sirup
 				Sirupkonzentrat
 				Spätburgunder
+				Spritz
 				Stilles Wasser
 				Teebeutel
 				Tequila
@@ -2393,23 +2501,32 @@ export const germanProducts: ProductList = {
 			dry: `
 				Abfallbeutel
 				Abflussreiniger
+				Alkoholtester
 				Allzweckreiniger
 				Aluminiumfolie
 				Ameisenspray
 				Anzündwürfel
 				Aspirin
+				ätherische Öle
 				Augentropfen
+				Babyflaschen
+				Babypuder
 				Babywindeln
 				Backförmchen
 				Backofenreiniger
+				Badematte
+				Badetücher
 				Badreiniger
 				Batterien
 				Batterien AA
 				Batterien AAA
 				Batteriezellen
 				Besen
+				Bettdecke
+				Bettwäsche
 				Binden
 				Bindfaden
+				Blasenpflaster
 				Bleistift
 				Blumen
 				Blumendünger
@@ -2420,9 +2537,11 @@ export const germanProducts: ProductList = {
 				Bodylotion
 				Bratfolie
 				Bratpfanne
+				Brennholz
 				Briefumschläge
 				Briketts
 				Büroklammern
+				Christbaumkugeln
 				Colorwaschmittel
 				Conditioner
 				Damenbinden
@@ -2433,6 +2552,7 @@ export const germanProducts: ProductList = {
 				Dosenöffner
 				Druckerpapier
 				Druckerpatrone
+				Dübel
 				Duftkerzen
 				Duftspender
 				Dünger
@@ -2447,10 +2567,13 @@ export const germanProducts: ProductList = {
 				Einwegbesteck
 				Einweggeschirr
 				Einweghandschuhe
+				Enteiser
 				Entfetter
+				Enthaarungscreme
 				Entkalker
 				Entkalkungsmittel
 				Essigreiniger
+				Eyeliner
 				Feinwaschmittel
 				Fensterreiniger
 				Fettlöser
@@ -2463,6 +2586,7 @@ export const germanProducts: ProductList = {
 				Fleckensalz
 				Fliegenfalle
 				Fliegenspray
+				Flohhalsband
 				Flüssigseife
 				Flüssigwaschmittel
 				Frostschutz
@@ -2477,11 +2601,14 @@ export const germanProducts: ProductList = {
 				Glasreiniger
 				Glühbirne
 				Glühbirnen
+				Grassamen
 				Grillanzünder
 				Grillkohle
 				Grillpapier
 				Gummibänder
 				Gummihandschuhe
+				Haargel
+				Haargummis
 				Haarspülung
 				Halstabletten
 				Handcreme
@@ -2490,20 +2617,24 @@ export const germanProducts: ProductList = {
 				Hautcreme
 				Heft
 				Heu
+				Holzpellets
 				Holzspieße
 				Hundefutter
 				Hundekuchen
 				Hundeleckerli
+				Hundeleine
 				Hundenassfutter
 				Hustensaft
 				Hygienetücher
 				Ibuprofen
 				Imprägnierspray
+				Inkontinenzeinlagen
 				Insektenschutzmittel
 				Insektenspray
 				Kabelbinder
 				Kaffeemaschinenentkalker
 				Kalkentferner
+				Kaltwachsstreifen
 				Kanarienfutter
 				Kaninchenfutter
 				Katzenfutter
@@ -2529,8 +2660,11 @@ export const germanProducts: ProductList = {
 				Kondome
 				Kontaktlinsen
 				Kontaktlinsenflüssigkeit
+				Kopfhörer
+				Kopfkissen
 				Körperlotion
 				Kosmetiktücher
+				Kristallsoda
 				Kronkorken
 				Küchenhandtücher
 				Küchenreiniger
@@ -2538,12 +2672,21 @@ export const germanProducts: ProductList = {
 				Kugelschreiber
 				Kühlerfrostschutz
 				Ladegerät
+				Läuseshampoo
 				LED-Lampe
 				Lederpflege
+				Lichterkette
+				Lidschatten
+				Lippenbalsam
 				Lippenstift
+				Luftballons
 				Lufterfrischer
+				Magnesiumtabletten
 				Make-up
+				Massageöl
+				Matratzenschoner
 				Mausefallen
+				Menstruationstasse
 				Microfasertücher
 				Möbelpolitur
 				Mopp
@@ -2555,9 +2698,12 @@ export const germanProducts: ProductList = {
 				Müllbeutel 60 Liter
 				Mülleimerbeutel
 				Mundspülung
+				Nagelfeile
 				Nagellack
 				Nagellackentferner
+				Nahrungsergänzungsmittel
 				Nasenspray
+				Nasentropfen
 				Nassrasierer
 				Notizbuch
 				Papierförmchen
@@ -2569,11 +2715,13 @@ export const germanProducts: ProductList = {
 				Paracetamol
 				Parfüm
 				Parkettreiniger
+				Periodenunterwäsche
 				Pfanne
 				Pfannenwender
 				Pflanzenerde
 				Pflaster
 				Pflegetücher
+				Pinzette
 				Plastikbecher
 				Plastikbesteck
 				Plastikteller
@@ -2591,15 +2739,19 @@ export const germanProducts: ProductList = {
 				Reinigungstabs
 				Restmüllbeutel
 				Rohrreiniger
+				Rouge
 				Scheibenreiniger
+				Scheibenwischer
 				Schere
 				Scheuermilch
 				Scheuerpulver
 				Scheuerschwamm
 				Schmerztabletten
 				Schmierseife
+				Schneckenkorn
 				Schneebesen
 				Schneeschaufel
+				Schnuller
 				Schnur
 				Schrauben
 				Schraubgläser
@@ -2609,13 +2761,16 @@ export const germanProducts: ProductList = {
 				Schwammtuch
 				Schwangerschaftstest
 				Seifenspender
+				Selbstbräuner
 				Servietten
 				Shampoo
+				Silikon
 				Slipeinlagen
 				Socken
 				Sonnenbrille
 				Sonnencreme
 				Sonnenmilch
+				Speicherkarte
 				Spielzeug
 				Spüli
 				Spüllappen
@@ -2625,26 +2780,32 @@ export const germanProducts: ProductList = {
 				Stahlwolle
 				Staubtücher
 				Stifte
+				Stilleinlagen
 				Streichhölzer
 				Streusalz
 				Strohhalme
 				Strumpfhose
 				T-Shirt
 				Tampons
+				Taschenrechner
 				Teelichter
 				Thermoskanne
 				Toilettenpapier 3-lagig
+				Tomatensamen
 				Topfreiniger
 				Trinkhalme
 				Trockenfutter Hund
 				Universalreiniger
+				Unkrautvernichter
 				Unterwäsche
+				USB-Stick
 				Vakuumbeutel
 				Verbandsmaterial
 				Verlängerungskabel
 				Vitamintabletten
 				Vogelfutter
 				Vollwaschmittel
+				Wärmflasche
 				Wäscheklammern
 				Waschgel
 				Waschlappen
@@ -2661,11 +2822,13 @@ export const germanProducts: ProductList = {
 				WC-Stein
 				Weichspüler
 				Weichspüler Konzentrat
+				Weihnachtsbaum
 				Wimperntusche
 				Windeln
 				Wischmopp
 				Wischtücher
 				Wundpflaster
+				Wundschutzcreme
 				Zahnbürste
 				Zahnbürsten
 				Zahnseide

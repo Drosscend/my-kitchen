@@ -70,6 +70,7 @@ export const dutchProducts: ProductList = {
 		names: {
 			fresh: `
 				aardapelen
+				aardperen
 				artisjok
 				auberginen
 				babyspinazie
@@ -102,6 +103,7 @@ export const dutchProducts: ProductList = {
 				pastinaak
 				peultjes
 				portobello
+				postelein
 				puntpaprika
 				raapstelen
 				rode biet
@@ -110,9 +112,12 @@ export const dutchProducts: ProductList = {
 				romeinse sla
 				savooiekool
 				schorseneer
+				schorseneren
 				shiitake
+				snijbiet
 				snijbonen
 				spaanse peper
+				spaghettipompoen
 				spitspaprika
 				sugar snaps
 				taugé
@@ -121,9 +126,11 @@ export const dutchProducts: ProductList = {
 				vastkokende aardappelen
 				veldsla
 				venkel
+				waterkers
 				witte champignons
 				witte kool
 				witte ui
+				zeekraal
 			`,
 			frozen: `
 				diepgevroren broccoli
@@ -211,7 +218,9 @@ export const dutchProducts: ProductList = {
 			fresh: `
 				abrikoos
 				abrikozen
+				bakbanaan
 				conference peer
+				drakenfruit
 				golden delicious
 				granaatappel
 				granny smith
@@ -220,10 +229,15 @@ export const dutchProducts: ProductList = {
 				kaki
 				kokosnoot
 				kruisbessen
+				kweepeer
 				lychee
+				mirabellen
+				nashipeer
 				nectarine
 				papaja
 				passievrucht
+				physalis
+				pomelo
 				pompelmoes
 				rabarber
 				rode bessen
@@ -257,6 +271,9 @@ export const dutchProducts: ProductList = {
 				gedroogde mango
 				gedroogde pruimen
 				gedroogde vijgen
+				gojibessen
+				medjoul dadels
+				sultanarozijnen
 			`,
 		},
 		examples: {},
@@ -299,20 +316,25 @@ export const dutchProducts: ProductList = {
 		names: {
 			fresh: `
 				bacon
+				balkenbrij
 				biefstukjes
 				biefstuklapjes
 				bloedworst
 				boterhamworst
 				bratwurst
+				bresaola
 				cervelaat
 				cervelaatworst
 				chorizo
 				eendenborst
+				eendenbout
 				entrecote
 				fijne leverworst
+				foie gras
 				frankfurter
 				fricandeau
 				friese worst
+				fuet
 				gebraden kipfilet
 				gehakt van kip
 				gehaktworst
@@ -334,10 +356,13 @@ export const dutchProducts: ProductList = {
 				kippenvleugels
 				kipvleugels
 				kipworst
+				konijn
 				kotelet
+				kwartel
 				lamsbout
 				lamsgehakt
 				lamskotelet
+				lamsschenkel
 				lamsvlees
 				lendenbiefstuk
 				lever
@@ -347,14 +372,20 @@ export const dutchProducts: ProductList = {
 				mortadella
 				ontbijtspek
 				ossenhaas
+				ossenstaart
 				ossobuco
 				pancetta
+				parelhoen
+				pastrami
+				pens
 				plakjes ham
+				prosciutto
 				rookspek
 				rookvlees
 				rosbief
 				rumsteak
 				runderstoofvlees
+				runderwangen
 				rundvlees
 				rundvlees voor stoofpot
 				serrano
@@ -470,6 +501,8 @@ export const dutchProducts: ProductList = {
 		names: {
 			fresh: `
 				calamares
+				coquilles
+				dorade
 				forel
 				gepelde garnalen
 				gerookte heilbot
@@ -478,11 +511,15 @@ export const dutchProducts: ProductList = {
 				gerookte zalmplakjes
 				grijze garnalen
 				inktvis
+				kikkerbilletjes
 				kokkels
 				koolvis
+				krab
 				krabstokjes
 				kreeft
 				kreeftstaart
+				langoustines
+				lompviskaviaar
 				maatjes
 				maatjesharing
 				makreel
@@ -491,17 +528,22 @@ export const dutchProducts: ProductList = {
 				paling
 				pangasius
 				pangasiusfilet
+				rog
 				schelvis
 				schol
 				schol filet
+				slakken
 				surimi
 				tilapia
 				tong
 				tonijnsteak
+				venusschelpen
 				verse zalm
 				wijting
 				witvis
+				wulken
 				zeebaars
+				zeeduivel
 				zwaardvis
 			`,
 			frozen: `
@@ -619,27 +661,36 @@ export const dutchProducts: ProductList = {
 				harzer kaas
 				hüttenkäse
 				jong belegen kaas
+				kaasfondue
 				kaasplakken
+				kefir
 				komijnekaas
 				kwarkje
+				kwarteleitjes
 				leerdammer
 				maaslander
 				magere melk
+				manchego
 				mozzarella bolletjes
 				old amsterdam
 				oud belegen kaas
+				panna cotta
 				pecorino
 				pizzakaas
 				plakjes kaas
 				pudding
+				raclettekaas
 				rijstepap
 				roquefort
+				scamorza
 				skyr
 				slagroom spray
 				smeerbare margarine
 				smeerkaas
+				sojadessert
 				stilton
 				vanillepudding
+				vegan kaas
 				vlaskaas
 				volle kwark
 				yoghurt aardbei
@@ -777,10 +828,13 @@ export const dutchProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				babka
 				bagel
+				blini’s
 				bruine bol
 				ciabatta
 				desembrood
+				driekoningenbrood
 				glutenvrij brood
 				hotdogbroodjes
 				kaiser
@@ -788,12 +842,17 @@ export const dutchProducts: ProductList = {
 				naan
 				naanbrood
 				pain au chocolat
+				pandoro
+				panettone
 				pistolet
 				pistoletten
 				pita
 				pitabrood
+				pitabroodjes
 				sandwichbrood
 				speltbrood
+				stol
+				suikerbrood
 				tijgerbrood
 				toast
 				tortilla wraps
@@ -807,9 +866,11 @@ export const dutchProducts: ProductList = {
 			dry: `
 				aardappelmeel
 				aardappelzetmeel
+				agar-agar
 				amandelmeel
 				droge gist
 				gelatine
+				gelatineblaadjes
 				gelatinepoeder
 				gemalen amandelen
 				gemalen hazelnoten
@@ -824,8 +885,10 @@ export const dutchProducts: ProductList = {
 				vanillestokje
 				volkorenbloem
 				witte bloem
+				xanthaangom
 				zelfrijzende bloem
 				zoete beschuit
+				zuurdesem
 			`,
 		},
 		examples: {
@@ -905,7 +968,13 @@ export const dutchProducts: ProductList = {
 		names: {
 			fresh: `
 				deeg
+				gazpacho
+				gevulde wijnbladeren
+				gyoza
+				loempia’s
 				pizzabodem
+				tapas
+				vegetarische worstjes
 			`,
 			frozen: `
 				diepvries bladerdeeg
@@ -1203,28 +1272,40 @@ export const dutchProducts: ProductList = {
 			dry: `
 				aardappelpuree
 				aardappelpuree instant
+				amarant
 				arborio
+				azukibonen
 				basmati
 				bruine rijst
 				bulgur
+				cannelloni
 				eiernoedels
 				erwten droog
 				farfalle
+				fonio
 				gele linzen
 				gele split erwten
+				gierst
 				glasnoedels
 				havervlokken
 				instant noedels
+				instantnoedels
+				konjacnoedels
+				mungbonen
+				parelgort
 				puree
 				rigatoni
 				rijstnoedels
 				sago
 				soba
+				sobanoedels
 				spaghettini
+				spelt
 				splitérwten
 				tagliatelle
 				tapioca
 				udon
+				udonnoedels
 				vermicelli
 				volkoren penne
 				volkoren spaghetti
@@ -1232,6 +1313,7 @@ export const dutchProducts: ProductList = {
 				wilde rijst
 				zilvervliesrijst
 				zwarte bonen
+				zwarteogenbonen
 			`,
 		},
 		examples: {
@@ -1298,6 +1380,7 @@ export const dutchProducts: ProductList = {
 			dry: `
 				artisjokharten in blik
 				asperges in blik
+				bamboescheuten
 				bamboescheuten in blik
 				bietjes in zuur
 				bonen in blik
@@ -1305,17 +1388,22 @@ export const dutchProducts: ProductList = {
 				bruine bonen in blik
 				champignons in blik
 				champignons in pot
+				corned beef
 				doperwten in blik
 				erwten in blik
 				gepelde tomaten in blik
 				gevulde paprika’s in pot
 				groene bonen in blik
 				haring in blik
+				jackfruit
+				kabeljauwlever
 				kidneybonen in blik
 				kikkererwten in blik
+				kreeftensoep
 				linzen in blik
 				mais in blik
 				makreel in blik
+				palmharten
 				passatatomaten
 				rode kool in pot
 				sardines in olie
@@ -1325,6 +1413,7 @@ export const dutchProducts: ProductList = {
 				tonijn in olie
 				tonijn in water
 				tonijn op water
+				waterkastanjes
 				witte bonen in blik
 				zalm in blik
 				zuurkool in pot
@@ -1427,6 +1516,7 @@ export const dutchProducts: ProductList = {
 				currypasta
 				currysaus
 				dijon mosterd
+				edelgistvlokken
 				fenegriek
 				fines herbes
 				fleur de sel
@@ -1453,6 +1543,9 @@ export const dutchProducts: ProductList = {
 				harissa
 				hellmann’s
 				hellmanns
+				hoisinsaus
+				hollandaisesaus
+				ingelegde citroenen
 				jus
 				kaneelpoeder
 				kardemom
@@ -1509,6 +1602,7 @@ export const dutchProducts: ProductList = {
 				tomatensaus pot
 				truffelolie
 				tuinkruiden
+				vijgenchutney
 				vissaus
 				wijnazijn
 				witte balsamicoazijn
@@ -1787,20 +1881,32 @@ export const dutchProducts: ProductList = {
 			{ name: 'Taart', quantity: 1, unit: 'piece', state: 'fresh', aliases: ['cake', 'appeltaart', 'gebak'] },
 		],
 		names: {
+			fresh: `
+				eclairs
+				moorkop
+				soesjes
+			`,
 			frozen: `
 				aardbeienijs
 				chocolade ijs
+				citroensorbet
 				cornetto
 				ijsbonbon
 				ijslolly
 				magnum
+				mochi-ijs
 				sorbet
 				waterijs
 			`,
 			dry: `
+				adventskalender
+				agavesiroop
+				ahornsiroop
+				amaretti
 				ananas in blik
 				ananas op sap
 				appelmoes in pot
+				baklava
 				biscuits
 				bokkenpootjes
 				bramenjam
@@ -1818,7 +1924,9 @@ export const dutchProducts: ProductList = {
 				eierkoek
 				frambozenjam
 				fruitcocktail
+				gekonfijte kastanjes
 				gummibears
+				halva
 				haribo
 				hazelnootpasta
 				kauwgom
@@ -1827,9 +1935,11 @@ export const dutchProducts: ProductList = {
 				lotus
 				mandarijnen op sap
 				marmelade
+				marshmallows
 				mintjes
 				muffins
 				muisjes
+				nougat
 				oreo
 				pepernoten
 				peren in blik
@@ -1847,6 +1957,10 @@ export const dutchProducts: ProductList = {
 				speculaas
 				speculaasjes
 				speculaaspasta
+				stevia
+				suikerbonen
+				taaitaai
+				turks fruit
 				vloeibare honing
 				vlokken
 				wafels
@@ -1924,6 +2038,8 @@ export const dutchProducts: ProductList = {
 				tzatziki
 			`,
 			dry: `
+				bananenchips
+				beef jerky
 				bugels
 				chiazaad
 				chiazaden
@@ -1937,17 +2053,22 @@ export const dutchProducts: ProductList = {
 				kroepoek
 				lay’s
 				lijnzaad
+				lupinebonen
+				maanzaad
+				macadamianoten
 				nacho’s
 				nootjes
 				noten mix
 				olijven zonder pit
 				paranoten
 				pecannoten
+				pijnboompitten
 				pinda’s gezouten
 				pistachenoten
 				pompoenpitten
 				popcorn
 				pringles
+				rijstcrackers
 				sesamzaad
 				tapenade
 				tortillachips
@@ -2016,6 +2137,7 @@ export const dutchProducts: ProductList = {
 				7up
 				advocaat
 				appelsap troebel
+				armagnac
 				bessensiroop
 				blikje bier
 				bronwater
@@ -2029,33 +2151,45 @@ export const dutchProducts: ProductList = {
 				druivensap
 				energiedrank
 				espresso
+				gemberbier
 				gin
 				grenadinesiroop
 				icetea
 				instantkoffie
+				isotone drank
 				jenever
 				kamillethee
 				kokoswater
+				kombucha
 				likeur
+				limoncello
 				lipton ice tea
+				mede
+				mojito
 				multivitaminensap
 				munt thee
 				oploskoffie
 				pepsi
+				piña colada
 				prosecco
 				red bull
 				redbull
 				rooibosthee
 				rosé
 				rum
+				sake
+				sangria
 				sinaasappelsiroop
 				sodawater
 				spa
 				sprite
+				spritz
+				tequila
 				theezakjes
 				tomatensap
 				tonic
 				tonicwater
+				vermout
 				vodka
 				whisky
 			`,
@@ -2140,28 +2274,41 @@ export const dutchProducts: ProductList = {
 		],
 		names: {
 			dry: `
+				aanmaakblokjes
 				aansteker
 				afwas
 				afwasborstel
 				ajax
+				alcoholtester
 				allesreiniger
 				alu folie
 				ariel
 				aspirine
+				babyflesjes
+				babypoeder
+				badmat
 				bakpapier
+				ballonnen
 				balpennen
+				barbecuekool
 				batterijen
+				beddengoed
 				bezem
+				billencrème
 				billendoekjes
+				blarenpleisters
 				bleekmiddel
 				bloemen
 				bloempot
+				blusher
 				bos bloemen
 				boterhamzakjes
+				brandhout
 				cadeaupapier
 				cif
 				condooms
 				contactlenzen
+				dekbed
 				deodorant
 				dettol
 				diepvriezakjes
@@ -2169,39 +2316,73 @@ export const dutchProducts: ProductList = {
 				dreft
 				dweil
 				enveloppen
+				etherische olie
+				eyeliner
+				fopspeen
 				foundation
+				geheugenkaart
 				glansspoelmiddel
 				glasreiniger
 				gloeilamp
 				gloeilampen
 				glorix
+				graszaad
+				haarelastiekjes
+				haargel
 				handcrème
+				handdoeken
 				hoestdrank
 				hondenbrokken
+				hondenriem
 				hondenvoer
+				hoofdkussen
+				hooi
+				houtpellets
 				ibuprofen
+				incontinentieverband
 				inktcartridge
 				insectenspray
 				kaarsen
 				kattenbakvulling
 				kattenvoer
 				keelpastilles
+				kerstboom
+				kerstverlichting
+				keukentouw
 				kledinghangers
 				koekenpan
 				koffiefilters
+				kristalsoda
+				kruik
 				lenzenvloeistof
 				lijm
+				lippenbalsem
 				lippenstift
 				lucifers
 				luiers
+				luizenshampoo
 				maandverband
+				magnesiumtabletten
 				mascara
+				massageolie
+				menstruatiecup
+				menstruatieondergoed
 				microvezeldoek
+				motorolie
+				mottenballen
 				muggenspray
+				muizenvallen
 				nagellak
 				nagellakremover
+				nagelvijl
+				neusdruppels
 				neusspray
 				ondergoed
+				onkruidverdelger
+				ontdooispray
+				ontharingscrème
+				oogschaduw
+				oordopjes
 				oplader
 				pampers
 				panty
@@ -2210,17 +2391,22 @@ export const dutchProducts: ProductList = {
 				paracetamol
 				paraplu
 				parfum
+				pincet
 				plakband
 				plantenvoeding
 				plasticfolie
 				pleisters
+				pluggen
 				potgrond
 				potloden
 				printerpapier
+				rekenmachine
 				robijn
+				ruitenwissers
 				schaar
 				scheermesjes
 				scheerschuim
+				schoensmeer
 				schoonmaakazijn
 				schoonmaakmiddel
 				schriften
@@ -2228,6 +2414,8 @@ export const dutchProducts: ProductList = {
 				servetten
 				shampoo
 				sigaretten
+				siliconenkit
+				slakkenkorrels
 				sokken
 				speelgoed
 				stekkerdoos
@@ -2241,14 +2429,19 @@ export const dutchProducts: ProductList = {
 				thermometer
 				tissues
 				toiletreiniger
+				tomatenzaden
+				usb-stick
 				vaatdoek
 				vaatdoekjes
 				vaatwasmiddel
 				vaatwastabs
 				verlengsnoer
+				visvoer
 				vitamines
 				vlekkenzout
 				vlekverwijderaar
+				vlooienband
+				voedingssupplementen
 				wasknijpers
 				wasmiddel gel
 				wasverzachter
@@ -2256,10 +2449,12 @@ export const dutchProducts: ProductList = {
 				wc blokje
 				wc-reiniger
 				zakdoekjes
+				zelfbruiner
 				ziplock zakjes
 				zipzakjes
 				zonnebrand
 				zonnebril
+				zoogkompressen
 				zout voor vaatwasser
 				zwangerschapstest
 			`,

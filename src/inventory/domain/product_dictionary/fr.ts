@@ -77,6 +77,7 @@ export const frenchProducts: ProductList = {
 				batavia
 				betterave crue
 				betteraves cuites
+				bimi
 				blanc de poireau
 				butternut
 				carottes nouvelles
@@ -135,6 +136,7 @@ export const frenchProducts: ProductList = {
 				radis noir
 				romaine
 				rutabaga
+				salicorne
 				salsifis frais
 				scarole
 				shiitakes
@@ -166,6 +168,7 @@ export const frenchProducts: ProductList = {
 				légumes pour ratatouille surgelés
 				macédoine de légumes surgelée
 				oignons émincés surgelés
+				oignons frits surgelés
 				poêlée de champignons surgelée
 				poêlée paysanne
 				poireaux émincés surgelés
@@ -258,13 +261,16 @@ export const frenchProducts: ProductList = {
 				kumquats
 				litchis frais
 				mirabelles
+				nashi
 				nèfles
+				noix de coco
 				noix de coco fraîche
 				oranges à jus
 				oranges sanguines
 				papaye
 				pêches plates
 				physalis
+				pitaya
 				poires conférence
 				poires williams
 				pomelo
@@ -291,6 +297,7 @@ export const frenchProducts: ProductList = {
 				rhubarbe surgelée
 			`,
 			dry: `
+				abricots moelleux
 				ananas séché
 				baies de goji
 				bananes séchées
@@ -301,6 +308,7 @@ export const frenchProducts: ProductList = {
 				mélange de fruits secs
 				pommes séchées
 				pruneaux dénoyautés
+				raisins sultanines
 			`,
 		},
 		examples: {
@@ -380,9 +388,11 @@ export const frenchProducts: ProductList = {
 				canard
 				carpaccio de bœuf
 				carré d’agneau
+				cervelas
 				chair à saucisse
 				chorizo en tranches
 				collier d’agneau
+				confit de canard
 				coppa
 				coquelet
 				côte de bœuf
@@ -398,11 +408,14 @@ export const frenchProducts: ProductList = {
 				entrecôte
 				épaule d’agneau
 				faux-filet
+				figatelli
 				filet mignon
 				foie de veau
 				foies de volaille
 				fromage de tête
+				fuet
 				gésiers
+				grattons
 				guanciale
 				haché de bœuf
 				hampe
@@ -422,6 +435,7 @@ export const frenchProducts: ProductList = {
 				kebab émincé
 				lapin
 				lardons fumés
+				lomo
 				manchons de poulet
 				mortadelle
 				mousse de foie
@@ -443,6 +457,7 @@ export const frenchProducts: ProductList = {
 				pot-au-feu viande
 				poulet haché
 				poulet rôti
+				prosciutto
 				queue de bœuf
 				râble de lapin
 				ribs
@@ -466,12 +481,14 @@ export const frenchProducts: ProductList = {
 				sauté d’agneau
 				sauté de porc
 				sauté de veau
+				sot-l’y-laisse
 				souris d’agneau
 				speck
 				talon de jambon
 				tartare de bœuf
 				terrine
 				travers de porc
+				tripes
 				veau
 				viande des Grisons
 			`,
@@ -535,6 +552,7 @@ export const frenchProducts: ProductList = {
 		names: {
 			fresh: `
 				anchois frais
+				anchois marinés
 				anguille fumée
 				anneaux de calamar
 				bar
@@ -548,12 +566,15 @@ export const frenchProducts: ProductList = {
 				crevettes décortiquées
 				crevettes grises
 				crevettes roses
+				cuisses de grenouille
 				daurade royale
 				dorade
 				dos de cabillaud
 				écrevisses
 				églefin
 				encornets
+				escargots
+				escargots de Bourgogne
 				espadon
 				gambas
 				haddock fumé
@@ -574,8 +595,10 @@ export const frenchProducts: ProductList = {
 				merlu
 				miettes de surimi
 				moules de bouchot
+				œufs de lompe
 				œufs de lump
 				œufs de saumon
+				œufs de truite
 				palourdes
 				panga
 				perche
@@ -593,10 +616,13 @@ export const frenchProducts: ProductList = {
 				steak de thon
 				surimi
 				tilapia
+				tourteau
 				truite
 				turbot
 			`,
 			frozen: `
+				calamars frits
+				filets de cabillaud surgelés
 				filets de colin surgelés
 				noix de Saint-Jacques surgelées
 				poisson blanc surgelé
@@ -677,6 +703,7 @@ export const frenchProducts: ProductList = {
 				blancs d’œufs en bouteille
 				bleu d’Auvergne
 				boursin
+				brillat-savarin
 				bûche de chèvre
 				burrata
 				cabécou
@@ -687,6 +714,7 @@ export const frenchProducts: ProductList = {
 				chaource
 				chèvre frais
 				copeaux de parmesan
+				cottage cheese
 				coulommiers
 				crème allégée
 				crème brûlée
@@ -702,11 +730,13 @@ export const frenchProducts: ProductList = {
 				emmental râpé
 				époisses
 				flan
+				fondue savoyarde
 				fontina
 				fourme d’Ambert
 				fromage
 				fromage à raclette en tranches
 				fromage ail et fines herbes
+				fromage aux herbes
 				fromage fondu
 				fromage frais à tartiner
 				gorgonzola
@@ -721,6 +751,7 @@ export const frenchProducts: ProductList = {
 				lait fermenté
 				lait frais
 				lait ribot
+				langres
 				leerdammer
 				liégeois
 				livarot
@@ -732,6 +763,7 @@ export const frenchProducts: ProductList = {
 				mousse au chocolat
 				mozzarella râpée
 				munster
+				neufchâtel
 				œufs bio
 				œufs de caille
 				œufs plein air
@@ -748,8 +780,10 @@ export const frenchProducts: ProductList = {
 				saint-marcellin
 				saint-nectaire
 				salers
+				scamorza
 				semoule au lait
 				St Môret
+				stracciatella
 				tiramisu
 				tomme de brebis
 				tomme de Savoie
@@ -869,6 +903,7 @@ export const frenchProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				babka
 				bagels
 				baguette tradition
 				brioche tranchée
@@ -889,10 +924,15 @@ export const frenchProducts: ProductList = {
 				pain naan
 				pain polaire
 				pain sans gluten
+				pain surprise
 				pains à hamburger
 				pains à hot-dog
 				pains aux raisins
+				pandoro
+				panettone
 				petits pains
+				préfou
+				stollen
 				viennoiseries
 			`,
 			dry: `
@@ -920,7 +960,9 @@ export const frenchProducts: ProductList = {
 				farine T55
 				fécule de pomme de terre
 				gélatine en feuilles
+				gomme de xanthane
 				gousse de vanille
+				levain
 				levure boulangère sèche
 				levure de boulanger
 				noisettes en poudre
@@ -928,6 +970,7 @@ export const frenchProducts: ProductList = {
 				pain grillé
 				pain précuit
 				pains suédois
+				poudre à lever
 				pralin
 				préparation pour crêpes
 				préparation pour gâteau
@@ -997,10 +1040,12 @@ export const frenchProducts: ProductList = {
 		names: {
 			fresh: `
 				accras
+				aligot
 				blanquette de veau cuisinée
 				blinis
 				bœuf bourguignon cuisiné
 				brandade de morue
+				canapés
 				carottes râpées assaisonnées
 				céleri rémoulade
 				chili con carne
@@ -1014,19 +1059,24 @@ export const frenchProducts: ProductList = {
 				friands
 				galettes de légumes
 				galettes de sarrasin
+				garbure
 				gaspacho
 				gougères
 				gratin dauphinois
 				gratin de chou-fleur
+				gyoza aux crevettes
 				gyozas
 				hachis parmentier
+				ktipiti
 				lasagnes bolognaise
 				moussaka
 				pad thaï
 				paella
 				pain bagnat
+				pain de viande
 				pâte à tarte
 				pâte filo
+				pinsa
 				pizza 4 fromages
 				pizza margherita
 				plat cuisiné
@@ -1041,16 +1091,19 @@ export const frenchProducts: ProductList = {
 				salade de riz
 				salade piémontaise
 				samoussas
+				saucisses végétales
 				seitan
 				soupe à l’oignon
 				soupe de légumes
 				soupe de poisson
 				steaks végétaux
 				sushis
+				tapas
 				tarte au thon
 				tarte aux poireaux
 				tartiflette
 				tempeh
+				tielle sétoise
 				tofu fumé
 				tourte
 				velouté de champignons
@@ -1314,8 +1367,11 @@ export const frenchProducts: ProductList = {
 				purée surgelée
 			`,
 			dry: `
+				amarante
+				azukis
 				blé précuit
 				cannelloni secs
+				cannellonis
 				conchiglie
 				coudes rayés
 				épeautre
@@ -1323,8 +1379,11 @@ export const frenchProducts: ProductList = {
 				feuilles de riz
 				fèves sèches
 				flageolets secs
+				fonio
 				gansettes
 				graine de couscous
+				haricots cornille
+				haricots mungo
 				haricots rouges secs
 				kasha
 				linguine
@@ -1333,6 +1392,7 @@ export const frenchProducts: ProductList = {
 				millet
 				nouilles aux œufs
 				nouilles de riz
+				nouilles en gobelet
 				nouilles soba
 				nouilles udon
 				orge perlé
@@ -1354,8 +1414,10 @@ export const frenchProducts: ProductList = {
 				sarrasin
 				semoule fine
 				serpentini
+				shirataki de konjac
 				soja texturé
 				son d’avoine
+				spätzle
 				tortellini
 				vermicelles de riz
 			`,
@@ -1371,9 +1433,12 @@ export const frenchProducts: ProductList = {
 			dry: `
 				Barilla n°5
 				boulgour quinoa
+				capellini
 				flocons de purée
+				légumineuses
 				lentilles vertes du Puy
 				Lustucru
+				mélange de céréales
 				Panzani
 				pâtes aux oeufs
 				quinoa rouge
@@ -1440,6 +1505,7 @@ export const frenchProducts: ProductList = {
 				choucroute garnie en boîte
 				cœurs d’artichaut en boîte
 				confit de canard en conserve
+				corned-beef
 				crabe en boîte
 				feuilles de vigne
 				flageolets en conserve
@@ -1456,6 +1522,7 @@ export const frenchProducts: ProductList = {
 				miettes de thon
 				moules à l’escabèche
 				passata
+				pâté de foie en conserve
 				petits pois en boîte
 				petits pots bébé
 				pois chiches en boîte
@@ -1474,6 +1541,8 @@ export const frenchProducts: ProductList = {
 				saumon en boîte
 				thon à l’huile
 				thon en boîte
+				tripes à la mode de Caen
+				velouté de tomates en brique
 			`,
 		},
 		examples: {
@@ -1574,6 +1643,7 @@ export const frenchProducts: ProductList = {
 				persil surgelé
 			`,
 			dry: `
+				achards de légumes
 				aïoli
 				baies roses
 				béchamel
@@ -1586,7 +1656,9 @@ export const frenchProducts: ProductList = {
 				chutney
 				cinq parfums
 				citrons confits
+				colombo
 				confit d’oignons
+				confit de figues
 				coriandre moulue
 				court-bouillon
 				crème de balsamique
@@ -1613,6 +1685,7 @@ export const frenchProducts: ProductList = {
 				huile de noix
 				huile de pépins de raisin
 				huile pimentée
+				levure maltée
 				Maggi arôme
 				marjolaine
 				mélange d’épices
@@ -1622,6 +1695,7 @@ export const frenchProducts: ProductList = {
 				muscade moulue
 				noix de muscade
 				oignon en poudre
+				oignons frits
 				paprika fumé
 				pâte de curry
 				pâte de curry vert
@@ -1696,9 +1770,11 @@ export const frenchProducts: ProductList = {
 				ciboulette Ducros
 				colombo en poudre
 				compotée d’oignons
+				confit de mangues
 				cornichons aigres doux
 				épices pour poulet rôti
 				épices tex mex
+				fond de veau dégraissé
 				gros sel de Guérande
 				huile de sésame grillé
 				Isio 4
@@ -1769,13 +1845,21 @@ export const frenchProducts: ProductList = {
 			fresh: `
 				bûche de Noël
 				éclairs au chocolat
+				flan pâtissier
+				fraisier
 				galette des rois
 				macarons
+				millefeuille
+				paris-brest
+				profiteroles
+				saint-honoré
 				tarte au citron
 				tarte aux abricots
 				tarte aux pommes
 				tartelettes au citron
 				tartelettes aux fruits
+				trianon
+				tropézienne
 			`,
 			frozen: `
 				bâtonnets glacés
@@ -1789,6 +1873,7 @@ export const frenchProducts: ProductList = {
 			dry: `
 				ananas au sirop
 				ananas en boîte
+				baklava
 				barres chocolatées
 				beurre de cacahuète
 				biscuits à la cuillère
@@ -1797,10 +1882,15 @@ export const frenchProducts: ProductList = {
 				boudoirs
 				brownie
 				cake aux fruits
+				calendrier de l’avent
 				calissons
+				canistrellis
+				cannelés
 				Carambar
 				caramel au beurre salé
+				caramels
 				céréales au chocolat
+				céréales au miel
 				cerises au sirop
 				chewing-gums
 				Chocapic
@@ -1814,32 +1904,43 @@ export const frenchProducts: ProductList = {
 				cookies
 				cookies aux pépites de chocolat
 				corn flakes
+				cornes de gazelle
+				cornflakes
+				décorations en sucre
 				donuts
+				dragées
 				financiers
 				galettes bretonnes
 				gâteau au chocolat
 				gâteau au yaourt
 				gaufrettes
+				gelée de coings
 				gelée de groseille
 				guimauves
+				halva
 				Kinder Bueno
 				langues de chat
 				litchis au sirop
+				loukoums
 				mangue au sirop
 				marmelade d’orange
+				marrons glacés
 				meringues
 				miel liquide
 				muffins au chocolat
+				nonnettes
 				nougat
 				Oreo
 				pain d’épices
 				palets bretons
+				papillotes
 				pastilles à la menthe
 				pâte d’amande
 				pâtes de fruits
 				pépites de chocolat
 				pétales de maïs
 				petits beurre
+				pralines
 				Prince
 				purée d’amande
 				purée de pommes
@@ -1849,8 +1950,10 @@ export const frenchProducts: ProductList = {
 				rochers au chocolat
 				sablés
 				spéculoos
+				stévia
 				sucettes
 				truffes au chocolat
+				tuiles aux amandes
 			`,
 		},
 		examples: {
@@ -1880,6 +1983,7 @@ export const frenchProducts: ProductList = {
 				biscuits au beurre
 				BN fraise
 				Bonne Maman
+				boules pralinées
 				brownie aux noix
 				cake au citron
 				cake aux fruits confits
@@ -1910,6 +2014,7 @@ export const frenchProducts: ProductList = {
 				Pépito
 				petits beurre LU
 				Pom’potes
+				pralinés belges
 				Prince chocolat
 				salade de fruits en boîte
 				Tagada
@@ -1948,10 +2053,12 @@ export const frenchProducts: ProductList = {
 			`,
 			dry: `
 				biscuits apéritifs
+				biscuits salés
 				bretzels
 				cacahuètes grillées salées
 				chips à l’oignon
 				chips au vinaigre
+				chips de banane
 				chips de crevettes
 				chips nature
 				Curly
@@ -1959,9 +2066,11 @@ export const frenchProducts: ProductList = {
 				graines de chia
 				graines de courge
 				graines de lin
+				graines de pavot
 				graines de sésame
 				graines de tournesol
 				gressins
+				lupins
 				mélange apéritif
 				noix de macadamia
 				noix de pécan
@@ -1973,6 +2082,7 @@ export const frenchProducts: ProductList = {
 				sticks salés
 				tapenade
 				Tuc
+				viande séchée de bœuf
 			`,
 		},
 		examples: {
@@ -2026,11 +2136,15 @@ export const frenchProducts: ProductList = {
 				glaçons
 			`,
 			dry: `
+				armagnac
 				bière sans alcool
+				boisson à l’aloe vera
 				boisson énergisante
+				boisson isotonique
 				calvados
 				camomille
 				capsules de café
+				cava
 				champagne
 				chicorée
 				Coca zéro
@@ -2042,7 +2156,10 @@ export const frenchProducts: ProductList = {
 				dosettes de café
 				eau minérale
 				eau pétillante
+				génépi
 				gin
+				ginger beer
+				hydromel
 				Ice Tea
 				infusion verveine
 				jus d’ananas
@@ -2050,22 +2167,33 @@ export const frenchProducts: ProductList = {
 				jus de raisin
 				jus de tomate
 				kirsch
+				limoncello
+				liqueur de cassis
 				martini
+				mojito
 				nectar d’abricot
 				Nesquik
 				Orangina
 				pastis
+				piña colada
 				porto
+				prosecco
+				punch
 				rooibos
+				sangria
 				Schweppes
 				sirop de citron
 				sirop de grenadine
 				sirop de menthe
 				sirop de pêche
+				spritz
+				tequila
 				thé à la menthe
+				thé matcha
 				thé noir
 				thé vert
 				tonic
+				vermouth
 				vodka
 				whisky
 			`,
@@ -2079,6 +2207,8 @@ export const frenchProducts: ProductList = {
 				Badoit
 				Banania
 				bière blonde
+				boisson en canettes
+				boisson exotique
 				bouteille de rosé
 				canettes de Fanta
 				capsules Nespresso
@@ -2116,13 +2246,17 @@ export const frenchProducts: ProductList = {
 		],
 		names: {
 			dry: `
+				AdBlue
 				adoucissant
 				agenda
 				agrafes
 				alcool à 70°
+				alèses
+				allume-feu
 				allumettes
 				ampoule
 				ampoules LED
+				anti-limaces
 				anti-moustique
 				appareil à raclette
 				après-rasage
@@ -2130,49 +2264,74 @@ export const frenchProducts: ProductList = {
 				après-shampooing
 				aspirine
 				assiettes en carton
+				autobronzant
 				bain de bouche
 				balai
+				ballons de baudruche
 				bandes extensibles
 				barquettes aluminium
+				bas de contention
 				bâtons de colle
 				BB crème
+				biberons
 				bicarbonate de soude ménager
 				bloc WC
+				blush
 				bol
 				bottes de pluie
 				bougies
+				bouillotte
+				boules antimites
 				bouquet de fleurs
 				briquet
 				brosse à dents
 				brosse vaisselle
 				brosse WC
 				brume d’eau
+				bûches de bois
 				cadenas
 				cahier
+				calculatrice
 				capsules de lessive
+				carte mémoire
 				cartouche d’imprimante
 				cartouche filtrante
 				ceinture
 				charbon de bois
+				charbon pour barbecue
 				chargeur
 				chaussettes
 				chaussons
 				chemise à rabats
+				chevilles
+				chiffon microfibre
 				cigarettes
 				cintres
+				cirage
+				cire à épiler
 				ciseaux
 				citronnier
 				classeur
+				clé USB
 				collants
 				colle
+				collier antipuces
 				coloration cheveux
+				compléments alimentaires
 				compresses
 				coton-tiges
 				cotons
 				couches
+				couches-culottes
+				couette
+				coupe menstruelle
 				coupe-ongles
+				coussinets d’allaitement
+				couverts jetables
 				crayons
 				crème à récurer
+				crème de change
+				crème dépilatoire
 				crème hydratante
 				crème lavante
 				crème pour les mains
@@ -2180,15 +2339,20 @@ export const frenchProducts: ProductList = {
 				cristaux de soude
 				croquettes chat
 				croquettes chien
+				cubes allume-feu
 				culottes
+				culottes menstruelles
 				cuvette
 				déboucheur
 				décapant four
+				dégivrant
 				dégraissant
 				déo bombe
 				déodorant
+				désherbant
 				désinfectant
 				désodorisant
+				destructeur d’odeurs
 				détachant
 				détartrant
 				disques à démaquiller
@@ -2198,19 +2362,26 @@ export const frenchProducts: ProductList = {
 				eau de javel
 				eau déminéralisée
 				eau micellaire
+				écouteurs
 				effaceurs
 				engrais
 				entonnoir
 				enveloppes
 				éponges grattantes
 				essence
+				essuie-glaces
+				éthylotest
+				eye-liner
+				fard à paupières
 				feuilles simples
 				feutres
+				ficelle de cuisine
 				fil dentaire
 				film alimentaire
 				film transparent
 				filtres à café
 				fleurs
+				foin
 				fond de teint
 				gants de ménage
 				gel douche
@@ -2221,15 +2392,24 @@ export const frenchProducts: ProductList = {
 				gilet
 				gobelets
 				gomme
+				gouttes pour le nez
+				graines de tomates
 				graines pour oiseaux
+				graines pour rongeurs
+				guirlande lumineuse
 				housse
+				huile de massage
+				huile moteur
+				huiles essentielles
 				ibuprofène
 				imperméabilisant
 				insecticide
 				intercalaires
 				jouet
+				laisse
 				lait corporel
 				lait de toilette
+				lait pour le corps
 				lampe frontale
 				laque
 				lave-glace
@@ -2244,26 +2424,33 @@ export const frenchProducts: ProductList = {
 				liniment
 				liquide de rinçage
 				litière
+				litière végétale
 				lunettes de soleil
+				magnésium
 				maquillage
 				marqueur
 				mascara
 				masque cheveux
+				mastic
 				mi-bas
 				mouchoirs
 				mouchoirs en boîte
 				mouchoirs en étuis
 				mousse à raser
 				mousse coiffante
+				moustiquaire
 				multiprise
 				nettoyant cuisine
 				nettoyant multi-usage
 				nettoyant salle de bain
 				nettoyant sol
 				nettoyant vitres
+				nourriture pour poissons
 				orchidée
+				oreiller
 				os à mâcher
 				outils
+				pailles
 				pansements
 				papier aluminium
 				papier cadeau
@@ -2272,12 +2459,15 @@ export const frenchProducts: ProductList = {
 				papier millimétré
 				paracétamol
 				parfum
+				parure de lit
 				pastilles de javel
 				pastilles lave-vaisselle
 				pastilles pour la gorge
+				patchs chauffants
 				pâtée pour chat
 				pâtée pour chien
 				peinture
+				pièges à souris
 				pile bouton
 				piles
 				pince
@@ -2288,9 +2478,12 @@ export const frenchProducts: ProductList = {
 				poêle
 				poêle antiadhésive
 				polo
+				pommade
 				pot de fleurs
 				poudre à récurer
+				poudre de bébé
 				préservatifs
+				protections urinaires
 				protège-slips
 				rallonge électrique
 				ramette de papier
@@ -2306,11 +2499,13 @@ export const frenchProducts: ProductList = {
 				sacs aspirateur
 				sacs de congélation
 				sacs poubelle 30 L
+				sapin de Noël
 				savon liquide mains
 				savon noir
 				sel régénérant
 				serpillière
 				sérum physiologique
+				serviettes de bain
 				serviettes en papier
 				serviettes hygiéniques
 				shampoing
@@ -2327,10 +2522,12 @@ export const frenchProducts: ProductList = {
 				surligneurs
 				tablettes lave-vaisselle
 				tampons
+				tapis de bain
 				tapis de souris
 				tee-shirt
 				terreau
 				test de grossesse
+				tétines
 				thermomètre
 				timbres
 				torchons
