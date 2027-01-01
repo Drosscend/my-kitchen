@@ -5,7 +5,7 @@ import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdLock } from '#households/services/household_lock';
 import { AddIngredient } from '#inventory/actions/add_ingredient';
 import { amountOf, type InvalidPackError } from '#inventory/domain/amount';
-import { defaultState } from '#inventory/domain/catalog';
+import { stateOf } from '#inventory/domain/catalog';
 import {
 	validateNewExpiryDate,
 	type InvalidExpiryDateError,
@@ -51,14 +51,13 @@ export class AddIngredients {
 				return err({ type: 'household_not_found' });
 			}
 
-			const refused = ingredients.flatMap(
-				({ name, category, state = defaultState(category), expiresOn, ...amount }) => {
-					const pack = amountOf(amount);
-					const date = validateNewExpiryDate({ name, state }, expiresOn, settings.tracksExpiry);
+			const refused = ingredients.flatMap(({ name, category, state: said, expiresOn, ...amount }) => {
+				const state = stateOf(category, said);
+				const pack = amountOf(amount);
+				const date = validateNewExpiryDate({ name, state }, expiresOn, settings.tracksExpiry);
 
-					return [pack, date].flatMap((result) => (result.ok ? [] : [{ ...result.error, name }]));
-				},
-			);
+				return [pack, date].flatMap((result) => (result.ok ? [] : [{ ...result.error, name }]));
+			});
 
 			if (refused.length > 0) {
 				const [{ type }] = refused;

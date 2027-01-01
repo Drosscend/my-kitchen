@@ -5,6 +5,7 @@ import { daysUntil, today } from '#core/dates';
 import { roundQuantity } from '#core/quantity';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import {
+	canExpire,
 	INGREDIENT_CATEGORY_VALUES,
 	INGREDIENT_STATE_VALUES,
 	isPerishable,
@@ -192,7 +193,7 @@ export class InventoryQuery {
 				});
 
 				const batches = stock.map((batch): BatchView => {
-					const expiry = settings.tracksExpiry ? parseExpiry(batch) : null;
+					const expiry = settings.tracksExpiry && canExpire(category) ? parseExpiry(batch) : null;
 
 					const status = expiryStatus(expiry, {
 						category,

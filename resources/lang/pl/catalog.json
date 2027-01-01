@@ -13,6 +13,7 @@
 		"sweets": "Słodycze",
 		"snacks": "Przekąski",
 		"drinks": "Napoje",
+		"household": "Dom",
 		"other": "Inne"
 	},
 	"units": {
@@ -56,6 +57,7 @@
 		"chilled": "Chłodzone",
 		"grocery": "Spożywcze",
 		"frozen": "Mrożonki",
+		"household": "Dom",
 		"other": "Inne"
 	}
 }

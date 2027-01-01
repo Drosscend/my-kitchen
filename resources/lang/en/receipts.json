@@ -27,7 +27,6 @@
 	"edit_payment": "Edit the shop, the date and the total",
 	"sum_differs": "The lines add up to {sum}",
 	"edit_line": "Receipt line",
-	"is_food": "Food",
 	"price": "Price paid",
 	"remove_line": "Remove this line",
 	"discard": {

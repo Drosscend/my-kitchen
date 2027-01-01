@@ -1,7 +1,7 @@
 import { MinusIcon, PlusIcon } from 'lucide-react';
 import { ExpiryStamp } from '~/components/expiry_stamp';
 import { Button } from '~/components/ui/button';
-import { type Batch, type Ingredient } from '~/lib/catalog';
+import { canExpire, type Batch, type Ingredient } from '~/lib/catalog';
 import { useDateFormat } from '~/lib/dates';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
@@ -32,7 +32,7 @@ export function BatchLine({ ingredient, batch, onEdit, onFinished }: BatchLinePr
 					className="flex min-h-11 w-full cursor-pointer flex-col items-start justify-center gap-1 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 				>
 					<span className="text-base font-semibold">{name}</span>
-					{settings.tracksExpiry && (
+					{settings.tracksExpiry && canExpire(ingredient.category) && (
 						<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
 							<ExpiryStamp {...batch} />
 							{batch.isUrgent && batch.expiresOn && dates.day(batch.expiresOn)}

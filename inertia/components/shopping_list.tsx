@@ -13,7 +13,7 @@ import { useHousehold } from '~/lib/use_household';
 
 type Aisle = ShoppingItem['aisle'];
 
-const AISLES = ['produce', 'chilled', 'grocery', 'frozen', 'other'] satisfies Aisle[];
+const AISLES = ['produce', 'chilled', 'grocery', 'frozen', 'household', 'other'] satisfies Aisle[];
 
 /**
  * Inertia shows the optimistic list a moment after the drop: until then, the order stays over the items it was dropped on.
@@ -39,6 +39,7 @@ function orderOf(items: ShoppingItem[]) {
 		chilled: idsIn('chilled'),
 		grocery: idsIn('grocery'),
 		frozen: idsIn('frozen'),
+		household: idsIn('household'),
 		other: idsIn('other'),
 	};
 }

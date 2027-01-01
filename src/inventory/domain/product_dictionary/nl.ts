@@ -2112,7 +2112,7 @@ export const dutchProducts: ProductList = {
 			`,
 		},
 	},
-	other: {
+	household: {
 		usual: [
 			{ name: 'Afwasmiddel', quantity: 1, unit: 'piece' },
 			{ name: 'Aluminiumfolie', quantity: 1, unit: 'piece', aliases: ['folie', 'alufolie'] },
@@ -2147,69 +2147,129 @@ export const dutchProducts: ProductList = {
 				allesreiniger
 				alu folie
 				ariel
+				aspirine
 				bakpapier
+				balpennen
 				batterijen
 				bezem
 				billendoekjes
 				bleekmiddel
+				bloemen
+				bloempot
+				bos bloemen
 				boterhamzakjes
+				cadeaupapier
 				cif
+				condooms
+				contactlenzen
 				deodorant
 				dettol
 				diepvriezakjes
 				douchegel
 				dreft
 				dweil
+				enveloppen
+				foundation
 				glansspoelmiddel
 				glasreiniger
+				gloeilamp
+				gloeilampen
 				glorix
+				handcrème
+				hoestdrank
 				hondenbrokken
 				hondenvoer
+				ibuprofen
+				inktcartridge
+				insectenspray
 				kaarsen
 				kattenbakvulling
 				kattenvoer
+				keelpastilles
+				kledinghangers
+				koekenpan
 				koffiefilters
+				lenzenvloeistof
+				lijm
+				lippenstift
 				lucifers
 				luiers
 				maandverband
+				mascara
 				microvezeldoek
+				muggenspray
+				nagellak
+				nagellakremover
+				neusspray
+				ondergoed
+				oplader
 				pampers
+				panty
 				papieren handdoeken
 				papieren servetten
+				paracetamol
+				paraplu
+				parfum
+				plakband
+				plantenvoeding
 				plasticfolie
+				pleisters
+				potgrond
+				potloden
+				printerpapier
 				robijn
+				schaar
 				scheermesjes
 				scheerschuim
 				schoonmaakazijn
 				schoonmaakmiddel
+				schriften
+				schroeven
 				servetten
 				shampoo
+				sigaretten
+				sokken
+				speelgoed
+				stekkerdoos
 				stofdoek
 				sunil
+				t-shirt
 				tampons
 				tandenborstel
+				theedoeken
 				theelichtjes
+				thermometer
 				tissues
 				toiletreiniger
 				vaatdoek
 				vaatdoekjes
 				vaatwasmiddel
 				vaatwastabs
+				verlengsnoer
+				vitamines
 				vlekkenzout
 				vlekverwijderaar
+				wasknijpers
 				wasmiddel gel
 				wasverzachter
+				waterfilter
 				wc blokje
 				wc-reiniger
 				zakdoekjes
 				ziplock zakjes
 				zipzakjes
+				zonnebrand
+				zonnebril
 				zout voor vaatwasser
+				zwangerschapstest
 			`,
 		},
 		examples: {
 			dry: `
+				brita
 				moccamaster
+				post-it
+				tupperware
 			`,
 		},
 	},

@@ -4,7 +4,7 @@ import { err, ok, type Result } from '#core/result';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdLock } from '#households/services/household_lock';
-import { INGREDIENT_CATEGORY_VALUES } from '#inventory/domain/catalog';
+import { EXPIRING_CATEGORY_VALUES } from '#inventory/domain/catalog';
 import { ExpiryWarningRepository } from '#inventory/repositories/expiry_warning_repository';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { NotCreatorError } from '#households/domain/household';
@@ -23,7 +23,7 @@ export class UpdateExpiryWarnings {
 		warnings: vine
 			.array(
 				vine.object({
-					category: vine.enum(INGREDIENT_CATEGORY_VALUES),
+					category: vine.enum(EXPIRING_CATEGORY_VALUES),
 					perishable: vine.number().withoutDecimals().min(0).max(365).nullable(),
 					shelfStable: vine.number().withoutDecimals().min(0).max(365).nullable(),
 				}),

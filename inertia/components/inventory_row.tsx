@@ -17,7 +17,7 @@ import { Button } from '~/components/ui/button';
 import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '~/components/ui/input-group';
-import { type Batch, type Catalog, type Ingredient } from '~/lib/catalog';
+import { canExpire, type Batch, type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { type UnitPrice, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -155,6 +155,10 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 		label: ReactNode;
 		icon?: (value: string) => ReactNode;
 	}) {
+		if (field === 'state' && !canExpire(ingredient.category)) {
+			return null;
+		}
+
 		const ariaLabel = t('common.labelled', { label: editLabel, value: ingredient.name });
 
 		if (editedField !== field) {
@@ -191,7 +195,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 
 	const expiry = (
 		<>
-			{settings.tracksExpiry && !isOut && <ExpiryStamp {...ingredient} />}
+			{settings.tracksExpiry && canExpire(ingredient.category) && !isOut && <ExpiryStamp {...ingredient} />}
 			{ingredient.batches.length > 1 && (
 				<span className="text-xs text-muted-foreground">
 					{t('inventory.lot.count', { count: ingredient.batches.length })}

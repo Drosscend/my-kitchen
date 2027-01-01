@@ -95,6 +95,7 @@ test.group('Shopping item', () => {
 		});
 		assert.equal(add({ name: 'Farine', category: 'other' }).category, 'other');
 		assert.equal(add({ name: 'Bidule' }).category, 'other');
+		assert.containsSubset(add({ name: 'Mouchoirs', state: 'fresh' }), { category: 'household', state: 'dry' });
 	});
 
 	test('adds up the amounts that measure the same thing', ({ assert }) => {
@@ -114,6 +115,7 @@ test.group('Shopping item', () => {
 		assert.equal(basil.state, 'fresh');
 		assert.containsSubset(basil.with({ category: 'condiments' }), { state: 'fresh' });
 		assert.containsSubset(basil.with({ category: 'canned' }), { state: 'dry' });
+		assert.containsSubset(basil.with({ category: 'household', state: 'frozen' }), { state: 'dry' });
 	});
 
 	test('keeps under a new name the category and the state a member chose', ({ assert }) => {
@@ -147,6 +149,7 @@ test.group('Shopping item', () => {
 		assert.equal(aisleOf('vegetables', 'frozen'), 'frozen');
 		assert.equal(aisleOf('fruits', 'dry'), 'grocery');
 		assert.equal(aisleOf('fish', 'fresh'), 'chilled');
+		assert.equal(aisleOf('household', 'dry'), 'household');
 	});
 
 	test('places a new product after its category, even one off the list', ({ assert }) => {

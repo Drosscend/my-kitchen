@@ -2972,7 +2972,7 @@ export const spanishProducts: ProductList = {
 			`,
 		},
 	},
-	other: {
+	household: {
 		usual: [
 			{ name: 'Bolsas de basura', quantity: 1, unit: 'piece', container: 'packet' },
 			{ name: 'Champú', quantity: 1, unit: 'piece' },
@@ -2997,6 +2997,7 @@ export const spanishProducts: ProductList = {
 		],
 		names: {
 			dry: `
+				abono para plantas
 				abrillantador
 				acondicionador
 				algodón
@@ -3004,83 +3005,141 @@ export const spanishProducts: ProductList = {
 				alpiste
 				ambientador
 				amoníaco
+				antimosquitos
 				antipolillas
 				arena de gato
 				arena para gatos
+				aspirina
 				bastoncillos de algodón
 				bayeta
+				bolígrafos
 				bolsas de cierre
 				bolsas de congelación
 				bolsas para congelar
 				bombillas
+				bombillas LED
+				bufanda
+				calcetines
+				camiseta
 				cápsulas de lavavajillas
+				cargador
+				cartucho de tinta
 				cepillo de dientes
 				cerillas
+				cigarrillos
+				cinta adhesiva
+				colonia
 				comida para gatos
 				comida para perros
 				compresas
+				crema de manos
 				crema hidratante
 				crema solar
+				cuaderno
 				cubiertos desechables
 				desinfectante
 				desodorante
 				detergente lavavajillas
 				detergente para ropa
 				enjuague bucal
+				esmalte de uñas
 				esponjas de cocina
 				estropajo de acero
+				fertilizante
 				film de cocina
 				film transparente
+				flores
 				fregona
+				gafas de sol
 				gel de afeitar
 				gel de ducha
 				guantes de cocina
 				guantes de látex
 				guantes desechables
 				hilo dental
+				ibuprofeno
 				insecticida
 				jabón líquido de manos
+				jarabe para la tos
+				juguete
+				lápices
+				lentillas
 				limpiacristales
 				limpiador de suelos
 				limpiador multiusos
+				líquido de lentillas
+				maquillaje
 				maquinilla de afeitar
+				máscara de pestañas
 				mechero
+				medias
 				pajitas
 				palillos
 				pañales
+				paños de cocina
 				pañuelos
 				pañuelos de papel
 				papel de horno
+				papel de impresora
+				papel de regalo
 				papel vegetal
+				paracetamol
+				paraguas
+				pegamento
+				perchas
+				perfume
 				pienso para gatos
 				pienso para perros
 				pilas
 				pilas AA
+				pintalabios
+				pinzas de la ropa
 				platos desechables
+				preservativos
 				protegeslips
+				quitaesmalte
 				quitagrasas
 				quitamanchas
+				ramo de flores
+				regleta
+				repelente de mosquitos
+				ropa interior
 				sal para lavavajillas
+				sartén
 				servilletas de papel
 				snacks para perros
+				sobres
+				sustrato para plantas
+				tabaco
 				tampones
+				termómetro
+				test de embarazo
+				tijeras
+				tiritas
 				toallitas
 				toallitas húmedas
 				toallitas para bebé
+				tornillos
 				vasos desechables
 				velas
+				vitaminas
 			`,
 		},
 		examples: {
 			dry: `
 				4 rollos de papel
 				bolsas de basura 30 l
+				brita
+				celo
 				champú 400 ml
 				detergente 2 l
 				gel de ducha 750 ml
+				gelocatil
 				lavavajillas 1 l
 				pack de 12 rollos
+				post-it
 				suavizante 1,5 l
+				tupperware
 			`,
 		},
 	},

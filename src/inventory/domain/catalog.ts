@@ -93,6 +93,13 @@ export const INGREDIENT_CATEGORIES = {
 		shelfStableWarningDays: 14,
 		defaultExpiryKind: 'best_before',
 	},
+	household: {
+		isPerishable: false,
+		defaultState: 'dry',
+		perishableWarningDays: 3,
+		shelfStableWarningDays: 14,
+		defaultExpiryKind: 'best_before',
+	},
 	other: {
 		isPerishable: false,
 		defaultState: 'dry',
@@ -106,7 +113,7 @@ export const INGREDIENT_CATEGORIES = {
  * What the names of the categories leave open, for the models that file a product.
  */
 export const CATEGORY_GUIDE =
-	'What one bakes with, such as flour, sugar, yeast, bitter cocoa or ground almonds, goes in bakery with the bread. Coconut milk and plant milks go in dairy. A vegetable, a fish or a pulse in a can or a jar goes in canned; jam, compote and fruit in syrup in sweets. Salt, spices, herbs, oils and sauces go in condiments. Crisps, crackers, nuts, olives and dips go in snacks. Only what nobody eats or drinks goes in other.';
+	'What one bakes with, such as flour, sugar, yeast, bitter cocoa or ground almonds, goes in bakery with the bread. Coconut milk and plant milks go in dairy. A vegetable, a fish or a pulse in a can or a jar goes in canned; jam, compote and fruit in syrup in sweets. Salt, spices, herbs, oils and sauces go in condiments. Crisps, crackers, nuts, olives and dips go in snacks. What nobody eats or drinks goes in household, such as cleaning, hygiene, medicine, stationery, pet or kitchen supplies: it is always dry and never has a date. Only what fits nowhere else goes in other.';
 
 export const INGREDIENT_UNIT_VALUES = ['g', 'mL', 'piece'] as const;
 
@@ -135,6 +142,8 @@ function keysOf<TCatalog extends object>(catalog: TCatalog) {
 }
 
 export const INGREDIENT_CATEGORY_VALUES = keysOf(INGREDIENT_CATEGORIES);
+
+export const EXPIRING_CATEGORY_VALUES = INGREDIENT_CATEGORY_VALUES.filter(canExpire);
 
 function isIngredientCategory(value: string): value is IngredientCategory {
 	return Object.hasOwn(INGREDIENT_CATEGORIES, value);
@@ -215,6 +224,17 @@ export function defaultExpiryKind(category: IngredientCategory, state: Ingredien
 
 export function defaultState(category: IngredientCategory): IngredientState {
 	return INGREDIENT_CATEGORIES[category].defaultState;
+}
+
+/**
+ * Sponges and soap are neither fresh nor frozen, and no date of theirs is shown. One said under another category is kept.
+ */
+export function canExpire(category: IngredientCategory) {
+	return category !== 'household';
+}
+
+export function stateOf(category: IngredientCategory, said?: IngredientState) {
+	return canExpire(category) && said ? said : defaultState(category);
 }
 
 export function catalogOptions() {

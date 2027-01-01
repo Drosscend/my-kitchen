@@ -13,6 +13,7 @@
 		"sweets": "Zoet",
 		"snacks": "Borrelhapjes",
 		"drinks": "Dranken",
+		"household": "Huishouden",
 		"other": "Overig"
 	},
 	"units": {
@@ -56,6 +57,7 @@
 		"chilled": "Koeling",
 		"grocery": "Houdbaar",
 		"frozen": "Diepvries",
+		"household": "Huishouden",
 		"other": "Overig"
 	}
 }

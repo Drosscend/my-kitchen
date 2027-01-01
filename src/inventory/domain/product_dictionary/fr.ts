@@ -2098,7 +2098,7 @@ export const frenchProducts: ProductList = {
 			`,
 		},
 	},
-	other: {
+	household: {
 		usual: [
 			{ name: 'Dentifrice', quantity: 1, unit: 'piece' },
 			{ name: 'Éponges', quantity: 1, unit: 'piece', container: 'packet' },
@@ -2114,28 +2114,51 @@ export const frenchProducts: ProductList = {
 				adoucissant
 				allumettes
 				ampoule
+				ampoules LED
+				anti-moustique
 				après-rasage
 				après-shampoing
+				aspirine
 				assiettes en carton
 				bain de bouche
 				balai
 				bicarbonate de soude ménager
 				bloc WC
 				bougies
+				bouquet de fleurs
 				briquet
 				brosse à dents
 				brosse vaisselle
 				brosse WC
+				cadenas
+				cahier
 				capsules de lessive
+				cartouche d’imprimante
+				cartouche filtrante
+				ceinture
 				charbon de bois
+				chargeur
+				chaussettes
+				chaussons
+				cigarettes
+				cintres
+				ciseaux
+				classeur
+				collants
+				colle
+				compresses
 				coton-tiges
 				cotons
 				couches
+				coupe-ongles
+				crayons
 				crème hydratante
+				crème pour les mains
 				crème solaire
 				cristaux de soude
 				croquettes chat
 				croquettes chien
+				culottes
 				déboucheur
 				dégraissant
 				déodorant
@@ -2143,27 +2166,44 @@ export const frenchProducts: ProductList = {
 				désodorisant
 				détachant
 				détartrant
+				dissolvant
+				doudou
 				eau de javel
+				engrais
+				enveloppes
 				éponges grattantes
+				essence
+				feutres
 				fil dentaire
 				film alimentaire
 				filtres à café
+				fleurs
+				fond de teint
 				gants de ménage
 				gel douche
 				gel hydroalcoolique
 				gel WC
 				gobelets
+				gomme
 				graines pour oiseaux
+				ibuprofène
+				insecticide
+				jouet
 				lavettes microfibres
+				lentilles de contact
 				lessive liquide
 				lingettes
 				lingettes bébé
 				liniment
 				liquide de rinçage
 				litière
+				lunettes de soleil
+				maquillage
+				mascara
 				masque cheveux
 				mouchoirs
 				mousse à raser
+				multiprise
 				nettoyant cuisine
 				nettoyant multi-usage
 				nettoyant salle de bain
@@ -2172,14 +2212,31 @@ export const frenchProducts: ProductList = {
 				os à mâcher
 				pansements
 				papier aluminium
+				papier cadeau
 				papier cuisson
+				papier imprimante
+				paracétamol
+				parfum
 				pastilles de javel
 				pastilles lave-vaisselle
+				pastilles pour la gorge
 				pâtée pour chat
 				pâtée pour chien
+				peinture
+				pile bouton
 				piles
+				pinces à linge
+				plantes vertes
+				poêle
+				poêle antiadhésive
+				pot de fleurs
+				préservatifs
 				protège-slips
+				rallonge électrique
 				rasoirs
+				rouge à lèvres
+				ruban adhésif
+				sac réutilisable
 				sachets fraîcheur chat
 				sacs aspirateur
 				sacs de congélation
@@ -2188,22 +2245,44 @@ export const frenchProducts: ProductList = {
 				savon noir
 				sel régénérant
 				serpillière
+				sérum physiologique
 				serviettes en papier
 				serviettes hygiéniques
 				shampoing
+				sirop pour la toux
+				slips
+				solution pour lentilles
 				sopalin
+				sous-vêtements
+				spray nasal
+				stylos
 				tablettes lave-vaisselle
 				tampons
+				tee-shirt
+				terreau
+				test de grossesse
+				thermomètre
+				timbres
+				torchons
+				trousse
+				vernis à ongles
 				vinaigre ménager
+				vis
+				vitamines
 			`,
 		},
 		examples: {
 			dry: `
+				Advil
+				boîte Tupperware
+				Brita
 				couches Pampers
 				croquettes pour chat
 				cure-dents
 				dentifrice menthe
 				déo
+				Doliprane
+				Efferalgan
 				film étirable
 				friandises pour chat au saumon
 				gel douche coco
@@ -2214,11 +2293,14 @@ export const frenchProducts: ProductList = {
 				papier alu
 				pierre d’argile
 				piles AAA
+				Post-it
 				PQ
 				sacs congélation
 				sacs poubelle 30L
+				scotch
 				shampoing aux oeufs
 				Skip capsules
+				Tupperware
 				vinaigre blanc ménager
 			`,
 		},

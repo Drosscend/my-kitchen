@@ -1,6 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
-import { INGREDIENT_CATEGORY_VALUES, type IngredientCategory } from '#inventory/domain/catalog';
+import { EXPIRING_CATEGORY_VALUES, type IngredientCategory } from '#inventory/domain/catalog';
 import { warningDaysFor, type CustomWarningDays, type WarningDays } from '#inventory/domain/expiry';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -36,7 +36,7 @@ export class ExpiryWarningsQuery {
 
 		const byCategory = new Map(records.map((record) => [record.category, record]));
 
-		return INGREDIENT_CATEGORY_VALUES.map((category) => {
+		return EXPIRING_CATEGORY_VALUES.map((category) => {
 			const record = byCategory.get(category);
 
 			const custom = {

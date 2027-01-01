@@ -5,7 +5,7 @@ import { EditActions, type EditFormProps } from '~/components/edit_actions';
 import { ExpiryChoice } from '~/components/expiry_choice';
 import { Field, FieldTitle } from '~/components/ui/field';
 import { amountOfChoice, choiceOf, isSameChoice } from '~/lib/amount_choice';
-import { type Catalog } from '~/lib/catalog';
+import { canExpire, type Catalog } from '~/lib/catalog';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
@@ -53,7 +53,7 @@ export function StockForm({
 							onDirtyChange(!isSameChoice(next, initial));
 						}}
 					/>
-					{settings.tracksExpiry && (
+					{settings.tracksExpiry && canExpire(ingredient.category) && (
 						<Field data-invalid={Boolean(errors.expiresOn)}>
 							<FieldTitle>{t('expiry.label')}</FieldTitle>
 							<ExpiryChoice

@@ -16,7 +16,7 @@ import { ShopMark } from '~/components/shop_mark';
 import { Button } from '~/components/ui/button';
 import { Checkbox } from '~/components/ui/checkbox';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
-import { type Catalog } from '~/lib/catalog';
+import { canExpire, type Catalog } from '~/lib/catalog';
 import { useDateFormat } from '~/lib/dates';
 import { groupLines, type LineGroup } from '~/lib/line_groups';
 import { useMoneyFormat } from '~/lib/money';
@@ -50,6 +50,7 @@ function linkedTo(line: CheckedLine, { id, name, productId, category, state }: B
 		productId,
 		category,
 		state,
+		isFood: canExpire(category),
 		isStocked: true,
 		unlinked: { ...line, itemId: null },
 	};

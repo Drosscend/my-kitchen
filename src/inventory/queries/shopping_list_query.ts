@@ -4,7 +4,7 @@ import { AISLE_VALUES, type Aisle } from '#inventory/domain/aisle';
 import { parseAmount, parseNeededAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
 import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
 import { batchAmount, parsePack, usualAmount } from '#inventory/domain/ingredient';
-import { isHouseholdProduct, ONE_PIECE, recognizeProduct } from '#inventory/domain/product_dictionary';
+import { ONE_PIECE, recognizeProduct } from '#inventory/domain/product_dictionary';
 import { amountToBuy } from '#inventory/domain/shopping_item';
 import { placesWith } from '#inventory/domain/shopping_place';
 import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
@@ -131,8 +131,7 @@ export class ShoppingListQuery {
 					? usualAmount(stockUnit, lastPack)
 					: (recognizeProduct(record.name, actor.locale)?.amount ?? ONE_PIECE),
 				isNeeded: record.is_needed,
-				isHousehold:
-					record.ingredient_id === null && category === 'other' && isHouseholdProduct(record.name, actor.locale),
+				isHousehold: record.ingredient_id === null && category === 'household',
 				stock: stockUnit
 					? (batchesByIngredient.get(record.ingredient_id ?? '') ?? []).map((batch) =>
 							batchAmount({ quantity: batch.quantity, ...parsePack(batch) }, stockUnit),

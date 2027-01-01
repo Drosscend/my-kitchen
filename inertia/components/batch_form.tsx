@@ -6,7 +6,7 @@ import { EditActions, type EditFormProps } from '~/components/edit_actions';
 import { FormField, TextField } from '~/components/form_field';
 import { Button } from '~/components/ui/button';
 import { amountOfChoice, choiceOf, isSameChoice, type AmountChoice } from '~/lib/amount_choice';
-import { type Batch, type Catalog } from '~/lib/catalog';
+import { canExpire, type Batch, type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
@@ -81,7 +81,7 @@ export function BatchForm({
 						error={errors.quantity}
 						onChange={(choice) => change({ choice })}
 					/>
-					{settings.tracksExpiry && (
+					{settings.tracksExpiry && canExpire(ingredient.category) && (
 						<div className="grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-3">
 							<TextField
 								label={t('expiry.label')}

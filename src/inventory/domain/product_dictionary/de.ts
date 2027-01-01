@@ -2353,7 +2353,7 @@ export const germanProducts: ProductList = {
 			`,
 		},
 	},
-	other: {
+	household: {
 		usual: [
 			{ name: 'Alufolie', quantity: 1, unit: 'piece' },
 			{ name: 'Backpapier', quantity: 1, unit: 'piece', container: 'packet' },
@@ -2397,6 +2397,8 @@ export const germanProducts: ProductList = {
 				Aluminiumfolie
 				Ameisenspray
 				Anzündwürfel
+				Aspirin
+				Augentropfen
 				Babywindeln
 				Backförmchen
 				Backofenreiniger
@@ -2409,11 +2411,15 @@ export const germanProducts: ProductList = {
 				Binden
 				Bindfaden
 				Bleistift
+				Blumen
 				Blumendünger
 				Blumenerde
+				Blumenstrauß
+				Blumentopf
 				Bodenreiniger
 				Bodylotion
 				Bratfolie
+				Bratpfanne
 				Briefumschläge
 				Briketts
 				Büroklammern
@@ -2425,8 +2431,11 @@ export const germanProducts: ProductList = {
 				Deostift
 				Desinfektionsmittel
 				Dosenöffner
+				Druckerpapier
+				Druckerpatrone
 				Duftkerzen
 				Duftspender
+				Dünger
 				Duschbad
 				Duschgel
 				Eimer
@@ -2448,6 +2457,7 @@ export const germanProducts: ProductList = {
 				Feuchttücher
 				Feuchttücher Baby
 				Feuerzeug
+				Fieberthermometer
 				Filterpatronen
 				Fischfutter
 				Fleckensalz
@@ -2459,6 +2469,7 @@ export const germanProducts: ProductList = {
 				Gartenhandschuhe
 				Gefrierdosen
 				Gelbe Säcke
+				Geschenkpapier
 				Geschirrspülertabs
 				Geschirrspülmittel
 				Geschirrtücher
@@ -2472,17 +2483,23 @@ export const germanProducts: ProductList = {
 				Gummibänder
 				Gummihandschuhe
 				Haarspülung
+				Halstabletten
+				Handcreme
 				Haushaltshandschuhe
 				Haushaltspapier
 				Hautcreme
+				Heft
 				Heu
 				Holzspieße
 				Hundefutter
 				Hundekuchen
 				Hundeleckerli
 				Hundenassfutter
+				Hustensaft
 				Hygienetücher
+				Ibuprofen
 				Imprägnierspray
+				Insektenschutzmittel
 				Insektenspray
 				Kabelbinder
 				Kaffeemaschinenentkalker
@@ -2501,12 +2518,17 @@ export const germanProducts: ProductList = {
 				Klarsichtfolie
 				Klarspüler
 				Klebeband
+				Kleber
 				Klebestreifen
+				Kleiderbügel
 				Kleintierstreu
 				Knopfzellen
 				Kochlöffel
 				Kohle
 				Kompost
+				Kondome
+				Kontaktlinsen
+				Kontaktlinsenflüssigkeit
 				Körperlotion
 				Kosmetiktücher
 				Kronkorken
@@ -2515,9 +2537,12 @@ export const germanProducts: ProductList = {
 				Küchenschere
 				Kugelschreiber
 				Kühlerfrostschutz
+				Ladegerät
 				LED-Lampe
 				Lederpflege
+				Lippenstift
 				Lufterfrischer
+				Make-up
 				Mausefallen
 				Microfasertücher
 				Möbelpolitur
@@ -2525,18 +2550,26 @@ export const germanProducts: ProductList = {
 				Motoröl
 				Mottenkugeln
 				Mottenschutz
+				Mückenspray
 				Muffinförmchen
 				Müllbeutel 60 Liter
 				Mülleimerbeutel
 				Mundspülung
+				Nagellack
+				Nagellackentferner
+				Nasenspray
 				Nassrasierer
+				Notizbuch
 				Papierförmchen
 				Papierhandtücher
 				Papierservietten
 				Papiertaschentücher
 				Pappbecher
 				Pappteller
+				Paracetamol
+				Parfüm
 				Parkettreiniger
+				Pfanne
 				Pfannenwender
 				Pflanzenerde
 				Pflaster
@@ -2554,28 +2587,36 @@ export const germanProducts: ProductList = {
 				Rasierschaum
 				Rattengift
 				Raumspray
+				Regenschirm
 				Reinigungstabs
 				Restmüllbeutel
 				Rohrreiniger
 				Scheibenreiniger
+				Schere
 				Scheuermilch
 				Scheuerpulver
 				Scheuerschwamm
+				Schmerztabletten
 				Schmierseife
 				Schneebesen
 				Schneeschaufel
 				Schnur
+				Schrauben
 				Schraubgläser
 				Schreibpapier
 				Schuhcreme
 				Schuhputzmittel
 				Schwammtuch
+				Schwangerschaftstest
 				Seifenspender
 				Servietten
 				Shampoo
 				Slipeinlagen
+				Socken
+				Sonnenbrille
 				Sonnencreme
 				Sonnenmilch
+				Spielzeug
 				Spüli
 				Spüllappen
 				Spülmaschinenpflege
@@ -2583,9 +2624,12 @@ export const germanProducts: ProductList = {
 				Spülschwamm
 				Stahlwolle
 				Staubtücher
+				Stifte
 				Streichhölzer
 				Streusalz
 				Strohhalme
+				Strumpfhose
+				T-Shirt
 				Tampons
 				Teelichter
 				Thermoskanne
@@ -2594,10 +2638,14 @@ export const germanProducts: ProductList = {
 				Trinkhalme
 				Trockenfutter Hund
 				Universalreiniger
+				Unterwäsche
 				Vakuumbeutel
 				Verbandsmaterial
+				Verlängerungskabel
+				Vitamintabletten
 				Vogelfutter
 				Vollwaschmittel
+				Wäscheklammern
 				Waschgel
 				Waschlappen
 				Waschmaschinenreiniger
@@ -2613,6 +2661,7 @@ export const germanProducts: ProductList = {
 				WC-Stein
 				Weichspüler
 				Weichspüler Konzentrat
+				Wimperntusche
 				Windeln
 				Wischmopp
 				Wischtücher
@@ -2622,6 +2671,7 @@ export const germanProducts: ProductList = {
 				Zahnseide
 				Zahnstocher
 				Zahnstocher Holz
+				Zigaretten
 			`,
 		},
 		examples: {
@@ -2632,10 +2682,12 @@ export const germanProducts: ProductList = {
 				Always
 				Ariel
 				Bref
+				Brita Filter
 				Colgate
 				Domestos
 				Dove
 				Duschdas
+				Edding
 				Felix Katzenfutter
 				Finish Tabs
 				Frischhaltefolie Glad
@@ -2653,6 +2705,7 @@ export const germanProducts: ProductList = {
 				Lenor
 				Nivea
 				Nivea Creme
+				Nurofen
 				Oral-B
 				Packung Müllbeutel
 				Packung Taschentücher
@@ -2671,7 +2724,11 @@ export const germanProducts: ProductList = {
 				Somat
 				Tampax
 				Tempo
+				Tesa
+				Tesafilm
 				Toppits
+				Tupperware
+				Uhu Kleber
 				Vileda
 				Weichspüler Lenor
 				Whiskas

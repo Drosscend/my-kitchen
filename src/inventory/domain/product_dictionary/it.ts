@@ -2165,7 +2165,7 @@ export const italianProducts: ProductList = {
 			`,
 		},
 	},
-	other: {
+	household: {
 		usual: [
 			{
 				name: 'Carta da cucina',
@@ -2210,23 +2210,42 @@ export const italianProducts: ProductList = {
 				accendini
 				ammorbidente
 				anticalcare
+				antizanzare
+				aspirina
 				assorbenti
+				assorbenti interni
 				bagnoschiuma
 				balsamo
+				batterie
+				biancheria intima
 				bicchieri di plastica
+				bigiotteria
+				bloc-notes
 				bocconcini per cani
 				brillantante
+				buste da lettera
+				calze
+				calzini
 				candeggina
 				candele
 				cannucce
+				caricabatterie
 				carta asciugatutto
+				carta da regalo
+				carta per stampante
+				cartuccia per stampante
 				cera per pavimenti
 				cerotti
 				cibo per cani
 				cibo per gatti
+				colla
+				collant
+				colliri
 				collutorio
+				concime
 				cotton fioc
 				crema idratante
+				crema mani
 				crocchette per cani
 				crocchette per gatti
 				deodorante
@@ -2240,21 +2259,46 @@ export const italianProducts: ProductList = {
 				detersivo per vetri
 				disincrostante
 				esca per topi
+				fertilizzante
 				fiammiferi
 				filo interdentale
 				filtri per caffè
+				fiori
+				forbici
+				francobolli
 				gel doccia
+				giocattolo
+				grucce
 				guanti in lattice
 				guanti monouso
+				ibuprofene
 				insetticida
+				lampadine
+				lenti a contatto
 				lettiera per gatti
+				liquido per lenti a contatto
 				lucido per mobili
+				maglietta
+				mascara
+				matite
+				mazzo di fiori
 				mollette per il bucato
+				nastro adesivo
+				occhiali da sole
+				ombrello
+				padella
 				panno microfibra
+				paracetamolo
+				penne a sfera
 				piatti di plastica
 				pile
 				posate di plastica
+				preservativi
+				profumo
+				prolunga elettrica
 				pulisci forno
+				quaderno
+				rossetto
 				rotolo di carta assorbente
 				sacchetti igienici per cani
 				sacchetti per alimenti
@@ -2266,22 +2310,34 @@ export const italianProducts: ProductList = {
 				salviette umidificate
 				sapone di Marsiglia
 				sapone liquido
+				sciroppo per la tosse
 				scopa
 				secchio
 				sgrassatore
 				shampoo
+				sigarette
 				smacchiatore
+				smalto per unghie
 				snack per cani
+				solvente per unghie
 				spazzolino da denti
 				spazzolone
 				stracci
+				strofinacci
 				stuzzicadenti
+				termometro
+				terriccio
+				test di gravidanza
+				trucchi
 				vaschette per alimenti
+				vitamine
+				viti
 			`,
 		},
 		examples: {
 			dry: `
 				Ace candeggina
+				brita
 				Cif
 				Colgate
 				Dash detersivo
@@ -2292,11 +2348,15 @@ export const italianProducts: ProductList = {
 				Mr. Muscle
 				Oral-B
 				Pampers
+				post-it
 				Pril
 				Purina
 				Royal Canin
+				scotch
 				Sheba
 				Swiffer
+				tachipirina
+				tupperware
 				Vileda
 				Whiskas
 			`,

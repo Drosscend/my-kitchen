@@ -1,16 +1,14 @@
 import { Form } from '@adonisjs/inertia/react';
 import { useState } from 'react';
 import { CatalogSelect } from '~/components/catalog_select';
-import { Chip } from '~/components/chip';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { EditActions, type EditFormProps } from '~/components/edit_actions';
 import { FormField, TextField } from '~/components/form_field';
-import { categoryIcon, stateIcon } from '~/components/option_icons';
+import { categoryIcon } from '~/components/option_icons';
+import { StateField } from '~/components/state_field';
 import { Button } from '~/components/ui/button';
-import { Field, FieldTitle } from '~/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
-import { ToggleGroup } from '~/components/ui/toggle-group';
-import { type Catalog } from '~/lib/catalog';
+import { canExpire, defaultState, type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
@@ -91,27 +89,17 @@ export function ProductForm({
 							options={options.categories}
 							value={draft.category}
 							icon={categoryIcon}
-							onValueChange={(category) => change({ category })}
+							onValueChange={(category) =>
+								change({ category, ...(!canExpire(initial.category) && { state: defaultState(catalog, category) }) })
+							}
 						/>
 					</FormField>
-					<Field>
-						<FieldTitle id={`${formId}-state`}>{t('common.state')}</FieldTitle>
-						<ToggleGroup
-							variant="outline"
-							spacing={1}
-							aria-labelledby={`${formId}-state`}
-							value={[draft.state]}
-							onValueChange={(pressed) => pressed[0] && change({ state: pressed[0] })}
-							className="flex-wrap"
-						>
-							{options.states.map(({ value, label }) => (
-								<Chip key={value} value={value} className="px-2.5">
-									{stateIcon(value)}
-									{label}
-								</Chip>
-							))}
-						</ToggleGroup>
-					</Field>
+					<StateField
+						category={draft.category}
+						state={draft.state}
+						catalog={catalog}
+						onChange={(state) => change({ state })}
+					/>
 					<FormField label={t('inventory.low_stock_threshold')} error={errors.lowStockThreshold}>
 						<InputGroup>
 							<InputGroupInput

@@ -27,7 +27,6 @@
 	"edit_payment": "Geschäft, Datum und Summe ändern",
 	"sum_differs": "Die Zeilen ergeben {sum}",
 	"edit_line": "Zeile des Kassenbons",
-	"is_food": "Lebensmittel",
 	"price": "Bezahlter Preis",
 	"remove_line": "Diese Zeile entfernen",
 	"discard": {

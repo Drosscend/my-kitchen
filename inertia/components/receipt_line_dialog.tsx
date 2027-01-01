@@ -9,9 +9,8 @@ import { categoryIcon } from '~/components/option_icons';
 import { ProductField } from '~/components/product_field';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
-import { Switch } from '~/components/ui/switch';
 import { amountOfChoice, choiceOf } from '~/lib/amount_choice';
-import { type Catalog } from '~/lib/catalog';
+import { canExpire, defaultState, type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { parseMoney, useMoneyFormat } from '~/lib/money';
 import { search } from '~/lib/search';
@@ -61,8 +60,20 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 				itemId: null,
 				category: product.category,
 				state: product.state,
+				isFood: canExpire(product.category),
 			});
 		}
+	}
+
+	function changeCategory(category: ReceiptLine['category']) {
+		const keepsState = canExpire(category) && canExpire(draft.category);
+
+		setDraft({
+			...draft,
+			category,
+			state: keepsState ? draft.state : defaultState(catalog, category),
+			isFood: canExpire(category),
+		});
 	}
 
 	return (
@@ -80,30 +91,30 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 			<ProductField
 				name={draft.name}
 				suggestions={suggestions}
-				onNameChange={(name) => setDraft({ ...draft, name, productId: null, itemId: null })}
+				onNameChange={(name) =>
+					setDraft({ ...draft, name, productId: null, itemId: null, isFood: canExpire(draft.category) })
+				}
 				onPick={pick}
 			/>
-			<label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold">
-				{t('receipts.is_food')}
-				<Switch checked={draft.isFood} onCheckedChange={(isFood) => setDraft({ ...draft, isFood })} />
-			</label>
-			{draft.isFood && draft.productId === null && (
-				<div className="grid grid-cols-2 gap-3">
+			{draft.productId === null && (
+				<div data-dated={canExpire(draft.category) ? '' : undefined} className="grid gap-3 data-dated:grid-cols-2">
 					<FormField label={t('common.category')}>
 						<CatalogSelect
 							options={options.categories}
 							value={draft.category}
 							icon={categoryIcon}
-							onValueChange={(category) => setDraft({ ...draft, category })}
+							onValueChange={changeCategory}
 						/>
 					</FormField>
-					<FormField label={t('common.state')}>
-						<CatalogSelect
-							options={options.states}
-							value={draft.state}
-							onValueChange={(state) => setDraft({ ...draft, state })}
-						/>
-					</FormField>
+					{canExpire(draft.category) && (
+						<FormField label={t('common.state')}>
+							<CatalogSelect
+								options={options.states}
+								value={draft.state}
+								onValueChange={(state) => setDraft({ ...draft, state })}
+							/>
+						</FormField>
+					)}
 				</div>
 			)}
 			<AmountField choice={choice} catalog={catalog} measure={null} onChange={setChoice} />

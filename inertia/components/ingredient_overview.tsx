@@ -3,7 +3,7 @@ import { BatchLine } from '~/components/batch_line';
 import { CategoryMark } from '~/components/category_mark';
 import { PriceDialog } from '~/components/price_dialog';
 import { Button } from '~/components/ui/button';
-import { type Batch, type Ingredient } from '~/lib/catalog';
+import { canExpire, type Batch, type Ingredient } from '~/lib/catalog';
 import { type UnitPrice, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
@@ -51,7 +51,8 @@ export function IngredientOverview({
 			<div className="flex items-center gap-3">
 				<CategoryMark category={ingredient.category} className="size-9" />
 				<p className="min-w-0 flex-1 text-base text-muted-foreground">
-					{t(`catalog.categories.${ingredient.category}`)} · {t(`catalog.states.${ingredient.state}`)}
+					{t(`catalog.categories.${ingredient.category}`)}
+					{canExpire(ingredient.category) && ` · ${t(`catalog.states.${ingredient.state}`)}`}
 				</p>
 				<Button
 					variant="ghost"

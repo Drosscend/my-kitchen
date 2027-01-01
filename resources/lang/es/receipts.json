@@ -27,7 +27,6 @@
 	"edit_payment": "Cambiar la tienda, la fecha y el total",
 	"sum_differs": "Las líneas suman {sum}",
 	"edit_line": "Línea del tique",
-	"is_food": "Alimentación",
 	"price": "Precio pagado",
 	"remove_line": "Quitar esta línea",
 	"discard": {

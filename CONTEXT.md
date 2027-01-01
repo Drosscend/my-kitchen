@@ -30,11 +30,13 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 ## Inventory
 
-**Pantry** ("Garde-manger"): the food a household keeps at home, in the fridge, the freezer and the cupboards.
+**Pantry** ("Garde-manger"): the food a household keeps at home, in the fridge, the freezer and the cupboards, and its household products.
 
 **Ingredient** ("Produit" on its own sheet): an item of the pantry, with a name, a unit, a category, a state, a low stock threshold and its batches. Its quantity is the sum of its batches, in grams, millilitres or pieces: grams or millilitres as soon as every batch has a weight or a volume.
 
-**Category**: what an ingredient is, such as a vegetable, a drink or a cooked meal. What stands in a can or a jar belongs to "Conserves", even a vegetable or a fish, but jam, compote and fruit in syrup go with "Produits sucrés", and sauces, oils, salt and spices with "Condiments et épices". Eggs, plant milks and coconut milk go with dairy, what one bakes with goes with bread, and crisps, nuts and olives with "Apéritif".
+**Category**: what an ingredient is, such as a vegetable, a drink or a cooked meal. What stands in a can or a jar belongs to "Conserves", even a vegetable or a fish, but jam, compote and fruit in syrup go with "Produits sucrés", and sauces, oils, salt and spices with "Condiments et épices". Eggs, plant milks and coconut milk go with dairy, what one bakes with goes with bread, and crisps, nuts and olives with "Apéritif". What nobody eats or drinks goes to "Maison", and "Autres" holds what fits nowhere else.
+
+**Household product** ("Maison"): what nobody eats or drinks, such as toilet paper, detergent, medicine, stationery or pet food. It is always dry, has no warning days, and has an aisle of its own. It shows no date: one said before, under another category, is kept and comes back with it, in the usual state of that category. It reaches the pantry unless a member leaves it out.
 
 **State** ("Conservation"): how an ingredient is kept: fresh, frozen or dry ("Longue conservation"). Dry means kept long outside the fridge, a can or a bottle of oil as well as pasta.
 
@@ -56,7 +58,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Catalog**: the fixed categories, units, states and expiry kinds, with the defaults of each category. Constants of the code.
 
-**Product dictionary**: the names of each language, each with its category and state. The most usual ones also have the amount people buy, and are suggested with the basic products while somebody types; dishes, brands and slips only teach where such a name goes. A name goes where the household already files it, else where the dictionary does, a number, a container or a portion before it aside, "Boîte de 6 œufs". Those of the "other" category are household products, which never reach the pantry unless asked.
+**Product dictionary**: the names of each language, each with its category and state. The most usual ones also have the amount people buy, and are suggested with the basic products while somebody types; dishes, brands and slips only teach where such a name goes. A name goes where the household already files it, else where the dictionary does, a number, a container or a portion before it aside, "Boîte de 6 œufs". A household product is known in the language of any member, unless its name is food in another one.
 
 **Guess**: the category and state of a name the dictionary does not hold, given by the names that look the most like it. The form of the pantry shows it for the person to check. A name that looks like none goes to "Autres".
 

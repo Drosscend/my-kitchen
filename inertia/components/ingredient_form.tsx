@@ -8,18 +8,17 @@ import { daysUntil } from '#core/dates';
 import { AddedList, type Addition } from '~/components/added_list';
 import { AmountField } from '~/components/amount_field';
 import { CatalogSelect } from '~/components/catalog_select';
-import { Chip } from '~/components/chip';
 import { ExpiryChoice } from '~/components/expiry_choice';
 import { ExpiryStamp } from '~/components/expiry_stamp';
 import { FormField } from '~/components/form_field';
-import { categoryIcon, stateIcon } from '~/components/option_icons';
+import { categoryIcon } from '~/components/option_icons';
 import { ProductField } from '~/components/product_field';
 import { ProductSummary } from '~/components/product_summary';
+import { StateField } from '~/components/state_field';
 import { Button } from '~/components/ui/button';
 import { Field, FieldTitle } from '~/components/ui/field';
-import { ToggleGroup } from '~/components/ui/toggle-group';
 import { amountOfChoice, choiceOf, type AmountChoice } from '~/lib/amount_choice';
-import { defaultState, type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
+import { canExpire, defaultState, type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { findStocked, inState, newProduct, suggestProducts, type Product } from '~/lib/product';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -83,6 +82,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 	const { name, product, choice, expiresOn, step, missing } = draft;
 	const filing = useHttp({ route: 'inventory.filing', routeParams: { household: household.id } });
 	const ingredient = product?.ingredient;
+	const asksForDate = settings.tracksExpiry && canExpire(product?.category ?? '');
 	const isJustAdded = Boolean(addedName) && !name;
 
 	function change(changes: Partial<Draft>) {
@@ -265,24 +265,12 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 								)}
 
 								{product && (
-									<Field>
-										<FieldTitle id="new-state">{t('common.state')}</FieldTitle>
-										<ToggleGroup
-											variant="outline"
-											spacing={1}
-											aria-labelledby="new-state"
-											value={[product.state]}
-											onValueChange={(pressed) => pressed[0] && changeState(pressed[0])}
-											className="flex-wrap"
-										>
-											{options.states.map(({ value, label }) => (
-												<Chip key={value} value={value} className="px-2.5">
-													{stateIcon(value)}
-													{label}
-												</Chip>
-											))}
-										</ToggleGroup>
-									</Field>
+									<StateField
+										category={product.category}
+										state={product.state}
+										catalog={catalog}
+										onChange={changeState}
+									/>
 								)}
 							</div>
 						)}
@@ -299,7 +287,7 @@ export function IngredientForm({ ingredients, catalog, commonProducts }: Ingredi
 									error={errors.quantity}
 									onChange={(next) => change({ choice: next })}
 								/>
-								{settings.tracksExpiry && (
+								{asksForDate && (
 									<Field data-invalid={missing === 'date' || Boolean(errors.expiresOn)}>
 										<div className="flex h-6 items-center justify-between">
 											<FieldTitle>{t('expiry.label')}</FieldTitle>

@@ -15,7 +15,7 @@ import {
 import { validateExpiryDate, type InvalidExpiryDateError } from '#inventory/domain/expiry';
 import { defaultInventorySettings } from '#inventory/domain/inventory_settings';
 import { itemsBoughtAs } from '#inventory/domain/pantry_product';
-import { isRecentPurchase } from '#inventory/domain/receipt';
+import { filedLine, isRecentPurchase } from '#inventory/domain/receipt';
 import { ShoppingTripIdentifier } from '#inventory/domain/shopping_trip_identifier';
 import { StockChanged } from '#inventory/events/stock_changed';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
@@ -155,8 +155,9 @@ export class StoreReceipt {
 			const storedIds = new Set<string>();
 
 			for (const line of lines) {
-				const { text, name, category, state, isFood, isStocked, amount, price, expiresOn = null } = line;
+				const { text, name, state, isStocked, amount, price, expiresOn = null } = line;
 				const product = products.find(({ id }) => id === line.productId);
+				const { category, isFood } = filedLine(line, product);
 				let ingredientId = product?.id ?? null;
 
 				if (isStocked) {

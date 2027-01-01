@@ -262,6 +262,26 @@ test.group('Ingredient', () => {
 		assert.deepEqual(ingredient.batches[0].expiry, { on: '2026-03-12', kind: 'use_by' });
 	});
 
+	test('keeps a household product dry, and gives it no new date', ({ assert }) => {
+		const filed = makeIngredient([batch('a', 4, '2026-03-12')]).with({ category: 'household' }, new Date());
+		const thawed = filed.with({ state: 'fresh' }, new Date());
+		const refiled = filed.with({ category: 'dairy' }, new Date());
+		const frozen = filed.with({ category: 'meat', state: 'frozen' }, new Date());
+		const restocked = valueOf(filed.withBatch({ unit: 'piece', quantity: 1, expiresOn: '2026-04-01' }, new Date()));
+
+		assert.equal(filed.state, 'dry');
+		assert.equal(thawed.state, 'dry');
+		assert.equal(refiled.state, 'fresh');
+		assert.equal(frozen.state, 'frozen');
+		assert.deepEqual(
+			restocked.batches.map(({ quantity, expiry }) => [quantity, expiry]),
+			[
+				[4, { on: '2026-03-12', kind: 'use_by' }],
+				[1, null],
+			],
+		);
+	});
+
 	test('changes, clears or removes one batch', ({ assert }) => {
 		const ingredient = makeIngredient([batch('a', 4, '2026-03-12'), batch('b', 1, null)]);
 

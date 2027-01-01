@@ -6,11 +6,11 @@ import { HouseholdLock } from '#households/services/household_lock';
 import { amountOf, type InvalidPackError } from '#inventory/domain/amount';
 import {
 	CONTAINER_VALUES,
-	defaultState,
 	EXPIRY_KIND_VALUES,
 	INGREDIENT_CATEGORY_VALUES,
 	INGREDIENT_STATE_VALUES,
 	INGREDIENT_UNIT_VALUES,
+	stateOf,
 } from '#inventory/domain/catalog';
 import {
 	validateNewExpiryDate,
@@ -69,7 +69,7 @@ export class AddIngredient {
 
 	async execute(actor: User, input: InferInput<typeof AddIngredient.validator>): Promise<AddIngredientResult> {
 		const { householdId, name, category, lowStockThreshold, ...batch } = await AddIngredient.validator.validate(input);
-		const state = batch.state ?? defaultState(category);
+		const state = stateOf(category, batch.state);
 		const amount = amountOf(batch);
 
 		if (!amount.ok) {

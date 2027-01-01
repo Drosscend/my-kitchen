@@ -1703,7 +1703,7 @@ export const brazilianProducts: ProductList = {
 			`,
 		},
 	},
-	other: {
+	household: {
 		usual: [
 			{ name: 'Água sanitária', quantity: 2000, unit: 'mL', aliases: ['cândida', 'qboa'] },
 			{ name: 'Amaciante', quantity: 2000, unit: 'mL' },
@@ -1726,47 +1726,84 @@ export const brazilianProducts: ProductList = {
 		names: {
 			dry: `
 				absorvente
+				adubo
 				álcool 70
 				álcool em gel
 				algodão
 				alvejante
+				analgésico
 				areia para gato
+				aspirina
 				bandeja de isopor
+				barbeador
+				batom
+				brinquedo
 				bucha de banho
+				buquê de flores
 				cabide
+				caderno
+				caneta
+				carregador
+				cartucho de impressora
 				carvão
 				cera para piso
+				cigarro
+				cola branca
+				colírio
 				condicionador
 				copo descartável
 				cotonete
+				creme para as mãos
+				curativo
 				desengordurante
 				desodorante
 				detergente líquido
+				dipirona
+				envelope
 				enxaguante bucal
 				escova de dente
+				esmalte de unha
 				esponja de aço
 				esponja de louça
 				esponja multiuso
+				extensão elétrica
 				fio dental
 				fita adesiva
+				flores
 				forminha de doce
 				fósforo
 				fralda
+				frigideira
+				fronha
+				guarda-chuva
 				guardanapo de papel
+				hidratante corporal
+				ibuprofeno
 				inseticida
 				isqueiro
 				lâmpada
+				lápis
 				lenço de papel
 				lenço umedecido
+				lentes de contato
 				limpa-vidro
 				limpador multiuso
 				lustra móveis
 				luva de borracha
+				maquiagem
 				marmita descartável
+				meia-calça
+				meias
+				óculos de sol
 				palito de dente
 				pano de chão
+				pano de prato
 				papel de cozinha
+				papel de presente
 				papel filme
+				papel sulfite
+				paracetamol
+				perfume
 				petisco para cachorro
 				pilha AA
 				pilha AAA
@@ -1774,10 +1811,14 @@ export const brazilianProducts: ProductList = {
 				pote de isopor
 				prato descartável
 				pregador de roupa
+				preservativo
 				ração para cachorro
 				ração para gato
+				removedor de esmalte
 				removedor de manchas
 				repelente
+				rímel
+				roupa íntima
 				sabonete líquido
 				saco de congelamento
 				saco de papel
@@ -1785,15 +1826,24 @@ export const brazilianProducts: ProductList = {
 				saco zip
 				sacola plástica
 				sacos de lixo de 30 litros
+				solução para lentes
 				talher descartável
 				tampa para copo
+				termômetro
+				terra para vasos
+				tesoura
+				teste de gravidez
+				tinta de cabelo
 				vela
+				vitaminas
+				xarope para tosse
 			`,
 		},
 		examples: {
 			dry: `
 				absorvente com abas
 				ariel
+				band-aid
 				bandeja de papelão
 				bom bril
 				caixa de 50 luvas
@@ -1801,6 +1851,7 @@ export const brazilianProducts: ProductList = {
 				cif
 				creme dental de 90g
 				desentupidor de pia
+				durex
 				fósforo de cozinha
 				fralda de 2 a 4kg
 				fralda tamanho G
@@ -1808,6 +1859,7 @@ export const brazilianProducts: ProductList = {
 				kleenex
 				lenço de papel de 100 unidades
 				mr músculo
+				neosaldina
 				omo
 				pacote de 10 sacos de lixo
 				pacote de areia de 4kg
@@ -1819,6 +1871,7 @@ export const brazilianProducts: ProductList = {
 				pilha alcalina
 				pilha de 9v
 				pinho sol
+				post-it
 				pote de ração úmida
 				protetor solar
 				ração de 15kg
@@ -1827,7 +1880,10 @@ export const brazilianProducts: ProductList = {
 				rolo de papel toalha de 2 unidades
 				sabonete de 90g
 				sachê de ração
+				super bonder
 				tampinha de garrafa
+				tupperware
+				tylenol
 				vaselina
 				veja multiuso
 				vela aromática

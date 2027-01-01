@@ -10,7 +10,7 @@ import { ReadReceipt } from '#inventory/actions/read_receipt';
 import { StoreReceipt } from '#inventory/actions/store_receipt';
 import { StoreTripItem } from '#inventory/actions/store_trip_item';
 import { UpdateShoppingItem } from '#inventory/actions/update_shopping_item';
-import { checkedReceipt, MONTHLY_RECEIPTS_PER_ACCOUNT } from '#inventory/domain/receipt';
+import { checkedReceipt, filedLine, MONTHLY_RECEIPTS_PER_ACCOUNT } from '#inventory/domain/receipt';
 import { MonthSpendingQuery } from '#inventory/queries/month_spending_query';
 import { PantryProductsQuery } from '#inventory/queries/pantry_products_query';
 import { ReceiptQuery } from '#inventory/queries/receipt_query';
@@ -38,7 +38,7 @@ const BOUGHT_CHICKEN = {
 
 const DETERGENT = {
 	name: 'Lessive',
-	category: 'other',
+	category: 'household',
 	state: 'dry',
 	isFood: false,
 	amount: { quantity: 1, unit: 'piece' },
@@ -101,6 +101,20 @@ test.group('Reading checked', () => {
 		const { lines } = checkedReceipt(RECEIPT, { products: [product], basket: [], remembered: [] }, '2026-12-30');
 
 		assert.containsSubset(lines, [{ productId: 'chicken', name: 'Poulet', state: 'frozen', price: 899 }]);
+	});
+
+	test('files what is no food with the household products, always dry', ({ assert }) => {
+		const line = { ...CHICKEN_LINE, product: null, name: 'Mouchoirs', category: 'other', isFood: false } as const;
+		const receipt = { ...RECEIPT, lines: [line, { ...line, name: 'Gomasio', isFood: true }] };
+		const { lines } = checkedReceipt(receipt, { products: [], basket: [], remembered: [] }, '2026-12-30');
+
+		assert.deepEqual(
+			lines.map(({ name, category, state }) => [name, category, state]),
+			[
+				['Mouchoirs', 'household', 'dry'],
+				['Gomasio', 'other', line.state],
+			],
+		);
 	});
 
 	test('trusts neither an unknown product, nor an impossible pack, date or price', ({ assert }) => {
@@ -255,6 +269,42 @@ test.group('Receipts', (group) => {
 		assert.deepEqual(after, { quantities: [500, 1000], listed: ['Lait'] });
 		assert.deepEqual(month?.spending, { total: 1549, food: 899, nonFood: 650 });
 		assert.deepEqual(month?.categories, [{ category: 'meat', total: 899 }]);
+	});
+
+	test('makes a household product of what is no food, whoever sends the receipt', async ({ assert }) => {
+		const { ada, householdId } = await kitchen();
+		const storeReceipt = await app.container.make(StoreReceipt);
+
+		await storeReceipt.execute(ada, {
+			householdId,
+			shop: null,
+			boughtOn: '2026-10-05',
+			total: null,
+			lines: [
+				{ ...DETERGENT, name: 'Cabas', category: 'other', price: 100 },
+				{ ...DETERGENT, name: 'Savon', isFood: true, price: 300 },
+				{ ...BOUGHT_CHICKEN, price: 900 },
+			],
+		});
+
+		const items = await db.selectFrom('shopping_trip_items').select(['name', 'category', 'is_food']).execute();
+		const trip = await db.selectFrom('shopping_trips').select('non_food_total').executeTakeFirst();
+
+		assert.sameDeepMembers(items, [
+			{ name: 'Cabas', category: 'household', is_food: false },
+			{ name: 'Savon', category: 'household', is_food: false },
+			{ name: 'Poulet', category: 'meat', is_food: true },
+		]);
+		assert.equal(trip?.non_food_total, 400);
+	});
+
+	test('keeps the category of a product of the pantry, food or not', ({ assert }) => {
+		const filed = (category: 'household' | 'other', isFood: boolean) =>
+			filedLine({ category: 'dairy', isFood }, { category });
+
+		assert.deepEqual(filed('household', true), { category: 'household', isFood: false });
+		assert.deepEqual(filed('other', false), { category: 'other', isFood: false });
+		assert.deepEqual(filed('other', true), { category: 'other', isFood: true });
 	});
 
 	test('counts once a product that comes on several lines', async ({ assert }) => {
@@ -485,7 +535,7 @@ test.group('Receipts', (group) => {
 		assert.isTrue(stored.ok);
 		assert.deepEqual(again, food);
 		assert.deepEqual([detergent.storage, turkey.storage, after[0].storage], ['left_out', null, 'in_stock']);
-		assert.containsSubset(products, [{ name: 'Lessive liquide', category: 'other', quantity: 1 }]);
+		assert.containsSubset(products, [{ name: 'Lessive liquide', category: 'household', quantity: 1 }]);
 	});
 
 	test('refuses the day of a receipt when it is {boughtOn}')
@@ -577,7 +627,12 @@ test.group('Receipts', (group) => {
 			{ name: 'Super U', town: null },
 			{ name: 'Lidl', town: 'Toulouse' },
 		]);
-		assert.containsSubset(toCheck?.[0].lines[0], { name: 'Lessive', category: 'other', isFood: false, isSure: true });
+		assert.containsSubset(toCheck?.[0].lines[0], {
+			name: 'Lessive',
+			category: 'household',
+			isFood: false,
+			isSure: true,
+		});
 		assert.containsSubset(toCheck?.[0].lines[1], { name: 'Poulet', productId: chickenId, isSure: true });
 		assert.containsSubset(toCheck?.[0].lines[2], { name: 'Bouteille', productId: null, isSure: false });
 	});

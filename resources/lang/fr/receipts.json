@@ -27,7 +27,6 @@
 	"edit_payment": "Modifier le magasin, la date et le total",
 	"sum_differs": "Les lignes font {sum} en tout",
 	"edit_line": "Ligne du ticket",
-	"is_food": "Alimentaire",
 	"price": "Prix payé",
 	"remove_line": "Retirer cette ligne",
 	"discard": {

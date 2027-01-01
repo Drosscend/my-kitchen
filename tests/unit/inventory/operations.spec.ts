@@ -355,7 +355,7 @@ test.group('Inventory operations', (group) => {
 			['Steaks', 'meat', 'grocery'],
 			['Bidule', 'starches', 'grocery'],
 			['Pâtes', 'starches', 'grocery'],
-			['Éponges', 'other', 'grocery'],
+			['Éponges', 'household', 'grocery'],
 			['Truc', 'other', 'frozen'],
 		];
 
@@ -435,6 +435,90 @@ test.group('Inventory operations', (group) => {
 		assert.deepEqual(impossible, { ok: false, error: { type: 'invalid_expiry_date' } });
 		assert.isNull(valueOf(dateless).batches[0].expiry);
 		assert.isTrue(frozen.ok);
+	});
+
+	test('asks a household product for no date, and never warns about it', async ({ assert }) => {
+		const { ada, household, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const addIngredients = await app.container.make(AddIngredients);
+		const inventory = await app.container.make(InventoryQuery);
+		const warnings = await app.container.make(ExpiryWarningsQuery);
+		const sponges = { name: 'Éponges', quantity: 1, unit: 'piece', category: 'household', state: 'fresh' } as const;
+
+		const added = await addIngredient.execute(ada, { householdId, ...sponges });
+
+		const again = await addIngredients.execute(ada, {
+			householdId,
+			ingredients: [{ ...sponges, expiresOn: inDays(-1) }],
+		});
+
+		const pantry = await inventory.execute(ada, { householdId });
+		const settings = await warnings.execute(ada, household);
+
+		assert.equal(valueOf(added).state, 'dry');
+		assert.equal(valueOf(again)[0].id, valueOf(added).id);
+		assert.containsSubset(
+			pantry?.find(({ name }) => name === 'Éponges'),
+			{ category: 'household', state: 'dry', quantity: 2, expiresOn: null, expiryStatus: 'none', isPerishable: false },
+		);
+		assert.notInclude(
+			settings?.map(({ category }) => category),
+			'household',
+		);
+	});
+
+	test('hides the dates of a product filed with the household products, until it leaves them', async ({ assert }) => {
+		const { ada, householdId, id } = await sharedKitchen();
+		const updateIngredient = await app.container.make(UpdateIngredient);
+		const inventory = await app.container.make(InventoryQuery);
+
+		const datesAs = async (category: 'household' | 'dairy') => {
+			await updateIngredient.execute(ada, { householdId, id, category });
+			const [yogurts] = (await inventory.execute(ada, { householdId })) ?? [];
+
+			return yogurts.batches.map(({ expiresOn }) => expiresOn);
+		};
+
+		const hidden = await datesAs('household');
+		const shown = await datesAs('dairy');
+
+		assert.deepEqual(hidden, [null, null]);
+		assert.deepEqual(shown, [inDays(3), inDays(10)]);
+	});
+
+	test('files what is bought under its name, a household product apart from an unknown one', async ({ assert }) => {
+		const { ada, household, householdId } = await sharedKitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+		const storePurchases = await app.container.make(StorePurchases);
+		const pantryProducts = await app.container.make(PantryProductsQuery);
+		const names = ['Papier toilette', 'Bidule', 'Toothpaste'];
+
+		const added = await addItems.execute(ada, { householdId, items: names.map((name) => ({ name })) });
+		const listed = await shoppingList.execute(ada, household);
+
+		await storePurchases.execute(ada, {
+			householdId,
+			purchases: valueOf(added).added.map(({ id }) => ({ id, amount: { quantity: 1, unit: 'piece' } })),
+		});
+
+		const products = await pantryProducts.execute(ada, household);
+
+		assert.sameDeepMembers(
+			(listed ?? [])
+				.filter(({ name }) => names.includes(name))
+				.map(({ name, aisle, isHousehold }) => [name, aisle, isHousehold]),
+			[
+				['Papier toilette', 'household', true],
+				['Toothpaste', 'household', true],
+				['Bidule', 'other', false],
+			],
+		);
+		assert.containsSubset(products, [
+			{ name: 'Papier toilette', category: 'household' },
+			{ name: 'Toothpaste', category: 'household' },
+			{ name: 'Bidule', category: 'other' },
+		]);
 	});
 
 	test('adds a whole list, a product given twice in one line of the pantry', async ({ assert }) => {
@@ -632,7 +716,7 @@ test.group('Inventory operations', (group) => {
 				['Beurre', 'dairy', 2],
 				['Bidule', 'condiments', 2],
 				['Yaourts', 'dairy', 2],
-				['Éponges', 'other', 2],
+				['Éponges', 'household', 2],
 			],
 		);
 	});

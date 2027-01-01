@@ -13,6 +13,7 @@
 		"sweets": "Süßes",
 		"snacks": "Snacks",
 		"drinks": "Getränke",
+		"household": "Haushalt",
 		"other": "Sonstiges"
 	},
 	"units": {
@@ -56,6 +57,7 @@
 		"chilled": "Kühlregal",
 		"grocery": "Haltbares",
 		"frozen": "Tiefkühlregal",
+		"household": "Haushalt",
 		"other": "Sonstiges"
 	}
 }

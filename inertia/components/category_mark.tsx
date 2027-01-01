@@ -179,6 +179,22 @@ const CATEGORY_DRAWINGS = {
 			<path d="M13 19.6 13.6 24.4" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1.9" />
 		</g>
 	),
+	household: (
+		<g transform="translate(-.6 .4)">
+			<path
+				d="M12.6 12.4V8.6H19V12.4C22.4 13.6 23.6 16 23.6 19V26.4A2.6 2.6 0 0 1 21 29H10.6A2.6 2.6 0 0 1 8 26.4V19C8 16 9.2 13.6 12.6 12.4Z"
+				fill="#e59a6b"
+			/>
+			<path d="M8 18.6H23.6V24.6H8Z" fill="#fffefb" />
+			<path d="M11.4 3H20.6C22.4 3 23.4 4.4 23.4 6.2V8.6H11.4Z" fill="#82b4e4" />
+			<path d="M13 8.6C13 11 12 12.4 10 13.2M8 4.2 5.4 3M7.8 5.9H4.6M8 7.6 5.4 8.8" fill="none" />
+			<path
+				d="M15.8 19.6C17.3 21 17.9 21.8 17.9 22.5A2.1 1.9 0 0 1 13.7 22.5C13.7 21.8 14.3 21 15.8 19.6Z"
+				fill="#4f86c6"
+				stroke="none"
+			/>
+		</g>
+	),
 	other: (
 		<>
 			<path d="M11.6 11V7.4A4.4 4.4 0 0 1 20.4 7.4V11" fill="none" />

@@ -2173,7 +2173,7 @@ export const polishProducts: ProductList = {
 			`,
 		},
 	},
-	other: {
+	household: {
 		usual: [
 			{ name: 'Chusteczki higieniczne', quantity: 1, unit: 'piece', container: 'packet', aliases: ['chusteczki'] },
 			{ name: 'Folia aluminiowa', quantity: 1, unit: 'piece', aliases: ['folia'] },
@@ -2206,48 +2206,77 @@ export const polishProducts: ProductList = {
 				Ajax
 				Always wkładki
 				Ariel
+				aspiryna
 				baterie AA
 				baterie AAA
+				bielizna
+				bukiet kwiatów
 				chusteczki dla dzieci
 				chusteczki nawilżane
 				dezodorant
+				długopisy
 				Domestos
+				doniczka
 				Fairy
+				farba do włosów
 				Finish tabletki
 				folia do pieczenia
 				folia do zamrażania
 				foremki papierowe do muffinek
 				gąbka kuchenna
 				gumki recepturki
+				ibuprofen
 				karma dla kota
 				karma dla królika
 				karma dla psa
 				karma dla ptaków
 				karma dla rybek
 				klamerki do bielizny
+				klej
+				koperty
 				kostka do WC
+				koszulka
 				krem do butów
+				krem do rąk
+				krem przeciwsłoneczny
+				krople do oczu
 				kubki jednorazowe
+				kwiaty
+				lakier do paznokci
+				ładowarka
+				maść
 				miotła
 				mop
 				mydło antybakteryjne
 				mydło w kostce
 				nabłyszczacz do zmywarki
+				nawóz do kwiatów
 				neutralizator zapachów
 				nici dentystyczne
+				nożyczki
 				nożyczki kuchenne
 				obroża
 				odkamieniacz
 				odświeżacz do WC
 				odświeżacz powietrza
 				odżywka do włosów
+				okulary przeciwsłoneczne
+				ołówki
 				Pampers
+				papier do drukarki
 				papier kuchenny
+				papier ozdobny
+				papierosy
 				papilotki
+				paracetamol
+				parasol
+				patelnia
 				patyczki kosmetyczne
+				perfumy
 				Persil
 				pianka do mycia podłóg
 				pieluchy
+				plastry
 				płyn do dezynfekcji
 				płyn do dezynfekcji rąk
 				płyn do mebli
@@ -2255,46 +2284,70 @@ export const polishProducts: ProductList = {
 				płyn do mycia podłóg
 				płyn do płukania
 				płyn do płukania jamy ustnej
+				płyn do soczewek
 				płyn do szyb
 				płyn do WC
 				płyn do zmywarki
+				podkład do twarzy
 				pojemniki na żywność
+				pomadka
+				prezerwatywy
 				proszek do zmywarki
+				przedłużacz
 				przysmaki dla kota
 				przysmaki dla psa
+				rajstopy
 				rękaw do pieczenia
 				rękawice gumowe
 				rękawice jednorazowe
 				saszetki dla kota
 				serwetki
 				siano dla gryzoni
+				skarpetki
 				słomki
 				smycz
+				soczewki kontaktowe
 				sól do zmywarki
+				spray na komary
+				syrop na kaszel
 				szampon
 				szampon dla psa
 				szczoteczka do zębów
 				szczoteczki do butów
 				szczotka do WC
 				szmatka do podłogi
+				szminka
 				sztućce jednorazowe
 				ściereczki do kurzu
 				ścierki z mikrofibry
 				środek do czyszczenia piekarnika
+				śruby
 				świeczki
+				tabletki na gardło
 				talerze jednorazowe
 				taśma klejąca
+				termometr
+				test ciążowy
 				torebki do mrożenia
 				torebki do odkurzacza
+				tusz do drukarki
+				tusz do rzęs
 				Vanish
 				wata kosmetyczna
 				wiadro
+				wieszaki
+				witaminy
 				wkład do mopa
 				wkłady do odświeżacza
 				woreczki strunowe
 				worki do kosza
+				zabawka
 				zapalniczka
 				zapałki
+				zeszyt
+				ziemia do kwiatów
+				zmywacz do paznokci
+				znaczki pocztowe
 				znicze
 				żarówki
 				żel antybakteryjny
@@ -2305,7 +2358,11 @@ export const polishProducts: ProductList = {
 		},
 		examples: {
 			dry: `
+				apap
+				brita
 				masło shea
+				scotch
+				tupperware
 			`,
 		},
 	},

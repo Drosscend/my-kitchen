@@ -8,6 +8,7 @@ import { RemoveIngredient } from '#inventory/actions/remove_ingredient';
 import { UpdateIngredient } from '#inventory/actions/update_ingredient';
 import { UpdateIngredientBatch } from '#inventory/actions/update_ingredient_batch';
 import {
+	canExpire,
 	CONTAINER_VALUES,
 	EXPIRY_KIND_VALUES,
 	INGREDIENT_CATEGORY_VALUES,
@@ -98,7 +99,7 @@ const ingredientListOutput = vine.create({
 });
 
 /**
- * Once the household follows no date, those said before stay out of the answers too.
+ * Once the household follows no date, or the product has none to follow, those said before stay out of the answers too.
  */
 export async function describeIngredients(actor: User, householdId: HouseholdIdentifier, ingredients: Ingredient[]) {
 	const inventorySettings = await app.container.make(InventorySettingsQuery);
@@ -113,7 +114,7 @@ export async function describeIngredients(actor: User, householdId: HouseholdIde
 		state: ingredient.state,
 		lowStockThreshold: ingredient.lowStockThreshold,
 		batches: ingredient.batches.map((batch) => {
-			const expiry = settings?.tracksExpiry ? batch.expiry : null;
+			const expiry = settings?.tracksExpiry && canExpire(ingredient.category) ? batch.expiry : null;
 
 			return {
 				id: batch.id,

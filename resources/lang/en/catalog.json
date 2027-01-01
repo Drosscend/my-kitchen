@@ -13,6 +13,7 @@
 		"sweets": "Sweet things",
 		"snacks": "Savoury snacks",
 		"drinks": "Drinks",
+		"household": "Household",
 		"other": "Other"
 	},
 	"units": {
@@ -56,6 +57,7 @@
 		"chilled": "Chilled",
 		"grocery": "Groceries",
 		"frozen": "Frozen",
+		"household": "Household",
 		"other": "Other"
 	}
 }

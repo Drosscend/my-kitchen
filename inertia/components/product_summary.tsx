@@ -1,5 +1,6 @@
 import { categoryIcon } from '~/components/option_icons';
 import { Button } from '~/components/ui/button';
+import { canExpire } from '~/lib/catalog';
 import { type Product } from '~/lib/product';
 import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
@@ -13,7 +14,10 @@ export function ProductSummary({ product, onEdit }: ProductSummaryProps) {
 	const format = useQuantityFormat();
 	const t = useTranslate();
 	const { ingredient } = product;
-	const state = t(`catalog.states.${product.state}`);
+
+	const state = t(
+		canExpire(product.category) ? `catalog.states.${product.state}` : `catalog.categories.${product.category}`,
+	);
 
 	function stock() {
 		if (!ingredient) {

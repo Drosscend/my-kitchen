@@ -2,6 +2,7 @@ import { daysUntil } from '#core/dates';
 import { groupKey } from '#core/shop_group';
 import { capitalize, normalizeText, productKey } from '#core/text';
 import { amountOf, type Amount } from '#inventory/domain/amount';
+import { stateOf } from '#inventory/domain/catalog';
 import { validateExpiryDate } from '#inventory/domain/expiry';
 import type { IngredientCategory, IngredientState } from '#inventory/domain/catalog';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
@@ -109,6 +110,19 @@ function printedKey({ shop, text }: Pick<RememberedLine, 'shop' | 'text'>) {
 }
 
 /**
+ * What is no food is a household product, and the other way round: the total of the food depends on it. A product of the
+ * pantry keeps its category.
+ */
+export function filedLine(
+	line: Pick<ReceiptLine, 'category' | 'isFood'>,
+	product?: Pick<PantryProduct, 'category'>,
+): Pick<ReceiptLine, 'category' | 'isFood'> {
+	const category = product?.category ?? (line.isFood ? line.category : 'household');
+
+	return { category, isFood: line.isFood && category !== 'household' };
+}
+
+/**
  * The model never decides alone: what a member stored under the same text wins over the name it gives, a product it names must
  * exist, and a date to come is the one of today. The remembered lines come the last one first.
  */
@@ -134,7 +148,7 @@ export function checkedReceipt(
 		lines: raw.lines.map((line) => {
 			const text = line.text.trim().slice(0, 200);
 			const known = shop === null || text === '' ? undefined : byText.get(printedKey({ shop, text }));
-			const { name, category, isFood } = known ?? { ...line, name: line.product ?? line.name };
+			const { name, ...read } = known ?? { ...line, name: line.product ?? line.name };
 			const namesakes = byName.get(productKey(name)) ?? [];
 
 			const product =
@@ -142,12 +156,14 @@ export function checkedReceipt(
 				namesakes.find(({ state }) => state === line.state) ??
 				namesakes[0];
 
+			const { category, isFood } = filedLine(read, product);
+
 			return {
 				text,
 				name: product?.name ?? capitalize(name.trim()).slice(0, 100),
 				productId: product?.id ?? null,
-				category: product?.category ?? category,
-				state: product?.state ?? line.state,
+				category,
+				state: stateOf(category, product?.state ?? line.state),
 				isFood,
 				amount: readAmount(line),
 				price: Math.max(0, line.price),

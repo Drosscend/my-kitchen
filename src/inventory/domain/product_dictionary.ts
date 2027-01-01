@@ -33,6 +33,8 @@ const PRODUCTS: Record<Locale, ProductList> = {
 	'nl': dutchProducts,
 };
 
+const KNOWN_CATEGORIES = INGREDIENT_CATEGORY_VALUES.filter((category) => category !== 'other');
+
 export const ONE_PIECE: Amount = { quantity: 1, unit: 'piece', container: null, size: null };
 
 export interface CommonProduct extends Amount {
@@ -43,7 +45,7 @@ export interface CommonProduct extends Amount {
 }
 
 function namedProducts(locale: Locale, group: 'names' | 'examples'): CommonProduct[] {
-	return INGREDIENT_CATEGORY_VALUES.flatMap((category) =>
+	return KNOWN_CATEGORIES.flatMap((category) =>
 		INGREDIENT_STATE_VALUES.flatMap((state) =>
 			(PRODUCTS[locale][category][group][state] ?? '')
 				.split('\n')
@@ -58,7 +60,7 @@ function namedProducts(locale: Locale, group: 'names' | 'examples'): CommonProdu
  * The products suggested while somebody types, those with a usual amount first.
  */
 export function commonProducts(locale: Locale): CommonProduct[] {
-	const usual = INGREDIENT_CATEGORY_VALUES.flatMap((category) =>
+	const usual = KNOWN_CATEGORIES.flatMap((category) =>
 		PRODUCTS[locale][category].usual.map(({ name, quantity, unit, container = null, aliases = [], state }) => ({
 			name,
 			aliases,
@@ -228,11 +230,20 @@ function usualAmountOf({ quantity, unit, container, size }: CommonProduct): Amou
 }
 
 /**
+ * A list holds names in the languages of all its members. A name that is food in one of them, such as "Persil", says nothing.
+ */
+export function findHouseholdProduct(name: string) {
+	const known = locales.flatMap((locale) => findKnownProduct(plainName(name), locale) ?? []);
+
+	return known.every(({ category }) => category === 'household') ? known.at(0) : undefined;
+}
+
+/**
  * Null when no name of the dictionary looks like it.
  */
 export function recognizeProduct(typedName: string, locale: Locale): RecognizedProduct | null {
 	const name = plainName(typedName);
-	const known = findKnownProduct(name, locale);
+	const known = findKnownProduct(name, locale) ?? findHouseholdProduct(name);
 
 	if (known) {
 		return { category: known.category, state: known.state, amount: usualAmountOf(known), isGuess: false };
@@ -255,15 +266,4 @@ export function recognizeProduct(typedName: string, locale: Locale): RecognizedP
 		amount: closest.product.category === category ? usualAmountOf(closest.product) : ONE_PIECE,
 		isGuess: true,
 	};
-}
-
-/**
- * Sponges and soap are bought with the rest, and kept in the pantry only if a member wants. A list may hold names in the languages of all
- * its members.
- */
-export function isHouseholdProduct(name: string, locale: Locale) {
-	return (
-		recognizeProduct(name, locale)?.category === 'other' ||
-		locales.some((language) => findKnownProduct(name, language)?.category === 'other')
-	);
 }

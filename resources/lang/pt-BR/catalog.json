@@ -13,6 +13,7 @@
 		"sweets": "Doces",
 		"snacks": "Petiscos",
 		"drinks": "Bebidas",
+		"household": "Casa",
 		"other": "Outros"
 	},
 	"units": {
@@ -56,6 +57,7 @@
 		"chilled": "Refrigerados",
 		"grocery": "Mercearia",
 		"frozen": "Congelados",
+		"household": "Casa",
 		"other": "Outros"
 	}
 }

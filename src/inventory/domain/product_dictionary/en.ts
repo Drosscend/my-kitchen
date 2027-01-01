@@ -1963,7 +1963,7 @@ export const englishProducts: ProductList = {
 			`,
 		},
 	},
-	other: {
+	household: {
 		usual: [
 			{ name: 'Bin bags', quantity: 1, unit: 'piece', container: 'packet', aliases: ['bin liners', 'trash bags'] },
 			{ name: 'Cling film', quantity: 1, unit: 'piece', aliases: ['plastic wrap'] },
@@ -1980,58 +1980,123 @@ export const englishProducts: ProductList = {
 		names: {
 			dry: `
 				air freshener
+				allergy tablets
 				antibacterial spray
+				aspirin
 				baking paper
+				ballpoint pens
 				bandages
 				batteries
 				bird seed
+				birthday card
 				bleach
+				body lotion
+				bubble bath
+				bunch of flowers
 				candles
 				cat food
 				cat litter
 				charcoal
+				charger
+				cigarettes
 				clingfilm
+				clothes pegs
+				coat hangers
+				compost
 				conditioner
+				condoms
+				contact lens solution
+				contact lenses
 				cotton buds
+				cough syrup
 				deodorant
 				dishcloths
 				dishwasher powder
 				dishwasher salt
 				dog food
 				dog treats
+				envelopes
+				extension lead
+				eye drops
 				fabric conditioner
+				face cream
 				fairy
 				fairy liquid
+				fertiliser
 				floor cleaner
+				flowers
+				foundation
 				freezer bags
+				frying pan
+				gift wrap
 				glass cleaner
+				glue
 				greaseproof paper
+				hair dye
+				hand cream
 				hand wash
+				ibuprofen
+				insect repellent
 				kitchen towel
 				light bulbs
+				lighter
 				limescale remover
+				lipstick
+				make-up
+				mascara
 				matches
+				moisturiser
 				mouthwash
 				multipurpose cleaner
+				nail polish
+				nail polish remover
 				napkins
 				nappies
+				notebook
 				oven cleaner
 				paper cups
 				paper plates
+				paracetamol
+				pencils
+				perfume
+				plant pot
 				plasters
+				potting soil
+				pregnancy test
+				printer ink
+				printer paper
 				razor blades
 				rinse aid
 				sandwich bags
 				sanitary towels
+				scissors
 				scourers
+				screws
 				shampoo
 				shaving foam
 				shower gel
+				socks
+				stamps
+				sticky tape
+				sun cream
+				sunglasses
+				super glue
 				surface spray
+				t-shirt
+				tea towels
+				thermometer
+				throat lozenges
+				tights
 				tissues
 				toothbrush
+				toy
+				umbrella
+				underwear
+				vitamins
 				washing liquid
+				water filter
 				wet wipes
+				wrapping paper
 				zip lock bags
 			`,
 		},
@@ -2040,6 +2105,8 @@ export const englishProducts: ProductList = {
 				aa batteries
 				andrex
 				ariel
+				brita filter
+				calpol
 				cat litre
 				cif
 				cillit bang
@@ -2058,13 +2125,20 @@ export const englishProducts: ProductList = {
 				loo roll
 				mr muscle
 				nappys
+				nurofen
 				pampers
+				panadol
 				pedigree
 				persil
 				pet food
+				post-it
+				sellotape
 				shampo
+				superglue
 				tinfoil
 				toothpast
+				tupperware
+				tylenol
 				vanish
 				whiskas
 			`,

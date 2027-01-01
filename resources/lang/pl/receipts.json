@@ -27,7 +27,6 @@
 	"edit_payment": "Zmień sklep, datę i sumę",
 	"sum_differs": "Pozycje dają razem {sum}",
 	"edit_line": "Pozycja z paragonu",
-	"is_food": "Żywność",
 	"price": "Zapłacona cena",
 	"remove_line": "Usuń tę pozycję",
 	"discard": {

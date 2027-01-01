@@ -372,7 +372,7 @@ const SEED_PURCHASES: SeedPurchase[] = [
 	},
 	{
 		name: 'Papier toilette',
-		category: 'other',
+		category: 'household',
 		texts: ['PAPIER TOIL 3PLIS X12', 'PAPIER HYGIENIQUE X12'],
 		amount: { quantity: 1, unit: 'piece', container: 'packet' },
 		cents: 549,
@@ -380,7 +380,7 @@ const SEED_PURCHASES: SeedPurchase[] = [
 	},
 	{
 		name: 'Lessive liquide',
-		category: 'other',
+		category: 'household',
 		texts: ['LESSIVE LIQ 40D', 'LESSIVE LIQUIDE 40 LAV'],
 		amount: { quantity: 1, unit: 'piece', container: 'bottle' },
 		cents: 899,
@@ -388,7 +388,7 @@ const SEED_PURCHASES: SeedPurchase[] = [
 	},
 	{
 		name: 'Éponges',
-		category: 'other',
+		category: 'household',
 		texts: ['EPONGE GRATTANTE X4', 'EPONGES X4'],
 		amount: { quantity: 1, unit: 'piece', container: 'packet' },
 		cents: 189,
@@ -396,7 +396,7 @@ const SEED_PURCHASES: SeedPurchase[] = [
 	},
 	{
 		name: 'Dentifrice',
-		category: 'other',
+		category: 'household',
 		texts: ['DENTIF MENTHE 75ML', 'DENTIFRICE 75ML'],
 		amount: { quantity: 1, unit: 'piece', container: 'box' },
 		cents: 215,
@@ -457,7 +457,7 @@ export function seedReceipts(today: string): Omit<InferInput<typeof StoreReceipt
 					name,
 					category,
 					state,
-					isFood: category !== 'other',
+					isFood: category !== 'household',
 					isStocked: false,
 					amount: { ...amount, quantity: isWeighed ? Math.round(amount.quantity * share) : amount.quantity },
 					price: isWeighed ? Math.round(price * share) : Math.round(price / 10) * 10 - 1,

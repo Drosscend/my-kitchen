@@ -138,6 +138,34 @@ test.group('MCP', (group) => {
 		);
 	});
 
+	test('files a household product without a state nor a date', async ({ client, assert }) => {
+		const ada = await createUser('ada@example.com');
+		const token = await issueToken(client, ada);
+		const soap = { name: 'Savon', quantity: 1, unit: 'piece', category: 'household', state: 'fresh' };
+
+		const added = await rpc(client, token, 'tools/call', {
+			name: 'add_ingredients',
+			arguments: { ingredients: [{ ...soap, expiresOn: inDays(1) }] },
+		});
+
+		const listed = await rpc(client, token, 'tools/call', {
+			name: 'add_shopping_items',
+			arguments: { items: [{ name: 'Lessive' }, { name: 'Bidule' }] },
+		});
+
+		assert.containsSubset(structured(added), {
+			ingredients: [
+				{ name: 'Savon', category: 'household', state: 'dry', batches: [{ quantity: 1, expiresOn: null }] },
+			],
+		});
+		assert.containsSubset(structured(listed), {
+			added: [
+				{ name: 'Lessive', category: 'household' },
+				{ name: 'Bidule', category: 'other' },
+			],
+		});
+	});
+
 	test('finds an ingredient whatever its accents and ligatures', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const token = await issueToken(client, ada);

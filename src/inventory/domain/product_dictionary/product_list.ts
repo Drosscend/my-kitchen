@@ -29,4 +29,7 @@ interface CategoryProducts {
 	examples: Names;
 }
 
-export type ProductList = Record<IngredientCategory, CategoryProducts>;
+/**
+ * A name that is known goes somewhere: "other" is for the rest.
+ */
+export type ProductList = Record<Exclude<IngredientCategory, 'other'>, CategoryProducts>;

@@ -3,7 +3,8 @@ import { locales } from '#core/domain/locale';
 import { productKey } from '#core/text';
 import { usualExpiryKind } from '#inventory/domain/expiry';
 import { fileProduct } from '#inventory/domain/pantry_product';
-import { commonProducts, isHouseholdProduct, recognizeProduct } from '#inventory/domain/product_dictionary';
+import { commonProducts, recognizeProduct } from '#inventory/domain/product_dictionary';
+import type { Locale } from '#core/domain/locale';
 
 test.group('Product dictionary', () => {
 	test('knows "{name}" ({locale}) as {category}, {state}')
@@ -30,6 +31,9 @@ test.group('Product dictionary', () => {
 			{ name: 'Filet mignon de porc', locale: 'fr', category: 'meat', state: 'fresh' },
 			{ name: 'Docena de huevos', locale: 'es', category: 'dairy', state: 'fresh' },
 			{ name: 'Bag of rice', locale: 'en', category: 'starches', state: 'dry' },
+			{ name: 'Boîte de Doliprane', locale: 'fr', category: 'household', state: 'dry' },
+			{ name: 'Vernis à ongles', locale: 'fr', category: 'household', state: 'dry' },
+			{ name: 'Lentilles de contact', locale: 'fr', category: 'household', state: 'dry' },
 		] as const)
 		.run(({ assert }, { name, locale, category, state }) => {
 			assert.containsSubset(recognizeProduct(name, locale), { category, state, isGuess: false });
@@ -82,11 +86,15 @@ test.group('Product dictionary', () => {
 	});
 
 	test('tells the household products apart, in the language of any member', ({ assert }) => {
-		assert.isTrue(isHouseholdProduct('éponge', 'fr'));
-		assert.isTrue(isHouseholdProduct('Éponges', 'en'));
-		assert.isTrue(isHouseholdProduct('Rouleau de papier toilette', 'fr'));
-		assert.isFalse(isHouseholdProduct('Tofu', 'fr'));
-		assert.isFalse(isHouseholdProduct('Bidule', 'fr'));
+		const categoryOf = (name: string, locale: Locale) => recognizeProduct(name, locale)?.category;
+
+		assert.equal(categoryOf('éponge', 'fr'), 'household');
+		assert.equal(categoryOf('Éponges', 'en'), 'household');
+		assert.equal(categoryOf('Persil', 'fr'), 'condiments');
+		assert.equal(categoryOf('Persil', 'de'), 'household');
+		assert.equal(categoryOf('Rouleau de papier toilette', 'fr'), 'household');
+		assert.notEqual(categoryOf('Tofu', 'fr'), 'household');
+		assert.isUndefined(categoryOf('Bidule', 'fr'));
 	});
 
 	test('dates eggs with a best before date, not the dishes that hold some', ({ assert }) => {

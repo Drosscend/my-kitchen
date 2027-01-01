@@ -13,6 +13,7 @@
 		"sweets": "Produits sucrés",
 		"snacks": "Apéritif",
 		"drinks": "Boissons",
+		"household": "Maison",
 		"other": "Autres"
 	},
 	"units": {
@@ -56,6 +57,7 @@
 		"chilled": "Frais",
 		"grocery": "Épicerie",
 		"frozen": "Surgelés",
+		"household": "Maison",
 		"other": "Autres"
 	}
 }

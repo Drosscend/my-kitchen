@@ -6,5 +6,6 @@ export const AISLE_SWATCHES = {
 	chilled: 'cornflower',
 	grocery: 'mustard',
 	frozen: 'cornflower',
+	household: 'cinnamon',
 	other: 'neutral',
 } satisfies Record<ShoppingItem['aisle'], Swatch>;

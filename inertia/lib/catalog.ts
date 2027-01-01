@@ -23,11 +23,19 @@ export const CATEGORY_SWATCHES = {
 	sweets: 'mustard',
 	snacks: 'cinnamon',
 	drinks: 'cornflower',
+	household: 'cinnamon',
 	other: 'neutral',
 } satisfies Record<Ingredient['category'], Swatch>;
 
 export function defaultState(catalog: Catalog, category: string) {
 	return catalog.categories.find((option) => option.value === category)?.defaultState ?? 'fresh';
+}
+
+/**
+ * Sponges and soap have neither a state nor a date: no form asks for them.
+ */
+export function canExpire(category: string) {
+	return category !== 'household';
 }
 
 export function isCategory(value: string): value is Ingredient['category'] {

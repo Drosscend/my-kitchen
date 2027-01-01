@@ -1,7 +1,7 @@
 import { Entity } from '#core/domain/entity';
 import { roundQuantity } from '#core/quantity';
 import { capitalize } from '#core/text';
-import { defaultState, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
+import { defaultState, stateOf, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
 import { quantityInUnit, type Ingredient } from '#inventory/domain/ingredient';
 import { fileProduct, findProduct } from '#inventory/domain/pantry_product';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
@@ -227,7 +227,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			ingredientId: null,
 			name: capitalize(name),
 			category,
-			state: input.state ?? (filed?.category === category ? filed.state : defaultState(category)),
+			state: stateOf(category, input.state ?? (filed?.category === category ? filed.state : undefined)),
 			wanted: input.amount ?? null,
 			taken: null,
 			askedBy: 'member',
@@ -401,7 +401,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	 * The pantry decides the category and state of a linked item.
 	 */
 	with({ wanted, taken, ...details }: ShoppingItemChanges) {
-		const { category, state } = this.props.ingredientId === null ? details : {};
+		const { category = this.props.category, state } = this.props.ingredientId === null ? details : {};
 		const { need } = this.props;
 
 		return new ShoppingItem({
@@ -410,8 +410,8 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			askedBy: wanted ? 'member' : this.props.askedBy,
 			need: need && { ...need, isAnswered: wanted === undefined ? need.isAnswered : wanted !== null },
 			taken: taken === undefined ? this.props.taken : taken,
-			category: category ?? this.props.category,
-			state: state ?? (category && category !== this.props.category ? defaultState(category) : this.props.state),
+			category,
+			state: stateOf(category, state ?? (category === this.props.category ? this.props.state : undefined)),
 		});
 	}
 }

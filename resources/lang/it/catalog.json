@@ -13,6 +13,7 @@
 		"sweets": "Dolci",
 		"snacks": "Aperitivo",
 		"drinks": "Bevande",
+		"household": "Casa",
 		"other": "Altro"
 	},
 	"units": {
@@ -56,6 +57,7 @@
 		"chilled": "Banco frigo",
 		"grocery": "Alimentari",
 		"frozen": "Surgelati",
+		"household": "Casa",
 		"other": "Altro"
 	}
 }

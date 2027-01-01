@@ -9,7 +9,7 @@ import {
 	type AmountInput,
 	type InvalidPackError,
 } from '#inventory/domain/amount';
-import { parseContainer } from '#inventory/domain/catalog';
+import { canExpire, parseContainer, stateOf } from '#inventory/domain/catalog';
 import { usualExpiryKind, type Expiry } from '#inventory/domain/expiry';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type {
@@ -548,6 +548,10 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	#expiryOf(changes: ExpiryInput, current: Expiry | null): Expiry | null {
+		if (!canExpire(this.props.category)) {
+			return current;
+		}
+
 		if (changes.expiresOn === null) {
 			return null;
 		}
@@ -562,11 +566,13 @@ export class Ingredient extends Entity<IngredientProperties> {
 	}
 
 	#withBatches(batches: IngredientBatchProperties[], at: Date, changes: Partial<IngredientProperties> = {}) {
+		const properties = { ...this.props, ...changes };
+		const formerState = canExpire(this.props.category) ? this.props.state : undefined;
 		const rounded = batches.map((batch) => ({ ...batch, quantity: roundQuantity(batch.quantity) }));
 
 		return new Ingredient({
-			...this.props,
-			...changes,
+			...properties,
+			state: stateOf(properties.category, changes.state ?? formerState),
 			batches: rounded.filter((batch) => batch.quantity > 0),
 			updatedAt: at,
 		});
