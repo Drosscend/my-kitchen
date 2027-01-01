@@ -194,14 +194,21 @@ export const frenchProducts: ProductList = {
 				pied de céleri
 				poivrons tricolores
 				salade en sachet
+				salade romaine
 				un chou-fleur
 			`,
 			frozen: `
+				ail haché surgelé
 				brocolis surgelés Picard
+				herbes surgelées
+				macédoine surgelée
+				McCain légumes
 				mélange de champignons surgelés
+				Picard légumes
 				poêlée champêtre
 				poêlée de légumes
 				poêlée méridionale
+				ratatouille surgelée
 			`,
 		},
 	},
@@ -319,7 +326,9 @@ export const frenchProducts: ProductList = {
 			`,
 			frozen: `
 				mangue en morceaux surgelée
+				mangue surgelée
 				mélange de fruits exotiques surgelés
+				mélange de fruits rouges surgelés
 				myrtilles congelées
 			`,
 			dry: `
@@ -502,24 +511,54 @@ export const frenchProducts: ProductList = {
 		examples: {
 			fresh: `
 				allumettes de jambon
+				Aoste
+				araignée de porc
+				assortiment de charcuterie
+				autruche
+				basse côte
+				Bâton de Berger
+				bison
 				blanc de dinde fumé
 				blancs de poulet x2
 				boudin noir aux pommes
 				brochettes marinées
+				cerf
+				cervelle
+				Charal
+				cheval
+				chevreuil
 				chipolatas aux herbes
+				Cochonou
+				dinde de Noël
 				farce de veau
+				Fleury Michon
 				gésiers confits
 				haché de poulet
+				Herta
 				jambon 4 tranches
 				jambon Fleury Michon
+				jambonneau
+				Justin Bridou
 				knacki
 				knackis Herta
+				langue de bœuf
+				lapin découpé
+				Le Gaulois
+				Loué
+				macreuse
 				magret fumé
 				merguez x6
+				museau
 				pâté en croûte
+				Père Dodu
+				plateau de charcuterie
+				poire de bœuf
 				rillettes du Mans
 				rouelle de porc
+				saindoux
+				sanglier
 				saucisses aux herbes
+				tende de tranche
 				terrine de campagne
 				travers de porc marinés
 				viande hachée 5%
@@ -630,11 +669,32 @@ export const frenchProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				anguille
 				anneaux d’encornet
+				antipasti de la mer
+				araignée de mer
+				carpe
+				caviar
+				congre
+				couteaux de mer
+				flétan
 				gambas marinées à l’ail
+				grondin
+				Labeyrie saumon
+				mérou
+				omble chevalier
+				oursins
+				pagre
+				pétoncles
+				poutargue
+				praires
 				queues de crevettes
+				rougets
+				saint-pierre
 				saumon fumé 4 tranches
 				saumon gravlax
+				surimi Fleury Michon
+				vieille
 			`,
 			frozen: `
 				poêlée de fruits de mer
@@ -812,18 +872,30 @@ export const frenchProducts: ProductList = {
 		examples: {
 			fresh: `
 				Actimel
+				Activia
 				Activia pruneaux
+				Alpro
+				Apérivrais
+				bac de crème glacée à la vanille fraîche
 				beurre aux cristaux de sel
 				beurre d’escargot
 				beurre Président
 				blancs d’oeufs
 				Boursin ail et fines herbes
+				Bridélice
 				camembert au lait cru
+				Carré Frais
+				Chaussée aux Moines
+				Cœur de Lion
 				crème dessert caramel
 				crème liquide 30%
 				crottin de Chavignol
 				Danette chocolat
 				Danettes vanille
+				Danone
+				Elle & Vire
+				Entremont
+				Etorki
 				feta AOP
 				flan aux oeufs
 				flan vanille nappé caramel
@@ -833,28 +905,61 @@ export const frenchProducts: ProductList = {
 				fromage à tartiflette
 				fromage blanc 0%
 				fromage de brebis au piment
+				Galbani
 				île flottante
 				jaunes d’oeufs
 				La Laitière
+				La Vache qui rit
+				Les 2 Vaches
 				liégeois au café
+				Lurpak
+				Mamie Nova
 				margarine St Hubert
+				Michel et Augustin
 				mousse au citron
 				mozza
 				mozzarella di bufala
+				œufs à la coque
 				oeufs durs
+				Oikos
 				parmesan en copeaux
+				Parole d’éleveurs
+				Perle de Lait
+				Petits Filous
+				Planta Fin
+				Président Camembert
+				Primevère
 				raclette au poivre
 				sachet de râpé
 				Saint Agur
+				Saint Hubert
+				Saint Môret
+				Salakis
 				skyr vanille
+				Soignon
+				Tartare
 				toastinettes
+				Yakult
 				yaourt à boire fraise
 				yaourt citron
 				Yop
+				Yoplait
 			`,
 			dry: `
+				Bjorg boisson végétale
 				boisson soja vanille
+				boisson végétale
+				Candia
+				Gallia
+				Guigoz
+				Lactel
+				lait 1er âge
+				lait 2ème âge
+				lait de croissance
 				lait UHT entier
+				Nido
+				Oatly
+				Sojasun boisson
 			`,
 		},
 	},
@@ -989,25 +1094,43 @@ export const frenchProducts: ProductList = {
 				brioche Pasquier
 				buns briochés
 				croissants au beurre
+				Doowap
+				gâche
 				galettes à wraps
 				Harrys
+				Jacquet
+				La Boulangère
+				mini tortillas
+				navettes briochées
 				pain de campagne tranché
 				pain naan à l’ail
+				Pasquier
 				pavé rustique
+				Pitch
 				tortillas de blé
+				tresse briochée
 			`,
 			frozen: `
 				demi baguette surgelée
 			`,
 			dry: `
+				Alsa
+				Béghin Say
+				Daddy
 				farine à pizza
 				farine de blé T55
 				feuilles de gélatine
 				Francine
+				Heudebert
 				Krisprolls
+				Maïzena fleur de maïs
+				nappage chocolat
 				pâte à sucre
+				Pelletier
+				pétales de fleurs en sucre
 				préparation pour fondant
 				sachets de levure Alsa
+				Vahiné
 				Wasa
 			`,
 		},
@@ -1123,6 +1246,7 @@ export const frenchProducts: ProductList = {
 				blanquette de veau
 				bo bun
 				boeuf bourguignon
+				Bonduelle salade composée
 				börek
 				bouchées vapeur aux crevettes
 				boulettes de boeuf à la tomate
@@ -1130,6 +1254,7 @@ export const frenchProducts: ProductList = {
 				boulettes de poulet
 				boulettes de viande
 				boulettes végétales
+				brandade
 				bricks au thon
 				bruschetta
 				burritos
@@ -1150,23 +1275,30 @@ export const frenchProducts: ProductList = {
 				clafoutis de courgettes
 				club sandwich
 				colombo de porc
+				colombo de poulet
 				concombre à la crème
 				cordons bleus Père Dodu
 				courgettes farcies
 				couscous royal
+				crème de potiron
 				crêpes salées
+				croissant au jambon
 				croque madame
 				croquettes de pommes de terre maison
 				curry de légumes
 				curry de pois chiches
+				curry de poulet
+				dahl
 				dahl de lentilles
 				daube provençale
+				Daunat
 				dim sum
 				écrasé de pommes de terre
 				empanadas
 				enchiladas
 				endives au jambon
 				escalope milanaise
+				fajitas
 				fajitas au poulet
 				feuilleté au fromage
 				flammekueche
@@ -1195,12 +1327,15 @@ export const frenchProducts: ProductList = {
 				lasagnes végétariennes
 				macédoine mayonnaise
 				makis saumon
+				Marie
+				mini-pizzas
 				moules marinières
 				museau vinaigrette
 				navarin d’agneau
 				nems au porc
 				nuggets végétariens
 				omelette aux champignons
+				onigiri
 				panini jambon fromage
 				parmentier de canard
 				pastilla au poulet
@@ -1209,6 +1344,7 @@ export const frenchProducts: ProductList = {
 				pâtes à la carbonara
 				pâtes au pesto maison
 				petit salé aux lentilles
+				petits fours salés
 				pho
 				piperade
 				pissaladière
@@ -1268,6 +1404,7 @@ export const frenchProducts: ProductList = {
 				samoussas au boeuf
 				sandwich poulet crudités
 				shawarma
+				Sodebo
 				soufflé au fromage
 				soupe chorba
 				soupe de lentilles corail
@@ -1282,6 +1419,7 @@ export const frenchProducts: ProductList = {
 				steak végétal
 				taboulé libanais
 				tacos
+				tajine
 				tajine d’agneau aux pruneaux
 				tajine de poulet
 				tarte à l’oignon
@@ -1298,7 +1436,10 @@ export const frenchProducts: ProductList = {
 				tourte à la viande
 				velouté d’asperges
 				velouté de butternut
+				velouté de châtaignes
 				velouté de courgettes
+				verrines apéritives
+				wok de légumes
 				wrap au thon
 				yakitoris
 			`,
@@ -1307,6 +1448,17 @@ export const frenchProducts: ProductList = {
 				bâtonnets Findus
 			`,
 			dry: `
+				Blédichef
+				Blédina
+				Bolino
+				kit fajitas
+				kit sushi
+				kit tacos
+				Knorr soupe
+				Liebig
+				Mousline
+				Royco
+				soupe instantanée
 				soupe Liebig
 			`,
 		},
@@ -1424,6 +1576,8 @@ export const frenchProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				Giovanni Rana
+				pâtes fraîches farcies
 				raviolis frais ricotta épinards
 			`,
 			frozen: `
@@ -1431,23 +1585,46 @@ export const frenchProducts: ProductList = {
 				pommes de terre sautées surgelées
 			`,
 			dry: `
+				alphabet
+				Barilla
 				Barilla n°5
+				Ben’s Original
 				boulgour quinoa
 				capellini
+				cocos de Paimpol
+				De Cecco
+				flocons d’épeautre
 				flocons de purée
+				flocons de sarrasin
+				fregola
+				Garofalo
+				haricots tarbais
+				langues d’oiseaux
 				légumineuses
+				lentilles beluga
 				lentilles vertes du Puy
 				Lustucru
 				mélange de céréales
 				Panzani
 				pâtes aux oeufs
+				perles du Japon
+				protéines de soja texturées
 				quinoa rouge
+				Riso Gallo
+				Rivoire & Carret
 				riz Ben’s
+				riz gluant
 				riz rond pour riz au lait
+				Rummo
 				sachet de riz cuisson rapide
 				semoule couscous moyenne
+				semoule de maïs
 				spaghettis complets
+				Taureau Ailé
+				Tipiak
 				torsades 3 couleurs
+				tortellonis
+				Uncle Ben’s
 			`,
 		},
 	},
@@ -1547,18 +1724,32 @@ export const frenchProducts: ProductList = {
 		},
 		examples: {
 			dry: `
+				antipasti
+				Cassegrain
 				cassoulet en boîte
 				champignons de Paris en boîte
 				confit de canard en boîte
+				Connétable
+				D’aucy
 				feuilles de vigne farcies
 				filet de maquereau à la moutarde
+				fond d’artichaut en conserve
 				haricots verts en bocal
+				Hénaff
+				mogettes en bocal
+				moules en boîte
+				Mutti
+				olives farcies en conserve
+				Petit Navire
 				quenelles sauce Nantua
 				raviolis Panzani
+				Raynal et Roquelaure
 				sardines à l’huile d’olive
 				saucisses lentilles en conserve
+				Saupiquet
 				soupe de poisson en bocal
 				thon à la catalane
+				William Saurin
 			`,
 		},
 	},
@@ -1763,8 +1954,11 @@ export const frenchProducts: ProductList = {
 			`,
 			dry: `
 				Amora
+				Ariaké
 				Aromat
+				Bénédicta
 				bouillon cube de boeuf
+				Bouillon Kub
 				cannelle en bâtons
 				chutney de mangue
 				ciboulette Ducros
@@ -1772,34 +1966,61 @@ export const frenchProducts: ProductList = {
 				compotée d’oignons
 				confit de mangues
 				cornichons aigres doux
+				Ducros
+				épices à tacos
 				épices pour poulet rôti
 				épices tex mex
 				fond de veau dégraissé
 				gros sel de Guérande
+				Heinz
+				Heinz Ketchup
+				Hellmann’s
+				huile de lin
 				huile de sésame grillé
 				Isio 4
 				ketchup Heinz
+				Kikkoman
 				Kub or
+				La Baleine
+				Lea & Perrins
+				Lesieur
+				livèche
+				Lou Pérac
+				macis
+				Maggi
+				Maille
 				Maille à l’ancienne
 				mayo
 				mayonnaise à la moutarde
 				mélange 5 baies
 				mélange à pain d’épices
 				moutarde au miel
+				nigelle
 				oignon déshydraté
 				oignons grelots au vinaigre
+				piment oiseau
 				poivre du moulin
+				Puget
+				sarriette
 				sauce arrabiata
 				sauce au roquefort
 				sauce aux champignons
 				sauce béchamel
 				sauce blanche kebab
+				sauce caesar
+				sauce chimichurri
+				sauce gravy
+				sauce gribiche
 				sauce huître
 				sauce napolitaine
 				sauce pesto
 				sauce tomate basilic
+				sauce yakitori
+				Savora
 				sel au céleri
+				sel fumé
 				sriracha
+				Sriracha Huy Fong
 				thym laurier
 				tomates séchées à l’huile
 				Viandox
@@ -1970,55 +2191,137 @@ export const frenchProducts: ProductList = {
 			`,
 			frozen: `
 				bac de glace chocolat
+				Ben & Jerry’s
+				Calippo
 				Cornetto
 				glace à la fraise
 				glace vanille
+				Häagen-Dazs
+				Magnum
 				Magnum amandes
 				pot de Häagen-Dazs
 			`,
 			dry: `
+				After Eight
 				ananas en tranches au sirop
+				Andros compote
 				Andros pomme fraise
+				ballotin de chocolats
+				Barquettes LU
 				barres de céréales Grany
+				barres de chocolat
+				Belvita
+				Benco
 				biscuits au beurre
 				BN fraise
 				Bonne Maman
 				boules pralinées
+				Bounty
+				brookies
+				Brossard
 				brownie aux noix
 				cake au citron
 				cake aux fruits confits
 				cake marbré
+				Celebrations
 				céréales Chocapic
+				Cheerios
 				choc. noir
 				choc. pâtissier
 				chocolat au lait noisettes
 				chocolat noir pâtissier
+				Chupa Chups
 				cigarettes russes
+				Coco Pops
 				compote pomme banane
 				cookies maison
+				Côte d’Or
+				Cruesli
+				Digestive
+				Dragibus
 				far breton
+				Ferrero Rocher
+				Figolu
+				Finger
 				fondant au chocolat
+				Frosties
+				Fruittella
 				gaufres liégeoises
+				génoises
+				Gerblé
 				gourdes de compote
 				Haribo
+				Hollywood chewing-gum
+				Jordans
+				Kellogg’s
+				Kinder
+				Kinder Maxi
 				Kinder Surprise
+				KitKat
+				Knoppers
 				kouign amann
+				Krema
+				Lindor
+				Lindt
+				Lion céréales
+				Lotus Speculoos
 				M&M’s
+				Malabar
+				Maltesers
+				marmelade
+				Mars
+				marshmallows
+				Materne
+				Mentos
+				Merci
 				miel de lavande
 				Miel Pops
+				Mikado
 				Milka
+				Milky Way
+				mini-génoises
 				moelleux au chocolat
+				Mon Chéri
+				moulages en chocolat
 				muesli aux fruits
 				muffins aux myrtilles
+				Napolitain
+				Nature Valley
 				Nestlé dessert
+				œufs de Pâques
+				orangettes
+				Paille d’Or
+				pain de sucre candi
 				Pépito
+				père Noël en chocolat
+				Petit Écolier
+				Petit LU
 				petits beurre LU
+				Pim’s
 				Pom’potes
+				Poulain
 				pralinés belges
 				Prince chocolat
+				Prince de LU
+				Quality Street
+				Raffaello
+				Ricola
 				salade de fruits en boîte
+				Savane
+				Skittles
+				Smarties
+				Snickers
+				Special K
+				St Michel
 				Tagada
+				Têtes Brûlées
+				Tic Tac
+				Toblerone
+				Traou Mad
 				Trésor
+				Trésor Kellogg’s
+				Twix
+				Werther’s Original
 			`,
 		},
 	},
@@ -2090,15 +2393,30 @@ export const frenchProducts: ProductList = {
 				guacamole maison
 			`,
 			dry: `
+				3D Bugles
 				anchoïade
+				Apérivrais crackers
+				Belin
+				Bénénuts
+				Boursin apéritif croustillant
+				Bret’s
+				Cheetos
 				chips Lay’s
+				Chipster
+				Doritos
+				flûtes au fromage
 				galettes à la tomate
+				Lay’s
+				Monster Munch
 				noisettes entières
 				olives farcies au poivron
 				olives vertes dénoyautées
 				Pringles
+				Ritz
 				snacks soufflés
 				soufflés cacahuète
+				Tyrrells
+				Vico
 			`,
 		},
 	},
@@ -2204,32 +2522,174 @@ export const frenchProducts: ProductList = {
 				smoothie mangue passion
 			`,
 			dry: `
+				1664
+				7Up
+				Absolut
+				Affligem
+				Amaretto
+				Andros jus
+				apéritif anisé
+				Aperol
+				Bacardi
 				Badoit
+				Baileys
+				Ballantine’s
 				Banania
+				Banga
+				beaujolais
 				bière blonde
+				blanquette de Limoux
 				boisson en canettes
 				boisson exotique
+				boisson pétillante
+				boisson spiritueuse
+				Bombay Sapphire
+				bordeaux
+				bourgogne
 				bouteille de rosé
+				Budweiser
+				Cabernet Sauvignon
+				Cacolac
+				cahors
+				Campari
 				canettes de Fanta
+				Capri-Sun
 				capsules Nespresso
+				Captain Morgan
+				Carlsberg
+				Carte Noire
+				Champomy
+				Chardonnay
+				Chianti
+				Chouffe
 				cidre brut
+				clairette de Die
+				Clan Campbell
+				Coca-Cola
+				Coca-Cola Light
+				cocktail sans alcool
+				Cointreau
+				Contrex
+				Corona
+				côtes-du-rhône
 				Cristaline
+				Desperados
 				diabolo menthe
+				digestif
+				Dolce Gusto
 				dosettes Senseo
+				Elephant tisane
 				Evian
+				Fanta
+				Fuze Tea
+				gaillac
+				Gatorade
+				Get 27
+				Gewurztraminer
+				Gordon’s
+				Grand Marnier
+				Grand’Mère café
+				graves
+				Grimbergen
+				Guinness
+				hard seltzer
+				Havana Club
+				Heineken
+				Hépar
+				Hoegaarden
 				Ice Tea pêche
+				Illy
+				Innocent
+				Jack Daniel’s
+				Jacques Vabre
+				Jägermeister
+				Johnnie Walker
+				Joker
 				jus de pomme artisanal
 				kombucha gingembre citron
+				Kronenbourg
+				Kusmi Tea
+				L’Or café
+				Label 5
+				Lambrusco
+				Lavazza
+				Leffe
+				Lillet
 				limonade artisanale
+				Lipton
+				Lipton Ice Tea
+				madiran
+				Malibu
+				Malongo
+				maté
+				médoc
+				Merlot
+				Mogu Mogu
+				Monster Energy
+				muscadet
+				muscat
+				Nescafé
+				Nespresso
+				Nestea
+				Oasis
 				Oasis tropical
+				Ovomaltine
+				Pago
+				panaché
+				Passoã
+				Pastis 51
 				pastis Ricard
+				Pelforth
+				Pepsi
+				Pepsi Max
+				Peroni
+				Perrier
 				Perrier citron
+				Picon
+				Pinot grigio
+				Pinot noir
+				Poliakov
+				Poulain Grand Arôme
+				Powerade
+				Pulco
+				Quézac
+				Ramune
+				Red Bull
 				rhum ambré
+				Ricard
 				Ricoré
+				Ricqlès
+				Riesling
+				Rioja
+				Saint James
+				saint-émilion
+				Salvetat
+				San Pellegrino
+				sancerre
+				Sauvignon
 				Schweppes agrumes
+				Senseo
+				Sirop Sport
+				Smirnoff
+				Sprite
+				St-Yorre
+				Starbucks
+				Stella Artois
+				Suze
+				Syrah
+				Tassimo
+				Teisseire
 				Teisseire fraise
 				thé vert à la menthe
 				tisane camomille
+				Tropicana
+				Twinings
+				Vichy Célestins
+				vin de pays
+				vin de table
+				Vittel
+				Volvic
+				William Peel
 			`,
 		},
 	},
@@ -2544,50 +3004,343 @@ export const frenchProducts: ProductList = {
 		},
 		examples: {
 			dry: `
+				absorbeur d’humidité
 				Advil
+				agrafeuse
+				aiguilles
+				Air Wick
+				Ajax vitres
+				Albal
+				Alfapac
+				Ambi Pur
+				aquarium
+				arbre à chat
+				assiettes
+				attelle
+				Avène
+				Axe
+				babyphone
+				bain de bouche fluoré
+				balayette
+				Barbie
+				baskets
+				bavoirs
+				Baygon
 				bégonia
+				Bepanthen
+				béquilles
+				Bic
+				Biolane
+				blender
 				boîte Tupperware
+				boîtes de conservation
+				bolduc
+				bonnet
+				bougeoir
+				bouilloire
+				boules de bain
+				boules de lavage
+				boxers
+				Briochin
 				Brita
+				cadre photo
+				Cadum
+				cafetière
+				Cajoline
+				caleçons
+				Calgon
+				Canard WC
+				Canigou
+				carafe
 				cardigan
+				Carmex
+				cartable
+				cartes à jouer
+				cartes cadeaux
+				cartes d’anniversaire
+				casserole
+				Catsan
+				ceinture lombaire
+				cendrier
+				CeraVe
+				chasse-taches
+				chaussures
+				chemise
+				chrysanthème
+				Clairefontaine
+				clés à molette
+				Clipper
+				clous
+				compas
+				composition florale
+				correcteur
+				couches Huggies
 				couches Pampers
+				coussin
+				couteaux
+				couverts
+				couverture
 				crème purifiante
+				crochets adhésifs
 				croquettes pour chat
 				cure-dents
+				Dash
+				Demak’Up
+				démêlant
 				dentifrice menthe
 				déo
 				déshydrateur
+				dessous de plat
+				Destop
+				diffuseur de parfum
 				Doliprane
+				Dop
+				doudoune
+				drap housse
+				Duracell
+				eau florale
+				écharpe
 				Efferalgan
+				égouttoir
+				Elmex
+				Elseve
+				encens
+				enduit
+				Energizer
+				engrais liquide
+				équerre
+				escabeau
 				essoreur
+				étendoir
+				étiquettes
+				Eucerin
+				faitout
+				faux ongles
+				fer à repasser
+				Fido
+				figurine
+				fil à coudre
 				fil débroussailleuse
 				film étirable
+				Finish
+				Fixodent
+				Fluocaril
 				friandises pour chat au saumon
 				friteuse sans huile
+				Fructis
+				gamelle
+				gants
+				Garnier
 				gel douche coco
+				genouillère
+				géranium
+				gommage
+				gomme à effacer
+				gourde en inox
+				griffoir
+				grille-pain
+				Handy Bag
+				Hansaplast
+				Head & Shoulders
+				hochet
+				horloge
+				Hot Wheels
+				housse de couette
+				Huggies
+				huile à barbe
+				huile végétale pour le corps
+				Hydralin
+				iPhone
+				jardinière
 				Javel
+				jean
+				jeu de société
+				jupe
+				kit de couture
+				L’Arbre Vert
+				L’Oréal
+				La Croix javel
+				La Roche-Posay
+				lacets
 				lait de toilette bébé
+				lampe
+				lampe de poche
+				Le Chat
+				Le Petit Marseillais
+				leggings
+				Lego
 				liquide vaisselle citron
+				Listerine
+				livre
+				livre de coloriage
+				lotion tonique
+				Lotus
+				lubrifiant
+				lunettes de lecture
+				magazine
+				maillot de bain
+				manteau
+				Maped
+				marteau
+				masque capillaire
+				masque visage
+				masques FFP2
+				matelas
+				Maybelline
+				Mercurochrome
 				mines de compas
+				minuteur
+				Mir
+				miroir
+				Mixa
+				mixeur
+				Moltonel
+				Monsavon
 				mouchoirs Kleenex
+				moule à gâteau
+				mousse pour le bain
+				Mr. Proper
+				mug
+				muguet
+				Mustela
+				Nana
+				nappe
+				Narta
+				Nett
+				Okay
+				os pour chien
+				Oxford cahier
 				Paic
 				palmier d’intérieur
+				panier à linge
+				pantalon
+				Pantene
 				papier alu
+				papier de soie
+				parapluie
+				parka
+				Parodontax
+				passoire
+				patchs pour les yeux
+				pâte à modeler
+				Pattex
+				peignoir
+				peluche
+				perceuse
+				Persavon
+				Petrole Hahn
+				Philips Hue
 				pierre d’argile
 				piles AAA
+				pilulier
+				pinceau de peinture
+				pinceaux
+				plaid
+				planche à découper
 				plante Calandiva
+				plants de tomates
+				Playmobil
+				poncho
+				porte-monnaie
 				porte-œufs en plastique
 				Post-it
+				pot bébé
+				pot de plante
+				poubelle
+				poupée
 				PQ
+				prise électrique
+				Pritt
+				produit pour lentilles
+				pull
+				puzzle
+				pyjama
+				Pyrex
+				raclette à vitres
+				radiateur
+				Raid
+				Rainett
+				rallonge
+				recharge de gaz
 				recharge gel lavant
 				recharge savon crème
+				recharge savon liquide
+				règle
+				réveil
+				Rexona
+				rideaux
+				robe
+				rosier
+				ruban de masquage
+				sabots
+				sac à dos
 				sacs congélation
 				sacs poubelle 30L
+				Saforelle
+				saladier
+				sandales
+				Sanex
+				sauteuse
+				Schwarzkopf
 				scotch
+				Scotch ruban
+				seau
+				sécateur
+				semelles
+				Sensodyne
+				sérum visage
+				set de table
 				shampoing aux oeufs
+				short
+				Signal
+				silicone
+				Skip
 				Skip capsules
+				Soupline
+				soutien-gorge
 				spatules à raclette
+				Spontex
+				spray anti-moustique
+				St Marc
+				Stabilo
+				Steradent
+				Sun
+				surmatelas
+				sweat
+				table à repasser
+				tablier
+				Tahiti
+				taie d’oreiller
+				taille-crayon
+				tasses
+				Tefal
+				Tena
+				tensiomètre
+				Teraxyl
+				thermos
+				Timotei
+				torchon de cuisine
+				trombones
 				Tupperware
+				tuyau d’arrosage
+				UHU
+				Urgo
+				Ushuaïa
+				valise
+				Vania
+				Varta
+				Veet
+				veilleuse
+				ventilateur
+				veste
+				vibromasseur
+				Vichy
 				vinaigre blanc ménager
+				WD-40
+				Wilkinson
+				X-Tra
+				Zig-Zag
+				Ziploc
 			`,
 		},
 	},

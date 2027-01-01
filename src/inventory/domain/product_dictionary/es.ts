@@ -498,17 +498,33 @@ export const spanishProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				avestruz
 				bratwurst
 				Campofrío
 				Campofrío jamón York
 				Campofrío pavo
+				Casa Tarradellas fuet
+				ciervo
+				cochinillo
+				contramuslos
+				cordero lechal
+				costillas
 				currywurst
+				ElPozo
 				hamburguesa de pavo
 				hamburguesa de pollo
+				jabalí
+				manteca
+				Navidul
 				Oscar Mayer
 				pech. pollo
 				pechug de pollo
+				perdiz
+				pinchos morunos
 				Revilla
+				riñones
+				salchichas frankfurt
+				torreznos
 			`,
 		},
 	},
@@ -633,8 +649,20 @@ export const spanishProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				anguila
+				atún fresco
+				bacaladilla
+				boquerones en vinagre
+				caviar
+				chopitos
+				coquinas
+				erizos de mar
 				fil. merluza
 				sashimi
+				trucha
+			`,
+			frozen: `
+				Pescanova
 			`,
 		},
 	},
@@ -791,6 +819,7 @@ export const spanishProducts: ProductList = {
 				Actimel de fresa
 				Activia de fresa
 				Activia natural
+				Alpro
 				arroz con leche casero
 				Babybel
 				batido de frutas
@@ -798,6 +827,9 @@ export const spanishProducts: ProductList = {
 				batido de vainilla
 				Bocconcini
 				Bolas de mozzarella
+				Boursin
+				Caserío quesitos
+				Central Lechera Asturiana mantequilla
 				Cottage de frutas
 				crema catalana
 				crema de caramelo
@@ -813,17 +845,27 @@ export const spanishProducts: ProductList = {
 				Danone de fresa
 				Danone natural
 				Danonino
+				El Ventero
+				Entrepinares
 				flan casero
 				flan de caramelo
 				flan de vainilla
+				Flor de Esgueva
 				fondue de queso
+				Galbani
+				García Baquero
 				huevos gordos
 				huevos grandes
 				huevos XL
+				Kiri
 				Kraft
 				Kraft queso cheddar
+				La Lechera yogur
 				La Vaca que Ríe
+				La Vache qui rit
 				leche merengada
+				Leerdammer
+				Lurpak
 				mant. sin sal
 				Mantequilla de Isigny
 				Mantequilla de Normandía
@@ -836,6 +878,7 @@ export const spanishProducts: ProductList = {
 				Margarina de oliva
 				Margarina para hornear
 				Margarina para untar
+				mató
 				media docena de huevos
 				Mezcla de quesos para pizza
 				Mezcla de quesos rallados
@@ -859,6 +902,7 @@ export const spanishProducts: ProductList = {
 				Philadelphia light
 				Président
 				Président brie
+				Président Camembert
 				q. crema
 				q. fresco
 				Queso Asiago
@@ -948,6 +992,7 @@ export const spanishProducts: ProductList = {
 				raclette
 				Requesón con frutas
 				Requesón con miel
+				Saint Agur
 				Tulipán
 				Yakult light
 				yog nat
@@ -984,6 +1029,7 @@ export const spanishProducts: ProductList = {
 				Central Lechera Asturiana
 				Crema de coco
 				Crema de coco en lata
+				Kaiku
 				lech entera
 				leche chocolateada
 				leche con cacao
@@ -997,12 +1043,16 @@ export const spanishProducts: ProductList = {
 				Leche de coco en brik
 				Leche de coco ligera
 				Leche de coco light
+				leche de continuación
 				leche de oveja en brik
 				Leche de soja sin azúcar
 				leche semi
 				nata en brik
 				nata en brik para cocinar
 				Nestlé leche condensada
+				Nido
+				Nutribén leche
+				Oatly
 				Pascual
 				Pascual leche
 				Puleva
@@ -1152,7 +1202,9 @@ export const spanishProducts: ProductList = {
 				Bimbo pan de molde
 				chapati
 				crepes
+				empanadillas dulces
 				Fontaneda pan de molde
+				La Bella Easo
 				lote de 4 croissants
 				media barra de pan
 				naan de ajo
@@ -1163,6 +1215,7 @@ export const spanishProducts: ProductList = {
 				pan de molde XL
 				Panrico
 				Panrico bollería
+				picos de pan tierno
 				roti
 				una barra de pan
 				una docena de bollos
@@ -1175,9 +1228,12 @@ export const spanishProducts: ProductList = {
 				1 sobre de levadura de panadería
 				azuc. glas
 				Bimbo tostadas
+				fideos de chocolate
+				Hacendado harina
 				harina 1 kg
 				harina para churros
 				Maizena
+				Maizena harina fina
 				mezcla de harinas
 				mezcla para bizcocho
 				mezcla para brownies
@@ -1194,6 +1250,7 @@ export const spanishProducts: ProductList = {
 				preparado para pan
 				preparado para pastel
 				preparado para tortitas
+				Royal levadura
 				sobre de levadura
 				Tortitas de arroz con sal
 				Tortitas de maíz con queso
@@ -1301,6 +1358,7 @@ export const spanishProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				ajoblanco
 				albóndigas
 				albóndigas de carne
 				albóndigas de pescado
@@ -1337,12 +1395,14 @@ export const spanishProducts: ProductList = {
 				calamares a la romana
 				caldo gallego
 				callos caseros
+				canelones preparados
 				carrillada guisada
 				cerdo agridulce
 				chile con carne
 				chili con carne
 				chipirones en su tinta
 				chow mein
+				cocido
 				cocido casero
 				cocido completo
 				cocido maragato
@@ -1364,6 +1424,7 @@ export const spanishProducts: ProductList = {
 				curry de garbanzos
 				dal
 				dal de lentejas
+				dim sum
 				döner kebab
 				empanada de atún
 				empanada de bonito
@@ -1391,6 +1452,7 @@ export const spanishProducts: ProductList = {
 				feijoada
 				fideuà de marisco
 				filete empanado
+				flamenquines
 				fritos de pescado
 				gambas al ajillo
 				gambas con ajo
@@ -1426,6 +1488,7 @@ export const spanishProducts: ProductList = {
 				navajas a la plancha
 				nigiri
 				okonomiyaki
+				onigiri
 				pad thai
 				pad thai de gambas
 				paella de mariscos
@@ -1507,6 +1570,7 @@ export const spanishProducts: ProductList = {
 				risotto de hongos
 				risotto de setas
 				san jacobo
+				sándwich
 				sándwich de jamón y queso
 				sándwich mixto
 				sándwich vegetal
@@ -1550,12 +1614,15 @@ export const spanishProducts: ProductList = {
 				wrap de pollo
 			`,
 			frozen: `
+				Buitoni pizza
 				burritos congelados
 				calamares rebozados
+				churros congelados
 				dumplings
 				empanadillas de atún
 				empanadillas de carne
 				falafel congelado
+				Findus
 				gyoza de pollo
 				gyozas
 				gyozas congeladas
@@ -1574,8 +1641,12 @@ export const spanishProducts: ProductList = {
 			`,
 			dry: `
 				fideos instantáneos
+				Gallina Blanca sopa
+				kit de fajitas
+				kit de tacos
 				Knorr sopa de sobre
 				noodles instantáneos
+				papilla de cereales
 				ramen
 				ramen instantáneo
 				sopa de fideos instantánea
@@ -1585,6 +1656,8 @@ export const spanishProducts: ProductList = {
 				sopa de sobre de tomate
 				sopa de sobre de verduras
 				sopa instantánea
+				tarrito bebé
+				Yatekomo
 			`,
 		},
 	},
@@ -1703,16 +1776,27 @@ export const spanishProducts: ProductList = {
 				gnocchi de patata
 			`,
 			dry: `
+				Barilla
+				Ben’s Original
 				Brillante
+				Brillante arroz
+				De Cecco
 				Ebro
 				Ebro arroz
 				Gallo arroz
 				Gallo pasta
 				garbanso
+				Garofalo
+				La Fallera
 				noodles de arroz
+				Panzani
 				paquete grande de pasta
+				Rummo
 				soba
+				SOS arroz
+				Tipiak
 				udon
+				Uncle Ben’s
 			`,
 		},
 	},
@@ -1837,13 +1921,20 @@ export const spanishProducts: ProductList = {
 				Crema de atún
 				dos latas de atún
 				garbanso cocido
+				Isabel atún
 				lata 800 g de tomate
 				lata de 400 g de tomate
+				Litoral fabada
+				melva
+				menestra en conserva
+				Orlando tomate
 				Orlando tomate frito
 				Ortiz
 				Ortiz anchoas
 				Ortiz bonito
 				puré de castañas
+				Rianxeira
+				Solís tomate
 				un bote de pimientos
 				una lata de maíz
 				Ybarra tomate frito
@@ -2093,6 +2184,7 @@ export const spanishProducts: ProductList = {
 				aceit girasol
 				aceit oliva
 				aceite de limón
+				aceite de orujo
 				ajo crujiente
 				ajo negro
 				Aneto
@@ -2105,37 +2197,53 @@ export const spanishProducts: ProductList = {
 				Calvé mayonesa
 				Carbonell
 				Carbonell aceite
+				Carmencita
+				cayena
 				Chimichurri
+				cinco especias
 				condimento para pollo asado
 				Crema de pimiento
 				Crema de sésamo
 				especias para tacos
 				frasco de mayonesa
+				Gallo caldo
 				garrafa de aceite 5 l
 				Heinz
 				Heinz ketchup
 				Hellmann’s
 				Hojiblanca
 				kétchup de tomate
+				Kikkoman
 				Knorr
 				Knorr caldo
 				Koipe
 				Koipe aceite
+				La Española aceite
+				Lea & Perrins
 				limón en conserva
 				limones en salmuera
 				Maggi
 				Maggi caldo
+				Maille
 				mezcla de especias para carne
 				mezcla de especias para pollo
 				mezcla de hierbas para pizza
 				mezcla para chili
 				mezcla para paella
 				mezcla para tacos
+				mojo picón
+				Musa mayonesa
+				ñoras
 				Orlando
+				pasta de miso
 				Pasta de sésamo
 				pimienta negr
 				pimineta negra
+				Prima kétchup
 				Romesco
+				sal en escamas
+				sal gruesa
+				salsa césar
 				Salsa chimichurri
 				Salsa de cacahuete
 				Salsa de cebolla
@@ -2154,7 +2262,10 @@ export const spanishProducts: ProductList = {
 				Salsa de setas
 				Salsa dulce chilli
 				Salsa romesco
+				sazonador de paella
 				sazonador para arroz
+				Sriracha Huy Fong
+				Starlux
 				Tabasco rojo
 				Tahini de sésamo
 				tarro de mayonesa 450 ml
@@ -2162,6 +2273,7 @@ export const spanishProducts: ProductList = {
 				un brik de caldo
 				un cubito de caldo
 				un tarro de pesto
+				Viandox
 				vinagr. jerez
 				Ybarra
 			`,
@@ -2380,12 +2492,14 @@ export const spanishProducts: ProductList = {
 				waffles
 			`,
 			frozen: `
+				Ben & Jerry’s
 				Frigo
 				Frigo helado
 				Frigo polo
 				gofres congelados
 				granizado de fresa
 				granizado de limón
+				Häagen-Dazs
 				helado casero
 				helado de café
 				helado de limón casero
@@ -2395,6 +2509,7 @@ export const spanishProducts: ProductList = {
 				sorbete de naranja
 			`,
 			dry: `
+				After Eight
 				Algodón de azúcar
 				almendrado
 				Almendras con azúcar
@@ -2407,6 +2522,7 @@ export const spanishProducts: ProductList = {
 				Bayas de goji con chocolate
 				Bazooka
 				Bazooka chicle
+				Belvita
 				bizcocho casero
 				bizcocho de almendra
 				bizcocho de avena
@@ -2419,6 +2535,7 @@ export const spanishProducts: ProductList = {
 				Bollycao
 				Bombón Rocher
 				boniatillo
+				Bounty
 				brownie de chocolate
 				cabello de ángel en lata
 				cabello de calabaza
@@ -2433,12 +2550,14 @@ export const spanishProducts: ProductList = {
 				Caramelos de goma
 				Caramelos de limón
 				Caramelos de miel
+				Celebrations
 				cerezas al marrasquino
 				cerezas confitadas
 				Cheerios
 				Chicle de fresa
 				Chicle de menta
 				Chicles sin azúcar
+				Chimos
 				Chiquilín
 				Chocapic
 				chocolate con almendras
@@ -2450,15 +2569,18 @@ export const spanishProducts: ProductList = {
 				Chupa Chups de fresa
 				Chupa chups de piruleta
 				Chupa Chups Mega
+				Coco Pops
 				compota de ciruela
 				compota de frutas
 				compota de frutos rojos
 				compota de manzana sin azúcar
 				Confites
 				Confites de colores
+				Conguitos
 				cookies
 				cookies con pepitas de chocolate
 				cookies de chocolate
+				Côte d’Or
 				crema de almendra
 				crema de anacardos
 				Crema de avellanas y cacao
@@ -2473,6 +2595,7 @@ export const spanishProducts: ProductList = {
 				Cuétara galletas
 				Cuétara maría
 				cupcake
+				Digestive
 				Donettes
 				Donuts Bimbo
 				Donuts de chocolate
@@ -2486,12 +2609,18 @@ export const spanishProducts: ProductList = {
 				Dulcesol
 				Dulcesol bombones
 				Dulcesol galletas
+				El Almendro
 				Ferrero
+				Filipinos
 				Fini
 				Fini gominolas
+				Flanín
+				Fontaneda
 				Fontaneda galletas
 				Fresas con chocolate
 				Fresquitos
+				Frosties
+				Fruittella
 				Frutas con chocolate
 				frutas confitadas
 				galetas
@@ -2516,18 +2645,31 @@ export const spanishProducts: ProductList = {
 				Halls
 				Haribo Goldbears
 				Haribo Ositos
+				Hollywood chewing-gum
+				Huesitos
+				huevos de Pascua
+				Juanola
 				Kellogg’s
 				Kellogg’s Chocapic
 				Kellogg’s Corn Flakes
 				Kinder Bueno
 				Kinder Chocolate
+				Kinder Maxi
 				Kinder Pinguí
 				Kinder Sorpresa
+				Kinder Surprise
+				KitKat
+				Knoppers
 				Lacasitos de chocolate
 				Lacasitos Tubo
 				Lentejas de chocolate
+				Lindor
+				Lindt
+				Lotus Speculoos
+				M&M’s
 				magdalenas de arándanos
 				magdalenas de chocolate
+				Maltesers
 				mantecado casero
 				Mantecados de Antequera
 				Mantecados de manteca
@@ -2537,7 +2679,10 @@ export const spanishProducts: ProductList = {
 				mantequilla de cacahuete
 				Mantequilla de cacahuete crujiente
 				Mantequilla de cacahuete natural
+				Mars
+				Martínez magdalenas
 				Mentos
+				Merci
 				merengue
 				mermelada casera
 				mermelada de higo
@@ -2552,15 +2697,20 @@ export const spanishProducts: ProductList = {
 				Milka
 				Milka chocolate con leche
 				Milka Oreo
+				Milky Way
+				Mon Chéri
 				muffin de chocolate
 				muffins
 				muffins de arándanos
+				Nature Valley
+				Nestlé Jungly
 				Nocilla de cacao
 				Nocilla de chocolate
 				Nocilla Pro
 				Nubes de azúcar
 				nueces caramelizadas
 				Nueces con miel
+				Oreo
 				Oreo chocolate
 				pan de especias
 				pan de especias de Navidad
@@ -2583,20 +2733,29 @@ export const spanishProducts: ProductList = {
 				Piruletas de limón
 				Plátano con chocolate
 				polvorón casero
+				Príncipe galletas
+				Quality Street
+				Raffaello
 				Regaliz de anís
 				Regaliz negro
 				Regaliz rojo
 				relleno de frutas
 				Ricola
+				roscos de vino
 				Salsa de caramelo
 				Salsa de chocolate
 				Salsa de fresa
 				sirope de caramelo
 				Sirope de caramelo para tarta
 				sirope de caramelo salado
+				Skittles
+				Smarties
+				Snickers
+				Solano caramelos
 				Special K
 				strudel
 				strudel de manzana
+				Suchard turrón
 				Sugus
 				Sugus caramelos
 				Sugus de fresa
@@ -2605,11 +2764,16 @@ export const spanishProducts: ProductList = {
 				tarta de hojaldre
 				tarta de Santiago casera
 				Tic Tac
+				Toblerone
 				Tortas de aceite
 				Tortas de aceite de Cazorla
 				Tortas de aceite de Lucena
+				Tosta Rica
 				turrón casero
+				Twix
 				un paquete de galletas
+				Valor chocolate
+				Werther’s Original
 			`,
 		},
 	},
@@ -2700,19 +2864,24 @@ export const spanishProducts: ProductList = {
 				tzatziki
 			`,
 			dry: `
+				3D Bugles
 				Almendras con sal
 				Bolsa de maíz frito
 				bote de aceitunas 300 g
+				Bugles
 				cacahuetes con miel
+				cacahuetes fritos
 				Cacahuetes japoneses con wasabi
 				cebolla frita crujiente
 				Cheetos de queso
+				Cheetos Pandilla
 				chips de coco
 				chips de kale
 				chips de manzana
 				chips de plátano
 				chips de remolacha
 				chips de zanahoria
+				cortezas
 				Crackers
 				Crackers integrales
 				Crema de aceitunas
@@ -2720,6 +2889,7 @@ export const spanishProducts: ProductList = {
 				crujientes de cebolla
 				Doritos de queso
 				Doritos picante
+				Fritos
 				Galletas crackers
 				Galletas de agua
 				Galletas de aperitivo
@@ -2728,13 +2898,17 @@ export const spanishProducts: ProductList = {
 				Galletas saladas integrales
 				Ganchitos de queso
 				Ganchitos picantes
+				Grefusa
+				Gublins
 				Gusanitos de maíz
+				kikos
 				Lays de jamón
 				Lays de sal
 				Maní salado
 				Maní tostado
 				Matutano
 				Matutano patatas
+				mezcla de frutos secos
 				mezcla de frutos secos y frutas
 				mezcla de frutos secos y pasas
 				mezcla de semillas
@@ -2742,18 +2916,21 @@ export const spanishProducts: ProductList = {
 				mix de nueces
 				nachos
 				Nueces de Brasil
+				palitos salados
 				Paté de aceitunas
 				Piñones pelados
 				Piñones tostados
 				Pipas de girasol con sal
 				Pipas de melón
 				Pipas de sandía
+				Pipas Facundo
 				Pipas peladas
 				Pipas tostadas
 				Pistachos con sal
 				Pistachos salados
 				Pringles de cebolla
 				Pringles de paprika
+				Risketos
 				Ritz
 				Ruffles de queso
 				Semillas de amapola
@@ -2765,6 +2942,8 @@ export const spanishProducts: ProductList = {
 				Tapenade negra
 				Tapenade verde
 				Triscuit
+				Tuc
+				Tyrrells
 			`,
 		},
 	},
@@ -2946,6 +3125,7 @@ export const spanishProducts: ProductList = {
 			`,
 			dry: `
 				6 botellines de cerveza
+				Absolut
 				Agua de aloe vera
 				Agua de cebada
 				agua de coco en brik
@@ -2953,11 +3133,15 @@ export const spanishProducts: ProductList = {
 				Agua de hibisco
 				Agua de jamaica
 				agua de limón
+				Albariño
 				Alhambra
+				Alhambra cerveza
+				Amaretto
 				Ambar
 				Aperol
 				Bacardi
 				Baileys Original
+				Ballantine’s
 				Bebida de cola light
 				Bebida de fresa
 				Bebida de frutas
@@ -2971,9 +3155,14 @@ export const spanishProducts: ProductList = {
 				Bifrutas
 				bolsitas de manzanilla
 				bolsitas de té
+				Bombay Sapphire
+				Bonka
 				botella de agua 1,5 l
 				botella de vino de 75 cl
 				botellín de cerveza
+				brandy de Jerez
+				Budweiser
+				Cabernet Sauvignon
 				cacao Cola Cao
 				Cacaolat de fresa
 				Cacaolat Original
@@ -2984,15 +3173,24 @@ export const spanishProducts: ProductList = {
 				café de Etiopía
 				café de puchero
 				café de sobre
+				café en cápsulas
 				café robusta
 				café torrefacto
 				café torrefacto molido
 				caja de 20 sobres de té
 				Campari
+				Capri-Sun
 				cápsulas de cacao
 				cápsulas de café Nespresso
 				cápsulas Dolce Gusto
+				Captain Morgan
+				Carlsberg
 				Cervezas Alhambra
+				Chardonnay
+				Chianti
+				clara
+				Coca
+				Coca Zero
 				Coca-Cola light
 				Coca-Cola sin azúcar
 				Cola Cao Antiox
@@ -3000,49 +3198,101 @@ export const spanishProducts: ProductList = {
 				Cola Cao Light
 				Cola Cao Varietés
 				Colacao
+				Corona
 				Cruzcampo
+				Desperados
 				Dolce Gusto
 				Don Simón
 				Don Simón blanco
 				Don Simón tinto
 				Estrella Damm
+				Estrella Galicia
+				Evian
 				Fanta limón
 				Fanta naranja
 				Font Vella
+				Fuze Tea
+				Gatorade
+				gazpacho de bebida
+				Get 27
+				Gewurztraminer
 				Gordon’s
+				Grand Marnier
+				Guinness
+				hard seltzer
+				Havana Club
 				Heineken
 				horchata de avena
+				Hornimans
+				Illy
 				infusión de frutos rojos
 				infusión de jengibre
 				infusión de limón
 				infusión de manzanilla
 				infusión de menta
 				infusión de tila
+				Innocent
 				Jack Daniel’s
 				Jägermeister
 				jarabe de flor de saúco
 				jarabe de fresa
 				jarabe de limón
 				jarabe de menta
+				Jerez
 				Johnnie Walker
+				Kronenbourg
+				Kusmi Tea
+				La Casera
+				Lambrusco
 				Lanjarón
 				Larios
+				Lavazza
+				Leffe
 				Licor 43
 				Lipton
+				Lipton Ice Tea
 				Lipton té negro
 				Mahou
 				Mahou cinco estrellas
+				Malibu
+				Marcilla
 				Martini
 				Martini blanco
+				Merlot
+				Mogu Mogu
+				Monster Energy
+				moscatel
+				mosto
 				Nescafé Dolce Gusto
 				Nescafé soluble
+				Nespresso
 				Nesquick
 				Nesquik de fresa
 				Nesquik en polvo
+				Nestea
+				Ovomaltine
 				paquete de café 250 g
+				Passoã
 				Pepsi Max
+				Peroni
+				Perrier
+				Pinot grigio
+				Pinot noir
+				Pompadour
+				Porto
+				Powerade
+				Ramune
+				Ribera del Duero
+				Riesling
+				Rioja
+				Rueda
+				Saimaza
+				San Miguel
+				San Pellegrino
+				Sauvignon
 				Schweppes Ginger Ale
 				Schweppes tónica
+				Senseo
 				sirope de coco
 				sirope de flor de saúco
 				sirope de frutas del bosque
@@ -3051,14 +3301,27 @@ export const spanishProducts: ProductList = {
 				sirope de limón para cócteles
 				sirope de naranja
 				sirope de rosa
+				Smirnoff
+				Solán de Cabras
 				Sprite Zero
+				Starbucks
+				Stella Artois
+				Syrah
+				Tassimo
 				té de limón
 				té en bolsitas
 				té helado
 				té helado de limón
 				té verde con limón
+				Tempranillo
+				Trina
+				Tropicana
+				Twinings
+				Verdejo
 				Vichy
 				Vichy Catalán
+				Vittel
+				Volvic
 				Zumo de aloe vera
 				zumo de coco
 				zumo de manzana con pulpa
@@ -3281,18 +3544,242 @@ export const spanishProducts: ProductList = {
 		examples: {
 			dry: `
 				4 rollos de papel
+				abrigo
+				Affinity
+				aftershave
+				Air Wick
+				alargador
+				Albal papel
+				Almax
+				Ambi Pur
+				antical
+				archivador
+				Ausonia
+				Avène
+				Axe
+				baberos
+				bañador
+				baraja de cartas
+				Barbie
+				bata
+				batidora
+				Baygon
+				Bepanthen
+				Betadine
+				Bic
+				Binaca
+				Bloom insecticida
 				bolsas de basura 30 l
+				bragas
 				brita
+				brocha
+				Byly
+				cacerola
+				calefactor
+				Calgon
+				calzoncillos
+				camisa
+				Carmex
+				carpeta
+				cartera
+				cazuela
 				celo
+				cenicero
+				cepillo de pelo
+				CeraVe
+				cesto de la ropa
 				champú 400 ml
+				champú en seco
+				chaqueta
+				Chicco pañales
+				cinta de carrocero
+				clips
+				cojín
+				colador
+				colchón
+				Colhogar
+				Colon detergente
+				comedero
+				cordones
+				cortinas
+				costurero
+				Cristasol
+				cubiertos
+				cubo
+				cubo de basura
+				Cucal
+				cuchillos
+				Dash
+				delantal
+				Deliplus
+				deshumidificador
+				despertador
 				detergente 2 l
+				Dodot
+				Don Limpio
+				Duracell
+				Elmex
+				Elseve
+				Energizer
+				ensaladera
+				escalera
+				escoba
+				espejo
+				Estrella limpiador
+				etiquetas
+				Eucerin
+				Evax
+				exfoliante
+				falda
+				Finish
+				flor de Pascua
+				Flor suavizante
+				Foxy papel
+				Frenadol
+				funda de almohada
+				funda nórdica
+				gafas de lectura
+				ganchos adhesivos
+				Garnier
 				gel de ducha 750 ml
 				gelocatil
+				geranios
+				goma de borrar
+				gorro
+				grapadora
+				guantes de lana
+				Head & Shoulders
+				Heno de Pravia
+				hervidor
+				Hot Wheels
+				hueso para perro
+				Huggies
+				incienso
+				iPhone
+				jersey
+				juego de mesa
+				KH-7
+				L’Oréal
+				La Roche-Posay
+				laca
+				Lactovit
+				lámpara
 				lavavajillas 1 l
+				lavavajillas en pastillas
+				lazo de regalo
+				leggings
+				Lego
+				libro
+				libro para colorear
+				Licor del Polo
+				linterna
+				Listerine
+				lubricante
+				Magno gel
+				maleta
+				manguera
+				manta
+				mantel
+				marco de fotos
+				martillo
+				mascarilla capilar
+				mascarilla facial
+				masilla
+				Maybelline
+				Mimosín
+				mochila
+				molde para bizcocho
+				Moussel
+				Mr. Proper
+				muñeca
+				Mussvital
+				Nana
+				Nenuco
+				Norit
+				olla exprés
+				Oraldine
 				pack de 12 rollos
+				pantalón
+				Pantene
+				Parodontax
+				pastillero
+				Pato WC
+				Pattex
+				peine
+				peluche
+				Philips Hue
+				pijama
+				pintura
+				plancha
+				planta de interior
+				plantillas
+				plastilina
+				platos
+				Playmobil
 				post-it
+				Pritt
+				Pronto limpiador
+				puzle
+				Raid
+				rascador
+				recogedor
+				regla
+				reloj
+				Renova
+				revista
+				Rexona
+				Rexona Men
+				rodillera
+				rosas
+				rotuladores
+				sábana bajera
+				sacapuntas
+				salvamanteles
+				Sanex
+				Sanytol
+				Sensodyne
+				sérum
+				Signal
+				Skip
+				Spontex
+				Stabilo
 				suavizante 1,5 l
+				subrayadores
+				sudadera
+				sujetador
+				tabla de cortar
+				tabla de planchar
+				taladro
+				tarjeta regalo
+				tazas
+				Tena Lady
+				tendedero
+				tensiómetro
+				termo
+				tijeras de podar
+				Timotei
+				típex
+				Tiritas Hansaplast
+				tónico facial
+				tostadora
 				tupperware
+				Ultima pienso
+				uñas postizas
+				vaqueros
+				Varta
+				vasos
+				Veet
+				ventilador
+				vestido
+				vibrador
+				Vicks Vaporub
+				vigilabebés
+				WD-40
+				Wilkinson
+				Wipp Express
+				zapatillas
+				zapatos
+				Ziploc
 			`,
 		},
 	},

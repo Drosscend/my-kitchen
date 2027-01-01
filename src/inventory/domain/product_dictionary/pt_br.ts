@@ -327,23 +327,40 @@ export const brazilianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				almôndegas
 				asinha de frango temperada
+				Aurora
+				avestruz
 				bacon em fatias 200g
+				banha
 				bife de panela
+				blanquet de peru
+				cabrito
 				calabresa fatiada
+				chester
 				costela bovina em cubos
 				costela de porco defumada
 				costela suína em pedaços
+				Friboi
+				javali
+				kafta
 				linguiça de churrasco pacote
+				lombo de porco
 				mortadela em cubos
 				mortadela fatiada 200g
+				panceta
 				peito de frango temperado
 				peito de peru de 1kg
 				pele de porco
+				Perdigão
 				pernil desossado
 				presunto de peru fatiado 200g
+				Sadia
 				salame fatiado
 				salsicha de frango
+				Seara
+				Swift
+				tender
 			`,
 			frozen: `
 				almôndega de carne congelada
@@ -437,11 +454,18 @@ export const brazilianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				camarão rosa
+				caviar
+				mariscos
 				peixe em postas
 				posta de merluza
+				siri mole
+				tambaqui
 			`,
 			frozen: `
 				camarão cinza descascado
+				empanado de peixe
+				iscas de peixe
 				iscas de peixe congeladas
 			`,
 		},
@@ -559,19 +583,37 @@ export const brazilianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				Actimel
 				activia
+				Alpro
 				arroz doce
+				Aviação manteiga
+				Babybel
+				Batavo
+				Becel
+				Boursin
 				catupiry de 200g
+				Chandelle
 				cream cheese de 150g
 				creme brulê
 				creme de papaia
 				creme de ricota de 200g
 				curau de milho
 				cx de ovo
+				Danette
+				Danoninho
+				Delícia margarina
+				doce de leite pastoso gelado
+				Doriana
 				fatias de queijo prato 150g
+				Galbani
 				iogurte de 170g
 				iogurte natural de 500g
 				itambé
+				Kiri
+				La Vache qui rit
+				Leerdammer
+				Lurpak
 				manteiga de 200g
 				manteiga em tablete
 				margarina de 500g
@@ -579,13 +621,18 @@ export const brazilianProducts: ProductList = {
 				mousse de chocolate
 				mousse de maracujá
 				nata de 300g
+				Oikos
 				ovos de 1 dúzia
 				ovos grandes
 				ovos médios
 				parmesão ralado
+				Polenghi
+				Président Camembert
+				pudim
 				pudim de leite condensado
 				pudim de pão
 				pudim de tapioca
+				Qualy
 				queijo cremoso de 200g
 				queijo minas de 500g
 				queijo mussarela de 500g
@@ -596,14 +643,21 @@ export const brazilianProducts: ProductList = {
 				requeijão de 200g
 				ricota de 250g
 				ricota fresca
+				Saint Agur
+				Tirolez
+				Toddynho gelado
+				Vigor
 				vigor iogurte
 				yogurte
 			`,
 			dry: `
+				Aptamil
 				bebida de aveia sem açúcar
 				caixinha de leite de 1l
+				composto lácteo
 				creme de leite de 200g
 				creme de leite de 300g
+				Italac
 				leite condensado de 395g
 				leite de 1 litro
 				leite de 1l
@@ -613,8 +667,14 @@ export const brazilianProducts: ProductList = {
 				leite de coco de lata
 				leite de soja sem açúcar
 				leite em pó ninho
+				leite evaporado
 				leite itambé
+				Moça
+				Nan fórmula
+				Nido
 				ninho
+				Oatly
+				Parmalat
 				piracanjuba
 			`,
 		},
@@ -714,14 +774,22 @@ export const brazilianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				bolo caseiro
 				broa de fubá
 				pão de alho com queijo
 				pão de forma caseiro
 				pão de hambúrguer com gergelim
 				pão de milho
 				pão de queijo caseiro
+				Plusvita
+				Pullman
+				rosca
+				Seven Boys
+				sonho
 				tortilha de milho
 				tortilha integral
+				Visconti
+				Wickbold
 			`,
 			frozen: `
 				pão de queijo caseiro congelado
@@ -731,6 +799,8 @@ export const brazilianProducts: ProductList = {
 			`,
 			dry: `
 				bolinho de polvilho
+				chocolate em pó
+				Dona Benta
 				farinha d’água
 				farinha de banana verde
 				farinha de coco
@@ -742,13 +812,22 @@ export const brazilianProducts: ProductList = {
 				farinha de trigo 5kg
 				farinha de trigo com fermento
 				farinha integral
+				Fleischmann
+				Maizena
+				massa para pastel seca
 				mistura para bolo de cenoura
 				mistura para bolo de chocolate
 				mistura para brownie
 				mistura para pão de queijo
 				mistura pra bolo
+				Oetker
+				pão sueco
 				pré-mistura para panqueca
 				pré-mistura para pão de queijo
+				Royal fermento
+				Sol farinha
+				União açúcar
+				Zero-Cal
 			`,
 		},
 	},
@@ -845,6 +924,7 @@ export const brazilianProducts: ProductList = {
 				bife acebolado
 				bobó de camarão
 				bolinho de arroz
+				burrito
 				caldo de costela
 				caldo de feijão
 				caldo de mandioca
@@ -862,8 +942,12 @@ export const brazilianProducts: ProductList = {
 				creme de milho
 				cuscuz com ovo
 				cuscuz paulista
+				dim sum
+				empada
+				escondidinho
 				escondidinho de carne seca
 				escondidinho de frango
+				estrogonofe
 				farofa de ovos
 				feijão tropeiro
 				frango à passarinho
@@ -871,11 +955,13 @@ export const brazilianProducts: ProductList = {
 				frango com catupiry
 				frango com quiabo
 				frango xadrez
+				guacamole
 				hambúrguer caseiro
 				hot dog
 				macarrão à carbonara
 				macarrão ao alho e óleo
 				macarronada
+				maionese de batata
 				massa de pastel de feira
 				massa de pizza pronta
 				massa para empada
@@ -883,18 +969,22 @@ export const brazilianProducts: ProductList = {
 				mingau de aveia
 				mingau de maisena
 				misto quente
+				moqueca
 				moqueca capixaba
 				moqueca de camarão
 				moqueca de peixe
 				omelete de queijo
+				onigiri
 				ovo frito
 				ovos cozidos
 				ovos mexidos
 				paçoca de carne
 				paçoca de pinhão
+				panqueca
 				panqueca de carne
 				panqueca de frango
 				papinha de aveia
+				parmegiana
 				pastel de feira
 				pastel de queijo
 				patê de atum
@@ -904,14 +994,19 @@ export const brazilianProducts: ProductList = {
 				pizza de portuguesa
 				pizza de quatro queijos
 				pizza margherita
+				poke
 				polenta frita
 				purê de batata caseiro
 				purê de mandioca
 				quiche de queijo
+				ramen
 				risoto de camarão
 				risoto de frango
 				rocambole de carne
+				salada caesar
+				salpicão
 				sanduíche de presunto e queijo
+				sanduíche natural
 				sashimi
 				sobras de churrasco
 				sobras de feijoada
@@ -926,8 +1021,11 @@ export const brazilianProducts: ProductList = {
 				sopa de mandioca
 				sopa de miojo
 				sopa de tomate
+				sopa pronta
 				strogonoff de carne
 				strogonoff de frango
+				tacos
+				tapioca recheada
 				temaki
 				torta de frango
 				torta de legumes
@@ -936,9 +1034,11 @@ export const brazilianProducts: ProductList = {
 				uramaki
 				vatapá
 				virado à paulista
+				yakisoba
 				yakisoba pronto
 			`,
 			frozen: `
+				batata smiles
 				bolinho de bacalhau
 				bolinho de peixe
 				caldo verde congelado
@@ -951,6 +1051,7 @@ export const brazilianProducts: ProductList = {
 				filé de frango empanado congelado
 				gyoza congelado
 				harumaki congelado
+				hot pocket
 				iscas de peixe empanadas
 				kibe de carne congelado
 				lasanha de berinjela congelada
@@ -964,12 +1065,24 @@ export const brazilianProducts: ProductList = {
 				pizza de frango congelada
 				pizza de mussarela congelada
 				pizza grande congelada
+				Sadia lasanha
+				Seara pizza
 				sopa de legumes congelada
 				sushi congelado
 			`,
 			dry: `
+				Cremogema
+				Cup Noodles
+				mingau em pó
+				Mucilon
+				Nestlé papinha
+				Nissin lámen
+				papinha
+				purê de batata em flocos
+				sopa em pó
 				sopa instantânea de galinha
 				sopa instantânea de tomate
+				Vono
 			`,
 		},
 	},
@@ -1058,6 +1171,7 @@ export const brazilianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				massa para lasanha fresca
 				nhoque pronto
 				pinhão cozido
 				ravioli de queijo
@@ -1068,19 +1182,28 @@ export const brazilianProducts: ProductList = {
 				tortelini congelado
 			`,
 			dry: `
+				Adria
 				arroz 1kg
 				arroz 5kg
 				arroz carolino
 				arroz integral 1kg
 				arroz para risoto arbório
+				arroz para sushi
 				arroz parboilizado 1kg
 				arroz tipo 1
+				Barilla
+				Ben’s Original
+				Camil
+				De Cecco
 				farofa de bacon pronta
 				feijão carioca tipo 1
 				feijão de arranque
 				feijão preto de 1kg
 				flocos de aveia de 200g
+				Galo massa
+				Garofalo
 				grão-de-bico de 500g
+				Kicaldo
 				lamen instantâneo
 				macarrão 500g
 				macarrão de arroz em pacote
@@ -1090,8 +1213,18 @@ export const brazilianProducts: ProductList = {
 				mingau instantâneo
 				mistura para cuscuz
 				mistura para tapioca
+				Panzani
+				parafuso massa
 				pct de macarrão
 				polenta instantânea
+				proteína de soja
+				Quaker aveia
+				Renata massa
+				Rummo
+				sagu
+				Tio João
+				Tipiak
+				Uncle Ben’s
 			`,
 		},
 	},
@@ -1145,13 +1278,18 @@ export const brazilianProducts: ProductList = {
 		},
 		examples: {
 			dry: `
+				aliche
 				atum ralado
+				Bonduelle
+				Coqueiro sardinha
 				ervilha em lata 200g
 				extrato de tomate 340g
 				extrato de tomate em bisnaga
 				feijão carioca em lata
 				feijão preto cozido
 				feijoada em lata de 300g
+				Fugini
+				Gomes da Costa
 				grão de bico cozido em lata
 				lata de cogumelos
 				lata de ervilha
@@ -1162,6 +1300,10 @@ export const brazilianProducts: ProductList = {
 				lata de salsicha
 				lata de seleta
 				milho verde em lata 200g
+				Oderich
+				patê
+				Predilecta
+				Quero milho
 				sardinha de lata com molho
 				sopa de ervilha em lata
 				sopa de tomate em lata
@@ -1339,6 +1481,8 @@ export const brazilianProducts: ProductList = {
 				alcaparra
 				alho crocante
 				alho granulado
+				Andorinha
+				Arisco
 				azeite de oliva 500ml
 				azeite português
 				bisnaga de ketchup
@@ -1349,8 +1493,12 @@ export const brazilianProducts: ProductList = {
 				caldo maggi de galinha
 				canela em pau de 5cm
 				cardamomo
+				Castelo vinagre
 				cebola de picles
 				cebola desidratada
+				chimichurri
+				cinco especiarias
+				Cisne sal
 				conserva de cebola
 				cravo em pó
 				ervas de provence
@@ -1359,8 +1507,20 @@ export const brazilianProducts: ProductList = {
 				flor de sal
 				frasco de molho de pimenta
 				frasco de shoyu
+				Gallo azeite
 				garam masala
 				glutamato monossódico
+				Heinz Ketchup
+				Heinz mostarda
+				Hellmann’s maionese
+				Hemmer
+				Kikkoman
+				Kitano
+				Knorr caldo
+				Lea & Perrins
+				Liza óleo
+				Maggi
+				Maille
 				massala indiana
 				mistura para empanar
 				mix de ervas secas
@@ -1384,6 +1544,7 @@ export const brazilianProducts: ProductList = {
 				óleo de fritura
 				óleo de soja 900ml
 				orégano desidratado
+				pasta de missô
 				pasta de tomate
 				picles de cebola
 				pimenta calabresa em flocos
@@ -1396,6 +1557,9 @@ export const brazilianProducts: ProductList = {
 				sachê de molho de soja
 				sal de aipo
 				sal de churrasco
+				Soya óleo
+				Sriracha Huy Fong
+				Tabasco
 				tempero ajinomoto
 				tempero de alho e sal
 				tempero de churrasco
@@ -1405,6 +1569,7 @@ export const brazilianProducts: ProductList = {
 				tempero para pipoca
 				tempero sazón com cor e sabor
 				urucum em pó
+				Viandox
 				vinagre balsâmico de modena
 				vinagre de álcool 750ml
 				vinagre de maçã com mel
@@ -1558,16 +1723,29 @@ export const brazilianProducts: ProductList = {
 				tortinha de limão
 			`,
 			frozen: `
+				Ben & Jerry’s
 				brownie congelado
+				Calippo
 				churros congelados
+				Cornetto
+				Häagen-Dazs
+				Magnum
 				massa de bolo congelada
 				torta de limão congelada
 				torta de maçã congelada
 				waffle congelado
 			`,
 			dry: `
+				7Belo
+				achocolatado em barra
+				After Eight
+				bananada
 				barra de cereal de chocolate
 				barra de proteína
+				Baton
+				Bauducco
+				Belvita
+				Bis
 				biscoito amanteigado
 				biscoito de araruta
 				biscoito de cacau
@@ -1580,39 +1758,113 @@ export const brazilianProducts: ProductList = {
 				bolacha recheada
 				bolo de amendoim pronto
 				bolo inglês
+				bombons
 				bombons sortidos
+				Bono
+				Bounty
 				caixa de bombons
 				calda de limão
+				Celebrations
 				cereal de arroz soprado
 				cereal integral
 				cereja no licor
+				Cheerios
+				Chocapic
+				Chokito
+				Chupa Chups
+				Club Social
+				Coco Pops
 				compota de maçã
 				compota de pêssego
 				cookie de amêndoa
 				cookie de manteiga de amendoim
 				cookies com gotas de chocolate
+				Côte d’Or
 				creme de cacau e avelã
 				creme de castanha
+				Dadinho
+				Diamante Negro
+				Digestive
 				doce de leite com coco
 				doce de leite cremoso
+				Ferrero Rocher
 				figo em conserva
+				Fini
 				flocos de arroz com açúcar
 				flocos de milho com açúcar
+				Frosties
+				Fruittella
 				frutas cristalizadas
+				Garoto
 				geleia de framboesa
 				geleia de pimenta
 				goiabada cascão
 				granola com chocolate
 				granola de açaí
 				granola de castanhas
+				Halls
+				Haribo
+				Hollywood chewing-gum
+				Kellogg’s
+				Kinder
+				Kinder Bueno
+				Kinder Maxi
+				Kinder Surprise
+				KitKat
+				Knoppers
+				Lacta
+				Laka
 				lata de pêssego
+				Lindor
+				Lindt
+				Lotus Speculoos
+				M&M’s
+				Maltesers
 				manteiga de amendoim
+				Maria biscoito
+				Mars
+				Mentos
+				Merci
+				Milka
+				Milky Way
+				Mon Chéri
 				muesli de frutas
+				Nature Valley
+				Negresco
+				Nescau cereal
 				nutella de 650g
+				Oreo
+				Ouro Branco
+				ovo de Páscoa
 				ovo de páscoa de 250g
+				Paçoquita
 				pão de mel
+				Passatempo
 				pasta de avelã
+				Piraquê
+				Prestígio
+				Quality Street
+				Queensberry
+				Raffaello
+				Ricola
+				rosquinha
 				rosquinha de coco
+				sequilhos
+				Serenata de Amor
+				Skittles
+				Smarties
+				Snickers
+				Snow Flakes
+				Sonho de Valsa
+				Special K
+				Talento
+				Tic Tac
+				Toblerone
+				Trakinas
+				Trento
+				Trident
+				Twix
+				Werther’s Original
 			`,
 		},
 	},
@@ -1672,31 +1924,44 @@ export const brazilianProducts: ProductList = {
 				molho tzatziki
 			`,
 			dry: `
+				3D Bugles
 				amendoim de churrasco
 				azeitona kalamata
+				Baconzitos
 				batata palha pronta
 				biscoito de polvilho de 100g
 				biscoito de queijo
 				castanha de caju salgada
 				castanha de caju torrada
 				cebola crocante
+				Cebolitos
 				cheetos
 				chips de alho
 				chips de banana
 				chips de batata doce
 				chips de cebola
 				chips de mandioca
+				Elma Chips
 				fandangos
 				gergelim preto
+				Lay’s
+				Mendorato
 				mix de castanhas
 				mix de frutas secas
 				nachos
 				pringles
+				Ritz
 				rosca de polvilho
+				Ruffles
 				ruffles sabor queijo
 				semente de abóbora
 				semente de girassol
+				Torcida
 				tortilla chips
+				Tuc
+				Tyrrells
+				Yoki pipoca
+				Yokitos
 			`,
 		},
 	},
@@ -1802,43 +2067,140 @@ export const brazilianProducts: ProductList = {
 				sucos naturais
 			`,
 			dry: `
+				3 Corações
+				7Up
+				Absolut
 				ades
+				Amaretto
 				antarctica
+				Aperol
+				Bacardi
+				Baileys
+				Ballantine’s
+				Bohemia
+				Bombay Sapphire
 				brahma
+				Budweiser
+				Cabernet Sauvignon
+				Caboclo café
 				café coado
 				café de cápsula
 				café de pacote
 				café moído de 500g
+				Café Pelé
 				caixa de suco de caju
 				caixinha de água de coco
 				caixinha de suco 1l
 				caixinha de suco de laranja 1l
 				caixinha de suco de uva 1l
+				Campari
+				Capri-Sun
+				Captain Morgan
+				Carlsberg
+				chá gelado
 				chá leão
 				chá mate leão
+				Chardonnay
+				Chianti
+				Clight
 				coca zero
+				Coca-Cola Light
+				Cointreau
+				Corona
+				Crystal água
 				del valle
+				Desperados
+				Dolce Gusto
+				Dolly
+				Dreher
+				Eisenbahn
+				Evian
 				fanta
+				Fuze Tea
+				Get 27
+				Gewurztraminer
+				Gordon’s
+				Grand Marnier
 				guaraná antarctica
+				Guinness
+				Havana Club
 				heineken
+				Illy
+				Innocent
 				itaipava
+				Jack Daniel’s
+				Jägermeister
+				Johnnie Walker
 				ki-suco
+				Kronenbourg
+				Kuat
+				Kusmi Tea
+				Lambrusco
+				Lavazza
+				Leffe
+				Lipton
+				Lipton Ice Tea
 				long neck de cerveja
+				Maguary
+				Malibu
+				Martini
+				Mate Leão
 				matte leão
+				Melitta café
+				Merlot
+				Minalba
+				Mogu Mogu
+				Monster Energy
 				nescau em pó
+				Nesquik
+				Nestea
+				Original cerveja
+				Ovomaltine
+				Passoã
 				pepsi
+				Pepsi Max
+				Peroni
+				Perrier
+				Pilão
+				Pinot grigio
+				Pinot noir
+				Porto
+				Powerade
+				quentão
+				Ramune
+				refresco
+				Riesling
+				Rioja
+				San Pellegrino
 				saquinho de chá
+				Sauvignon
+				Schweppes
+				Senseo
 				skol
+				Smirnoff
+				Soda Limonada
 				sprite
+				Starbucks
+				Stella Artois
 				suco de laranja de caixinha
+				Sukita
+				Syrah
 				tang de laranja
+				Tassimo
 				toddy em pó
+				Toddynho
+				Tropicana
+				Twinings
+				Velho Barreiro
+				Vittel
+				Volvic
 				xarope de groselha de 500ml
 				xarope de hortelã
 				xarope de limão de 500ml
 				xarope de maracujá
 				xarope de morango
 				xarope para drink
+				Ypióca
 			`,
 		},
 	},
@@ -2039,52 +2401,299 @@ export const brazilianProducts: ProductList = {
 		examples: {
 			dry: `
 				absorvente com abas
+				Ace sabão
+				Air Wick
+				Ajax limpador
+				Ala
+				Albany
+				almofada
+				Ambi Pur
+				antimofo
+				apontador
+				aquecedor
 				ariel
+				arranhador
+				Assolan
+				Avène
+				avental
+				Axe
+				babá eletrônica
+				babador
+				balde
 				band-aid
 				bandeja de papelão
+				baralho
+				Barbie
+				Baygon
+				Baygon aerosol
+				Bepanthen
+				bermuda
+				Bic
+				Bigfral
+				biquíni
 				bom bril
+				boneca
+				borracha
+				Brilhante
+				caçarola
+				cachecol
+				cadarço
 				caixa de 50 luvas
+				calça
+				calça jeans
+				calcinha
+				Calgon
+				camisa
+				canecas
+				canetinhas
+				capa de edredom
+				Carmex
+				cartão-presente
+				carteira
+				casaco
+				Cat Chow
+				Cepacol
 				cera de abelha para móveis
+				CeraVe
+				cesto de roupa
+				chaleira
+				chinelo
 				cif
+				cinzeiro
+				clipes
+				Close Up
+				cobertor
+				colchão
+				comedouro
+				Comfort amaciante
+				copos
+				corretivo
+				cortina
+				creme de pentear
 				creme dental de 90g
+				cueca
+				Dash
+				desentupidor
 				desentupidor de pia
+				despertador
+				Dog Chow
+				Dorflex
+				Downy
+				Duracell
+				Durepox
 				durex
+				Elmex
+				Elseve
+				Energizer
+				Engov
+				Eno
+				escada
+				escorredor
+				escova de cabelo
+				esfoliante
+				espelho
+				etiquetas
+				Eucerin
+				extensão de tomada
+				Faber-Castell
+				facas
+				ferro de passar
+				Finish
+				fita crepe
+				fita de presente
+				Fofo
+				forma de bolo
 				fósforo de cozinha
 				fralda de 2 a 4kg
 				fralda tamanho G
+				Francis
+				fronha avulsa
+				furadeira
+				ganchos adesivos
+				Garnier
+				garrafa térmica
+				Golden ração
+				gorro
+				grampeador
+				Granado
+				Havaianas
+				Head & Shoulders
+				Hot Wheels
+				Huggies
+				incenso
+				Intimus
+				iPhone
+				jaqueta
+				joelheira
+				jogo americano
+				jogo de tabuleiro
+				Johnson’s baby
+				Kiss lenço
+				kit de costura
 				kit de limpeza
 				kleenex
+				L’Oréal
+				La Roche-Posay
+				lanterna
+				legging
+				Lego
 				lenço de papel de 100 unidades
+				lençol
+				Limpol
+				liquidificador
+				Listerine
+				livro
+				livro de colorir
+				lixeira
+				loção pós-barba
+				lubrificante
+				luminária
+				luvas de lã
+				Lux sabonete
+				Lysoform
+				Lysol
+				mala
+				mangueira
+				manta
+				marca-texto
+				martelo
+				máscara capilar
+				máscara facial
+				massa corrida
+				massinha
+				Maybelline
+				medidor de pressão
+				Merthiolate
+				Minuano
+				mochila
+				moletom
+				Monange
 				mr músculo
+				Mr. Proper
+				Nana
 				neosaldina
+				Neosoro
+				Neve papel
+				Novalgina
+				óculos de leitura
+				Off repelente
 				omo
+				orquídea
+				osso para cachorro
+				pá de lixo
 				pacote de 10 sacos de lixo
 				pacote de areia de 4kg
 				pacote de copos descartáveis
+				palmilha
+				panela
+				panela de pressão
+				Pantene
 				papel toalha de 2 rolos
 				papel toalha de cozinha
+				Parodontax
+				pasta
 				pasta de dente de 90g
+				Pato purific
+				Pattex
+				pelúcia
+				pente
+				Personal papel
 				petisco de frango para cachorro
+				Phebo
+				Philips Hue
+				pijama
 				pilha alcalina
 				pilha de 9v
+				pincel
 				pinho sol
+				Playmobil
+				Plenitud
+				porta-comprimidos
+				porta-retrato
 				post-it
 				pote de ração úmida
+				potes herméticos
+				pratos
+				pregos
+				Pritt
 				protetor solar
+				Protex
+				quebra-cabeça
 				ração de 15kg
 				ração de 1kg para gato
+				Raid
+				régua
+				relógio
+				revista
+				Rexona
+				Rexona aerosol
+				rodo
 				rolo de 4 unidades de papel higiênico
 				rolo de papel toalha de 2 unidades
+				rosas
+				roupão
 				sabonete de 90g
 				sachê de ração
+				saia
+				saladeira
+				Salon Line
+				Sanex
+				sapatos
+				SBP
+				Scotch-Brite esponja
+				Seda
+				Sempre Livre
+				Sensodyne
+				sérum
+				Signal
+				Skala
+				Skip
+				Snob
+				Sorriso
+				Spontex
+				Stabilo
+				suéter
 				super bonder
+				Surf
+				sutiã
+				tábua de corte
+				tábua de passar
+				talheres
 				tampinha de garrafa
+				Tenaz
+				tênis
+				tesoura de poda
+				Timotei
+				tinta
+				tira-manchas
+				Tixan
+				toalha de mesa
+				tônico facial
+				torradeira
 				tupperware
+				Turma da Mônica fraldas
 				tylenol
+				unhas postiças
+				varal
+				Varta
 				vaselina
+				vaso de planta
+				vassoura
+				Veet
+				Veja
 				veja multiuso
 				vela aromática
+				ventilador
+				vestido
+				vibrador
+				Vichy
+				violetas
+				WD-40
+				Wilkinson
+				Wyda
+				xampu a seco
 				ypê
+				Ziploc
 			`,
 		},
 	},

@@ -448,6 +448,11 @@ export const germanProducts: ProductList = {
 				3 Scheiben Schinken
 				4 Scheiben Salami
 				Bratwust
+				Cervelatwurst
+				Cevapcici
+				Ente
+				Entrecôte
+				Gutfried
 				Hack gem.
 				Hack gemischt
 				Hähnchenbrustf.
@@ -455,19 +460,27 @@ export const germanProducts: ProductList = {
 				Hänchen
 				Herta
 				Herta Schinken
+				Herta Würstchen
+				Hirsch
 				Leberaufstrich
 				Leberkaese
 				Leberkas
 				Meica
+				Nürnberger Rostbratwürste
 				Packung Bacon
 				Packung Hack
 				Packung Schinken
 				Pfund Hack
+				Reh
 				Rügenwalder
 				Schweinebr.
 				Schwienefilet
 				Stange Wurst
+				Suppenhuhn
 				Wiesenhof
+				Wildgulasch
+				Wildschwein
+				Wiltmann
 			`,
 		},
 	},
@@ -540,8 +553,19 @@ export const germanProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				Aal
+				Bratheringe
+				Flusskrebse
 				Garnellen
+				Kaviar
 				Lachsfile
+				Rollmops
+				Schillerlocken
+				Steinbutt
+				Surimi
+			`,
+			frozen: `
+				Schlemmerfilet
 			`,
 		},
 	},
@@ -652,7 +676,10 @@ export const germanProducts: ProductList = {
 				1 Liter Milch
 				2 Liter Milch
 				2 Scheiben Käse
+				Actimel
 				Activia
+				Almette
+				Babybel
 				Bananenmilch
 				Becher Crème fraîche
 				Becher Frischkäse
@@ -661,10 +688,14 @@ export const germanProducts: ProductList = {
 				Becher Quark
 				Becher Sahne
 				Becher Schmand
+				Boursin
+				Bresso
 				Camenbert
 				Cr. fraîche
 				Crème caramel
 				Creme frch
+				Crème légère
+				Danette
 				Danone
 				Dutzend Eier
 				Ehrmann
@@ -672,8 +703,12 @@ export const germanProducts: ProductList = {
 				Erdbeerjogh.
 				Erdbeerjoghurt
 				Erdbeermilch
+				Exquisa
 				Frischk.
 				Frischli
+				Froop
+				Fruchtzwerge
+				Galbani
 				Gorgonzolla
 				Grießbrei
 				Grießpudding mit Kirschen
@@ -684,29 +719,43 @@ export const germanProducts: ProductList = {
 				Kakaomilch
 				Kerrygold
 				Kerrygold Butter
+				Kiri
 				Knoblauchbutter
 				Kräuterbutter
 				Kräuterq.
 				Kräuterquark
+				La Vache qui rit
 				Landliebe
+				Lätta
+				Leerdamer
+				Leerdammer
+				Lurpak
 				Milchreis mit Zimt
 				Milram
+				Monte
 				Mousse au Chocolat
 				Mozarella
 				Müller Joghurt
 				Müller Milchreis
 				Müllermilch
+				Oikos
 				Packung Butter
 				Packung Käse
 				Paneer
 				Parmesan ger.
 				Parmesan gerieb.
 				Parmeson
+				Patros
 				Pfund Butter
+				Président Camembert
+				Rama
+				Rote Grütze mit Vanillesoße
+				Rotkäppchen Camembert
 				Sa. Rahm
 				Sahne 30%
 				Sahne 32%
 				Sahnepudding
+				Saint Agur
 				Scheibe Käse
 				Schmand 24%
 				Schnittlauchquark
@@ -722,20 +771,28 @@ export const germanProducts: ProductList = {
 				Vollm.
 				Vollmilch 3,5%
 				Weihenstephan
+				Yakult
+				Zott Sahnejoghurt
 			`,
 			dry: `
 				1 l Milch H
 				Alpro
 				Alpro Sojadrink
+				Aptamil
 				Bärenmarke
 				Bärenmarke Kakao
 				Dose Kokosmilch
+				Folgemilch
 				Hafermilch Barista
+				Hipp Milch
 				Kokoscreme
 				Kokosmilch Dose
 				Kokosmilch Tetra
 				Kokosnusscreme
 				Kokusmilch
+				Milchpulver
+				Nido
+				Oatly
 			`,
 		},
 	},
@@ -892,12 +949,18 @@ export const germanProducts: ProductList = {
 			fresh: `
 				2 Scheiben Brot
 				2 Scheiben Toast
+				Brötchen zum Aufbacken
+				Golden Toast
+				Harry Brot
+				Hotdog-Brötchen
 				Käsebrot
 				Käsebrötchen
 				Knoblauchbrot
 				Kräuterbrot
+				Lieken Urkorn
 				Maisbrot
 				Mandelcroissant
+				Mestemacher
 				Rosinenbrot
 				Schinkenbrötchen
 				Schinkencroissant
@@ -905,13 +968,19 @@ export const germanProducts: ProductList = {
 				Schokocroissant
 				Tomatenbrot
 				Würfel Hefe
+				Zimtschnecken
 				Zucchinibrot
 				Zwiebelbrot
 			`,
 			dry: `
+				Aurora Mehl
+				Backmischung
+				Blätterkrokant
+				Brandt Zwieback
 				Brotcroûtons
 				Croûtons
 				Dr. Oetker Backin
+				Dr. Oetker Backpulver
 				Dr. Oetker Vanillin
 				Knoblauchcroûtons
 				Kokosraspeln
@@ -929,9 +998,11 @@ export const germanProducts: ProductList = {
 				Pck Hefe
 				Pck. Vanillezucker
 				Pfund Mehl
+				Sahnesteif
 				Schoko Streusel
 				Schokoladenstreusel Dose
 				Schokostr.
+				Streusel bunt
 				Stück Zucker
 				Tüte Mehl
 				Tüte Zucker
@@ -1080,6 +1151,7 @@ export const germanProducts: ProductList = {
 				Chicken Tikka Masala
 				Chilisuppe
 				Chow Mein
+				Currygericht
 				Dal
 				Dal Makhani
 				Dim Sum
@@ -1147,6 +1219,7 @@ export const germanProducts: ProductList = {
 				Nasi Goreng
 				Nudelauflauf
 				Omelette
+				Onigiri
 				Packung Tofu
 				Pad Thai
 				Paella
@@ -1190,6 +1263,7 @@ export const germanProducts: ProductList = {
 				Souvlaki
 				Spargelcremesuppe
 				Spiegelei
+				Spinatstrudel
 				Süßsauer Hähnchen
 				Tabouleh
 				Tacos
@@ -1199,13 +1273,16 @@ export const germanProducts: ProductList = {
 				Tom Yum
 				Tomatencremesuppe
 				Wan Tan
+				Wraps mit Hähnchen
 				Zigeunerschnitzel
 				Zucchinisuppe
 				Zürcher Geschnetzeltes
+				Zwiebelkuchen
 				Zwiebelrostbraten
 				Zwiebelsuppe
 			`,
 			frozen: `
+				Bami Goreng
 				Dr. Oetker Ristorante
 				Dr. Oetker Ristorante Pizza
 				Fertigpizza
@@ -1215,6 +1292,7 @@ export const germanProducts: ProductList = {
 				Pizza Hawaii TK
 				Pizza Quattro Formaggi TK
 				Pizza Salami TK
+				Ristorante Pizza
 				Samosas TK
 				Tiefkühl-Lachsfilet in Sahne
 				Tiefkühl-Lasagne
@@ -1244,7 +1322,15 @@ export const germanProducts: ProductList = {
 				Wagner Pizza
 			`,
 			dry: `
+				5 Minuten Terrine
+				Babybrei
+				Heiße Tasse
+				Hipp Gläschen
+				Kartoffelpüreepulver
+				Knödel im Kochbeutel
+				Miracoli
 				Päckchen Suppe
+				Tütensuppe
 			`,
 		},
 	},
@@ -1402,25 +1488,38 @@ export const germanProducts: ProductList = {
 			dry: `
 				Barilla
 				Barilla Spaghetti
+				Ben’s Original
+				Birkel
+				De Cecco
+				Garofalo
 				Haferfl.
 				Haferfl. zart
 				Instantnudeln
 				Kartoffelpuffer Mix
 				Kölln
 				Kölln Haferflocken
+				Milchreis roh
+				Miracel Nudeln
 				Nudeln Vollk.
+				Oryza Reis
 				Packung Haferflocken
 				Packung Nudeln
 				Packung Reis
 				Packung Spaghetti
 				Paella Reis
+				Panzani
 				Pck Kartoffelpüree
 				Pfanni
 				Pfanni Kartoffelpüree
 				Ramen Nudeln
 				Reis Basm.
+				Rummo
+				Sojaschnetzel
 				Spagetti
 				Spagheti
+				Sushi-Reis
+				Tipiak
+				Uncle Ben’s
 			`,
 		},
 	},
@@ -1491,16 +1590,24 @@ export const germanProducts: ProductList = {
 				2 Dosen Kichererbsen
 				2 Dosen Tomaten
 				3 Dosen Mais
+				Bonduelle Mais
 				Dose Erbsen
 				Dose Kichererbsen
 				Dose Mais
 				Dose Sardinen
 				Dose Thunfisch
 				Dose Tomaten
+				Erasco
 				Glas Rote Bete
 				Glas Rotkohl
+				Hawesta
 				Hengstenberg Sauerkraut
+				Linseneintopf
+				Mandarinen in der Dose
+				Ravioli aus der Dose
+				Rotkohl im Glas
 				Sardienen
+				Spreewälder Gurken
 				Thunfish
 			`,
 		},
@@ -1770,20 +1877,27 @@ export const germanProducts: ProductList = {
 			dry: `
 				1 Liter Öl
 				Bautz’ner
+				Bautz’ner Senf
+				Bockshornklee
 				Brotaufstrich Gemüse
+				Curryketchup
 				Develey
 				Erdnusssauce
 				Flasche Essig
 				Flasche Ketchup
 				Flasche Öl
 				Flasche Sojasauce
+				Fondor
+				Fuchs Gewürze
 				Glas Gewürzgurken
 				Glas Gurken
 				Glas Pesto
 				Gochujang
 				Griebenschmalz
 				Heinz
+				Heinz Ketchup
 				Hellmann’s
+				Hengstenberg
 				Honigsenf
 				Ketch.
 				Ketchop
@@ -1795,26 +1909,35 @@ export const germanProducts: ProductList = {
 				Knorr Fix
 				Kühne
 				Kühne Essig
+				Kümmel
 				Kürbiskernöl Glas
+				Lea & Perrins
 				Maggi
 				Maggi Fix Gulasch
 				Maggi Würze
+				Maille
 				Miracel Whip
 				Mirin
 				Miso-Paste
+				Misopaste
 				Muskatnus
+				Ostmann
 				Packung Pfeffer
 				Packung Salz
 				Pastasauce
 				Pizzasoße
 				Ponzu
+				Rauchsalz
 				Röstzwiebeln
 				Röstzwiebeln Dose
+				Salatkräuter
 				Salsa
+				Schwarzkümmel
 				Sojasauce Kikkoman
 				Sojasoße dunkel
 				Sojasoße hell
 				Sriracha Hot Chili
+				Sriracha Huy Fong
 				Stange Zimt
 				Stangen Zimt
 				Tabasco Sauce
@@ -1825,6 +1948,9 @@ export const germanProducts: ProductList = {
 				Tomatenpaste
 				Tomatensoße Glas
 				Tomatensoße Pasta
+				Viandox
+				Wacholderbeeren
+				Zigeunersauce
 				Zimmet
 				Zimmt
 			`,
@@ -2048,11 +2174,13 @@ export const germanProducts: ProductList = {
 			frozen: `
 				Ben & Jerry’s
 				Ben & Jerry’s Eis
+				Calippo
 				Coppenrath
 				Cornetto
 				Eimer Eis
 				Eisbecher Erdbeer
 				Frozen Yogurt
+				Häagen-Dazs
 				Langnese Eis
 				Magnum
 				Packung Eis
@@ -2062,9 +2190,24 @@ export const germanProducts: ProductList = {
 			dry: `
 				100 g Zartbitter
 				2 Tafeln Schokolade
+				After Eight
 				Apfelkompott
 				Apfelmus Glas
+				Bahlsen
 				Balisto
+				Belvita
+				Bounty
+				Brausepulver
+				Celebrations
+				Cheerios
+				Chocapic
+				Chupa Chups
+				Coco Pops
+				Corny
+				Côte d’Or
+				De Beukelaer
+				Dickmann’s
+				Digestive
 				Dose Ananas
 				Dr. Oetker Puddingpulver
 				Duplo
@@ -2072,6 +2215,8 @@ export const germanProducts: ProductList = {
 				Erdbeersoße
 				Erdnussbutter crunchy
 				Ferrero Rocher
+				Frosties
+				Fruittella
 				Glas Honig
 				Glas Marmelade
 				Glas Nutella
@@ -2080,60 +2225,100 @@ export const germanProducts: ProductList = {
 				Hanuta
 				Haribo Goldbären
 				Himbeersoße
+				Hollywood chewing-gum
 				Honigkuchen
 				Karamellsauce
 				Karamellsoße
+				Katjes
+				Kellogg’s
+				Kinder
 				Kinder Bueno
+				Kinder Maxi
 				Kinder Schokolade
+				Kinder Surprise
+				Kinderriegel
 				Kirschkompott
+				KitKat
 				Knoppers
+				Kölln Müsli
 				Krokant
 				Leibniz
 				Leibniz Butterkeks
+				Leibniz Kekse
+				Lindor
 				Lindt
 				Lindt Schokolade
+				Lotus Speculoos
+				M&M’s
+				Maltesers
 				Mandelkrokant
 				Mandelsplitter
+				Manner
+				Maoam
+				Mars
 				Mentos
+				Merci
 				Milka
 				Milka Schokolade
+				Milky Way
 				Mon Chéri
 				Müsliriegel Erdbeer
 				Müsly
+				Nature Valley
+				Nimm2
+				Nippon
+				Nudossi
 				Nussecken
 				Nusskrokant
 				Oreo
+				Ostereier
+				Osterhase
 				Päckchen Puddingpulver
 				Packung Gummibärchen
 				Packung Kekse
 				Packung Schokolade
 				Pck Puddingpulver
 				Pfirsichkompott
+				Prinzenrolle
+				Quality Street
 				Raffaello
+				Ricola
 				Riegel Müsli
 				Riegel Schokolade
 				Ritter Sport
 				Schoko
 				Schokobananen
+				Schokoküsse
 				Schokoladenkekse
 				Schokoladensauce
 				Schokoladensoße
+				Schokoladenweihnachtsmann
 				Schokolae
 				Schokolate
 				Schokoriegel Müsli
 				Schokoriegel Nuss
 				Schwartau
 				Seitenbacher
+				Skittles
+				Smarties
+				Snickers
+				Special K
+				Storck
 				Stück Schokolade
 				Tafel Milka
 				Tafel Schokolade
 				Tafel Zartbitter
 				Tic Tac
 				Toblerone
+				Traubenzucker
+				Trolli
 				Tüte Gummibärchen
+				Twix
 				Vanillekipferl
 				Wackelpudding Pulver
 				Werther’s Echte
+				Werther’s Original
+				Yogurette
 				Zentis
 				Zimtsterne
 				Zwetschgenkompott
@@ -2195,24 +2380,36 @@ export const germanProducts: ProductList = {
 			`,
 			dry: `
 				100 g Nüsse
+				3D Bugles
 				Brezelsticks
+				Cheetos
 				Chio Chips
 				Cracker
+				Doritos
 				Funny-Frisch
 				Glas Oliven
 				Käsecracker
+				Käsegebäck
 				Käsestangen Snack
 				Kokoschips
+				Lay’s
+				Lorenz
+				Nic Nac’s
 				Nussmischung
 				Packung Chips
 				Pringles
+				Ritz
+				Salzbrezeln
 				Salzbrezelsticks
 				Studentenfutter
 				Studentenfutter gesalzen
+				Tuc
 				Tüte Chips
 				Tüte Kartoffelchips
 				Tüte Popcorn
 				Tüte Salzstangen
+				Tyrrells
+				Ültje
 				Zwiebelcrisps
 			`,
 		},
@@ -2397,29 +2594,76 @@ export const germanProducts: ProductList = {
 				2 Liter Cola
 				2 Liter Wasser
 				3 Liter Wasser
+				7Up
+				Absolut
+				Adelholzener
 				Almdudler
+				Aperol
 				Apfelsaftschorle Flasche
 				Apfelschorle Flasche
+				Bacardi
+				Baileys
+				Ballantine’s
+				Beck’s
 				Bierkasten
+				Bionade
+				Bitburger
+				Bombay Sapphire
 				Brause Pulver
 				Brausetablette
+				Budweiser
+				Cabernet Sauvignon
+				Campari
 				Capri-Sun
+				Captain Morgan
+				Carlsberg
 				Caro
+				Chianti
+				Club-Mate
+				Coca
+				Coca Zero
+				Coca-Cola Light
+				Cointreau
+				Corona
 				Dallmayr
+				Desperados
+				Dolce Gusto
+				Dornfelder
 				Dose Bier
 				Dose Cola
 				Eistee Pfirsich Dose
 				Eistee Zitrone
+				Erdinger
+				Evian
 				Flasche Rum
 				Flasche Sekt
 				Flasche Wasser
 				Flasche Wein
+				Fritz-Kola
+				Fuze Tea
+				Gatorade
+				Gerolsteiner
+				Get 27
+				Gewurztraminer
+				Gordon’s
+				Grand Marnier
+				Granini
+				Guinness
 				Hafermilch-Schokodrink
+				Hard Seltzer
+				Havana Club
+				Heineken
+				Hohes C
 				Holunderlimonade
 				Holundersaft Konzentrat
+				Illy
+				Innocent
+				Jack Daniel’s
 				Jacobs
 				Jacobs Krönung
+				Jägermeister
 				Johannisbeersaft Konzentrat
+				Johnnie Walker
 				Kaba
 				Kaffeekonzentrat
 				Kakaopulver Schoko
@@ -2429,29 +2673,79 @@ export const germanProducts: ProductList = {
 				Kiste Bier
 				Kiste Limo
 				Kokoswasser Tetra
+				Krombacher
+				Kronenbourg
+				Kusmi Tea
+				Lambrusco
 				Lavazza
+				Leffe
+				Lipton
+				Lipton Ice Tea
+				Malibu
 				Malzmilch
+				Martini
+				Melitta Kaffee
+				Meßmer
+				Mezzo Mix
+				Mogu Mogu
+				Monster Energy
+				Müller-Thurgau
 				Multivitamin Saftschorle
 				Nescafé
+				Nespresso
 				Nesquik
+				Nestea
 				Ovomaltine
 				Päckchen Kaffee
 				Päckchen Tee
 				Packung Kaffee
 				Packung Tee
+				Passoã
+				Paulaner
+				Pepsi
+				Pepsi Max
+				Peroni
+				Perrier
 				Pflaumensaft
+				Pinot grigio
+				Pinot noir
+				Porto
+				Powerade
 				Preiselbeersaft
+				Punica
+				Ramune
 				Red Bull
 				Reiswein
+				Rioja
+				Rotkäppchen Sekt
 				Sake
+				San Pellegrino
+				Sauvignon
 				Schokoladenpulver
 				Schokopulver
+				Schweppes
+				Senseo
 				Sixpack Bier
 				Sixpack Wasser
+				Smirnoff
+				Spezi
 				Sprudelwasser Zitrone
+				Starbucks
+				Stella Artois
+				Syrah
+				Tassimo
 				Tchibo
 				Teekanne
 				Traubenlimonade
+				Tropicana
+				Twinings
+				Valensina
+				Vittel
+				Volvic
+				Volvic Tee
+				Vöslauer
+				Warsteiner
+				Weißburgunder
 				Zitronenlikör
 				Zitronensaft
 				Zitronensaft Flasche
@@ -2840,62 +3134,276 @@ export const germanProducts: ProductList = {
 		examples: {
 			dry: `
 				2 Rollen Küchenpapier
+				Air Wick
 				Ajax
 				Alufolie Toppits
 				Always
+				Ambi Pur
+				Anspitzer
 				Ariel
+				Aschenbecher
+				Aspirin Complex
+				Auflaufform
+				Avène
+				Axe
+				Babyphone
+				Backform
+				Badeanzug
+				Bademantel
+				Balea
+				Barbie
+				Baygon
+				Bebe Creme
+				Bepanthen
+				Besteck
+				Bettbezug
+				BH
+				Bic
+				Biff
+				Bilderrahmen
+				Blend-a-med
+				Blutdruckmessgerät
+				Bohrmaschine
+				Boxershorts
 				Bref
+				Brettspiel
 				Brita Filter
+				Brita Kartuschen
+				Buch
+				Bügelbrett
+				Bügeleisen
+				Calgon
+				Carmex
+				CeraVe
+				Cesar
+				Chappi
 				Colgate
+				Coral
+				Dash
+				Denkmit
+				Der General
 				Domestos
+				Dontodent
 				Dove
+				Dr. Beckmann
+				Drei Wetter Taft
+				Duracell
 				Duschdas
 				Edding
+				Einlegesohlen
+				Elmex
+				Elseve
+				Energizer
+				Etiketten
+				Eucerin
+				Fa Duschgel
+				Farbe
 				Felix Katzenfutter
+				Finish
 				Finish Tabs
+				Frischhaltedosen
 				Frischhaltefolie Glad
 				Frolic
 				Frosch
 				Frosch Spülmittel
+				Futternapf
+				Garnier
+				Gartenschere
+				Gartenschlauch
 				Gefrierbeutel Toppits
+				Geldbeutel
+				Geranien
+				Geschenkband
+				Geschenkkarte
+				Gesichtsmaske
+				Gesichtswasser
 				Glad Frischhaltefolie
 				Glade
+				Gläser
+				Gleitgel
+				Gliss Kur
 				Gourmet Katzenfutter
+				Guhl
+				Haarbürste
+				Haarkur
+				Haarspray
 				Hakle
 				Hakle Toilettenpapier
+				Hammer
+				Handschuhe
+				Hansaplast
+				Hausschuhe
+				Head & Shoulders
+				Heizlüfter
+				Hemd
+				Hipp Babysanft
+				Hose
+				Hot Wheels
+				Huggies
+				iPhone
+				Jacke
+				Jeans
+				Kalender
+				Kamm
+				Katzenstreu Catsan
+				Kauknochen
+				Kissen
+				Klebehaken
 				Kleenex
+				Kleid
+				Knete
+				Kniebandage
+				Kochtopf
+				Koffer
+				Kratzbaum
+				künstliche Nägel
+				Kuscheltier
+				Kuschelweich
+				L’Oréal
+				La Roche-Posay
 				Labello
+				Lampe
+				Lätzchen
+				Leggings
+				Lego
+				Leifheit
+				Leiter
 				Lenor
+				Lesebrille
+				Lineal
+				Listerine
+				Luftentfeuchter
+				Malbuch
+				Malerkrepp
+				Mantel
+				Matratze
+				Maybelline
+				Meister Proper
+				Messer
+				Mixer
+				Mr. Proper
+				Mülleimer
+				Mütze
+				Nägel
+				Nähset
+				Nana
 				Nivea
 				Nivea Creme
 				Nurofen
+				O.B. Tampons
+				Odol
 				Oral-B
+				Ordner
 				Packung Müllbeutel
 				Packung Taschentücher
 				Palmolive
 				Pampers
+				Pantene
+				Parodontax
+				Pattex
 				Pedigree
+				Peeling
+				Penaten
 				Persil
+				Persil Waschmittel
+				Perwoll
+				Philips Hue
+				Pillendose
+				Pinsel
+				Platzset
+				Playmobil
 				Pril
+				Pritt
+				Pullover
+				Puppe
+				Puzzle
+				Radiergummi
+				Raid
+				Rasierwasser
+				Räucherstäbchen
+				Rexona
+				Rock
 				Rolle Alufolie
 				Rolle Frischhaltefolie
 				Rolle Klopapier
 				Rolle Küchenpapier
+				Rosen
+				Rucksack
+				Sagrotan
+				Salatschüssel
+				Sanex
+				Schal
+				Schauma
+				Schlafanzug
+				Schneidebrett
+				Schnürsenkel
+				Schulranzen
+				Schürze
 				Scotch-Brite
+				Sensodyne
+				Serum
 				Sheba
 				Sidolin
+				Sieb
+				Signal
+				Skip
 				Somat
+				Spachtelmasse
+				Spannbettlaken
+				Spee
+				Spiegel
+				Spielkarten
+				Spontex
+				Stabilo
+				Steckdosenleiste
+				Syoss
+				Tacker
 				Tampax
+				Taschenlampe
+				Tassen
+				Teller
 				Tempo
+				Teppichreiniger
 				Tesa
 				Tesafilm
+				Textmarker
+				Timotei
+				Tipp-Ex
+				Tischdecke
+				Toaster
+				Topflappen
+				Topfpflanze
 				Toppits
+				Trinkflasche
+				Trockenshampoo
 				Tupperware
+				Turnschuhe
+				Uhr
 				Uhu Kleber
+				Unterhosen
+				Varta
+				Veet
+				Ventilator
+				Vibrator
+				Vichy
 				Vileda
+				Vorhänge
+				Wäschekorb
+				Wäscheständer
+				Wasserkocher
+				WC-Ente
+				WD-40
+				Wecker
 				Weichspüler Lenor
+				Weihnachtsstern
+				Weißer Riese
 				Whiskas
+				Wick VapoRub
+				Wilkinson
+				Wolldecke
+				Zeitschrift
 				Zewa
+				Ziploc
 			`,
 		},
 	},

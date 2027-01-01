@@ -468,22 +468,37 @@ export const italianProducts: ProductList = {
 				1 kg di carne
 				4 bistecche
 				400 g di macinato
+				AIA
+				Amadori
+				Beretta
 				bist. di manzo
 				bresaolla
+				capretto
+				cervo
+				cinghiale
+				Citterio
 				due etti di speck
+				fegato
 				fil. di pollo
 				fil. di tacchino
+				Fiorucci
 				hamb. di manzo
 				mezzo chilo di macinato
 				mezzo etto di salame
 				mortadela
+				Negroni
 				pancetta affumicatta
+				Parmacotto
 				prosc. cotto
 				prosc. crudo
 				prosc. crudo di Parma
 				prosiuto crudo
 				prosiutto cotto
+				rognone
+				Rovagnati
 				salame milanno
+				strutto
+				tagliata
 				un etto di prosciutto
 			`,
 		},
@@ -583,11 +598,21 @@ export const italianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				anguilla
+				cannolicchi
+				caviale
 				fil. merluzzo
 				fil. salmone
 				gamberoni
+				granseola
 				mezzo chilo di cozze
+				ricci di mare
+				rombo
+				sarde
 				un kg di pesce
+			`,
+			frozen: `
+				platessa impanata
 			`,
 		},
 	},
@@ -727,24 +752,41 @@ export const italianProducts: ProductList = {
 			fresh: `
 				1 litro di latte
 				2 litri di latte
+				Actimel
 				Activia
+				Alpro
+				Babybel
+				Bel Paese
+				Boursin
 				budino di riso
 				burro al tartufo
 				burro all’aglio
 				burro alle erbe
 				cartone da 1 litro di latte
+				crema al mascarpone
 				crema di gorgonzola
 				crema di ricotta
+				Danette
 				Danone
 				dodici uova
+				Exquisa
 				formaggio grattugiato al pepe
+				Fruttolo
+				Galbani
 				Galbani mozzarella
 				Galbani ricotta
 				Galbani stracchino
 				gorg. dolce
 				grana grattug.
+				Invernizzi
+				Jocca
+				Kiri
+				La Vache qui rit
 				latte p. scremato
+				Leerdammer
+				Lurpak
 				mascarp.
+				montasio
 				mozarela di bufala
 				mozarella
 				mozz.
@@ -753,8 +795,13 @@ export const italianProducts: ProductList = {
 				mozzarela
 				mozzarella affumicata
 				Müller
+				Müller yogurt
+				Nonno Nanni
+				Oikos
+				Osella
 				panna cotta ai frutti di bosco
 				panna da montarre
+				panna montata
 				parm. grattugiato
 				Parmalat latte
 				parmegiano
@@ -765,13 +812,21 @@ export const italianProducts: ProductList = {
 				pecor. romano
 				pecorino al pepe
 				pecorino rom.
+				Président Camembert
 				ricotta al miele
+				ricotta salata
+				Saint Agur
+				Santa Lucia
 				sei uova
 				tiramisù
 				un litro di latte
 				uova da 6
 				uova fr.
 				uova M
+				uova sode
+				Vallé
+				Vallelata
+				Yakult
 				yog. bianco
 				yogurt ai frutti di bosco
 				yogurt al cocco
@@ -781,11 +836,23 @@ export const italianProducts: ProductList = {
 			`,
 			dry: `
 				bevanda al cocco
+				bevanda di avena
+				bevanda di riso
+				bevanda di soia
 				brick di panna
+				Chef panna
+				Granarolo latte
 				latte al caramello
 				latte al cioccolato
 				latte alla fragola
+				latte di crescita
+				Mellin latte
+				Nido
+				Oatly
 				panna da cuc.
+				Parmalat
+				Plasmon latte
+				Zymil
 			`,
 		},
 	},
@@ -958,12 +1025,22 @@ export const italianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				ciambelle
 				cornetto alla crema
+				crescentine
 				lievito di birrra
+				maritozzi
+				pizza bianca
+				tigelle
 			`,
 			dry: `
+				ammoniaca per dolci
+				Bertolini
 				bustina di lievito per dolci
+				Caputo farina
+				codette colorate
 				confezione di lievito
+				Eridania
 				farina 00 per pizza
 				farina manitoba per pane
 				farina per crespelle
@@ -972,6 +1049,8 @@ export const italianProducts: ProductList = {
 				mix pane e pizza
 				mix per frittelle
 				mix per torte
+				Molino Spadoni
+				Paneangeli
 				preparato per biscotti
 				preparato per brownies
 				preparato per cheesecake
@@ -1118,9 +1197,12 @@ export const italianProducts: ProductList = {
 				bruschetta
 				bruschette
 				bulgur con verdure
+				burrito
 				calamari fritti
 				calamari ripieni
+				calzone
 				cannelloni ricotta e spinaci
+				caprese
 				carciofi alla romana
 				carpaccio di manzo
 				carpaccio di pesce
@@ -1139,12 +1221,14 @@ export const italianProducts: ProductList = {
 				filetto di orata al forno
 				filetto di salmone al cartoccio
 				filetto di salmone al forno
+				focaccia ripiena
 				frittata di cipolle
 				frittata di spaghetti
 				frittata di zucchine
 				funghi trifolati
 				gamberetti in salsa
 				gamberi alla griglia
+				Giovanni Rana lasagne
 				gnocchi al burro e salvia
 				gnocchi al pomodoro
 				gnocchi alla sorrentina
@@ -1168,12 +1252,16 @@ export const italianProducts: ProductList = {
 				melanzane ripiene
 				merluzzo al forno con limone
 				minestrone di pasta
+				minestrone fresco
 				olive all’ascolana
 				olive ascolane
 				olive ripiene
+				onigiri
 				ossobuco
 				ossobuco alla milanese
+				pad thai
 				panini al prosciutto
+				panzerotti
 				pasta al forno con ragù
 				pasta al limone
 				pasta al pesto
@@ -1200,6 +1288,7 @@ export const italianProducts: ProductList = {
 				peperoni ripieni
 				pesce impanato
 				piselli al prosciutto
+				poke
 				polenta con funghi
 				polenta concia
 				pollo ai peperoni
@@ -1224,11 +1313,13 @@ export const italianProducts: ProductList = {
 				pomodori ripieni
 				quiche di spinaci
 				quiche lorraine
+				ravioli cinesi
 				riso al curry
 				riso al salto
 				riso alla cantonese
 				riso con piselli
 				riso e fagioli
+				risotto
 				risotto agli asparagi
 				risotto ai frutti di mare
 				risotto ai funghi porcini
@@ -1244,6 +1335,7 @@ export const italianProducts: ProductList = {
 				salmone al limone
 				sformato di patate
 				sformato di spinaci
+				sofficini freschi
 				sogliola al limone
 				spaghetti aglio olio e peperoncino
 				spaghetti alla carbonara
@@ -1252,6 +1344,7 @@ export const italianProducts: ProductList = {
 				spaghetti allo scoglio
 				spaghetti cacio e pepe
 				stracciatella alla romana
+				tacos
 				timballo di riso
 				torta pasqualina
 				torta rustica
@@ -1271,11 +1364,22 @@ export const italianProducts: ProductList = {
 				zuppa di pane
 			`,
 			frozen: `
+				4 Salti in Padella
 				bastoncini di pesce impanati
+				Bella Napoli pizza
+				Buitoni pizza
 				capesante gratinate
 				filetti di platessa impanati
 				Findus bastoncini
 				Sofficini
+			`,
+			dry: `
+				crema di riso
+				kit tacos
+				omogeneizzati
+				pastina per neonati
+				Saikebon
+				zuppa in busta
 			`,
 		},
 	},
@@ -1402,35 +1506,54 @@ export const italianProducts: ProductList = {
 			fresh: `
 				gnocchi di paatate
 				gnochi
+				pizzoccheri
 				ravioli di ricota
 				tortelini
+				trofie
 			`,
 			frozen: `
 				tortellini surgelati
 			`,
 			dry: `
+				Agnesi
+				Barilla
 				Barilla fusilli
 				Barilla penne
 				Barilla spaghetti
+				Ben’s Original
 				bucat.
 				ceci sec.
+				cicerchie
+				Curtiriso
+				De Cecco
 				De Cecco penne
 				De Cecco spaghetti
+				Divella
 				fag. borlotti
 				fag. cann.
+				fregola
 				Gallo riso
 				Garofalo
+				La Molisana
+				lenticchie di Castelluccio
 				mezzo chilo di pasta
 				mix di cereali
 				mix di legumi
+				Panzani
 				penne rig.
 				rigat.
 				Riso Scotti
+				Rummo
 				Rummo spaghetti
+				Scotti riso
+				soia disidratata
 				spag.
 				spagetti
 				spagheti
+				Tipiak
 				un pacco di pasta
+				Uncle Ben’s
+				Voiello
 			`,
 		},
 	},
@@ -1516,11 +1639,14 @@ export const italianProducts: ProductList = {
 		examples: {
 			dry: `
 				1 litro di passata
+				As do Mar
+				Bonduelle mais
 				Bonduelle piselli
 				Callipo tonno
 				carc. sott’olio
 				ceci al pomodoro
 				ceci al rosmarino
+				Cirio
 				Cirio passata
 				Cirio pelati
 				fagioli al pomodoro
@@ -1530,9 +1656,13 @@ export const italianProducts: ProductList = {
 				lenticchie al pomodoro
 				mais al burro
 				mais e fagioli
+				Mareblu
 				melanzane grigliate sott’olio
+				Montana carne
 				Mutti passata
 				Mutti pelati
+				Mutti polpa
+				Nostromo
 				passata di pomodorini
 				passata di pomodoro al basilico
 				peperoni grigliati sott’olio
@@ -1541,6 +1671,7 @@ export const italianProducts: ProductList = {
 				pomod. a cubetti
 				pomod. pelati
 				pomodori pelati al basilico
+				Rio Mare
 				Rio Mare tonno
 				sardine al limone
 				sardine al pomodoro
@@ -1555,6 +1686,7 @@ export const italianProducts: ProductList = {
 				un barattolo di fagioli
 				una lattina di fagioli
 				una scatola di tonno
+				Valfrutta legumi
 				zucchine grigliate sott’olio
 			`,
 		},
@@ -1749,6 +1881,8 @@ export const italianProducts: ProductList = {
 				aceto alle erbe
 				aceto aromatizzato alla frutta
 				acetto balsamico
+				Barilla pesto
+				Bertolli
 				bicarbonatto
 				bottiglia d’olio
 				brod. vegetale
@@ -1756,6 +1890,8 @@ export const italianProducts: ProductList = {
 				brodo di manzo
 				brodo di pollo granulare
 				bustina di zafferano
+				Calvé
+				Cannamela
 				cannella in poolvere
 				crema al tartufo
 				crema di basilico
@@ -1764,23 +1900,39 @@ export const italianProducts: ProductList = {
 				crema di tartufo
 				dado per brodo
 				erbe per carne
+				Farchioni
+				Gemma di Mare
+				glassa di aceto
 				Heinz ketchup
+				Kikkoman
 				Knorr dado
+				Kraft maionese
+				Lea & Perrins
+				Maggi
+				Maille
 				mix di spezie per carne
 				mix per brodo
+				Monari Federzoni
+				Monini
 				olio al basilico
+				olio al tartufo
 				olio all’aglio
+				olio di lino
 				olio extra vergine
 				origno
 				pang.
+				pasta d’acciughe
 				pasta di acciughe
 				pasta di curry
+				pasta di miso
 				pasta di peperoncino
 				pepe al limone
 				pepe di cayenna
 				pepe e peperoncino
 				pepe nero in polvere
 				peperocino
+				Ponti aceto
+				Saclà
 				sale al rosmarino
 				sale al tartufo
 				sale all’aglio
@@ -1789,10 +1941,15 @@ export const italianProducts: ProductList = {
 				sale e pepe
 				sale grosso marinno
 				salsa d soia
+				salsa tonnata
+				salsa Worcester
+				Sriracha Huy Fong
 				Star dado
 				succo di limone
 				tartufata
+				Tigullio pesto
 				tubetto di pasta d’acciughe
+				Viandox
 				zenzero in pezzi
 			`,
 		},
@@ -1986,9 +2143,13 @@ export const italianProducts: ProductList = {
 			`,
 			frozen: `
 				Algida
+				Ben & Jerry’s
+				Calippo
 				gelato al limone
 				granita al caffè
 				granita al limone
+				Häagen-Dazs
+				Magnum
 				Sammontana
 				semifreddo
 				semifreddo al caffè
@@ -1997,53 +2158,120 @@ export const italianProducts: ProductList = {
 				tortine surgelate
 			`,
 			dry: `
+				Abbracci
+				After Eight
 				Baci Perugina
+				Baiocchi
 				Balocco
 				Bauli
+				Belvita
 				biscotti ai fiocchi d’avena
 				biscotti al burro di arachidi
 				biscotti al caffè
 				biscotti di pasta frolla
+				Bounty
+				Brooklyn gomme
+				Buondì
 				burro d’archidi
 				burro di arachide
 				caramelle al limone
 				caramelle al mentolo
 				caramelle al miele
+				Celebrations
+				Cheerios
+				Chocapic
+				Chupa Chups
 				cioccolato al lampone
 				cioccolato al peperoncino
 				cioccolato all’arancia
 				cioccolato alla menta
 				cioccolato fondete
 				cioccolatto fondente
+				Coco Pops
 				cookies
 				cookies al cioccolato
 				cookies alle gocce di cioccolato
+				Côte d’Or
 				crema al cioccolato
 				crema di cioccolato bianco
+				crostatine
+				Digestive
 				Ferrero Rocher
+				Fiesta
+				Frosties
+				Fruittella
 				Galbusera
+				Gianduiotti
 				gocce di cioccolato bianco
+				Gocciole
+				Goleador
+				Golia
 				Haribo
+				Hollywood chewing-gum
+				Kellogg’s
+				Kinder
+				Kinder Brioss
 				Kinder Bueno
 				Kinder Cioccolato
 				Kinder Delice
+				Kinder Maxi
+				Kinder Surprise
+				KitKat
+				Knoppers
+				Lindor
 				Lindt
 				Loacker
+				Lotus Speculoos
+				M&M’s
+				Macine
+				Maltesers
+				Mars
+				Mentos
+				Merci
 				Milka
+				Milky Way
+				Mon Chéri
+				Morositas
 				Motta
+				Mulino Bianco
+				Nature Valley
+				Novi cioccolato
 				Oreo
 				Pan di Stelle
 				panforte
 				Perugina
+				Plasmon biscotti
 				plumcake al cioccolato
 				plumcake al limone
 				plumcake allo yogurt
+				Pocket Coffee
+				Quality Street
+				Raffaello
+				Ricola
+				Rigoni di Asiago
 				Ringo
 				Ritter Sport
+				Rossana
 				Saiwa
+				Santa Rosa confettura
+				Skittles
+				Smarties
+				Snickers
+				sorprese di cioccolato
+				Special K
+				Tegolino
 				Tic Tac
+				Toblerone
+				Togo
+				Twix
 				un cucchiaio di miele
+				uova di Pasqua
+				Vigorsol
+				Vivident
+				wafer
+				Werther’s Original
 				zenzero candito
+				Zuegg
 			`,
 		},
 	},
@@ -2109,9 +2337,21 @@ export const italianProducts: ProductList = {
 		},
 		examples: {
 			dry: `
+				3D Bugles
+				Amica Chips
+				bruschettine
+				Cheetos
 				chips di aglio
 				chips di cipolla
+				Cipster
+				Crik Crok
+				Doritos
+				Fonzies
+				Gran Pavesi
+				Lay’s
+				mandorle salate
 				mandorle sgusciate
+				mix aperitivo
 				mix di semi
 				nocciolle
 				oliv. verdi
@@ -2119,9 +2359,17 @@ export const italianProducts: ProductList = {
 				olive al peperoncino
 				olive farcite
 				patatine all’aglio
+				Pavesi cracker
 				pistacci
 				pistachi
+				pop corn
 				Pringles
+				Ritz
+				San Carlo patatine
+				schiacciatine
+				Tuc
+				Tyrrells
+				Wacko’s
 			`,
 		},
 	},
@@ -2234,9 +2482,21 @@ export const italianProducts: ProductList = {
 			`,
 			dry: `
 				1 litro di succo d’arancia
+				7Up
+				Absolut
+				Amaretto
 				amaro al limone
+				Averna
+				Bacardi
+				Baileys
+				Ballantine’s
+				Barbera
+				Bombay Sapphire
+				Borbone caffè
 				bottiglia da 1,5 litri d’acqua
 				bottiglia di succo
+				Budweiser
+				Cabernet Sauvignon
 				cafe in grani
 				cafè macinato
 				caff. macinato
@@ -2244,27 +2504,117 @@ export const italianProducts: ProductList = {
 				caffè macin.
 				cappuccino in polvere
 				cappucino
+				Capri-Sun
+				Captain Morgan
 				capuccino
+				Carlsberg
+				cedrata
+				Chardonnay
+				Chianti
+				Chinò
+				cialde caffè
+				Coca Zero
+				Coca-Cola Light
+				Cointreau
+				Corona
+				Crodino
+				Cynar
+				Derby succhi
+				Desperados
+				Disaronno
+				Dolce Gusto
+				Evian
+				Falanghina
+				Fernet Branca
 				Ferrarelle
+				Franciacorta
+				Fuze Tea
+				gassosa
+				Gatorade
+				Get 27
+				Gewurztraminer
+				Gordon’s
+				Grand Marnier
+				Greco di Tufo
+				Guinness
+				Havana Club
+				Heineken
+				Ichnusa
 				Illy
 				infuso al limone
+				Innocent
+				Jack Daniel’s
+				Jägermeister
+				Johnnie Walker
+				Kimbo
+				Kronenbourg
+				Kusmi Tea
 				lattina di birra
 				lattina di coca cola
 				Lavazza
+				Leffe
 				Lete
 				Levissima
 				Lipton
+				Lipton Ice Tea
 				liquore al limone
+				Lucano
 				Lurisia
+				Malibu
+				Martini
+				Menabrea
+				Merlot
 				miscela di tè
+				Mogu Mogu
+				Monster Energy
+				Montenegro amaro
+				Montepulciano
+				Moretti
+				Moscato d’Asti
+				Nastro Azzurro
+				Nero d’Avola
 				Nescafé
+				Nespresso
+				Nesquik
+				Nestea
 				nettare di pera
+				Orzo Bimbo
+				Ovomaltine
+				Passoã
+				Pepsi Max
+				Peroni
+				Perrier
+				Pinot grigio
+				Pinot noir
+				Porto
+				Powerade
+				Primitivo
+				Ramune
 				Red Bull
+				Riesling
+				Rioja
+				Rocchetta
+				sambuca
+				San Benedetto
 				San Pellegrino
+				Sanbittèr
 				Sanpellegrino
+				Sant’Anna
+				Santal
+				Sauvignon
+				Schweppes
 				sciroppo d’orzata
+				Segafredo
+				Senseo
+				Skipper
+				Smirnoff
+				Starbucks
+				Stella Artois
+				Strega
 				succo di arancia rossa
 				succo di frutta al mango
+				Syrah
+				Tassimo
 				tè al gelsomino
 				tè alla pesca
 				tè nero al limone
@@ -2272,9 +2622,19 @@ export const italianProducts: ProductList = {
 				tisana al finocchio
 				tisana alla camomilla
 				tisana allo zenzero
+				Trebbiano
+				Tropicana
 				Twinings
+				Uliveto
 				una bottiglia d’acqua
 				una tazzina di caffè
+				Valfrutta succhi
+				Vecchia Romagna
+				Vergnano
+				Vermentino
+				Vittel
+				Volvic
+				Yoga succhi
 			`,
 		},
 	},
@@ -2509,29 +2869,255 @@ export const italianProducts: ProductList = {
 		},
 		examples: {
 			dry: `
+				accappatoio
+				Ace
 				Ace candeggina
+				Air Wick
+				Ambi Pur
+				Anitra WC
+				asse da stiro
+				Autan
+				Avène
+				Axe
+				AZ dentifricio
+				baby monitor
+				Badedas
+				bambola
+				Barbie
+				bavaglini
+				Baygon
+				Bepanthen
+				berretto
+				bianchetto
+				Bic
+				bicchieri
+				Bio Presto
+				bollitore
+				Borotalco Roberts
+				borraccia
+				boxer
+				Breeze
+				brillantante lavastoviglie
 				brita
+				Calgon
+				camicia
+				cappotto
+				Carmex
+				carta regalo prepagata
+				carte da gioco
+				casseruola
+				CeraVe
+				Cerotti Hansaplast
+				Cesar
+				cesoie
+				cesto della biancheria
+				Chanteclair
+				Chicco
+				chiodi
 				Cif
+				ciotola per cani
+				Clear shampoo
+				Coccoina
+				Coccolino
 				Colgate
+				coltelli
+				contenitori per alimenti
+				coperta
+				copripiumino
+				cornice
+				costume da bagno
+				cucitrice
+				Cuki
+				cuscino decorativo
+				Dash
 				Dash detersivo
+				deumidificatore
 				Dixan
+				dopobarba
+				Duracell
+				Elmex
+				Elseve
+				Energizer
+				etichette
+				Eucerin
+				evidenziatori
+				federa
 				Felce Azzurra
+				felpa
+				ferro da stiro
+				Finish
+				Fissan
 				Friskies
+				frullatore
+				ganci adesivi
+				Garnier
+				gerani
+				giacca
+				ginocchiera
+				gioco da tavolo
+				gomma da cancellare
+				gonna
+				Gourmet gatto
+				graffette
+				grembiule
+				guanti
+				Head & Shoulders
+				Hot Wheels
+				Huggies
+				incenso
+				Infasil
+				insalatiera
+				iPhone
+				jeans
+				kit da cucito
+				L’Oréal
+				La Roche-Posay
+				lacca
+				lacci
+				leggings
+				Lego
 				Lenor
+				lenzuola
+				libro
+				libro da colorare
+				Lines
+				Linidor
+				Listerine
+				Listerine collutorio
+				lubrificante
+				maglione
+				martello
+				maschera capelli
+				maschera viso
+				Mastro Lindo
+				materasso
+				Maybelline
+				Mentadent
+				misuratore di pressione
+				Moment
 				Mr. Muscle
+				Mr. Proper
+				mutande
+				Nana
+				Napisan
+				nastro carta
+				nastro per regali
+				Nelsen
+				Neutro Roberts
+				Nuvenia
+				occhiali da lettura
+				Omino Bianco
 				Oral-B
+				orologio
+				osso per cani
+				paletta
 				Pampers
+				pantaloni
+				Pantene
+				pantofole
+				Parodontax
+				Pasta del Capitano
+				pasta modellabile
+				Pattex
+				pattumiera
+				peluche
+				pennarelli
+				pennello
+				pentola
+				pettine
+				Philips Hue
+				pianta da appartamento
+				piatti
+				pigiama
+				plaid
+				Playmobil
+				portafoglio
+				portapillole
+				posacenere
+				posate
 				post-it
 				Pril
+				Pritt
+				prolunga
 				Purina
+				puzzle
+				raccoglitore
+				Raid
+				reggiseno
+				Regina carta
+				Rexona
+				righello
+				rivista
+				rose
 				Royal Canin
+				Sanex
+				scala
+				Scala detersivo
+				scarpe
+				sciarpa
+				scolapasta
 				scotch
+				scrub
+				Sensodyne
+				shampoo secco
 				Sheba
+				siero viso
+				Signal
+				Skip
+				Smac
+				Sole detersivo
+				solette
+				spazzola per capelli
+				specchio
+				Spontex
+				Spuma di Sciampagna
+				Stabilo
+				stella di Natale
+				stendino
+				stucco
+				stufetta
+				Sunsilk
+				sveglia
 				Swiffer
 				tachipirina
+				tagliere
+				tazze
+				temperamatite
+				Tempo fazzoletti
+				tende
+				Tenderly
+				Timotei
+				tiragraffi
+				tonico viso
+				torcia
+				tortiera
+				tostapane
+				tovaglia
+				tovaglietta
+				trapano
+				tubo da giardino
 				tupperware
+				unghie finte
+				valigia
+				Vape
+				Varta
+				Veet
+				ventilatore
+				Vernel
+				vernice
+				vestito
+				Viakal
+				vibratore
+				Vichy
+				Vidal bagnoschiuma
 				Vileda
+				Vivin C
+				WC Net
+				WD-40
 				Whiskas
+				Wilkinson
+				zaino
+				Ziploc
 			`,
 		},
 	},

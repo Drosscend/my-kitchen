@@ -36,6 +36,8 @@ test.group('Product dictionary', () => {
 			{ name: 'Lentilles de contact', locale: 'fr', category: 'household', state: 'dry' },
 			{ name: 'Mouchoirs en boîte', locale: 'fr', category: 'household', state: 'dry' },
 			{ name: 'Sapin de Noël', locale: 'fr', category: 'household', state: 'dry' },
+			{ name: 'Coca-Cola', locale: 'pl', category: 'drinks', state: 'dry' },
+			{ name: 'NUTELLA', locale: 'pt-BR', category: 'sweets', state: 'dry' },
 			{ name: 'Escargots', locale: 'fr', category: 'fish', state: 'fresh' },
 			{ name: 'Cigarettes russes', locale: 'fr', category: 'sweets', state: 'dry' },
 		] as const)

@@ -389,12 +389,23 @@ export const englishProducts: ProductList = {
 		examples: {
 			fresh: `
 				1kg lamb
+				brisket
 				chicen breast
 				chiken breast
 				chix breast
 				chix thighs
+				chorizo slices
+				corned beef slices
+				duck
+				goose
 				leftover roast chicken
+				Mattessons
+				Peperami
+				pheasant
+				pigs in blankets
+				Richmond sausages
 				roast chicken
+				spatchcock chicken
 				x4 chicken breasts
 			`,
 		},
@@ -469,11 +480,28 @@ export const englishProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				catfish
+				caviar
+				crayfish
+				cuttlefish
+				eel
 				haddok
+				lemon sole
 				mackrel
 				musels
 				prwns
+				rollmops
 				salmon fillit
+				sardines fresh
+				seafood sticks
+				tilapia
+				turbot
+			`,
+			frozen: `
+				Birds Eye fish fingers
+				breaded haddock
+				scampi
+				Young’s scampi
 			`,
 		},
 	},
@@ -591,18 +619,24 @@ export const englishProducts: ProductList = {
 		examples: {
 			fresh: `
 				1 block of cheddar
+				Actimel
 				activia
 				alpro
 				anchor butter
 				apricot yogurt
+				Babybel Light
+				Boursin
 				butta
 				cheddr
 				cheestrings
 				chocolate custard
 				coconut yogurt
 				dairy lea
+				Danette
+				Danone
 				dozen eggs
 				frubes
+				Galbani
 				garlic butter
 				granola pot
 				granola yogurt
@@ -611,7 +645,10 @@ export const englishProducts: ProductList = {
 				half pint milk
 				herb butter
 				i can’t believe it’s not butter
+				Kiri
+				La Vache qui rit
 				laughing cow
+				Leerdammer
 				lurpak spreadable
 				margerine
 				mini babybels
@@ -619,21 +656,34 @@ export const englishProducts: ProductList = {
 				mozzerella
 				muller
 				oatly
+				Oikos
 				paneer
 				parm
 				parmesen
+				Petits Filous
 				philly
 				pint of milk
+				Président Camembert
 				rice pudding
+				Saint Agur
+				squirty cream
+				The Laughing Cow
 				x6 eggs
 				yeo valley
 				yoghourt
 				yoghurt pot
 			`,
 			dry: `
+				Ambrosia custard
+				Aptamil
+				Carnation
 				clarified butter
 				coconut cream
+				Cow & Gate
+				Cravendale UHT
 				ghee
+				growing up milk
+				Nido
 			`,
 		},
 	},
@@ -762,6 +812,7 @@ export const englishProducts: ProductList = {
 				chapatis
 				choc chip muffins
 				cinnamon buns
+				cinnamon rolls
 				cinnamon swirls
 				croissant aux amandes
 				doughnuts
@@ -770,8 +821,13 @@ export const englishProducts: ProductList = {
 				hovis
 				jam doughnuts
 				kingsmill
+				malt loaf
+				New York Bakery bagels
 				pain aux raisins
 				paratha
+				potato bread
+				Soreen
+				tiger bread
 				warburtons
 				x6 bagels
 			`,
@@ -782,6 +838,8 @@ export const englishProducts: ProductList = {
 				brownie mix
 				cake mix
 				caster suger
+				Dr. Oetker
+				Homepride flour
 				melba toast
 				muffin mix
 				pancake mix
@@ -790,8 +848,10 @@ export const englishProducts: ProductList = {
 				plain flour bag
 				ryvita thins
 				self raising flour bag
+				Silver Spoon
 				suet
 				sugr
+				Tate & Lyle
 				yorkshire pudding mix
 			`,
 		},
@@ -862,7 +922,9 @@ export const englishProducts: ProductList = {
 				broccoli and stilton soup
 				bubble and squeak
 				bulgogi
+				burrito
 				butternut squash soup
+				caesar salad
 				california roll
 				calzone
 				cannelloni
@@ -897,6 +959,7 @@ export const englishProducts: ProductList = {
 				chicken wrap
 				chickpea curry
 				chilli con carne
+				chilli sin carne
 				chocolate spread sandwich
 				chow mein
 				chunky vegetable soup
@@ -909,8 +972,10 @@ export const englishProducts: ProductList = {
 				cottage pie
 				crispy duck
 				croque monsieur
+				dal
 				dal makhani
 				dhal
+				dim sum
 				doner kebab
 				egg fried rice
 				egg noodle stir fry
@@ -925,6 +990,7 @@ export const englishProducts: ProductList = {
 				full english
 				garlic bread
 				gazpacho
+				Ginsters pasty
 				greek salad
 				gyoza
 				hot and sour soup
@@ -976,7 +1042,9 @@ export const englishProducts: ProductList = {
 				pesto pasta
 				pho
 				ploughman’s lunch
+				poke bowl
 				pork pie
+				potato salad
 				prawn curry
 				prawn toast
 				quiche lorraine
@@ -999,15 +1067,18 @@ export const englishProducts: ProductList = {
 				singapore noodles
 				smoked tofu
 				soup and bread
+				soup pot
 				spag bol
 				spaghetti bolognese
 				spaghetti carbonara
 				steak and kidney pie
 				stir fry
+				stir fry kit
 				sunday roast
 				sweet and sour chicken
 				sweet and sour pork
 				tabbouleh
+				tacos
 				tandoori chicken
 				tempeh
 				tempura
@@ -1044,9 +1115,12 @@ export const englishProducts: ProductList = {
 				frozen veggie burgers
 			`,
 			dry: `
+				baby food pouch
 				cream of tomato soup
 				cup a soup
 				cup noodles
+				Ella’s Kitchen
+				fajita kit
 				instant noodles
 				mug shot
 				oxtail soup
@@ -1054,6 +1128,8 @@ export const englishProducts: ProductList = {
 				pot noodle
 				risotto kit
 				soup kit
+				Super Noodles
+				taco kit
 				tomato soup
 			`,
 		},
@@ -1168,11 +1244,24 @@ export const englishProducts: ProductList = {
 				stir fry noodles
 			`,
 			dry: `
+				Barilla
+				Ben’s Original
+				De Cecco
+				Garofalo
 				instant porridge
 				oatmeal
+				Panzani
 				porridge
 				porridge pot
 				porridge sachets
+				Quaker oats
+				Rummo
+				sticky rice
+				tapioca pearls
+				textured soya protein
+				Tilda rice
+				Tipiak
+				Uncle Ben’s
 				uncle bens
 			`,
 		},
@@ -1254,8 +1343,13 @@ export const englishProducts: ProductList = {
 		},
 		examples: {
 			dry: `
+				Green Giant sweetcorn
 				heinz beans
+				John West
 				passatta
+				Princes tuna
+				refried beans
+				Spam
 				tom puree
 				tunna
 			`,
@@ -1486,41 +1580,66 @@ export const englishProducts: ProductList = {
 			`,
 			dry: `
 				arrabbiata sauce
+				avocado oil
 				baking spray
 				balsamic glaze
 				black bean sauce
 				branston
+				burger sauce
 				caesar dressing
 				caynne pepper
 				chili flakes
+				chilli oil
 				chilli powdr
+				chimichurri
 				cinamon
+				Colman’s
 				cooking spray
 				cummin
 				dolmio
+				fenugreek
+				Filippo Berio
 				frylight
 				heinz ketchup
 				heinz salad cream
+				Hellmann’s
 				kechup
+				Kikkoman
 				knorr
+				Lea & Perrins
 				lea and perrins
+				liquid smoke
+				Maggi
+				Maille
 				mayonaise
+				miso paste
 				musterd
+				Nando’s sauce
+				nigella seeds
 				oil spray
 				oilve oil
 				oregeno
 				parsley sauce
+				Patak’s
 				pataks
 				peanut oil
 				ragu sauce
 				ranch dressing
+				Reggae Reggae
+				Sarson’s
 				satay sauce
+				Saxa salt
+				Schwartz
+				Sharwood’s
 				sharwoods
 				spaghetti sauce
+				Sriracha Huy Fong
 				stir fry sauce
 				sweet and sour sauce
+				tartare sauce
 				thousand island
 				tumeric
+				Viandox
 				vinager
 			`,
 		},
@@ -1751,25 +1870,35 @@ export const englishProducts: ProductList = {
 			dry: `
 				advent calendar
 				aero
+				After Eight
+				Alpen
 				amaretti
 				angel delight
 				angel slices
 				apple pie filling
 				bar of dark chocolate
+				Belvita
 				biscotti
 				bounty bar
 				caramac
+				Celebrations
 				cherry pie filling
 				choc chips
+				Chocapic
 				chocolate brownie
+				chocolate coins
 				chocolate eggs
 				chocolate fingers
 				chocolate orange
 				christmas pudding
+				Chupa Chups
+				Club biscuits
 				coconut macaroons
 				cola bottles
+				Côte d’Or
 				creme eggs
 				crunchie
+				Crunchy Nut
 				dark chocolate chips
 				double decker
 				dulce de leche
@@ -1777,43 +1906,77 @@ export const englishProducts: ProductList = {
 				fizzy cola bottles
 				fizzy sweets
 				flake
+				Fox’s biscuits
+				Frosties
 				fruit gums
 				fruit winders
+				Fruittella
 				ginger biscuits
 				haribo starmix
+				Hershey’s
+				Hollywood chewing-gum
 				honney
+				Jelly Babies
 				jelly tots
 				kellogg’s
+				Kinder
+				Kinder Bueno
+				Kinder Maxi
+				Kinder Surprise
 				kit kat chunky
+				Knoppers
+				Lindor
+				Lotus Speculoos
+				Lucky Charms
+				M&M’s
 				macarons
 				marmelade
 				mars
 				mcvitie’s
 				mcvities
 				mcvities digestives
+				Mentos
+				Merci
 				meringue nests
+				Milka
+				Milky Way
 				mince pie
 				mini eggs
 				mini rolls
+				Mon Chéri
+				Mr Kipling
+				Nature Valley
 				nutela
 				oat cookies
 				peanut brittle
 				peanut butter biscuits
+				Penguin bars
 				pick and mix
 				pick n mix
 				picnic bar
 				pizzelle
+				Pop-Tarts
 				protein powder
+				Quality Street
+				Raffaello
+				Reese’s
+				Ricola
 				ripple
+				rocky road
 				salted caramel sauce
 				selection box
+				Skittles
+				Smarties
 				sour sweets
 				sponge fingers
+				Starburst
 				starmix
 				stollen
 				sweet jar
+				Tic Tac
 				topic
 				weetbix
+				Werther’s Original
 				wispa
 				yorkie
 			`,
@@ -1893,16 +2056,28 @@ export const englishProducts: ProductList = {
 				tzatziki
 			`,
 			dry: `
+				3D Bugles
+				Bombay mix
 				cheese puffs
 				cheese straws
+				Cheetos
 				frisps
 				hula hoops
+				Jacob’s crackers
 				jacob’s cream crackers
+				Lay’s
+				Mini Cheddars
 				pom bears
+				Popchips
+				pork pies snack pack
 				prawn crackers
 				ritz
+				Skips crisps
 				toffee popcorn
 				triscuits
+				Tuc
+				Twiglets
+				Tyrrells
 				water biscuits
 			`,
 		},
@@ -2032,37 +2207,123 @@ export const englishProducts: ProductList = {
 				strawberry milkshake
 			`,
 			dry: `
+				Absolut
+				alcohol free beer
+				Amaretto
+				Aperol
+				Appletiser
+				Bacardi
 				baileys
+				Ballantine’s
 				barley water
+				Bombay Sapphire
+				Budweiser
+				Buxton water
+				Cabernet Sauvignon
+				Cadbury hot chocolate
+				Campari
+				Capri-Sun
+				Captain Morgan
+				Carling
+				Carlsberg
+				chai
 				champers
+				Chardonnay
+				Chianti
+				Coca
+				Coca Zero
+				Coca-Cola Light
 				cofee
+				Cointreau
+				Corona
+				Desperados
+				Dolce Gusto
+				Douwe Egberts
+				Dr Pepper
 				earl grey tea
+				Evian
 				fever tree
+				Foster’s
+				Fuze Tea
+				Gatorade
+				Get 27
+				Gewurztraminer
 				ginger tea
+				Gordon’s
+				Gordon’s pink gin
 				gordons gin
+				Grand Marnier
 				greentea
 				guinness
+				hard seltzer
+				Havana Club
+				Heineken
+				Highland Spring
+				iced coffee
+				Illy
+				Innocent
 				instant cofee
+				Jack Daniel’s
 				jack daniels
+				Jägermeister
+				John Smith’s
+				Johnnie Walker
+				Kopparberg
+				Kronenbourg
+				Kusmi Tea
+				Lambrusco
+				Lavazza
+				Leffe
 				lemon tea
 				lemonde
 				lipton
+				Lipton Ice Tea
 				lucozade sport
+				Magners
 				malibu
+				Martini
+				Merlot
+				Mogu Mogu
+				Mountain Dew
 				nescafe gold
+				Nespresso
 				nespresso pods
 				nesquik
+				Nestea
+				Oasis drink
 				oj
+				Ovomaltine
+				pale ale
+				Passoã
 				peroni
+				Perrier
+				Pimm’s
+				Pinot grigio
+				Pinot noir
+				Porto
+				Powerade
+				Ramune
 				ribena squash
+				Riesling
+				Rioja
 				robinsons squash
+				San Pellegrino
+				Sauvignon
 				schweppes
+				Senseo
+				Smirnoff
 				sparklin water
+				Starbucks
 				stella artois
 				strongbow
+				Syrah
 				tango orange
+				Tassimo
+				Tropicana
 				typhoo
+				Vittel
 				vodkka
+				Volvic
 				wiskey
 			`,
 		},
@@ -2281,44 +2542,292 @@ export const englishProducts: ProductList = {
 		examples: {
 			dry: `
 				aa batteries
+				aftershave
+				air purifier
+				Air Wick
+				alarm clock
+				Ambi Pur
 				andrex
+				apron
+				Aquafresh
+				aquarium
 				ariel
+				ashtray
+				Avène
+				Axe
+				baby monitor
+				backpack
+				Bakers dog food
+				baking tray
+				Barbie
+				Baygon
+				Bepanthen
+				bibs
+				Bic
+				bin
+				blanket
+				blender
+				blood pressure monitor
+				Blu Tack
+				board game
+				body scrub
+				Bodyform
+				Bold
+				Bonjela
+				book
+				Bounty kitchen roll
+				bowls
+				boxers
+				bra
+				briefs
 				brita filter
+				bucket
+				cake tin
+				Calgon
 				calpol
+				Carmex
+				casserole dish
 				cat litre
+				CeraVe
+				chopping board
 				cif
 				cillit bang
+				clock
+				clothes airer
+				coat
+				colander
 				colgate
+				colouring book
+				comb
+				Comfort softener
+				correction fluid
+				Corsodyl
+				curtains
+				Cushelle
+				cushion
+				cutlery
+				Dash
+				Daz
+				dehumidifier
+				descaler
 				dettol
+				Dettol spray
+				diary
+				dog bed
+				dog bowl
 				dog fod
+				doll
 				domestos
+				dress
+				dressing gown
+				drill
+				dry shampoo
+				Duck toilet
+				dummies
+				Duracell
+				dustpan and brush
+				duvet cover
+				Elastoplast
+				Elmex
+				Elseve
+				Energizer
+				eraser
+				Eucerin
+				exfoliating scrub
+				extension cable
+				face mask
 				fairy liq
+				false nails
+				fan
 				febreze
 				felix
+				filler
+				Finish
 				finish tablets
+				fitted sheet
+				Flash cleaner
+				flask
+				folder
+				food storage containers
+				Garnier
+				Gaviscon
+				geraniums
+				gift card
 				gillette
+				gloves
+				hair mask
+				hair spray
+				hairbrush
+				hammer
 				harpic
+				hat
+				Head & Shoulders
+				heater
+				Herbal Essences
+				highlighters
+				hoodie
+				hooks
+				hose
+				Hot Wheels
+				Huggies
+				Iams
+				Imperial Leather
+				incense
+				insoles
+				iPhone
+				iron
+				ironing board
+				jacket
+				jeans
+				jigsaw puzzle
+				Johnson’s baby
+				jumper
+				kettle
 				kleenex
+				knee support
+				knickers
+				knives
+				Kotex
+				L’Oréal
+				La Roche-Posay
+				labels
+				lamp
+				laundry basket
 				led bulbs
+				leggings
+				Lego
+				Lemsip
+				lilies
+				Listerine
 				loo roll
+				lubricant
+				Lynx
+				magazine
+				marker pens
+				masking tape
+				mattress
+				Maybelline
+				mirror
 				mr muscle
+				Mr. Proper
+				mug
+				nail varnish
+				nails
+				Nana
 				nappys
 				nurofen
+				oven gloves
+				paint
+				paint brush
 				pampers
 				panadol
+				Pantene
+				paper clips
+				Parodontax
+				Pattex
 				pedigree
+				pencil sharpener
 				persil
+				Persil washing powder
 				pet food
+				Philips Hue
+				photo frame
+				pill box
+				pillowcase
+				placemats
+				plant food
+				plasters box
+				plates
+				play dough
+				playing cards
+				Playmobil
+				Plenty
+				plug adaptor
 				post-it
+				pot plant
+				Pritt
+				puppy pads
+				pyjamas
+				Radox
+				Raid
+				rawhide chews
+				reading glasses
+				reed diffuser
+				Rennie
+				Rexona
+				ribbon
+				Right Guard
+				roses
+				ruler
+				salad bowl
+				sandals
+				Sanex
+				saucepan
+				Savlon
+				scarf
+				school bag
+				scratching post
+				secateurs
 				sellotape
+				Sensodyne
+				serum
+				sewing kit
 				shampo
+				Sharpie
+				shirt
+				shoe laces
+				shoes
+				shorts
+				Signal
+				Simple face wipes
+				Skip
+				skirt
+				slippers
+				soft toy
+				Spontex
+				Stabilo
+				stain remover
+				stapler
+				step ladder
+				Strepsils
+				Sudocrem
+				suitcase
 				superglue
+				Sure deodorant
+				Surf
+				swimsuit
+				tablecloth
+				Tena Lady
+				throw
+				timer
+				Timotei
 				tinfoil
+				tissue paper
+				toaster
+				toner
 				toothpast
+				torch
+				trainers
+				TRESemmé
+				trousers
 				tupperware
 				tylenol
 				vanish
+				Varta
+				Veet
+				Viakal
+				vibrator
+				Vichy
+				Vicks
+				wallet
+				water bottle
+				WD-40
 				whiskas
+				Wilkinson
+				wine glasses
+				Yankee Candle
+				Ziploc
+				Zoflora
 			`,
 		},
 	},

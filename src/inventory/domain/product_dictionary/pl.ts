@@ -437,26 +437,46 @@ export const polishProducts: ProductList = {
 				0,25 kg szynki
 				0,5 kg filetów z kurczaka
 				1 kurczak 1,5 kg
+				baranina
+				Berlinki
+				Drobimex
+				dziczyzna
+				dzik
 				fil. z indyka
 				fil. z kurczaka
+				Indykpol
+				jeleń
 				karkówka wp.
 				kiełb. krak.
 				kiełb. myśliwska
 				kiełb. śląska
+				korpus z kurczaka
+				Krakus
 				kurczka
+				metka
 				mięso mielon.
+				Morliny
 				Morliny kiełbasa
 				Morliny parówki
+				ozorki
 				pasztet pieczony
 				pierś z kurcz.
 				plasterki szynki
+				podudzia
 				pół kilo mięsa mielonego
+				pręga wołowa
+				smalec
+				Sokołów
 				Sokołów parówki
 				szynka wieprzowa
 				szynka wp.
+				Tarczyński
 				Tarczyński kabanosy
 				Tarczyński parówki
+				tatar
+				wątróbka
 				wieprzowina mielona
+				wołowina gulaszowa
 				wołowina mielona
 			`,
 		},
@@ -554,7 +574,23 @@ export const polishProducts: ProductList = {
 				tuńczyk mrożony
 			`,
 		},
-		examples: {},
+		examples: {
+			fresh: `
+				kawior
+				matjasy
+				mule
+				raki
+				rolmopsy
+				sałatka śledziowa
+				sola
+				szprotki wędzone
+				węgorz
+			`,
+			frozen: `
+				filety z mintaja mrożone
+				Frosta paluszki
+			`,
+		},
 	},
 	dairy: {
 		usual: [
@@ -660,21 +696,35 @@ export const polishProducts: ProductList = {
 				400 g sera feta
 				500 g twarogu
 				6 jajek wiejskich
+				Actimel
+				Activia
 				Almette serek
+				Alpro
 				Ayran
+				Babybel
 				Bakoma deser
+				Bakuś
+				Boursin
+				bryndza
+				budyń gotowy
 				ćwiartka masła
 				ćwierć kilo sera
+				Danette
 				Danio truskawkowe
 				Danio Vanilla
+				Danone
 				Danone Actimel
 				Danone Activia
 				Danone Danonki
+				Delma
+				Galbani
+				Hochland
 				Hochland plastry
 				Hochland serek
 				jog. grecki 0%
 				jog. nat.
 				jog. owocowy 150 g
+				Jogobella
 				Jogurt Activia naturalna
 				Jogurt bez laktozy
 				Jogurt Danone Bio
@@ -690,35 +740,49 @@ export const polishProducts: ProductList = {
 				Jogurt z granolą
 				Jogurt z musli
 				Jogurt Zott Primo
+				Kasia margaryna
 				Kasztelan Gouda
 				kefir 2%
 				kefor
+				Kiri
+				kisiel gotowy
 				kostka masła 200 g
 				kostka masła 82%
+				La Vache qui rit
+				Leerdammer
+				Lurpak
+				Łaciate masło
 				Łowicz mleko
 				masło czosnkowe
 				masło ziołowe
+				Milandia
 				mleko 2 proc
 				mleko 3,2 proc
 				Mlekovita jogurt
+				Mlekovita ser
 				Mlekovita śmietana
+				Monte
 				Mozzarella di bufala
 				Mozzarella do pizzy
 				Mozzarella kulki
 				Mozzarella w zalewie
 				Müller jogurt
+				Oikos
 				Oscypek wędzony
 				Osełka masła
 				paczka 6 jaj
 				Parmigiano reggiano
 				Philadelphia klasyczny
 				Philadelphia light
+				Piątnica
 				Piątnica ricotta
 				President Brie
 				President Camembert
 				President masło extra
 				President Mozzarella
+				Rama
 				Redykołka
+				Saint Agur
 				Ser Burrata
 				Ser Cheddar Mature
 				Ser feta w zalewie
@@ -759,16 +823,25 @@ export const polishProducts: ProductList = {
 				Twarożek z rzodkiewką
 				Twaróg sernikowy
 				Twaróg wiejski
+				Yakult
+				Zott
 				Zott Jogobella
 				Zott Monte
+				zsiadłe mleko
 			`,
 			dry: `
 				0,5 l śmietanki 30
+				Bebiko
+				Bebilon
+				Łaciate UHT
 				masło w puszce
 				mleko kokosowe w kartonie
 				mleko kokosowe w puszce
+				mleko modyfikowane
 				mleko w proszku
 				mleko zagęszczone słodzone
+				Nido
+				Oatly
 				śmietanka kokosowa
 			`,
 		},
@@ -934,34 +1007,45 @@ export const polishProducts: ProductList = {
 				6 bułek kajzerek
 				8 tortilli
 				bułka cynamonowa
+				bułka tarta świeża
 				bułka z jagodami
 				bułka z powidłami
 				bułka z rodzynkami
+				bułki do hot dogów
 				drożdże śwież.
 				drożdżówka z jagodami
 				drożdżówka z makiem
 				drożdżówka z serem
 				kostka 100 g drożdży
 				kostka 50 g drożdży
+				lawasz
+				obwarzanki
 				pączki z różą
 				pół bochenka chleba
 				rogal z makiem
 				rogalik z czekoladą
+				zapiekanka bagietka
 			`,
 			dry: `
 				2 kg mąki pszennej
 				500 g mąki pszennej
+				andruty
+				aromat waniliowy
 				bakalie na ciasto
 				ciasto biszkoptowe w proszku
 				cuk. puder
 				cukier w kostkach
 				cukier z wanilią
 				cukr. puder
+				Delecta
 				Dr. Oetker drożdże
 				Dr. Oetker mąka
+				Dr. Oetker proszek
 				Dr. Oetker wanilina
 				kakao w proszku
 				kruszonka z cynamonem
+				masa krówkowa
+				masa makowa
 				masło kakaowe
 				mąk. pszenna
 				mąk. ziemn.
@@ -971,10 +1055,13 @@ export const polishProducts: ProductList = {
 				mieszanka do pancakes
 				mieszanka na naleśniki
 				mieszanka na pierniki
+				paluszki grissini
 				proszek do piecz.
+				proszek do pieczenia ciast
 				saszetka 20 g drożdży
 				saszetka 7 g drożdży
 				wafle tortowe
+				Winiary żelatyna
 				Żelfix
 			`,
 		},
@@ -1090,9 +1177,11 @@ export const polishProducts: ProductList = {
 				ciasto na strudel
 				ciasto na wafle
 				ciasto parzone
+				dim sum
 				dwie porcje pierogów
 				falafel
 				fasolka z boczkiem
+				flaczki
 				flaki wołowe
 				frytki z McDonalda
 				gołąbki w sosie pomidorowym
@@ -1112,6 +1201,7 @@ export const polishProducts: ProductList = {
 				karp po żydowsku
 				karp w galarecie
 				kaszanka z cebulą
+				kebab
 				kebab w bułce
 				kebab w pita
 				kluski leniwe z cukrem
@@ -1119,9 +1209,11 @@ export const polishProducts: ProductList = {
 				kotlet de volaille
 				kotlet drobiowy panierowany
 				kotlet schabowy panierowany
+				kotlety mielone
 				kotlety rybne
 				krem z dyni z pestkami
 				krem z kalafiora
+				krokiety
 				krokiety z kapustą
 				krokiety z mięsem
 				kurczak teriyaki
@@ -1135,6 +1227,7 @@ export const polishProducts: ProductList = {
 				mizeria
 				naleśniki z mięsem
 				naleśniki z serem
+				onigiri
 				pad thai
 				pad thai w kartonie
 				paella
@@ -1158,9 +1251,11 @@ export const polishProducts: ProductList = {
 				pizza z salami
 				pizza z szynką i pieczarkami
 				placki po węgiersku
+				placki ziemniaczane
 				placki ziemniaczane z cebulą
 				plov
 				plov z baraniną
+				poke bowl
 				pomidorówka z makaronem
 				porcja 150 g sałatki
 				porcja 300 g bigosu
@@ -1196,6 +1291,7 @@ export const polishProducts: ProductList = {
 				tofu w sosie teriyaki
 				tom kha gai
 				tom yum
+				uszka
 				wok z kurczakiem
 				zapiekane ziemniaki
 				zapiekanka z pieczarkami
@@ -1226,8 +1322,10 @@ export const polishProducts: ProductList = {
 				falafele mrożone
 				gołąbki mrożone
 				gotowy obiad mrożony
+				Guseppe pizza
 				gyros mrożony
 				kapusta z grochem mrożona
+				knedle mrożone
 				kotlety schabowe mrożone
 				kurczak nuggets mrożony
 				kurczak w panierce mrożony
@@ -1247,6 +1345,7 @@ export const polishProducts: ProductList = {
 				pizza mrożona Italia
 				pizza pepperoni mrożona
 				pulpety mrożone
+				pyzy mrożone
 				risotto mrożone
 				rosół mrożony
 				ryba w panierce mrożona
@@ -1259,13 +1358,21 @@ export const polishProducts: ProductList = {
 				zupa minestrone mrożona
 			`,
 			dry: `
+				barszcz w proszku
+				Bobovita
+				Gerber
+				Gorący Kubek
 				gotowa zupa w kartonie
 				gotowe danie w kartonie
+				kaszka dla dzieci
+				Knorr zupa
 				Knorr zupa krem
 				Knorr zupa pomidorowa
 				krem z pomidorów w kartonie
 				Maggi zupa
+				obiadek w słoiczku
 				ramen instant
+				Vifon
 				Winiary zupa
 				Winiary żurek
 				zupa błyskawiczna
@@ -1273,6 +1380,7 @@ export const polishProducts: ProductList = {
 				zupa krem pomidorowy w proszku
 				zupa krem w proszku
 				zupa miso błyskawiczna
+				zupa w proszku
 				żurek w proszku
 			`,
 		},
@@ -1373,6 +1481,10 @@ export const polishProducts: ProductList = {
 			`,
 		},
 		examples: {
+			fresh: `
+				kopytka świeże
+				świeży makaron
+			`,
 			dry: `
 				1 kg kaszy gryczanej
 				1 kg makaronu
@@ -1381,16 +1493,34 @@ export const polishProducts: ProductList = {
 				400 g makaronu
 				500 g makaronu
 				500 g płatków owsianych
+				Barilla
 				Barilla penne
 				Barilla spaghetti
+				Ben’s Original
+				Britta ryż
+				De Cecco
+				Garofalo
+				kasza bulgur
+				kasza kuskus
 				kg soczewicy
+				kotlety sojowe
+				Kupiec
+				Lubella
 				Lubella spaghetti
 				Lubella świderki
+				Malma
 				opakowanie 250 g kaszy
+				otręby
 				paczka 1 kg makaronu
 				paczka 500 g spaghetti
+				Panzani
 				płatki owsian.
 				purée w proszku
+				Rummo
+				ryż w woreczkach
+				Sonko
+				Tipiak
+				Uncle Ben’s
 			`,
 		},
 	},
@@ -1490,28 +1620,39 @@ export const polishProducts: ProductList = {
 				bigos z puszki
 				Bonduelle fasolka szparagowa
 				Bonduelle groszek konserwowy
+				Bonduelle kukurydza
 				Bonduelle kukurydza konserwowa
 				Bonduelle mieszanka warzyw
+				buraczki
 				chili con carne w puszce
 				czerwone curry w puszce
 				danie gotowe w puszce
 				danie gotowe w słoiku
 				fasolka po bretońsku w puszce
 				flaki w słoiku
+				Graal
 				groch z kiełbasą w puszce
 				groszek konserw.
+				Krakus ogórki
 				kukur. konserw.
 				leczo w słoiku
+				Lisner konserwa
+				ogórki kiszone w słoiku
+				papryka konserwowa
 				pasta z tuńczyka
+				pieczarki marynowane
 				pom. krojone
 				pomid. krojone
 				pomid. w puszce
+				Pudliszki fasolka
 				Pudliszki passata
 				puszka 400 g ciecierzycy
 				puszka 400 g fasoli
 				puszka 400 g pomidorów
 				puszka 425 g kukurydzy
+				Rolnik
 				słoik 350 g kapusty kiszonej
+				szprotki w pomidorach
 				zupa grzybowa w słoiku
 				zupa jarzynowa w puszce
 				zupa pomidorowa w słoiku
@@ -1746,22 +1887,34 @@ export const polishProducts: ProductList = {
 				bułka tart.
 				cebulka smażona do posypania
 				cebulka smażona w płatkach
+				Cieszyńska sól
+				czarnuszka
 				Heinz ketchup
 				Heinz majonez
 				Heinz musztarda
+				Hellmann’s
 				Hellmann’s majonez
 				Hellmann’s majonez light
+				Kamis
 				Kamis musztarda
 				Kamis sos
+				Kielecki majonez
+				Kikkoman
+				Knorr bulion
 				Knorr fix
 				Knorr kostka
 				Knorr sos holenderski
 				kolendra mielona
 				koncentrat imbirowy
 				kostka bulionowa
+				Kotlin
 				Krakus ketchup
+				Kujawski
+				Lea & Perrins
+				Maggi
 				Maggi kostka
 				Maggi sos
+				Maille
 				majonez czosnkowy
 				majonez z oliwą
 				mieszanka pieprzów
@@ -1775,6 +1928,7 @@ export const polishProducts: ProductList = {
 				ocet z miodem
 				oliw. extra
 				oliw. z oliwek
+				Oliwa Monini
 				pasta miso
 				pasta sezamowa
 				pasta z pomidorów suszonych
@@ -1782,31 +1936,41 @@ export const polishProducts: ProductList = {
 				pom. koncentrat
 				pom. suszone
 				pomidory suszone w oleju
+				Prymat
 				przyprawa do bigosu
 				przyprawa do kebaba
 				przyprawa do pierogów
 				przyprawa do pizzy
 				przyprawa do tacos
+				przyprawa gyros
+				Pudliszki ketchup
 				Pudliszki ketchup łagodny
 				Pudliszki koncentrat
+				Roleski
 				rosół w kostce
 				słoik 480 g ogórków konserwowych
 				słoik 900 g ogórków
 				sos chilli słodki
 				sos do grilla
+				sos do sałatek
 				sos do spaghetti w proszku
 				sos grzybowy w proszku
+				sos słodko-kwaśny
 				sos śmietanowy w proszku
 				sos w proszku
 				Sriracha
+				Sriracha Huy Fong
 				Tabasco
 				tubka 200 g koncentratu
 				tubka 70 g koncentratu pomidorowego
+				Viandox
+				Winiary majonez
 				Winiary przyprawa do kurczaka
 				Winiary sos
 				Winiary sos do spaghetti
 				Winiary sos pieczeniowy
 				wiśnie w occie
+				żurawina do mięs
 			`,
 		},
 	},
@@ -1930,54 +2094,93 @@ export const polishProducts: ProductList = {
 				tort czekoladowy
 			`,
 			frozen: `
+				Ben & Jerry’s
+				Calippo
+				Cornetto
 				gofry mrożone
+				Häagen-Dazs
+				Magnum
 			`,
 			dry: `
+				After Eight
 				ananas w syropie
 				babka cytrynowa
 				babka piaskowa
+				Belvita
+				Bounty
 				brownie
 				brownie domowe
 				brzoskwinie w syropie
+				Celebrations
+				Cheerios
+				Chocapic
 				chrust
 				Chupa Chups
 				ciast. maślane
 				ciasteczka kakaowe
 				ciasteczka owsiane
+				Coco Pops
+				Côte d’Or
 				cukierki czekoladowe
 				cukierki toffi
 				czek. gorz.
 				czek. mleczna
+				Delicje
+				delicje szampańskie
+				Digestive
 				Dr. Oetker galaretka
 				Dr. Oetker pudding
 				faworki
 				Ferrero
+				Ferrero Rocher
 				Fishermans Friend
+				Frosties
+				Fruittella
 				gofry belgijskie
 				Goplana
 				gruszki w syropie
+				Grześki
 				Grześki waflowe
+				guma do żucia
 				Halls
+				Haribo
 				Haribo Goldbears
 				Haribo Happy Cola
+				Hit ciastka
+				Hollywood chewing-gum
 				Hubba Bubba
 				jagody w syropie
 				Jelly Belly
+				Jeżyki
 				Jutrzenka
 				kandyzowana skórka pomarańczy
 				keks z bakaliami
+				Kellogg’s
+				Kinder
+				Kinder Bueno
 				Kinder Delice
 				Kinder Maxi
 				Kinder Pingui
+				Kinder Surprise
 				kisiel owocowy
 				kisiel w proszku
 				Kit Kat
+				KitKat
+				Knoppers
 				Krakus dżem
 				krówka mleczna
 				krówki mleczne
+				Kukułki
 				landrynki
 				Lindor
+				Lindt
 				Lindt czekolada
+				Lotus Speculoos
+				Lubisie
+				Łowicz dżem
+				M&M’s
+				Maltesers
+				Mamba
 				marcepan z migdałów
 				Mars
 				masło migdałowe
@@ -1987,29 +2190,49 @@ export const polishProducts: ProductList = {
 				Mentos
 				Merci
 				Michałki
+				Mieszanka krakowska
+				mikołaj czekoladowy
+				Milka
+				Milky Way
 				Mon Chéri
 				morele w syropie
+				Nature Valley
+				Nimm2
 				Orbit
+				Oreo
 				Ovomaltine krem
 				owoce w syropie
+				Pawełek
+				Petitki
 				piernik toruński
+				pisanki czekoladowe
+				powidła
 				Princessa
 				Ptasie mleczko
+				Quality Street
 				Raffaello
+				Ricola
 				Ritter Sport
+				sezamki
 				sękacz
 				Skittles
 				słoik 250 g miodu
 				słoik 400 g nutelli
+				Smarties
 				Snickers
+				Special K
 				Tic Tac
 				Toblerone
 				Toffifee
 				Twix
 				wafle belgijskie
+				Wawel czekolada
+				Wedel
 				Werther’s
+				Werther’s Original
 				Winiary budyń
 				Winiary galaretka
+				Winiary kisiel
 				wiśnie w syropie
 			`,
 		},
@@ -2070,12 +2293,34 @@ export const polishProducts: ProductList = {
 				guacamole
 			`,
 			dry: `
+				3D Bugles
+				Bakalland
+				Beskidzkie
+				Cheetos
+				Chio
 				chipsy cebulowe
 				chipsy czosnkowe
 				chipsy paprykowe
+				Crunchips
+				Doritos
+				Felix orzeszki
+				Lajkonik
+				Lay’s
+				Lay’s Maxx
 				mieszanka bakalii
 				mieszanka orzechów i suszonych owoców
+				mieszanka studencka
+				nachosy
+				orzeszki ziemne
+				popcorn do mikrofalówki
+				precelki
+				Pringles
+				Ritz
 				słoik 300 g oliwek
+				słonecznik
+				talarki
+				Tuc
+				Tyrrells
 			`,
 		},
 	},
@@ -2222,19 +2467,55 @@ export const polishProducts: ProductList = {
 				2 butelki coli
 				2 x 0,5 l wody
 				6 x 1,5 l wody
+				7Up
+				Absolut
+				Amarena
+				Amaretto
+				Aperol
+				Bacardi
+				Baileys
+				Ballantine’s
 				Bifix
+				Bombay Sapphire
+				Budweiser
 				butelka 0,7 l wódki
 				butelka 0,75 l wina
 				butelka 1,5 l coli
 				butelka 2 l coli
+				Cabernet Sauvignon
+				Campari
 				cappuccino w proszku
+				Capri-Sun
+				Captain Morgan
+				Carlsberg
+				Chardonnay
+				Chianti
 				Cisowianka
+				Coca
+				Coca Zero
 				Coca-Cola Light
 				Coca-Cola Zero
+				Cointreau
+				Corona
 				czekolada do picia
+				Desperados
 				Dilmah
+				Dolce Gusto
 				Evian
 				Fanta pomarańczowa
+				Fortuna sok
+				Fuze Tea
+				Gatorade
+				Get 27
+				Gewurztraminer
+				Gordon’s
+				Grand Marnier
+				grzaniec
+				Guinness
+				hard seltzer
+				Havana Club
+				Heineken
+				Hellena oranżada
 				Hellena sok
 				herb. ekspr.
 				Herbapol zioła
@@ -2247,8 +2528,15 @@ export const polishProducts: ProductList = {
 				herbata z pigwą
 				herbatka dla dzieci
 				herbatka ziołowa
+				Hortex
+				Illy
+				Inka
+				Innocent
 				izotonik
+				Jack Daniel’s
 				Jacobs 3w1
+				Jägermeister
+				Johnnie Walker
 				karton 1 l soku pomarańczowego
 				karton 2 l soku jabłkowego
 				kawa 3w1
@@ -2258,43 +2546,99 @@ export const polishProducts: ProductList = {
 				kompot wieloowocowy
 				kompot z truskawek
 				kompot z wiśni
+				Kronenbourg
+				Kropla Beskidu
+				Książęce
 				Kubuś Smoothie
+				Kusmi Tea
+				kwas chlebowy
+				Lambrusco
+				Lavazza
+				Lech
+				Leffe
 				lemoniada cytrynowa
+				Lipton Ice Tea
 				Lipton Yellow Label
+				Loyd
+				Malibu
+				Martini
 				matcha
+				Merlot
+				Minutka
+				Mogu Mogu
 				Monster
+				Monster Energy
 				mrożona herbata
 				Muszynianka
+				Nałęczowianka
 				napój owocowy
 				napój z bzu
 				Nescafé 3w1
 				Nescafé Classic
 				Nescafe Dolce Gusto
+				Nespresso
 				Nesquik kakao
+				Nestea
+				Okocim
+				oranżada
 				Oshee witaminowa
 				Ovomaltine
+				Passoã
 				Pepsi Max
+				Perła
+				Peroni
 				Perrier
 				Pickwick
+				Pinot grigio
+				Pinot noir
+				podpiwek
+				Porto
+				Powerade
+				Prima kawa
 				puszka 0,5 l piwa
 				puszka 330 ml coli
+				Ramune
 				Red Bull Energy
+				Riesling
+				Rioja
+				Saga herbata
 				San Pellegrino
+				Sauvignon
+				Senseo
+				Smirnoff
 				sok z cytryny w butelce
 				sok z kiszonej kapusty
 				sok z limonki
+				Somersby
+				Soplica
 				Sprite Zero
+				Starbucks
+				Stella Artois
+				Syrah
 				syrop bzowy dla dzieci
 				syrop cytrynowy do herbaty
 				syrop malinowy do wody
 				syrop z cebuli
+				Tassimo
 				Tchibo Family
 				Tetley
+				Tiger
+				Tropicana
 				Twinings
 				Tymbark wieloowocowy
+				Tyskie
+				Vittel
+				Volvic
+				Warka
+				Wyborowa
 				zgrzewka 6 piw
 				zgrzewka piwa 0,5 l
 				zielona herbata z miętą
+				Żołądkowa Gorzka
+				Żubr
+				Żubrówka
+				Żywiec
+				Żywiec Zdrój
 			`,
 		},
 	},
@@ -2540,11 +2884,240 @@ export const polishProducts: ProductList = {
 		},
 		examples: {
 			dry: `
+				Adidas żel
+				Air Wick
+				Ambi Pur
 				apap
+				Avène
+				Axe
+				Bambino
+				Barbie
+				Barwa
+				Baygon
+				Bella podpaski
+				Bepanthen
+				Biały Jeleń
+				Bic
+				bidon
+				biustonosz
+				Blend-a-med
+				blender
+				bluza
+				bokserki
 				brita
+				Bryza
+				budzik
+				buty
+				Calgon
+				Carmex
+				cedzak
+				CeraVe
+				Chappi
+				Cilit
+				ciśnieniomierz
+				Clin
+				Cocolino
+				czajnik
+				czapka
+				Dada pieluchy
+				Dash
+				deska do krojenia
+				deska do prasowania
+				Dolina Noteci
+				Dosia
+				drabinka
+				drapak
+				Duracell
+				E proszek
+				Elmex
+				Elmex Junior
+				Elseve
+				Energizer
+				etykiety
+				Eucerin
+				Fa
+				farba
+				fartuch
+				Finish
+				flamastry
+				forma do ciasta
+				Foxy
+				garnek
+				Garnier
+				gazeta
+				gra planszowa
+				Gripex
+				grzebień
+				grzejnik
+				gumka do ścierania
+				gwiazda betlejemska
+				gwoździe
+				haczyki samoprzylepne
+				Head & Shoulders
+				Hot Wheels
+				Huggies
+				Ibuprom
+				iPhone
+				Jan Niezbędny
+				jeansy
+				K2r
+				kadzidełka
+				kalendarz
+				kapcie
+				karta podarunkowa
+				karty do gry
+				koc
+				kolorowanka
+				korektor
+				kosz na pranie
+				kosz na śmieci
+				koszula
+				kość dla psa
+				Kropelka
+				książka
+				kubki
+				kurtka
+				L’Oréal
+				La Roche-Posay
+				Lacalut
+				lakier do włosów
+				lalka
+				lampa
+				latarka
+				legginsy
+				Lego
+				linijka
+				Listerine
+				lubrykant
+				Ludwik płyn
+				Luksja
+				lustro
+				majtki
+				maseczka do twarzy
+				maska do włosów
+				maskotka
 				masło shea
+				materac
+				Maybelline
+				miska dla psa
+				młotek
+				Mola
+				Mr. Proper
+				naczynie żaroodporne
+				Nana
+				Naturella
+				niania elektroniczna
+				Nivea Baby
+				noże
+				obrus
+				Octenisept
+				odplamiacz
+				odżywka w sprayu
+				okulary do czytania
+				Old Spice
+				Paclan
+				Pantene
+				Parodontax
+				Pattex
+				peeling
+				pelargonie
+				pędzel
+				Philips Hue
+				piżama
+				plastelina
+				Plastry Viscoplast
+				Playmobil
+				plecak
+				płaszcz
+				pochłaniacz wilgoci
+				podkładki na stół
+				poduszka ozdobna
+				Polopiryna
+				popielniczka
+				portfel
+				poszewka
+				poszwa
+				Pritt
+				prześcieradło
+				pudełko na leki
+				Pur
+				puzzle
+				Raid
+				ramka na zdjęcia
+				Regina papier
+				Rex proszek
+				Rexona
+				rękawiczki
+				roślina doniczkowa
+				róże
+				Rutinoscorbin
+				salaterka
+				Sanex
 				scotch
+				segregator
+				sekator
+				Sensodyne
+				serum
+				Sidolux
+				Signal
+				Silan
+				Skip
+				spinacze
+				spodnie
+				Spontex
+				spódnica
+				stabilizator kolana
+				Stabilo
+				strój kąpielowy
+				suchy szampon
+				sukienka
+				suszarka na pranie
+				sweter
+				szalik
+				szczotka do włosów
+				szklanki
+				szlafrok
+				sznurowadła
+				szpachla
+				sztućce
+				szufelka
+				śliniak
+				talerze
+				taśma malarska
+				temperówka
+				termos
+				Timotei
+				tipsy
+				tonik do twarzy
+				tornister
+				toster
 				tupperware
+				Tytan
+				Varta
+				Veet
+				Velvet
+				Vichy
+				Vizir
+				walizka
+				wąż ogrodowy
+				WD-40
+				wentylator
+				wibrator
+				wiertarka
+				Wilkinson
+				wkładki do butów
+				woda po goleniu
+				Woolite Perła
+				wstążka
+				Yplon
+				zakreślacze
+				zasłony
+				zegar
+				zestaw do szycia
+				Ziaja
+				Ziploc
+				zszywacz
+				żelazko
 			`,
 		},
 	},
