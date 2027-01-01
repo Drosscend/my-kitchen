@@ -1,9 +1,12 @@
 import { GoogleDriver } from '@adonisjs/ally/drivers/google';
+import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { ResumeSession } from '#identity/actions/resume_session';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { resetState } from '#tests/helpers/state';
 import { createGoogleUser, createUser, storedUser, TEST_PASSWORD } from '#tests/helpers/users';
+import type { ApiResponse } from '@japa/api-client';
 
 const STATE = 'a-state-value';
 
@@ -24,6 +27,12 @@ function fakeGoogleProfile(profile: { sub: string; email: string }) {
 	return () => {
 		GoogleDriver.prototype.user = original;
 	};
+}
+
+async function userOfSession(response: ApiResponse) {
+	const resumeSession = await app.container.make(ResumeSession);
+
+	return resumeSession.execute({ sessionId: response.session().auth_web });
 }
 
 test.group('Google sign-in', (group) => {
@@ -60,7 +69,8 @@ test.group('Google sign-in', (group) => {
 		assertRedirectedTo(response, '/inventory');
 		response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'google' } });
 		const adaAccount = await storedUser('ada@example.com');
-		assert.equal(response.session().auth_web.split('.')[0], adaAccount?.id);
+		const signedIn = await userOfSession(response);
+		assert.equal(signedIn?.id, adaAccount?.id);
 		assert.equal(adaAccount?.name, 'Ada');
 	});
 
@@ -74,7 +84,8 @@ test.group('Google sign-in', (group) => {
 
 		assertRedirectedTo(response, '/inventory');
 		response.assertFlashMissing('event');
-		assert.equal(response.session().auth_web.split('.')[0], user.id);
+		const signedIn = await userOfSession(response);
+		assert.equal(signedIn?.id, user.id);
 		const adaAccount = await storedUser('ada@example.com');
 		assert.equal(adaAccount?.google_id, 'google-ada');
 	});

@@ -6,6 +6,7 @@ import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '#identity/domain/passw
 import { hashSecureToken, type InvalidTokenError } from '#identity/domain/secure_token';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { PasswordResetTokenRepository } from '#identity/repositories/password_reset_token_repository';
+import { SessionRepository } from '#identity/repositories/session_repository';
 import { UserRepository } from '#identity/repositories/user_repository';
 import { PasswordWriter } from '#identity/services/password_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -29,6 +30,7 @@ export class ResetPassword {
 	constructor(
 		private readonly users: UserRepository,
 		private readonly tokens: PasswordResetTokenRepository,
+		private readonly sessions: SessionRepository,
 		private readonly passwords: PasswordWriter,
 		private readonly transactions: TransactionManager,
 	) {}
@@ -56,6 +58,7 @@ export class ResetPassword {
 
 			const passwordHash = await hash.make(validated.password);
 			const user = await this.passwords.replace(userId, passwordHash);
+			await this.sessions.deleteForUser(userId);
 
 			return ok(user);
 		});

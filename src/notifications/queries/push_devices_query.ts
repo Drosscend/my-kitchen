@@ -1,5 +1,5 @@
 import { inject } from '@adonisjs/core';
-import { isMobileSystem } from '#notifications/domain/device';
+import { isMobileSystem } from '#identity/domain/device';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
 

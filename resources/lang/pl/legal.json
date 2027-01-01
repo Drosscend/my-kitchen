@@ -1,7 +1,7 @@
 {
 	"translation": "Ta strona jest tłumaczeniem: wiążąca jest wyłącznie wersja francuska.",
 	"title": "Informacje prawne",
-	"updated": "Aktualizacja: 31 grudnia 2026",
+	"updated": "Aktualizacja: 1 stycznia 2027",
 	"publisher": {
 		"title": "Wydawca serwisu",
 		"text": "Wydawcą serwisu Mon Garde-Manger jest osoba prywatna, Kévin Véronési, odpowiedzialna także za publikację treści.",
@@ -64,6 +64,7 @@
 		"push_title": "Powiadomienia",
 		"push": "Jeśli włączysz powiadomienia na urządzeniu, aplikacja przechowuje jego nazwę, na przykład Chrome na Windows, adres powiadomień podany przez przeglądarkę i jej klucze szyfrujące. Służą do przypomnień o datach ważności, alertów bezpieczeństwa, zaproszeń, nowości w aplikacji oraz informowania o rozpoczęciu gotowania i o tym, że ktoś dołączył do domu lub go opuścił. Wiadomości są szyfrowane i przechodzą przez usługę powiadomień twojej przeglądarki (Google, Apple, Mozilla lub Microsoft), czasem poza Unią Europejską. Urządzenie możesz usunąć w każdej chwili na swoim koncie.",
 		"security_title": "Bezpieczeństwo",
+		"sessions": "Dla każdego urządzenia zalogowanego na twoje konto aplikacja przechowuje nazwę przeglądarki i systemu, na przykład Chrome na Windows, oraz datę ostatniego użycia. Ani adres IP, ani lokalizacja nie są zapisywane.",
 		"security": "Aby ograniczyć nadużycia, twój adres IP służy do liczenia prób logowania, rejestracji i wysyłania e-maili. Licznik pozostaje w pamięci, nigdy nie trafia do bazy danych i jest kasowany najpóźniej po godzinie.",
 		"audience_title": "Statystyki odwiedzin",
 		"audience": "Serwis mierzy ruch za pomocą narzędzia <umami>Umami</umami>, hostowanego przez wydawcę. Umami nie zapisuje plików cookie i nie zbiera danych osobowych: statystyki są anonimowe i zbiorcze, więc zgoda nie jest potrzebna.",
@@ -83,6 +84,7 @@
 		"content": "Spiżarnia, lista zakupów, zakupy i przepisy: dopóki istnieje ich dom. Dom, w którym nie ma nikogo poza tobą, jest usuwany razem z kontem. Wspólny dom zostaje u pozostałych domowników, z całą zawartością.",
 		"links": "Linki potwierdzające adres: 24 godziny. Linki do resetowania hasła: 1 godzina.",
 		"cooking": "Udostępnione sesje gotowania: niedostępne 6 godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie usuwane przy uruchomieniu innej sesji.",
+		"sessions": "Zalogowane urządzenia: do wylogowania albo do nocy po 30 dniach bez użycia.",
 		"devices": "Urządzenia z powiadomieniami: do ich usunięcia albo do anulowania subskrypcji przez przeglądarkę.",
 		"reminders": "Wysłane przypomnienia: do następnego dnia po usunięciu opakowania.",
 		"assistants": "Dostęp asystentów: do cofnięcia, najwyżej rok. Dostęp nieużywany przez 30 dni wygasa samoczynnie.",

@@ -161,17 +161,33 @@ test.group('Account', (group) => {
 	test('a password change signs out the other devices only', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 
-		const change = await client.post('/account/password').loginAs(user).form({
+		const phone = await client.post('/login').form({ email: user.email, password: TEST_PASSWORD });
+		const laptop = await client.post('/login').form({ email: user.email, password: TEST_PASSWORD });
+		const before = await client.get('/account').withSession(phone.session());
+
+		await client.post('/account/password').withSession(laptop.session()).form({
 			currentPassword: TEST_PASSWORD,
 			password: 'a-new-password',
 			passwordConfirmation: 'a-new-password',
 		});
 
-		const sameDevice = await client.get('/account').withSession(change.session());
-		const otherDevice = await client.get('/account').loginAs(user);
+		const sameDevice = await client.get('/account').withSession(laptop.session());
+		const otherDevice = await client.get('/account').withSession(phone.session());
 
+		before.assertStatus(200);
 		sameDevice.assertStatus(200);
 		assertRedirectedTo(otherDevice, '/login');
+	});
+
+	test('a session signed out cannot be opened again with its cookie', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+		const login = await client.post('/login').form({ email: user.email, password: TEST_PASSWORD });
+
+		const signedOut = await client.post('/logout').withSession(login.session());
+		const replay = await client.get('/account').withSession(login.session());
+
+		assertRedirectedTo(signedOut, '/login');
+		assertRedirectedTo(replay, '/login');
 	});
 
 	test('a password change cancels a pending address change', async ({ client, assert }) => {

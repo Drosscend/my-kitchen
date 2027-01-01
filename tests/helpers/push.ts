@@ -1,5 +1,5 @@
 import app from '@adonisjs/core/services/app';
-import { deviceOf } from '#notifications/domain/device';
+import { deviceOf } from '#identity/domain/device';
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository';
 import { PushSender, type PushMessage, type PushTarget } from '#notifications/services/push_sender';
 import type { User } from '#identity/domain/user';

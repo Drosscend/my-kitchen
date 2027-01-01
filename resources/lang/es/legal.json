@@ -1,7 +1,7 @@
 {
 	"translation": "Esta página es una traducción: solo la versión francesa es vinculante.",
 	"title": "Aviso legal",
-	"updated": "Actualizado el 31 de diciembre de 2026",
+	"updated": "Actualizado el 1 de enero de 2027",
 	"publisher": {
 		"title": "Titular del sitio",
 		"text": "Mon Garde-Manger es un sitio editado a título personal por Kévin Véronési, que es también responsable de la publicación.",
@@ -64,6 +64,7 @@
 		"push_title": "Notificaciones",
 		"push": "Si activas las notificaciones en un dispositivo, la aplicación conserva su nombre, como Chrome en Windows, la dirección de notificación que facilita tu navegador y sus claves de cifrado. Sirven para los recordatorios de caducidad, los avisos de seguridad, las invitaciones, las novedades de la aplicación y para avisarte cuando se inicia una receta o cuando alguien se une a un hogar o lo deja. Los mensajes van cifrados y pasan por el servicio de notificaciones de tu navegador (Google, Apple, Mozilla o Microsoft), a veces fuera de la Unión Europea. Puedes quitar un dispositivo en cualquier momento desde tu cuenta.",
 		"security_title": "Seguridad",
+		"sessions": "Por cada dispositivo conectado a tu cuenta, la aplicación conserva el nombre de su navegador y de su sistema, como Chrome en Windows, y la fecha de su último uso. No se guardan ni su dirección IP ni su ubicación.",
 		"security": "Para limitar los abusos, tu dirección IP sirve para contar los intentos de inicio de sesión, de registro y de envío de correos. Este recuento se mantiene en memoria, nunca se guarda en la base de datos y se borra al cabo de una hora como máximo.",
 		"audience_title": "Medición de audiencia",
 		"audience": "El sitio mide su audiencia con <umami>Umami</umami>, alojado por el titular. Umami no instala ninguna cookie ni recoge ningún dato personal: las estadísticas son anónimas y agregadas, por lo que no se necesita consentimiento.",
@@ -83,6 +84,7 @@
 		"content": "Despensa, lista de la compra, compras y recetas: mientras exista su hogar. Un hogar del que eres el único miembro se elimina con tu cuenta. Un hogar compartido se queda con sus demás miembros, con todo lo que contiene.",
 		"links": "Enlaces de confirmación de la dirección: 24 horas. Enlaces para restablecer la contraseña: 1 hora.",
 		"cooking": "Sesiones de cocina compartidas: inaccesibles 6 horas después de su última modificación, o al terminar el último temporizador si acaba más tarde, y eliminadas después al iniciarse otra sesión.",
+		"sessions": "Dispositivos conectados: hasta que se cierre su sesión, o hasta la noche siguiente a 30 días sin uso.",
 		"devices": "Dispositivos con notificaciones: hasta que se quiten, o hasta que el navegador cancele la suscripción.",
 		"reminders": "Recordatorios enviados: hasta el día siguiente a la retirada del lote.",
 		"assistants": "Acceso de los asistentes: hasta su revocación, un año como máximo. Un acceso sin usar durante 30 días caduca por sí solo.",

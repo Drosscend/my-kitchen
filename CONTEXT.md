@@ -8,6 +8,8 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **First name** ("Prénom"): what the app calls a user, required at signup. Google gives it, or it is read from the start of the address, "kevin.veronesi@" giving "Kevin".
 
+**Session**: a browser signed in to an account, named after its browser and system. It ends when the user signs out of it, when their password changes on another device, or after thirty days without use. Never the cooking session, which needs no account.
+
 **E-mail verification token**: a single use, hashed link mailed to confirm an address, at signup or when changing it.
 
 **Password reset token**: a single use, hashed link mailed to a user who forgot their password. A change of password or address ends it.

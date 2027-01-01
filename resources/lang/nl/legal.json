@@ -1,7 +1,7 @@
 {
 	"translation": "Deze pagina is een vertaling: alleen de Franse versie is bindend.",
 	"title": "Juridische informatie",
-	"updated": "Bijgewerkt op 31 december 2026",
+	"updated": "Bijgewerkt op 1 januari 2027",
 	"publisher": {
 		"title": "Uitgever van de site",
 		"text": "Mon Garde-Manger wordt op persoonlijke titel uitgegeven door Kévin Véronési, die ook verantwoordelijk is voor de publicatie.",
@@ -64,6 +64,7 @@
 		"push_title": "Meldingen",
 		"push": "Als je meldingen aanzet op een apparaat, bewaart de app de naam ervan, zoals Chrome op Windows, het meldingsadres dat je browser geeft en de bijbehorende versleutelingssleutels. Ze worden gebruikt voor houdbaarheidsherinneringen, beveiligingswaarschuwingen, uitnodigingen, nieuws over de app en om te laten weten dat er een recept is gestart of dat iemand bij een huishouden komt of het verlaat. De berichten zijn versleuteld en lopen via de meldingendienst van je browser (Google, Apple, Mozilla of Microsoft), soms buiten de Europese Unie. Je kunt een apparaat op elk moment verwijderen via je account.",
 		"security_title": "Beveiliging",
+		"sessions": "Voor elk apparaat dat bij je account is ingelogd, bewaart de app de naam van de browser en het systeem, zoals Chrome op Windows, en de datum van het laatste gebruik. Het IP-adres en de locatie worden niet opgeslagen.",
 		"security": "Om misbruik te beperken, wordt je IP-adres gebruikt om te tellen hoe vaak er wordt geprobeerd in te loggen, een account aan te maken en e-mails te versturen. Die telling blijft in het werkgeheugen, wordt nooit in de database opgeslagen en verdwijnt na uiterlijk een uur.",
 		"audience_title": "Bezoekersstatistieken",
 		"audience": "De site meet het bezoek met <umami>Umami</umami>, gehost door de uitgever. Umami plaatst geen cookies en verzamelt geen persoonsgegevens: de statistieken zijn anoniem en geaggregeerd, dus er is geen toestemming nodig.",
@@ -83,6 +84,7 @@
 		"content": "Voorraad, boodschappenlijst, aankopen en recepten: zolang het huishouden bestaat. Een huishouden waarvan je het enige lid bent, wordt samen met je account verwijderd. Een gedeeld huishouden blijft bestaan voor de andere leden, met alles wat erin staat.",
 		"links": "Links om een adres te bevestigen: 24 uur. Links om een nieuw wachtwoord in te stellen: 1 uur.",
 		"cooking": "Gedeelde kooksessies: niet meer toegankelijk 6 uur na de laatste wijziging, of aan het einde van de laatste timer als die later afloopt, en daarna verwijderd zodra er een andere sessie start.",
+		"sessions": "Ingelogde apparaten: tot ze worden uitgelogd, of tot de nacht na 30 dagen zonder gebruik.",
 		"devices": "Apparaten met meldingen: tot je ze verwijdert, of tot de browser het abonnement opzegt.",
 		"reminders": "Verstuurde herinneringen: tot de dag nadat de verpakking is verwijderd.",
 		"assistants": "Toegang van assistenten: tot je die intrekt, en hoogstens een jaar. Toegang die 30 dagen niet wordt gebruikt, verloopt vanzelf.",

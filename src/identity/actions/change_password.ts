@@ -8,6 +8,8 @@ import {
 	PASSWORD_MIN_LENGTH,
 	type InvalidCredentialsError,
 } from '#identity/domain/password';
+import { SessionIdentifier } from '#identity/domain/session_identifier';
+import { SessionRepository } from '#identity/repositories/session_repository';
 import { UserRepository } from '#identity/repositories/user_repository';
 import { PasswordWriter } from '#identity/services/password_writer';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -26,16 +28,18 @@ export class ChangePassword {
 			.maxLength(PASSWORD_MAX_LENGTH)
 			.confirmed({ confirmationField: 'passwordConfirmation' }),
 		passwordConfirmation: vine.string(),
+		sessionId: vine.string(),
 	});
 
 	constructor(
 		private readonly users: UserRepository,
+		private readonly sessions: SessionRepository,
 		private readonly passwords: PasswordWriter,
 		private readonly transactions: TransactionManager,
 	) {}
 
 	async execute(actor: User, input: InferInput<typeof ChangePassword.validator>): Promise<ChangePasswordResult> {
-		const { currentPassword, password } = await ChangePassword.validator.validate(input);
+		const { currentPassword, password, sessionId } = await ChangePassword.validator.validate(input);
 
 		const changed = await this.transactions.run(async (): Promise<ChangePasswordResult> => {
 			const user = await this.users.lockUserById(actor.getIdentifier());
@@ -53,6 +57,7 @@ export class ChangePassword {
 			const passwordHash = await hash.make(password);
 
 			const updated = await this.passwords.replace(user.getIdentifier(), passwordHash);
+			await this.sessions.deleteOthers(user.getIdentifier(), SessionIdentifier.fromString(sessionId));
 
 			return ok(updated);
 		});

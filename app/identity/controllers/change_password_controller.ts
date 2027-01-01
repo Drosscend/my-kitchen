@@ -11,10 +11,10 @@ export default class ChangePasswordController {
 	async execute({ request, response, auth, session, i18n }: HttpContext) {
 		const user = auth.getUserOrFail();
 
-		const result = await this.changePassword.execute(
-			user,
-			request.only(['currentPassword', 'password', 'passwordConfirmation']),
-		);
+		const result = await this.changePassword.execute(user, {
+			...request.only(['currentPassword', 'password', 'passwordConfirmation']),
+			sessionId: session.get(auth.use('web').sessionKeyName),
+		});
 
 		if (!result.ok) {
 			session.flashInputErrors({ currentPassword: i18n.t('refusals.wrong_current_password') });
@@ -22,7 +22,6 @@ export default class ChangePasswordController {
 			return response.redirect().back();
 		}
 
-		await auth.use('web').login(result.value);
 		session.flash('success', i18n.t(user.hasPassword ? 'notices.password_changed' : 'notices.password_set'));
 
 		return response.redirect().toRoute('account.show');

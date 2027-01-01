@@ -77,7 +77,7 @@ test.group('ResetPassword', (group) => {
 		const token = await resetToken(mailer);
 
 		const reset = await overlap(
-			() => changePassword.execute(ada, { currentPassword: TEST_PASSWORD, ...NEW_PASSWORD }),
+			() => changePassword.execute(ada, { currentPassword: TEST_PASSWORD, ...NEW_PASSWORD, sessionId: 'this-device' }),
 			() => resetPassword.execute({ token, password: 'another-password', passwordConfirmation: 'another-password' }),
 		);
 

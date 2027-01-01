@@ -1,0 +1,1 @@
+export const SESSION_VALIDITY_DAYS = 30;

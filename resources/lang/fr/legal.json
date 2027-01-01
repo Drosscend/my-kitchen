@@ -1,7 +1,7 @@
 {
 	"translation": "Cette page est une traduction : seule la version française fait foi.",
 	"title": "Mentions légales",
-	"updated": "Mise à jour le 31 décembre 2026",
+	"updated": "Mise à jour le 1er janvier 2027",
 	"publisher": {
 		"title": "Éditeur du site",
 		"text": "Mon Garde-Manger est édité à titre personnel par Kévin Véronési, également directeur de la publication.",
@@ -64,6 +64,7 @@
 		"push_title": "Notifications",
 		"push": "Si tu actives les notifications sur un appareil, l’application conserve son nom, comme Chrome sur Windows, l’adresse de notification fournie par ton navigateur et ses clés de chiffrement. Elles servent aux rappels de péremption, aux alertes de sécurité, aux invitations, aux nouveautés de l’application, et à prévenir quand une recette est lancée ou quand un membre rejoint ou quitte un foyer. Les messages sont chiffrés et passent par le service de notification de ton navigateur (Google, Apple, Mozilla ou Microsoft), parfois hors de l’Union européenne. Tu peux retirer un appareil à tout moment depuis ton compte.",
 		"security_title": "Sécurité",
+		"sessions": "Pour chaque appareil connecté à ton compte, l’application conserve le nom de son navigateur et de son système, comme Chrome sur Windows, et la date de sa dernière utilisation. Ni son adresse IP ni sa position ne sont enregistrées.",
 		"security": "Pour limiter les abus, ton adresse IP sert à compter les tentatives de connexion, d’inscription et d’envoi d’e-mails. Ce compte reste en mémoire, n’est jamais enregistré en base et s’efface au bout d’une heure au plus.",
 		"audience_title": "Mesure d’audience",
 		"audience": "Le site mesure son audience avec <umami>Umami</umami>, hébergé par l’éditeur. Umami ne dépose aucun cookie et ne collecte aucune donnée personnelle : les statistiques sont anonymes et agrégées, aucun consentement n’est donc nécessaire.",
@@ -83,6 +84,7 @@
 		"content": "Garde-manger, liste de courses, achats et recettes : tant que leur foyer existe. Un foyer dont tu es le seul membre est supprimé avec ton compte. Un foyer partagé reste à ses autres membres, avec tout ce qu’il contient.",
 		"links": "Liens de confirmation d’adresse : 24 heures. Liens de réinitialisation du mot de passe : 1 heure.",
 		"cooking": "Sessions de cuisine partagées : inaccessibles 6 heures après leur dernière modification, ou à la fin du dernier minuteur s’il se termine plus tard, puis supprimées au lancement d’une autre session.",
+		"sessions": "Appareils connectés : jusqu’à leur déconnexion, ou jusqu’à la nuit qui suit 30 jours sans utilisation.",
 		"devices": "Appareils notifiés : jusqu’à leur retrait, ou jusqu’à ce que le navigateur annule l’abonnement.",
 		"reminders": "Rappels envoyés : jusqu’au lendemain du retrait du lot.",
 		"assistants": "Accès des assistants : jusqu’à leur révocation, un an au plus. Un accès inutilisé pendant 30 jours expire de lui-même.",

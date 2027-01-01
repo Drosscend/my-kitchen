@@ -53,15 +53,16 @@ test.group('Password reset', (group) => {
 
 	test('signs out every device of the account', async ({ client }) => {
 		const mailer = mail.fake();
-		const user = await createUser('ada@example.com');
+		await createUser('ada@example.com');
+		const login = await client.post('/login').form({ email: 'ada@example.com', password: TEST_PASSWORD });
 		await client.post('/forgot-password').form({ email: 'ada@example.com' });
 		const token = await queuedLink(mailer, /\/reset-password\/(\S+)/);
 
-		const before = await client.get('/account').loginAs(user);
+		const before = await client.get('/account').withSession(login.session());
 		await client
 			.post('/reset-password')
 			.form({ token, password: 'a-new-password', passwordConfirmation: 'a-new-password' });
-		const after = await client.get('/account').loginAs(user);
+		const after = await client.get('/account').withSession(login.session());
 
 		before.assertStatus(200);
 		assertRedirectedTo(after, '/login');

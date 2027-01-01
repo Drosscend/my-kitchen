@@ -167,6 +167,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 						</Subsection>
 
 						<Subsection title={t('legal.privacy.security_title')}>
+							<p>{t('legal.privacy.sessions')}</p>
 							<p>{t('legal.privacy.security')}</p>
 						</Subsection>
 
@@ -212,6 +213,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 								<li>{t('legal.retention.content')}</li>
 								<li>{t('legal.retention.links')}</li>
 								<li>{t('legal.retention.cooking')}</li>
+								<li>{t('legal.retention.sessions')}</li>
 								<li>{t('legal.retention.devices')}</li>
 								<li>{t('legal.retention.reminders')}</li>
 								<li>{t('legal.retention.notifications')}</li>

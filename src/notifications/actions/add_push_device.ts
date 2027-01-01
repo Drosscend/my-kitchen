@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
-import { deviceOf } from '#notifications/domain/device';
+import { deviceOf } from '#identity/domain/device';
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository';
 import { resolvesToPublicAddresses } from '#shared/services/public_host';
 import type { User } from '#identity/domain/user';

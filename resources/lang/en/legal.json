@@ -1,7 +1,7 @@
 {
 	"translation": "This page is a translation: only the French version is binding.",
 	"title": "Legal notice",
-	"updated": "Updated on 31 December 2026",
+	"updated": "Updated on 1 January 2027",
 	"publisher": {
 		"title": "Publisher",
 		"text": "Mon Garde-Manger is published on a personal basis by Kévin Véronési, who is also its publication director.",
@@ -64,6 +64,7 @@
 		"push_title": "Notifications",
 		"push": "If you turn notifications on for a device, the application keeps its name, such as Chrome on Windows, the notification address given by your browser and its encryption keys. They are used for expiry reminders, security alerts, invitations, news of the application, and to tell you when a recipe is started or when a member joins or leaves a household. The messages are encrypted and go through the notification service of your browser (Google, Apple, Mozilla or Microsoft), sometimes outside the European Union. You can remove a device at any time from your account.",
 		"security_title": "Security",
+		"sessions": "For each device signed in to your account, the application keeps the name of its browser and system, such as Chrome on Windows, and the date it was last used. Neither its IP address nor its location is stored.",
 		"security": "To limit abuse, your IP address is used to count attempts to sign in, sign up and send emails. This count stays in memory, is never stored in the database and is cleared after an hour at most.",
 		"audience_title": "Audience measurement",
 		"audience": "The site measures its audience with <umami>Umami</umami>, hosted by the publisher. Umami sets no cookie and collects no personal data: the statistics are anonymous and aggregated, so no consent is needed.",
@@ -83,6 +84,7 @@
 		"content": "Pantry, shopping list, purchases and recipes: as long as their household exists. A household you are the only member of is deleted with your account. A shared household stays with its other members, with everything in it.",
 		"links": "Address confirmation links: 24 hours. Password reset links: 1 hour.",
 		"cooking": "Shared cooking sessions: out of reach 6 hours after their last change, or at the end of the last timer if that comes later, then deleted when another session starts.",
+		"sessions": "Signed-in devices: until they are signed out, or until the night after 30 days without use.",
 		"devices": "Notified devices: until they are removed, or until the browser cancels the subscription.",
 		"reminders": "Reminders sent: until the day after the pack is removed.",
 		"assistants": "Access of assistants: until it is revoked, one year at most. An access left unused for 30 days expires on its own.",

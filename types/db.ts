@@ -267,6 +267,14 @@ export interface RecipeSteps {
   title: string | null;
 }
 
+export interface Sessions {
+  browser: string | null;
+  id: string;
+  last_used_at: Timestamp;
+  system: string | null;
+  user_id: string;
+}
+
 export interface ShoppingItems {
   asked_by: string | null;
   category: string;
@@ -364,6 +372,7 @@ export interface DB {
   recipe_ingredients: RecipeIngredients;
   recipe_steps: RecipeSteps;
   recipes: Recipes;
+  sessions: Sessions;
   shopping_items: ShoppingItems;
   shopping_places: ShoppingPlaces;
   shopping_trip_items: ShoppingTripItems;

@@ -1,7 +1,7 @@
 {
 	"translation": "Questa pagina è una traduzione: fa fede solo la versione francese.",
 	"title": "Note legali",
-	"updated": "Aggiornamento del 31 dicembre 2026",
+	"updated": "Aggiornamento del 1º gennaio 2027",
 	"publisher": {
 		"title": "Gestore del sito",
 		"text": "Mon Garde-Manger è pubblicato a titolo personale da Kévin Véronési, anche responsabile della pubblicazione.",
@@ -64,6 +64,7 @@
 		"push_title": "Notifiche",
 		"push": "Se attivi le notifiche su un dispositivo, l’applicazione ne conserva il nome, come Chrome su Windows, l’indirizzo di notifica fornito dal tuo browser e le sue chiavi di cifratura. Servono per i promemoria di scadenza, per gli avvisi di sicurezza, per gli inviti, per le novità dell’applicazione e per segnalare quando una ricetta viene avviata o quando qualcuno entra in una casa o la lascia. I messaggi sono cifrati e passano dal servizio di notifica del tuo browser (Google, Apple, Mozilla o Microsoft), a volte fuori dall’Unione europea. Puoi rimuovere un dispositivo in qualsiasi momento dal tuo account.",
 		"security_title": "Sicurezza",
+		"sessions": "Per ogni dispositivo connesso al tuo account, l’applicazione conserva il nome del browser e del sistema, come Chrome su Windows, e la data dell’ultimo utilizzo. Non vengono registrati né l’indirizzo IP né la posizione.",
 		"security": "Per limitare gli abusi, il tuo indirizzo IP serve a contare i tentativi di accesso, di registrazione e di invio di email. Questo conteggio resta in memoria, non è mai registrato nella base di dati e si cancella al massimo dopo un’ora.",
 		"audience_title": "Statistiche di utilizzo",
 		"audience": "Il sito misura le visite con <umami>Umami</umami>, ospitato dal gestore. Umami non installa cookie e non raccoglie dati personali: le statistiche sono anonime e aggregate, quindi non è necessario alcun consenso.",
@@ -83,6 +84,7 @@
 		"content": "Dispensa, lista della spesa, acquisti e ricette: finché esiste la loro casa. Una casa senza altri membri è eliminata insieme al tuo account. Una casa condivisa resta agli altri membri, con tutto ciò che contiene.",
 		"links": "Link di conferma dell’indirizzo: 24 ore. Link di reimpostazione della password: 1 ora.",
 		"cooking": "Sessioni di cucina condivise: inaccessibili 6 ore dopo l’ultima modifica, o alla fine dell’ultimo timer se termina più tardi, poi eliminate all’avvio di un’altra sessione.",
+		"sessions": "Dispositivi connessi: fino alla disconnessione, o fino alla notte successiva a 30 giorni senza utilizzo.",
 		"devices": "Dispositivi con notifiche: fino alla loro rimozione, o finché il browser non annulla l’iscrizione.",
 		"reminders": "Promemoria inviati: fino al giorno dopo la rimozione della confezione.",
 		"assistants": "Accessi degli assistenti: fino alla revoca, al massimo un anno. Un accesso non usato per 30 giorni scade da solo.",

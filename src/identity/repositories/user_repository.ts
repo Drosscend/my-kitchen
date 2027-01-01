@@ -6,6 +6,7 @@ import { EmailAddress } from '#identity/domain/email_address';
 import { User } from '#identity/domain/user';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
+import type { SessionIdentifier } from '#identity/domain/session_identifier';
 import type { Users } from '#types/db';
 
 interface CreateUserPayload {
@@ -89,6 +90,20 @@ export class UserRepository {
 			.executeTakeFirst();
 
 		return record ? this.#toDomain(record) : null;
+	}
+
+	async findUserBySession(sessionId: SessionIdentifier, oldestUse: Date) {
+		const record = await this.transactions
+			.currentDatabase()
+			.selectFrom('sessions')
+			.innerJoin('users', 'users.id', 'sessions.user_id')
+			.selectAll('users')
+			.select('sessions.last_used_at')
+			.where('sessions.id', '=', sessionId.toString())
+			.where('sessions.last_used_at', '>', oldestUse)
+			.executeTakeFirst();
+
+		return record ? { user: this.#toDomain(record), lastUsedAt: record.last_used_at } : null;
 	}
 
 	/**
