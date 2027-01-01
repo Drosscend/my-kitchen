@@ -117,7 +117,7 @@ export const CATEGORY_GUIDE =
 
 export const INGREDIENT_UNIT_VALUES = ['g', 'mL', 'piece'] as const;
 
-export const CONTAINER_VALUES = ['jar', 'packet', 'box', 'bottle', 'carton'] as const;
+export const CONTAINER_VALUES = ['jar', 'packet', 'box', 'bottle', 'carton', 'roll'] as const;
 
 export const INGREDIENT_STATE_VALUES = ['fresh', 'frozen', 'dry'] as const;
 

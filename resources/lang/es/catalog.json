@@ -29,7 +29,8 @@
 		"packet": "{count, plural, one {paquete} other {paquetes}}",
 		"box": "{count, plural, one {lata} other {latas}}",
 		"bottle": "{count, plural, one {botella} other {botellas}}",
-		"carton": "{count, plural, one {brik} other {briks}}"
+		"carton": "{count, plural, one {brik} other {briks}}",
+		"roll": "{count, plural, one {rollo} other {rollos}}"
 	},
 	"containers_of_size": "{containers} de {size}",
 	"of_size": "de {size}",
@@ -39,7 +40,8 @@
 		"packet": "{count, plural, one {# paquete abierto} other {# paquetes abiertos}}",
 		"box": "{count, plural, one {# lata abierta} other {# latas abiertas}}",
 		"bottle": "{count, plural, one {# botella abierta} other {# botellas abiertas}}",
-		"carton": "{count, plural, one {# brik abierto} other {# briks abiertos}}"
+		"carton": "{count, plural, one {# brik abierto} other {# briks abiertos}}",
+		"roll": "{count, plural, one {# rollo abierto} other {# rollos abiertos}}"
 	},
 	"including": "con {containers}",
 	"loose": "a granel",

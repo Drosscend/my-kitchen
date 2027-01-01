@@ -386,6 +386,24 @@ test.group('Shopping list', (group) => {
 		assert.include(restored, { quantity: 6000, unit: 'mL', container: 'carton', size: 1000 });
 	});
 
+	test('lists rolls, takes them and stores them', async ({ client, assert }) => {
+		const user = await createUser('ada@example.com');
+		const [paper] = await listItems(user, [{ name: 'Papier toilette' }]);
+		const path = await householdPath(user);
+		const rolls = { quantity: 12, unit: 'piece', container: 'roll' } as const;
+
+		await client.patch(`${path}/shopping/${paper.id}`).loginAs(user).json({ wanted: rolls, taken: rolls });
+		const [taken] = await storedItems(user);
+		await client
+			.post(`${path}/shopping/purchases`)
+			.loginAs(user)
+			.json({ purchases: [{ id: paper.id, amount: rolls, category: 'household' }], discarded: [] });
+
+		assert.include(taken, { container: 'roll', taken_quantity: 12, taken_container: 'roll' });
+		const stock = await storedStock(user);
+		assert.containsSubset(stock, [{ name: 'Papier toilette', unit: 'piece', quantity: 12 }]);
+	});
+
 	test('puts the purchases on the shelves and empties the basket', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 		await addMilk(user);

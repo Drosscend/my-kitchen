@@ -374,7 +374,7 @@ const SEED_PURCHASES: SeedPurchase[] = [
 		name: 'Papier toilette',
 		category: 'household',
 		texts: ['PAPIER TOIL 3PLIS X12', 'PAPIER HYGIENIQUE X12'],
-		amount: { quantity: 1, unit: 'piece', container: 'packet' },
+		amount: { quantity: 12, unit: 'piece', container: 'roll' },
 		cents: 549,
 		everyWeeks: 6,
 	},

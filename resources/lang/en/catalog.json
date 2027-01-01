@@ -29,7 +29,8 @@
 		"packet": "{count, plural, one {packet} other {packets}}",
 		"box": "{count, plural, one {tin} other {tins}}",
 		"bottle": "{count, plural, one {bottle} other {bottles}}",
-		"carton": "{count, plural, one {carton} other {cartons}}"
+		"carton": "{count, plural, one {carton} other {cartons}}",
+		"roll": "{count, plural, one {roll} other {rolls}}"
 	},
 	"containers_of_size": "{containers} of {size}",
 	"of_size": "of {size}",
@@ -39,7 +40,8 @@
 		"packet": "{count, plural, one {# opened packet} other {# opened packets}}",
 		"box": "{count, plural, one {# opened tin} other {# opened tins}}",
 		"bottle": "{count, plural, one {# opened bottle} other {# opened bottles}}",
-		"carton": "{count, plural, one {# opened carton} other {# opened cartons}}"
+		"carton": "{count, plural, one {# opened carton} other {# opened cartons}}",
+		"roll": "{count, plural, one {# opened roll} other {# opened rolls}}"
 	},
 	"including": "with {containers}",
 	"loose": "loose",

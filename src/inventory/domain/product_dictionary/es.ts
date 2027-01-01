@@ -3337,9 +3337,9 @@ export const spanishProducts: ProductList = {
 			{ name: 'Jabón de manos', quantity: 1, unit: 'piece', aliases: ['jabón'] },
 			{ name: 'Lavavajillas', quantity: 1, unit: 'piece', aliases: ['jabón de platos', 'Fairy'] },
 			{ name: 'Lejía', quantity: 1, unit: 'piece' },
-			{ name: 'Papel de aluminio', quantity: 1, unit: 'piece' },
-			{ name: 'Papel de cocina', quantity: 1, unit: 'piece', container: 'packet', aliases: ['rollo de cocina'] },
-			{ name: 'Papel higiénico', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Papel de aluminio', quantity: 1, unit: 'piece', container: 'roll' },
+			{ name: 'Papel de cocina', quantity: 1, unit: 'piece', container: 'roll', aliases: ['rollo de cocina'] },
+			{ name: 'Papel higiénico', quantity: 1, unit: 'piece', container: 'roll' },
 			{ name: 'Pasta de dientes', quantity: 1, unit: 'piece', aliases: ['dentífrico'] },
 			{
 				name: 'Pastillas para el lavavajillas',

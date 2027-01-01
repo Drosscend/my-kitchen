@@ -36,7 +36,8 @@ export const expiresOnHint = { format: 'date', description: 'Expiry date as YYYY
 export const unitHint = { description: 'g and mL whenever the weight or the volume is known; piece otherwise' };
 
 export const containerHint = {
-	description: 'What it comes in, null for loose. box: a tin or a cardboard box. Two jars of unknown size are 2 piece',
+	description:
+		'What it comes in, null for loose. box: a tin or a cardboard box. roll: toilet paper, kitchen paper, foil; a pack of 12 rolls is 12 piece in rolls. Two jars of unknown size are 2 piece',
 };
 
 export const sizeHint = {

@@ -29,7 +29,8 @@
 		"packet": "{count, plural, one {pak} other {pakken}}",
 		"box": "{count, plural, one {blik} other {blikken}}",
 		"bottle": "{count, plural, one {fles} other {flessen}}",
-		"carton": "{count, plural, one {karton} other {kartons}}"
+		"carton": "{count, plural, one {karton} other {kartons}}",
+		"roll": "{count, plural, one {rol} other {rollen}}"
 	},
 	"containers_of_size": "{containers} van {size}",
 	"of_size": "van {size}",
@@ -39,7 +40,8 @@
 		"packet": "{count, plural, one {# geopend pak} other {# geopende pakken}}",
 		"box": "{count, plural, one {# geopend blik} other {# geopende blikken}}",
 		"bottle": "{count, plural, one {# geopende fles} other {# geopende flessen}}",
-		"carton": "{count, plural, one {# geopend karton} other {# geopende kartons}}"
+		"carton": "{count, plural, one {# geopend karton} other {# geopende kartons}}",
+		"roll": "{count, plural, one {# geopende rol} other {# geopende rollen}}"
 	},
 	"including": "waarvan {containers}",
 	"loose": "los",

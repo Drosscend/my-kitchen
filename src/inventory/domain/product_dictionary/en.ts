@@ -2331,14 +2331,14 @@ export const englishProducts: ProductList = {
 	household: {
 		usual: [
 			{ name: 'Bin bags', quantity: 1, unit: 'piece', container: 'packet', aliases: ['bin liners', 'trash bags'] },
-			{ name: 'Cling film', quantity: 1, unit: 'piece', aliases: ['plastic wrap'] },
+			{ name: 'Cling film', quantity: 1, unit: 'piece', container: 'roll', aliases: ['plastic wrap'] },
 			{ name: 'Dishwasher tablets', quantity: 1, unit: 'piece', container: 'packet' },
-			{ name: 'Foil', quantity: 1, unit: 'piece', aliases: ['aluminium foil'] },
-			{ name: 'Kitchen roll', quantity: 1, unit: 'piece', container: 'packet', aliases: ['paper towels'] },
+			{ name: 'Foil', quantity: 1, unit: 'piece', container: 'roll', aliases: ['aluminium foil'] },
+			{ name: 'Kitchen roll', quantity: 1, unit: 'piece', container: 'roll', aliases: ['paper towels'] },
 			{ name: 'Laundry detergent', quantity: 1, unit: 'piece', aliases: ['washing powder'] },
 			{ name: 'Soap', quantity: 1, unit: 'piece', aliases: ['hand soap'] },
 			{ name: 'Sponges', quantity: 1, unit: 'piece', container: 'packet' },
-			{ name: 'Toilet roll', quantity: 1, unit: 'piece', container: 'packet', aliases: ['toilet paper'] },
+			{ name: 'Toilet roll', quantity: 1, unit: 'piece', container: 'roll', aliases: ['toilet paper'] },
 			{ name: 'Toothpaste', quantity: 1, unit: 'piece' },
 			{ name: 'Washing-up liquid', quantity: 1, unit: 'piece', aliases: ['dish soap'] },
 		],

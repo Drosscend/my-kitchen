@@ -72,6 +72,7 @@ test.group('Product dictionary', () => {
 		assert.containsSubset(recognizeProduct('beurre', 'fr')?.amount, { quantity: 250, unit: 'g' });
 		assert.containsSubset(recognizeProduct('500 g de farine', 'fr')?.amount, { quantity: 1000, unit: 'g' });
 		assert.containsSubset(recognizeProduct('Gratin de courgettes', 'fr')?.amount, { quantity: 1, unit: 'piece' });
+		assert.containsSubset(recognizeProduct('papier toilette', 'fr')?.amount, { unit: 'piece', container: 'roll' });
 	});
 
 	test('files a name where the household does, before the dictionary', ({ assert }) => {

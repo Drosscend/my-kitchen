@@ -25,6 +25,7 @@ const CONTAINER_SIZES: Record<Container, Record<SizeUnit, number[]>> = {
 	box: { g: [100, 200, 400, 500, 800], mL: [200, 330, 400, 500, 1000] },
 	bottle: { g: [250, 500, 750, 1000], mL: [250, 330, 500, 750, 1000, 1500, 2000, 3000, 5000] },
 	carton: { g: [200, 500, 1000], mL: [200, 250, 500, 1000] },
+	roll: { g: [200, 230, 250, 280, 300, 400, 500], mL: [200, 250, 500] },
 };
 
 const LOOSE_SIZES = [50, 100, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 5000];
@@ -35,6 +36,7 @@ const USUAL_SIZES: Record<Container, Record<SizeUnit, number>> = {
 	box: { g: 400, mL: 400 },
 	bottle: { g: 500, mL: 1000 },
 	carton: { g: 500, mL: 1000 },
+	roll: { g: 230, mL: 250 },
 };
 
 const COUNTS = Array.from({ length: 30 }, (_, index) => index + 1);

@@ -2645,8 +2645,8 @@ export const polishProducts: ProductList = {
 	household: {
 		usual: [
 			{ name: 'Chusteczki higieniczne', quantity: 1, unit: 'piece', container: 'packet', aliases: ['chusteczki'] },
-			{ name: 'Folia aluminiowa', quantity: 1, unit: 'piece', aliases: ['folia'] },
-			{ name: 'Folia spożywcza', quantity: 1, unit: 'piece' },
+			{ name: 'Folia aluminiowa', quantity: 1, unit: 'piece', container: 'roll', aliases: ['folia'] },
+			{ name: 'Folia spożywcza', quantity: 1, unit: 'piece', container: 'roll' },
 			{
 				name: 'Gąbki',
 				quantity: 1,
@@ -2655,12 +2655,12 @@ export const polishProducts: ProductList = {
 				aliases: ['gąbka', 'zmywaki', 'gąbki do naczyń'],
 			},
 			{ name: 'Mydło', quantity: 1, unit: 'piece', aliases: ['mydło w płynie'] },
-			{ name: 'Papier do pieczenia', quantity: 1, unit: 'piece', aliases: ['pergamin'] },
-			{ name: 'Papier toaletowy', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Papier do pieczenia', quantity: 1, unit: 'piece', container: 'roll', aliases: ['pergamin'] },
+			{ name: 'Papier toaletowy', quantity: 1, unit: 'piece', container: 'roll' },
 			{ name: 'Pasta do zębów', quantity: 1, unit: 'piece' },
 			{ name: 'Płyn do naczyń', quantity: 1, unit: 'piece', aliases: ['ludwik'] },
 			{ name: 'Płyn do prania', quantity: 1, unit: 'piece', aliases: ['proszek do prania', 'kapsułki do prania'] },
-			{ name: 'Ręczniki papierowe', quantity: 1, unit: 'piece', container: 'packet', aliases: ['ręcznik papierowy'] },
+			{ name: 'Ręczniki papierowe', quantity: 1, unit: 'piece', container: 'roll', aliases: ['ręcznik papierowy'] },
 			{
 				name: 'Tabletki do zmywarki',
 				quantity: 1,

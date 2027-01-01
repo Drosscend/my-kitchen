@@ -29,7 +29,8 @@
 		"packet": "{count, plural, one {Päckchen} other {Päckchen}}",
 		"box": "{count, plural, one {Dose} other {Dosen}}",
 		"bottle": "{count, plural, one {Flasche} other {Flaschen}}",
-		"carton": "{count, plural, one {Karton} other {Kartons}}"
+		"carton": "{count, plural, one {Karton} other {Kartons}}",
+		"roll": "{count, plural, one {Rolle} other {Rollen}}"
 	},
 	"containers_of_size": "{containers} à {size}",
 	"of_size": "à {size}",
@@ -39,7 +40,8 @@
 		"packet": "{count, plural, one {# angebrochenes Päckchen} other {# angebrochene Päckchen}}",
 		"box": "{count, plural, one {# angebrochene Dose} other {# angebrochene Dosen}}",
 		"bottle": "{count, plural, one {# angebrochene Flasche} other {# angebrochene Flaschen}}",
-		"carton": "{count, plural, one {# angebrochener Karton} other {# angebrochene Kartons}}"
+		"carton": "{count, plural, one {# angebrochener Karton} other {# angebrochene Kartons}}",
+		"roll": "{count, plural, one {# angebrochene Rolle} other {# angebrochene Rollen}}"
 	},
 	"including": "davon {containers}",
 	"loose": "lose",

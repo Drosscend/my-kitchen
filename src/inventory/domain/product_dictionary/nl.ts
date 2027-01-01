@@ -2587,9 +2587,9 @@ export const dutchProducts: ProductList = {
 	household: {
 		usual: [
 			{ name: 'Afwasmiddel', quantity: 1, unit: 'piece' },
-			{ name: 'Aluminiumfolie', quantity: 1, unit: 'piece', aliases: ['folie', 'alufolie'] },
+			{ name: 'Aluminiumfolie', quantity: 1, unit: 'piece', container: 'roll', aliases: ['folie', 'alufolie'] },
 			{ name: 'Handzeep', quantity: 1, unit: 'piece', aliases: ['zeep'] },
-			{ name: 'Keukenpapier', quantity: 1, unit: 'piece', container: 'packet', aliases: ['keukenrol'] },
+			{ name: 'Keukenpapier', quantity: 1, unit: 'piece', container: 'roll', aliases: ['keukenrol'] },
 			{
 				name: 'Sponsjes',
 				quantity: 1,
@@ -2598,9 +2598,9 @@ export const dutchProducts: ProductList = {
 				aliases: ['spons', 'sponzen', 'schuursponsjes'],
 			},
 			{ name: 'Tandpasta', quantity: 1, unit: 'piece' },
-			{ name: 'Toiletpapier', quantity: 1, unit: 'piece', container: 'packet', aliases: ['wc-papier', 'wc-rollen'] },
+			{ name: 'Toiletpapier', quantity: 1, unit: 'piece', container: 'roll', aliases: ['wc-papier', 'wc-rollen'] },
 			{ name: 'Vaatwastabletten', quantity: 1, unit: 'piece', container: 'packet' },
-			{ name: 'Vershoudfolie', quantity: 1, unit: 'piece', aliases: ['huishoudfolie'] },
+			{ name: 'Vershoudfolie', quantity: 1, unit: 'piece', container: 'roll', aliases: ['huishoudfolie'] },
 			{
 				name: 'Vuilniszakken',
 				quantity: 1,

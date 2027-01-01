@@ -29,7 +29,8 @@
 		"packet": "{count, plural, one {paczka} few {paczki} many {paczek} other {paczki}}",
 		"box": "{count, plural, one {puszka} few {puszki} many {puszek} other {puszki}}",
 		"bottle": "{count, plural, one {butelka} few {butelki} many {butelek} other {butelki}}",
-		"carton": "{count, plural, one {karton} few {kartony} many {kartonów} other {kartony}}"
+		"carton": "{count, plural, one {karton} few {kartony} many {kartonów} other {kartony}}",
+		"roll": "{count, plural, one {rolka} few {rolki} many {rolek} other {rolki}}"
 	},
 	"containers_of_size": "{containers} po {size}",
 	"of_size": "po {size}",
@@ -39,7 +40,8 @@
 		"packet": "{count, plural, one {# otwarta paczka} few {# otwarte paczki} many {# otwartych paczek} other {# otwarte paczki}}",
 		"box": "{count, plural, one {# otwarta puszka} few {# otwarte puszki} many {# otwartych puszek} other {# otwarte puszki}}",
 		"bottle": "{count, plural, one {# otwarta butelka} few {# otwarte butelki} many {# otwartych butelek} other {# otwarte butelki}}",
-		"carton": "{count, plural, one {# otwarty karton} few {# otwarte kartony} many {# otwartych kartonów} other {# otwarte kartony}}"
+		"carton": "{count, plural, one {# otwarty karton} few {# otwarte kartony} many {# otwartych kartonów} other {# otwarte kartony}}",
+		"roll": "{count, plural, one {# otwarta rolka} few {# otwarte rolki} many {# otwartych rolek} other {# otwarte rolki}}"
 	},
 	"including": "w tym {containers}",
 	"loose": "luzem",

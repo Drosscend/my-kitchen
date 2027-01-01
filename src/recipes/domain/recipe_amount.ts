@@ -81,6 +81,24 @@ const CONTAINER_WORDS = {
 	jar: ['pot', 'pots', 'bocal', 'bocaux', 'jar', 'jars', 'słoik', 'słoiki', 'słoików'],
 	bottle: ['bouteille', 'bouteilles', 'bottle', 'bottles', 'flasche', 'flaschen', 'botella', 'botellas'],
 	carton: ['brique', 'briques', 'carton', 'cartons', 'brik', 'briks'],
+	roll: [
+		'rouleau',
+		'rouleaux',
+		'roll',
+		'rolls',
+		'rolle',
+		'rollen',
+		'rollo',
+		'rollos',
+		'rolo',
+		'rolos',
+		'rotolo',
+		'rotoli',
+		'rolka',
+		'rolki',
+		'rolek',
+		'rol',
+	],
 } satisfies Record<Container, string[]>;
 
 function containerOf(word: string) {

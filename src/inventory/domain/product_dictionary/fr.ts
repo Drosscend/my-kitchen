@@ -2697,10 +2697,10 @@ export const frenchProducts: ProductList = {
 		usual: [
 			{ name: 'Dentifrice', quantity: 1, unit: 'piece' },
 			{ name: 'Éponges', quantity: 1, unit: 'piece', container: 'packet' },
-			{ name: 'Essuie-tout', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Essuie-tout', quantity: 1, unit: 'piece', container: 'roll' },
 			{ name: 'Lessive', quantity: 1, unit: 'piece' },
 			{ name: 'Liquide vaisselle', quantity: 1, unit: 'piece' },
-			{ name: 'Papier toilette', quantity: 1, unit: 'piece', container: 'packet' },
+			{ name: 'Papier toilette', quantity: 1, unit: 'piece', container: 'roll' },
 			{ name: 'Sacs poubelle', quantity: 1, unit: 'piece', container: 'packet' },
 			{ name: 'Savon', quantity: 1, unit: 'piece' },
 		],
