@@ -39,7 +39,7 @@ paths:
 - Navigate and submit with `Link`, `Form` and `useRouter` of `@adonisjs/inertia/react` and a route name. A URL text comes from `client.urlFor`, never from a string built by hand.
 - A link to a public page is a `PublicLink`, which leads to the current language.
 - A link or a form on the content of a household carries the one of `useHousehold`, and what it follows, dates or prices, comes from `useInventorySettings`.
-- A gesture on something already on screen, such as a quantity, a switch or a removal, shows at once with the `optimistic` option of the visit, through `inertia/lib/optimistic.ts` for a list. Show only the gesture: what the server derives from it, such as a low stock, comes with its answer. A creation, a new unit, and the removal of a member or an access wait for the server.
+- A gesture on something already on screen, such as a quantity, a switch or a removal, shows at once with the `optimistic` option of the visit, through `inertia/lib/optimistic.ts` for a list. Show only the gesture: what the server derives from it, such as a low stock, comes with its answer. A creation, a new unit, and the removal of a member or an access wait for the server. Presses on plus and minus first wait two seconds together in `inertia/lib/stock_presses.ts`, so a slip put right changes nothing.
 - Each form of a settings page has its own `errorBag`.
 - `onSuccess` also runs for a refusal flashed as `error`: check `page.flash.error` before emptying or closing a form.
 - An answer without navigation, such as a text to copy or the state of a cooking session, goes through `useHttp`, never `fetch`.

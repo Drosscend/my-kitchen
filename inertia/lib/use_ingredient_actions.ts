@@ -1,8 +1,11 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { useState } from 'react';
-import { roundQuantity, totalAmount } from '#core/quantity';
+import { roundQuantity } from '#core/quantity';
+import { client } from '~/client';
+import { toast } from '~/components/ui/toast';
 import { type Batch, type Ingredient } from '~/lib/catalog';
 import { withItemChanged, withItemRemoved } from '~/lib/optimistic';
+import { pressStock, withBatches } from '~/lib/stock_presses';
 import { stockStep } from '~/lib/stock_step';
 import { useHousehold } from '~/lib/use_household';
 
@@ -20,8 +23,11 @@ function withQuantity({ unit, batches }: Ingredient, quantity: number | undefine
 	return isCountedAlone && quantity !== undefined ? [{ ...batch, quantity }] : batches;
 }
 
-function withBatches(ingredient: Ingredient, batches: Batch[]): Ingredient {
-	return { ...ingredient, quantity: 0, ...totalAmount(batches), batches };
+/**
+ * One toast at a time for the stock of a product, which a press on plus closes: its undo would count twice.
+ */
+export function stockToastId(ingredientId: string) {
+	return `stock-${ingredientId}`;
 }
 
 export function useIngredientActions(ingredient: Ingredient) {
@@ -64,12 +70,32 @@ export function useIngredientActions(ingredient: Ingredient) {
 
 	function adjustBatch(batch: Batch, button: 'minus' | 'plus') {
 		const step = stockStep(batch, button);
-		const delta = button === 'minus' ? -step : step;
 
+		if (button === 'plus') {
+			toast.dismiss(stockToastId(ingredient.id));
+		}
+
+		pressStock(batch.id, button === 'minus' ? -step : step, {
+			send: (delta) => new Promise((resolve) => sendAdjustment(batch, delta, resolve)),
+			sendOnExit: (delta) => {
+				client
+					.request('inventory.batches.adjust', {
+						params: { ...routeParams, batchId: batch.id },
+						body: { householdId: household.id, id: ingredient.id, batchId: batch.id, delta },
+						keepalive: true,
+						redirect: 'manual',
+					})
+					.catch(() => {});
+			},
+		});
+	}
+
+	function sendAdjustment(batch: Batch, delta: number, onFinish: () => void) {
 		router.visit(
 			{ route: 'inventory.batches.adjust', routeParams: { ...routeParams, batchId: batch.id } },
 			{
 				...VISIT_OPTIONS,
+				onFinish,
 				data: { delta },
 				optimistic: withItemChanged('ingredients', ingredient.id, (current) =>
 					withBatches(
@@ -81,6 +107,28 @@ export function useIngredientActions(ingredient: Ingredient) {
 							.filter(({ quantity }) => quantity > 0),
 					),
 				),
+			},
+		);
+	}
+
+	/**
+	 * A first press on plus, on the batch that a press on minus emptied.
+	 */
+	function refillBatch({ unit, container, size, expiresOn, expiryKind, ...batch }: Batch) {
+		toast.dismiss(stockToastId(ingredient.id));
+
+		router.visit(
+			{ route: 'inventory.batches.restore', routeParams },
+			{
+				...VISIT_OPTIONS,
+				data: {
+					quantity: stockStep({ ...batch, unit, container, size, quantity: 0 }, 'plus'),
+					unit,
+					container,
+					size,
+					expiresOn,
+					expiryKind: expiryKind ?? undefined,
+				},
 			},
 		);
 	}
@@ -115,5 +163,5 @@ export function useIngredientActions(ingredient: Ingredient) {
 		);
 	}
 
-	return { errors, update, updateField, adjustBatch, removeBatch, addToShoppingList, destroy };
+	return { errors, update, updateField, adjustBatch, refillBatch, removeBatch, addToShoppingList, destroy };
 }

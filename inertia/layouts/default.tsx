@@ -17,6 +17,7 @@ import { useQuantityFormat } from '~/lib/quantities';
 import { type Swatch } from '~/lib/swatch';
 import { trackEvent } from '~/lib/track_event';
 import { useTranslate } from '~/lib/translate';
+import { stockToastId } from '~/lib/use_ingredient_actions';
 
 const SECTIONS: {
 	section: 'inventory' | 'shopping' | 'recipes' | 'account';
@@ -120,6 +121,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 			const outcome = removedBatch.isFinished ? 'finished' : 'removed';
 
 			toast.success(t(listed ? `inventory.lot.${outcome}_and_listed` : `inventory.lot.${outcome}`, names), {
+				id: stockToastId(removedBatch.ingredientId),
 				duration: 6000,
 				action: {
 					label: t('common.undo'),
@@ -127,8 +129,9 @@ export default function Layout({ children }: { children: ReactElement }) {
 				},
 			});
 		} else if (flash.listed && household && !(isOnShoppingList && flash.listed.isAdded)) {
-			const { id, name, isAdded } = flash.listed;
+			const { id, name, ingredientId, isAdded } = flash.listed;
 			toast.success(t(isAdded ? 'shopping.added_to_list' : 'shopping.already_listed', { name }), {
+				id: ingredientId ? stockToastId(ingredientId) : undefined,
 				duration: 6000,
 				action: isAdded
 					? {

@@ -8,6 +8,7 @@ import { Page, PageHeader } from '~/components/page';
 import { UrgentShelf } from '~/components/urgent_shelf';
 import { WelcomeDialog } from '~/components/welcome_dialog';
 import { type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
+import { usePressedStock } from '~/lib/stock_presses';
 import { useTranslate } from '~/lib/translate';
 import { useInventoryFilter } from '~/lib/use_inventory_filter';
 import { type InertiaProps } from '~/types';
@@ -19,9 +20,10 @@ type PageProps = InertiaProps<{
 	showWelcome: boolean;
 }>;
 
-export default function Inventory({ ingredients, catalog, commonProducts, showWelcome }: PageProps) {
+export default function Inventory({ ingredients: stored, catalog, commonProducts, showWelcome }: PageProps) {
 	const t = useTranslate();
 	const { url } = usePage();
+	const ingredients = usePressedStock(stored);
 
 	const { filters, sort, filtered, hasActiveFilters, updateFilters, sortBy, resetFilters } =
 		useInventoryFilter(ingredients);

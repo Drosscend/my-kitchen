@@ -74,18 +74,20 @@ test.group('Inventory', (group) => {
 		await client.patch(`${path}/inventory/${ingredient.id}`).loginAs(user).form({ name: 'Tomates', state: 'frozen' });
 		const [batch] = await storedBatches(ingredient.id);
 
-		const adjusted = await client
-			.post(`${path}/inventory/${ingredient.id}/batches/${batch.id}/adjust`)
-			.loginAs(user)
-			.form({ delta: -300 });
+		const adjust = (delta: number) =>
+			client.post(`${path}/inventory/${ingredient.id}/batches/${batch.id}/adjust`).loginAs(user).form({ delta });
+
+		const lowered = await adjust(-50);
+		const adjusted = await adjust(-300);
 
 		const [emptied] = await storedIngredients(user);
 		assert.include(emptied, { name: 'Tomates', state: 'frozen', quantity: 0 });
+		lowered.assertFlashMissing('removedBatch');
 		adjusted.assertFlashMessage('removedBatch', {
 			isFinished: false,
 			ingredientId: ingredient.id,
 			name: 'Tomates',
-			batch: { quantity: 250, unit: 'g', container: null, size: null, expiresOn: null, expiryKind: undefined },
+			batch: { quantity: 200, unit: 'g', container: null, size: null, expiresOn: null, expiryKind: undefined },
 		});
 
 		await client.delete(`${path}/inventory/${ingredient.id}`).loginAs(user);

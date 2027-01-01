@@ -58,6 +58,7 @@ export function BatchLine({ ingredient, batch, onEdit, onFinished }: BatchLinePr
 				size="icon"
 				className="size-11 rounded-full"
 				aria-label={t('inventory.remove_one', { name })}
+				disabled={batch.quantity <= 0}
 				onClick={() => adjustBatch(batch, 'minus')}
 			>
 				<MinusIcon />

@@ -24,7 +24,7 @@ export default class AdjustIngredientBatchController {
 		const { ingredient, listed, taken } = result.value;
 		const { expiry, ...amount } = taken;
 
-		if (amount.quantity > 0) {
+		if (!ingredient.batches.some(({ id }) => id === params.batchId)) {
 			session.flash('removedBatch', {
 				isFinished: false,
 				ingredientId: ingredient.id,

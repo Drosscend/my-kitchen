@@ -17,7 +17,7 @@ import { Button } from '~/components/ui/button';
 import { FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '~/components/ui/input-group';
-import { type Catalog, type Ingredient } from '~/lib/catalog';
+import { type Batch, type Catalog, type Ingredient } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
 import { type UnitPrice, usePriceFormat } from '~/lib/prices';
 import { useQuantityFormat } from '~/lib/quantities';
@@ -59,7 +59,7 @@ function PriceButton({ ingredient, price }: { ingredient: Ingredient; price: Uni
 
 export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowProps) {
 	const settings = useInventorySettings();
-	const { errors, update, updateField, adjustBatch } = useIngredientActions(ingredient);
+	const { errors, update, updateField, adjustBatch, refillBatch } = useIngredientActions(ingredient);
 	const catalogOptions = useCatalogOptions(catalog);
 	const t = useTranslate();
 	const { flash } = usePage();
@@ -72,6 +72,7 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 	const quantityErrorId = useId();
 	const [firstBatch, ...otherBatches] = ingredient.batches;
 	const onlyBatch = otherBatches.length === 0 ? firstBatch : undefined;
+	const [pressedBatch, setPressedBatch] = useState<Batch>();
 	const [draftName, setDraftName] = useState(ingredient.name);
 	const [draftQuantity, setDraftQuantity] = useState(String(stock.count));
 	const isFrozen = ingredient.state === 'frozen';
@@ -101,11 +102,14 @@ export function InventoryRow({ ingredient, showsPrices, catalog }: InventoryRowP
 	}
 
 	/**
-	 * With several batches, or none left, only the sheet tells which date changes.
+	 * With several batches, only the sheet tells which date changes. With none left, the last one pressed here comes back.
 	 */
 	function press(button: 'minus' | 'plus') {
 		if (onlyBatch) {
+			setPressedBatch(onlyBatch);
 			adjustBatch(onlyBatch, button);
+		} else if (!firstBatch && pressedBatch) {
+			refillBatch(pressedBatch);
 		} else {
 			setDialogOpen(true);
 		}
