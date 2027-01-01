@@ -30,6 +30,9 @@ export interface HouseholdDetails {
 	 */
 	creatorId: string | null;
 	members: HouseholdMember[];
+	/**
+	 * Empty for a member who is not the creator: it holds the addresses of people outside the household.
+	 */
 	invitations: PendingInvitation[];
 	canManage: boolean;
 }
@@ -84,7 +87,7 @@ export class HouseholdDetailsQuery {
 
 				return profile ? [{ id: userId, ...profile, isCreator: userId === household.creatorId }] : [];
 			}),
-			invitations,
+			invitations: role === 'creator' ? invitations : [],
 		};
 	}
 }

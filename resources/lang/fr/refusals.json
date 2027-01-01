@@ -4,6 +4,7 @@
 	"creator_stays": "Le créateur reste toujours dans son foyer",
 	"member_not_found": "Ce membre ne fait pas partie du foyer",
 	"invitation_not_found": "Cette invitation n’est plus valable",
+	"already_member": "Cette personne fait déjà partie du foyer",
 	"unverified_email": "Confirme ton adresse e-mail pour rejoindre un foyer",
 	"invalid_email_address": "L’adresse e-mail n’est pas valide",
 	"email_already_taken": "Un compte existe déjà pour cette adresse",

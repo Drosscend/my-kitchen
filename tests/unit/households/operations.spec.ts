@@ -117,9 +117,9 @@ test.group('Household operations', (group) => {
 		const join = await app.container.make(JoinHousehold);
 		const removeMember = await app.container.make(RemoveMember);
 		const token = await invitationToken(ada);
-		await join.execute(bob, { token });
 		await inviteByEmail.execute(ada, { householdId, email: 'bob@example.com' });
 		await inviteByEmail.execute(ada, { householdId, email: 'grace@example.com' });
+		await joinHousehold(bob, ada);
 
 		const toBob = await db
 			.selectFrom('household_invitations')
@@ -178,6 +178,58 @@ test.group('Household operations', (group) => {
 		await joinHousehold(bob, ada);
 		const afterJoining = await receivedInvitations.execute(bob);
 		assert.lengthOf(afterJoining, 0);
+	});
+
+	test('ends the invitation of an address that joins with a link', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		const household = await ownHousehold(ada);
+		const householdId = household.toString();
+		const inviteByEmail = await app.container.make(InviteByEmail);
+		const join = await app.container.make(JoinHousehold);
+		await inviteByEmail.execute(ada, { householdId, email: 'bob@example.com' });
+		await inviteByEmail.execute(ada, { householdId, email: 'grace@example.com' });
+		const token = await invitationToken(ada);
+
+		await join.execute(bob, { token });
+
+		const remaining = await db.selectFrom('household_invitations').select('email').orderBy('email').execute();
+		assert.deepEqual(remaining, [{ email: 'grace@example.com' }, { email: null }]);
+	});
+
+	test('invites nobody who already belongs to the household', async ({ assert }) => {
+		const mailer = mail.fake();
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		await joinHousehold(bob, ada);
+		const household = await ownHousehold(ada);
+		const inviteByEmail = await app.container.make(InviteByEmail);
+
+		for (const email of ['ada@example.com', ' Bob@Example.com ']) {
+			const invited = await inviteByEmail.execute(ada, { householdId: household.toString(), email });
+
+			assert.deepEqual(invited, { ok: false, error: { type: 'already_member' } });
+		}
+
+		mailer.mails.assertNoneQueued();
+		const invitations = await db.selectFrom('household_invitations').select('id').execute();
+		assert.lengthOf(invitations, 0);
+	});
+
+	test('shows the pending invitations to the creator alone', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		await joinHousehold(bob, ada);
+		const household = await ownHousehold(ada);
+		const inviteByEmail = await app.container.make(InviteByEmail);
+		const householdDetails = await app.container.make(HouseholdDetailsQuery);
+		await inviteByEmail.execute(ada, { householdId: household.toString(), email: 'grace@example.com' });
+
+		const byCreator = await householdDetails.execute(ada, household);
+		const byMember = await householdDetails.execute(bob, household);
+
+		assert.lengthOf(byCreator?.invitations ?? [], 1);
+		assert.deepEqual(byMember?.invitations, []);
 	});
 
 	test('keeps out a member who uses their link while they are removed', async ({ assert }) => {

@@ -17,11 +17,11 @@ export default class InviteByEmailController {
 		});
 
 		if (!result.ok) {
-			if (result.error.type === 'invalid_email_address') {
-				session.flashInputErrors({ email: refusalText(i18n, result.error) });
-			} else {
+			if (result.error.type === 'not_creator') {
 				throw new OperationRefused(result.error);
 			}
+
+			session.flashInputErrors({ email: refusalText(i18n, result.error) });
 
 			return response.redirect().back();
 		}

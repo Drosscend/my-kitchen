@@ -8,6 +8,10 @@ export interface InvitationNotFoundError {
 	type: 'invitation_not_found';
 }
 
+export interface AlreadyMemberError {
+	type: 'already_member';
+}
+
 export interface UnverifiedEmailError {
 	type: 'unverified_email';
 }

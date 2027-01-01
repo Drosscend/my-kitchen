@@ -4,6 +4,7 @@
 	"creator_stays": "Quien creó el hogar siempre permanece en él",
 	"member_not_found": "Esta persona no forma parte del hogar",
 	"invitation_not_found": "Esta invitación ya no es válida",
+	"already_member": "Esta persona ya forma parte del hogar",
 	"unverified_email": "Confirma tu correo electrónico para unirte a un hogar",
 	"invalid_email_address": "El correo electrónico no es válido",
 	"email_already_taken": "Ya existe una cuenta con esta dirección",

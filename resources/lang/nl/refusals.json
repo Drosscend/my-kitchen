@@ -4,6 +4,7 @@
 	"creator_stays": "Wie het huishouden heeft aangemaakt, blijft er altijd lid van",
 	"member_not_found": "Deze persoon hoort niet bij het huishouden",
 	"invitation_not_found": "Deze uitnodiging is niet meer geldig",
+	"already_member": "Deze persoon hoort al bij het huishouden",
 	"unverified_email": "Bevestig je e-mailadres om mee te doen met een huishouden",
 	"invalid_email_address": "Het e-mailadres is niet geldig",
 	"email_already_taken": "Er bestaat al een account voor dit adres",

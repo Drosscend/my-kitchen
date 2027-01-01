@@ -46,7 +46,7 @@
 		"consequence": "Você não terá mais acesso à despensa, à lista de compras nem às receitas dela.",
 		"title": "Sair de {household}?",
 		"last_member_confirm": "Só resta você nesta casa: ela será excluída com a despensa, a lista de compras e as receitas.",
-		"confirm": "Você não terá mais acesso à despensa, à lista de compras nem às receitas dela. O que você adicionou fica na casa. Para voltar, será preciso um novo convite."
+		"confirm": "Você não terá mais acesso à despensa, à lista de compras nem às receitas dela. O que você adicionou fica na casa. Para voltar, será preciso um convite."
 	},
 	"rename": "Renomear a casa",
 	"name": "Nome da casa",

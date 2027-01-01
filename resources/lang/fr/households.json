@@ -46,7 +46,7 @@
 		"consequence": "Tu n’auras plus accès à son garde-manger, sa liste de courses ni ses recettes.",
 		"title": "Quitter {household} ?",
 		"last_member_confirm": "Tu es le dernier membre : le foyer est supprimé avec son garde-manger, sa liste de courses et ses recettes.",
-		"confirm": "Tu n’auras plus accès à son garde-manger, sa liste de courses ni ses recettes. Ce que tu y as ajouté reste au foyer. Pour revenir, il faudra une nouvelle invitation."
+		"confirm": "Tu n’auras plus accès à son garde-manger, sa liste de courses ni ses recettes. Ce que tu y as ajouté reste au foyer. Pour revenir, il faudra une invitation."
 	},
 	"rename": "Renommer le foyer",
 	"name": "Nom du foyer",

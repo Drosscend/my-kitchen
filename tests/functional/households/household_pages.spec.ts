@@ -113,7 +113,10 @@ test.group('Household pages', (group) => {
 		const renamed = await client.put(path).loginAs(ada).form({ name: '   ' });
 		const invited = await client.post(`${path}/invitations`).loginAs(ada).form({ email: 'bob' });
 
+		const member = await client.post(`${path}/invitations`).loginAs(ada).form({ email: 'ada@example.com' });
+
 		renamed.assertFlashMessage('inputErrorsBag', { name: ['Ce champ est obligatoire'] });
 		invited.assertFlashMessage('inputErrorsBag', { email: ['L’adresse e-mail n’est pas valide'] });
+		member.assertFlashMessage('inputErrorsBag', { email: ['Cette personne fait déjà partie du foyer'] });
 	});
 });

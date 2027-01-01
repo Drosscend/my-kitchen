@@ -46,7 +46,7 @@
 		"consequence": "Je hebt dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten.",
 		"title": "{household} verlaten?",
 		"last_member_confirm": "Je bent het laatste lid: het huishouden wordt verwijderd, met de voorraadkast, de boodschappenlijst en de recepten.",
-		"confirm": "Je hebt dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten. Wat je hebt toegevoegd, blijft in het huishouden. Terugkomen kan alleen met een nieuwe uitnodiging."
+		"confirm": "Je hebt dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten. Wat je hebt toegevoegd, blijft in het huishouden. Terugkomen kan alleen met een uitnodiging."
 	},
 	"rename": "Naam wijzigen",
 	"name": "Naam van het huishouden",

@@ -18,9 +18,7 @@ interface CreateInvitationPayload {
 }
 
 interface InvitationRecord {
-	id: string;
 	householdId: string;
-	email: string | null;
 }
 
 @inject()
@@ -31,17 +29,12 @@ export class HouseholdInvitationRepository {
 	 * Inviting an address again cancels its previous link.
 	 */
 	async create(payload: CreateInvitationPayload) {
-		const database = this.transactions.currentDatabase();
-
 		if (payload.email) {
-			await database
-				.deleteFrom('household_invitations')
-				.where('household_id', '=', payload.householdId.toString())
-				.where('email', '=', payload.email.toString())
-				.execute();
+			await this.deleteSentTo(payload.householdId, payload.email.toString());
 		}
 
-		await database
+		await this.transactions
+			.currentDatabase()
 			.insertInto('household_invitations')
 			.values({
 				id: payload.id.toString(),
@@ -58,7 +51,7 @@ export class HouseholdInvitationRepository {
 		const record = await this.transactions
 			.currentDatabase()
 			.selectFrom('household_invitations')
-			.select(['id', 'household_id as householdId', 'email'])
+			.select('household_id as householdId')
 			.where('token_hash', '=', tokenHash)
 			.where('expires_at', '>', now)
 			.executeTakeFirst();
@@ -70,7 +63,7 @@ export class HouseholdInvitationRepository {
 		const record = await this.transactions
 			.currentDatabase()
 			.selectFrom('household_invitations')
-			.select(['id', 'household_id as householdId', 'email'])
+			.select('household_id as householdId')
 			.where('id', '=', id)
 			.where('email', '=', email)
 			.where('expires_at', '>', now)
@@ -119,7 +112,12 @@ export class HouseholdInvitationRepository {
 			.execute();
 	}
 
-	async delete(id: string) {
-		await this.transactions.currentDatabase().deleteFrom('household_invitations').where('id', '=', id).execute();
+	async deleteSentTo(householdId: HouseholdIdentifier, email: string) {
+		await this.transactions
+			.currentDatabase()
+			.deleteFrom('household_invitations')
+			.where('household_id', '=', householdId.toString())
+			.where('email', '=', email)
+			.execute();
 	}
 }

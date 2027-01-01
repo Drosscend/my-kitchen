@@ -46,7 +46,7 @@
 		"consequence": "Du hast dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte.",
 		"title": "{household} verlassen?",
 		"last_member_confirm": "Du bist das letzte Mitglied: Der Haushalt wird samt Vorrat, Einkaufsliste und Rezepten gelöscht.",
-		"confirm": "Du hast dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte. Was du hinzugefügt hast, bleibt im Haushalt. Um zurückzukommen, brauchst du eine neue Einladung."
+		"confirm": "Du hast dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte. Was du hinzugefügt hast, bleibt im Haushalt. Um zurückzukommen, brauchst du eine Einladung."
 	},
 	"rename": "Haushalt umbenennen",
 	"name": "Name des Haushalts",

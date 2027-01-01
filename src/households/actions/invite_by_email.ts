@@ -12,17 +12,20 @@ import {
 } from '#households/domain/household_invitation';
 import { InvitationSent } from '#households/events/invitation_sent';
 import HouseholdInvitationMail from '#households/mails/household_invitation_mail';
+import { HouseholdMemberIdsQuery } from '#households/queries/household_member_ids_query';
 import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { HouseholdInvitationRepository } from '#households/repositories/household_invitation_repository';
 import { HouseholdRepository } from '#households/repositories/household_repository';
 import { EmailAddress, MAX_EMAIL_LENGTH, type InvalidEmailAddressError } from '#identity/domain/email_address';
 import { generateSecureToken } from '#identity/domain/secure_token';
+import { UserProfilesQuery } from '#identity/queries/user_profiles_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { NotCreatorError } from '#households/domain/household';
+import type { AlreadyMemberError } from '#households/domain/household_invitation';
 import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
 
-type InviteByEmailResult = Result<void, NotCreatorError | InvalidEmailAddressError>;
+type InviteByEmailResult = Result<void, NotCreatorError | AlreadyMemberError | InvalidEmailAddressError>;
 
 /**
  * The creator never learns which addresses have an account.
@@ -36,6 +39,8 @@ export class InviteByEmail {
 
 	constructor(
 		private readonly roles: HouseholdRoleQuery,
+		private readonly memberIds: HouseholdMemberIdsQuery,
+		private readonly profiles: UserProfilesQuery,
 		private readonly households: HouseholdRepository,
 		private readonly invitations: HouseholdInvitationRepository,
 		private readonly transactions: TransactionManager,
@@ -52,12 +57,19 @@ export class InviteByEmail {
 		const token = generateSecureToken();
 
 		const invited = await this.transactions.run(
-			async (): Promise<Result<{ householdName: string }, NotCreatorError>> => {
+			async (): Promise<Result<{ householdName: string }, NotCreatorError | AlreadyMemberError>> => {
 				const household = await this.households.lock(householdId);
 				const role = await this.roles.execute(actor, householdId);
 
 				if (!household || role !== 'creator') {
 					return err({ type: 'not_creator' });
+				}
+
+				const memberIds = await this.memberIds.execute(householdId);
+				const members = await this.profiles.execute(memberIds);
+
+				if (members.values().some((member) => member.email === email.value.toString())) {
+					return err({ type: 'already_member' });
 				}
 
 				await this.invitations.create({

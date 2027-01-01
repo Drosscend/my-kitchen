@@ -46,7 +46,7 @@
 		"consequence": "Non avrai più accesso alla dispensa, alla lista della spesa e alle ricette di questa casa.",
 		"title": "Lasciare {household}?",
 		"last_member_confirm": "Non ci sono altri membri: la casa viene eliminata con la sua dispensa, la sua lista della spesa e le sue ricette.",
-		"confirm": "Non avrai più accesso alla dispensa, alla lista della spesa e alle ricette di questa casa. Quello che hai aggiunto resta qui. Per tornare servirà un nuovo invito."
+		"confirm": "Non avrai più accesso alla dispensa, alla lista della spesa e alle ricette di questa casa. Quello che hai aggiunto resta qui. Per tornare servirà un invito."
 	},
 	"rename": "Rinomina la casa",
 	"name": "Nome della casa",

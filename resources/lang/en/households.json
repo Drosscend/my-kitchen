@@ -46,7 +46,7 @@
 		"consequence": "You will lose access to its pantry, its shopping list and its recipes.",
 		"title": "Leave {household}?",
 		"last_member_confirm": "You are the last member: the household is deleted with its pantry, its shopping list and its recipes.",
-		"confirm": "You will lose access to its pantry, its shopping list and its recipes. What you added stays with the household. To come back, you will need a new invitation."
+		"confirm": "You will lose access to its pantry, its shopping list and its recipes. What you added stays with the household. To come back, you will need an invitation."
 	},
 	"rename": "Rename the household",
 	"name": "Name of the household",

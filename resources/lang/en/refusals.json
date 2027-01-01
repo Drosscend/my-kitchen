@@ -4,6 +4,7 @@
 	"creator_stays": "The creator always stays in their household",
 	"member_not_found": "This person does not belong to the household",
 	"invitation_not_found": "This invitation is no longer valid",
+	"already_member": "This person already belongs to the household",
 	"unverified_email": "Confirm your email address to join a household",
 	"invalid_email_address": "The email address is not valid",
 	"email_already_taken": "An account already exists for this address",

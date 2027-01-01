@@ -4,6 +4,7 @@
 	"creator_stays": "Chi ha creato la casa ne fa sempre parte",
 	"member_not_found": "Questa persona non fa parte della casa",
 	"invitation_not_found": "Questo invito non è più valido",
+	"already_member": "Questa persona fa già parte della casa",
 	"unverified_email": "Conferma il tuo indirizzo email per entrare in una casa",
 	"invalid_email_address": "L’indirizzo email non è valido",
 	"email_already_taken": "Esiste già un account per questo indirizzo",

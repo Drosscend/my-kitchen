@@ -4,6 +4,7 @@
 	"creator_stays": "Wer den Haushalt erstellt hat, bleibt immer dabei",
 	"member_not_found": "Diese Person gehört nicht zum Haushalt",
 	"invitation_not_found": "Diese Einladung gilt nicht mehr",
+	"already_member": "Diese Person gehört schon zum Haushalt",
 	"unverified_email": "Bestätige deine E-Mail-Adresse, um einem Haushalt beizutreten",
 	"invalid_email_address": "Die E-Mail-Adresse ist ungültig",
 	"email_already_taken": "Zu dieser Adresse gibt es schon ein Konto",

@@ -21,7 +21,7 @@ interface JoinedHousehold {
 }
 
 /**
- * A link stays open to others until it expires; an invitation sent to the address of the actor ends with it.
+ * A link stays open to others until it expires; the one sent to the address of the actor ends, whichever they used.
  */
 @inject()
 export class JoinHousehold {
@@ -61,10 +61,7 @@ export class JoinHousehold {
 			}
 
 			const isNewMember = await this.households.addMember(householdId, actor.getIdentifier());
-
-			if (invitation.email === actor.email) {
-				await this.invitations.delete(invitation.id);
-			}
+			await this.invitations.deleteSentTo(householdId, actor.email);
 
 			return ok({ household: { id: householdId, name: household.name }, isNewMember });
 		});

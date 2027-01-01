@@ -46,7 +46,7 @@
 		"consequence": "Stracisz dostęp do jego spiżarni, listy zakupów i przepisów.",
 		"title": "Opuścić dom „{household}”?",
 		"last_member_confirm": "Nie ma tu nikogo poza tobą: dom zniknie razem ze spiżarnią, listą zakupów i przepisami.",
-		"confirm": "Stracisz dostęp do jego spiżarni, listy zakupów i przepisów. Dodane przez ciebie rzeczy zostaną w domu. Powrót będzie wymagał nowego zaproszenia."
+		"confirm": "Stracisz dostęp do jego spiżarni, listy zakupów i przepisów. Dodane przez ciebie rzeczy zostaną w domu. Powrót będzie wymagał zaproszenia."
 	},
 	"rename": "Zmień nazwę domu",
 	"name": "Nazwa domu",

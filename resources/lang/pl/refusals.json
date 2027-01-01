@@ -4,6 +4,7 @@
 	"creator_stays": "Osoba, która utworzyła dom, zawsze w nim zostaje",
 	"member_not_found": "Ta osoba nie należy do domu",
 	"invitation_not_found": "To zaproszenie nie jest już ważne",
+	"already_member": "Ta osoba należy już do domu",
 	"unverified_email": "Potwierdź swój adres e-mail, aby dołączyć do domu",
 	"invalid_email_address": "Adres e-mail jest nieprawidłowy",
 	"email_already_taken": "Konto z tym adresem już istnieje",

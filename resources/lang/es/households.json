@@ -46,7 +46,7 @@
 		"consequence": "Ya no tendrás acceso a su despensa, su lista de la compra ni sus recetas.",
 		"title": "¿Dejar {household}?",
 		"last_member_confirm": "No queda ningún otro miembro: el hogar se elimina con su despensa, su lista de la compra y sus recetas.",
-		"confirm": "Ya no tendrás acceso a su despensa, su lista de la compra ni sus recetas. Lo que has añadido se queda en el hogar. Para volver, hará falta una nueva invitación."
+		"confirm": "Ya no tendrás acceso a su despensa, su lista de la compra ni sus recetas. Lo que has añadido se queda en el hogar. Para volver, hará falta una invitación."
 	},
 	"rename": "Cambiar el nombre del hogar",
 	"name": "Nombre del hogar",
