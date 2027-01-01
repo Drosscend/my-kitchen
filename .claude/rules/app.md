@@ -10,6 +10,9 @@ paths:
 
 - A controller has at most two public methods, named in the route: `render` reads through Queries and renders the page; `execute` passes the request to an Action. No query, validation or transaction of its own.
 - A page with several forms gets one `execute` controller per form. Both methods share a controller only when the page exists for that one command, such as `LoginController`.
+- Each section of a settings page has its own route, controller and page, never a parameter that picks one. What they all show comes from one class of `app/<capability>`, such as `HouseholdOverview`, injected in each.
+- A form shown on several pages answers with `response.redirect().back(urlFor(...))`, so its sheet and what it flashed stay on the page it was sent from.
+- The device of a request is its session, `currentSessionId(ctx)`, never an identifier the browser sends.
 - `execute` gives the Action the signed-in user, then the fields of its form with `request.only([...])` before the identifiers of the route, so the body never replaces them.
 - The controller of a form exposes the validator of its Action as `static readonly validator`, which only types the route.
 - It throws `OperationRefused` with the `Result` error of the operation: its message, in `refusals.json` under the type of the error, shows on the page the form came from, or on the address given when that page may be gone. A refusal the user can fix in a field goes there instead with `session.flashInputErrors()`, as in `InviteByEmailController`.

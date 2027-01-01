@@ -1,4 +1,5 @@
-import { Form, useRouter } from '@adonisjs/inertia/react';
+import { Form } from '@adonisjs/inertia/react';
+import { router } from '@inertiajs/react';
 import { LinkIcon, MailIcon, UserPlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { type Data } from '@generated/data';
@@ -47,38 +48,35 @@ function InviteMemberDialogLink({ url }: { url: string }) {
 }
 
 export function InviteMemberDialog({
-	details,
+	household,
 	invitationLink,
 }: {
-	details: Data.Households.HouseholdDetails;
+	household: Data.Households.HouseholdOverview;
 	invitationLink?: string;
 }) {
 	const t = useTranslate();
-	const router = useRouter();
 	const [isOpen, setOpen] = useState(false);
-	const routeParams = { household: details.id };
+	const routeParams = { household: household.id };
 
 	function changeOpen(open: boolean) {
 		setOpen(open);
 
 		// A link is shown once: the next opening offers to invite someone else.
 		if (!open && invitationLink) {
-			router.visit({ route: 'households.show', routeParams }, { preserveScroll: true, preserveState: true });
+			router.reload();
 		}
 	}
 
 	return (
 		<DialogSheet open={isOpen} onOpenChange={changeOpen}>
-			<li className="flex">
-				<DialogTrigger className="flex min-h-35 flex-1 items-center justify-center gap-2.5 rounded-[4px_4px_12px_4px] border-[1.5px] border-dashed border-input text-base font-bold text-primary hover:bg-card/60 max-sm:min-h-18">
-					<UserPlusIcon aria-hidden className="size-5" />
-					{t('households.invite.action')}
-				</DialogTrigger>
-			</li>
+			<DialogTrigger render={<Button className="w-full" />}>
+				<UserPlusIcon data-icon="inline-start" />
+				{t('households.invite.action')}
+			</DialogTrigger>
 			<DialogSheetContent>
 				<DialogHeader>
 					<DialogTitle className="text-xl font-extrabold">
-						{invitationLink ? t('households.invite.link') : t('households.invite.title', { household: details.name })}
+						{invitationLink ? t('households.invite.link') : t('households.invite.title', { household: household.name })}
 					</DialogTitle>
 				</DialogHeader>
 				{invitationLink ? (
@@ -126,7 +124,7 @@ export function InviteMemberDialog({
 							)}
 						</Form>
 						<p className="text-muted-foreground">
-							<RichText id="households.invite.link_description" values={{ household: details.name }} />
+							<RichText id="households.invite.link_description" values={{ household: household.name }} />
 						</p>
 					</div>
 				)}

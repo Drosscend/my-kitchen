@@ -14,14 +14,11 @@
 	"members": {
 		"you": "(tu)",
 		"manages": "Gestisce la casa",
-		"remove_title": "Rimuovere {name} dalla casa?",
 		"remove_description": "{name} non avrà più accesso alla dispensa, alla lista della spesa e alle ricette di {household}. Quello che {name} ha aggiunto resta alla casa.",
-		"remove": "Rimuovi {name}",
+		"remove": "Rimuovi dalla casa",
 		"invited_until": "Scadenza dell’invito: {day}",
-		"pending": "In attesa",
 		"title": "Membri",
-		"cancel_invitation": "Annulla l’invito a {email}",
-		"cancel_link": "Annulla l’invito con link",
+		"cancel_invitation": "Annulla l’invito",
 		"count": "{count, plural, one {# membro} other {# membri}}"
 	},
 	"invite": {
@@ -38,15 +35,21 @@
 	},
 	"menu": {
 		"manage": "Gestisci {household}",
-		"current": "Casa: {household}"
+		"current": "Casa: {household}",
+		"members": "{invitations, plural, =0 {{members, plural, one {# membro} other {# membri}}} one {# invito} other {# inviti}}",
+		"dates_on": "Seguite",
+		"dates_off": "Non seguite",
+		"prices_on": "Seguiti",
+		"prices_off": "Non seguiti",
+		"notifications_on": "Attive",
+		"notifications_off": "Disattivate"
 	},
 	"leave": {
 		"action": "Lascia la casa",
-		"last_member": "Non ci sono altri membri: la casa verrà eliminata.",
-		"consequence": "Non avrai più accesso alla dispensa, alla lista della spesa e alle ricette di questa casa.",
 		"title": "Lasciare {household}?",
 		"last_member_confirm": "Non ci sono altri membri: la casa viene eliminata con la sua dispensa, la sua lista della spesa e le sue ricette.",
-		"confirm": "Non avrai più accesso alla dispensa, alla lista della spesa e alle ricette di questa casa. Quello che hai aggiunto resta qui. Per tornare servirà un invito."
+		"confirm": "Non avrai più accesso alla dispensa, alla lista della spesa e alle ricette di questa casa. Quello che hai aggiunto resta qui. Per tornare servirà un invito.",
+		"short": "Lascia"
 	},
 	"rename": "Rinomina la casa",
 	"name": "Nome della casa",
@@ -56,8 +59,8 @@
 		"title": "Nessuno gestisce più questa casa",
 		"text": "Chi l’ha creata ha eliminato il proprio account: nessuno può invitare né cambiare il preavviso."
 	},
-	"alerts": "Notifiche",
-	"for_me": "Per me",
 	"mail_and_devices": "Email e dispositivi",
-	"in_account": "In Account"
+	"in_account": "In Account",
+	"dates": "Date di scadenza",
+	"my_notifications": "Le mie notifiche"
 }

@@ -840,6 +840,58 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/household_controller').default['render']>>>
     }
   }
+  'households.members.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/households/:household/members'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/household_members_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/household_members_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/household_members_controller').default['render']>>>
+    }
+  }
+  'households.dates.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/households/:household/dates'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/household_dates_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/household_dates_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/household_dates_controller').default['render']>>>
+    }
+  }
+  'households.prices.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/households/:household/prices'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/household_prices_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/household_prices_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/household_prices_controller').default['render']>>>
+    }
+  }
+  'households.notifications.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/households/:household/notifications'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { household: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/households/controllers/household_notifications_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/households/controllers/household_notifications_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/households/controllers/household_notifications_controller').default['render']>>>
+    }
+  }
   'households.update': {
     methods: ["PUT"]
     pattern: '/households/:household'

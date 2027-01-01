@@ -14,14 +14,11 @@
 	"members": {
 		"you": "(du)",
 		"manages": "Verwaltet den Haushalt",
-		"remove_title": "{name} aus dem Haushalt entfernen?",
 		"remove_description": "{name} hat dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte von „{household}“. Was {name} hinzugefügt hat, bleibt im Haushalt.",
-		"remove": "{name} entfernen",
+		"remove": "Aus dem Haushalt entfernen",
 		"invited_until": "Eingeladen bis {day}",
-		"pending": "Ausstehend",
 		"title": "Mitglieder",
-		"cancel_invitation": "Einladung an {email} zurückziehen",
-		"cancel_link": "Einladungslink zurückziehen",
+		"cancel_invitation": "Einladung zurückziehen",
 		"count": "{count, plural, one {# Mitglied} other {# Mitglieder}}"
 	},
 	"invite": {
@@ -38,15 +35,21 @@
 	},
 	"menu": {
 		"manage": "{household} verwalten",
-		"current": "Haushalt: {household}"
+		"current": "Haushalt: {household}",
+		"members": "{invitations, plural, =0 {{members, plural, one {# Mitglied} other {# Mitglieder}}} one {# Einladung} other {# Einladungen}}",
+		"dates_on": "Werden verfolgt",
+		"dates_off": "Werden nicht verfolgt",
+		"prices_on": "Werden verfolgt",
+		"prices_off": "Werden nicht verfolgt",
+		"notifications_on": "An",
+		"notifications_off": "Aus"
 	},
 	"leave": {
 		"action": "Haushalt verlassen",
-		"last_member": "Du bist das letzte Mitglied: Der Haushalt wird gelöscht.",
-		"consequence": "Du hast dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte.",
 		"title": "{household} verlassen?",
 		"last_member_confirm": "Du bist das letzte Mitglied: Der Haushalt wird samt Vorrat, Einkaufsliste und Rezepten gelöscht.",
-		"confirm": "Du hast dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte. Was du hinzugefügt hast, bleibt im Haushalt. Um zurückzukommen, brauchst du eine Einladung."
+		"confirm": "Du hast dann keinen Zugriff mehr auf Vorrat, Einkaufsliste und Rezepte. Was du hinzugefügt hast, bleibt im Haushalt. Um zurückzukommen, brauchst du eine Einladung.",
+		"short": "Verlassen"
 	},
 	"rename": "Haushalt umbenennen",
 	"name": "Name des Haushalts",
@@ -56,8 +59,8 @@
 		"title": "Niemand verwaltet diesen Haushalt mehr",
 		"text": "Das Konto, das ihn erstellt hat, wurde gelöscht: Niemand kann einladen oder den Vorlauf ändern."
 	},
-	"alerts": "Mitteilungen",
-	"for_me": "Für mich",
 	"mail_and_devices": "E-Mail und Geräte",
-	"in_account": "Im Konto"
+	"in_account": "Im Konto",
+	"dates": "Haltbarkeitsdaten",
+	"my_notifications": "Meine Mitteilungen"
 }

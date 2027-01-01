@@ -14,14 +14,11 @@
 	"members": {
 		"you": "(você)",
 		"manages": "Gerencia a casa",
-		"remove_title": "Remover {name} da casa?",
 		"remove_description": "{name} não terá mais acesso à despensa, à lista de compras nem às receitas de {household}. O que {name} adicionou fica na casa.",
-		"remove": "Remover {name}",
+		"remove": "Remover da casa",
 		"invited_until": "Convite até {day}",
-		"pending": "Pendente",
 		"title": "Membros",
-		"cancel_invitation": "Cancelar o convite para {email}",
-		"cancel_link": "Cancelar o convite por link",
+		"cancel_invitation": "Cancelar o convite",
 		"count": "{count, plural, one {# membro} other {# membros}}"
 	},
 	"invite": {
@@ -38,15 +35,21 @@
 	},
 	"menu": {
 		"manage": "Gerenciar {household}",
-		"current": "Casa: {household}"
+		"current": "Casa: {household}",
+		"members": "{invitations, plural, =0 {{members, plural, one {# membro} other {# membros}}} one {# convite} other {# convites}}",
+		"dates_on": "Acompanhadas",
+		"dates_off": "Não acompanhadas",
+		"prices_on": "Acompanhados",
+		"prices_off": "Não acompanhados",
+		"notifications_on": "Ativadas",
+		"notifications_off": "Desativadas"
 	},
 	"leave": {
 		"action": "Sair da casa",
-		"last_member": "Só resta você nesta casa: ela será excluída.",
-		"consequence": "Você não terá mais acesso à despensa, à lista de compras nem às receitas dela.",
 		"title": "Sair de {household}?",
 		"last_member_confirm": "Só resta você nesta casa: ela será excluída com a despensa, a lista de compras e as receitas.",
-		"confirm": "Você não terá mais acesso à despensa, à lista de compras nem às receitas dela. O que você adicionou fica na casa. Para voltar, será preciso um convite."
+		"confirm": "Você não terá mais acesso à despensa, à lista de compras nem às receitas dela. O que você adicionou fica na casa. Para voltar, será preciso um convite.",
+		"short": "Sair"
 	},
 	"rename": "Renomear a casa",
 	"name": "Nome da casa",
@@ -56,8 +59,8 @@
 		"title": "Ninguém mais gerencia esta casa",
 		"text": "Quem criou a casa excluiu a própria conta: ninguém pode convidar nem mudar a antecedência dos alertas."
 	},
-	"alerts": "Notificações",
-	"for_me": "Para mim",
 	"mail_and_devices": "E-mail e aparelhos",
-	"in_account": "Em Conta"
+	"in_account": "Em Conta",
+	"dates": "Datas de validade",
+	"my_notifications": "Minhas notificações"
 }

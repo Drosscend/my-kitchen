@@ -25,7 +25,7 @@ test.group('Household invitations', (group) => {
 
 		const invited = await client.post(`${adaPath}/invitations`).loginAs(ada).form({ email: ' Bob@Example.com ' });
 
-		assertRedirectedTo(invited, adaPath);
+		assertRedirectedTo(invited, `${adaPath}/members`);
 		invited.assertFlashMessage('event', { name: 'household-invite', data: { method: 'email' } });
 		mailer.mails.assertQueued(HouseholdInvitationMail, (sent) => sent.message.hasTo('bob@example.com'));
 		const link = await queuedLink(mailer, /(\/invitations\/\S+)/);
@@ -34,8 +34,7 @@ test.group('Household invitations', (group) => {
 		const household = await client.get(adaPath).loginAs(ada).withInertia();
 
 		household.assertInertiaPropsContains({
-			canManage: true,
-			details: { invitations: [{ email: 'bob@example.com' }] },
+			overview: { canManage: true, invitations: [{ email: 'bob@example.com' }] },
 		});
 
 		const account = await client.get('/account').loginAs(bob).withInertia();
@@ -57,7 +56,7 @@ test.group('Household invitations', (group) => {
 
 		const after = await client.get(adaPath).loginAs(ada).withInertia();
 
-		after.assertInertiaPropsContains({ details: { invitations: [] } });
+		after.assertInertiaPropsContains({ overview: { invitations: [] } });
 	});
 
 	test('opens a link to whoever holds it until it expires', async ({ client, assert }) => {
@@ -101,6 +100,17 @@ test.group('Household invitations', (group) => {
 		late.assertFlashMessage('error', 'Cette invitation n’est plus valable');
 		const membersAfterExpiry = await memberEmails(ada);
 		assert.deepEqual(membersAfterExpiry, ['ada@example.com', 'bob@example.com', 'eve@example.com']);
+	});
+
+	test('shows a new link on the page it was asked from', async ({ client }) => {
+		const ada = await createUser('ada@example.com');
+		const adaPath = await householdPath(ada);
+
+		for (const page of [adaPath, `${adaPath}/members`]) {
+			const created = await client.post(`${adaPath}/invitation-links`).loginAs(ada).header('referer', page);
+
+			assertRedirectedTo(created, page);
+		}
 	});
 
 	test('brings a visitor back to the invitation after signing in', async ({ client }) => {
@@ -240,8 +250,8 @@ test.group('Household invitations', (group) => {
 		const renamed = await client.put(path).loginAs(bob).form({ name: 'Chez Bob' });
 
 		page.assertInertiaPropsContains({
-			canManage: false,
-			details: {
+			overview: {
+				canManage: false,
 				hasCreator: true,
 				members: [
 					{ email: 'ada@example.com', isCreator: true },
@@ -291,7 +301,7 @@ test.group('Household invitations', (group) => {
 			.loginAs(bob)
 			.json({ warnings: [{ category: 'dairy', perishable: 7, shelfStable: null }] });
 
-		page.assertInertiaPropsContains({ canManage: false, details: { hasCreator: false } });
+		page.assertInertiaPropsContains({ overview: { canManage: false, hasCreator: false } });
 
 		for (const response of [invited, linked, renamed, removed, warned]) {
 			response.assertFlashMessage('error', 'Seul le créateur du foyer peut le gérer');

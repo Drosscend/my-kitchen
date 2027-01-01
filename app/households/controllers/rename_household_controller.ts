@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { urlFor } from '@adonisjs/core/services/url_builder';
 import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { RenameHousehold } from '#households/actions/rename_household';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -21,6 +22,6 @@ export default class RenameHouseholdController {
 
 		session.flash('success', i18n.t('notices.household_renamed'));
 
-		return response.redirect().toRoute('households.show', { household: householdId.toString() });
+		return response.redirect().back(urlFor('households.show', { household: householdId.toString() }));
 	}
 }

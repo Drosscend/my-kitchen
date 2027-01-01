@@ -68,6 +68,10 @@ export type ScannedRoutes = {
     'account.oauth_connections.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
     'households.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.members.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.dates.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.notifications.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.invitations.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.invitation_links.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -175,6 +179,10 @@ export type ScannedRoutes = {
     'account.assistants.show': { paramsTuple?: []; params?: {} }
     'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
     'households.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.members.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.dates.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.notifications.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'invitations.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.filing': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -238,6 +246,10 @@ export type ScannedRoutes = {
     'account.assistants.show': { paramsTuple?: []; params?: {} }
     'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
     'households.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.members.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.dates.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.prices.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
+    'households.notifications.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'invitations.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'inventory.index': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.filing': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }

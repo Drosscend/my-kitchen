@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { urlFor } from '@adonisjs/core/services/url_builder';
 import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { refusalText } from '#app/shared/refusals';
 import { InviteByEmail } from '#households/actions/invite_by_email';
@@ -29,6 +30,6 @@ export default class InviteByEmailController {
 		session.flash('success', i18n.t('notices.invitation_sent'));
 		session.flash('event', { name: 'household-invite', data: { method: 'email' } });
 
-		return response.redirect().toRoute('households.show', { household: householdId.toString() });
+		return response.redirect().back(urlFor('households.members.show', { household: householdId.toString() }));
 	}
 }

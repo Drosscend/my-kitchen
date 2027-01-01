@@ -21,6 +21,6 @@ export default class FollowHouseholdAlertsController {
 
 		session.flash('success', i18n.t('notices.notifications_saved'));
 
-		return response.redirect().toRoute('households.show', { household: params.household });
+		return response.redirect().toRoute('households.notifications.show', { household: params.household });
 	}
 }

@@ -9,7 +9,7 @@ import type { InferSharedProps, InferFlashData } from '@adonisjs/inertia/types'
 import type CookingCookedRecipeTransformer from '#app/cooking/transformers/cooked_recipe_transformer'
 import type CookingCookingSessionTransformer from '#app/cooking/transformers/cooking_session_transformer'
 import type CookingOngoingCookingSessionTransformer from '#app/cooking/transformers/ongoing_cooking_session_transformer'
-import type HouseholdsHouseholdDetailsTransformer from '#app/households/transformers/household_details_transformer'
+import type HouseholdsHouseholdOverviewTransformer from '#app/households/transformers/household_overview_transformer'
 import type HouseholdsInvitationTransformer from '#app/households/transformers/invitation_transformer'
 import type HouseholdsReceivedInvitationTransformer from '#app/households/transformers/received_invitation_transformer'
 import type IdentityAccountDetailsTransformer from '#app/identity/transformers/account_details_transformer'
@@ -59,9 +59,9 @@ export namespace Data {
     }
   }
   export namespace Households {
-    export type HouseholdDetails = InferData<HouseholdsHouseholdDetailsTransformer>
-    export namespace HouseholdDetails {
-      export type Variants = InferVariants<HouseholdsHouseholdDetailsTransformer>
+    export type HouseholdOverview = InferData<HouseholdsHouseholdOverviewTransformer>
+    export namespace HouseholdOverview {
+      export type Variants = InferVariants<HouseholdsHouseholdOverviewTransformer>
     }
     export type Invitation = InferData<HouseholdsInvitationTransformer>
     export namespace Invitation {

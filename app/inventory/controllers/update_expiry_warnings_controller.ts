@@ -21,6 +21,6 @@ export default class UpdateExpiryWarningsController {
 
 		session.flash('success', i18n.t('notices.warnings_saved'));
 
-		return response.redirect().toRoute('households.show', { household: householdId.toString() });
+		return response.redirect().toRoute('households.dates.show', { household: householdId.toString() });
 	}
 }

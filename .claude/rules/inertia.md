@@ -13,10 +13,12 @@ paths:
 - Import a part of UI SDK directly only when `ui/` has no component for it, as the suggestions of a field do, or in a wrapper such as `FormField` and `DialogSheet`. Read `node_modules/@ui-sdk/react/docs/llms.txt` and the page of the component first.
 - A list or a menu renders in place, above the page: it inherits the styles of its parent and its events bubble there.
 - A page of the kitchen or of the settings goes in `Page`, and a settings page is made of the parts of `components/settings.tsx`. The title of the browser tab names the page as its heading or its tab does.
+- Settings with several sections use `SettingsPage`: a menu of `SettingsMenuLink`, each giving the state of its section, and one page per section. Their own frame, such as `AccountPage`, holds the heading and the menu, so a page only gives its title and its content.
+- A row of a list with more than one thing to say or do, such as a device or a member, opens on a sheet that holds its actions.
 - A control says what it changes, and shows only while it changes something: when it could touch several things, such as the batches of a product, it opens the sheet where each has its own. What a stamp or a heading says is not written again beside it.
 - A control with its label is a `FormField`, or a `TextField` for an input: it ties the label and the error to the control.
 - A dialog is a `DialogSheet`, docked to the bottom on phones; a confirmation is an `AlertSheetContent`, or a `ConfirmDeleteDialog` when it deletes. A dialog with a form closes only once its submission succeeds.
-- A button is `lg` in a dialog, in a form that fills its page and in the bar at the bottom of a phone, and keeps its default height elsewhere. On a phone, two buttons side by side share the whole width of the page, as `PageHeader` does. Something to choose is a `Chip`. What leaves a list shows a bin, what leaves its own sheet a red link.
+- A button is `lg` in a dialog, in a form that fills its page and in the bar at the bottom of a phone, and keeps its default height elsewhere. On a phone, two buttons side by side share the whole width of the page, as `PageHeader` does. Something to choose is a `Chip`. What leaves a list shows a bin, what leaves its own sheet a red link, or a red button when leaving is its main action.
 - A search box is a `SearchBox`, and filters with `search` of `inertia/lib/search.ts`.
 - Recipe steps and notes are edited with TipTap.
 - A text is written with `useTranslate`, or `RichText` when it holds a link or a bold part, from `resources/lang` ([texts](translations.md)); a quantity with its unit with `useQuantityFormat`, a date with `useDateFormat`.

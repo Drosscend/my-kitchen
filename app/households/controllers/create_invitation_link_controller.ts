@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { urlFor } from '@adonisjs/core/services/url_builder';
 import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { CreateInvitationLink } from '#households/actions/create_invitation_link';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -20,6 +21,6 @@ export default class CreateInvitationLinkController {
 		session.flash('invitationLink', result.value);
 		session.flash('event', { name: 'household-invite', data: { method: 'link' } });
 
-		return response.redirect().toRoute('households.show', { household: householdId.toString() });
+		return response.redirect().back(urlFor('households.members.show', { household: householdId.toString() }));
 	}
 }

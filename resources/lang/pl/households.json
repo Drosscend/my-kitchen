@@ -14,14 +14,11 @@
 	"members": {
 		"you": "(ty)",
 		"manages": "Zarządza domem",
-		"remove_title": "Usunąć z domu: {name}?",
 		"remove_description": "{name} straci dostęp do spiżarni, listy zakupów i przepisów domu „{household}”. Dodane przez tę osobę rzeczy zostaną w domu.",
-		"remove": "Usuń: {name}",
+		"remove": "Usuń z domu",
 		"invited_until": "Zaproszenie do {day}",
-		"pending": "Oczekuje",
 		"title": "Domownicy",
-		"cancel_invitation": "Anuluj zaproszenie: {email}",
-		"cancel_link": "Anuluj link z zaproszeniem",
+		"cancel_invitation": "Anuluj zaproszenie",
 		"count": "{count, plural, one {# domownik} few {# domowników} many {# domowników} other {# domownika}}"
 	},
 	"invite": {
@@ -38,15 +35,21 @@
 	},
 	"menu": {
 		"manage": "Zarządzaj: {household}",
-		"current": "Dom: {household}"
+		"current": "Dom: {household}",
+		"members": "{invitations, plural, =0 {{members, plural, one {# domownik} few {# domowników} many {# domowników} other {# domownika}}} one {# zaproszenie} few {# zaproszenia} many {# zaproszeń} other {# zaproszenia}}",
+		"dates_on": "Śledzone",
+		"dates_off": "Nieśledzone",
+		"prices_on": "Śledzone",
+		"prices_off": "Nieśledzone",
+		"notifications_on": "Włączone",
+		"notifications_off": "Wyłączone"
 	},
 	"leave": {
 		"action": "Opuść dom",
-		"last_member": "Nie ma tu nikogo poza tobą: dom zostanie usunięty.",
-		"consequence": "Stracisz dostęp do jego spiżarni, listy zakupów i przepisów.",
 		"title": "Opuścić dom „{household}”?",
 		"last_member_confirm": "Nie ma tu nikogo poza tobą: dom zniknie razem ze spiżarnią, listą zakupów i przepisami.",
-		"confirm": "Stracisz dostęp do jego spiżarni, listy zakupów i przepisów. Dodane przez ciebie rzeczy zostaną w domu. Powrót będzie wymagał zaproszenia."
+		"confirm": "Stracisz dostęp do jego spiżarni, listy zakupów i przepisów. Dodane przez ciebie rzeczy zostaną w domu. Powrót będzie wymagał zaproszenia.",
+		"short": "Opuść"
 	},
 	"rename": "Zmień nazwę domu",
 	"name": "Nazwa domu",
@@ -56,8 +59,8 @@
 		"title": "Nikt już nie zarządza tym domem",
 		"text": "Osoba, która go utworzyła, usunęła konto: nikt nie może zapraszać ani zmieniać wyprzedzenia alertów."
 	},
-	"alerts": "Powiadomienia",
-	"for_me": "Dla mnie",
 	"mail_and_devices": "E-mail i urządzenia",
-	"in_account": "Na koncie"
+	"in_account": "Na koncie",
+	"dates": "Daty ważności",
+	"my_notifications": "Moje powiadomienia"
 }

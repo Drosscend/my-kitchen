@@ -19,7 +19,7 @@ test.group('Household membership', (group) => {
 		const left = await client.delete(`${path}/membership`).loginAs(bob);
 		const after = await client.get(path).loginAs(bob);
 
-		page.assertInertiaPropsContains({ canManage: false });
+		page.assertInertiaPropsContains({ overview: { canManage: false } });
 		assertRedirectedTo(left, '/account');
 		left.assertFlashMessage('success', 'Tu as quitté le foyer');
 		after.assertStatus(404);
@@ -59,7 +59,7 @@ test.group('Household membership', (group) => {
 		const again = await client.delete(`${path}/members/${eve.id}`).loginAs(ada);
 
 		byMember.assertFlashMessage('error', 'Seul le créateur du foyer peut le gérer');
-		assertRedirectedTo(byCreator, path);
+		assertRedirectedTo(byCreator, `${path}/members`);
 		byCreator.assertFlashMessage('success', 'Membre retiré du foyer');
 		again.assertFlashMessage('error', 'Ce membre ne fait pas partie du foyer');
 		const adaMembers = await memberEmails(ada);

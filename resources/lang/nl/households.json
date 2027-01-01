@@ -14,14 +14,11 @@
 	"members": {
 		"you": "(jij)",
 		"manages": "Beheert het huishouden",
-		"remove_title": "{name} uit het huishouden verwijderen?",
 		"remove_description": "{name} heeft dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten van {household}. Wat {name} heeft toegevoegd, blijft in het huishouden.",
-		"remove": "{name} verwijderen",
+		"remove": "Uit het huishouden verwijderen",
 		"invited_until": "Uitnodiging tot {day}",
-		"pending": "In afwachting",
 		"title": "Leden",
-		"cancel_invitation": "Uitnodiging voor {email} intrekken",
-		"cancel_link": "Uitnodigingslink intrekken",
+		"cancel_invitation": "Uitnodiging intrekken",
 		"count": "{count, plural, one {# lid} other {# leden}}"
 	},
 	"invite": {
@@ -38,15 +35,21 @@
 	},
 	"menu": {
 		"manage": "{household} beheren",
-		"current": "Huishouden: {household}"
+		"current": "Huishouden: {household}",
+		"members": "{invitations, plural, =0 {{members, plural, one {# lid} other {# leden}}} one {# uitnodiging} other {# uitnodigingen}}",
+		"dates_on": "Worden bijgehouden",
+		"dates_off": "Worden niet bijgehouden",
+		"prices_on": "Worden bijgehouden",
+		"prices_off": "Worden niet bijgehouden",
+		"notifications_on": "Aan",
+		"notifications_off": "Uit"
 	},
 	"leave": {
 		"action": "Huishouden verlaten",
-		"last_member": "Je bent het laatste lid: het huishouden wordt verwijderd.",
-		"consequence": "Je hebt dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten.",
 		"title": "{household} verlaten?",
 		"last_member_confirm": "Je bent het laatste lid: het huishouden wordt verwijderd, met de voorraadkast, de boodschappenlijst en de recepten.",
-		"confirm": "Je hebt dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten. Wat je hebt toegevoegd, blijft in het huishouden. Terugkomen kan alleen met een uitnodiging."
+		"confirm": "Je hebt dan geen toegang meer tot de voorraadkast, de boodschappenlijst en de recepten. Wat je hebt toegevoegd, blijft in het huishouden. Terugkomen kan alleen met een uitnodiging.",
+		"short": "Verlaten"
 	},
 	"rename": "Naam wijzigen",
 	"name": "Naam van het huishouden",
@@ -56,8 +59,8 @@
 		"title": "Niemand beheert dit huishouden nog",
 		"text": "Wie het heeft aangemaakt, heeft het account verwijderd: niemand kan nog mensen uitnodigen of de termijnen wijzigen."
 	},
-	"alerts": "Meldingen",
-	"for_me": "Voor mij",
 	"mail_and_devices": "E-mail en apparaten",
-	"in_account": "In Account"
+	"in_account": "In Account",
+	"dates": "Houdbaarheidsdatums",
+	"my_notifications": "Mijn meldingen"
 }

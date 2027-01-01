@@ -14,14 +14,11 @@
 	"members": {
 		"you": "(tú)",
 		"manages": "Gestiona el hogar",
-		"remove_title": "¿Quitar a {name} del hogar?",
 		"remove_description": "{name} ya no tendrá acceso a la despensa, la lista de la compra ni las recetas de {household}. Lo que {name} ha añadido se queda en el hogar.",
-		"remove": "Quitar a {name}",
+		"remove": "Quitar del hogar",
 		"invited_until": "Invitación hasta el {day}",
-		"pending": "Pendiente",
 		"title": "Miembros",
-		"cancel_invitation": "Cancelar la invitación a {email}",
-		"cancel_link": "Cancelar la invitación por enlace",
+		"cancel_invitation": "Cancelar la invitación",
 		"count": "{count, plural, one {# miembro} other {# miembros}}"
 	},
 	"invite": {
@@ -38,15 +35,21 @@
 	},
 	"menu": {
 		"manage": "Gestionar {household}",
-		"current": "Hogar: {household}"
+		"current": "Hogar: {household}",
+		"members": "{invitations, plural, =0 {{members, plural, one {# miembro} other {# miembros}}} one {# invitación} other {# invitaciones}}",
+		"dates_on": "Con seguimiento",
+		"dates_off": "Sin seguimiento",
+		"prices_on": "Con seguimiento",
+		"prices_off": "Sin seguimiento",
+		"notifications_on": "Activadas",
+		"notifications_off": "Desactivadas"
 	},
 	"leave": {
 		"action": "Dejar el hogar",
-		"last_member": "No queda ningún otro miembro: el hogar se eliminará.",
-		"consequence": "Ya no tendrás acceso a su despensa, su lista de la compra ni sus recetas.",
 		"title": "¿Dejar {household}?",
 		"last_member_confirm": "No queda ningún otro miembro: el hogar se elimina con su despensa, su lista de la compra y sus recetas.",
-		"confirm": "Ya no tendrás acceso a su despensa, su lista de la compra ni sus recetas. Lo que has añadido se queda en el hogar. Para volver, hará falta una invitación."
+		"confirm": "Ya no tendrás acceso a su despensa, su lista de la compra ni sus recetas. Lo que has añadido se queda en el hogar. Para volver, hará falta una invitación.",
+		"short": "Dejar"
 	},
 	"rename": "Cambiar el nombre del hogar",
 	"name": "Nombre del hogar",
@@ -56,8 +59,8 @@
 		"title": "Ya nadie gestiona este hogar",
 		"text": "Quien lo creó ha eliminado su cuenta: nadie puede invitar ni cambiar la antelación."
 	},
-	"alerts": "Notificaciones",
-	"for_me": "Para mí",
 	"mail_and_devices": "Correo y dispositivos",
-	"in_account": "En Cuenta"
+	"in_account": "En Cuenta",
+	"dates": "Fechas de caducidad",
+	"my_notifications": "Mis notificaciones"
 }

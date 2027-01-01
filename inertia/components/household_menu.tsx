@@ -16,7 +16,7 @@ import { useTranslate } from '~/lib/translate';
 
 export function HouseholdMenu() {
 	const t = useTranslate();
-	const { url, props } = usePage();
+	const { component, url, props } = usePage();
 	const router = useRouter();
 	const { household, households = [] } = props;
 
@@ -24,7 +24,7 @@ export function HouseholdMenu() {
 		return null;
 	}
 
-	const isOnHouseholdPage = url.split('?')[0] === client.urlFor('households.show', { household: household.id });
+	const isOnHouseholdPage = component.startsWith('households/');
 
 	const section = (['shopping', 'recipes'] as const).find((candidate) =>
 		url.startsWith(client.urlFor(`${candidate}.index`, { household: household.id })),

@@ -14,14 +14,11 @@
 	"members": {
 		"you": "(you)",
 		"manages": "Manages the household",
-		"remove_title": "Remove {name} from the household?",
 		"remove_description": "{name} will lose access to the pantry, the shopping list and the recipes of {household}. What {name} added stays with the household.",
-		"remove": "Remove {name}",
+		"remove": "Remove from the household",
 		"invited_until": "Invitation until {day}",
-		"pending": "Pending",
 		"title": "Members",
-		"cancel_invitation": "Cancel the invitation to {email}",
-		"cancel_link": "Cancel the invitation link",
+		"cancel_invitation": "Cancel the invitation",
 		"count": "{count, plural, one {# member} other {# members}}"
 	},
 	"invite": {
@@ -38,15 +35,21 @@
 	},
 	"menu": {
 		"manage": "Manage {household}",
-		"current": "Household: {household}"
+		"current": "Household: {household}",
+		"members": "{invitations, plural, =0 {{members, plural, one {# member} other {# members}}} one {# invitation} other {# invitations}}",
+		"dates_on": "Tracked",
+		"dates_off": "Not tracked",
+		"prices_on": "Tracked",
+		"prices_off": "Not tracked",
+		"notifications_on": "On",
+		"notifications_off": "Off"
 	},
 	"leave": {
 		"action": "Leave the household",
-		"last_member": "You are the last member: the household will be deleted.",
-		"consequence": "You will lose access to its pantry, its shopping list and its recipes.",
 		"title": "Leave {household}?",
 		"last_member_confirm": "You are the last member: the household is deleted with its pantry, its shopping list and its recipes.",
-		"confirm": "You will lose access to its pantry, its shopping list and its recipes. What you added stays with the household. To come back, you will need an invitation."
+		"confirm": "You will lose access to its pantry, its shopping list and its recipes. What you added stays with the household. To come back, you will need an invitation.",
+		"short": "Leave"
 	},
 	"rename": "Rename the household",
 	"name": "Name of the household",
@@ -56,8 +59,8 @@
 		"title": "Nobody manages this household any more",
 		"text": "Its creator deleted their account: nobody can invite or change the notice."
 	},
-	"alerts": "Notifications",
-	"for_me": "For me",
 	"mail_and_devices": "Email and devices",
-	"in_account": "In Account"
+	"in_account": "In Account",
+	"dates": "Expiry dates",
+	"my_notifications": "My notifications"
 }

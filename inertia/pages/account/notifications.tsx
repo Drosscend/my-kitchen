@@ -37,7 +37,7 @@ export default function AccountNotificationsPage({
 			{household && (
 				<SettingsCard>
 					<SettingsLinkRow
-						href={client.urlFor('households.show', { household: household.id })}
+						href={client.urlFor('households.dates.show', { household: household.id })}
 						label={t('households.warnings.title')}
 						value={t('account.on_household_page')}
 					/>

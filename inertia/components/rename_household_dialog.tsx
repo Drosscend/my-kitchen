@@ -8,7 +8,7 @@ import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { useTranslate } from '~/lib/translate';
 
-export function RenameHouseholdDialog({ details }: { details: Data.Households.HouseholdDetails }) {
+export function RenameHouseholdDialog({ household }: { household: Data.Households.HouseholdOverview }) {
 	const t = useTranslate();
 	const [isOpen, setOpen] = useState(false);
 
@@ -27,7 +27,7 @@ export function RenameHouseholdDialog({ details }: { details: Data.Households.Ho
 				</DialogHeader>
 				<Form
 					route="households.update"
-					routeParams={{ household: details.id }}
+					routeParams={{ household: household.id }}
 					errorBag="name"
 					options={{ preserveScroll: true }}
 					onSuccess={(page) => page.flash.error || setOpen(false)}
@@ -38,7 +38,7 @@ export function RenameHouseholdDialog({ details }: { details: Data.Households.Ho
 							<TextField
 								name="name"
 								label={t('households.name')}
-								defaultValue={details.name}
+								defaultValue={household.name}
 								required
 								error={errors.name}
 							/>

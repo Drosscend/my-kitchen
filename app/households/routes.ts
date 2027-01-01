@@ -6,6 +6,10 @@ import { invitationThrottle } from '#start/limiter';
 
 const OpenSectionController = () => import('#app/households/controllers/open_section_controller');
 const HouseholdController = () => import('#app/households/controllers/household_controller');
+const HouseholdMembersController = () => import('#app/households/controllers/household_members_controller');
+const HouseholdDatesController = () => import('#app/households/controllers/household_dates_controller');
+const HouseholdPricesController = () => import('#app/households/controllers/household_prices_controller');
+const HouseholdNotificationsController = () => import('#app/households/controllers/household_notifications_controller');
 const RenameHouseholdController = () => import('#app/households/controllers/rename_household_controller');
 const InviteByEmailController = () => import('#app/households/controllers/invite_by_email_controller');
 const CreateInvitationLinkController = () => import('#app/households/controllers/create_invitation_link_controller');
@@ -28,6 +32,10 @@ router
 router
 	.group(() => {
 		router.get('/', [HouseholdController, 'render']).as('households.show');
+		router.get('members', [HouseholdMembersController, 'render']).as('households.members.show');
+		router.get('dates', [HouseholdDatesController, 'render']).as('households.dates.show');
+		router.get('prices', [HouseholdPricesController, 'render']).as('households.prices.show');
+		router.get('notifications', [HouseholdNotificationsController, 'render']).as('households.notifications.show');
 		router.put('/', [RenameHouseholdController, 'execute']).as('households.update');
 		router
 			.post('invitations', [InviteByEmailController, 'execute'])

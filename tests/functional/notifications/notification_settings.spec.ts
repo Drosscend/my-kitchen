@@ -198,8 +198,8 @@ test.group('Notification settings', (group) => {
 		const page = await client.get('/account/notifications').loginAs(ada).withInertia();
 		const household = await client.get(`/households/${bobHousehold}`).loginAs(ada).withInertia();
 
-		assertRedirectedTo(muted, `/households/${bobHousehold}`);
-		household.assertInertiaPropsContains({ isFollowed: false });
+		assertRedirectedTo(muted, `/households/${bobHousehold}/notifications`);
+		household.assertInertiaPropsContains({ overview: { isFollowed: false } });
 		page.assertInertiaPropsContains({
 			isSharingKitchen: true,
 		});

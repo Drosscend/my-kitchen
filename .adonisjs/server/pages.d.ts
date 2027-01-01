@@ -35,6 +35,10 @@ declare module '@adonisjs/inertia/types' {
     'features/sharing': ExtractProps<(typeof import('../../inertia/pages/features/sharing.tsx'))['default']>
     'features/shopping': ExtractProps<(typeof import('../../inertia/pages/features/shopping.tsx'))['default']>
     'home': ExtractProps<(typeof import('../../inertia/pages/home.tsx'))['default']>
+    'households/dates': ExtractProps<(typeof import('../../inertia/pages/households/dates.tsx'))['default']>
+    'households/members': ExtractProps<(typeof import('../../inertia/pages/households/members.tsx'))['default']>
+    'households/notifications': ExtractProps<(typeof import('../../inertia/pages/households/notifications.tsx'))['default']>
+    'households/prices': ExtractProps<(typeof import('../../inertia/pages/households/prices.tsx'))['default']>
     'households/show': ExtractProps<(typeof import('../../inertia/pages/households/show.tsx'))['default']>
     'inventory/index': ExtractProps<(typeof import('../../inertia/pages/inventory/index.tsx'))['default']>
     'invitations/show': ExtractProps<(typeof import('../../inertia/pages/invitations/show.tsx'))['default']>

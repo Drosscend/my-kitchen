@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { urlFor } from '@adonisjs/core/services/url_builder';
 import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { CancelInvitation } from '#households/actions/cancel_invitation';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -19,6 +20,6 @@ export default class CancelInvitationController {
 
 		session.flash('success', i18n.t('notices.invitation_cancelled'));
 
-		return response.redirect().toRoute('households.show', { household: householdId.toString() });
+		return response.redirect().back(urlFor('households.members.show', { household: householdId.toString() }));
 	}
 }

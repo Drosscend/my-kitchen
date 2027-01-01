@@ -392,6 +392,30 @@ const routes = {
     tokens: [[0,"households"],[1,"household"]],
     types: placeholder as Registry['households.show']['types'],
   },
+  'households.members.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/members',
+    tokens: [[0,"households"],[1,"household"],[0,"members"]],
+    types: placeholder as Registry['households.members.show']['types'],
+  },
+  'households.dates.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/dates',
+    tokens: [[0,"households"],[1,"household"],[0,"dates"]],
+    types: placeholder as Registry['households.dates.show']['types'],
+  },
+  'households.prices.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/prices',
+    tokens: [[0,"households"],[1,"household"],[0,"prices"]],
+    types: placeholder as Registry['households.prices.show']['types'],
+  },
+  'households.notifications.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/households/:household/notifications',
+    tokens: [[0,"households"],[1,"household"],[0,"notifications"]],
+    types: placeholder as Registry['households.notifications.show']['types'],
+  },
   'households.update': {
     methods: ["PUT"],
     pattern: '/households/:household',

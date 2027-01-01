@@ -50,7 +50,7 @@ test.group('Expiry warnings', (group) => {
 				],
 			});
 
-		assertRedirectedTo(response, path);
+		assertRedirectedTo(response, `${path}/dates`);
 		const warnings = await storedWarnings(user);
 		assert.deepEqual(warnings, [{ category: 'dairy', perishable_days: 7, shelf_stable_days: null }]);
 
@@ -58,7 +58,7 @@ test.group('Expiry warnings', (group) => {
 
 		after.assertInertiaPropsContains({ ingredients: [{ expiryStatus: 'soon' }] });
 
-		const household = await client.get(path).loginAs(user).withInertia();
+		const household = await client.get(`${path}/dates`).loginAs(user).withInertia();
 
 		household.assertInertiaPropsContains({
 			expiryWarnings: [{ category: 'dairy', custom: { perishable: 7, shelfStable: null } }],

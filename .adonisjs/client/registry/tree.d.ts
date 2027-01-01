@@ -133,6 +133,19 @@ export interface ApiDefinition {
   households: {
     section: typeof routes['households.section']
     show: typeof routes['households.show']
+    members: {
+      show: typeof routes['households.members.show']
+      destroy: typeof routes['households.members.destroy']
+    }
+    dates: {
+      show: typeof routes['households.dates.show']
+    }
+    prices: {
+      show: typeof routes['households.prices.show']
+    }
+    notifications: {
+      show: typeof routes['households.notifications.show']
+    }
     update: typeof routes['households.update']
     invitations: {
       store: typeof routes['households.invitations.store']
@@ -140,9 +153,6 @@ export interface ApiDefinition {
     }
     invitationLinks: {
       store: typeof routes['households.invitation_links.store']
-    }
-    members: {
-      destroy: typeof routes['households.members.destroy']
     }
     membership: {
       destroy: typeof routes['households.membership.destroy']
