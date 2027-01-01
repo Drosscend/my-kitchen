@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { sql, type Selectable } from 'kysely';
+import { avatarOf, type AvatarName } from '#core/domain/avatar';
 import { localeOf, type Locale } from '#core/domain/locale';
 import { err, ok, type Result } from '#core/result';
 import { EmailAddress } from '#identity/domain/email_address';
@@ -16,6 +17,7 @@ interface CreateUserPayload {
 	passwordHash: string | null;
 	googleId: string | null;
 	emailVerifiedAt: Date | null;
+	avatar: AvatarName;
 	locale: Locale;
 	timeZone: string;
 }
@@ -49,6 +51,7 @@ export class UserRepository {
 				password: payload.passwordHash,
 				google_id: payload.googleId,
 				email_verified_at: payload.emailVerifiedAt,
+				avatar: payload.avatar,
 				locale: payload.locale,
 				time_zone: payload.timeZone,
 			})
@@ -166,6 +169,15 @@ export class UserRepository {
 			.execute();
 	}
 
+	async updateAvatar(id: UserIdentifier, avatar: AvatarName) {
+		await this.transactions
+			.currentDatabase()
+			.updateTable('users')
+			.set({ avatar, updated_at: new Date() })
+			.where('id', '=', id.toString())
+			.execute();
+	}
+
 	async updatePassword(id: UserIdentifier, passwordHash: string) {
 		const record = await this.transactions
 			.currentDatabase()
@@ -215,6 +227,7 @@ export class UserRepository {
 			passwordHash: record.password,
 			googleId: record.google_id,
 			emailVerifiedAt: record.email_verified_at,
+			avatar: avatarOf(record.avatar),
 			locale: localeOf(record.locale),
 			timeZone: record.time_zone,
 		});

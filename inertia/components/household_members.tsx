@@ -4,9 +4,9 @@ import { cn } from 'cn';
 import { ChevronRightIcon, LinkIcon, MailIcon, UserMinusIcon, XIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { type Data } from '@generated/data';
+import { Avatar } from '~/components/avatar';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { InviteMemberDialog } from '~/components/invite_member_dialog';
-import { MemberAvatar } from '~/components/member_avatar';
 import { RichText } from '~/components/rich_text';
 import { SettingsCard } from '~/components/settings';
 import { Button } from '~/components/ui/button';
@@ -46,12 +46,12 @@ function HouseholdMembersSheet({
 	return (
 		<DialogSheet>
 			<DialogTrigger className="flex min-h-17 w-full items-center gap-3 px-4.5 py-3 text-left first:rounded-t-[inherit] last:rounded-b-[inherit] hover:bg-muted sm:px-6">
-				<HouseholdMembersEntry avatar={avatar('size-11.5 text-lg')} label={label} value={value} />
+				<HouseholdMembersEntry avatar={avatar('size-11.5')} label={label} value={value} />
 				<ChevronRightIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
 			</DialogTrigger>
 			<DialogSheetContent>
 				<DialogHeader className="flex-row items-center gap-4 pr-9 text-left">
-					{avatar('size-16 text-2xl')}
+					{avatar('size-16')}
 					<div className="min-w-0">
 						<DialogTitle className="text-xl leading-tight font-extrabold wrap-anywhere">{label}</DialogTitle>
 						<p className="mt-1 text-sm wrap-anywhere text-muted-foreground">{value}</p>
@@ -64,15 +64,7 @@ function HouseholdMembersSheet({
 	);
 }
 
-function HouseholdMembersMember({
-	household,
-	member,
-	rank,
-}: {
-	household: Household;
-	member: Household['members'][number];
-	rank: number;
-}) {
+function HouseholdMembersMember({ household, member }: { household: Household; member: Household['members'][number] }) {
 	const t = useTranslate();
 	const router = useRouter();
 	const { user } = usePage().props;
@@ -80,7 +72,7 @@ function HouseholdMembersMember({
 	if (household.canManage && !member.isCreator) {
 		return (
 			<HouseholdMembersSheet
-				avatar={(className) => <MemberAvatar name={member.name} rank={rank} className={className} />}
+				avatar={(className) => <Avatar name={member.avatar} className={className} />}
 				label={member.name}
 				value={member.email}
 				description={t('households.members.remove_description', { name: member.name, household: household.name })}
@@ -109,7 +101,7 @@ function HouseholdMembersMember({
 	return (
 		<div className="flex min-h-17 items-center gap-3 px-4.5 py-3 sm:px-6">
 			<HouseholdMembersEntry
-				avatar={<MemberAvatar name={member.name} rank={rank} className="size-11.5 text-lg" />}
+				avatar={<Avatar name={member.avatar} className="size-11.5" />}
 				label={
 					<>
 						<span>
@@ -210,8 +202,8 @@ export function HouseholdMembers({ household, invitationLink }: { household: Hou
 				</div>
 			)}
 			<SettingsCard>
-				{household.members.map((member, rank) => (
-					<HouseholdMembersMember key={member.id} household={household} member={member} rank={rank} />
+				{household.members.map((member) => (
+					<HouseholdMembersMember key={member.id} household={household} member={member} />
 				))}
 				{household.invitations.map((invitation) => (
 					<HouseholdMembersInvitation key={invitation.id} household={household} invitation={invitation} />

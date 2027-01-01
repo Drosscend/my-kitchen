@@ -3,19 +3,24 @@ import { ChevronRightIcon, type LucideIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { type Swatch } from '~/lib/swatch';
 
+export function SettingsMenuIcon({ icon: Icon, swatch }: { icon: LucideIcon; swatch: Swatch }) {
+	return (
+		<span data-swatch={swatch} className="grid size-10 shrink-0 place-items-center rounded-lg bg-(--swatch)/30">
+			<Icon aria-hidden className="size-5" />
+		</span>
+	);
+}
+
 interface SettingsMenuEntryProps {
-	icon: LucideIcon;
-	swatch: Swatch;
+	icon: ReactNode;
 	label: string;
 	value: string;
 }
 
-function SettingsMenuEntryContent({ icon: Icon, swatch, label, value }: SettingsMenuEntryProps) {
+function SettingsMenuEntryContent({ icon, label, value }: SettingsMenuEntryProps) {
 	return (
 		<>
-			<span data-swatch={swatch} className="grid size-10 shrink-0 place-items-center rounded-lg bg-(--swatch)/30">
-				<Icon aria-hidden className="size-5" />
-			</span>
+			{icon}
 			<span className="min-w-0 flex-1">
 				<span className="block text-base leading-snug font-semibold">{label}</span>
 				<span className="block text-sm wrap-anywhere text-muted-foreground">{value}</span>

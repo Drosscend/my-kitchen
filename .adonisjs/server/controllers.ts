@@ -36,6 +36,7 @@ export const controllers = {
     Account: () => import('#app/identity/controllers/account_controller'),
     AccountDevices: () => import('#app/identity/controllers/account_devices_controller'),
     ChangePassword: () => import('#app/identity/controllers/change_password_controller'),
+    ChooseAvatar: () => import('#app/identity/controllers/choose_avatar_controller'),
     DeleteAccount: () => import('#app/identity/controllers/delete_account_controller'),
     EmailVerification: () => import('#app/identity/controllers/email_verification_controller'),
     ForgotPassword: () => import('#app/identity/controllers/forgot_password_controller'),

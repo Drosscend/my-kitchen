@@ -44,7 +44,7 @@
 	"privacy": {
 		"title": "Personal data",
 		"text": "The data controller is Kévin Véronési. The data is only used to run the application: it is neither sold, nor used for advertising, nor transferred outside the European Union, except to the services you choose to use yourself (Google, connected assistants, notifications, reading receipts).",
-		"account": "Your account keeps your email address, your first name, your language, your time zone and your password, stored as a hash and never in clear. This data is needed for the service you ask for when you create an account. The other members of your households see your first name and your address.",
+		"account": "Your account keeps your email address, your first name, your avatar, your language, your time zone and your password, stored as a hash and never in clear. This data is needed for the service you ask for when you create an account. The other members of your households see your first name, your avatar and your address.",
 		"deletion_title": "Deleting the account",
 		"deletion": "When you delete your account, you can say why. Your answer is sent by email to the publisher with the age of the account, without your name or address, and the reason you chose is counted in the audience measurement. It is only used to improve the application.",
 		"content_title": "Pantry, shopping and recipes",

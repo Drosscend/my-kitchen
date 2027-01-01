@@ -2,6 +2,7 @@ import { inject } from '@adonisjs/core';
 import hash from '@adonisjs/core/services/hash';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
+import { randomAvatar } from '#core/domain/avatar';
 import { defaultLocale, locales } from '#core/domain/locale';
 import { defaultTimeZone, knownTimeZone } from '#core/domain/time_zone';
 import { EmailAddress, MAX_EMAIL_LENGTH, type InvalidEmailAddressError } from '#identity/domain/email_address';
@@ -65,6 +66,7 @@ export class RegisterUser {
 				passwordHash,
 				googleId: null,
 				emailVerifiedAt: isEmailVerified ? new Date() : null,
+				avatar: randomAvatar(),
 				locale: validated.locale ?? defaultLocale,
 				timeZone: validated.timeZone ?? defaultTimeZone,
 			});

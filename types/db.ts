@@ -331,6 +331,7 @@ export interface ShoppingTrips {
 }
 
 export interface Users {
+  avatar: string;
   created_at: Generated<Timestamp>;
   email: string;
   email_verified_at: Timestamp | null;

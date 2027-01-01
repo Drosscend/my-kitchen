@@ -1,6 +1,7 @@
 import { inject } from '@adonisjs/core';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
+import { randomAvatar } from '#core/domain/avatar';
 import { defaultLocale, locales } from '#core/domain/locale';
 import { defaultTimeZone, knownTimeZone } from '#core/domain/time_zone';
 import { err, ok, type Result } from '#core/result';
@@ -82,6 +83,7 @@ export class SignInWithGoogle {
 					passwordHash: null,
 					googleId: profile.googleId,
 					emailVerifiedAt: new Date(),
+					avatar: randomAvatar(),
 					locale: profile.locale ?? defaultLocale,
 					timeZone: profile.timeZone ?? defaultTimeZone,
 				});

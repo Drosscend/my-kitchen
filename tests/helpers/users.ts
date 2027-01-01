@@ -20,6 +20,7 @@ export function makeUser() {
 		passwordHash: 'hashed',
 		googleId: null,
 		emailVerifiedAt: new Date('2026-01-01T00:00:00Z'),
+		avatar: 'lemon',
 		locale: 'fr',
 		timeZone: 'Europe/Paris',
 	});
@@ -56,7 +57,7 @@ export async function createGoogleUser(email: string, googleId = 'google-ada') {
 export function storedUser(email: string) {
 	return db
 		.selectFrom('users')
-		.select(['id', 'name', 'email', 'email_verified_at', 'password', 'google_id', 'locale', 'time_zone'])
+		.select(['id', 'name', 'email', 'email_verified_at', 'password', 'google_id', 'avatar', 'locale', 'time_zone'])
 		.where('email', '=', email)
 		.executeTakeFirst();
 }

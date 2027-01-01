@@ -46,6 +46,30 @@ test.group('Account', (group) => {
 		});
 	});
 
+	test('changes the avatar and stays on the page', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+
+		const response = await client
+			.put('/account/avatar')
+			.header('referer', '/account')
+			.loginAs(user)
+			.form({ avatar: 'pizza' });
+
+		const page = await client.get('/account').loginAs(user).withInertia();
+
+		assertRedirectedTo(response, '/account');
+		page.assertInertiaPropsContains({ user: { avatar: 'pizza' } });
+	});
+
+	test('refuses an avatar that does not exist', async ({ assert, client }) => {
+		const user = await createUser('ada@example.com');
+
+		await client.put('/account/avatar').loginAs(user).form({ avatar: '../logo' });
+
+		const stored = await storedUser('ada@example.com');
+		assert.equal(stored?.avatar, user.avatar);
+	});
+
 	test('shows the state of each section in the menu', async ({ client }) => {
 		const user = await createUser('ada@example.com');
 

@@ -44,7 +44,7 @@
 	"privacy": {
 		"title": "Privacybeleid",
 		"text": "De verwerkingsverantwoordelijke is Kévin Véronési. De gegevens worden alleen gebruikt om de app te laten werken: ze worden niet verkocht, niet voor reclame gebruikt en niet doorgegeven buiten de Europese Unie, behalve aan de diensten die je zelf kiest te gebruiken (Google, gekoppelde assistenten, meldingen, lezen van kassabonnen).",
-		"account": "In je account staan je e-mailadres, je voornaam, je taal, je tijdzone en je wachtwoord, dat als hash wordt opgeslagen en nooit in leesbare vorm. Deze gegevens zijn nodig voor de dienst waar je om vraagt als je een account aanmaakt. De andere leden van je huishoudens zien je voornaam en je adres.",
+		"account": "In je account staan je e-mailadres, je voornaam, je avatar, je taal, je tijdzone en je wachtwoord, dat als hash wordt opgeslagen en nooit in leesbare vorm. Deze gegevens zijn nodig voor de dienst waar je om vraagt als je een account aanmaakt. De andere leden van je huishoudens zien je voornaam, je avatar en je adres.",
 		"deletion_title": "Verwijdering van het account",
 		"deletion": "Als je je account verwijdert, kun je zeggen waarom. Je antwoord gaat per e-mail naar de uitgever, met hoe lang het account bestond, zonder je naam of adres, en de gekozen reden telt mee in de bezoekersstatistieken. Het wordt alleen gebruikt om de app te verbeteren.",
 		"content_title": "Voorraad, boodschappen en recepten",

@@ -44,7 +44,7 @@
 	"privacy": {
 		"title": "Dados pessoais",
 		"text": "O controlador dos dados é Kévin Véronési. Os dados servem apenas para fazer o aplicativo funcionar: não são vendidos, nem usados para fins publicitários, nem transferidos para fora da União Europeia, exceto para os serviços que você escolhe usar (Google, assistentes conectados, notificações, leitura de cupons).",
-		"account": "Sua conta guarda seu e-mail, seu nome, seu idioma, seu fuso horário e sua senha, armazenada em forma de hash e nunca em texto puro. Esses dados são necessários para o serviço que você solicita ao criar uma conta. Os outros membros das suas casas veem seu nome e seu e-mail.",
+		"account": "Sua conta guarda seu e-mail, seu nome, seu avatar, seu idioma, seu fuso horário e sua senha, armazenada em forma de hash e nunca em texto puro. Esses dados são necessários para o serviço que você solicita ao criar uma conta. Os outros membros das suas casas veem seu nome, seu avatar e seu e-mail.",
 		"deletion_title": "Exclusão da conta",
 		"deletion": "Ao excluir sua conta, você pode dizer o motivo. Sua resposta é enviada por e-mail ao responsável pelo site com a idade da conta, sem seu nome nem seu e-mail, e o motivo escolhido é contabilizado na medição de audiência. Ela serve apenas para melhorar o aplicativo.",
 		"content_title": "Despensa, compras e receitas",

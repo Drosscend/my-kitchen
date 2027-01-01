@@ -1,6 +1,7 @@
 import i18nManager from '@adonisjs/i18n/services/main';
 import { test } from '@japa/runner';
 import { IntlMessageFormat } from 'intl-messageformat';
+import { AVATARS } from '#core/domain/avatar';
 import { defaultLocale, locales } from '#core/domain/locale';
 import { DEPARTURE_REASONS } from '#identity/domain/departure_reason';
 import { AISLE_VALUES } from '#inventory/domain/aisle';
@@ -70,6 +71,7 @@ test.group('Translations', () => {
 			...INGREDIENT_STATE_VALUES.map((state) => `catalog.states.${state}`),
 			...EXPIRY_KIND_VALUES.map((kind) => `catalog.expiry_kinds.${kind}`),
 			...AISLE_VALUES.map((aisle) => `catalog.aisles.${aisle}`),
+			...AVATARS.map((avatar) => `account.avatars.${avatar}`),
 			...DEPARTURE_REASONS.map((reason) => `account.departure_reasons.${reason}`),
 			...URGENT_STATUSES.flatMap((status) => [`push.expiry.status.${status}`, `push.expiry.count.${status}`]),
 		]);

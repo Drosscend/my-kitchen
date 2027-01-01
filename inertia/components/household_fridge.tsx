@@ -1,11 +1,12 @@
 import { cn } from 'cn';
 import { type ReactNode } from 'react';
-import { type Swatch } from '~/lib/swatch';
+import { type AvatarName } from '#core/domain/avatar';
+import { Avatar } from '~/components/avatar';
 import { useTranslate } from '~/lib/translate';
 
 interface HouseholdFridgeProps {
 	name: string;
-	members: { name: string; swatch: Swatch }[];
+	members: { name: string; avatar: AvatarName }[];
 	children: ReactNode;
 	className?: string;
 }
@@ -31,13 +32,7 @@ function HouseholdFridge({ name, members, children, className }: HouseholdFridge
 			<ul className="absolute inset-x-[22%] top-[28.5%] flex justify-around">
 				{members.map((member) => (
 					<li key={member.name} className="flex flex-col items-center gap-[1.5cqw]">
-						<span
-							aria-hidden
-							data-swatch={member.swatch}
-							className="grid size-[12cqw] place-items-center magnet font-sans text-[5.5cqw] font-extrabold text-foreground"
-						>
-							{member.name.charAt(0)}
-						</span>
+						<Avatar name={member.avatar} className="size-[12cqw]" />
 						<span className="text-[7cqw]">{member.name}</span>
 					</li>
 				))}
@@ -68,9 +63,9 @@ export function SharedFridge() {
 		<HouseholdFridge
 			name="Foyer de Camille"
 			members={[
-				{ name: 'Camille', swatch: 'mustard' },
-				{ name: 'Sam', swatch: 'cornflower' },
-				{ name: 'Alix', swatch: 'tomato' },
+				{ name: 'Camille', avatar: 'strawberry' },
+				{ name: 'Sam', avatar: 'avocado' },
+				{ name: 'Alix', avatar: 'blueberry' },
 			]}
 			className="mx-auto max-w-115 rotate-1"
 		>
@@ -110,8 +105,8 @@ export function TwoFridges() {
 			<HouseholdFridge
 				name="Foyer de Camille"
 				members={[
-					{ name: 'Camille', swatch: 'mustard' },
-					{ name: 'Sam', swatch: 'cornflower' },
+					{ name: 'Camille', avatar: 'strawberry' },
+					{ name: 'Sam', avatar: 'avocado' },
 				]}
 				className="-rotate-1"
 			>
@@ -126,8 +121,8 @@ export function TwoFridges() {
 			<HouseholdFridge
 				name="Foyer de Hugo"
 				members={[
-					{ name: 'Hugo', swatch: 'sage' },
-					{ name: 'Camille', swatch: 'mustard' },
+					{ name: 'Hugo', avatar: 'croissant' },
+					{ name: 'Camille', avatar: 'strawberry' },
 				]}
 				className="rotate-1"
 			>

@@ -44,7 +44,7 @@
 	"privacy": {
 		"title": "Datenschutz",
 		"text": "Verantwortlich für die Datenverarbeitung ist Kévin Véronési. Die Daten dienen allein dem Betrieb der Anwendung: Sie werden weder verkauft noch für Werbung genutzt noch außerhalb der Europäischen Union übermittelt, außer an Dienste, für die du dich selbst entscheidest (Google, verbundene Assistenten, Mitteilungen, Lesen der Kassenbons).",
-		"account": "In deinem Konto werden deine E-Mail-Adresse, dein Vorname, deine Sprache, deine Zeitzone und dein Passwort gespeichert, letzteres nur als Hash und nie im Klartext. Diese Daten sind für den Dienst erforderlich, den du mit dem Erstellen eines Kontos anforderst. Die anderen Mitglieder deiner Haushalte sehen deinen Vornamen und deine Adresse.",
+		"account": "In deinem Konto werden deine E-Mail-Adresse, dein Vorname, dein Avatar, deine Sprache, deine Zeitzone und dein Passwort gespeichert, letzteres nur als Hash und nie im Klartext. Diese Daten sind für den Dienst erforderlich, den du mit dem Erstellen eines Kontos anforderst. Die anderen Mitglieder deiner Haushalte sehen deinen Vornamen, deinen Avatar und deine Adresse.",
 		"deletion_title": "Löschung des Kontos",
 		"deletion": "Wenn du dein Konto löschst, kannst du sagen, warum. Deine Antwort geht per E-Mail an den Anbieter, zusammen mit dem Alter des Kontos, aber ohne deinen Namen und deine Adresse, und der gewählte Grund wird in der Reichweitenmessung gezählt. Sie dient nur dazu, die Anwendung zu verbessern.",
 		"content_title": "Vorrat, Einkauf und Rezepte",

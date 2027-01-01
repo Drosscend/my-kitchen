@@ -4,6 +4,7 @@ import { BookOpenIcon, CircleUserRoundIcon, type LucideIcon, ShelvingUnitIcon, S
 import { type ReactElement, useEffect, useEffectEvent } from 'react';
 import { type Data } from '@generated/data';
 import { client } from '~/client';
+import { Avatar } from '~/components/avatar';
 import { FlightsProvider } from '~/components/flights';
 import { HouseholdMenu } from '~/components/household_menu';
 import { LanguageMenu } from '~/components/language_menu';
@@ -342,7 +343,11 @@ export default function Layout({ children }: { children: ReactElement }) {
 								data-swatch={swatch}
 								className="relative flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground font-stretch-85% before:absolute before:top-0 before:left-1/2 before:h-1 before:w-8 before:-translate-x-1/2 before:rounded-b-sm before:bg-(--swatch) aria-[current=page]:text-foreground aria-[current=page]:before:hidden"
 							>
-								<Icon className="size-5" strokeWidth={isCurrent ? 2.25 : 1.75} />
+								{section === 'account' && props.user ? (
+									<Avatar name={props.user.avatar} className="-my-0.5 size-6" />
+								) : (
+									<Icon className="size-5" strokeWidth={isCurrent ? 2.25 : 1.75} />
+								)}
 								{t(`layout.sections.${section}`)}
 							</Link>
 						);

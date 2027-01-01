@@ -1,7 +1,10 @@
 import { Form } from '@adonisjs/inertia/react';
+import { usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { localeNames, locales } from '#core/domain/locale';
 import { type Data } from '@generated/data';
+import { Avatar } from '~/components/avatar';
+import { AvatarDialog } from '~/components/avatar_dialog';
 import { CatalogSelect } from '~/components/catalog_select';
 import { FormField, TextField } from '~/components/form_field';
 import { SettingsCard } from '~/components/settings';
@@ -17,11 +20,19 @@ function timeZones(current: string) {
 
 export function AccountProfile({ account }: { account: Data.Identity.AccountDetails }) {
 	const t = useTranslate();
+	const { user } = usePage().props;
 	const [locale, setLocale] = useState(account.locale);
 	const [timeZone, setTimeZone] = useState(account.timeZone);
 
 	return (
 		<SettingsCard>
+			{user && (
+				<div className="flex items-center gap-4 px-4.5 py-4 sm:px-6">
+					<Avatar name={user.avatar} className="size-18 sm:size-20" />
+					<span className="flex-1 text-base font-semibold">{t('account.avatar.title')}</span>
+					<AvatarDialog user={user} />
+				</div>
+			)}
 			<Form
 				route="account.profile.update"
 				errorBag="profile"

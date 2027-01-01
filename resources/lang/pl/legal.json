@@ -44,7 +44,7 @@
 	"privacy": {
 		"title": "Dane osobowe",
 		"text": "Administratorem danych jest Kévin Véronési. Dane służą wyłącznie do działania aplikacji: nie są sprzedawane, wykorzystywane do celów reklamowych ani przekazywane poza Unię Europejską, z wyjątkiem usług, z których korzystasz z własnego wyboru (Google, połączeni asystenci, powiadomienia, odczyt paragonów).",
-		"account": "Konto przechowuje twój adres e-mail, imię, język, strefę czasową i hasło, zapisane w postaci skrótu, nigdy jawnie. Dane te są niezbędne do świadczenia usługi, o którą prosisz, zakładając konto. Pozostali domownicy twoich domów widzą twoje imię i adres.",
+		"account": "Konto przechowuje twój adres e-mail, imię, awatar, język, strefę czasową i hasło, zapisane w postaci skrótu, nigdy jawnie. Dane te są niezbędne do świadczenia usługi, o którą prosisz, zakładając konto. Pozostali domownicy twoich domów widzą twoje imię, awatar i adres.",
 		"deletion_title": "Usunięcie konta",
 		"deletion": "Usuwając konto, możesz podać powód. Odpowiedź trafia e-mailem do wydawcy razem z wiekiem konta, bez twojego imienia i adresu, a wybrany powód jest liczony w statystykach odwiedzin. Służy to wyłącznie ulepszaniu aplikacji.",
 		"content_title": "Spiżarnia, zakupy i przepisy",

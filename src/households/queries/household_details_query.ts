@@ -3,6 +3,7 @@ import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { UserProfilesQuery } from '#identity/queries/user_profiles_query';
 import { TransactionManager } from '#shared/services/transaction_manager';
+import type { AvatarName } from '#core/domain/avatar';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
 import type { User } from '#identity/domain/user';
 
@@ -10,6 +11,7 @@ interface HouseholdMember {
 	id: string;
 	name: string;
 	email: string;
+	avatar: AvatarName;
 	isCreator: boolean;
 }
 

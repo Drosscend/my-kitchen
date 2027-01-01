@@ -44,7 +44,7 @@
 	"privacy": {
 		"title": "Données personnelles",
 		"text": "Le responsable du traitement est Kévin Véronési. Les données ne servent qu’à faire fonctionner l’application : elles ne sont ni vendues, ni utilisées à des fins publicitaires, ni transférées hors de l’Union européenne, sauf vers les services que tu choisis toi-même d’utiliser (Google, assistants connectés, notifications, lecture des tickets).",
-		"account": "Ton compte conserve ton adresse e-mail, ton prénom, ta langue, ton fuseau horaire et ton mot de passe, enregistré sous forme hachée et jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte. Les autres membres de tes foyers voient ton prénom et ton adresse.",
+		"account": "Ton compte conserve ton adresse e-mail, ton prénom, ton avatar, ta langue, ton fuseau horaire et ton mot de passe, enregistré sous forme hachée et jamais en clair. Ces données sont nécessaires au service que tu demandes en créant un compte. Les autres membres de tes foyers voient ton prénom, ton avatar et ton adresse.",
 		"deletion_title": "Suppression du compte",
 		"deletion": "Quand tu supprimes ton compte, tu peux dire pourquoi. Ta réponse est envoyée par e-mail à l’éditeur avec l’âge du compte, sans ton nom ni ton adresse, et la raison choisie est comptée dans la mesure d’audience. Elle ne sert qu’à améliorer l’application.",
 		"content_title": "Garde-manger, courses et recettes",

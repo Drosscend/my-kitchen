@@ -44,7 +44,7 @@
 	"privacy": {
 		"title": "Dati personali",
 		"text": "Il titolare del trattamento è Kévin Véronési. I dati servono solo a far funzionare l’applicazione: non sono venduti, né usati a fini pubblicitari, né trasferiti fuori dall’Unione europea, salvo verso i servizi che scegli tu di usare (Google, assistenti collegati, notifiche, lettura degli scontrini).",
-		"account": "Il tuo account conserva il tuo indirizzo email, il tuo nome, la tua lingua, il tuo fuso orario e la tua password, registrata sotto forma di hash e mai in chiaro. Questi dati sono necessari al servizio che richiedi creando un account. Gli altri membri delle tue case vedono il tuo nome e il tuo indirizzo.",
+		"account": "Il tuo account conserva il tuo indirizzo email, il tuo nome, il tuo avatar, la tua lingua, il tuo fuso orario e la tua password, registrata sotto forma di hash e mai in chiaro. Questi dati sono necessari al servizio che richiedi creando un account. Gli altri membri delle tue case vedono il tuo nome, il tuo avatar e il tuo indirizzo.",
 		"deletion_title": "Eliminazione dell’account",
 		"deletion": "Quando elimini il tuo account, puoi dire perché. La tua risposta è inviata via email al gestore con l’età dell’account, senza il tuo nome né il tuo indirizzo, e il motivo scelto è conteggiato nelle statistiche di utilizzo. Serve solo a migliorare l’applicazione.",
 		"content_title": "Dispensa, spesa e ricette",

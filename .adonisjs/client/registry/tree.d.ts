@@ -97,6 +97,9 @@ export interface ApiDefinition {
     assistants: {
       show: typeof routes['account.assistants.show']
     }
+    avatar: {
+      update: typeof routes['account.avatar.update']
+    }
     email: {
       update: typeof routes['account.email.update']
     }

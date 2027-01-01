@@ -58,6 +58,7 @@ export type ScannedRoutes = {
     'account.devices.show': { paramsTuple?: []; params?: {} }
     'account.assistants.show': { paramsTuple?: []; params?: {} }
     'account.profile.update': { paramsTuple?: []; params?: {} }
+    'account.avatar.update': { paramsTuple?: []; params?: {} }
     'account.email.update': { paramsTuple?: []; params?: {} }
     'account.password.update': { paramsTuple?: []; params?: {} }
     'account.google.store': { paramsTuple?: []; params?: {} }
@@ -312,6 +313,7 @@ export type ScannedRoutes = {
     'recipes.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.plan.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'recipes.links.update': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
+    'account.avatar.update': { paramsTuple?: []; params?: {} }
     'households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'inventory.settings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'expiry_warnings.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }

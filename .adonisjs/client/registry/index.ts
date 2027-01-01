@@ -332,6 +332,12 @@ const routes = {
     tokens: [[0,"account"],[0,"profile"]],
     types: placeholder as Registry['account.profile.update']['types'],
   },
+  'account.avatar.update': {
+    methods: ["PUT"],
+    pattern: '/account/avatar',
+    tokens: [[0,"account"],[0,"avatar"]],
+    types: placeholder as Registry['account.avatar.update']['types'],
+  },
   'account.email.update': {
     methods: ["POST"],
     pattern: '/account/email',

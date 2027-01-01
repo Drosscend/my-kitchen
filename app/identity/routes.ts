@@ -12,6 +12,7 @@ const AccountDevicesController = () => import('#app/identity/controllers/account
 const AccountAssistantsController = () => import('#app/identity/controllers/account_assistants_controller');
 const AccountController = () => import('#app/identity/controllers/account_controller');
 const UpdateProfileController = () => import('#app/identity/controllers/update_profile_controller');
+const ChooseAvatarController = () => import('#app/identity/controllers/choose_avatar_controller');
 const RequestEmailChangeController = () => import('#app/identity/controllers/request_email_change_controller');
 const ChangePasswordController = () => import('#app/identity/controllers/change_password_controller');
 const DeleteAccountController = () => import('#app/identity/controllers/delete_account_controller');
@@ -69,6 +70,7 @@ router
 			})
 			.use(middleware.household());
 		router.post('account/profile', [UpdateProfileController, 'execute']).as('account.profile.update');
+		router.put('account/avatar', [ChooseAvatarController, 'execute']).as('account.avatar.update');
 		router
 			.post('account/email', [RequestEmailChangeController, 'execute'])
 			.as('account.email.update')

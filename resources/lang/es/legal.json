@@ -44,7 +44,7 @@
 	"privacy": {
 		"title": "Política de privacidad",
 		"text": "El responsable del tratamiento es Kévin Véronési. Los datos solo se utilizan para hacer funcionar la aplicación: no se venden, no se usan con fines publicitarios ni se transfieren fuera de la Unión Europea, salvo a los servicios que tú decides utilizar (Google, asistentes conectados, notificaciones, lectura de tiques).",
-		"account": "Tu cuenta conserva tu correo electrónico, tu nombre, tu idioma, tu zona horaria y tu contraseña, guardada en forma de hash y nunca en claro. Estos datos son necesarios para el servicio que solicitas al crear una cuenta. Los demás miembros de tus hogares ven tu nombre y tu correo.",
+		"account": "Tu cuenta conserva tu correo electrónico, tu nombre, tu avatar, tu idioma, tu zona horaria y tu contraseña, guardada en forma de hash y nunca en claro. Estos datos son necesarios para el servicio que solicitas al crear una cuenta. Los demás miembros de tus hogares ven tu nombre, tu avatar y tu correo.",
 		"deletion_title": "Eliminación de la cuenta",
 		"deletion": "Cuando eliminas tu cuenta, puedes decir por qué. Tu respuesta se envía por correo electrónico al titular con la antigüedad de la cuenta, sin tu nombre ni tu dirección, y el motivo elegido se contabiliza en la medición de audiencia. Solo sirve para mejorar la aplicación.",
 		"content_title": "Despensa, compra y recetas",

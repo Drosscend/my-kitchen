@@ -2,10 +2,10 @@ import { usePage } from '@inertiajs/react';
 import { BellIcon, CalendarDaysIcon, ReceiptEuroIcon, UsersRoundIcon } from 'lucide-react';
 import { type Data } from '@generated/data';
 import { client } from '~/client';
+import { Avatar } from '~/components/avatar';
 import { LeaveHousehold } from '~/components/leave_household';
-import { MemberAvatar } from '~/components/member_avatar';
 import { SettingsCard } from '~/components/settings';
-import { SettingsMenuLink } from '~/components/settings_menu';
+import { SettingsMenuIcon, SettingsMenuLink } from '~/components/settings_menu';
 import { useTranslate } from '~/lib/translate';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
 
@@ -26,8 +26,7 @@ export function HouseholdSettingsMenu({ overview }: { overview: Data.Households.
 					<SettingsMenuLink
 						href={client.urlFor('households.members.show', routeParams)}
 						isCurrent={component === 'households/members' || component === 'households/show'}
-						icon={UsersRoundIcon}
-						swatch="mustard"
+						icon={<SettingsMenuIcon icon={UsersRoundIcon} swatch="mustard" />}
 						label={t('households.members.title')}
 						value={t('households.menu.members', {
 							members: members.length,
@@ -35,8 +34,8 @@ export function HouseholdSettingsMenu({ overview }: { overview: Data.Households.
 						})}
 					>
 						<span className="flex shrink-0 -space-x-2">
-							{members.slice(0, SHOWN_MEMBERS).map((member, rank) => (
-								<MemberAvatar key={member.id} name={member.name} rank={rank} className="size-8.5 text-xs" />
+							{members.slice(0, SHOWN_MEMBERS).map((member) => (
+								<Avatar key={member.id} name={member.avatar} className="size-8.5 ring-2 ring-card" />
 							))}
 						</span>
 					</SettingsMenuLink>
@@ -45,16 +44,14 @@ export function HouseholdSettingsMenu({ overview }: { overview: Data.Households.
 					<SettingsMenuLink
 						href={client.urlFor('households.dates.show', routeParams)}
 						isCurrent={component === 'households/dates'}
-						icon={CalendarDaysIcon}
-						swatch="tomato"
+						icon={<SettingsMenuIcon icon={CalendarDaysIcon} swatch="tomato" />}
 						label={t('households.dates')}
 						value={settings.tracksExpiry ? t('households.menu.dates_on') : t('households.menu.dates_off')}
 					/>
 					<SettingsMenuLink
 						href={client.urlFor('households.prices.show', routeParams)}
 						isCurrent={component === 'households/prices'}
-						icon={ReceiptEuroIcon}
-						swatch="cornflower"
+						icon={<SettingsMenuIcon icon={ReceiptEuroIcon} swatch="cornflower" />}
 						label={t('spending.settings')}
 						value={settings.tracksPrices ? t('households.menu.prices_on') : t('households.menu.prices_off')}
 					/>
@@ -64,8 +61,7 @@ export function HouseholdSettingsMenu({ overview }: { overview: Data.Households.
 						<SettingsMenuLink
 							href={client.urlFor('households.notifications.show', routeParams)}
 							isCurrent={component === 'households/notifications'}
-							icon={BellIcon}
-							swatch="sage"
+							icon={<SettingsMenuIcon icon={BellIcon} swatch="sage" />}
 							label={t('households.my_notifications')}
 							value={
 								overview.isFollowed ? t('households.menu.notifications_on') : t('households.menu.notifications_off')
@@ -74,8 +70,7 @@ export function HouseholdSettingsMenu({ overview }: { overview: Data.Households.
 					) : (
 						<SettingsMenuLink
 							href={client.urlFor('account.notifications.show')}
-							icon={BellIcon}
-							swatch="sage"
+							icon={<SettingsMenuIcon icon={BellIcon} swatch="sage" />}
 							label={t('households.my_notifications')}
 							value={t('households.in_account')}
 						/>
