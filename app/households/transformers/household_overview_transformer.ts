@@ -9,7 +9,8 @@ export default class HouseholdOverviewTransformer extends BaseTransformer<{
 		const { household, isFollowed } = this.resource;
 
 		return {
-			...this.pick(household, ['id', 'name', 'members', 'invitations', 'canManage']),
+			...this.pick(household, ['id', 'name', 'invitations', 'canManage']),
+			members: household.members.map((member) => this.pick(member, ['id', 'name', 'email', 'avatar', 'isCreator'])),
 			hasCreator: household.creatorId !== null,
 			isFollowed,
 		};

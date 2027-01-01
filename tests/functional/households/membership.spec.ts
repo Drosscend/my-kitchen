@@ -67,4 +67,17 @@ test.group('Household membership', (group) => {
 		const removed = await client.get(`${path}/inventory`).loginAs(eve);
 		removed.assertStatus(404);
 	});
+
+	test('shows the members nothing more of each other than who they are', async ({ assert, client }) => {
+		const ada = await createUser('ada@example.com');
+		const bob = await createUser('bob@example.com');
+		await joinHousehold(bob, ada);
+		const path = await householdPath(ada);
+
+		const page = await client.get(path).loginAs(bob).withInertia();
+
+		// SAFETY: `households/show` is rendered with the overview of the household.
+		const { members } = page.inertiaProps.overview as { members: object[] };
+		assert.sameMembers(Object.keys(members[0]), ['id', 'name', 'email', 'avatar', 'isCreator']);
+	});
 });
