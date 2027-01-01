@@ -950,6 +950,7 @@ export const frenchProducts: ProductList = {
 				Harrys
 				pain de campagne tranché
 				pain naan à l’ail
+				pavé rustique
 				tortillas de blé
 			`,
 			frozen: `
@@ -1888,6 +1889,7 @@ export const frenchProducts: ProductList = {
 				choc. pâtissier
 				chocolat au lait noisettes
 				chocolat noir pâtissier
+				cigarettes russes
 				compote pomme banane
 				cookies maison
 				far breton
@@ -1980,10 +1982,13 @@ export const frenchProducts: ProductList = {
 			dry: `
 				anchoïade
 				chips Lay’s
+				galettes à la tomate
 				noisettes entières
 				olives farcies au poivron
 				olives vertes dénoyautées
 				Pringles
+				snacks soufflés
+				soufflés cacahuète
 			`,
 		},
 	},
@@ -2112,24 +2117,36 @@ export const frenchProducts: ProductList = {
 		names: {
 			dry: `
 				adoucissant
+				agenda
+				agrafes
+				alcool à 70°
 				allumettes
 				ampoule
 				ampoules LED
 				anti-moustique
+				appareil à raclette
 				après-rasage
 				après-shampoing
+				après-shampooing
 				aspirine
 				assiettes en carton
 				bain de bouche
 				balai
+				bandes extensibles
+				barquettes aluminium
+				bâtons de colle
+				BB crème
 				bicarbonate de soude ménager
 				bloc WC
+				bol
+				bottes de pluie
 				bougies
 				bouquet de fleurs
 				briquet
 				brosse à dents
 				brosse vaisselle
 				brosse WC
+				brume d’eau
 				cadenas
 				cahier
 				capsules de lessive
@@ -2140,81 +2157,119 @@ export const frenchProducts: ProductList = {
 				chargeur
 				chaussettes
 				chaussons
+				chemise à rabats
 				cigarettes
 				cintres
 				ciseaux
+				citronnier
 				classeur
 				collants
 				colle
+				coloration cheveux
 				compresses
 				coton-tiges
 				cotons
 				couches
 				coupe-ongles
 				crayons
+				crème à récurer
 				crème hydratante
+				crème lavante
 				crème pour les mains
 				crème solaire
 				cristaux de soude
 				croquettes chat
 				croquettes chien
 				culottes
+				cuvette
 				déboucheur
+				décapant four
 				dégraissant
+				déo bombe
 				déodorant
 				désinfectant
 				désodorisant
 				détachant
 				détartrant
+				disques à démaquiller
 				dissolvant
 				doudou
+				eau de Cologne
 				eau de javel
+				eau déminéralisée
+				eau micellaire
+				effaceurs
 				engrais
+				entonnoir
 				enveloppes
 				éponges grattantes
 				essence
+				feuilles simples
 				feutres
 				fil dentaire
 				film alimentaire
+				film transparent
 				filtres à café
 				fleurs
 				fond de teint
 				gants de ménage
 				gel douche
 				gel hydroalcoolique
+				gel intime
+				gel nettoyant visage
 				gel WC
+				gilet
 				gobelets
 				gomme
 				graines pour oiseaux
+				housse
 				ibuprofène
+				imperméabilisant
 				insecticide
+				intercalaires
 				jouet
+				lait corporel
+				lait de toilette
+				lampe frontale
+				laque
+				lave-glace
 				lavettes microfibres
 				lentilles de contact
+				lessive en capsules
+				lessive en poudre
 				lessive liquide
 				lingettes
+				lingettes anti-décoloration
 				lingettes bébé
 				liniment
 				liquide de rinçage
 				litière
 				lunettes de soleil
 				maquillage
+				marqueur
 				mascara
 				masque cheveux
+				mi-bas
 				mouchoirs
+				mouchoirs en boîte
+				mouchoirs en étuis
 				mousse à raser
+				mousse coiffante
 				multiprise
 				nettoyant cuisine
 				nettoyant multi-usage
 				nettoyant salle de bain
 				nettoyant sol
 				nettoyant vitres
+				orchidée
 				os à mâcher
+				outils
 				pansements
 				papier aluminium
 				papier cadeau
 				papier cuisson
 				papier imprimante
+				papier millimétré
 				paracétamol
 				parfum
 				pastilles de javel
@@ -2225,17 +2280,27 @@ export const frenchProducts: ProductList = {
 				peinture
 				pile bouton
 				piles
+				pince
 				pinces à linge
+				piques en bois
 				plantes vertes
+				pochettes perforées
 				poêle
 				poêle antiadhésive
+				polo
 				pot de fleurs
+				poudre à récurer
 				préservatifs
 				protège-slips
 				rallonge électrique
+				ramette de papier
 				rasoirs
+				recharge de savon
 				rouge à lèvres
 				ruban adhésif
+				sac cabas
+				sac glacière
+				sac isotherme
 				sac réutilisable
 				sachets fraîcheur chat
 				sacs aspirateur
@@ -2249,23 +2314,32 @@ export const frenchProducts: ProductList = {
 				serviettes en papier
 				serviettes hygiéniques
 				shampoing
+				shampooing
 				sirop pour la toux
 				slips
 				solution pour lentilles
 				sopalin
 				sous-vêtements
+				sparadrap
+				spatule
 				spray nasal
 				stylos
+				surligneurs
 				tablettes lave-vaisselle
 				tampons
+				tapis de souris
 				tee-shirt
 				terreau
 				test de grossesse
 				thermomètre
 				timbres
 				torchons
+				tournevis
 				trousse
+				ustensiles de cuisine
+				vaseline
 				vernis à ongles
+				verres
 				vinaigre ménager
 				vis
 				vitamines
@@ -2274,32 +2348,47 @@ export const frenchProducts: ProductList = {
 		examples: {
 			dry: `
 				Advil
+				bégonia
 				boîte Tupperware
 				Brita
+				cardigan
 				couches Pampers
+				crème purifiante
 				croquettes pour chat
 				cure-dents
 				dentifrice menthe
 				déo
+				déshydrateur
 				Doliprane
 				Efferalgan
+				essoreur
+				fil débroussailleuse
 				film étirable
 				friandises pour chat au saumon
+				friteuse sans huile
 				gel douche coco
 				Javel
+				lait de toilette bébé
 				liquide vaisselle citron
+				mines de compas
 				mouchoirs Kleenex
 				Paic
+				palmier d’intérieur
 				papier alu
 				pierre d’argile
 				piles AAA
+				plante Calandiva
+				porte-œufs en plastique
 				Post-it
 				PQ
+				recharge gel lavant
+				recharge savon crème
 				sacs congélation
 				sacs poubelle 30L
 				scotch
 				shampoing aux oeufs
 				Skip capsules
+				spatules à raclette
 				Tupperware
 				vinaigre blanc ménager
 			`,

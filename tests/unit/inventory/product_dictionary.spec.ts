@@ -34,6 +34,8 @@ test.group('Product dictionary', () => {
 			{ name: 'Boîte de Doliprane', locale: 'fr', category: 'household', state: 'dry' },
 			{ name: 'Vernis à ongles', locale: 'fr', category: 'household', state: 'dry' },
 			{ name: 'Lentilles de contact', locale: 'fr', category: 'household', state: 'dry' },
+			{ name: 'Mouchoirs en boîte', locale: 'fr', category: 'household', state: 'dry' },
+			{ name: 'Cigarettes russes', locale: 'fr', category: 'sweets', state: 'dry' },
 		] as const)
 		.run(({ assert }, { name, locale, category, state }) => {
 			assert.containsSubset(recognizeProduct(name, locale), { category, state, isGuess: false });
