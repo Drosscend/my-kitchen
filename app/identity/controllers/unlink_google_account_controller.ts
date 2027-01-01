@@ -16,6 +16,6 @@ export default class UnlinkGoogleAccountController {
 
 		session.flash('success', i18n.t('notices.google_unlinked'));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().toRoute('account.connection.show');
 	}
 }

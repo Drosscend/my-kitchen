@@ -9,7 +9,7 @@ export default class DenyClientController {
 		const authorization = await findPendingAuthorization(ctx);
 
 		if (!authorization) {
-			throw new OperationRefused({ type: 'authorization_expired' }, urlFor('account.show'));
+			throw new OperationRefused({ type: 'authorization_expired' }, urlFor('account.assistants.show'));
 		}
 
 		const redirectTo = await oauthProvider.interactionResult(

@@ -42,12 +42,9 @@
 	},
 	"notifications": {
 		"test": "Test",
-		"by_email": "E-mailem",
 		"expiry": "Poranny przegląd dat",
 		"channel_email": "e-mailem",
 		"security": "Bezpieczeństwo konta",
-		"always": "Zawsze",
-		"on_devices": "Na moich urządzeniach",
 		"channel_devices": "na moich urządzeniach",
 		"cooking": "Moje gotowanie",
 		"household_cooking": "Gotowanie domowników",
@@ -60,7 +57,10 @@
 		"invitations": "Zaproszenia",
 		"household": "Domownicy",
 		"announcements": "Nowości i konserwacja",
-		"notify_this_device": "Odbieraj na tym urządzeniu"
+		"notify_this_device": "Odbieraj na tym urządzeniu",
+		"mail": "E-mail",
+		"devices": "Urządzenia",
+		"always_mailed": "Zawsze e-mailem"
 	},
 	"delete": {
 		"consequence": "Konto znika od razu. Domy, które dzielisz z innymi, zostają u pozostałych domowników.",
@@ -91,5 +91,11 @@
 		"sign_out_others": "Wyloguj pozostałe",
 		"sign_out_others_title": "Wylogować {count, plural, one {# inne urządzenie} few {# inne urządzenia} many {# innych urządzeń} other {# innego urządzenia}}?",
 		"sign_out_others_description": "Tylko to urządzenie pozostanie zalogowane. Na pozostałych powiadomienia ustaną."
+	},
+	"menu": {
+		"profile": "{name}, {language}",
+		"devices": "{count, plural, one {# zalogowane} few {# zalogowane} many {# zalogowanych} other {# zalogowanego}}",
+		"notifications": "{count, plural, =0 {E-mail} one {E-mail i # urządzenie} few {E-mail i # urządzenia} many {E-mail i # urządzeń} other {E-mail i # urządzenia}}",
+		"assistants": "{count, plural, =0 {Brak} one {# połączony} few {# połączone} many {# połączonych} other {# połączonego}}"
 	}
 }

@@ -46,6 +46,22 @@ test.group('Account', (group) => {
 		});
 	});
 
+	test('shows the state of each section in the menu', async ({ client }) => {
+		const user = await createUser('ada@example.com');
+
+		const response = await client.get('/account/devices').loginAs(user).withInertia();
+
+		response.assertInertiaPropsContains({
+			menu: {
+				name: 'Ada Lovelace',
+				email: 'ada@example.com',
+				deviceCount: 1,
+				notifiedDeviceCount: 0,
+				assistantCount: 0,
+			},
+		});
+	});
+
 	test('tells a Google account it has no password yet', async ({ client }) => {
 		const user = await createGoogleUser('ada@example.com');
 
@@ -64,7 +80,7 @@ test.group('Account', (group) => {
 			.loginAs(user)
 			.form({ name: '  Ada  ', locale: 'en', timeZone: 'America/New_York' });
 
-		assertRedirectedTo(response, '/account');
+		assertRedirectedTo(response, '/account/profile');
 		response.assertFlashMessage('success', 'Profile saved');
 		const adaAccount = await storedUser('ada@example.com');
 		assert.containsSubset(adaAccount, { name: 'Ada', locale: 'en', time_zone: 'America/New_York' });
@@ -101,7 +117,7 @@ test.group('Account', (group) => {
 			.loginAs(user)
 			.form({ email: 'new@example.com', password: TEST_PASSWORD });
 
-		assertRedirectedTo(request, '/account');
+		assertRedirectedTo(request, '/account/connection');
 		const message = await queuedMessage(mailer);
 		message.assertTo('new@example.com');
 		const newAccount = await storedUser('new@example.com');
@@ -304,7 +320,7 @@ test.group('Account', (group) => {
 
 		const response = await client.post('/account/email').loginAs(user).form({ email: 'new@example.com' });
 
-		assertRedirectedTo(response, '/account');
+		assertRedirectedTo(response, '/account/connection');
 		const message = await queuedMessage(mailer);
 		message.assertTo('new@example.com');
 	});

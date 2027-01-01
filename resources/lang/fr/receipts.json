@@ -35,7 +35,6 @@
 		"action": "Jeter cette lecture"
 	},
 	"title": "Tickets de caisse",
-	"scanned_this_month": "Scannés ce mois-ci",
-	"usage": "{count} sur {limit}",
+	"usage": "{count} sur {limit} ce mois-ci",
 	"too_large": "Ce ticket est trop lourd : 6 Mo au plus"
 }

@@ -33,7 +33,7 @@ test.group('Notification settings', (group) => {
 	test('turns the expiry mail on by default and off from the account page', async ({ client, assert }) => {
 		const user = await createUser('ada@example.com');
 
-		const page = await client.get('/account').loginAs(user).withInertia();
+		const page = await client.get('/account/notifications').loginAs(user).withInertia();
 		page.assertInertiaPropsContains({
 			notifications: { expiryMail: true, householdCookingPush: false },
 			isSharingKitchen: false,
@@ -41,7 +41,7 @@ test.group('Notification settings', (group) => {
 
 		const response = await client.put('/account/notifications').loginAs(user).json({ expiryMail: false });
 
-		assertRedirectedTo(response, '/account');
+		assertRedirectedTo(response, '/account/notifications');
 		const expiryMail = await storedExpiryMail(user);
 		assert.isFalse(expiryMail);
 	});
@@ -117,24 +117,32 @@ test.group('Notification settings', (group) => {
 
 		const session = login.session();
 
-		const added = await client.post('/account/push-devices').withSession(session).json(SUBSCRIPTION);
+		const added = await client
+			.post('/account/push-devices')
+			.withSession(session)
+			.header('referer', '/account/notifications')
+			.json(SUBSCRIPTION);
 
-		assertRedirectedTo(added, '/account');
+		assertRedirectedTo(added, '/account/notifications');
 		added.assertFlashMessage('event', { name: 'push-enable' });
-		const page = await client.get('/account').withSession(session).withInertia();
+		const page = await client.get('/account/devices').withSession(session).withInertia();
+		const settings = await client.get('/account/notifications').withSession(session).withInertia();
 		page.assertInertiaPropsContains({
 			devices: [{ browser: 'Chrome', system: 'Android', kind: 'phone', isCurrent: true, isNotified: true }],
+		});
+		settings.assertInertiaPropsContains({
 			notifications: { expiryPush: true, securityPush: true },
+			isThisDeviceNotified: true,
 		});
 
 		const tested = await client.post(`/account/push-devices/${session.auth_web}/test`).withSession(session);
 
-		assertRedirectedTo(tested, '/account');
+		assertRedirectedTo(tested, '/account/devices');
 		assert.lengthOf(sender.sent, 1);
 
 		const removed = await client.delete(`/account/push-devices/${session.auth_web}`).withSession(session);
 
-		assertRedirectedTo(removed, '/account');
+		assertRedirectedTo(removed, '/account/devices');
 		const pushSubscriptions = await db.selectFrom('push_subscriptions').selectAll().execute();
 		assert.lengthOf(pushSubscriptions, 0);
 	});
@@ -167,7 +175,7 @@ test.group('Notification settings', (group) => {
 		const afterOthers = await signedIn();
 
 		for (const response of [one, stranger, others]) {
-			assertRedirectedTo(response, '/account');
+			assertRedirectedTo(response, '/account/devices');
 		}
 
 		const currentId = login.session().auth_web;
@@ -187,7 +195,7 @@ test.group('Notification settings', (group) => {
 			.loginAs(ada)
 			.json({ isFollowed: false });
 
-		const page = await client.get('/account').loginAs(ada).withInertia();
+		const page = await client.get('/account/notifications').loginAs(ada).withInertia();
 		const household = await client.get(`/households/${bobHousehold}`).loginAs(ada).withInertia();
 
 		assertRedirectedTo(muted, `/households/${bobHousehold}`);

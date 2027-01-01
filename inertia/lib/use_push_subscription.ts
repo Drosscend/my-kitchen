@@ -1,3 +1,4 @@
+import { useRouter } from '@adonisjs/inertia/react';
 import { useEffect, useState } from 'react';
 import { toast } from '~/components/ui/toast';
 import { useTranslate } from '~/lib/translate';
@@ -43,8 +44,23 @@ export async function heldSubscription() {
 	return subscription && addressOf(subscription);
 }
 
+/**
+ * A browser without a service worker never gets one ready, and a push service out of reach must not keep anybody signed
+ * in.
+ */
+export async function dropSubscription() {
+	try {
+		const registration = await navigator.serviceWorker?.getRegistration();
+		const subscription = await registration?.pushManager?.getSubscription();
+		await subscription?.unsubscribe();
+	} catch {
+		return;
+	}
+}
+
 export function usePushSubscription() {
 	const t = useTranslate();
+	const router = useRouter();
 	const [support, setSupport] = useState(initialSupport);
 
 	useEffect(() => {
@@ -55,12 +71,12 @@ export function usePushSubscription() {
 		void navigator.serviceWorker.ready.then(() => setSupport(permissionSupport()));
 	}, [support]);
 
-	async function subscribe(vapidPublicKey: string) {
+	async function notifyThisDevice(vapidPublicKey: string) {
 		await Notification.requestPermission();
 		setSupport(permissionSupport());
 
 		if (Notification.permission !== 'granted') {
-			return null;
+			return;
 		}
 
 		const registration = await navigator.serviceWorker.ready;
@@ -73,17 +89,14 @@ export function usePushSubscription() {
 		if (!subscription) {
 			toast.error(t('account.notifications.failed'));
 
-			return null;
+			return;
 		}
 
-		return addressOf(subscription);
+		router.visit(
+			{ route: 'account.push_devices.store' },
+			{ preserveScroll: true, preserveState: true, data: addressOf(subscription) },
+		);
 	}
 
-	async function unsubscribe() {
-		const registration = await navigator.serviceWorker.ready;
-		const subscription = await registration.pushManager.getSubscription();
-		await subscription?.unsubscribe();
-	}
-
-	return { support, subscribe, unsubscribe };
+	return { support, notifyThisDevice };
 }

@@ -29,7 +29,7 @@ export default class GoogleLinkMail extends ApplicationMail {
 				{ label: i18n.t('emails.account'), value: this.recipient.email },
 			],
 			advice: i18n.t(`emails.google_${change}.advice`),
-			action: { label: i18n.t('emails.open_account'), url: `${appUrl}/account` },
+			action: { label: i18n.t('emails.open_account'), url: `${appUrl}/account/connection` },
 			isAboutSecurity: true,
 		};
 	}

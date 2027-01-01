@@ -13,6 +13,7 @@ import type HouseholdsHouseholdDetailsTransformer from '#app/households/transfor
 import type HouseholdsInvitationTransformer from '#app/households/transformers/invitation_transformer'
 import type HouseholdsReceivedInvitationTransformer from '#app/households/transformers/received_invitation_transformer'
 import type IdentityAccountDetailsTransformer from '#app/identity/transformers/account_details_transformer'
+import type IdentityAccountMenuTransformer from '#app/identity/transformers/account_menu_transformer'
 import type IdentityOauthConnectionTransformer from '#app/identity/transformers/oauth_connection_transformer'
 import type IdentityUserTransformer from '#app/identity/transformers/user_transformer'
 import type InventoryCatalogTransformer from '#app/inventory/transformers/catalog_transformer'
@@ -75,6 +76,10 @@ export namespace Data {
     export type AccountDetails = InferData<IdentityAccountDetailsTransformer>
     export namespace AccountDetails {
       export type Variants = InferVariants<IdentityAccountDetailsTransformer>
+    }
+    export type AccountMenu = InferData<IdentityAccountMenuTransformer>
+    export namespace AccountMenu {
+      export type Variants = InferVariants<IdentityAccountMenuTransformer>
     }
     export type OauthConnection = InferData<IdentityOauthConnectionTransformer>
     export namespace OauthConnection {

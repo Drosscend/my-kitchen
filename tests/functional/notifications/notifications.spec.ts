@@ -13,7 +13,7 @@ test.group('Notification bell', (group) => {
 
 		const page = await client.get('/account').loginAs(ada).withInertia();
 		page.assertInertiaPropsContains({
-			receivedNotifications: [{ type: 'password_changed', url: '/account', isUnread: true }],
+			receivedNotifications: [{ type: 'password_changed', url: '/account/connection', isUnread: true }],
 		});
 
 		const { created_at: createdAt } = await db

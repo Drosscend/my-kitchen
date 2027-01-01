@@ -161,7 +161,7 @@ test.group('Google sign-in', (group) => {
 
 		assert.equal(new URL(start.header('location') ?? '').origin, 'https://accounts.google.com');
 		start.assertSession('google_link_user_id', user.id);
-		assertRedirectedTo(callback, '/account');
+		assertRedirectedTo(callback, '/account/connection');
 		callback.assertFlashMessage('success', 'Compte Google lié');
 		callback.assertSessionMissing('google_link_user_id');
 		const adaAccount = await storedUser('ada@example.com');
@@ -177,7 +177,7 @@ test.group('Google sign-in', (group) => {
 			.withSession({ google_link_user_id: user.id })
 			.loginAs(user);
 
-		assertRedirectedTo(response, '/account');
+		assertRedirectedTo(response, '/account/connection');
 		response.assertFlashMessage('error', 'Connexion avec Google annulée');
 	});
 
@@ -187,7 +187,7 @@ test.group('Google sign-in', (group) => {
 
 		const response = await client.delete('/account/google').loginAs(user);
 
-		assertRedirectedTo(response, '/account');
+		assertRedirectedTo(response, '/account/connection');
 		response.assertFlashMessage('success', 'Compte Google délié');
 		const adaAccount = await storedUser('ada@example.com');
 		assert.isNull(adaAccount?.google_id);

@@ -4,7 +4,6 @@ import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@ui-sdk/r
 import { BellIcon, SettingsIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { type Data } from '@generated/data';
-import { client } from '~/client';
 import { AnnouncementDetail } from '~/components/announcement_detail';
 import { NotificationList } from '~/components/notification_list';
 import { ReceivedInvitations } from '~/components/received_invitations';
@@ -104,9 +103,7 @@ export function NotificationBell({ notifications }: { notifications: Data.Notifi
 						size="icon"
 						aria-label={t('notifications.settings')}
 						className="text-muted-foreground"
-						render={
-							<Link href={`${client.urlFor('account.show')}#notifications`} onClick={() => handleOpenChange(false)} />
-						}
+						render={<Link route="account.notifications.show" onClick={() => handleOpenChange(false)} />}
 					>
 						<SettingsIcon />
 					</Button>

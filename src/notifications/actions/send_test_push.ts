@@ -47,7 +47,7 @@ export class SendTestPush {
 			const outcome = await this.sender.send(subscription, {
 				title: i18n.t('push.test.title'),
 				body: i18n.t('push.test.body'),
-				url: '/account#devices',
+				url: '/account/devices',
 			});
 
 			if (outcome === 'gone') {

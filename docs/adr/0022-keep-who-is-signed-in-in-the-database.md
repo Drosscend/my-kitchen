@@ -6,6 +6,6 @@ The rest of the session stays in the encrypted cookie: the flashed messages, the
 
 A row holds the browser, the system and the last use, enough for somebody to recognise a device. Neither the IP address nor a location is kept.
 
-A push subscription belongs to a session and goes with it, so the devices of the account page are one list: what is not in it receives nothing. The browser keeps its side of the subscription, and the layout sends it again after each sign-in. A password reset closes every session, so only the mail and the bell tell of it.
+A push subscription belongs to a session and goes with it, so the devices of the account page are one list: what is not in it receives nothing. The browser keeps its side of the subscription, and the layout sends it again after each sign-in, unless somebody signed out there by hand: signing out drops it, or the next person to sign in would be notified on a device they never chose. A password reset closes every session, so only the mail and the bell tell of it.
 
 A new password deletes the other sessions in the transaction that writes it, and a reset deletes them all. `OpenSession` locks the account and compares the password it was given with the stored one, or a sign-in under way during the change would outlive it.

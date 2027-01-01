@@ -44,7 +44,7 @@ export function notificationMessage(i18n: I18n, content: NotificationContent): P
 			return {
 				title: i18n.t(`push.security.${type}.title`, values),
 				body: i18n.t(`push.security.${type}.body`, values),
-				url: '/account',
+				url: type === 'application_connected' ? '/account/assistants' : '/account/connection',
 			};
 		}
 	}

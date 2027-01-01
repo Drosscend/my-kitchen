@@ -14,6 +14,6 @@ export default class SignOutOtherDevicesController {
 		});
 		session.flash('success', i18n.t('notices.other_devices_signed_out'));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().toRoute('account.devices.show');
 	}
 }

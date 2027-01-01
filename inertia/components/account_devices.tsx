@@ -1,4 +1,4 @@
-import { Form, useRouter } from '@adonisjs/inertia/react';
+import { useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
 import { BellRingIcon, ChevronRightIcon, LogOutIcon, SendIcon } from 'lucide-react';
 import { daysUntil } from '#core/dates';
@@ -7,12 +7,13 @@ import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { DeviceDrawing } from '~/components/device_drawing';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { SettingsCard } from '~/components/settings';
+import { SignOutButton } from '~/components/sign_out_button';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { Switch } from '~/components/ui/switch';
 import { useDateFormat } from '~/lib/dates';
 import { useTranslate } from '~/lib/translate';
-import { type usePushSubscription } from '~/lib/use_push_subscription';
+import { dropSubscription, usePushSubscription } from '~/lib/use_push_subscription';
 
 type Device = Data.Notifications.Device;
 
@@ -40,26 +41,22 @@ function AccountDevicesUse({ device }: { device: Device }) {
 		: t('account.devices.used_on', { day: date.day(device.lastUsedOn) });
 }
 
-interface AccountDevicesProps {
-	devices: Device[];
+interface AccountDevicesRowProps {
+	device: Device;
 	push: ReturnType<typeof usePushSubscription>;
 	/**
-	 * Null while the server cannot send notifications.
+	 * Null while the server cannot notify a device.
 	 */
-	onNotifyThisDevice: (() => void) | null;
+	vapidPublicKey: string | null;
 }
 
-function AccountDevicesNotifications({
-	device,
-	push,
-	onNotifyThisDevice,
-}: { device: Device } & Omit<AccountDevicesProps, 'devices'>) {
+function AccountDevicesNotifications({ device, push, vapidPublicKey }: AccountDevicesRowProps) {
 	const t = useTranslate();
 	const router = useRouter();
 
 	async function stop() {
 		if (device.isCurrent) {
-			await push.unsubscribe();
+			await dropSubscription();
 		}
 
 		router.visit(
@@ -68,7 +65,7 @@ function AccountDevicesNotifications({
 		);
 	}
 
-	const canTurnOn = device.isCurrent && push.support === 'available' && onNotifyThisDevice;
+	const canTurnOn = device.isCurrent && push.support === 'available' && vapidPublicKey;
 
 	if (!device.isNotified && !canTurnOn) {
 		return null;
@@ -96,7 +93,7 @@ function AccountDevicesNotifications({
 				<Switch
 					aria-label={t('account.notifications.title')}
 					checked={device.isNotified}
-					onCheckedChange={(isOn) => (isOn ? onNotifyThisDevice() : void stop())}
+					onCheckedChange={(isOn) => (isOn ? void push.notifyThisDevice(vapidPublicKey) : void stop())}
 				/>
 			) : (
 				<Button variant="outline" onClick={stop}>
@@ -107,7 +104,7 @@ function AccountDevicesNotifications({
 	);
 }
 
-function AccountDevicesRow({ device, ...notifications }: { device: Device } & Omit<AccountDevicesProps, 'devices'>) {
+function AccountDevicesRow({ device, ...notifications }: AccountDevicesRowProps) {
 	const t = useTranslate();
 	const router = useRouter();
 	const browser = device.browser ?? t('account.unknown_browser');
@@ -146,12 +143,7 @@ function AccountDevicesRow({ device, ...notifications }: { device: Device } & Om
 				</DialogHeader>
 				<AccountDevicesNotifications device={device} {...notifications} />
 				{device.isCurrent ? (
-					<Form route="session.destroy">
-						<Button type="submit" variant="outline" size="lg" className="w-full">
-							<LogOutIcon data-icon="inline-start" />
-							{t('common.sign_out')}
-						</Button>
-					</Form>
+					<SignOutButton size="lg" className="w-full" />
 				) : (
 					<Button
 						variant="destructive"
@@ -173,7 +165,8 @@ function AccountDevicesRow({ device, ...notifications }: { device: Device } & Om
 	);
 }
 
-export function AccountDevices({ devices, ...notifications }: AccountDevicesProps) {
+export function AccountDevices({ devices, vapidPublicKey }: { devices: Device[]; vapidPublicKey: string | null }) {
+	const push = usePushSubscription();
 	const t = useTranslate();
 	const router = useRouter();
 	const otherCount = devices.filter((device) => !device.isCurrent).length;
@@ -181,7 +174,7 @@ export function AccountDevices({ devices, ...notifications }: AccountDevicesProp
 	return (
 		<SettingsCard>
 			{devices.map((device) => (
-				<AccountDevicesRow key={device.id} device={device} {...notifications} />
+				<AccountDevicesRow key={device.id} device={device} push={push} vapidPublicKey={vapidPublicKey} />
 			))}
 			{otherCount > 1 && (
 				<div className="px-4.5 py-3 sm:px-6">

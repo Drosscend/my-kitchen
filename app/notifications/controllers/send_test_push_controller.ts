@@ -16,6 +16,6 @@ export default class SendTestPushController {
 
 		session.flash('success', i18n.t('notices.test_sent'));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().toRoute('account.devices.show');
 	}
 }

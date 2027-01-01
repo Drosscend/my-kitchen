@@ -42,12 +42,9 @@
 	},
 	"notifications": {
 		"test": "Probar",
-		"by_email": "Por correo",
 		"expiry": "Aviso matinal de caducidad",
 		"channel_email": "por correo",
 		"security": "Seguridad de la cuenta",
-		"always": "Siempre",
-		"on_devices": "En mis dispositivos",
 		"channel_devices": "en mis dispositivos",
 		"cooking": "Recetas que empiezo yo",
 		"household_cooking": "Recetas que empieza mi hogar",
@@ -60,7 +57,10 @@
 		"invitations": "Invitaciones",
 		"household": "Miembros del hogar",
 		"announcements": "Novedades y mantenimiento",
-		"notify_this_device": "Recibir en este dispositivo"
+		"notify_this_device": "Recibir en este dispositivo",
+		"mail": "Correo",
+		"devices": "Dispositivos",
+		"always_mailed": "Siempre por correo"
 	},
 	"delete": {
 		"consequence": "Tu cuenta se borra al momento. Los hogares que compartes se quedan con sus demás miembros.",
@@ -91,5 +91,11 @@
 		"sign_out_others": "Cerrar sesión en los demás",
 		"sign_out_others_title": "¿Cerrar sesión en {count, plural, one {# dispositivo más} other {# dispositivos más}}?",
 		"sign_out_others_description": "Solo este dispositivo seguirá conectado. Las notificaciones se detienen en los demás."
+	},
+	"menu": {
+		"profile": "{name}, {language}",
+		"devices": "{count, plural, one {# conectado} other {# conectados}}",
+		"notifications": "{count, plural, =0 {Correo} one {Correo y # dispositivo} other {Correo y # dispositivos}}",
+		"assistants": "{count, plural, =0 {Ninguno} one {# conectado} other {# conectados}}"
 	}
 }

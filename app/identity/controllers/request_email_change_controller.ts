@@ -22,6 +22,6 @@ export default class RequestEmailChangeController {
 
 		session.flash('success', i18n.t('notices.email_change_sent', { email: result.value.toString() }));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().toRoute('account.connection.show');
 	}
 }

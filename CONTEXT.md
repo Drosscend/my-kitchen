@@ -168,4 +168,4 @@ Part of the inventory capability.
 
 **Announcement**: news of the application or an information, such as a maintenance, told to every account that existed when it was published, in its language. It stays thirty days under the bell, where it opens in full, and is pushed once unless it says otherwise. It is written in the database, never in the application.
 
-**Device** ("Appareil"): a session as the account page shows it ("Mes appareils"), named after its browser and system, with its last use. Notifications are turned on from the device itself, and stopped from any. Signing it out stops them, and signing in there again brings them back.
+**Device** ("Appareil"): a session as the account page shows it ("Mes appareils"), named after its browser and system, with its last use. Notifications are turned on from the device itself, and stopped from any. Signing it out stops them. Signing in there again brings them back, unless its user signed out from the device itself.

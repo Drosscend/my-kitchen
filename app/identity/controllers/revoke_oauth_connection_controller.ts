@@ -16,6 +16,6 @@ export default class RevokeOAuthConnectionController {
 
 		session.flash('success', i18n.t('notices.access_revoked'));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().toRoute('account.assistants.show');
 	}
 }

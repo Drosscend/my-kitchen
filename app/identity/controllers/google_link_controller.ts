@@ -9,7 +9,7 @@ export default class GoogleLinkController {
 	 */
 	async execute({ ally, auth, session }: HttpContext) {
 		if (!isGoogleSignInEnabled) {
-			throw new OperationRefused({ type: 'google_unavailable' }, urlFor('account.show'));
+			throw new OperationRefused({ type: 'google_unavailable' }, urlFor('account.connection.show'));
 		}
 
 		session.put('google_link_user_id', auth.getUserOrFail().id);

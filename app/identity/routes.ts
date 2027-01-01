@@ -7,6 +7,9 @@ const RegisterUserController = () => import('#app/identity/controllers/register_
 const LogoutController = () => import('#app/identity/controllers/logout_controller');
 const SignOutDeviceController = () => import('#app/identity/controllers/sign_out_device_controller');
 const SignOutOtherDevicesController = () => import('#app/identity/controllers/sign_out_other_devices_controller');
+const AccountConnectionController = () => import('#app/identity/controllers/account_connection_controller');
+const AccountDevicesController = () => import('#app/identity/controllers/account_devices_controller');
+const AccountAssistantsController = () => import('#app/identity/controllers/account_assistants_controller');
 const AccountController = () => import('#app/identity/controllers/account_controller');
 const UpdateProfileController = () => import('#app/identity/controllers/update_profile_controller');
 const RequestEmailChangeController = () => import('#app/identity/controllers/request_email_change_controller');
@@ -56,7 +59,15 @@ router
 
 router
 	.group(() => {
-		router.get('account', [AccountController, 'render']).as('account.show').use(middleware.household());
+		router
+			.group(() => {
+				router.get('account', [AccountController, 'render']).as('account.show');
+				router.get('account/profile', [UpdateProfileController, 'render']).as('account.profile.show');
+				router.get('account/connection', [AccountConnectionController, 'render']).as('account.connection.show');
+				router.get('account/devices', [AccountDevicesController, 'render']).as('account.devices.show');
+				router.get('account/assistants', [AccountAssistantsController, 'render']).as('account.assistants.show');
+			})
+			.use(middleware.household());
 		router.post('account/profile', [UpdateProfileController, 'execute']).as('account.profile.update');
 		router
 			.post('account/email', [RequestEmailChangeController, 'execute'])

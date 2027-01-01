@@ -26,6 +26,6 @@ export default class ChangePasswordController {
 
 		session.flash('success', i18n.t(user.hasPassword ? 'notices.password_changed' : 'notices.password_set'));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().toRoute('account.connection.show');
 	}
 }

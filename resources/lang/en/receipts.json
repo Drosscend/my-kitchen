@@ -35,7 +35,6 @@
 		"action": "Throw this reading away"
 	},
 	"title": "Receipts",
-	"scanned_this_month": "Scanned this month",
-	"usage": "{count} of {limit}",
+	"usage": "{count} of {limit} this month",
 	"too_large": "This receipt is too large: 6 MB at most"
 }

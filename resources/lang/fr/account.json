@@ -42,12 +42,9 @@
 	},
 	"notifications": {
 		"test": "Tester",
-		"by_email": "Par e-mail",
 		"expiry": "Péremptions du matin",
 		"channel_email": "par e-mail",
 		"security": "Sécurité du compte",
-		"always": "Toujours",
-		"on_devices": "Sur mes appareils",
 		"channel_devices": "sur mes appareils",
 		"cooking": "Mes recettes lancées",
 		"household_cooking": "Recettes lancées par le foyer",
@@ -60,7 +57,10 @@
 		"invitations": "Invitations",
 		"household": "Vie du foyer",
 		"announcements": "Nouveautés et maintenance",
-		"notify_this_device": "Recevoir sur cet appareil"
+		"notify_this_device": "Recevoir sur cet appareil",
+		"mail": "E-mail",
+		"devices": "Appareils",
+		"always_mailed": "Toujours par e-mail"
 	},
 	"delete": {
 		"consequence": "Ton compte est effacé tout de suite. Les foyers que tu partages restent à leurs autres membres.",
@@ -91,5 +91,11 @@
 		"sign_out_others": "Déconnecter les autres",
 		"sign_out_others_title": "Déconnecter les {count, plural, one {# autre appareil} other {# autres appareils}} ?",
 		"sign_out_others_description": "Seul cet appareil restera connecté. Les notifications s’arrêtent sur les autres."
+	},
+	"menu": {
+		"profile": "{name}, {language}",
+		"devices": "{count, plural, one {# connecté} other {# connectés}}",
+		"notifications": "{count, plural, =0 {E-mail} one {E-mail et # appareil} other {E-mail et # appareils}}",
+		"assistants": "{count, plural, =0 {Aucun} one {# relié} other {# reliés}}"
 	}
 }

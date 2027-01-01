@@ -9,7 +9,6 @@ import {
 	UserPlusIcon,
 } from 'lucide-react';
 import { type ReactElement, useState } from 'react';
-import { client } from '~/client';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle } from '~/components/ui/dialog';
@@ -126,7 +125,7 @@ export function WelcomeDialog({ defaultOpen, onAddIngredient }: WelcomeDialogPro
 						swatch="sage"
 						title={t('welcome.assistant')}
 						text={t('welcome.assistant_why')}
-						link={<Link href={`${client.urlFor('account.show')}#assistants`} />}
+						link={<Link route="account.assistants.show" />}
 						onClick={() => start('assistant')}
 					/>
 				</ul>

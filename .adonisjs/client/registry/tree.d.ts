@@ -83,7 +83,19 @@ export interface ApiDefinition {
   account: {
     show: typeof routes['account.show']
     profile: {
+      show: typeof routes['account.profile.show']
       update: typeof routes['account.profile.update']
+    }
+    connection: {
+      show: typeof routes['account.connection.show']
+    }
+    devices: {
+      show: typeof routes['account.devices.show']
+      destroyOthers: typeof routes['account.devices.destroy_others']
+      destroy: typeof routes['account.devices.destroy']
+    }
+    assistants: {
+      show: typeof routes['account.assistants.show']
     }
     email: {
       update: typeof routes['account.email.update']
@@ -95,10 +107,6 @@ export interface ApiDefinition {
       store: typeof routes['account.google.store']
       destroy: typeof routes['account.google.destroy']
     }
-    devices: {
-      destroyOthers: typeof routes['account.devices.destroy_others']
-      destroy: typeof routes['account.devices.destroy']
-    }
     destroy: typeof routes['account.destroy']
     oauthConnections: {
       destroy: typeof routes['account.oauth_connections.destroy']
@@ -108,6 +116,7 @@ export interface ApiDefinition {
       destroy: typeof routes['account.invitations.destroy']
     }
     notifications: {
+      show: typeof routes['account.notifications.show']
       update: typeof routes['account.notifications.update']
       households: {
         update: typeof routes['account.notifications.households.update']

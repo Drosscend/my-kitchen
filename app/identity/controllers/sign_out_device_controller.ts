@@ -10,6 +10,6 @@ export default class SignOutDeviceController {
 		await this.closeSession.execute(auth.getUserOrFail(), { sessionId: params.id });
 		session.flash('success', i18n.t('notices.device_signed_out'));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().toRoute('account.devices.show');
 	}
 }

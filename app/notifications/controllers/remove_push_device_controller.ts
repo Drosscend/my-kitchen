@@ -16,6 +16,6 @@ export default class RemovePushDeviceController {
 
 		session.flash('success', i18n.t('notices.device_removed'));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().toRoute('account.devices.show');
 	}
 }

@@ -645,6 +645,58 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/account_controller').default['render']>>>
     }
   }
+  'account.profile.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/account/profile'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/update_profile_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/update_profile_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/update_profile_controller').default['render']>>>
+    }
+  }
+  'account.connection.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/account/connection'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/account_connection_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/account_connection_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/account_connection_controller').default['render']>>>
+    }
+  }
+  'account.devices.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/account/devices'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/account_devices_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/account_devices_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/account_devices_controller').default['render']>>>
+    }
+  }
+  'account.assistants.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/account/assistants'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/account_assistants_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/account_assistants_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/account_assistants_controller').default['render']>>>
+    }
+  }
   'account.profile.update': {
     methods: ["POST"]
     pattern: '/account/profile'
@@ -1449,6 +1501,19 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/cooking/controllers/take_out_cooked_recipe_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/cooking/controllers/take_out_cooked_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/cooking/controllers/take_out_cooked_recipe_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'account.notifications.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/account/notifications'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/update_notification_settings_controller').default['render']>>>
     }
   }
   'account.notifications.update': {

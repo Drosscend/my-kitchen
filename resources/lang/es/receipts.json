@@ -35,7 +35,6 @@
 		"action": "Descartar esta lectura"
 	},
 	"title": "Tiques de compra",
-	"scanned_this_month": "Escaneados este mes",
-	"usage": "{count} de {limit}",
+	"usage": "{count} de {limit} este mes",
 	"too_large": "Este tique pesa demasiado: 6 MB como máximo"
 }

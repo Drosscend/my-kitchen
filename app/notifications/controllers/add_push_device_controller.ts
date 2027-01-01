@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { urlFor } from '@adonisjs/core/services/url_builder';
 import { currentSessionId } from '#app/identity/current_session';
 import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { AddPushDevice } from '#notifications/actions/add_push_device';
@@ -25,6 +26,6 @@ export default class AddPushDeviceController {
 		session.flash('success', i18n.t('notices.device_added'));
 		session.flash('event', { name: 'push-enable' });
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().back(urlFor('account.devices.show'));
 	}
 }

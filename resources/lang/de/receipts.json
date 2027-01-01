@@ -35,7 +35,6 @@
 		"action": "Diese Lesung verwerfen"
 	},
 	"title": "Kassenbons",
-	"scanned_this_month": "Diesen Monat gescannt",
-	"usage": "{count} von {limit}",
+	"usage": "{count} von {limit} diesen Monat",
 	"too_large": "Dieser Kassenbon ist zu groß: höchstens 6 MB"
 }

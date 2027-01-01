@@ -35,7 +35,6 @@
 		"action": "Odrzuć ten odczyt"
 	},
 	"title": "Paragony",
-	"scanned_this_month": "Zeskanowane w tym miesiącu",
-	"usage": "{count} z {limit}",
+	"usage": "{count} z {limit} w tym miesiącu",
 	"too_large": "Ten paragon jest za duży: najwyżej 6 MB"
 }

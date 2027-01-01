@@ -21,6 +21,10 @@ const UnsubscribeController = () => import('#app/notifications/controllers/unsub
 router
 	.group(() => {
 		router
+			.get('account/notifications', [UpdateNotificationSettingsController, 'render'])
+			.as('account.notifications.show')
+			.use(middleware.household());
+		router
 			.put('account/notifications', [UpdateNotificationSettingsController, 'execute'])
 			.as('account.notifications.update');
 		router

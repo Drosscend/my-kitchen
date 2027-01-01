@@ -36,7 +36,7 @@ export default class ConnectedApplicationMail extends ApplicationMail {
 				},
 			],
 			advice: i18n.t('emails.connected_application.advice'),
-			action: { label: i18n.t('emails.connected_application.action'), url: `${appUrl}/account` },
+			action: { label: i18n.t('emails.connected_application.action'), url: `${appUrl}/account/assistants` },
 			isAboutSecurity: true,
 		};
 	}

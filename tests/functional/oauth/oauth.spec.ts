@@ -254,7 +254,7 @@ test.group('OAuth authorization', (group) => {
 
 		const response = await client.get('/oauth/interaction/unknown').loginAs(user);
 
-		assertRedirectedTo(response, '/account');
+		assertRedirectedTo(response, '/account/assistants');
 		response.assertFlashMessage('error', 'La demande de connexion a expiré\u00A0: relance-la depuis l’assistant');
 	});
 });
@@ -299,7 +299,7 @@ test.group('OAuth connections', (group) => {
 		const { tokens } = await authorize(client, user);
 		await rpc(client, tokens.access_token, 'tools/list', {});
 
-		const page = await client.get('/account').loginAs(user).withInertia();
+		const page = await client.get('/account/assistants').loginAs(user).withInertia();
 		page.assertInertiaPropsContains({ mcpUrl: MCP_RESOURCE });
 		const [connection] = page.inertiaProps.oauthConnections;
 		assert.equal(connection.clientName, 'Claude');
@@ -310,7 +310,7 @@ test.group('OAuth connections', (group) => {
 		revoked.assertFlashMessage('success', 'Accès révoqué');
 		const tools = await rpc(client, tokens.access_token, 'tools/list', {});
 		tools.assertStatus(401);
-		const accountPage = await client.get('/account').loginAs(user).withInertia();
+		const accountPage = await client.get('/account/assistants').loginAs(user).withInertia();
 		accountPage.assertInertiaPropsContains({
 			oauthConnections: [],
 		});
@@ -320,7 +320,7 @@ test.group('OAuth connections', (group) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
 		const { tokens } = await authorize(client, ada);
-		const page = await client.get('/account').loginAs(ada).withInertia();
+		const page = await client.get('/account/assistants').loginAs(ada).withInertia();
 		const [connection] = page.inertiaProps.oauthConnections;
 
 		const response = await client.delete(`/account/oauth-connections/${connection.id}`).loginAs(bob);

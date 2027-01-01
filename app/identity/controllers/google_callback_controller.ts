@@ -26,20 +26,20 @@ export default class GoogleCallbackController {
 			return response.redirect().toRoute('households.section', { section: 'inventory' });
 		}
 
-		const startRoute = auth.user ? 'account.show' : 'session.create';
+		const startUrl = auth.user ? urlFor('account.connection.show') : urlFor('session.create');
 
 		if (!isGoogleSignInEnabled) {
-			throw new OperationRefused({ type: 'google_unavailable' }, urlFor(startRoute));
+			throw new OperationRefused({ type: 'google_unavailable' }, startUrl);
 		}
 
 		const google = ally.use('google');
 
 		if (google.accessDenied()) {
-			throw new OperationRefused({ type: 'google_cancelled' }, urlFor(startRoute));
+			throw new OperationRefused({ type: 'google_cancelled' }, startUrl);
 		}
 
 		if (google.stateMisMatch() || google.hasError()) {
-			throw new OperationRefused({ type: 'google_failed' }, urlFor(startRoute));
+			throw new OperationRefused({ type: 'google_failed' }, startUrl);
 		}
 
 		const profile = await google.user();
@@ -51,12 +51,12 @@ export default class GoogleCallbackController {
 		const result = await this.linkGoogleAccount.execute(user, { googleId: String(profile.id) });
 
 		if (!result.ok) {
-			throw new OperationRefused(result.error, urlFor('account.show'));
+			throw new OperationRefused(result.error, urlFor('account.connection.show'));
 		}
 
 		session.flash('success', i18n.t('notices.google_linked'));
 
-		return response.redirect().toRoute('account.show');
+		return response.redirect().toRoute('account.connection.show');
 	}
 
 	async #signIn({ auth, i18n, response, session }: HttpContext, profile: GoogleProfile) {

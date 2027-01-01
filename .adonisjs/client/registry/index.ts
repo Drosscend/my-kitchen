@@ -302,6 +302,30 @@ const routes = {
     tokens: [[0,"account"]],
     types: placeholder as Registry['account.show']['types'],
   },
+  'account.profile.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/account/profile',
+    tokens: [[0,"account"],[0,"profile"]],
+    types: placeholder as Registry['account.profile.show']['types'],
+  },
+  'account.connection.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/account/connection',
+    tokens: [[0,"account"],[0,"connection"]],
+    types: placeholder as Registry['account.connection.show']['types'],
+  },
+  'account.devices.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/account/devices',
+    tokens: [[0,"account"],[0,"devices"]],
+    types: placeholder as Registry['account.devices.show']['types'],
+  },
+  'account.assistants.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/account/assistants',
+    tokens: [[0,"account"],[0,"assistants"]],
+    types: placeholder as Registry['account.assistants.show']['types'],
+  },
   'account.profile.update': {
     methods: ["POST"],
     pattern: '/account/profile',
@@ -673,6 +697,12 @@ const routes = {
     pattern: '/cook/:code/take-out',
     tokens: [[0,"cook"],[1,"code"],[0,"take-out"]],
     types: placeholder as Registry['cooking.take_out']['types'],
+  },
+  'account.notifications.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/account/notifications',
+    tokens: [[0,"account"],[0,"notifications"]],
+    types: placeholder as Registry['account.notifications.show']['types'],
   },
   'account.notifications.update': {
     methods: ["PUT"],

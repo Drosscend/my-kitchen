@@ -90,7 +90,7 @@ test.group('Registration', (group) => {
 
 		const response = await client.get('/verify-email/expired').loginAs(ada);
 
-		assertRedirectedTo(response, '/account');
+		assertRedirectedTo(response, '/account/connection');
 		response.assertFlashMessage('error', 'Ce lien est invalide ou a expiré');
 	});
 

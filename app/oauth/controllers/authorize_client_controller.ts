@@ -14,7 +14,7 @@ export default class AuthorizeClientController {
 		const authorization = await findPendingAuthorization(ctx);
 
 		if (!authorization) {
-			throw new OperationRefused({ type: 'authorization_expired' }, urlFor('account.show'));
+			throw new OperationRefused({ type: 'authorization_expired' }, urlFor('account.assistants.show'));
 		}
 
 		return ctx.inertia.render('oauth/authorize', {
@@ -29,7 +29,7 @@ export default class AuthorizeClientController {
 		const authorization = await findPendingAuthorization(ctx);
 
 		if (!authorization) {
-			throw new OperationRefused({ type: 'authorization_expired' }, urlFor('account.show'));
+			throw new OperationRefused({ type: 'authorization_expired' }, urlFor('account.assistants.show'));
 		}
 
 		const user = ctx.auth.getUserOrFail();

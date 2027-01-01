@@ -12,9 +12,11 @@ export default class VerifyEmailController {
 		const result = await this.verifyEmail.execute({ token: params.token });
 
 		if (!result.ok) {
-			const signedInRoute = auth.user?.isEmailVerified ? 'account.show' : 'verification.notice';
+			const signedInUrl = auth.user?.isEmailVerified
+				? urlFor('account.connection.show')
+				: urlFor('verification.notice');
 
-			throw new OperationRefused(result.error, urlFor(auth.user ? signedInRoute : 'session.create'));
+			throw new OperationRefused(result.error, auth.user ? signedInUrl : urlFor('session.create'));
 		}
 
 		session.flash('success', i18n.t('notices.email_confirmed'));

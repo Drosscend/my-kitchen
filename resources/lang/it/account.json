@@ -42,12 +42,9 @@
 	},
 	"notifications": {
 		"test": "Prova",
-		"by_email": "Via email",
 		"expiry": "Scadenze del mattino",
 		"channel_email": "via email",
 		"security": "Sicurezza dell’account",
-		"always": "Sempre",
-		"on_devices": "Sui miei dispositivi",
 		"channel_devices": "sui miei dispositivi",
 		"cooking": "Le ricette che avvio",
 		"household_cooking": "Ricette avviate dalla casa",
@@ -60,7 +57,10 @@
 		"invitations": "Inviti",
 		"household": "Membri della casa",
 		"announcements": "Novità e manutenzione",
-		"notify_this_device": "Ricevi su questo dispositivo"
+		"notify_this_device": "Ricevi su questo dispositivo",
+		"mail": "Email",
+		"devices": "Dispositivi",
+		"always_mailed": "Sempre via email"
 	},
 	"delete": {
 		"consequence": "Il tuo account viene cancellato subito. Le case che condividi restano agli altri membri.",
@@ -91,5 +91,11 @@
 		"sign_out_others": "Disconnetti gli altri",
 		"sign_out_others_title": "Disconnettere {count, plural, one {# altro dispositivo} other {altri # dispositivi}}?",
 		"sign_out_others_description": "Solo questo dispositivo resterà connesso. Le notifiche si interrompono sugli altri."
+	},
+	"menu": {
+		"profile": "{name}, {language}",
+		"devices": "{count, plural, one {# connesso} other {# connessi}}",
+		"notifications": "{count, plural, =0 {Email} one {Email e # dispositivo} other {Email e # dispositivi}}",
+		"assistants": "{count, plural, =0 {Nessuno} one {# collegato} other {# collegati}}"
 	}
 }

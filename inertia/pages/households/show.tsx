@@ -134,7 +134,7 @@ export default function ShowHousehold({
 						<SettingsSection id="for-me" title={t('households.for_me')}>
 							<SettingsCard>
 								<SettingsLinkRow
-									href={`${client.urlFor('account.show')}#notifications`}
+									href={client.urlFor('account.notifications.show')}
 									label={t('households.mail_and_devices')}
 									value={t('households.in_account')}
 								/>

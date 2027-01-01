@@ -35,7 +35,6 @@
 		"action": "Butta questa lettura"
 	},
 	"title": "Scontrini",
-	"scanned_this_month": "Scansionati questo mese",
-	"usage": "{count} su {limit}",
+	"usage": "{count} su {limit} questo mese",
 	"too_large": "Questo scontrino è troppo pesante: al massimo 6 MB"
 }

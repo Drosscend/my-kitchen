@@ -10,6 +10,7 @@ import { Button } from '~/components/ui/button';
 import { DialogClose, DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { Textarea } from '~/components/ui/textarea';
 import { useTranslate } from '~/lib/translate';
+import { dropSubscription } from '~/lib/use_push_subscription';
 
 function focusOnMount(element: HTMLElement | null) {
 	element?.focus();
@@ -26,7 +27,6 @@ export function DeleteAccount({
 	const [isConfirming, setConfirming] = useState(false);
 	const [reason, setReason] = useState<string | null>(null);
 	const [comment, setComment] = useState('');
-	const consequence = t('account.delete.consequence');
 
 	function restart() {
 		setConfirming(false);
@@ -41,11 +41,11 @@ export function DeleteAccount({
 
 	return (
 		<SettingsCard destructive>
-			<SettingsRow label={t('account.delete.label')} value={consequence}>
+			<SettingsRow label={t('account.delete.label')}>
 				<DialogSheet onOpenChange={(isOpen) => isOpen && restart()}>
-					<DialogTrigger render={<Button variant="destructive" />}>
+					<DialogTrigger render={<Button variant="destructive" aria-label={t('account.delete.action')} />}>
 						<Trash2Icon data-icon="inline-start" />
-						{t('account.delete.action')}
+						{t('common.delete')}
 					</DialogTrigger>
 					<DialogSheetContent>
 						<DialogHeader>
@@ -103,6 +103,7 @@ export function DeleteAccount({
 							<Form
 								route="account.destroy"
 								errorBag="delete"
+								onSuccess={dropSubscription}
 								options={{ preserveScroll: true }}
 								className="flex flex-col gap-5"
 							>
@@ -111,7 +112,7 @@ export function DeleteAccount({
 										{reason && <input type="hidden" name="reason" value={reason} />}
 										{reason === 'other' && <input type="hidden" name="comment" value={comment} />}
 										<p ref={focusOnMount} tabIndex={-1} className="text-muted-foreground outline-none">
-											{consequence}
+											{t('account.delete.consequence')}
 										</p>
 										{account.hasPassword ? (
 											<TextField

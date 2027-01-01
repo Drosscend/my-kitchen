@@ -30,7 +30,7 @@ async function notify(user: User, alert: 'expiry' | 'security') {
 	return notifyDevices.execute({
 		userId: user.getIdentifier(),
 		alert,
-		message: () => ({ title: 'Titre', body: 'Texte', url: '/account' }),
+		message: () => ({ title: 'Titre', body: 'Texte', url: '/account/connection' }),
 	});
 }
 
@@ -208,7 +208,7 @@ test.group('Push devices', (group) => {
 						p256dh: device.getPublicKey('base64url'),
 						auth: randomBytes(16).toString('base64url'),
 					},
-					{ title: 'Titre', body: 'Texte', url: '/account' },
+					{ title: 'Titre', body: 'Texte', url: '/account/connection' },
 				),
 			/operation was aborted/,
 		);

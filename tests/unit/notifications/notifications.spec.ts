@@ -50,7 +50,7 @@ test.group('Notifications', (group) => {
 			{
 				type: 'application_connected',
 				title: 'Nouvelle application connectée : Claude',
-				url: '/account',
+				url: '/account/assistants',
 				isUnread: true,
 			},
 		]);
