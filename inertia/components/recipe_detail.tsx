@@ -10,6 +10,7 @@ import { NotesRenderer } from '~/components/notes_renderer';
 import { PlanRecipeButton } from '~/components/plan_recipe_button';
 import { RecipeCostDialog } from '~/components/recipe_cost_dialog';
 import { RecipeStepDisplay } from '~/components/recipe_step';
+import { ShareButton } from '~/components/share_button';
 import { ShoppingSlip } from '~/components/shopping_slip';
 import { Stamp } from '~/components/stamp';
 import { TakeOutDialog } from '~/components/take_out_dialog';
@@ -98,7 +99,7 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 						<Form
 							route="cooking.start"
 							routeParams={{ household: household.id, id: recipe.id }}
-							className="grow basis-5/12 sm:grow-0 sm:basis-auto"
+							className="grow basis-full sm:grow-0 sm:basis-auto"
 						>
 							{({ processing }) => (
 								<>
@@ -114,6 +115,11 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 					<CopyButton
 						text={() => formatRecipeText(recipe, t, locale)}
 						label={t('recipes.copy')}
+						size="lg"
+						className="grow basis-5/12 max-sm:order-1 sm:grow-0 sm:basis-auto"
+					/>
+					<ShareButton
+						data={{ title: recipe.title, text: formatRecipeText(recipe, t, locale) }}
 						size="lg"
 						className="grow basis-5/12 sm:grow-0 sm:basis-auto"
 					/>

@@ -1,36 +1,45 @@
 import { Form, useRouter } from '@adonisjs/inertia/react';
-import { LinkIcon, MailIcon, ShareIcon, UserPlusIcon } from 'lucide-react';
+import { LinkIcon, MailIcon, UserPlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { type Data } from '@generated/data';
 import { CopyButton } from '~/components/copy_button';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { TextField } from '~/components/form_field';
 import { RichText } from '~/components/rich_text';
+import { ShareButton } from '~/components/share_button';
 import { Button } from '~/components/ui/button';
 import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog';
 import { Input } from '~/components/ui/input';
+import { usesTouch } from '~/lib/touch';
 import { useTranslate } from '~/lib/translate';
 
 function InviteMemberDialogLink({ url }: { url: string }) {
 	const t = useTranslate();
+	const isShareFirst = usesTouch() && 'share' in navigator;
+
+	const shareButton = (
+		<ShareButton
+			data={{ title: t('households.invite.share_title'), url }}
+			variant={isShareFirst ? 'default' : 'outline'}
+			size="lg"
+			className="flex-1"
+		/>
+	);
 
 	return (
 		<div className="flex flex-col gap-5">
-			<p className="font-semibold">{t('households.invite.copy_now')}</p>
+			<p className="font-semibold">{t('households.invite.shown_once')}</p>
 			<Input readOnly value={url} aria-label={t('households.invite.link')} onFocus={(event) => event.target.select()} />
 			<div className="flex flex-wrap gap-2">
-				<CopyButton text={() => url} label={t('households.invite.copy_link')} variant="default" />
-				{'share' in navigator && (
-					<Button
-						variant="outline"
-						onClick={() => {
-							navigator.share({ title: t('households.invite.share_title'), url }).catch(() => {});
-						}}
-					>
-						<ShareIcon data-icon="inline-start" />
-						{t('households.invite.share')}
-					</Button>
-				)}
+				{isShareFirst && shareButton}
+				<CopyButton
+					text={() => url}
+					label={t('households.invite.copy_link')}
+					variant={isShareFirst ? 'outline' : 'default'}
+					size="lg"
+					className="flex-1"
+				/>
+				{!isShareFirst && shareButton}
 			</div>
 			<p className="text-muted-foreground">{t('households.invite.link_open')}</p>
 		</div>

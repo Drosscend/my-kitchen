@@ -26,10 +26,9 @@
 	},
 	"invite": {
 		"link": "Lien d’invitation",
-		"copy_now": "Copie ce lien maintenant : il ne sera plus affiché.",
+		"shown_once": "Ce lien ne sera affiché qu’une fois.",
 		"copy_link": "Copier le lien",
 		"share_title": "Rejoins mon foyer sur Mon Garde-Manger",
-		"share": "Partager",
 		"link_open": "Toute personne qui l’ouvre pendant 7 jours peut rejoindre le foyer.",
 		"action": "Inviter quelqu’un",
 		"title": "Inviter dans {household}",

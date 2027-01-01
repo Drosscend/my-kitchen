@@ -1,5 +1,6 @@
 import encodeQR from 'qr';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { ShareButton } from '~/components/share_button';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { useTranslate } from '~/lib/translate';
 
@@ -24,6 +25,7 @@ export function ShareSessionDialog({ code, url, open, onOpenChange }: ShareSessi
 				</div>
 				<p className="text-3xl font-bold tracking-[0.3em] tabular-nums">{code}</p>
 				<p className="text-xs break-all text-muted-foreground">{url}</p>
+				<ShareButton data={{ title: t('cooking.share_title'), url }} size="lg" />
 			</DialogSheetContent>
 		</DialogSheet>
 	);

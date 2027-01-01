@@ -26,10 +26,9 @@
 	},
 	"invite": {
 		"link": "Link z zaproszeniem",
-		"copy_now": "Skopiuj ten link teraz: nie pokaże się ponownie.",
+		"shown_once": "Ten link zobaczysz tylko raz.",
 		"copy_link": "Skopiuj link",
 		"share_title": "Dołącz do mojego domu w Mon Garde-Manger",
-		"share": "Udostępnij",
 		"link_open": "Każdy, kto otworzy go w ciągu 7 dni, może dołączyć do domu.",
 		"action": "Zaproś kogoś",
 		"title": "Zaproś do domu „{household}”",

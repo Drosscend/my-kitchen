@@ -13,6 +13,8 @@
 	"ingredients": "Ingredientes",
 	"copied": "¡Copiado!",
 	"copy_failed": "No se ha podido copiar",
+	"share": "Compartir",
+	"share_failed": "No se ha podido compartir",
 	"close": "Cerrar",
 	"back_home": "Volver al inicio",
 	"see": "Ver",

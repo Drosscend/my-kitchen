@@ -26,10 +26,9 @@
 	},
 	"invite": {
 		"link": "Invitation link",
-		"copy_now": "Copy this link now: it will not be shown again.",
+		"shown_once": "This link is only shown once.",
 		"copy_link": "Copy the link",
 		"share_title": "Join my household on Mon Garde-Manger",
-		"share": "Share",
 		"link_open": "Anyone who opens it within 7 days can join the household.",
 		"action": "Invite someone",
 		"title": "Invite to {household}",

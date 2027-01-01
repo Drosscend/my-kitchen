@@ -26,10 +26,9 @@
 	},
 	"invite": {
 		"link": "Uitnodigingslink",
-		"copy_now": "Kopieer deze link nu: je ziet hem hierna niet meer.",
+		"shown_once": "Deze link wordt maar één keer getoond.",
 		"copy_link": "Link kopiëren",
 		"share_title": "Doe mee met mijn huishouden op Mon Garde-Manger",
-		"share": "Delen",
 		"link_open": "Wie de link binnen 7 dagen opent, kan meedoen met het huishouden.",
 		"action": "Iemand uitnodigen",
 		"title": "Uitnodigen voor {household}",

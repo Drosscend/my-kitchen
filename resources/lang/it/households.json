@@ -26,10 +26,9 @@
 	},
 	"invite": {
 		"link": "Link di invito",
-		"copy_now": "Copia ora questo link: non verrà più mostrato.",
+		"shown_once": "Questo link viene mostrato una sola volta.",
 		"copy_link": "Copia il link",
 		"share_title": "Entra nella mia casa su Mon Garde-Manger",
-		"share": "Condividi",
 		"link_open": "Chiunque lo apra entro 7 giorni può entrare nella casa.",
 		"action": "Invita qualcuno",
 		"title": "Invita in {household}",
