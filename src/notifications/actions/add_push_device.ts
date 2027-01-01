@@ -1,7 +1,6 @@
 import { inject } from '@adonisjs/core';
 import vine from '@vinejs/vine';
 import { err, ok, type Result } from '#core/result';
-import { deviceOf } from '#identity/domain/device';
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository';
 import { resolvesToPublicAddresses } from '#shared/services/public_host';
 import type { User } from '#identity/domain/user';
@@ -26,7 +25,7 @@ export class AddPushDevice {
 			p256dh: vine.string().maxLength(255),
 			auth: vine.string().maxLength(255),
 		}),
-		userAgent: vine.string().optional(),
+		sessionId: vine.string(),
 	});
 
 	constructor(private readonly subscriptions: PushSubscriptionRepository) {}
@@ -35,7 +34,7 @@ export class AddPushDevice {
 		actor: User,
 		input: InferInput<typeof AddPushDevice.validator>,
 	): Promise<Result<void, PushServiceRefusedError>> {
-		const { endpoint, keys, userAgent = '' } = await AddPushDevice.validator.validate(input);
+		const { endpoint, keys, sessionId } = await AddPushDevice.validator.validate(input);
 		const { hostname, port } = new URL(endpoint);
 
 		// The URL drops the port when it is the one of its protocol.
@@ -47,10 +46,10 @@ export class AddPushDevice {
 
 		await this.subscriptions.save({
 			userId: actor.getIdentifier(),
+			sessionId,
 			endpoint,
 			p256dh: keys.p256dh,
 			auth: keys.auth,
-			...deviceOf(userAgent),
 		});
 
 		return ok(undefined);

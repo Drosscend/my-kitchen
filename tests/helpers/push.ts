@@ -1,5 +1,5 @@
 import app from '@adonisjs/core/services/app';
-import { deviceOf } from '#identity/domain/device';
+import { OpenSession } from '#identity/actions/open_session';
 import { PushSubscriptionRepository } from '#notifications/repositories/push_subscription_repository';
 import { PushSender, type PushMessage, type PushTarget } from '#notifications/services/push_sender';
 import type { User } from '#identity/domain/user';
@@ -11,14 +11,18 @@ export const CHROME_ON_WINDOWS =
  * The Action would look its made up push service up.
  */
 export async function addPushDevice(user: User, endpoint: string) {
+	const openSession = await app.container.make(OpenSession);
+	const sessionId = await openSession.execute(user, { userAgent: CHROME_ON_WINDOWS });
 	const subscriptions = await app.container.make(PushSubscriptionRepository);
 	await subscriptions.save({
 		userId: user.getIdentifier(),
+		sessionId,
 		endpoint,
 		p256dh: 'p256dh-key',
 		auth: 'auth-secret',
-		...deviceOf(CHROME_ON_WINDOWS),
 	});
+
+	return sessionId;
 }
 
 class FakePushSender extends PushSender {

@@ -41,9 +41,7 @@
 		"unlink_google": "Desvincular minha conta Google"
 	},
 	"notifications": {
-		"test_device": "Testar {name}",
 		"test": "Testar",
-		"remove_device": "Remover {name}",
 		"by_email": "Por e-mail",
 		"expiry": "Alertas de validade da manhã",
 		"channel_email": "por e-mail",
@@ -53,19 +51,16 @@
 		"channel_devices": "nos meus aparelhos",
 		"cooking": "Receitas que eu inicio",
 		"household_cooking": "Receitas iniciadas pela casa",
-		"devices": "Aparelhos",
 		"blocked_title": "Notificações bloqueadas neste navegador",
 		"blocked_description": "Permita as notificações nas configurações do site e recarregue a página.",
 		"install_title": "No iPhone, instale o app primeiro",
-		"install_description": "Toque em Compartilhar e em “Adicionar à Tela de Início”. Abra o app pelo ícone para adicionar este aparelho.",
-		"add_device": "Adicionar este aparelho",
+		"install_description": "Toque em Compartilhar e em “Adicionar à Tela de Início”. Abra o app pelo ícone para recebê-las.",
 		"failed": "Este navegador não conseguiu ativar as notificações, tente de novo mais tarde",
 		"title": "Notificações",
-		"this_device_added": "Este aparelho, adicionado em {day}",
-		"device_added": "Adicionado em {day}",
 		"invitations": "Convites",
 		"household": "Membros da casa",
-		"announcements": "Novidades e manutenção"
+		"announcements": "Novidades e manutenção",
+		"notify_this_device": "Receber neste aparelho"
 	},
 	"delete": {
 		"consequence": "Sua conta é apagada na hora. As casas que você compartilha ficam com os outros membros.",
@@ -84,5 +79,17 @@
 	"sign_in": "Acesso",
 	"on_household_page": "Na página da casa",
 	"language": "Idioma",
-	"time_zone": "Fuso horário"
+	"time_zone": "Fuso horário",
+	"devices": {
+		"title": "Meus aparelhos",
+		"this_device": "Este aparelho",
+		"used_today": "Usado hoje",
+		"used_yesterday": "Usado ontem",
+		"used_on": "Usado em {day}",
+		"stop_notifications": "Parar",
+		"sign_out": "Desconectar",
+		"sign_out_others": "Desconectar os outros",
+		"sign_out_others_title": "Desconectar {count, plural, one {# outro aparelho} other {outros # aparelhos}}?",
+		"sign_out_others_description": "Só este aparelho continuará conectado. As notificações param nos outros."
+	}
 }

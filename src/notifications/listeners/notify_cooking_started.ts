@@ -15,7 +15,7 @@ export default class NotifyCookingStarted {
 			this.devices.execute({
 				userId: user.getIdentifier(),
 				alert: 'cooking',
-				exceptEndpoint: session.device,
+				exceptDeviceId: session.deviceId,
 				message: (i18n) => ({
 					title: session.recipeTitle,
 					body: i18n.t('push.cooking.other_device'),

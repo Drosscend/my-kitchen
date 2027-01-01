@@ -29,7 +29,7 @@
 	"name_from_recipe": "Een gepland recept vraagt dit artikel onder deze naam",
 	"push_service_refused": "Dit apparaat toevoegen is niet gelukt, probeer het later opnieuw",
 	"push_device_not_found": "Apparaat niet gevonden",
-	"push_device_gone": "Dit apparaat accepteert geen meldingen meer en is verwijderd",
+	"push_device_gone": "Dit apparaat accepteert geen meldingen meer, ze zijn daar gestopt",
 	"push_failed": "De melding versturen is niet gelukt, probeer het later opnieuw",
 	"recipe_not_found": "Recept niet gevonden",
 	"ingredients_changed": "De ingrediënten van het recept zijn veranderd, kies ze opnieuw",

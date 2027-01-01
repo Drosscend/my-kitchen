@@ -181,17 +181,14 @@ test.group('Cooking sessions', (group) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
-		await addPushDevice(ada, 'https://push.example/laptop');
+		const laptopId = await addPushDevice(ada, 'https://push.example/laptop');
 		await addPushDevice(ada, 'https://push.example/phone');
 		await addPushDevice(bob, 'https://push.example/bob');
 		const recipe = await addRecipe(ada, BREAD);
 
 		const adaPath = await householdPath(ada);
 
-		const started = await client
-			.post(`${adaPath}/recipes/${recipe.id}/cook`)
-			.loginAs(ada)
-			.form({ device: 'https://push.example/laptop' });
+		const started = await client.post(`${adaPath}/recipes/${recipe.id}/cook`).withSession({ auth_web: laptopId });
 
 		const code = String(started.header('location')).replace('/cook/', '');
 

@@ -5,8 +5,13 @@ import { joinHousehold, ownHousehold } from '#tests/helpers/households';
 import { assertRedirectedTo } from '#tests/helpers/http';
 import { addPushDevice, fakePushSender, restorePushSender } from '#tests/helpers/push';
 import { resetState } from '#tests/helpers/state';
-import { createUser } from '#tests/helpers/users';
+import { createUser, TEST_PASSWORD } from '#tests/helpers/users';
 import type { User } from '#identity/domain/user';
+
+const SUBSCRIPTION = {
+	endpoint: 'https://1.1.1.1/one',
+	keys: { p256dh: 'p256dh-key', auth: 'auth-secret' },
+};
 
 async function storedExpiryMail(user: User) {
 	const row = await db
@@ -98,58 +103,76 @@ test.group('Notification settings', (group) => {
 		assert.isUndefined(expiryMail);
 	});
 
-	test('adds, tests and removes a device from the account page', async ({ client, assert }) => {
+	test('adds, tests and removes this device from the account page', async ({ client, assert }) => {
 		const sender = fakePushSender();
-		const user = await createUser('ada@example.com');
+		await createUser('ada@example.com');
 
-		const added = await client
-			.post('/account/push-devices')
-			.loginAs(user)
+		const login = await client
+			.post('/login')
 			.header(
 				'user-agent',
 				'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36',
 			)
-			.json({
-				endpoint: 'https://1.1.1.1/one',
-				keys: { p256dh: 'p256dh-key', auth: 'auth-secret' },
-			});
+			.form({ email: 'ada@example.com', password: TEST_PASSWORD });
+
+		const session = login.session();
+
+		const added = await client.post('/account/push-devices').withSession(session).json(SUBSCRIPTION);
 
 		assertRedirectedTo(added, '/account');
 		added.assertFlashMessage('event', { name: 'push-enable' });
-
-		const page = await client.get('/account').loginAs(user).withInertia();
+		const page = await client.get('/account').withSession(session).withInertia();
 		page.assertInertiaPropsContains({
-			pushDevices: [{ browser: 'Chrome', system: 'Android', isMobile: true, endpoint: 'https://1.1.1.1/one' }],
+			devices: [{ browser: 'Chrome', system: 'Android', kind: 'phone', isCurrent: true, isNotified: true }],
 			notifications: { expiryPush: true, securityPush: true },
 		});
-		const [device] = await db.selectFrom('push_subscriptions').select('id').execute();
 
-		const tested = await client.post(`/account/push-devices/${device.id}/test`).loginAs(user);
+		const tested = await client.post(`/account/push-devices/${session.auth_web}/test`).withSession(session);
 
 		assertRedirectedTo(tested, '/account');
 		assert.lengthOf(sender.sent, 1);
 
-		const removed = await client.delete(`/account/push-devices/${device.id}`).loginAs(user);
+		const removed = await client.delete(`/account/push-devices/${session.auth_web}`).withSession(session);
 
 		assertRedirectedTo(removed, '/account');
 		const pushSubscriptions = await db.selectFrom('push_subscriptions').selectAll().execute();
 		assert.lengthOf(pushSubscriptions, 0);
 	});
 
-	test('signs a device out with its user, leaving the others', async ({ client, assert }) => {
+	test('takes the subscription of a browser back once its user signs in', async ({ client, assert }) => {
+		await createUser('ada@example.com');
+		const login = await client.post('/login').form({ email: 'ada@example.com', password: TEST_PASSWORD });
+
+		const resumed = await client.put('/account/push-devices').withSession(login.session()).json(SUBSCRIPTION);
+
+		login.assertFlashMessage('hasSignedIn', true);
+		resumed.assertStatus(204);
+		const devices = await db.selectFrom('push_subscriptions').select(['session_id', 'endpoint']).execute();
+		assert.deepEqual(devices, [{ session_id: login.session().auth_web, endpoint: SUBSCRIPTION.endpoint }]);
+	});
+
+	test('signs out a device, then all the others', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');
-		await addPushDevice(ada, 'https://push.example/phone');
-		await addPushDevice(ada, 'https://push.example/laptop');
-		await addPushDevice(bob, 'https://push.example/bob');
+		const login = await client.post('/login').form({ email: 'ada@example.com', password: TEST_PASSWORD });
+		const phoneId = await addPushDevice(ada, 'https://push.example/phone');
+		const tabletId = await addPushDevice(ada, 'https://push.example/tablet');
+		const bobDeviceId = await addPushDevice(bob, 'https://push.example/bob');
+		const signedIn = () => db.selectFrom('sessions').select('id').execute();
 
-		const signedOut = await client.post('/logout').loginAs(ada).form({ device: 'https://push.example/phone' });
-		await client.post('/logout').loginAs(ada).form({ device: 'https://push.example/bob' });
-		await client.post('/logout').loginAs(ada);
+		const one = await client.delete(`/account/devices/${phoneId}`).withSession(login.session());
+		const stranger = await client.delete(`/account/devices/${bobDeviceId}`).withSession(login.session());
+		const afterOne = await signedIn();
+		const others = await client.delete('/account/devices').withSession(login.session());
+		const afterOthers = await signedIn();
 
-		assertRedirectedTo(signedOut, '/login');
-		const devices = await db.selectFrom('push_subscriptions').select('endpoint').orderBy('endpoint').execute();
-		assert.deepEqual(devices, [{ endpoint: 'https://push.example/bob' }, { endpoint: 'https://push.example/laptop' }]);
+		for (const response of [one, stranger, others]) {
+			assertRedirectedTo(response, '/account');
+		}
+
+		const currentId = login.session().auth_web;
+		assert.sameDeepMembers(afterOne, [{ id: currentId }, { id: tabletId }, { id: bobDeviceId }]);
+		assert.sameDeepMembers(afterOthers, [{ id: currentId }, { id: bobDeviceId }]);
 	});
 
 	test('mutes and follows a household again from its page', async ({ client, assert }) => {

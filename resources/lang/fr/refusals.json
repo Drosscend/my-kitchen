@@ -29,7 +29,7 @@
 	"name_from_recipe": "Une recette prévue demande cet article sous ce nom",
 	"push_service_refused": "Cet appareil n’a pas pu être ajouté, réessaie plus tard",
 	"push_device_not_found": "Appareil introuvable",
-	"push_device_gone": "Cet appareil n’accepte plus les notifications, il a été retiré",
+	"push_device_gone": "Cet appareil n’accepte plus les notifications, elles y sont arrêtées",
 	"push_failed": "La notification n’a pas pu partir, réessaie plus tard",
 	"recipe_not_found": "Recette introuvable",
 	"ingredients_changed": "Les ingrédients de la recette ont changé, choisis-les à nouveau",

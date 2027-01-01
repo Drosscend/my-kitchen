@@ -41,9 +41,7 @@
 		"unlink_google": "Unlink my Google account"
 	},
 	"notifications": {
-		"test_device": "Test {name}",
 		"test": "Test",
-		"remove_device": "Remove {name}",
 		"by_email": "By email",
 		"expiry": "Morning expiry alerts",
 		"channel_email": "by email",
@@ -53,19 +51,16 @@
 		"channel_devices": "on my devices",
 		"cooking": "Recipes I start",
 		"household_cooking": "Recipes my household starts",
-		"devices": "Devices",
 		"blocked_title": "Notifications are blocked in this browser",
 		"blocked_description": "Allow them in the site settings, then reload the page.",
 		"install_title": "On iPhone, install the app first",
-		"install_description": "Share, then “Add to Home Screen”. Open it from its icon to add this device.",
-		"add_device": "Add this device",
+		"install_description": "Share, then “Add to Home Screen”. Open it from its icon to receive them.",
 		"failed": "This browser could not turn notifications on, try again later",
 		"title": "Notifications",
-		"this_device_added": "This device, added on {day}",
-		"device_added": "Added on {day}",
 		"invitations": "Invitations",
 		"household": "Household members",
-		"announcements": "News and maintenance"
+		"announcements": "News and maintenance",
+		"notify_this_device": "Receive on this device"
 	},
 	"delete": {
 		"consequence": "Your account is erased straight away. The households you share stay with their other members.",
@@ -84,5 +79,17 @@
 	"sign_in": "Signing in",
 	"on_household_page": "On the household page",
 	"language": "Language",
-	"time_zone": "Time zone"
+	"time_zone": "Time zone",
+	"devices": {
+		"title": "My devices",
+		"this_device": "This device",
+		"used_today": "Used today",
+		"used_yesterday": "Used yesterday",
+		"used_on": "Used on {day}",
+		"stop_notifications": "Stop",
+		"sign_out": "Sign out",
+		"sign_out_others": "Sign out the others",
+		"sign_out_others_title": "Sign out {count, plural, one {# other device} other {# other devices}}?",
+		"sign_out_others_description": "Only this device will stay signed in. Notifications stop on the others."
+	}
 }

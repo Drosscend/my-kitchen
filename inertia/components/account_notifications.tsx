@@ -1,11 +1,9 @@
 import { useRouter } from '@adonisjs/inertia/react';
-import { BellPlusIcon, LockIcon, MailIcon, MonitorIcon, SendIcon, SmartphoneIcon, Trash2Icon } from 'lucide-react';
+import { BellPlusIcon, LockIcon, MailIcon, SmartphoneIcon } from 'lucide-react';
 import { type Data } from '@generated/data';
 import { SettingsCard } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { Switch } from '~/components/ui/switch';
-import { useDateFormat } from '~/lib/dates';
-import { withItemRemoved } from '~/lib/optimistic';
 import { useTranslate } from '~/lib/translate';
 import { type usePushSubscription } from '~/lib/use_push_subscription';
 
@@ -49,77 +47,23 @@ function AccountNotificationsAlways({ label }: { label: string }) {
 	);
 }
 
-interface AccountNotificationsDeviceProps {
-	device: Data.Notifications.PushDevice;
-	isThisDevice: boolean;
-	onRemove: () => void;
-}
-
-function AccountNotificationsDevice({ device, isThisDevice, onRemove }: AccountNotificationsDeviceProps) {
-	const router = useRouter();
-	const t = useTranslate();
-	const date = useDateFormat();
-	const browser = device.browser ?? t('account.unknown_browser');
-	const name = device.system ? t('account.device', { browser, system: device.system }) : browser;
-
-	return (
-		<li className="flex min-h-14 items-center gap-3 rounded-lg bg-muted py-2 pr-2 pl-3.5">
-			{device.isMobile ? (
-				<SmartphoneIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-			) : (
-				<MonitorIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-			)}
-			<div className="min-w-0 flex-1">
-				<p className="text-base leading-snug font-semibold">{name}</p>
-				<p className="text-sm text-muted-foreground">
-					{t(isThisDevice ? 'account.notifications.this_device_added' : 'account.notifications.device_added', {
-						day: date.day(device.createdAt),
-					})}
-				</p>
-			</div>
-			<Button
-				variant="ghost"
-				className="text-muted-foreground max-sm:size-9 max-sm:px-0"
-				aria-label={t('account.notifications.test_device', { name })}
-				onClick={() =>
-					router.visit(
-						{ route: 'account.push_devices.test', routeParams: { id: device.id } },
-						{ preserveScroll: true, preserveState: true },
-					)
-				}
-			>
-				<SendIcon />
-				<span className="max-sm:hidden">{t('account.notifications.test')}</span>
-			</Button>
-			<Button
-				variant="ghost"
-				size="icon"
-				aria-label={t('account.notifications.remove_device', { name })}
-				onClick={onRemove}
-			>
-				<Trash2Icon className="text-muted-foreground" />
-			</Button>
-		</li>
-	);
-}
-
 export function AccountNotifications({
 	push,
 	notifications,
-	pushDevices,
-	vapidPublicKey,
+	devices,
+	onNotifyThisDevice,
 	isSharingKitchen,
 }: {
 	push: ReturnType<typeof usePushSubscription>;
 	notifications: Data.Notifications.NotificationSettings;
-	pushDevices: Data.Notifications.PushDevice[];
-	vapidPublicKey: string | null;
+	devices: Data.Notifications.Device[];
+	onNotifyThisDevice: (() => void) | null;
 	isSharingKitchen: boolean;
 }) {
 	const t = useTranslate();
 	const router = useRouter();
-	const hasDevice = pushDevices.length > 0;
-	const isThisDeviceAdded = pushDevices.some((device) => device.endpoint === push.endpoint);
+	const hasDevice = devices.some((device) => device.isNotified);
+	const isThisDeviceNotified = devices.some((device) => device.isCurrent && device.isNotified);
 
 	function update(changes: Partial<Data.Notifications.NotificationSettings>) {
 		router.visit(
@@ -135,28 +79,6 @@ export function AccountNotifications({
 					return { notifications: { ...current, ...changes } };
 				},
 			},
-		);
-	}
-
-	async function addThisDevice(publicKey: string) {
-		const subscription = await push.subscribe(publicKey);
-
-		if (subscription) {
-			router.visit(
-				{ route: 'account.push_devices.store' },
-				{ preserveScroll: true, preserveState: true, data: subscription },
-			);
-		}
-	}
-
-	async function removeDevice(device: Data.Notifications.PushDevice) {
-		if (device.endpoint === push.endpoint) {
-			await push.unsubscribe();
-		}
-
-		router.visit(
-			{ route: 'account.push_devices.destroy', routeParams: { id: device.id } },
-			{ preserveScroll: true, preserveState: true, optimistic: withItemRemoved('pushDevices', device.id) },
 		);
 	}
 
@@ -178,7 +100,7 @@ export function AccountNotifications({
 						<AccountNotificationsAlways label={t('account.notifications.invitations')} />
 						<AccountNotificationsAlways label={t('account.notifications.security')} />
 					</div>
-					{vapidPublicKey && (
+					{onNotifyThisDevice && (
 						<div>
 							<h3 className="mb-1.5 flex items-center gap-2 text-base">
 								<SmartphoneIcon aria-hidden className="size-4 text-muted-foreground" />
@@ -239,22 +161,8 @@ export function AccountNotifications({
 					)}
 				</div>
 
-				{vapidPublicKey && (
-					<div className="flex flex-col gap-2.5">
-						<h3 className="text-base">{t('account.notifications.devices')}</h3>
-						{hasDevice && (
-							<ul className="flex flex-col gap-2">
-								{pushDevices.map((device) => (
-									<AccountNotificationsDevice
-										key={device.id}
-										device={device}
-										isThisDevice={device.endpoint === push.endpoint}
-										onRemove={() => removeDevice(device)}
-									/>
-								))}
-							</ul>
-						)}
-
+				{onNotifyThisDevice && (
+					<>
 						{push.support === 'blocked' && (
 							<div className="rounded-lg bg-note-soon px-3.5 py-3">
 								<p className="text-base leading-snug font-semibold">{t('account.notifications.blocked_title')}</p>
@@ -267,13 +175,13 @@ export function AccountNotifications({
 								<p className="text-sm text-muted-foreground">{t('account.notifications.install_description')}</p>
 							</div>
 						)}
-						{push.support === 'available' && !isThisDeviceAdded && (
-							<Button variant="outline" className="w-full" onClick={() => addThisDevice(vapidPublicKey)}>
+						{push.support === 'available' && !isThisDeviceNotified && (
+							<Button variant="outline" className="w-full" onClick={onNotifyThisDevice}>
 								<BellPlusIcon data-icon="inline-start" />
-								{t('account.notifications.add_device')}
+								{t('account.notifications.notify_this_device')}
 							</Button>
 						)}
-					</div>
+					</>
 				)}
 			</div>
 		</SettingsCard>

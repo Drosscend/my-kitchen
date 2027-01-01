@@ -6,7 +6,7 @@ interface StartedSession {
 	householdId: HouseholdIdentifier;
 	code: string;
 	recipeTitle: string;
-	device: string | null;
+	deviceId: string;
 }
 
 /**

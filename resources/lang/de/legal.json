@@ -62,7 +62,7 @@
 		"mails_memory": "Damit du dieselbe Warnung nicht zweimal bekommst, merkt sich die Anwendung die bereits gemeldeten Packungen und das Versanddatum.",
 		"mails_invited": "Lädt ein Mitglied jemanden per E-Mail ein, wird die eingeladene Adresse bis zur Antwort gespeichert, längstens bis zur Nacht nach Ablauf der Einladung, die sieben Tage gilt.",
 		"push_title": "Mitteilungen",
-		"push": "Wenn du Mitteilungen auf einem Gerät einschaltest, speichert die Anwendung dessen Namen, etwa Chrome auf Windows, die von deinem Browser bereitgestellte Mitteilungsadresse und die zugehörigen Schlüssel. Sie werden für Ablaufwarnungen, Sicherheitshinweise, Einladungen und Neuigkeiten der App verwendet und um dir zu sagen, wenn ein Rezept gestartet wird oder jemand einem Haushalt beitritt oder ihn verlässt. Die Nachrichten sind verschlüsselt und laufen über den Mitteilungsdienst deines Browsers (Google, Apple, Mozilla oder Microsoft), teils außerhalb der Europäischen Union. Du kannst ein Gerät jederzeit über dein Konto entfernen.",
+		"push": "Wenn du Mitteilungen auf einem Gerät einschaltest, speichert die Anwendung die von deinem Browser bereitgestellte Mitteilungsadresse und die zugehörigen Schlüssel. Sie werden für Ablaufwarnungen, Sicherheitshinweise, Einladungen und Neuigkeiten der App verwendet und um dir zu sagen, wenn ein Rezept gestartet wird oder jemand einem Haushalt beitritt oder ihn verlässt. Die Nachrichten sind verschlüsselt und laufen über den Mitteilungsdienst deines Browsers (Google, Apple, Mozilla oder Microsoft), teils außerhalb der Europäischen Union. Du kannst sie auf einem Gerät jederzeit über dein Konto beenden oder es abmelden.",
 		"security_title": "Sicherheit",
 		"sessions": "Für jedes Gerät, das bei deinem Konto angemeldet ist, speichert die Anwendung den Namen von Browser und System, etwa Chrome auf Windows, und das Datum der letzten Nutzung. Weder IP-Adresse noch Standort werden gespeichert.",
 		"security": "Um Missbrauch zu begrenzen, wird anhand deiner IP-Adresse gezählt, wie oft Anmeldungen, Registrierungen und der Versand von E-Mails versucht werden. Dieser Zähler bleibt im Arbeitsspeicher, wird nie in der Datenbank gespeichert und nach spätestens einer Stunde gelöscht.",
@@ -85,7 +85,7 @@
 		"links": "Links zur Bestätigung der Adresse: 24 Stunden. Links zum Zurücksetzen des Passworts: 1 Stunde.",
 		"cooking": "Geteilte Kochsitzungen: 6 Stunden nach der letzten Änderung nicht mehr zugänglich, oder am Ende des letzten Timers, falls dieser später abläuft, und beim Start einer anderen Sitzung gelöscht.",
 		"sessions": "Angemeldete Geräte: bis zur Abmeldung oder bis zur Nacht nach 30 Tagen ohne Nutzung.",
-		"devices": "Geräte für Mitteilungen: bis sie entfernt werden oder der Browser das Abonnement beendet.",
+		"devices": "Mitteilungen eines Geräts: bis sie beendet werden, das Gerät abgemeldet wird oder der Browser das Abonnement beendet.",
 		"reminders": "Verschickte Warnungen: bis zum Tag, nachdem die Packung entfernt wurde.",
 		"assistants": "Zugriffe von Assistenten: bis zum Widerruf, höchstens ein Jahr. Ein Zugriff, der 30 Tage lang nicht genutzt wird, erlischt von selbst.",
 		"notifications": "Benachrichtigungen unter der Glocke: 30 Tage."

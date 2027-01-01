@@ -41,9 +41,7 @@
 		"unlink_google": "Délier mon compte Google"
 	},
 	"notifications": {
-		"test_device": "Tester {name}",
 		"test": "Tester",
-		"remove_device": "Retirer {name}",
 		"by_email": "Par e-mail",
 		"expiry": "Péremptions du matin",
 		"channel_email": "par e-mail",
@@ -53,19 +51,16 @@
 		"channel_devices": "sur mes appareils",
 		"cooking": "Mes recettes lancées",
 		"household_cooking": "Recettes lancées par le foyer",
-		"devices": "Appareils",
 		"blocked_title": "Notifications bloquées dans ce navigateur",
 		"blocked_description": "Autorise-les dans les réglages du site, puis recharge la page.",
 		"install_title": "Sur iPhone, installe d’abord l’app",
-		"install_description": "Partager, puis « Sur l’écran d’accueil ». Ouvre-la depuis son icône pour ajouter cet appareil.",
-		"add_device": "Ajouter cet appareil",
+		"install_description": "Partager, puis « Sur l’écran d’accueil ». Ouvre-la depuis son icône pour les recevoir.",
 		"failed": "Ce navigateur n’a pas pu activer les notifications, réessaie plus tard",
 		"title": "Notifications",
-		"this_device_added": "Cet appareil, ajouté le {day}",
-		"device_added": "Ajouté le {day}",
 		"invitations": "Invitations",
 		"household": "Vie du foyer",
-		"announcements": "Nouveautés et maintenance"
+		"announcements": "Nouveautés et maintenance",
+		"notify_this_device": "Recevoir sur cet appareil"
 	},
 	"delete": {
 		"consequence": "Ton compte est effacé tout de suite. Les foyers que tu partages restent à leurs autres membres.",
@@ -84,5 +79,17 @@
 	"sign_in": "Connexion",
 	"on_household_page": "Sur la page du foyer",
 	"language": "Langue",
-	"time_zone": "Fuseau horaire"
+	"time_zone": "Fuseau horaire",
+	"devices": {
+		"title": "Mes appareils",
+		"this_device": "Cet appareil",
+		"used_today": "Utilisé aujourd’hui",
+		"used_yesterday": "Utilisé hier",
+		"used_on": "Utilisé le {day}",
+		"stop_notifications": "Arrêter",
+		"sign_out": "Déconnecter",
+		"sign_out_others": "Déconnecter les autres",
+		"sign_out_others_title": "Déconnecter les {count, plural, one {# autre appareil} other {# autres appareils}} ?",
+		"sign_out_others_description": "Seul cet appareil restera connecté. Les notifications s’arrêtent sur les autres."
+	}
 }

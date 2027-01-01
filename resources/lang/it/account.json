@@ -41,9 +41,7 @@
 		"unlink_google": "Scollega il mio account Google"
 	},
 	"notifications": {
-		"test_device": "Prova {name}",
 		"test": "Prova",
-		"remove_device": "Rimuovi {name}",
 		"by_email": "Via email",
 		"expiry": "Scadenze del mattino",
 		"channel_email": "via email",
@@ -53,19 +51,16 @@
 		"channel_devices": "sui miei dispositivi",
 		"cooking": "Le ricette che avvio",
 		"household_cooking": "Ricette avviate dalla casa",
-		"devices": "Dispositivi",
 		"blocked_title": "Notifiche bloccate in questo browser",
 		"blocked_description": "Autorizzale nelle impostazioni del sito, poi ricarica la pagina.",
 		"install_title": "Su iPhone, installa prima l’app",
-		"install_description": "Condividi, poi “Aggiungi alla schermata Home”. Aprila dalla sua icona per aggiungere questo dispositivo.",
-		"add_device": "Aggiungi questo dispositivo",
+		"install_description": "Condividi, poi “Aggiungi alla schermata Home”. Aprila dalla sua icona per riceverle.",
 		"failed": "Questo browser non è riuscito ad attivare le notifiche, riprova più tardi",
 		"title": "Notifiche",
-		"this_device_added": "Questo dispositivo, aggiunto in data {day}",
-		"device_added": "Aggiunto in data {day}",
 		"invitations": "Inviti",
 		"household": "Membri della casa",
-		"announcements": "Novità e manutenzione"
+		"announcements": "Novità e manutenzione",
+		"notify_this_device": "Ricevi su questo dispositivo"
 	},
 	"delete": {
 		"consequence": "Il tuo account viene cancellato subito. Le case che condividi restano agli altri membri.",
@@ -84,5 +79,17 @@
 	"sign_in": "Accesso",
 	"on_household_page": "Nella pagina della casa",
 	"language": "Lingua",
-	"time_zone": "Fuso orario"
+	"time_zone": "Fuso orario",
+	"devices": {
+		"title": "I miei dispositivi",
+		"this_device": "Questo dispositivo",
+		"used_today": "Usato oggi",
+		"used_yesterday": "Usato ieri",
+		"used_on": "Usato in data {day}",
+		"stop_notifications": "Interrompi",
+		"sign_out": "Disconnetti",
+		"sign_out_others": "Disconnetti gli altri",
+		"sign_out_others_title": "Disconnettere {count, plural, one {# altro dispositivo} other {altri # dispositivi}}?",
+		"sign_out_others_description": "Solo questo dispositivo resterà connesso. Le notifiche si interrompono sugli altri."
+	}
 }

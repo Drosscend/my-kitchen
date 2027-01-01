@@ -13,7 +13,7 @@ export interface NotifyDevicesParams {
 	userId: UserIdentifier;
 	alert: 'expiry' | 'security' | 'cooking' | 'householdCooking' | 'invitation' | 'household' | 'announcement';
 	message: (i18n: I18n) => PushMessage;
-	exceptEndpoint?: string | null;
+	exceptDeviceId?: string;
 }
 
 /**
@@ -58,7 +58,7 @@ export class NotifyDevices {
 			params.alert === 'cooking' || params.alert === 'householdCooking' ? COOKING_TTL_SECONDS : undefined;
 
 		const userSubscriptions = await this.subscriptions.findForUser(params.userId);
-		const subscriptions = userSubscriptions.filter((subscription) => subscription.endpoint !== params.exceptEndpoint);
+		const subscriptions = userSubscriptions.filter((subscription) => subscription.deviceId !== params.exceptDeviceId);
 
 		if (subscriptions.length === 0) {
 			return 0;
@@ -73,14 +73,14 @@ export class NotifyDevices {
 					const delivery = await this.sender.send(subscription, message, ttlSeconds);
 
 					if (delivery === 'gone') {
-						await this.subscriptions.removeById(subscription.id);
+						await this.subscriptions.removeByEndpoint(subscription.endpoint);
 
 						return false;
 					}
 
 					return true;
 				} catch (error) {
-					logger.error({ err: error, subscriptionId: subscription.id }, 'push failed');
+					logger.error({ err: error, userId: params.userId.toString() }, 'push failed');
 
 					return false;
 				}

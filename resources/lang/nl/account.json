@@ -41,9 +41,7 @@
 		"unlink_google": "Mijn Google-account ontkoppelen"
 	},
 	"notifications": {
-		"test_device": "{name} testen",
 		"test": "Testen",
-		"remove_device": "{name} verwijderen",
 		"by_email": "Per e-mail",
 		"expiry": "Ochtendoverzicht",
 		"channel_email": "per e-mail",
@@ -53,19 +51,16 @@
 		"channel_devices": "op mijn apparaten",
 		"cooking": "Recepten die ik start",
 		"household_cooking": "Recepten die huisgenoten starten",
-		"devices": "Apparaten",
 		"blocked_title": "Meldingen zijn geblokkeerd in deze browser",
 		"blocked_description": "Sta ze toe in de site-instellingen en laad de pagina opnieuw.",
 		"install_title": "Op iPhone installeer je eerst de app",
-		"install_description": "Kies Deel en dan “Zet op beginscherm”. Open de app via het icoon om dit apparaat toe te voegen.",
-		"add_device": "Dit apparaat toevoegen",
+		"install_description": "Kies Deel en dan “Zet op beginscherm”. Open de app via het icoon om ze te ontvangen.",
 		"failed": "Meldingen aanzetten is niet gelukt in deze browser, probeer het later opnieuw",
 		"title": "Meldingen",
-		"this_device_added": "Dit apparaat, toegevoegd op {day}",
-		"device_added": "Toegevoegd op {day}",
 		"invitations": "Uitnodigingen",
 		"household": "Leden van het huishouden",
-		"announcements": "Nieuws en onderhoud"
+		"announcements": "Nieuws en onderhoud",
+		"notify_this_device": "Ontvangen op dit apparaat"
 	},
 	"delete": {
 		"consequence": "Je account wordt meteen gewist. Huishoudens die je deelt, blijven bestaan voor de andere leden.",
@@ -84,5 +79,17 @@
 	"sign_in": "Inloggen",
 	"on_household_page": "Op de pagina van het huishouden",
 	"language": "Taal",
-	"time_zone": "Tijdzone"
+	"time_zone": "Tijdzone",
+	"devices": {
+		"title": "Mijn apparaten",
+		"this_device": "Dit apparaat",
+		"used_today": "Vandaag gebruikt",
+		"used_yesterday": "Gisteren gebruikt",
+		"used_on": "Gebruikt op {day}",
+		"stop_notifications": "Stoppen",
+		"sign_out": "Uitloggen",
+		"sign_out_others": "De andere uitloggen",
+		"sign_out_others_title": "{count, plural, one {# ander apparaat} other {# andere apparaten}} uitloggen?",
+		"sign_out_others_description": "Alleen dit apparaat blijft ingelogd. Op de andere stoppen de meldingen."
+	}
 }

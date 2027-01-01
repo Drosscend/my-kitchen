@@ -22,8 +22,14 @@ export class RemovePushDevice {
 		input: InferInput<typeof RemovePushDevice.validator>,
 	): Promise<Result<void, PushDeviceNotFoundError>> {
 		const { deviceId } = await RemovePushDevice.validator.validate(input);
-		const isRemoved = await this.subscriptions.remove(actor.getIdentifier(), deviceId);
+		const subscription = await this.subscriptions.findOne(actor.getIdentifier(), deviceId);
 
-		return isRemoved ? ok(undefined) : err({ type: 'push_device_not_found' });
+		if (!subscription) {
+			return err({ type: 'push_device_not_found' });
+		}
+
+		await this.subscriptions.removeByEndpoint(subscription.endpoint);
+
+		return ok(undefined);
 	}
 }

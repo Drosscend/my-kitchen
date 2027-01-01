@@ -5,6 +5,8 @@ import { accountThrottle, guestThrottle, mailThrottle, passwordThrottle, signupT
 const LoginController = () => import('#app/identity/controllers/login_controller');
 const RegisterUserController = () => import('#app/identity/controllers/register_user_controller');
 const LogoutController = () => import('#app/identity/controllers/logout_controller');
+const SignOutDeviceController = () => import('#app/identity/controllers/sign_out_device_controller');
+const SignOutOtherDevicesController = () => import('#app/identity/controllers/sign_out_other_devices_controller');
 const AccountController = () => import('#app/identity/controllers/account_controller');
 const UpdateProfileController = () => import('#app/identity/controllers/update_profile_controller');
 const RequestEmailChangeController = () => import('#app/identity/controllers/request_email_change_controller');
@@ -66,6 +68,8 @@ router
 			.use(passwordThrottle);
 		router.post('account/google', [GoogleLinkController, 'execute']).as('account.google.store');
 		router.delete('account/google', [UnlinkGoogleAccountController, 'execute']).as('account.google.destroy');
+		router.delete('account/devices', [SignOutOtherDevicesController, 'execute']).as('account.devices.destroy_others');
+		router.delete('account/devices/:id', [SignOutDeviceController, 'execute']).as('account.devices.destroy');
 		router.delete('account', [DeleteAccountController, 'execute']).as('account.destroy').use(passwordThrottle);
 		router
 			.delete('account/oauth-connections/:id', [RevokeOAuthConnectionController, 'execute'])

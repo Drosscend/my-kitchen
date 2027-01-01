@@ -34,7 +34,7 @@ async function startedSession() {
 
 	const recipeId = valueOf(added).id;
 	const start = await app.container.make(StartCookingSession);
-	const started = await start.execute(ada, { householdId, recipeId });
+	const started = await start.execute(ada, { householdId, recipeId, deviceId: 'this-device' });
 
 	return { ada, household, householdId, recipeId, code: valueOf(started) };
 }
@@ -48,7 +48,7 @@ test.group('Cooking operations', (group) => {
 		const start = await app.container.make(StartCookingSession);
 		const ongoing = await app.container.make(OngoingCookingSessionsQuery);
 
-		const refused = await start.execute(eve, { householdId, recipeId });
+		const refused = await start.execute(eve, { householdId, recipeId, deviceId: 'this-device' });
 		const listed = await ongoing.execute(eve, household);
 
 		assert.deepEqual(refused, { ok: false, error: { type: 'recipe_not_found' } });

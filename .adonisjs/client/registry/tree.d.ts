@@ -95,6 +95,10 @@ export interface ApiDefinition {
       store: typeof routes['account.google.store']
       destroy: typeof routes['account.google.destroy']
     }
+    devices: {
+      destroyOthers: typeof routes['account.devices.destroy_others']
+      destroy: typeof routes['account.devices.destroy']
+    }
     destroy: typeof routes['account.destroy']
     oauthConnections: {
       destroy: typeof routes['account.oauth_connections.destroy']
@@ -112,6 +116,7 @@ export interface ApiDefinition {
     }
     pushDevices: {
       store: typeof routes['account.push_devices.store']
+      resume: typeof routes['account.push_devices.resume']
       destroy: typeof routes['account.push_devices.destroy']
       test: typeof routes['account.push_devices.test']
     }

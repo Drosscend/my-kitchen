@@ -332,6 +332,18 @@ const routes = {
     tokens: [[0,"account"],[0,"google"]],
     types: placeholder as Registry['account.google.destroy']['types'],
   },
+  'account.devices.destroy_others': {
+    methods: ["DELETE"],
+    pattern: '/account/devices',
+    tokens: [[0,"account"],[0,"devices"]],
+    types: placeholder as Registry['account.devices.destroy_others']['types'],
+  },
+  'account.devices.destroy': {
+    methods: ["DELETE"],
+    pattern: '/account/devices/:id',
+    tokens: [[0,"account"],[0,"devices"],[1,"id"]],
+    types: placeholder as Registry['account.devices.destroy']['types'],
+  },
   'account.destroy': {
     methods: ["DELETE"],
     pattern: '/account',
@@ -685,6 +697,12 @@ const routes = {
     pattern: '/account/push-devices',
     tokens: [[0,"account"],[0,"push-devices"]],
     types: placeholder as Registry['account.push_devices.store']['types'],
+  },
+  'account.push_devices.resume': {
+    methods: ["PUT"],
+    pattern: '/account/push-devices',
+    tokens: [[0,"account"],[0,"push-devices"]],
+    types: placeholder as Registry['account.push_devices.resume']['types'],
   },
   'account.push_devices.destroy': {
     methods: ["DELETE"],

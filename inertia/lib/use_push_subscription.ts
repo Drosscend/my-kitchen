@@ -23,22 +23,36 @@ function permissionSupport(): PushSupport {
 	return Notification.permission === 'denied' ? 'blocked' : 'available';
 }
 
+function addressOf(subscription: PushSubscription) {
+	const { keys } = subscription.toJSON();
+
+	return {
+		endpoint: subscription.endpoint,
+		keys: { p256dh: keys?.p256dh ?? '', auth: keys?.auth ?? '' },
+	};
+}
+
+export async function heldSubscription() {
+	if (!('serviceWorker' in navigator && 'PushManager' in window)) {
+		return null;
+	}
+
+	const registration = await navigator.serviceWorker.ready;
+	const subscription = await registration.pushManager.getSubscription();
+
+	return subscription && addressOf(subscription);
+}
+
 export function usePushSubscription() {
 	const t = useTranslate();
 	const [support, setSupport] = useState(initialSupport);
-	const [endpoint, setEndpoint] = useState<string | null>(null);
 
 	useEffect(() => {
 		if (support !== 'checking') {
 			return;
 		}
 
-		void navigator.serviceWorker.ready
-			.then((registration) => registration.pushManager.getSubscription())
-			.then((subscription) => {
-				setEndpoint(subscription?.endpoint ?? null);
-				setSupport(permissionSupport());
-			});
+		void navigator.serviceWorker.ready.then(() => setSupport(permissionSupport()));
 	}, [support]);
 
 	async function subscribe(vapidPublicKey: string) {
@@ -62,21 +76,14 @@ export function usePushSubscription() {
 			return null;
 		}
 
-		const { keys } = subscription.toJSON();
-		setEndpoint(subscription.endpoint);
-
-		return {
-			endpoint: subscription.endpoint,
-			keys: { p256dh: keys?.p256dh ?? '', auth: keys?.auth ?? '' },
-		};
+		return addressOf(subscription);
 	}
 
 	async function unsubscribe() {
 		const registration = await navigator.serviceWorker.ready;
 		const subscription = await registration.pushManager.getSubscription();
 		await subscription?.unsubscribe();
-		setEndpoint(null);
 	}
 
-	return { support, endpoint, subscribe, unsubscribe };
+	return { support, subscribe, unsubscribe };
 }

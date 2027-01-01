@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core';
 import { urlFor } from '@adonisjs/core/services/url_builder';
+import { currentSessionId } from '#app/identity/current_session';
 import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { StartCookingSession } from '#cooking/actions/start_cooking_session';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -10,11 +11,13 @@ export default class StartCookingSessionController {
 
 	constructor(private readonly startCookingSession: StartCookingSession) {}
 
-	async execute({ request, response, auth, session, params, householdId }: HttpContext) {
+	async execute(ctx: HttpContext) {
+		const { response, auth, session, params, householdId } = ctx;
+
 		const result = await this.startCookingSession.execute(auth.getUserOrFail(), {
-			...request.only(['device']),
 			householdId: householdId.toString(),
 			recipeId: params.id,
+			deviceId: currentSessionId(ctx),
 		});
 
 		if (!result.ok) {

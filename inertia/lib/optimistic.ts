@@ -6,7 +6,6 @@ import { type ShoppingItem } from '~/lib/shopping_types';
 interface PageLists {
 	ingredients: Ingredient;
 	items: ShoppingItem;
-	pushDevices: Data.Notifications.PushDevice;
 	invitations: Data.Households.ReceivedInvitation;
 }
 

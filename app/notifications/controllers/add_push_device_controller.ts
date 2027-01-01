@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { currentSessionId } from '#app/identity/current_session';
 import { OperationRefused } from '#app/shared/exceptions/operation_refused';
 import { AddPushDevice } from '#notifications/actions/add_push_device';
 import type { HttpContext } from '@adonisjs/core/http';
@@ -9,10 +10,12 @@ export default class AddPushDeviceController {
 
 	constructor(private readonly addPushDevice: AddPushDevice) {}
 
-	async execute({ request, response, auth, session, i18n }: HttpContext) {
+	async execute(ctx: HttpContext) {
+		const { request, response, auth, session, i18n } = ctx;
+
 		const result = await this.addPushDevice.execute(auth.getUserOrFail(), {
 			...request.only(['endpoint', 'keys']),
-			userAgent: request.header('user-agent'),
+			sessionId: currentSessionId(ctx),
 		});
 
 		if (!result.ok) {

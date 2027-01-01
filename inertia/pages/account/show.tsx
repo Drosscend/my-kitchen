@@ -1,10 +1,11 @@
-import { Form } from '@adonisjs/inertia/react';
+import { Form, useRouter } from '@adonisjs/inertia/react';
 import { Head, usePage } from '@inertiajs/react';
 import { LogOutIcon } from 'lucide-react';
 import { type Data } from '@generated/data';
 import { client } from '~/client';
 import { AccountAssistants } from '~/components/account_assistants';
 import { AccountConnection } from '~/components/account_connection';
+import { AccountDevices } from '~/components/account_devices';
 import { AccountNotifications } from '~/components/account_notifications';
 import { AccountProfile } from '~/components/account_profile';
 import { DeleteAccount } from '~/components/delete_account';
@@ -19,7 +20,7 @@ type PageProps = InertiaProps<{
 	account: Data.Identity.AccountDetails;
 	oauthConnections: Data.Identity.OauthConnection[];
 	notifications: Data.Notifications.NotificationSettings;
-	pushDevices: Data.Notifications.PushDevice[];
+	devices: Data.Notifications.Device[];
 	isSharingKitchen: boolean;
 	/**
 	 * Null when no receipt can be read.
@@ -35,7 +36,7 @@ export default function ShowAccount({
 	account,
 	oauthConnections,
 	notifications,
-	pushDevices,
+	devices,
 	isSharingKitchen,
 	receiptUsage,
 	vapidPublicKey,
@@ -45,7 +46,21 @@ export default function ShowAccount({
 }: PageProps) {
 	const t = useTranslate();
 	const { household } = usePage().props;
+	const router = useRouter();
 	const push = usePushSubscription();
+
+	async function notifyThisDevice(publicKey: string) {
+		const subscription = await push.subscribe(publicKey);
+
+		if (subscription) {
+			router.visit(
+				{ route: 'account.push_devices.store' },
+				{ preserveScroll: true, preserveState: true, data: subscription },
+			);
+		}
+	}
+
+	const onNotifyThisDevice = vapidPublicKey ? () => void notifyThisDevice(vapidPublicKey) : null;
 
 	return (
 		<>
@@ -55,7 +70,6 @@ export default function ShowAccount({
 					title={t('account.title')}
 					actions={
 						<Form route="session.destroy">
-							{push.endpoint && <input type="hidden" name="device" value={push.endpoint} />}
 							<Button type="submit" variant="outline">
 								<LogOutIcon data-icon="inline-start" />
 								{t('common.sign_out')}
@@ -87,24 +101,29 @@ export default function ShowAccount({
 								</SettingsSection>
 							)}
 						</div>
-						<SettingsSection id="notifications" title={t('account.notifications.title')}>
-							<AccountNotifications
-								push={push}
-								notifications={notifications}
-								pushDevices={pushDevices}
-								vapidPublicKey={vapidPublicKey}
-								isSharingKitchen={isSharingKitchen}
-							/>
-							{household && (
-								<SettingsCard>
-									<SettingsLinkRow
-										href={client.urlFor('households.show', { household: household.id })}
-										label={t('households.warnings.title')}
-										value={t('account.on_household_page')}
-									/>
-								</SettingsCard>
-							)}
-						</SettingsSection>
+						<div className="flex min-w-0 flex-col gap-10">
+							<SettingsSection id="devices" title={t('account.devices.title')}>
+								<AccountDevices devices={devices} push={push} onNotifyThisDevice={onNotifyThisDevice} />
+							</SettingsSection>
+							<SettingsSection id="notifications" title={t('account.notifications.title')}>
+								<AccountNotifications
+									push={push}
+									notifications={notifications}
+									devices={devices}
+									onNotifyThisDevice={onNotifyThisDevice}
+									isSharingKitchen={isSharingKitchen}
+								/>
+								{household && (
+									<SettingsCard>
+										<SettingsLinkRow
+											href={client.urlFor('households.show', { household: household.id })}
+											label={t('households.warnings.title')}
+											value={t('account.on_household_page')}
+										/>
+									</SettingsCard>
+								)}
+							</SettingsSection>
+						</div>
 					</div>
 					<DeleteAccount account={account} departureReasons={departureReasons} />
 				</div>

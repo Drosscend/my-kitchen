@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { currentSessionId } from '#app/identity/current_session';
 import { ChangePassword } from '#identity/actions/change_password';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -8,12 +9,13 @@ export default class ChangePasswordController {
 
 	constructor(private readonly changePassword: ChangePassword) {}
 
-	async execute({ request, response, auth, session, i18n }: HttpContext) {
+	async execute(ctx: HttpContext) {
+		const { request, response, auth, session, i18n } = ctx;
 		const user = auth.getUserOrFail();
 
 		const result = await this.changePassword.execute(user, {
 			...request.only(['currentPassword', 'password', 'passwordConfirmation']),
-			sessionId: session.get(auth.use('web').sessionKeyName),
+			sessionId: currentSessionId(ctx),
 		});
 
 		if (!result.ok) {

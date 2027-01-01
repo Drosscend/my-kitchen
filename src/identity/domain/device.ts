@@ -26,6 +26,12 @@ export function deviceOf(userAgent: string) {
 	return { browser: nameIn(BROWSERS), system: nameIn(SYSTEMS) };
 }
 
-export function isMobileSystem(system: string | null) {
-	return system === 'iPhone' || system === 'iPad' || system === 'Android';
+export type DeviceKind = 'phone' | 'tablet' | 'computer';
+
+export function deviceKindOf(system: string | null): DeviceKind {
+	if (system === 'iPad') {
+		return 'tablet';
+	}
+
+	return system === 'iPhone' || system === 'Android' ? 'phone' : 'computer';
 }

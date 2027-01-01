@@ -29,7 +29,7 @@
 	"name_from_recipe": "Zaplanowany przepis wymaga tego produktu pod tą nazwą",
 	"push_service_refused": "Nie udało się dodać tego urządzenia, spróbuj później",
 	"push_device_not_found": "Nie znaleziono urządzenia",
-	"push_device_gone": "To urządzenie nie przyjmuje już powiadomień i zostało usunięte",
+	"push_device_gone": "To urządzenie nie przyjmuje już powiadomień, zostały na nim zatrzymane",
 	"push_failed": "Nie udało się wysłać powiadomienia, spróbuj później",
 	"recipe_not_found": "Nie znaleziono przepisu",
 	"ingredients_changed": "Składniki przepisu się zmieniły, wybierz je ponownie",

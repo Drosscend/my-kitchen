@@ -25,6 +25,7 @@ export default class LoginController {
 		}
 
 		await auth.use('web').login(result.value);
+		session.flash('hasSignedIn', true);
 
 		return response.redirect().toIntendedRoute('households.section', { section: 'inventory' });
 	}

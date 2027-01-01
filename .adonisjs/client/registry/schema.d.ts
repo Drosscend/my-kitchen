@@ -623,13 +623,13 @@ export interface Registry {
     methods: ["POST"]
     pattern: '/logout'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#app/identity/controllers/logout_controller').default)['validator']>>
+      body: {}
       paramsTuple: []
       params: {}
-      query: ExtractQuery<InferInput<(typeof import('#app/identity/controllers/logout_controller').default)['validator']>>
+      query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/logout_controller').default['execute']>>>
     }
   }
   'account.show': {
@@ -708,6 +708,32 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/unlink_google_account_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/unlink_google_account_controller').default['execute']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/unlink_google_account_controller').default['execute']>>>
+    }
+  }
+  'account.devices.destroy_others': {
+    methods: ["DELETE"]
+    pattern: '/account/devices'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/sign_out_other_devices_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/sign_out_other_devices_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/sign_out_other_devices_controller').default['execute']>>>
+    }
+  }
+  'account.devices.destroy': {
+    methods: ["DELETE"]
+    pattern: '/account/devices/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/sign_out_device_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/sign_out_device_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/sign_out_device_controller').default['execute']>>>
     }
   }
   'account.destroy': {
@@ -1475,6 +1501,19 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/add_push_device_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/add_push_device_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/add_push_device_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'account.push_devices.resume': {
+    methods: ["PUT"]
+    pattern: '/account/push-devices'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/notifications/controllers/resume_push_device_controller').default)['validator']>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#app/notifications/controllers/resume_push_device_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/notifications/controllers/resume_push_device_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/notifications/controllers/resume_push_device_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/notifications/controllers/resume_push_device_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'account.push_devices.destroy': {

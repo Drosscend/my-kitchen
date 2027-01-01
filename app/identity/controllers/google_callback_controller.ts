@@ -81,6 +81,7 @@ export default class GoogleCallbackController {
 		}
 
 		await auth.use('web').login(result.value.user);
+		session.flash('hasSignedIn', true);
 
 		return response.redirect().toIntendedRoute('households.section', { section: 'inventory' });
 	}

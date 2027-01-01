@@ -24,7 +24,6 @@ import { type PantryProduct, type RecipePantryIngredient } from '~/lib/shopping_
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
-import { usePushSubscription } from '~/lib/use_push_subscription';
 
 function stampOf(isInStock: boolean, isListed: boolean) {
 	if (isInStock) {
@@ -78,7 +77,6 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 	const settings = useInventorySettings();
 	const [completedSteps, setCompleted] = useState<string[]>([]);
 	const [isTakingOut, setTakingOut] = useState(false);
-	const push = usePushSubscription();
 	const ingredients = ingredientsByRef(recipe.ingredients);
 	const listed = pantryIngredients.filter(({ isListed }) => isListed);
 
@@ -103,7 +101,6 @@ export function RecipeDetail({ recipe, isPlanned, pantryIngredients, products, c
 						>
 							{({ processing }) => (
 								<>
-									{push.endpoint && <input type="hidden" name="device" value={push.endpoint} />}
 									<Button type="submit" size="lg" disabled={processing} className="w-full">
 										<CookingPotIcon data-icon="inline-start" />
 										{t('recipes.cook')}

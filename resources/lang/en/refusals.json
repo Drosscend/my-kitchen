@@ -29,7 +29,7 @@
 	"name_from_recipe": "A planned recipe asks for this item under this name",
 	"push_service_refused": "This device could not be added, try again later",
 	"push_device_not_found": "Device not found",
-	"push_device_gone": "This device no longer accepts notifications, it has been removed",
+	"push_device_gone": "This device no longer accepts notifications, they are stopped on it",
 	"push_failed": "The notification could not be sent, try again later",
 	"recipe_not_found": "Recipe not found",
 	"ingredients_changed": "The ingredients of the recipe have changed, choose them again",

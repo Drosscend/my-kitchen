@@ -62,7 +62,7 @@
 		"mails_memory": "Aby nie wysyłać ci dwa razy tego samego przypomnienia, aplikacja zapamiętuje zgłoszone już opakowania i datę wysyłki.",
 		"mails_invited": "Gdy ktoś z domowników zaprasza inną osobę e-mailem, jej adres jest przechowywany do czasu odpowiedzi, a najpóźniej do nocy po wygaśnięciu zaproszenia, które następuje po siedmiu dniach.",
 		"push_title": "Powiadomienia",
-		"push": "Jeśli włączysz powiadomienia na urządzeniu, aplikacja przechowuje jego nazwę, na przykład Chrome na Windows, adres powiadomień podany przez przeglądarkę i jej klucze szyfrujące. Służą do przypomnień o datach ważności, alertów bezpieczeństwa, zaproszeń, nowości w aplikacji oraz informowania o rozpoczęciu gotowania i o tym, że ktoś dołączył do domu lub go opuścił. Wiadomości są szyfrowane i przechodzą przez usługę powiadomień twojej przeglądarki (Google, Apple, Mozilla lub Microsoft), czasem poza Unią Europejską. Urządzenie możesz usunąć w każdej chwili na swoim koncie.",
+		"push": "Jeśli włączysz powiadomienia na urządzeniu, aplikacja przechowuje adres powiadomień podany przez przeglądarkę i jej klucze szyfrujące. Służą do przypomnień o datach ważności, alertów bezpieczeństwa, zaproszeń, nowości w aplikacji oraz informowania o rozpoczęciu gotowania i o tym, że ktoś dołączył do domu lub go opuścił. Wiadomości są szyfrowane i przechodzą przez usługę powiadomień twojej przeglądarki (Google, Apple, Mozilla lub Microsoft), czasem poza Unią Europejską. Możesz je zatrzymać na urządzeniu albo je wylogować w każdej chwili na swoim koncie.",
 		"security_title": "Bezpieczeństwo",
 		"sessions": "Dla każdego urządzenia zalogowanego na twoje konto aplikacja przechowuje nazwę przeglądarki i systemu, na przykład Chrome na Windows, oraz datę ostatniego użycia. Ani adres IP, ani lokalizacja nie są zapisywane.",
 		"security": "Aby ograniczyć nadużycia, twój adres IP służy do liczenia prób logowania, rejestracji i wysyłania e-maili. Licznik pozostaje w pamięci, nigdy nie trafia do bazy danych i jest kasowany najpóźniej po godzinie.",
@@ -85,7 +85,7 @@
 		"links": "Linki potwierdzające adres: 24 godziny. Linki do resetowania hasła: 1 godzina.",
 		"cooking": "Udostępnione sesje gotowania: niedostępne 6 godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie usuwane przy uruchomieniu innej sesji.",
 		"sessions": "Zalogowane urządzenia: do wylogowania albo do nocy po 30 dniach bez użycia.",
-		"devices": "Urządzenia z powiadomieniami: do ich usunięcia albo do anulowania subskrypcji przez przeglądarkę.",
+		"devices": "Powiadomienia urządzenia: do ich zatrzymania, do jego wylogowania albo do anulowania subskrypcji przez przeglądarkę.",
 		"reminders": "Wysłane przypomnienia: do następnego dnia po usunięciu opakowania.",
 		"assistants": "Dostęp asystentów: do cofnięcia, najwyżej rok. Dostęp nieużywany przez 30 dni wygasa samoczynnie.",
 		"notifications": "Powiadomienia pod dzwonkiem: 30 dni."

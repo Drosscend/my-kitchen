@@ -8,7 +8,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **First name** ("Prénom"): what the app calls a user, required at signup. Google gives it, or it is read from the start of the address, "kevin.veronesi@" giving "Kevin".
 
-**Session**: a browser signed in to an account, named after its browser and system. It ends when the user signs out of it, when their password changes on another device, or after thirty days without use. Never the cooking session, which needs no account.
+**Session**: a browser signed in to an account. It ends when the user signs out of it, from there or from another device, when their password changes on another device, or after thirty days without use. Never the cooking session, which needs no account.
 
 **E-mail verification token**: a single use, hashed link mailed to confirm an address, at signup or when changing it.
 
@@ -168,4 +168,4 @@ Part of the inventory capability.
 
 **Announcement**: news of the application or an information, such as a maintenance, told to every account that existed when it was published, in its language. It stays thirty days under the bell, where it opens in full, and is pushed once unless it says otherwise. It is written in the database, never in the application.
 
-**Device** ("Appareil"): a browser that accepted push notifications for an account, named after its browser and system. Signing out of it removes it.
+**Device** ("Appareil"): a session as the account page shows it ("Mes appareils"), named after its browser and system, with its last use. Notifications are turned on from the device itself, and stopped from any. Signing it out stops them, and signing in there again brings them back.

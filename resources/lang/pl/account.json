@@ -41,9 +41,7 @@
 		"unlink_google": "Odłącz moje konto Google"
 	},
 	"notifications": {
-		"test_device": "Przetestuj: {name}",
 		"test": "Test",
-		"remove_device": "Usuń: {name}",
 		"by_email": "E-mailem",
 		"expiry": "Poranny przegląd dat",
 		"channel_email": "e-mailem",
@@ -53,19 +51,16 @@
 		"channel_devices": "na moich urządzeniach",
 		"cooking": "Moje gotowanie",
 		"household_cooking": "Gotowanie domowników",
-		"devices": "Urządzenia",
 		"blocked_title": "Ta przeglądarka blokuje powiadomienia",
 		"blocked_description": "Zezwól na nie w ustawieniach strony, a potem ją odśwież.",
 		"install_title": "Na iPhonie najpierw zainstaluj aplikację",
-		"install_description": "Udostępnij, a potem „Do ekranu początkowego”. Otwórz ją z ikony, aby dodać to urządzenie.",
-		"add_device": "Dodaj to urządzenie",
+		"install_description": "Udostępnij, a potem „Do ekranu początkowego”. Otwórz ją z ikony, aby je otrzymywać.",
 		"failed": "Nie udało się włączyć powiadomień w tej przeglądarce, spróbuj później",
 		"title": "Powiadomienia",
-		"this_device_added": "To urządzenie, dodano {day}",
-		"device_added": "Dodano {day}",
 		"invitations": "Zaproszenia",
 		"household": "Domownicy",
-		"announcements": "Nowości i konserwacja"
+		"announcements": "Nowości i konserwacja",
+		"notify_this_device": "Odbieraj na tym urządzeniu"
 	},
 	"delete": {
 		"consequence": "Konto znika od razu. Domy, które dzielisz z innymi, zostają u pozostałych domowników.",
@@ -84,5 +79,17 @@
 	"sign_in": "Logowanie",
 	"on_household_page": "Na stronie domu",
 	"language": "Język",
-	"time_zone": "Strefa czasowa"
+	"time_zone": "Strefa czasowa",
+	"devices": {
+		"title": "Moje urządzenia",
+		"this_device": "To urządzenie",
+		"used_today": "Używane dzisiaj",
+		"used_yesterday": "Używane wczoraj",
+		"used_on": "Używane {day}",
+		"stop_notifications": "Zatrzymaj",
+		"sign_out": "Wyloguj",
+		"sign_out_others": "Wyloguj pozostałe",
+		"sign_out_others_title": "Wylogować {count, plural, one {# inne urządzenie} few {# inne urządzenia} many {# innych urządzeń} other {# innego urządzenia}}?",
+		"sign_out_others_description": "Tylko to urządzenie pozostanie zalogowane. Na pozostałych powiadomienia ustaną."
+	}
 }

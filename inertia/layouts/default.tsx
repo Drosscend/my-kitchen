@@ -1,4 +1,4 @@
-import { Link, useRouter } from '@adonisjs/inertia/react';
+import { Link, useHttp, useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
 import { BookOpenIcon, CircleUserRoundIcon, type LucideIcon, ShelvingUnitIcon, ShoppingBasketIcon } from 'lucide-react';
 import { type ReactElement, useEffect, useEffectEvent } from 'react';
@@ -18,6 +18,7 @@ import { type Swatch } from '~/lib/swatch';
 import { trackEvent } from '~/lib/track_event';
 import { useTranslate } from '~/lib/translate';
 import { stockToastId } from '~/lib/use_ingredient_actions';
+import { heldSubscription } from '~/lib/use_push_subscription';
 
 const SECTIONS: {
 	section: 'inventory' | 'shopping' | 'recipes' | 'account';
@@ -87,6 +88,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 	const { url, flash, props } = usePage<{ seo?: SeoMeta }>();
 	const router = useRouter();
 	const quantities = useQuantityFormat();
+	const resuming = useHttp({ route: 'account.push_devices.resume' });
 	const { household } = props;
 	const currentSection = SECTIONS.findIndex(({ section }) => isInSection(url, sectionUrl(section, household)));
 	const isOnShoppingList = isInSection(url, sectionUrl('shopping', household));
@@ -106,7 +108,21 @@ export default function Layout({ children }: { children: ReactElement }) {
 		);
 	}
 
+	async function resumeNotifications() {
+		const subscription = await heldSubscription();
+
+		if (subscription) {
+			resuming.transform(() => subscription);
+			await resuming.submit();
+		}
+	}
+
 	const announce = useEffectEvent(() => {
+		if (flash.hasSignedIn) {
+			// Without an answer, the account page still offers to turn them on.
+			resumeNotifications().catch(() => undefined);
+		}
+
 		if (flash.error) {
 			toast.error(flash.error);
 		}

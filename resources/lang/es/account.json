@@ -41,9 +41,7 @@
 		"unlink_google": "Desvincular mi cuenta de Google"
 	},
 	"notifications": {
-		"test_device": "Probar {name}",
 		"test": "Probar",
-		"remove_device": "Quitar {name}",
 		"by_email": "Por correo",
 		"expiry": "Aviso matinal de caducidad",
 		"channel_email": "por correo",
@@ -53,19 +51,16 @@
 		"channel_devices": "en mis dispositivos",
 		"cooking": "Recetas que empiezo yo",
 		"household_cooking": "Recetas que empieza mi hogar",
-		"devices": "Dispositivos",
 		"blocked_title": "Notificaciones bloqueadas en este navegador",
 		"blocked_description": "Permítelas en los ajustes del sitio y recarga la página.",
 		"install_title": "En iPhone, instala antes la app",
-		"install_description": "Compartir y luego «Añadir a pantalla de inicio». Ábrela desde su icono para añadir este dispositivo.",
-		"add_device": "Añadir este dispositivo",
+		"install_description": "Compartir y luego «Añadir a pantalla de inicio». Ábrela desde su icono para recibirlas.",
 		"failed": "Este navegador no ha podido activar las notificaciones, inténtalo más tarde",
 		"title": "Notificaciones",
-		"this_device_added": "Este dispositivo, añadido el {day}",
-		"device_added": "Añadido el {day}",
 		"invitations": "Invitaciones",
 		"household": "Miembros del hogar",
-		"announcements": "Novedades y mantenimiento"
+		"announcements": "Novedades y mantenimiento",
+		"notify_this_device": "Recibir en este dispositivo"
 	},
 	"delete": {
 		"consequence": "Tu cuenta se borra al momento. Los hogares que compartes se quedan con sus demás miembros.",
@@ -84,5 +79,17 @@
 	"sign_in": "Acceso",
 	"on_household_page": "En la página del hogar",
 	"language": "Idioma",
-	"time_zone": "Zona horaria"
+	"time_zone": "Zona horaria",
+	"devices": {
+		"title": "Mis dispositivos",
+		"this_device": "Este dispositivo",
+		"used_today": "Usado hoy",
+		"used_yesterday": "Usado ayer",
+		"used_on": "Usado el {day}",
+		"stop_notifications": "Detener",
+		"sign_out": "Cerrar sesión",
+		"sign_out_others": "Cerrar sesión en los demás",
+		"sign_out_others_title": "¿Cerrar sesión en {count, plural, one {# dispositivo más} other {# dispositivos más}}?",
+		"sign_out_others_description": "Solo este dispositivo seguirá conectado. Las notificaciones se detienen en los demás."
+	}
 }

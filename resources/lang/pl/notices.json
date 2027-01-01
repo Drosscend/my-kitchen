@@ -19,7 +19,7 @@
 	"warnings_saved": "Wyprzedzenie alertów zapisane",
 	"device_added": "To urządzenie będzie dostawać powiadomienia",
 	"notifications_saved": "Powiadomienia zaktualizowane",
-	"device_removed": "Urządzenie usunięte",
+	"device_removed": "Powiadomienia zatrzymane",
 	"test_sent": "Powiadomienie testowe wysłane",
 	"recipe_saved": "Przepis zapisany",
 	"recipe_deleted": "Przepis usunięty",
@@ -30,5 +30,7 @@
 	"trip_removed": "Zakupy usunięte",
 	"expiry_off": "Daty wyłączone. Możesz je włączyć na stronie domu.",
 	"spending_off": "Ceny wyłączone. Możesz je włączyć na stronie domu.",
-	"receipt_stored": "{count, plural, =0 {Paragon dodany do twoich zakupów} one {# produkt odłożony} few {# produkty odłożone} many {# produktów odłożonych} other {# produktu odłożonego}}"
+	"receipt_stored": "{count, plural, =0 {Paragon dodany do twoich zakupów} one {# produkt odłożony} few {# produkty odłożone} many {# produktów odłożonych} other {# produktu odłożonego}}",
+	"device_signed_out": "Urządzenie wylogowane",
+	"other_devices_signed_out": "Pozostałe urządzenia wylogowane"
 }

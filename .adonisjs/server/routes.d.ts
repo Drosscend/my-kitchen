@@ -58,6 +58,8 @@ export type ScannedRoutes = {
     'account.password.update': { paramsTuple?: []; params?: {} }
     'account.google.store': { paramsTuple?: []; params?: {} }
     'account.google.destroy': { paramsTuple?: []; params?: {} }
+    'account.devices.destroy_others': { paramsTuple?: []; params?: {} }
+    'account.devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'account.destroy': { paramsTuple?: []; params?: {} }
     'account.oauth_connections.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
@@ -117,6 +119,7 @@ export type ScannedRoutes = {
     'account.notifications.households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'account.notifications.read': { paramsTuple?: []; params?: {} }
     'account.push_devices.store': { paramsTuple?: []; params?: {} }
+    'account.push_devices.resume': { paramsTuple?: []; params?: {} }
     'account.push_devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'account.push_devices.test': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'notifications.unsubscribe.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
@@ -290,10 +293,13 @@ export type ScannedRoutes = {
     'account.notifications.update': { paramsTuple?: []; params?: {} }
     'account.notifications.households.update': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'account.notifications.read': { paramsTuple?: []; params?: {} }
+    'account.push_devices.resume': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'recipes.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'account.google.destroy': { paramsTuple?: []; params?: {} }
+    'account.devices.destroy_others': { paramsTuple?: []; params?: {} }
+    'account.devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'account.destroy': { paramsTuple?: []; params?: {} }
     'account.oauth_connections.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'households.invitations.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }

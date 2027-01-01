@@ -105,7 +105,13 @@ test.group('Notifications', (group) => {
 		const recipe = await addRecipe(ada, BREAD);
 
 		const startCookingSession = await app.container.make(StartCookingSession);
-		const started = await startCookingSession.execute(ada, { householdId, recipeId: recipe.id });
+
+		const started = await startCookingSession.execute(ada, {
+			householdId,
+			recipeId: recipe.id,
+			deviceId: 'this-device',
+		});
+
 		const code = valueOf(started);
 
 		const toAda = await notificationsOf(ada);
@@ -135,6 +141,7 @@ test.group('Notifications', (group) => {
 		const started = await startCookingSession.execute(eve, {
 			householdId: eveHouseholdId.toString(),
 			recipeId: recipe.id,
+			deviceId: 'this-device',
 		});
 
 		const notifyMembers = await app.container.make(NotifyMembers);

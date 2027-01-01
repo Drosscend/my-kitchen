@@ -19,7 +19,7 @@
 	"warnings_saved": "Antelación de los avisos guardada",
 	"device_added": "Este dispositivo recibirá las notificaciones",
 	"notifications_saved": "Notificaciones actualizadas",
-	"device_removed": "Dispositivo quitado",
+	"device_removed": "Notificaciones detenidas",
 	"test_sent": "Notificación de prueba enviada",
 	"recipe_saved": "Receta guardada",
 	"recipe_deleted": "Receta eliminada",
@@ -30,5 +30,7 @@
 	"trip_removed": "Compra eliminada",
 	"expiry_off": "Fechas desactivadas. Puedes reactivarlas en la página del hogar.",
 	"spending_off": "Precios desactivados. Puedes reactivarlos en la página del hogar.",
-	"receipt_stored": "{count, plural, =0 {Tique añadido a tus compras} one {# producto guardado} other {# productos guardados}}"
+	"receipt_stored": "{count, plural, =0 {Tique añadido a tus compras} one {# producto guardado} other {# productos guardados}}",
+	"device_signed_out": "Sesión cerrada en el dispositivo",
+	"other_devices_signed_out": "Sesión cerrada en los demás dispositivos"
 }

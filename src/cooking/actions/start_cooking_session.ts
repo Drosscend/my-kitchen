@@ -18,7 +18,7 @@ export class StartCookingSession {
 	static readonly validator = vine.create({
 		householdId: vine.string().transform((id) => HouseholdIdentifier.fromString(id)),
 		recipeId: vine.string(),
-		device: vine.string().url().maxLength(2048).optional(),
+		deviceId: vine.string(),
 	});
 
 	constructor(
@@ -31,7 +31,7 @@ export class StartCookingSession {
 		actor: User,
 		input: InferInput<typeof StartCookingSession.validator>,
 	): Promise<Result<string, StartCookingSessionError>> {
-		const { householdId, recipeId, device } = await StartCookingSession.validator.validate(input);
+		const { householdId, recipeId, deviceId } = await StartCookingSession.validator.validate(input);
 
 		const started = await this.transactions.run(
 			async (): Promise<Result<{ code: string; recipeTitle: string }, StartCookingSessionError>> => {
@@ -63,7 +63,7 @@ export class StartCookingSession {
 		}
 
 		const { code, recipeTitle } = started.value;
-		await CookingStarted.dispatch(actor, { householdId, code, recipeTitle, device: device ?? null });
+		await CookingStarted.dispatch(actor, { householdId, code, recipeTitle, deviceId });
 
 		return ok(code);
 	}

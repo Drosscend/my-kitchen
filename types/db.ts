@@ -184,13 +184,9 @@ export interface PasswordResetTokens {
 
 export interface PushSubscriptions {
   auth: string;
-  browser: string | null;
-  created_at: Generated<Timestamp>;
   endpoint: string;
-  id: string;
   p256dh: string;
-  system: string | null;
-  user_id: string;
+  session_id: string;
 }
 
 export interface QueueJobs {

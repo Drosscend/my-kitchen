@@ -100,7 +100,7 @@ test.group('ResetPassword', (group) => {
 		message.assertHtmlIncludes('Réinitialiser mon mot de passe');
 	});
 
-	test('pushes the change to the devices of the account', async ({ assert }) => {
+	test('signs out every device, which then hears nothing of the change', async ({ assert }) => {
 		const mailer = mail.fake();
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
@@ -110,9 +110,8 @@ test.group('ResetPassword', (group) => {
 
 		await resetPassword.execute({ token, ...NEW_PASSWORD });
 
-		assert.deepEqual(
-			sender.sent.map((push) => push.message.title),
-			['Ton mot de passe a été modifié'],
-		);
+		const sessions = await db.selectFrom('sessions').select('id').execute();
+		assert.lengthOf(sessions, 0);
+		assert.lengthOf(sender.sent, 0);
 	});
 });

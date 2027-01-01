@@ -29,7 +29,10 @@ test.group('Notification operations', (group) => {
 		const keys = { p256dh: 'p256dh-key', auth: 'auth-secret' };
 
 		for (const endpoint of ['http://1.1.1.1/one', 'https://postgres/one', 'https://localhost/one']) {
-			await assert.rejects(() => action.execute(ada, { endpoint, keys }), errors.E_VALIDATION_ERROR);
+			await assert.rejects(
+				() => action.execute(ada, { endpoint, keys, sessionId: 'this-device' }),
+				errors.E_VALIDATION_ERROR,
+			);
 		}
 
 		for (const endpoint of [
@@ -38,7 +41,7 @@ test.group('Notification operations', (group) => {
 			'https://10.0.0.4/one',
 			'https://1.1.1.1:5432/one',
 		]) {
-			const refused = await action.execute(ada, { endpoint, keys });
+			const refused = await action.execute(ada, { endpoint, keys, sessionId: 'this-device' });
 			assert.deepEqual(refused, { ok: false, error: { type: 'push_service_refused' } }, endpoint);
 		}
 
@@ -50,12 +53,11 @@ test.group('Notification operations', (group) => {
 		const sender = fakePushSender();
 		const ada = await createUser('ada@example.com');
 		const eve = await createUser('eve@example.com');
-		await addPushDevice(ada, 'https://push.example/ada');
-		const device = await db.selectFrom('push_subscriptions').select('id').executeTakeFirstOrThrow();
+		const adaDeviceId = await addPushDevice(ada, 'https://push.example/ada');
 		const removePushDevice = await app.container.make(RemovePushDevice);
 		const sendTestPush = await app.container.make(SendTestPush);
 
-		for (const deviceId of [device.id, 'unknown']) {
+		for (const deviceId of [adaDeviceId, 'unknown']) {
 			const refusals = [
 				await removePushDevice.execute(eve, { deviceId }),
 				await sendTestPush.execute(eve, { deviceId }),
@@ -67,8 +69,8 @@ test.group('Notification operations', (group) => {
 		}
 
 		assert.lengthOf(sender.sent, 0);
-		const devices = await db.selectFrom('push_subscriptions').select('user_id').execute();
-		assert.deepEqual(devices, [{ user_id: ada.id }]);
+		const devices = await db.selectFrom('push_subscriptions').select('session_id').execute();
+		assert.deepEqual(devices, [{ session_id: adaDeviceId }]);
 	});
 
 	test('lets a member mute a household, which a stranger does not find', async ({ assert }) => {

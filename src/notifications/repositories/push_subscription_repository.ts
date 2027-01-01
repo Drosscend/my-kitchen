@@ -1,56 +1,67 @@
 import { inject } from '@adonisjs/core';
 import { UserIdentifier } from '#identity/domain/user_identifier';
-import { PushSubscriptionIdentifier } from '#notifications/domain/push_subscription_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
 
 interface SavedSubscription {
 	userId: UserIdentifier;
+	sessionId: string;
 	endpoint: string;
 	p256dh: string;
 	auth: string;
-	browser: string | null;
-	system: string | null;
 }
 
+/**
+ * A subscription belongs to the session of its browser: both end together.
+ */
 @inject()
 export class PushSubscriptionRepository {
 	constructor(private readonly transactions: TransactionManager) {}
 
 	/**
-	 * A browser keeps its endpoint across accounts: adding it again moves the device to the account that added it last.
+	 * A browser keeps its endpoint from one session to the next, whoever signs in: the last one takes it.
 	 */
-	async save(subscription: SavedSubscription) {
-		await this.transactions
-			.currentDatabase()
-			.insertInto('push_subscriptions')
-			.values({
-				id: PushSubscriptionIdentifier.generate().toString(),
-				user_id: subscription.userId.toString(),
-				endpoint: subscription.endpoint,
-				p256dh: subscription.p256dh,
-				auth: subscription.auth,
-				browser: subscription.browser,
-				system: subscription.system,
-			})
-			.onConflict((conflict) =>
-				conflict.column('endpoint').doUpdateSet({
-					user_id: subscription.userId.toString(),
-					p256dh: subscription.p256dh,
-					auth: subscription.auth,
-					browser: subscription.browser,
-					system: subscription.system,
-					created_at: new Date(),
-				}),
-			)
-			.execute();
+	async save({ userId, sessionId, endpoint, p256dh, auth }: SavedSubscription) {
+		await this.transactions.run(async () => {
+			const database = this.transactions.currentDatabase();
+
+			await database
+				.deleteFrom('push_subscriptions')
+				.where('session_id', '=', sessionId)
+				.where('endpoint', '!=', endpoint)
+				.execute();
+
+			await database
+				.insertInto('push_subscriptions')
+				.columns(['session_id', 'endpoint', 'p256dh', 'auth'])
+				.expression((eb) =>
+					eb
+						.selectFrom('sessions')
+						.select([
+							'sessions.id',
+							eb.val(endpoint).as('endpoint'),
+							eb.val(p256dh).as('p256dh'),
+							eb.val(auth).as('auth'),
+						])
+						.where('sessions.id', '=', sessionId)
+						.where('sessions.user_id', '=', userId.toString()),
+				)
+				.onConflict((conflict) => conflict.column('endpoint').doUpdateSet({ session_id: sessionId, p256dh, auth }))
+				.execute();
+		});
 	}
 
 	findForUser(userId: UserIdentifier) {
 		return this.transactions
 			.currentDatabase()
 			.selectFrom('push_subscriptions')
-			.select(['id', 'endpoint', 'p256dh', 'auth'])
-			.where('user_id', '=', userId.toString())
+			.innerJoin('sessions', 'sessions.id', 'push_subscriptions.session_id')
+			.select([
+				'push_subscriptions.session_id as deviceId',
+				'push_subscriptions.endpoint',
+				'push_subscriptions.p256dh',
+				'push_subscriptions.auth',
+			])
+			.where('sessions.user_id', '=', userId.toString())
 			.execute();
 	}
 
@@ -58,44 +69,32 @@ export class PushSubscriptionRepository {
 		const records = await this.transactions
 			.currentDatabase()
 			.selectFrom('push_subscriptions')
-			.select('user_id')
+			.innerJoin('sessions', 'sessions.id', 'push_subscriptions.session_id')
+			.select('sessions.user_id')
 			.distinct()
 			.execute();
 
 		return records.map(({ user_id: userId }) => UserIdentifier.fromString(userId));
 	}
 
-	findOne(userId: UserIdentifier, id: string) {
-		return this.transactions
+	async findOne(userId: UserIdentifier, sessionId: string) {
+		const record = await this.transactions
 			.currentDatabase()
 			.selectFrom('push_subscriptions')
-			.select(['id', 'endpoint', 'p256dh', 'auth'])
-			.where('user_id', '=', userId.toString())
-			.where('id', '=', id)
-			.executeTakeFirst();
-	}
-
-	async remove(userId: UserIdentifier, id: string) {
-		const result = await this.transactions
-			.currentDatabase()
-			.deleteFrom('push_subscriptions')
-			.where('user_id', '=', userId.toString())
-			.where('id', '=', id)
+			.innerJoin('sessions', 'sessions.id', 'push_subscriptions.session_id')
+			.select(['push_subscriptions.endpoint', 'push_subscriptions.p256dh', 'push_subscriptions.auth'])
+			.where('sessions.user_id', '=', userId.toString())
+			.where('sessions.id', '=', sessionId)
 			.executeTakeFirst();
 
-		return Number(result.numDeletedRows) > 0;
+		return record ?? null;
 	}
 
-	async removeByEndpoint(userId: UserIdentifier, endpoint: string) {
+	async removeByEndpoint(endpoint: string) {
 		await this.transactions
 			.currentDatabase()
 			.deleteFrom('push_subscriptions')
-			.where('user_id', '=', userId.toString())
 			.where('endpoint', '=', endpoint)
 			.execute();
-	}
-
-	async removeById(id: string) {
-		await this.transactions.currentDatabase().deleteFrom('push_subscriptions').where('id', '=', id).execute();
 	}
 }

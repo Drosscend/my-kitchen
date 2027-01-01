@@ -41,5 +41,5 @@ Every operation you add or change takes the form of [ADR 0018](../../docs/adr/00
 
 ## Other capabilities
 
-- Call the Action or the Query of a capability below instead of writing its logic again. Never touch its tables, beyond the two reads [ADR 0015](../../docs/adr/0015-one-way-dependencies-between-capabilities.md) lists.
+- Call the Action or the Query of a capability below instead of writing its logic again. Never touch its tables, beyond the three reads [ADR 0015](../../docs/adr/0015-one-way-dependencies-between-capabilities.md) lists.
 - What a capability above must know is a class-based event, such as `AccountDeleted`. Its listener is registered in `start/events.ts` and only calls Actions.

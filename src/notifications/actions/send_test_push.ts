@@ -47,16 +47,16 @@ export class SendTestPush {
 			const outcome = await this.sender.send(subscription, {
 				title: i18n.t('push.test.title'),
 				body: i18n.t('push.test.body'),
-				url: '/account#notifications',
+				url: '/account#devices',
 			});
 
 			if (outcome === 'gone') {
-				await this.subscriptions.removeById(subscription.id);
+				await this.subscriptions.removeByEndpoint(subscription.endpoint);
 
 				return err({ type: 'push_device_gone' });
 			}
 		} catch (error) {
-			logger.error({ err: error, subscriptionId: subscription.id }, 'test push failed');
+			logger.error({ err: error, deviceId }, 'test push failed');
 
 			return err({ type: 'push_failed' });
 		}

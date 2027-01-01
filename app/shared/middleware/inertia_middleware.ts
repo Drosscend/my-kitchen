@@ -53,12 +53,13 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 		const { session } = ctx as Partial<HttpContext>;
 
 		// SAFETY: This application only flashes strings under the `error` and `success` keys,
-		// an analytics event under the `event` key, the item that just joined the shopping list,
+		// an analytics event under the `event` key, a sign-in that just happened under `hasSignedIn`, the item that just joined the shopping list,
 		// or was there already, under the `listed` key, the item that just left it under `unlisted`,
 		// the batch that just left the pantry under `removedBatch`, the stored ingredient under `stored`, and the purchases put away under `purchased`, with what they cost once somebody said it.
 		return {
 			error: session?.flashMessages.get('error') as string | undefined,
 			success: session?.flashMessages.get('success') as string | undefined,
+			hasSignedIn: session?.flashMessages.get('hasSignedIn') as true | undefined,
 			event: session?.flashMessages.get('event') as
 				| { name: string; data?: Record<string, string | number | boolean> }
 				| undefined,

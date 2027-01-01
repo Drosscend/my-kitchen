@@ -32,9 +32,9 @@ import type InventoryShoppingTripSummaryTransformer from '#app/inventory/transfo
 import type InventoryShoppingTripTransformer from '#app/inventory/transformers/shopping_trip_transformer'
 import type InventoryTripMonthTransformer from '#app/inventory/transformers/trip_month_transformer'
 import type InventoryYearSpendingTransformer from '#app/inventory/transformers/year_spending_transformer'
+import type NotificationsDeviceTransformer from '#app/notifications/transformers/device_transformer'
 import type NotificationsNotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer'
 import type NotificationsNotificationTransformer from '#app/notifications/transformers/notification_transformer'
-import type NotificationsPushDeviceTransformer from '#app/notifications/transformers/push_device_transformer'
 import type RecipesPlannedRecipeTransformer from '#app/recipes/transformers/planned_recipe_transformer'
 import type RecipesRecipeCostTransformer from '#app/recipes/transformers/recipe_cost_transformer'
 import type RecipesRecipePantryTransformer from '#app/recipes/transformers/recipe_pantry_transformer'
@@ -156,6 +156,10 @@ export namespace Data {
     }
   }
   export namespace Notifications {
+    export type Device = InferData<NotificationsDeviceTransformer>
+    export namespace Device {
+      export type Variants = InferVariants<NotificationsDeviceTransformer>
+    }
     export type NotificationSettings = InferData<NotificationsNotificationSettingsTransformer>
     export namespace NotificationSettings {
       export type Variants = InferVariants<NotificationsNotificationSettingsTransformer>
@@ -163,10 +167,6 @@ export namespace Data {
     export type Notification = InferData<NotificationsNotificationTransformer>
     export namespace Notification {
       export type Variants = InferVariants<NotificationsNotificationTransformer>
-    }
-    export type PushDevice = InferData<NotificationsPushDeviceTransformer>
-    export namespace PushDevice {
-      export type Variants = InferVariants<NotificationsPushDeviceTransformer>
     }
   }
   export namespace Recipes {

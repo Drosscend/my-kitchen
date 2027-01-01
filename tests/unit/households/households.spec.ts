@@ -126,7 +126,7 @@ test.group('Households', (group) => {
 		const startCookingSession = await app.container.make(StartCookingSession);
 		const adaHousehold = await ownHousehold(ada);
 		const householdId = adaHousehold.toString();
-		await startCookingSession.execute(ada, { householdId, recipeId: bread.id });
+		await startCookingSession.execute(ada, { householdId, recipeId: bread.id, deviceId: 'this-device' });
 		const addShoppingItems = await app.container.make(AddShoppingItems);
 		await addShoppingItems.execute(ada, { householdId, items: [{ name: 'Lait' }] });
 		const updateExpiryWarnings = await app.container.make(UpdateExpiryWarnings);
