@@ -50,7 +50,7 @@ export function KeypadSizeField({ choice, onChange }: KeypadSizeFieldProps) {
 				value={number}
 				onFocus={(event) => event.target.select()}
 				onChange={(event) => change(event.target.value, unit)}
-				className="px-1.5 text-center text-base tabular-nums"
+				className="px-1.5 text-center text-base tabular-nums md:text-base"
 			/>
 			{choice.kind !== 'piece' && (
 				<ToggleGroup

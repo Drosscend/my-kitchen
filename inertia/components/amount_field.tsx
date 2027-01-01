@@ -117,7 +117,7 @@ export function AmountField({ choice, catalog, measure, error, onChange }: Amoun
 						onFocus={(event) => event.target.select()}
 						onChange={(event) => typeCount(event.target.value)}
 						onBlur={() => setDraftCount(null)}
-						className="h-11 bg-card text-center text-base tabular-nums"
+						className="h-11 bg-card text-center text-base tabular-nums md:text-base"
 					/>
 					<CatalogSelect
 						ariaLabel={t('inventory.amount.container')}

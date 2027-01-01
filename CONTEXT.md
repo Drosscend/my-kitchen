@@ -60,7 +60,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Perishable**: a fresh ingredient of a category that spoils. A frozen or dry ingredient never is.
 
-**Low stock**: an ingredient whose quantity is under its threshold. A zero threshold never triggers.
+**Low stock**: an ingredient whose quantity is under its threshold. A zero threshold never triggers. The threshold is kept in the unit of the ingredient, all its containers together; its sheet counts it in one of those in stock ("4 boîtes de 400 g") when it fills a whole number of them.
 
 **Catalog**: the fixed categories, units, states and expiry kinds, with the defaults of each category. Constants of the code.
 

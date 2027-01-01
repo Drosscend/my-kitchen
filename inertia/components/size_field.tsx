@@ -49,7 +49,7 @@ export function SizeField({ choice, sizeLabel, onChange }: SizeFieldProps) {
 					aria-label={t('inventory.amount.size')}
 					onFocus={(event) => event.target.select()}
 					onBlur={() => setDraft(null)}
-					className="h-11 bg-card pr-8 text-base tabular-nums"
+					className="h-11 bg-card pr-8 text-base tabular-nums md:text-base"
 				/>
 				<ChevronDownIcon
 					aria-hidden

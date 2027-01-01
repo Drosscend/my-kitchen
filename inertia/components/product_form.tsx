@@ -6,11 +6,10 @@ import { EditActions, type EditFormProps } from '~/components/edit_actions';
 import { FormField, TextField } from '~/components/form_field';
 import { categoryIcon } from '~/components/option_icons';
 import { StateField } from '~/components/state_field';
+import { ThresholdField } from '~/components/threshold_field';
 import { Button } from '~/components/ui/button';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
 import { canExpire, defaultState, type Catalog } from '~/lib/catalog';
 import { useCatalogOptions } from '~/lib/catalog_options';
-import { useQuantityFormat } from '~/lib/quantities';
 import { useTranslate } from '~/lib/translate';
 import { useHousehold } from '~/lib/use_household';
 import { useIngredientActions, VISIT_OPTIONS } from '~/lib/use_ingredient_actions';
@@ -19,7 +18,7 @@ interface ProductDraft {
 	name: string;
 	category: string;
 	state: string;
-	lowStockThreshold: string;
+	lowStockThreshold: number;
 }
 
 export function ProductForm({
@@ -33,14 +32,13 @@ export function ProductForm({
 	const household = useHousehold();
 	const { destroy } = useIngredientActions(ingredient);
 	const options = useCatalogOptions(catalog);
-	const { unitLabel } = useQuantityFormat();
 	const t = useTranslate();
 
 	const [initial] = useState<ProductDraft>({
 		name: ingredient.name,
 		category: ingredient.category,
 		state: ingredient.state,
-		lowStockThreshold: String(ingredient.lowStockThreshold),
+		lowStockThreshold: ingredient.lowStockThreshold,
 	});
 
 	const [draft, setDraft] = useState(initial);
@@ -54,7 +52,7 @@ export function ProductForm({
 			...(name.trim() !== initial.name && { name: name.trim() }),
 			...(category !== initial.category && { category }),
 			...(state !== initial.state && { state }),
-			...(lowStockThreshold !== initial.lowStockThreshold && { lowStockThreshold: Number(lowStockThreshold) }),
+			...(lowStockThreshold !== initial.lowStockThreshold && { lowStockThreshold }),
 		};
 	}
 
@@ -100,23 +98,12 @@ export function ProductForm({
 						catalog={catalog}
 						onChange={(state) => change({ state })}
 					/>
-					<FormField label={t('inventory.low_stock_threshold')} error={errors.lowStockThreshold}>
-						<InputGroup>
-							<InputGroupInput
-								type="number"
-								inputMode="decimal"
-								min={0}
-								step="any"
-								required
-								value={draft.lowStockThreshold}
-								onChange={(event) => change({ lowStockThreshold: event.target.value })}
-								className="tabular-nums"
-							/>
-							<InputGroupAddon align="inline-end">
-								{unitLabel(ingredient, Number(draft.lowStockThreshold))}
-							</InputGroupAddon>
-						</InputGroup>
-					</FormField>
+					<ThresholdField
+						ingredient={ingredient}
+						threshold={draft.lowStockThreshold}
+						error={errors.lowStockThreshold}
+						onChange={(lowStockThreshold) => change({ lowStockThreshold })}
+					/>
 					<EditActions disabled={processing || Object.keys(changed).length === 0} onCancel={onCancel} />
 					<ConfirmDeleteDialog
 						title={t('inventory.delete_title')}
