@@ -40,6 +40,10 @@
 		"application_connected": {
 			"title": "Nuova app collegata: {client}",
 			"body": "Se non eri tu, revoca l’accesso dal tuo account."
+		},
+		"phone_signed_in": {
+			"title": "Telefono connesso: {device}",
+			"body": "Se non eri tu, disconnettilo dal tuo account."
 		}
 	},
 	"invitation": {

@@ -15,6 +15,7 @@ import type HouseholdsReceivedInvitationTransformer from '#app/households/transf
 import type IdentityAccountDetailsTransformer from '#app/identity/transformers/account_details_transformer'
 import type IdentityAccountMenuTransformer from '#app/identity/transformers/account_menu_transformer'
 import type IdentityOauthConnectionTransformer from '#app/identity/transformers/oauth_connection_transformer'
+import type IdentityPhoneSignInCodeTransformer from '#app/identity/transformers/phone_sign_in_code_transformer'
 import type IdentityUserTransformer from '#app/identity/transformers/user_transformer'
 import type InventoryCatalogTransformer from '#app/inventory/transformers/catalog_transformer'
 import type InventoryCommonProductTransformer from '#app/inventory/transformers/common_product_transformer'
@@ -84,6 +85,10 @@ export namespace Data {
     export type OauthConnection = InferData<IdentityOauthConnectionTransformer>
     export namespace OauthConnection {
       export type Variants = InferVariants<IdentityOauthConnectionTransformer>
+    }
+    export type PhoneSignInCode = InferData<IdentityPhoneSignInCodeTransformer>
+    export namespace PhoneSignInCode {
+      export type Variants = InferVariants<IdentityPhoneSignInCodeTransformer>
     }
     export type User = InferData<IdentityUserTransformer>
     export namespace User {

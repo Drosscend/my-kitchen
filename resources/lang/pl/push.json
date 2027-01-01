@@ -40,6 +40,10 @@
 		"application_connected": {
 			"title": "Połączono nową aplikację: {client}",
 			"body": "Jeśli to nie ty, cofnij jej dostęp na swoim koncie."
+		},
+		"phone_signed_in": {
+			"title": "Zalogowano telefon: {device}",
+			"body": "Jeśli to nie ty, wyloguj go na swoim koncie."
 		}
 	},
 	"invitation": {

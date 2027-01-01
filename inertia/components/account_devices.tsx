@@ -1,9 +1,10 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
-import { BellRingIcon, ChevronRightIcon, LogOutIcon, SendIcon } from 'lucide-react';
+import { BellRingIcon, ChevronRightIcon, LogOutIcon, QrCodeIcon, SendIcon } from 'lucide-react';
 import { daysUntil } from '#core/dates';
 import { type Data } from '@generated/data';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
+import { ConnectPhoneDialog } from '~/components/connect_phone_dialog';
 import { DeviceDrawing } from '~/components/device_drawing';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { SettingsCard } from '~/components/settings';
@@ -13,6 +14,7 @@ import { DialogHeader, DialogTitle, DialogTrigger } from '~/components/ui/dialog
 import { Switch } from '~/components/ui/switch';
 import { useDateFormat } from '~/lib/dates';
 import { useTranslate } from '~/lib/translate';
+import { useDeviceName } from '~/lib/use_device_name';
 import { dropSubscription, usePushSubscription } from '~/lib/use_push_subscription';
 
 type Device = Data.Notifications.Device;
@@ -107,8 +109,8 @@ function AccountDevicesNotifications({ device, push, vapidPublicKey }: AccountDe
 function AccountDevicesRow({ device, ...notifications }: AccountDevicesRowProps) {
 	const t = useTranslate();
 	const router = useRouter();
-	const browser = device.browser ?? t('account.unknown_browser');
-	const name = device.system ? t('account.device', { browser, system: device.system }) : browser;
+	const deviceName = useDeviceName();
+	const name = deviceName(device);
 
 	return (
 		<DialogSheet>
@@ -170,28 +172,44 @@ export function AccountDevices({ devices, vapidPublicKey }: { devices: Device[];
 	const t = useTranslate();
 	const router = useRouter();
 	const otherCount = devices.filter((device) => !device.isCurrent).length;
+	const isOnPhone = devices.some((device) => device.isCurrent && device.kind === 'phone');
 
 	return (
 		<SettingsCard>
 			{devices.map((device) => (
 				<AccountDevicesRow key={device.id} device={device} push={push} vapidPublicKey={vapidPublicKey} />
 			))}
-			{otherCount > 1 && (
-				<div className="px-4.5 py-3 sm:px-6">
-					<ConfirmDeleteDialog
-						title={t('account.devices.sign_out_others_title', { count: otherCount })}
-						description={t('account.devices.sign_out_others_description')}
-						confirmLabel={t('account.devices.sign_out')}
-						onConfirm={() =>
-							router.delete({ route: 'account.devices.destroy_others' }, { preserveScroll: true, preserveState: true })
-						}
-						trigger={
-							<Button variant="outline" className="w-full">
-								<LogOutIcon data-icon="inline-start" />
-								{t('account.devices.sign_out_others')}
-							</Button>
-						}
-					/>
+			{(!isOnPhone || otherCount > 1) && (
+				<div className="flex flex-wrap gap-3 px-4.5 py-3 *:grow *:basis-56 sm:px-6">
+					{!isOnPhone && (
+						<ConnectPhoneDialog
+							trigger={
+								<Button>
+									<QrCodeIcon data-icon="inline-start" />
+									{t('phone.connect')}
+								</Button>
+							}
+						/>
+					)}
+					{otherCount > 1 && (
+						<ConfirmDeleteDialog
+							title={t('account.devices.sign_out_others_title', { count: otherCount })}
+							description={t('account.devices.sign_out_others_description')}
+							confirmLabel={t('account.devices.sign_out')}
+							onConfirm={() =>
+								router.delete(
+									{ route: 'account.devices.destroy_others' },
+									{ preserveScroll: true, preserveState: true },
+								)
+							}
+							trigger={
+								<Button variant="outline">
+									<LogOutIcon data-icon="inline-start" />
+									{t('account.devices.sign_out_others')}
+								</Button>
+							}
+						/>
+					)}
 				</div>
 			)}
 		</SettingsCard>

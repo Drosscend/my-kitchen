@@ -6,6 +6,7 @@ import { type ReactElement } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { client } from '~/client';
 import Layout from '~/layouts/default';
+import { holdInstallPrompt } from '~/lib/install_prompt';
 
 const appName = 'Mon Garde-Manger';
 
@@ -34,6 +35,8 @@ void createInertiaApp({
 		color: '#2a4290',
 	},
 });
+
+holdInstallPrompt();
 
 if ('serviceWorker' in navigator) {
 	navigator.serviceWorker.register('/sw.js').catch((error) => {

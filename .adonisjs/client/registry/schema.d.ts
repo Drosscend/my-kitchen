@@ -593,6 +593,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/verify_email_controller').default['execute']>>>
     }
   }
+  'phone.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/phone/:token'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { token: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/phone_sign_in_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/phone_sign_in_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/phone_sign_in_controller').default['render']>>>
+    }
+  }
+  'phone.sign_in': {
+    methods: ["POST"]
+    pattern: '/phone/:token'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { token: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/phone_sign_in_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/phone_sign_in_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/phone_sign_in_controller').default['execute']>>>
+    }
+  }
   'verification.notice': {
     methods: ["GET","HEAD"]
     pattern: '/verify-email'
@@ -799,6 +825,45 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/sign_out_device_controller').default['execute']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/sign_out_device_controller').default['execute']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/sign_out_device_controller').default['execute']>>>
+    }
+  }
+  'account.phone_code.store': {
+    methods: ["POST"]
+    pattern: '/account/phone-code'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/create_phone_sign_in_code_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/create_phone_sign_in_code_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/create_phone_sign_in_code_controller').default['execute']>>>
+    }
+  }
+  'account.phone_code.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/account/phone-code'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/signed_in_phone_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/signed_in_phone_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/signed_in_phone_controller').default['execute']>>>
+    }
+  }
+  'phone.install': {
+    methods: ["GET","HEAD"]
+    pattern: '/install'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/install_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/install_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/install_controller').default['render']>>>
     }
   }
   'account.destroy': {

@@ -1,5 +1,5 @@
-import encodeQR from 'qr';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
+import { QrCode } from '~/components/qr_code';
 import { ShareButton } from '~/components/share_button';
 import { DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { useTranslate } from '~/lib/translate';
@@ -20,9 +20,7 @@ export function ShareSessionDialog({ code, url, open, onOpenChange }: ShareSessi
 				<DialogHeader>
 					<DialogTitle className="text-xl font-extrabold">{t('cooking.scan')}</DialogTitle>
 				</DialogHeader>
-				<div className="flex justify-center rounded-lg bg-white p-4">
-					<img alt="" className="size-50" src={`data:image/svg+xml,${encodeURIComponent(encodeQR(url, 'svg'))}`} />
-				</div>
+				<QrCode url={url} />
 				<p className="text-3xl font-bold tracking-[0.3em] tabular-nums">{code}</p>
 				<p className="text-xs break-all text-muted-foreground">{url}</p>
 				<ShareButton data={{ title: t('cooking.share_title'), url }} size="lg" />

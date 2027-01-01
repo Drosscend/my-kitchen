@@ -82,7 +82,7 @@
 		"title": "How long data is kept",
 		"account": "Account: as long as you do not delete it from the account page, which erases it immediately and for good.",
 		"content": "Pantry, shopping list, purchases and recipes: as long as their household exists. A household you are the only member of is deleted with your account. A shared household stays with its other members, with everything in it.",
-		"links": "Address confirmation links: 24 hours. Password reset links: 1 hour.",
+		"links": "Address confirmation links: 24 hours. Password reset links: 1 hour. Phone sign-in codes: 2 minutes.",
 		"cooking": "Shared cooking sessions: out of reach 6 hours after their last change, or at the end of the last timer if that comes later, then deleted when another session starts.",
 		"sessions": "Signed-in devices: until they are signed out, or until the night after 30 days without use.",
 		"devices": "Notifications of a device: until they are stopped, until it is signed out, or until the browser cancels the subscription.",

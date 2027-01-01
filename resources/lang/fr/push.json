@@ -40,6 +40,10 @@
 		"application_connected": {
 			"title": "Nouvelle application connectée : {client}",
 			"body": "Si ce n’est pas toi, révoque-la depuis ton compte."
+		},
+		"phone_signed_in": {
+			"title": "Téléphone connecté : {device}",
+			"body": "Si ce n’est pas toi, déconnecte-le depuis ton compte."
 		}
 	},
 	"invitation": {

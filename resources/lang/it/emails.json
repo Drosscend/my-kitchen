@@ -98,5 +98,12 @@
 		"unsubscribe": "Annulla l’iscrizione",
 		"relative_day": "{daysLeft, plural, =0 {oggi} =1 {domani} one {tra # giorno} other {tra # giorni}}",
 		"relative_past_day": "{daysPast, plural, =1 {da ieri} one {da # giorno} other {da # giorni}}"
+	},
+	"phone_signed_in": {
+		"subject": "Un telefono è connesso al tuo account",
+		"lead": "Ha effettuato l’accesso con il codice mostrato su uno dei tuoi dispositivi.",
+		"phone": "Telefono",
+		"advice": "Disconnettilo dalla pagina del tuo account, poi cambia la password.",
+		"action": "Vedi i miei dispositivi"
 	}
 }

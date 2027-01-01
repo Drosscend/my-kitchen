@@ -24,6 +24,7 @@ const ALERTS: Record<NotificationContent['type'], NotifyDevicesParams['alert']> 
 	google_linked: 'security',
 	google_unlinked: 'security',
 	application_connected: 'security',
+	phone_signed_in: 'security',
 };
 
 /**

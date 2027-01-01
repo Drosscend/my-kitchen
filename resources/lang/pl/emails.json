@@ -98,5 +98,12 @@
 		"unsubscribe": "Wypisz się",
 		"relative_day": "{daysLeft, plural, =0 {dzisiaj} =1 {jutro} one {za # dzień} few {za # dni} many {za # dni} other {za # dnia}}",
 		"relative_past_day": "{daysPast, plural, =1 {od wczoraj} one {od # dnia} few {od # dni} many {od # dni} other {od # dnia}}"
+	},
+	"phone_signed_in": {
+		"subject": "Telefon jest zalogowany na twoje konto",
+		"lead": "Zalogował się kodem pokazanym na jednym z twoich urządzeń.",
+		"phone": "Telefon",
+		"advice": "Wyloguj go na stronie konta, a potem zmień hasło.",
+		"action": "Zobacz moje urządzenia"
 	}
 }

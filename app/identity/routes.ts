@@ -25,6 +25,10 @@ const GoogleRedirectController = () => import('#app/identity/controllers/google_
 const GoogleCallbackController = () => import('#app/identity/controllers/google_callback_controller');
 const GoogleLinkController = () => import('#app/identity/controllers/google_link_controller');
 const UnlinkGoogleAccountController = () => import('#app/identity/controllers/unlink_google_account_controller');
+const CreatePhoneSignInCodeController = () => import('#app/identity/controllers/create_phone_sign_in_code_controller');
+const SignedInPhoneController = () => import('#app/identity/controllers/signed_in_phone_controller');
+const PhoneSignInController = () => import('#app/identity/controllers/phone_sign_in_controller');
+const InstallController = () => import('#app/identity/controllers/install_controller');
 
 router
 	.group(() => {
@@ -46,6 +50,13 @@ router.get('auth/google/callback', [GoogleCallbackController, 'execute']).as('go
  * The confirmation link may be opened from a browser without a session.
  */
 router.get('verify-email/:token', [VerifyEmailController, 'execute']).as('verification.verify');
+
+/**
+ * The phone may be signed in already, to the same account or to another one.
+ */
+router.get('phone/:token', [PhoneSignInController, 'render']).as('phone.show');
+
+router.post('phone/:token', [PhoneSignInController, 'execute']).as('phone.sign_in').use(guestThrottle);
 
 router
 	.group(() => {
@@ -83,6 +94,9 @@ router
 		router.delete('account/google', [UnlinkGoogleAccountController, 'execute']).as('account.google.destroy');
 		router.delete('account/devices', [SignOutOtherDevicesController, 'execute']).as('account.devices.destroy_others');
 		router.delete('account/devices/:id', [SignOutDeviceController, 'execute']).as('account.devices.destroy');
+		router.post('account/phone-code', [CreatePhoneSignInCodeController, 'execute']).as('account.phone_code.store');
+		router.get('account/phone-code', [SignedInPhoneController, 'execute']).as('account.phone_code.show');
+		router.get('install', [InstallController, 'render']).as('phone.install');
 		router.delete('account', [DeleteAccountController, 'execute']).as('account.destroy').use(passwordThrottle);
 		router
 			.delete('account/oauth-connections/:id', [RevokeOAuthConnectionController, 'execute'])

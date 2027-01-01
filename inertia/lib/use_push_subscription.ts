@@ -1,6 +1,7 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { useEffect, useState } from 'react';
 import { toast } from '~/components/ui/toast';
+import { isAppleMobile } from '~/lib/apple_mobile';
 import { useTranslate } from '~/lib/translate';
 
 /**
@@ -13,11 +14,7 @@ function initialSupport(): PushSupport {
 		return 'checking';
 	}
 
-	const appleMobile =
-		/iPhone|iPad|iPod/.test(navigator.userAgent) ||
-		(navigator.userAgent.includes('Mac') && navigator.maxTouchPoints > 1);
-
-	return appleMobile ? 'install_app' : 'unsupported';
+	return isAppleMobile() ? 'install_app' : 'unsupported';
 }
 
 function permissionSupport(): PushSupport {

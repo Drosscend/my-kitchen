@@ -34,6 +34,7 @@ const MARKS: Record<Notification['type'], { icon: LucideIcon; swatch: Swatch }> 
 	google_linked: SECURITY_MARK,
 	google_unlinked: SECURITY_MARK,
 	application_connected: SECURITY_MARK,
+	phone_signed_in: SECURITY_MARK,
 };
 
 interface NotificationListProps {

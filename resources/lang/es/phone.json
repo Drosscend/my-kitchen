@@ -1,0 +1,34 @@
+{
+	"connect": "Conectar un móvil",
+	"scan": "Escanea este código con la cámara de tu móvil",
+	"time_left": "{minutes, select, 0 {Quedan {seconds} s} other {Quedan {minutes} min {seconds}}}",
+	"expired": "Este código ha caducado",
+	"unavailable": "No se puede mostrar el código",
+	"renew": "Mostrar un código nuevo",
+	"ready": "Tu móvil está listo",
+	"done": "Listo",
+	"confirm_title": "¿Iniciar sesión en la cuenta de {name}?",
+	"confirm": "Iniciar sesión",
+	"switch_title": "¿Pasar de la cuenta de {current} a la de {name}?",
+	"switch": "Pasar a la cuenta de {name}",
+	"stay": "Seguir en la de {current}",
+	"already": "Este móvil ya está conectado a la cuenta de {name}",
+	"open": "Abrir mi despensa",
+	"invalid": "Este código ya no es válido",
+	"invalid_advice": "Muestra un código nuevo en tu ordenador y escanéalo.",
+	"sign_in_otherwise": "Iniciar sesión de otra forma",
+	"install": {
+		"title": "Ten la app en tu pantalla de inicio",
+		"action": "Instalar la aplicación",
+		"apple": {
+			"share": "Toca <strong>Compartir</strong>, o <strong>•••</strong> y luego <strong>Compartir</strong>",
+			"home_screen": "Toca <strong>Añadir a pantalla de inicio</strong>",
+			"add": "Toca <strong>Añadir</strong>"
+		},
+		"android": {
+			"menu": "Abre el <strong>menú del navegador</strong>",
+			"home_screen": "Toca <strong>Añadir a pantalla de inicio</strong>",
+			"install": "Toca <strong>Instalar</strong>"
+		}
+	}
+}

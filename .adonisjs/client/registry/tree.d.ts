@@ -80,6 +80,11 @@ export interface ApiDefinition {
     notice: typeof routes['verification.notice']
     resend: typeof routes['verification.resend']
   }
+  phone: {
+    show: typeof routes['phone.show']
+    signIn: typeof routes['phone.sign_in']
+    install: typeof routes['phone.install']
+  }
   account: {
     show: typeof routes['account.show']
     profile: {
@@ -109,6 +114,10 @@ export interface ApiDefinition {
     google: {
       store: typeof routes['account.google.store']
       destroy: typeof routes['account.google.destroy']
+    }
+    phoneCode: {
+      store: typeof routes['account.phone_code.store']
+      show: typeof routes['account.phone_code.show']
     }
     destroy: typeof routes['account.destroy']
     oauthConnections: {

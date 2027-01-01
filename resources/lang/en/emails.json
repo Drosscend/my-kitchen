@@ -98,5 +98,12 @@
 		"unsubscribe": "Unsubscribe",
 		"relative_day": "{daysLeft, plural, =0 {today} =1 {tomorrow} one {in # day} other {in # days}}",
 		"relative_past_day": "{daysPast, plural, =1 {since yesterday} one {for # day} other {for # days}}"
+	},
+	"phone_signed_in": {
+		"subject": "A phone is signed in to your account",
+		"lead": "It signed in with the code shown on one of your devices.",
+		"phone": "Phone",
+		"advice": "Sign it out from your account page, then change your password.",
+		"action": "See my devices"
 	}
 }

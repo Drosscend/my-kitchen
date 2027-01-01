@@ -1,0 +1,34 @@
+{
+	"connect": "Połącz telefon",
+	"scan": "Zeskanuj ten kod aparatem telefonu",
+	"time_left": "{minutes, select, 0 {Jeszcze {seconds} s} other {Jeszcze {minutes} min {seconds}}}",
+	"expired": "Ten kod wygasł",
+	"unavailable": "Nie można wyświetlić kodu",
+	"renew": "Pokaż nowy kod",
+	"ready": "Twój telefon jest gotowy",
+	"done": "Gotowe",
+	"confirm_title": "Zalogować się na konto: {name}?",
+	"confirm": "Zaloguj się",
+	"switch_title": "Przejść z konta {current} na konto {name}?",
+	"switch": "Przejdź na konto: {name}",
+	"stay": "Zostań na koncie: {current}",
+	"already": "Ten telefon jest już zalogowany na konto: {name}",
+	"open": "Otwórz moją spiżarnię",
+	"invalid": "Ten kod jest już nieważny",
+	"invalid_advice": "Pokaż nowy kod na komputerze i go zeskanuj.",
+	"sign_in_otherwise": "Zaloguj się inaczej",
+	"install": {
+		"title": "Miej aplikację na ekranie początkowym",
+		"action": "Zainstaluj aplikację",
+		"apple": {
+			"share": "Stuknij <strong>Udostępnij</strong> albo <strong>•••</strong>, a potem <strong>Udostępnij</strong>",
+			"home_screen": "Stuknij <strong>Do ekranu początkowego</strong>",
+			"add": "Stuknij <strong>Dodaj</strong>"
+		},
+		"android": {
+			"menu": "Otwórz <strong>menu przeglądarki</strong>",
+			"home_screen": "Stuknij <strong>Dodaj do ekranu głównego</strong>",
+			"install": "Stuknij <strong>Zainstaluj</strong>"
+		}
+	}
+}

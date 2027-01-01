@@ -40,6 +40,10 @@
 		"application_connected": {
 			"title": "Neue App verbunden: {client}",
 			"body": "Wenn du das nicht warst, entzieh ihr den Zugriff über dein Konto."
+		},
+		"phone_signed_in": {
+			"title": "Handy angemeldet: {device}",
+			"body": "Wenn du das nicht warst, melde es über dein Konto ab."
 		}
 	},
 	"invitation": {

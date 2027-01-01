@@ -49,6 +49,8 @@ export type ScannedRoutes = {
     'google.redirect': { paramsTuple?: []; params?: {} }
     'google.callback': { paramsTuple?: []; params?: {} }
     'verification.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'phone.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'phone.sign_in': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'verification.notice': { paramsTuple?: []; params?: {} }
     'verification.resend': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
@@ -65,6 +67,9 @@ export type ScannedRoutes = {
     'account.google.destroy': { paramsTuple?: []; params?: {} }
     'account.devices.destroy_others': { paramsTuple?: []; params?: {} }
     'account.devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'account.phone_code.store': { paramsTuple?: []; params?: {} }
+    'account.phone_code.show': { paramsTuple?: []; params?: {} }
+    'phone.install': { paramsTuple?: []; params?: {} }
     'account.destroy': { paramsTuple?: []; params?: {} }
     'account.oauth_connections.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
@@ -172,12 +177,15 @@ export type ScannedRoutes = {
     'google.redirect': { paramsTuple?: []; params?: {} }
     'google.callback': { paramsTuple?: []; params?: {} }
     'verification.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'phone.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'verification.notice': { paramsTuple?: []; params?: {} }
     'account.show': { paramsTuple?: []; params?: {} }
     'account.profile.show': { paramsTuple?: []; params?: {} }
     'account.connection.show': { paramsTuple?: []; params?: {} }
     'account.devices.show': { paramsTuple?: []; params?: {} }
     'account.assistants.show': { paramsTuple?: []; params?: {} }
+    'account.phone_code.show': { paramsTuple?: []; params?: {} }
+    'phone.install': { paramsTuple?: []; params?: {} }
     'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
     'households.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.members.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -239,12 +247,15 @@ export type ScannedRoutes = {
     'google.redirect': { paramsTuple?: []; params?: {} }
     'google.callback': { paramsTuple?: []; params?: {} }
     'verification.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'phone.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'verification.notice': { paramsTuple?: []; params?: {} }
     'account.show': { paramsTuple?: []; params?: {} }
     'account.profile.show': { paramsTuple?: []; params?: {} }
     'account.connection.show': { paramsTuple?: []; params?: {} }
     'account.devices.show': { paramsTuple?: []; params?: {} }
     'account.assistants.show': { paramsTuple?: []; params?: {} }
+    'account.phone_code.show': { paramsTuple?: []; params?: {} }
+    'phone.install': { paramsTuple?: []; params?: {} }
     'households.section': { paramsTuple: [ParamValue]; params: {'section': ParamValue} }
     'households.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.members.show': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
@@ -280,12 +291,14 @@ export type ScannedRoutes = {
     'session.store': { paramsTuple?: []; params?: {} }
     'password.email': { paramsTuple?: []; params?: {} }
     'password.update': { paramsTuple?: []; params?: {} }
+    'phone.sign_in': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'verification.resend': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
     'account.profile.update': { paramsTuple?: []; params?: {} }
     'account.email.update': { paramsTuple?: []; params?: {} }
     'account.password.update': { paramsTuple?: []; params?: {} }
     'account.google.store': { paramsTuple?: []; params?: {} }
+    'account.phone_code.store': { paramsTuple?: []; params?: {} }
     'households.invitations.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'households.invitation_links.store': { paramsTuple: [ParamValue]; params: {'household': ParamValue} }
     'invitations.accept': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }

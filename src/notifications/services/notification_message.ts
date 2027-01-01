@@ -1,3 +1,4 @@
+import { deviceName } from '#identity/services/device_name';
 import { inventoryPathOf } from '#notifications/domain/expiry_alert';
 import { expiryDigestHeadline, expiryDigestSummary } from '#notifications/mails/expiry_digest_texts';
 import type { NotificationContent } from '#notifications/domain/notification';
@@ -47,5 +48,12 @@ export function notificationMessage(i18n: I18n, content: NotificationContent): P
 				url: type === 'application_connected' ? '/account/assistants' : '/account/connection',
 			};
 		}
+
+		case 'phone_signed_in':
+			return {
+				title: i18n.t('push.security.phone_signed_in.title', { device: deviceName(i18n, content) }),
+				body: i18n.t('push.security.phone_signed_in.body'),
+				url: '/account/devices',
+			};
 	}
 }

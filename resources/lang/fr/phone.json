@@ -1,0 +1,34 @@
+{
+	"connect": "Connecter un téléphone",
+	"scan": "Scanne ce code avec l’appareil photo de ton téléphone",
+	"time_left": "{minutes, select, 0 {Encore {seconds} s} other {Encore {minutes} min {seconds}}}",
+	"expired": "Ce code a expiré",
+	"unavailable": "Impossible d’afficher un code",
+	"renew": "Afficher un nouveau code",
+	"ready": "Ton téléphone est prêt",
+	"done": "Terminé",
+	"confirm_title": "Te connecter au compte de {name} ?",
+	"confirm": "Me connecter",
+	"switch_title": "Passer du compte de {current} à celui de {name} ?",
+	"switch": "Passer au compte de {name}",
+	"stay": "Rester sur celui de {current}",
+	"already": "Ce téléphone est déjà connecté au compte de {name}",
+	"open": "Ouvrir mon garde-manger",
+	"invalid": "Ce code n’est plus valable",
+	"invalid_advice": "Affiche un nouveau code sur ton ordinateur, puis scanne-le.",
+	"sign_in_otherwise": "Me connecter autrement",
+	"install": {
+		"title": "Garde l’app sur ton écran d’accueil",
+		"action": "Installer l’application",
+		"apple": {
+			"share": "Touche <strong>Partager</strong>, ou <strong>•••</strong> puis <strong>Partager</strong>",
+			"home_screen": "Touche <strong>Sur l’écran d’accueil</strong>",
+			"add": "Touche <strong>Ajouter</strong>"
+		},
+		"android": {
+			"menu": "Ouvre le <strong>menu du navigateur</strong>",
+			"home_screen": "Touche <strong>Ajouter à l’écran d’accueil</strong>",
+			"install": "Touche <strong>Installer</strong>"
+		}
+	}
+}

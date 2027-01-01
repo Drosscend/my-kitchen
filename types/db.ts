@@ -182,6 +182,13 @@ export interface PasswordResetTokens {
   user_id: string;
 }
 
+export interface PhoneSignInCodes {
+  expires_at: Timestamp;
+  session_id: string | null;
+  token_hash: string;
+  user_id: string;
+}
+
 export interface PushSubscriptions {
   auth: string;
   endpoint: string;
@@ -362,6 +369,7 @@ export interface DB {
   notifications: Notifications;
   oauth_models: OauthModels;
   password_reset_tokens: PasswordResetTokens;
+  phone_sign_in_codes: PhoneSignInCodes;
   push_subscriptions: PushSubscriptions;
   queue_jobs: QueueJobs;
   queue_schedules: QueueSchedules;

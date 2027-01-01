@@ -1,0 +1,34 @@
+{
+	"connect": "Telefoon koppelen",
+	"scan": "Scan deze code met de camera van je telefoon",
+	"time_left": "{minutes, select, 0 {Nog {seconds} s} other {Nog {minutes} min {seconds}}}",
+	"expired": "Deze code is verlopen",
+	"unavailable": "De code kan niet worden getoond",
+	"renew": "Nieuwe code tonen",
+	"ready": "Je telefoon is klaar",
+	"done": "Klaar",
+	"confirm_title": "Inloggen op het account van {name}?",
+	"confirm": "Inloggen",
+	"switch_title": "Van het account van {current} naar dat van {name}?",
+	"switch": "Naar het account van {name}",
+	"stay": "Bij dat van {current} blijven",
+	"already": "Deze telefoon is al ingelogd op het account van {name}",
+	"open": "Mijn voorraad openen",
+	"invalid": "Deze code is niet meer geldig",
+	"invalid_advice": "Toon een nieuwe code op je computer en scan die.",
+	"sign_in_otherwise": "Anders inloggen",
+	"install": {
+		"title": "Houd de app op je beginscherm",
+		"action": "App installeren",
+		"apple": {
+			"share": "Tik op <strong>Deel</strong>, of op <strong>•••</strong> en dan <strong>Deel</strong>",
+			"home_screen": "Tik op <strong>Zet op beginscherm</strong>",
+			"add": "Tik op <strong>Voeg toe</strong>"
+		},
+		"android": {
+			"menu": "Open het <strong>browsermenu</strong>",
+			"home_screen": "Tik op <strong>Toevoegen aan startscherm</strong>",
+			"install": "Tik op <strong>Installeren</strong>"
+		}
+	}
+}

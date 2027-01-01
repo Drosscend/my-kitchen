@@ -1,0 +1,34 @@
+{
+	"connect": "Connect a phone",
+	"scan": "Scan this code with your phone’s camera",
+	"time_left": "{minutes, select, 0 {{seconds} s left} other {{minutes} min {seconds} left}}",
+	"expired": "This code has expired",
+	"unavailable": "The code can’t be shown",
+	"renew": "Show a new code",
+	"ready": "Your phone is ready",
+	"done": "Done",
+	"confirm_title": "Sign in to {name}’s account?",
+	"confirm": "Sign in",
+	"switch_title": "Switch from {current}’s account to {name}’s?",
+	"switch": "Switch to {name}’s account",
+	"stay": "Stay on {current}’s account",
+	"already": "This phone is already signed in to {name}’s account",
+	"open": "Open my pantry",
+	"invalid": "This code is no longer valid",
+	"invalid_advice": "Show a new code on your computer, then scan it.",
+	"sign_in_otherwise": "Sign in another way",
+	"install": {
+		"title": "Keep the app on your home screen",
+		"action": "Install the app",
+		"apple": {
+			"share": "Tap <strong>Share</strong>, or <strong>•••</strong> then <strong>Share</strong>",
+			"home_screen": "Tap <strong>Add to Home Screen</strong>",
+			"add": "Tap <strong>Add</strong>"
+		},
+		"android": {
+			"menu": "Open the <strong>browser menu</strong>",
+			"home_screen": "Tap <strong>Add to Home screen</strong>",
+			"install": "Tap <strong>Install</strong>"
+		}
+	}
+}

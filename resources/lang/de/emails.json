@@ -98,5 +98,12 @@
 		"unsubscribe": "Abbestellen",
 		"relative_day": "{daysLeft, plural, =0 {heute} =1 {morgen} one {in # Tag} other {in # Tagen}}",
 		"relative_past_day": "{daysPast, plural, =1 {seit gestern} one {seit # Tag} other {seit # Tagen}}"
+	},
+	"phone_signed_in": {
+		"subject": "Ein Handy ist bei deinem Konto angemeldet",
+		"lead": "Es hat sich mit dem Code angemeldet, den eines deiner Geräte gezeigt hat.",
+		"phone": "Handy",
+		"advice": "Melde es auf deiner Kontoseite ab und ändere dann dein Passwort.",
+		"action": "Meine Geräte ansehen"
 	}
 }

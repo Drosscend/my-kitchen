@@ -29,6 +29,18 @@ export class SessionRepository {
 			.execute();
 	}
 
+	async exists(userId: UserIdentifier, id: SessionIdentifier) {
+		const record = await this.transactions
+			.currentDatabase()
+			.selectFrom('sessions')
+			.select('id')
+			.where('user_id', '=', userId.toString())
+			.where('id', '=', id.toString())
+			.executeTakeFirst();
+
+		return record !== undefined;
+	}
+
 	async recordUse(id: SessionIdentifier, usedAt: Date) {
 		await this.transactions
 			.currentDatabase()

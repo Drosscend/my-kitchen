@@ -1,0 +1,34 @@
+{
+	"connect": "Handy verbinden",
+	"scan": "Scanne diesen Code mit der Kamera deines Handys",
+	"time_left": "{minutes, select, 0 {Noch {seconds} s} other {Noch {minutes} min {seconds}}}",
+	"expired": "Dieser Code ist abgelaufen",
+	"unavailable": "Der Code kann nicht angezeigt werden",
+	"renew": "Neuen Code anzeigen",
+	"ready": "Dein Handy ist bereit",
+	"done": "Fertig",
+	"confirm_title": "Beim Konto von {name} anmelden?",
+	"confirm": "Anmelden",
+	"switch_title": "Vom Konto von {current} zu dem von {name} wechseln?",
+	"switch": "Zum Konto von {name} wechseln",
+	"stay": "Beim Konto von {current} bleiben",
+	"already": "Dieses Handy ist schon beim Konto von {name} angemeldet",
+	"open": "Meinen Vorrat öffnen",
+	"invalid": "Dieser Code ist nicht mehr gültig",
+	"invalid_advice": "Zeig auf deinem Computer einen neuen Code an und scanne ihn.",
+	"sign_in_otherwise": "Anders anmelden",
+	"install": {
+		"title": "Behalte die App auf deinem Startbildschirm",
+		"action": "App installieren",
+		"apple": {
+			"share": "Tippe auf <strong>Teilen</strong> oder auf <strong>•••</strong> und dann <strong>Teilen</strong>",
+			"home_screen": "Tippe auf <strong>Zum Home-Bildschirm</strong>",
+			"add": "Tippe auf <strong>Hinzufügen</strong>"
+		},
+		"android": {
+			"menu": "Öffne das <strong>Browsermenü</strong>",
+			"home_screen": "Tippe auf <strong>Zum Startbildschirm hinzufügen</strong>",
+			"install": "Tippe auf <strong>Installieren</strong>"
+		}
+	}
+}

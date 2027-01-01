@@ -1,0 +1,34 @@
+{
+	"connect": "Conectar um celular",
+	"scan": "Escaneie este código com a câmera do celular",
+	"time_left": "{minutes, select, 0 {Faltam {seconds} s} other {Faltam {minutes} min {seconds}}}",
+	"expired": "Este código expirou",
+	"unavailable": "Não foi possível mostrar o código",
+	"renew": "Mostrar um novo código",
+	"ready": "Seu celular está pronto",
+	"done": "Concluir",
+	"confirm_title": "Entrar na conta de {name}?",
+	"confirm": "Entrar",
+	"switch_title": "Passar da conta de {current} para a de {name}?",
+	"switch": "Passar para a conta de {name}",
+	"stay": "Ficar na de {current}",
+	"already": "Este celular já está conectado à conta de {name}",
+	"open": "Abrir minha despensa",
+	"invalid": "Este código não é mais válido",
+	"invalid_advice": "Mostre um novo código no computador e escaneie.",
+	"sign_in_otherwise": "Entrar de outro jeito",
+	"install": {
+		"title": "Deixe o app na sua tela de início",
+		"action": "Instalar o aplicativo",
+		"apple": {
+			"share": "Toque em <strong>Compartilhar</strong>, ou em <strong>•••</strong> e depois <strong>Compartilhar</strong>",
+			"home_screen": "Toque em <strong>Adicionar à Tela de Início</strong>",
+			"add": "Toque em <strong>Adicionar</strong>"
+		},
+		"android": {
+			"menu": "Abra o <strong>menu do navegador</strong>",
+			"home_screen": "Toque em <strong>Adicionar à tela inicial</strong>",
+			"install": "Toque em <strong>Instalar</strong>"
+		}
+	}
+}

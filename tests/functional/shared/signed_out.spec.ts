@@ -28,6 +28,8 @@ const publicRoutes = new Set([
 	'GET /auth/google/callback',
 	'GET /verify-email/:token',
 	'GET /invitations/:token',
+	'GET /phone/:token',
+	'POST /phone/:token',
 	'GET /notifications/unsubscribe/:token',
 	'POST /notifications/unsubscribe/:token',
 	'GET /cook/join',

@@ -40,6 +40,10 @@
 		"application_connected": {
 			"title": "Nieuwe app gekoppeld: {client}",
 			"body": "Was jij dit niet? Trek de toegang in via je account."
+		},
+		"phone_signed_in": {
+			"title": "Telefoon ingelogd: {device}",
+			"body": "Was jij dit niet? Log hem uit via je account."
 		}
 	},
 	"invitation": {

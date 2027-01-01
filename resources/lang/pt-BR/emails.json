@@ -98,5 +98,12 @@
 		"unsubscribe": "Cancelar inscrição",
 		"relative_day": "{daysLeft, plural, =0 {hoje} =1 {amanhã} one {em # dia} other {em # dias}}",
 		"relative_past_day": "{daysPast, plural, =1 {desde ontem} one {há # dia} other {há # dias}}"
+	},
+	"phone_signed_in": {
+		"subject": "Um celular está conectado à sua conta",
+		"lead": "Ele entrou com o código mostrado em um dos seus aparelhos.",
+		"phone": "Celular",
+		"advice": "Desconecte-o na página da sua conta e depois altere sua senha.",
+		"action": "Ver meus aparelhos"
 	}
 }

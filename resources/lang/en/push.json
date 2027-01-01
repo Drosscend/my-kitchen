@@ -40,6 +40,10 @@
 		"application_connected": {
 			"title": "New app connected: {client}",
 			"body": "If it wasn’t you, revoke it from your account."
+		},
+		"phone_signed_in": {
+			"title": "Phone signed in: {device}",
+			"body": "If it wasn’t you, sign it out from your account."
 		}
 	},
 	"invitation": {

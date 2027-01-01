@@ -278,6 +278,18 @@ const routes = {
     tokens: [[0,"verify-email"],[1,"token"]],
     types: placeholder as Registry['verification.verify']['types'],
   },
+  'phone.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/phone/:token',
+    tokens: [[0,"phone"],[1,"token"]],
+    types: placeholder as Registry['phone.show']['types'],
+  },
+  'phone.sign_in': {
+    methods: ["POST"],
+    pattern: '/phone/:token',
+    tokens: [[0,"phone"],[1,"token"]],
+    types: placeholder as Registry['phone.sign_in']['types'],
+  },
   'verification.notice': {
     methods: ["GET","HEAD"],
     pattern: '/verify-email',
@@ -373,6 +385,24 @@ const routes = {
     pattern: '/account/devices/:id',
     tokens: [[0,"account"],[0,"devices"],[1,"id"]],
     types: placeholder as Registry['account.devices.destroy']['types'],
+  },
+  'account.phone_code.store': {
+    methods: ["POST"],
+    pattern: '/account/phone-code',
+    tokens: [[0,"account"],[0,"phone-code"]],
+    types: placeholder as Registry['account.phone_code.store']['types'],
+  },
+  'account.phone_code.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/account/phone-code',
+    tokens: [[0,"account"],[0,"phone-code"]],
+    types: placeholder as Registry['account.phone_code.show']['types'],
+  },
+  'phone.install': {
+    methods: ["GET","HEAD"],
+    pattern: '/install',
+    tokens: [[0,"install"]],
+    types: placeholder as Registry['phone.install']['types'],
   },
   'account.destroy': {
     methods: ["DELETE"],

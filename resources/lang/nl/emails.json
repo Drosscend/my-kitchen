@@ -98,5 +98,12 @@
 		"unsubscribe": "Uitschrijven",
 		"relative_day": "{daysLeft, plural, =0 {vandaag} =1 {morgen} one {over # dag} other {over # dagen}}",
 		"relative_past_day": "{daysPast, plural, =1 {sinds gisteren} one {al # dag} other {al # dagen}}"
+	},
+	"phone_signed_in": {
+		"subject": "Er is een telefoon ingelogd op je account",
+		"lead": "Die logde in met de code op een van je apparaten.",
+		"phone": "Telefoon",
+		"advice": "Log hem uit op je accountpagina en wijzig daarna je wachtwoord.",
+		"action": "Mijn apparaten bekijken"
 	}
 }

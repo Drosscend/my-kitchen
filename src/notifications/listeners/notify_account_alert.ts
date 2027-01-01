@@ -9,6 +9,8 @@ function contentOf({ user, change }: AccountAlert): NotificationContent {
 			return { type: change.type, email: user.email };
 		case 'application_connected':
 			return { type: change.type, client: change.clientName };
+		case 'phone_signed_in':
+			return { type: change.type, ...change.device };
 		default:
 			return { type: change.type };
 	}

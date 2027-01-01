@@ -1,0 +1,34 @@
+{
+	"connect": "Collega un telefono",
+	"scan": "Inquadra questo codice con la fotocamera del telefono",
+	"time_left": "{minutes, select, 0 {Ancora {seconds} s} other {Ancora {minutes} min {seconds}}}",
+	"expired": "Questo codice è scaduto",
+	"unavailable": "Impossibile mostrare il codice",
+	"renew": "Mostra un nuovo codice",
+	"ready": "Il tuo telefono è pronto",
+	"done": "Fatto",
+	"confirm_title": "Accedere all’account di {name}?",
+	"confirm": "Accedi",
+	"switch_title": "Passare dall’account di {current} a quello di {name}?",
+	"switch": "Passa all’account di {name}",
+	"stay": "Resta su quello di {current}",
+	"already": "Questo telefono è già connesso all’account di {name}",
+	"open": "Apri la mia dispensa",
+	"invalid": "Questo codice non è più valido",
+	"invalid_advice": "Mostra un nuovo codice sul computer, poi inquadralo.",
+	"sign_in_otherwise": "Accedi in un altro modo",
+	"install": {
+		"title": "Tieni l’app nella schermata Home",
+		"action": "Installa l’app",
+		"apple": {
+			"share": "Tocca <strong>Condividi</strong>, oppure <strong>•••</strong> e poi <strong>Condividi</strong>",
+			"home_screen": "Tocca <strong>Aggiungi alla schermata Home</strong>",
+			"add": "Tocca <strong>Aggiungi</strong>"
+		},
+		"android": {
+			"menu": "Apri il <strong>menu del browser</strong>",
+			"home_screen": "Tocca <strong>Aggiungi a schermata Home</strong>",
+			"install": "Tocca <strong>Installa</strong>"
+		}
+	}
+}

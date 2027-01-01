@@ -16,6 +16,8 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Password reset token**: a single use, hashed link mailed to a user who forgot their password. A change of password or address ends it.
 
+**Phone sign-in code**: a single use, hashed link shown as a QR code on a signed-in device ("Connecter un téléphone"), valid two minutes, which signs a phone in to the same account once its user confirms. A new code, a new password or a device signed out ends it ([ADR 0023](docs/adr/0023-sign-a-phone-in-with-a-code.md)).
+
 **Connected application**: an assistant the user authorized on the consent page to call the MCP endpoint, an OAuth connection in the code. Revoked from the account page.
 
 ## Households

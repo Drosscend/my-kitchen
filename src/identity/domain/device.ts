@@ -1,3 +1,8 @@
+export interface Device {
+	browser: string | null;
+	system: string | null;
+}
+
 const BROWSERS = [
 	['Edg/', 'Edge'],
 	['SamsungBrowser/', 'Samsung Internet'],
@@ -20,7 +25,7 @@ const SYSTEMS = [
 /**
  * The order matters: Edge and Samsung Internet also claim to be Chrome, and Chrome to be Safari.
  */
-export function deviceOf(userAgent: string) {
+export function deviceOf(userAgent: string): Device {
 	const nameIn = (names: string[][]) => names.find(([token]) => userAgent.includes(token))?.[1] ?? null;
 
 	return { browser: nameIn(BROWSERS), system: nameIn(SYSTEMS) };
