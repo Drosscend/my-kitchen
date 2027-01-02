@@ -15,11 +15,15 @@ export default class InventoryController {
 		private readonly priceBook: PriceBookQuery,
 	) {}
 
-	/**
-	 * The browser writes the `pantry-welcome` cookie, in plain text, once the welcome dialog is closed.
-	 */
-	async render({ auth, householdId, inertia, request }: HttpContext) {
+	async render({ auth, householdId, inertia, response, session }: HttpContext) {
 		const user = auth.getUserOrFail();
+
+		if (!user.isWelcomed) {
+			session.reflash();
+
+			return response.redirect().toRoute('welcome.show');
+		}
+
 		const ingredients = await this.inventory.execute(user, { householdId: householdId.toString() });
 
 		const prices = await this.priceBook.execute(user, householdId);
@@ -36,7 +40,6 @@ export default class InventoryController {
 			commonProducts: inertia.once(() => CommonProductTransformer.transform(commonProducts(user.locale)), {
 				key: `commonProducts.${user.locale}`,
 			}),
-			showWelcome: ingredients.length === 0 && !request.plainCookie('pantry-welcome', { encoded: false }),
 		});
 	}
 }

@@ -1,14 +1,69 @@
 {
-	"title": "Where to start?",
-	"ingredient": "Add an ingredient",
-	"ingredient_why": "What expires first comes first.",
-	"shopping": "Make your shopping list",
-	"shopping_why": "What you buy fills the pantry.",
-	"recipe": "Add a recipe",
-	"recipe_why": "Each step shows its quantities.",
-	"household": "Invite your household",
-	"household_why": "An email or a link is all it takes.",
-	"assistant": "Connect Claude or ChatGPT",
-	"assistant_why": "One photo of the shopping, and it takes note.",
-	"later": "Later"
+	"page": "Welcome",
+	"skip": "Skip",
+	"next": "Next",
+	"previous": "Previous step",
+	"steps": "Steps",
+	"step": "Step {step} of {count}",
+	"invited": "{name} invited you to their household",
+	"hello": {
+		"title": "Welcome home",
+		"lead": "Your name, your face, and <mark>this pantry is yours</mark>.",
+		"first_name": "Your first name",
+		"all_avatars": "See all {count} avatars"
+	},
+	"reasons": {
+		"title": "{name}, what would help you most?",
+		"lead": "Pick everything that speaks to you, <mark>we’ll start there</mark>.",
+		"pantry": "Waste less",
+		"pantry_why": "Know what’s urgent before it’s too late",
+		"shopping": "Shop smarter",
+		"shopping_why": "Forget nothing, buy nothing twice",
+		"recipe": "Know what to cook",
+		"recipe_why": "Start from what I already have",
+		"prices": "Follow my spending",
+		"prices_why": "See which prices go up"
+	},
+	"pantry": {
+		"title": "No more forgotten avocados",
+		"lead": "Note what you have, with its date. <mark>What’s urgent moves to the top</mark>, and <mark>at 8 am, a reminder is waiting</mark> by email or notification.",
+		"undated_title": "You know what you have",
+		"undated_lead": "Without dates, the app counts <mark>what you have and what’s missing</mark>. It sends you no reminder.",
+		"tip_household": "Detergent, toilet paper, pet food: the whole house has its place here.",
+		"tip_typing": "Type “avocados”: the aisle and the quantity are already suggested.",
+		"tip_frozen": "Freezing it? The date is paused."
+	},
+	"shopping": {
+		"title": "Shopping with nothing forgotten",
+		"lead": "A finished product <mark>adds itself to your list</mark>. You tick it in the shop and, back home, <mark>everything is put away in one go</mark>.",
+		"tip_cheapest": "You see <mark>the cheapest shop</mark>, from your latest purchases.",
+		"tip_prices": "Scan your receipt when you put things away: <mark>every price is remembered</mark>.",
+		"tip_receipt": "Scan your receipt when you put things away, the app reads your purchases.",
+		"tip_aisles": "The list follows the aisles, no more going back and forth."
+	},
+	"recipe": {
+		"title": "What’s for dinner tonight?",
+		"lead": "Each recipe shows <mark>what you already have</mark> and puts <mark>the rest on your list</mark>. In the kitchen, the quantities follow you at every step.",
+		"tip_cost": "You know <mark>what a serving costs</mark>, from your latest purchases.",
+		"tip_guests": "Your family and friends follow the recipe on their phone, without an account.",
+		"tip_assistant": "Your favourite AI can write the recipe for you."
+	},
+	"prices": {
+		"title": "Where does the food money go?",
+		"lead": "Take <mark>a photo of your receipt</mark>: the app follows the price of each product and shows you <mark>what goes up and what goes down</mark>.",
+		"off_title": "Shopping without counting",
+		"off_lead": "Without prices, the app keeps <mark>your shopping trips</mark>, but shows no amount.",
+		"tip_dearest": "You know <mark>what costs you the most</mark>.",
+		"tip_season": "Every fruit and vegetable has <mark>its best season</mark>.",
+		"tip_check": "You check every receipt before saving it."
+	},
+	"phone": {
+		"computer_title": "Take your list to the shop",
+		"computer_lead": "Scan this code with your phone’s camera: it signs in <mark>without a password</mark>.",
+		"tip_store": "No need for the App Store or Google Play.",
+		"tip_reminders": "Once there, turn on notifications for your 8 am reminders.",
+		"tip_household": "Once there, turn on notifications to follow your household.",
+		"phone_title": "Keep the app within reach",
+		"phone_lead": "On your home screen, it opens <mark>with a single tap</mark>."
+	}
 }

@@ -1,14 +1,69 @@
 {
-	"title": "Par quoi commencer ?",
-	"ingredient": "Ajouter un ingrédient",
-	"ingredient_why": "Ce qui périme passe en premier.",
-	"shopping": "Faire ta liste de courses",
-	"shopping_why": "Tes achats remplissent le garde-manger.",
-	"recipe": "Ajouter une recette",
-	"recipe_why": "Chaque étape affiche ses quantités.",
-	"household": "Inviter ton foyer",
-	"household_why": "Un e-mail ou un lien suffit.",
-	"assistant": "Brancher Claude ou ChatGPT",
-	"assistant_why": "Une photo des courses, et il les note.",
-	"later": "Plus tard"
+	"page": "Bienvenue",
+	"skip": "Passer",
+	"next": "Suivant",
+	"previous": "Étape précédente",
+	"steps": "Étapes",
+	"step": "Étape {step} sur {count}",
+	"invited": "{name} t’a invité dans son foyer",
+	"hello": {
+		"title": "Bienvenue chez toi",
+		"lead": "Ton prénom, ta bouille, et <mark>ce garde-manger est à toi</mark>.",
+		"first_name": "Ton prénom",
+		"all_avatars": "Voir les {count} avatars"
+	},
+	"reasons": {
+		"title": "{name}, qu’est-ce qui t’aiderait le plus ?",
+		"lead": "Choisis tout ce qui te parle, <mark>on commencera par là</mark>.",
+		"pantry": "Jeter moins",
+		"pantry_why": "Savoir ce qui presse avant qu’il soit trop tard",
+		"shopping": "Mieux faire mes courses",
+		"shopping_why": "Ne rien oublier, ne rien acheter en double",
+		"recipe": "Savoir quoi cuisiner",
+		"recipe_why": "Partir de ce que j’ai déjà",
+		"prices": "Suivre mes dépenses",
+		"prices_why": "Voir les prix qui montent"
+	},
+	"pantry": {
+		"title": "Fini, les avocats oubliés",
+		"lead": "Note ce que tu as, avec sa date. <mark>Ce qui presse remonte en haut</mark>, et <mark>à 8 h, un rappel t’attend</mark> par e-mail ou notification.",
+		"undated_title": "Tu sais ce que tu as",
+		"undated_lead": "Sans les dates, l’app compte <mark>ce que tu as et ce qui manque</mark>. Elle ne t’envoie aucun rappel.",
+		"tip_household": "Lessive, papier toilette, croquettes : toute la maison y a sa place.",
+		"tip_typing": "Tape « avocats » : le rayon et la quantité sont déjà proposés.",
+		"tip_frozen": "Tu congèles ? La date se met en pause."
+	},
+	"shopping": {
+		"title": "Des courses sans rien oublier",
+		"lead": "Un produit terminé <mark>s’ajoute tout seul à ta liste</mark>. Tu coches au magasin et, de retour, <mark>tout se range d’un seul geste</mark>.",
+		"tip_cheapest": "Tu vois <mark>le magasin le moins cher</mark>, d’après tes derniers achats.",
+		"tip_prices": "Scanne ton ticket au moment de ranger : <mark>chaque prix est retenu</mark>.",
+		"tip_receipt": "Scanne ton ticket au moment de ranger, l’app y lit tes achats.",
+		"tip_aisles": "La liste suit les rayons, tu ne fais plus d’allers-retours."
+	},
+	"recipe": {
+		"title": "On mange quoi ce soir ?",
+		"lead": "Chaque recette te montre <mark>ce que tu as déjà</mark> et met <mark>le reste sur ta liste</mark>. En cuisine, les quantités te suivent à chaque étape.",
+		"tip_cost": "Tu sais <mark>combien coûte une portion</mark>, d’après tes derniers achats.",
+		"tip_guests": "Tes proches suivent la recette sur leur téléphone, sans compte.",
+		"tip_assistant": "Ton IA préférée peut écrire la recette pour toi."
+	},
+	"prices": {
+		"title": "Où part l’argent des courses ?",
+		"lead": "Prends <mark>ton ticket en photo</mark> : l’app suit le prix de chaque produit et te montre <mark>ce qui monte et ce qui baisse</mark>.",
+		"off_title": "Des courses sans compter",
+		"off_lead": "Sans les prix, l’app garde <mark>tes passages en magasin</mark>, mais n’affiche aucun montant.",
+		"tip_dearest": "Tu sais <mark>ce qui te coûte le plus</mark>.",
+		"tip_season": "Chaque fruit et légume a <mark>sa meilleure saison</mark>.",
+		"tip_check": "Tu vérifies chaque ticket avant d’enregistrer."
+	},
+	"phone": {
+		"computer_title": "Emmène ta liste au magasin",
+		"computer_lead": "Scanne ce code avec l’appareil photo de ton téléphone : il se connecte <mark>sans mot de passe</mark>.",
+		"tip_store": "Pas besoin de l’App Store ni de Google Play.",
+		"tip_reminders": "Une fois dessus, active les notifications pour tes rappels de 8 h.",
+		"tip_household": "Une fois dessus, active les notifications pour suivre ton foyer.",
+		"phone_title": "Garde l’app à portée de pouce",
+		"phone_lead": "Sur ton écran d’accueil, elle s’ouvre <mark>d’un seul geste</mark>."
+	}
 }

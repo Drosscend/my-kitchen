@@ -20,6 +20,7 @@ interface UserProperties {
 	avatar: AvatarName;
 	locale: Locale;
 	timeZone: string;
+	welcomedAt: Date | null;
 }
 
 export interface InvalidFirstNameError {
@@ -87,6 +88,13 @@ export class User extends Entity<UserProperties> {
 
 	get timeZone() {
 		return this.props.timeZone;
+	}
+
+	/**
+	 * Whether the account went through the welcome, to its end or not.
+	 */
+	get isWelcomed() {
+		return this.props.welcomedAt !== null;
 	}
 
 	static create(properties: UserProperties) {

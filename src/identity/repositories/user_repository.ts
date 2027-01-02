@@ -178,6 +178,19 @@ export class UserRepository {
 			.execute();
 	}
 
+	/**
+	 * Only the first time counts.
+	 */
+	async markWelcomed(id: UserIdentifier, welcomedAt: Date) {
+		await this.transactions
+			.currentDatabase()
+			.updateTable('users')
+			.set({ welcomed_at: welcomedAt, updated_at: welcomedAt })
+			.where('id', '=', id.toString())
+			.where('welcomed_at', 'is', null)
+			.execute();
+	}
+
 	async updatePassword(id: UserIdentifier, passwordHash: string) {
 		const record = await this.transactions
 			.currentDatabase()
@@ -230,6 +243,7 @@ export class UserRepository {
 			avatar: avatarOf(record.avatar),
 			locale: localeOf(record.locale),
 			timeZone: record.time_zone,
+			welcomedAt: record.welcomed_at,
 		});
 	}
 }

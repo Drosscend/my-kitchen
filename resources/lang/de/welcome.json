@@ -1,14 +1,69 @@
 {
-	"title": "Womit fängst du an?",
-	"ingredient": "Zutat hinzufügen",
-	"ingredient_why": "Was abläuft, kommt zuerst dran.",
-	"shopping": "Einkaufsliste schreiben",
-	"shopping_why": "Dein Einkauf füllt den Vorrat.",
-	"recipe": "Rezept hinzufügen",
-	"recipe_why": "Jeder Schritt zeigt seine Mengen.",
-	"household": "Deinen Haushalt einladen",
-	"household_why": "Eine E-Mail oder ein Link genügt.",
-	"assistant": "Claude oder ChatGPT verbinden",
-	"assistant_why": "Ein Foto vom Einkauf, und alles ist notiert.",
-	"later": "Später"
+	"page": "Willkommen",
+	"skip": "Überspringen",
+	"next": "Weiter",
+	"previous": "Vorheriger Schritt",
+	"steps": "Schritte",
+	"step": "Schritt {step} von {count}",
+	"invited": "{name} hat dich in den eigenen Haushalt eingeladen",
+	"hello": {
+		"title": "Willkommen zu Hause",
+		"lead": "Dein Name, dein Gesicht, und <mark>dieser Vorrat gehört dir</mark>.",
+		"first_name": "Dein Vorname",
+		"all_avatars": "Alle {count} Avatare ansehen"
+	},
+	"reasons": {
+		"title": "{name}, was würde dir am meisten helfen?",
+		"lead": "Wähle alles, was zu dir passt, <mark>damit fangen wir an</mark>.",
+		"pantry": "Weniger wegwerfen",
+		"pantry_why": "Wissen, was dringend ist, bevor es zu spät ist",
+		"shopping": "Besser einkaufen",
+		"shopping_why": "Nichts vergessen, nichts doppelt kaufen",
+		"recipe": "Wissen, was ich koche",
+		"recipe_why": "Mit dem, was schon da ist",
+		"prices": "Meine Ausgaben verfolgen",
+		"prices_why": "Sehen, welche Preise steigen"
+	},
+	"pantry": {
+		"title": "Schluss mit vergessenen Avocados",
+		"lead": "Notiere, was du hast, mit Datum. <mark>Dringendes rückt nach oben</mark>, und <mark>um 8 Uhr wartet eine Erinnerung</mark> per E-Mail oder Mitteilung.",
+		"undated_title": "Du weißt, was du hast",
+		"undated_lead": "Ohne Daten zählt die App, <mark>was du hast und was fehlt</mark>. Sie schickt dir keine Erinnerung.",
+		"tip_household": "Waschmittel, Toilettenpapier, Tierfutter: Das ganze Haus hat hier Platz.",
+		"tip_typing": "Tippe „Avocados“: Regal und Menge werden schon vorgeschlagen.",
+		"tip_frozen": "Du frierst ein? Das Datum pausiert."
+	},
+	"shopping": {
+		"title": "Einkaufen, ohne etwas zu vergessen",
+		"lead": "Was aufgebraucht ist, <mark>landet von selbst auf deiner Liste</mark>. Du hakst im Laden ab, und zu Hause <mark>ist alles mit einem Tipp verstaut</mark>.",
+		"tip_cheapest": "Du siehst <mark>den günstigsten Laden</mark>, nach deinen letzten Einkäufen.",
+		"tip_prices": "Scanne beim Verstauen deinen Kassenbon: <mark>Jeder Preis wird gemerkt</mark>.",
+		"tip_receipt": "Scanne beim Verstauen deinen Kassenbon, die App liest deine Einkäufe.",
+		"tip_aisles": "Die Liste folgt den Regalen, kein Hin und Her mehr."
+	},
+	"recipe": {
+		"title": "Was gibt es heute Abend?",
+		"lead": "Jedes Rezept zeigt dir, <mark>was du schon hast</mark>, und setzt <mark>den Rest auf deine Liste</mark>. Beim Kochen begleiten dich die Mengen bei jedem Schritt.",
+		"tip_cost": "Du weißt, <mark>was eine Portion kostet</mark>, nach deinen letzten Einkäufen.",
+		"tip_guests": "Deine Lieben folgen dem Rezept auf ihrem Handy, ohne Konto.",
+		"tip_assistant": "Deine Lieblings-KI kann das Rezept für dich schreiben."
+	},
+	"prices": {
+		"title": "Wo bleibt das Geld für den Einkauf?",
+		"lead": "<mark>Fotografiere deinen Kassenbon</mark>: Die App verfolgt den Preis jedes Produkts und zeigt dir, <mark>was steigt und was fällt</mark>.",
+		"off_title": "Einkaufen ohne Rechnen",
+		"off_lead": "Ohne Preise merkt sich die App <mark>deine Einkäufe</mark>, zeigt aber keine Beträge.",
+		"tip_dearest": "Du weißt, <mark>was dich am meisten kostet</mark>.",
+		"tip_season": "Jedes Obst und Gemüse hat <mark>seine beste Saison</mark>.",
+		"tip_check": "Du prüfst jeden Kassenbon vor dem Speichern."
+	},
+	"phone": {
+		"computer_title": "Nimm deine Liste mit in den Laden",
+		"computer_lead": "Scanne diesen Code mit der Kamera deines Handys: Es meldet sich <mark>ohne Passwort</mark> an.",
+		"tip_store": "App Store oder Google Play brauchst du nicht.",
+		"tip_reminders": "Schalte dort die Mitteilungen für deine 8-Uhr-Erinnerungen ein.",
+		"tip_household": "Schalte dort die Mitteilungen ein, um deinem Haushalt zu folgen.",
+		"phone_title": "Hab die App immer griffbereit",
+		"phone_lead": "Auf deinem Startbildschirm öffnet sie sich <mark>mit einem Tipp</mark>."
+	}
 }

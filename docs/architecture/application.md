@@ -12,7 +12,7 @@ inertia/            pages, layouts, components, browser state
 
 The capabilities are `identity`, `households` (the people sharing a kitchen), `inventory` (pantry and shopping list), `recipes`, `cooking` and `notifications`. `oxlint.config.ts` checks the direction of their dependencies ([ADR 0015](../adr/0015-one-way-dependencies-between-capabilities.md)).
 
-`app/shared` and `src/shared` hold what several capabilities need, `src/core` the domain building blocks and the plain functions the server and the browser share, the only code of `src` a page imports. `app/mcp` adapts the MCP SDK to the same Actions and Queries as the pages, and `app/oauth` mounts the authorization server that issues its tokens. `config`, `start`, `commands` and `database` keep their AdonisJS roles.
+`app/shared` and `src/shared` hold what several capabilities need, `src/core` the domain building blocks and the plain functions the server and the browser share, the only code of `src` a page imports. `app/mcp` adapts the MCP SDK to the same Actions and Queries as the pages, `app/oauth` mounts the authorization server that issues its tokens, and `app/welcome` holds the steps that come before the first pantry, which read several capabilities ([ADR 0024](../adr/0024-welcome-with-the-components-of-the-application.md)). `config`, `start`, `commands` and `database` keep their AdonisJS roles.
 
 ## A page
 

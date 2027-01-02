@@ -6,7 +6,6 @@ import { InventoryList } from '~/components/inventory_list';
 import { InventoryToolbar } from '~/components/inventory_toolbar';
 import { Page, PageHeader } from '~/components/page';
 import { UrgentShelf } from '~/components/urgent_shelf';
-import { WelcomeDialog } from '~/components/welcome_dialog';
 import { type Catalog, type CommonProduct, type Ingredient } from '~/lib/catalog';
 import { usePressedStock } from '~/lib/stock_presses';
 import { useTranslate } from '~/lib/translate';
@@ -17,10 +16,9 @@ type PageProps = InertiaProps<{
 	ingredients: Ingredient[];
 	catalog: Catalog;
 	commonProducts: CommonProduct[];
-	showWelcome: boolean;
 }>;
 
-export default function Inventory({ ingredients: stored, catalog, commonProducts, showWelcome }: PageProps) {
+export default function Inventory({ ingredients: stored, catalog, commonProducts }: PageProps) {
 	const t = useTranslate();
 	const { url } = usePage();
 	const ingredients = usePressedStock(stored);
@@ -86,7 +84,6 @@ export default function Inventory({ ingredients: stored, catalog, commonProducts
 				{linked && (
 					<IngredientDialog ingredient={linked} catalog={catalog} open={isLinkedOpen} onOpenChange={setLinkedOpen} />
 				)}
-				<WelcomeDialog defaultOpen={showWelcome} onAddIngredient={() => setAdding(true)} />
 			</Page>
 		</>
 	);

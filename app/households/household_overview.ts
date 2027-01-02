@@ -14,7 +14,7 @@ export class HouseholdOverview {
 		private readonly householdAlerts: HouseholdAlertsQuery,
 	) {}
 
-	async execute({ auth, householdId }: HttpContext) {
+	async execute({ auth, householdId }: Pick<HttpContext, 'auth' | 'householdId'>) {
 		const user = auth.getUserOrFail();
 
 		const [household, alerts] = await Promise.all([

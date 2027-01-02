@@ -1,14 +1,69 @@
 {
-	"title": "Da dove cominciamo?",
-	"ingredient": "Aggiungi un ingrediente",
-	"ingredient_why": "Quello che scade prima passa davanti.",
-	"shopping": "Fai la lista della spesa",
-	"shopping_why": "I tuoi acquisti riempiono la dispensa.",
-	"recipe": "Aggiungi una ricetta",
-	"recipe_why": "Ogni passaggio mostra le sue quantità.",
-	"household": "Invita chi vive con te",
-	"household_why": "Basta un’email o un link.",
-	"assistant": "Collega Claude o ChatGPT",
-	"assistant_why": "Una foto della spesa, e prende nota.",
-	"later": "Più tardi"
+	"page": "Benvenuto",
+	"skip": "Salta",
+	"next": "Avanti",
+	"previous": "Passo precedente",
+	"steps": "Passi",
+	"step": "Passo {step} di {count}",
+	"invited": "{name} ti ha invitato nella sua casa",
+	"hello": {
+		"title": "Benvenuto a casa tua",
+		"lead": "Il tuo nome, la tua faccia, e <mark>questa dispensa è tua</mark>.",
+		"first_name": "Il tuo nome",
+		"all_avatars": "Vedi i {count} avatar"
+	},
+	"reasons": {
+		"title": "{name}, cosa ti aiuterebbe di più?",
+		"lead": "Scegli tutto quello che fa per te, <mark>cominceremo da lì</mark>.",
+		"pantry": "Sprecare meno",
+		"pantry_why": "Sapere cosa è urgente prima che sia tardi",
+		"shopping": "Fare meglio la spesa",
+		"shopping_why": "Non dimenticare niente, non comprare doppioni",
+		"recipe": "Sapere cosa cucinare",
+		"recipe_why": "Partire da quello che ho già",
+		"prices": "Seguire le mie spese",
+		"prices_why": "Vedere i prezzi che salgono"
+	},
+	"pantry": {
+		"title": "Basta avocado dimenticati",
+		"lead": "Segna quello che hai, con la sua data. <mark>Ciò che è urgente sale in cima</mark> e <mark>alle 8 ti aspetta un promemoria</mark> via e-mail o notifica.",
+		"undated_title": "Sai cosa hai",
+		"undated_lead": "Senza le date, l’app conta <mark>quello che hai e quello che manca</mark>. Non ti invia nessun promemoria.",
+		"tip_household": "Detersivo, carta igienica, crocchette: tutta la casa ci trova posto.",
+		"tip_typing": "Scrivi “avocado”: il reparto e la quantità sono già proposti.",
+		"tip_frozen": "Lo congeli? La data va in pausa."
+	},
+	"shopping": {
+		"title": "La spesa senza dimenticare niente",
+		"lead": "Un prodotto finito <mark>si aggiunge da solo alla lista</mark>. Lo spunti al negozio e, a casa, <mark>riponi tutto in un solo gesto</mark>.",
+		"tip_cheapest": "Vedi <mark>il negozio più conveniente</mark>, in base agli ultimi acquisti.",
+		"tip_prices": "Scansiona lo scontrino quando riponi: <mark>ogni prezzo resta in memoria</mark>.",
+		"tip_receipt": "Scansiona lo scontrino quando riponi, l’app legge i tuoi acquisti.",
+		"tip_aisles": "La lista segue i reparti, senza avanti e indietro."
+	},
+	"recipe": {
+		"title": "Cosa si mangia stasera?",
+		"lead": "Ogni ricetta ti mostra <mark>quello che hai già</mark> e mette <mark>il resto sulla lista</mark>. In cucina, le quantità ti seguono a ogni passo.",
+		"tip_cost": "Sai <mark>quanto costa una porzione</mark>, in base agli ultimi acquisti.",
+		"tip_guests": "Chi è con te segue la ricetta sul telefono, senza account.",
+		"tip_assistant": "La tua IA preferita può scrivere la ricetta per te."
+	},
+	"prices": {
+		"title": "Dove vanno i soldi della spesa?",
+		"lead": "<mark>Fotografa lo scontrino</mark>: l’app segue il prezzo di ogni prodotto e ti mostra <mark>cosa sale e cosa scende</mark>.",
+		"off_title": "La spesa senza fare i conti",
+		"off_lead": "Senza i prezzi, l’app conserva <mark>le tue spese al negozio</mark>, ma non mostra nessun importo.",
+		"tip_dearest": "Sai <mark>cosa ti costa di più</mark>.",
+		"tip_season": "Ogni frutto e verdura ha <mark>la sua stagione migliore</mark>.",
+		"tip_check": "Controlli ogni scontrino prima di salvarlo."
+	},
+	"phone": {
+		"computer_title": "Porta la lista al negozio",
+		"computer_lead": "Inquadra questo codice con la fotocamera del telefono: accede <mark>senza password</mark>.",
+		"tip_store": "Non servono né l’App Store né Google Play.",
+		"tip_reminders": "Una volta lì, attiva le notifiche per i promemoria delle 8.",
+		"tip_household": "Una volta lì, attiva le notifiche per seguire la tua casa.",
+		"phone_title": "Tieni l’app a portata di mano",
+		"phone_lead": "Nella schermata Home si apre <mark>con un solo tocco</mark>."
+	}
 }

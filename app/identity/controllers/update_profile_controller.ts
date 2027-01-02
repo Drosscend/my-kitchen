@@ -1,4 +1,5 @@
 import { inject } from '@adonisjs/core';
+import { urlFor } from '@adonisjs/core/services/url_builder';
 import { AccountMenu } from '#app/identity/account_menu';
 import AccountDetailsTransformer from '#app/identity/transformers/account_details_transformer';
 import { refusalText } from '#app/shared/refusals';
@@ -40,6 +41,6 @@ export default class UpdateProfileController {
 		setRequestLocale(ctx, localeOf(request.input('locale')));
 		session.flash('success', ctx.i18n.t('notices.profile_saved'));
 
-		return response.redirect().toRoute('account.profile.show');
+		return response.redirect().back(urlFor('account.profile.show'));
 	}
 }

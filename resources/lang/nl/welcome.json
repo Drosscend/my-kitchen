@@ -1,14 +1,69 @@
 {
-	"title": "Waar begin je mee?",
-	"ingredient": "Ingrediënt toevoegen",
-	"ingredient_why": "Wat eerst op moet, staat bovenaan.",
-	"shopping": "Boodschappenlijst maken",
-	"shopping_why": "Wat je koopt, vult de voorraad.",
-	"recipe": "Recept toevoegen",
-	"recipe_why": "Elke stap toont de hoeveelheden.",
-	"household": "Huisgenoten uitnodigen",
-	"household_why": "Een e-mail of een link is genoeg.",
-	"assistant": "Claude of ChatGPT koppelen",
-	"assistant_why": "Eén foto van je boodschappen is genoeg.",
-	"later": "Later"
+	"page": "Welkom",
+	"skip": "Overslaan",
+	"next": "Volgende",
+	"previous": "Vorige stap",
+	"steps": "Stappen",
+	"step": "Stap {step} van {count}",
+	"invited": "{name} heeft je uitgenodigd in het huishouden",
+	"hello": {
+		"title": "Welkom thuis",
+		"lead": "Je naam, je gezicht, en <mark>deze voorraad is van jou</mark>.",
+		"first_name": "Je voornaam",
+		"all_avatars": "Alle {count} avatars bekijken"
+	},
+	"reasons": {
+		"title": "{name}, wat zou je het meest helpen?",
+		"lead": "Kies alles wat je aanspreekt, <mark>daar beginnen we mee</mark>.",
+		"pantry": "Minder weggooien",
+		"pantry_why": "Weten wat snel op moet voor het te laat is",
+		"shopping": "Slimmer boodschappen doen",
+		"shopping_why": "Niets vergeten, niets dubbel kopen",
+		"recipe": "Weten wat ik kook",
+		"recipe_why": "Met wat ik al heb",
+		"prices": "Mijn uitgaven volgen",
+		"prices_why": "Zien welke prijzen stijgen"
+	},
+	"pantry": {
+		"title": "Nooit meer vergeten avocado’s",
+		"lead": "Noteer wat je hebt, met de datum. <mark>Wat snel op moet, komt bovenaan</mark>, en <mark>om 8 uur wacht er een herinnering</mark> per e-mail of melding.",
+		"undated_title": "Je weet wat je hebt",
+		"undated_lead": "Zonder datums telt de app <mark>wat je hebt en wat er ontbreekt</mark>. Je krijgt geen herinneringen.",
+		"tip_household": "Wasmiddel, toiletpapier, brokjes: het hele huis heeft hier een plek.",
+		"tip_typing": "Typ “avocado’s”: het schap en de hoeveelheid staan al klaar.",
+		"tip_frozen": "Vries je iets in? De datum staat stil."
+	},
+	"shopping": {
+		"title": "Boodschappen zonder iets te vergeten",
+		"lead": "Wat op is, <mark>komt vanzelf op je lijst</mark>. Je vinkt af in de winkel en thuis <mark>ruim je alles in één keer op</mark>.",
+		"tip_cheapest": "Je ziet <mark>de goedkoopste winkel</mark>, op basis van je laatste aankopen.",
+		"tip_prices": "Scan je kassabon bij het opruimen: <mark>elke prijs wordt onthouden</mark>.",
+		"tip_receipt": "Scan je kassabon bij het opruimen, de app leest je aankopen.",
+		"tip_aisles": "De lijst volgt de schappen, geen heen-en-weergeloop meer."
+	},
+	"recipe": {
+		"title": "Wat eten we vanavond?",
+		"lead": "Elk recept laat zien <mark>wat je al hebt</mark> en zet <mark>de rest op je lijst</mark>. In de keuken volgen de hoeveelheden je bij elke stap.",
+		"tip_cost": "Je weet <mark>wat een portie kost</mark>, op basis van je laatste aankopen.",
+		"tip_guests": "Je naasten volgen het recept op hun telefoon, zonder account.",
+		"tip_assistant": "Je favoriete AI kan het recept voor je schrijven."
+	},
+	"prices": {
+		"title": "Waar blijft het boodschappengeld?",
+		"lead": "Maak <mark>een foto van je kassabon</mark>: de app volgt de prijs van elk product en laat zien <mark>wat stijgt en wat daalt</mark>.",
+		"off_title": "Boodschappen zonder rekenen",
+		"off_lead": "Zonder prijzen bewaart de app <mark>je winkelbezoeken</mark>, maar toont geen bedragen.",
+		"tip_dearest": "Je weet <mark>wat je het meest kost</mark>.",
+		"tip_season": "Elke groente en vrucht heeft <mark>zijn beste seizoen</mark>.",
+		"tip_check": "Je controleert elke kassabon voor je hem opslaat."
+	},
+	"phone": {
+		"computer_title": "Neem je lijst mee naar de winkel",
+		"computer_lead": "Scan deze code met de camera van je telefoon: die logt in <mark>zonder wachtwoord</mark>.",
+		"tip_store": "Je hebt de App Store of Google Play niet nodig.",
+		"tip_reminders": "Zet daar de meldingen aan voor je herinneringen van 8 uur.",
+		"tip_household": "Zet daar de meldingen aan om je huishouden te volgen.",
+		"phone_title": "Houd de app binnen handbereik",
+		"phone_lead": "Op je beginscherm open je hem <mark>met één tik</mark>."
+	}
 }

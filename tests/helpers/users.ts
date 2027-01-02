@@ -1,4 +1,5 @@
 import app from '@adonisjs/core/services/app';
+import { FinishWelcome } from '#identity/actions/finish_welcome';
 import { RegisterUser } from '#identity/actions/register_user';
 import { SignInWithGoogle } from '#identity/actions/sign_in_with_google';
 import { EmailAddress } from '#identity/domain/email_address';
@@ -23,9 +24,13 @@ export function makeUser() {
 		avatar: 'lemon',
 		locale: 'fr',
 		timeZone: 'Europe/Paris',
+		welcomedAt: new Date('2026-01-01T00:00:00Z'),
 	});
 }
 
+/**
+ * The account has gone through the welcome, or its pantry would lead there.
+ */
 export async function createUser(
 	email: string,
 	isEmailVerified = true,
@@ -38,7 +43,18 @@ export async function createUser(
 		{ isEmailVerified },
 	);
 
-	return valueOf(result);
+	const user = valueOf(result);
+	const finishWelcome = await app.container.make(FinishWelcome);
+	await finishWelcome.execute(user);
+
+	return user;
+}
+
+export async function createNewcomer(email: string) {
+	const user = await createUser(email);
+	await db.updateTable('users').set({ welcomed_at: null }).where('id', '=', user.id).execute();
+
+	return user;
 }
 
 export async function createGoogleUser(email: string, googleId = 'google-ada') {
@@ -57,7 +73,18 @@ export async function createGoogleUser(email: string, googleId = 'google-ada') {
 export function storedUser(email: string) {
 	return db
 		.selectFrom('users')
-		.select(['id', 'name', 'email', 'email_verified_at', 'password', 'google_id', 'avatar', 'locale', 'time_zone'])
+		.select([
+			'id',
+			'name',
+			'email',
+			'email_verified_at',
+			'password',
+			'google_id',
+			'avatar',
+			'locale',
+			'time_zone',
+			'welcomed_at',
+		])
 		.where('email', '=', email)
 		.executeTakeFirst();
 }

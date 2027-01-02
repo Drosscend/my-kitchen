@@ -1,0 +1,15 @@
+{
+	"products": {
+		"mushrooms": "Champignons de Paris",
+		"avocados": "Avocats",
+		"carrots": "Carottes",
+		"cucumber": "Concombre",
+		"leeks": "Poireaux",
+		"bananas": "Bananes",
+		"seasonal_fruit": "Clémentines"
+	},
+	"shops": {
+		"market": "Marché",
+		"supermarket": "Supermarché"
+	}
+}

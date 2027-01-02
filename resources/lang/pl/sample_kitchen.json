@@ -1,0 +1,15 @@
+{
+	"products": {
+		"mushrooms": "Pieczarki",
+		"avocados": "Awokado",
+		"carrots": "Marchew",
+		"cucumber": "Ogórek",
+		"leeks": "Pory",
+		"bananas": "Banany",
+		"seasonal_fruit": "Klementynki"
+	},
+	"shops": {
+		"market": "Targ",
+		"supermarket": "Supermarket"
+	}
+}

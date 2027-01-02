@@ -92,6 +92,18 @@ const routes = {
     tokens: [[0,"connection-error"]],
     types: placeholder as Registry['oauth.error']['types'],
   },
+  'welcome.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/welcome',
+    tokens: [[0,"welcome"]],
+    types: placeholder as Registry['welcome.show']['types'],
+  },
+  'welcome.finish': {
+    methods: ["POST"],
+    pattern: '/welcome',
+    tokens: [[0,"welcome"]],
+    types: placeholder as Registry['welcome.finish']['types'],
+  },
   'home': {
     methods: ["GET","HEAD"],
     pattern: '/',

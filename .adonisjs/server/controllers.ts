@@ -138,4 +138,8 @@ export const controllers = {
     ShoppingList: () => import('#app/shared/controllers/shopping_list_controller'),
     Sitemap: () => import('#app/shared/controllers/sitemap_controller'),
   },
+  welcome: {
+    FinishWelcome: () => import('#app/welcome/controllers/finish_welcome_controller'),
+    Welcome: () => import('#app/welcome/controllers/welcome_controller'),
+  },
 }

@@ -86,12 +86,14 @@ function SectionTag({ index }: { index: number }) {
 
 export default function Layout({ children }: { children: ReactElement }) {
 	const t = useTranslate();
-	const { url, flash, props } = usePage<{ seo?: SeoMeta }>();
+	const { url, component, flash, props } = usePage<{ seo?: SeoMeta }>();
 	const router = useRouter();
 	const quantities = useQuantityFormat();
 	const resuming = useHttp({ route: 'account.push_devices.resume' });
 	const { household } = props;
 	const currentSection = SECTIONS.findIndex(({ section }) => isInSection(url, sectionUrl(section, household)));
+	// The welcome fills the screen, and shows by itself what each gesture changed.
+	const isWelcome = component === 'welcome/show';
 	const isOnShoppingList = isInSection(url, sectionUrl('shopping', household));
 
 	useEffect(() => {
@@ -128,7 +130,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 			toast.error(flash.error);
 		}
 
-		if (flash.success) {
+		if (flash.success && !isWelcome) {
 			toast.success(flash.success);
 		}
 
@@ -193,7 +195,12 @@ export default function Layout({ children }: { children: ReactElement }) {
 
 	useEffect(() => announce(), [flash]);
 
-	const layout = (
+	const layout = isWelcome ? (
+		<>
+			{children}
+			<Toaster />
+		</>
+	) : (
 		<div className="flex min-h-dvh flex-col">
 			<header className="border-b bg-card pt-[env(safe-area-inset-top)]">
 				<div className="page-width flex h-14 items-center justify-between gap-3 sm:gap-6 md:h-15">

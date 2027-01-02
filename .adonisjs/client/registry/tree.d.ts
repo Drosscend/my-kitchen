@@ -26,6 +26,10 @@ export interface ApiDefinition {
     }
     error: typeof routes['oauth.error']
   }
+  welcome: {
+    show: typeof routes['welcome.show']
+    finish: typeof routes['welcome.finish']
+  }
   home: typeof routes['home']
   features: {
     recipes: typeof routes['features.recipes']

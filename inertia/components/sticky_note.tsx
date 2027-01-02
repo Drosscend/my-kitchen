@@ -30,7 +30,9 @@ export function StickyNote({ ingredient, amount, className, children, ...props }
 				<CategoryMark category={ingredient.category} className="-mt-1 size-9" />
 			</span>
 			<span className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1">
-				<ExpiryStamp {...ingredient} className="-rotate-4 bg-transparent sm:h-6.5 sm:text-sm" />
+				{ingredient.expiresOn && (
+					<ExpiryStamp {...ingredient} className="-rotate-4 bg-transparent sm:h-6.5 sm:text-sm" />
+				)}
 				<span className="ml-auto text-sm whitespace-nowrap text-muted-foreground tabular-nums">{amount}</span>
 			</span>
 			{children}

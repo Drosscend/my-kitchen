@@ -15,7 +15,7 @@ interface Phone {
 	system: string | null;
 }
 
-type PhoneCodeState =
+export type PhoneCodeState =
 	| { status: 'loading' | 'failed' }
 	| { status: 'shown' | 'expired'; code: PhoneCode }
 	| { status: 'used'; phone: Phone };

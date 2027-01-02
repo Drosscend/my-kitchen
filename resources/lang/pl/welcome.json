@@ -1,14 +1,69 @@
 {
-	"title": "Od czego zacząć?",
-	"ingredient": "Dodaj produkt",
-	"ingredient_why": "Najpilniejsze będzie na górze.",
-	"shopping": "Zrób listę zakupów",
-	"shopping_why": "Zakupy same zapełnią spiżarnię.",
-	"recipe": "Dodaj przepis",
-	"recipe_why": "Każdy krok pokazuje swoje ilości.",
-	"household": "Zaproś domowników",
-	"household_why": "Wystarczy e-mail albo link.",
-	"assistant": "Podłącz Claude lub ChatGPT",
-	"assistant_why": "Jedno zdjęcie zakupów i wszystko zapisane.",
-	"later": "Później"
+	"page": "Witaj",
+	"skip": "Pomiń",
+	"next": "Dalej",
+	"previous": "Poprzedni krok",
+	"steps": "Kroki",
+	"step": "Krok {step} z {count}",
+	"invited": "{name} zaprasza cię do swojego domu",
+	"hello": {
+		"title": "Witaj u siebie",
+		"lead": "Twoje imię, twoja buźka i <mark>ta spiżarnia jest twoja</mark>.",
+		"first_name": "Twoje imię",
+		"all_avatars": "Zobacz wszystkie awatary ({count})"
+	},
+	"reasons": {
+		"title": "{name}, co pomogłoby ci najbardziej?",
+		"lead": "Wybierz wszystko, co do ciebie pasuje, <mark>od tego zaczniemy</mark>.",
+		"pantry": "Mniej wyrzucać",
+		"pantry_why": "Wiedzieć, co pilne, zanim będzie za późno",
+		"shopping": "Lepiej robić zakupy",
+		"shopping_why": "Niczego nie zapomnieć i nie kupić dwa razy",
+		"recipe": "Wiedzieć, co ugotować",
+		"recipe_why": "Z tego, co już mam",
+		"prices": "Śledzić wydatki",
+		"prices_why": "Widzieć, które ceny rosną"
+	},
+	"pantry": {
+		"title": "Koniec z zapomnianymi awokado",
+		"lead": "Zapisz, co masz, razem z datą. <mark>To, co pilne, trafia na górę</mark>, a <mark>o 8:00 czeka przypomnienie</mark> e-mailem lub w powiadomieniu.",
+		"undated_title": "Wiesz, co masz",
+		"undated_lead": "Bez dat aplikacja liczy, <mark>co masz, a czego brakuje</mark>. Nie wysyła przypomnień.",
+		"tip_household": "Proszek, papier toaletowy, karma: zmieści się tu cały dom.",
+		"tip_typing": "Wpisz „awokado”: dział i ilość są już podpowiedziane.",
+		"tip_frozen": "Mrozisz? Data się zatrzymuje."
+	},
+	"shopping": {
+		"title": "Zakupy bez zapominania",
+		"lead": "To, co się skończy, <mark>samo trafia na listę</mark>. Odhaczasz w sklepie, a w domu <mark>wszystko odkładasz jednym ruchem</mark>.",
+		"tip_cheapest": "Widzisz <mark>najtańszy sklep</mark> według ostatnich zakupów.",
+		"tip_prices": "Zeskanuj paragon przy odkładaniu: <mark>każda cena zostaje zapamiętana</mark>.",
+		"tip_receipt": "Zeskanuj paragon przy odkładaniu, a aplikacja odczyta zakupy.",
+		"tip_aisles": "Lista idzie za działami, bez biegania tam i z powrotem."
+	},
+	"recipe": {
+		"title": "Co dziś na kolację?",
+		"lead": "Każdy przepis pokazuje, <mark>co już masz</mark>, a <mark>resztę dodaje do listy</mark>. W kuchni ilości towarzyszą ci na każdym kroku.",
+		"tip_cost": "Wiesz, <mark>ile kosztuje porcja</mark>, według ostatnich zakupów.",
+		"tip_guests": "Bliscy śledzą przepis na swoim telefonie, bez konta.",
+		"tip_assistant": "Twoja ulubiona AI może napisać przepis za ciebie."
+	},
+	"prices": {
+		"title": "Gdzie znikają pieniądze na zakupy?",
+		"lead": "<mark>Zrób zdjęcie paragonu</mark>: aplikacja śledzi cenę każdego produktu i pokazuje, <mark>co drożeje, a co tanieje</mark>.",
+		"off_title": "Zakupy bez liczenia",
+		"off_lead": "Bez cen aplikacja pamięta <mark>twoje wizyty w sklepie</mark>, ale nie pokazuje kwot.",
+		"tip_dearest": "Wiesz, <mark>co kosztuje cię najwięcej</mark>.",
+		"tip_season": "Każdy owoc i warzywo ma <mark>swój najlepszy sezon</mark>.",
+		"tip_check": "Sprawdzasz każdy paragon przed zapisaniem."
+	},
+	"phone": {
+		"computer_title": "Zabierz listę do sklepu",
+		"computer_lead": "Zeskanuj ten kod aparatem telefonu: zaloguje się <mark>bez hasła</mark>.",
+		"tip_store": "Nie potrzebujesz App Store ani Google Play.",
+		"tip_reminders": "Włącz tam powiadomienia, aby dostawać przypomnienia o 8:00.",
+		"tip_household": "Włącz tam powiadomienia, aby wiedzieć, co słychać w domu.",
+		"phone_title": "Miej aplikację pod ręką",
+		"phone_lead": "Na ekranie początkowym otwiera się <mark>jednym dotknięciem</mark>."
+	}
 }

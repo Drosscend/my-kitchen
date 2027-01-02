@@ -18,6 +18,8 @@ export type ScannedRoutes = {
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.error': { paramsTuple?: []; params?: {} }
+    'welcome.show': { paramsTuple?: []; params?: {} }
+    'welcome.finish': { paramsTuple?: []; params?: {} }
     'home': { paramsTuple?: []; params?: {} }
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
@@ -150,6 +152,7 @@ export type ScannedRoutes = {
     'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.error': { paramsTuple?: []; params?: {} }
+    'welcome.show': { paramsTuple?: []; params?: {} }
     'home': { paramsTuple?: []; params?: {} }
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
@@ -220,6 +223,7 @@ export type ScannedRoutes = {
     'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.error': { paramsTuple?: []; params?: {} }
+    'welcome.show': { paramsTuple?: []; params?: {} }
     'home': { paramsTuple?: []; params?: {} }
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
@@ -287,6 +291,7 @@ export type ScannedRoutes = {
     'recipes.take_out': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
+    'welcome.finish': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
     'password.email': { paramsTuple?: []; params?: {} }

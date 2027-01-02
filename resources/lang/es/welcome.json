@@ -1,14 +1,69 @@
 {
-	"title": "¿Por dónde empezar?",
-	"ingredient": "Añadir un ingrediente",
-	"ingredient_why": "Lo que antes caduca va primero.",
-	"shopping": "Hacer tu lista de la compra",
-	"shopping_why": "Lo que compras llena la despensa.",
-	"recipe": "Añadir una receta",
-	"recipe_why": "Cada paso muestra sus cantidades.",
-	"household": "Invitar a tu hogar",
-	"household_why": "Basta un correo o un enlace.",
-	"assistant": "Conectar Claude o ChatGPT",
-	"assistant_why": "Una foto de la compra y toma nota.",
-	"later": "Más tarde"
+	"page": "Te damos la bienvenida",
+	"skip": "Omitir",
+	"next": "Siguiente",
+	"previous": "Paso anterior",
+	"steps": "Pasos",
+	"step": "Paso {step} de {count}",
+	"invited": "{name} te ha invitado a su hogar",
+	"hello": {
+		"title": "Estás en tu casa",
+		"lead": "Tu nombre, tu cara y <mark>esta despensa es tuya</mark>.",
+		"first_name": "Tu nombre",
+		"all_avatars": "Ver los {count} avatares"
+	},
+	"reasons": {
+		"title": "{name}, ¿qué te ayudaría más?",
+		"lead": "Elige todo lo que te interese, <mark>empezaremos por ahí</mark>.",
+		"pantry": "Tirar menos",
+		"pantry_why": "Saber qué urge antes de que sea tarde",
+		"shopping": "Comprar mejor",
+		"shopping_why": "No olvidar nada ni comprar nada dos veces",
+		"recipe": "Saber qué cocinar",
+		"recipe_why": "Partir de lo que ya tengo",
+		"prices": "Seguir mis gastos",
+		"prices_why": "Ver qué precios suben"
+	},
+	"pantry": {
+		"title": "Se acabaron los aguacates olvidados",
+		"lead": "Anota lo que tienes, con su fecha. <mark>Lo que urge sube arriba</mark> y <mark>a las 8 te espera un aviso</mark> por correo o notificación.",
+		"undated_title": "Sabes lo que tienes",
+		"undated_lead": "Sin las fechas, la app cuenta <mark>lo que tienes y lo que falta</mark>. No te envía ningún aviso.",
+		"tip_household": "Detergente, papel higiénico, pienso: toda la casa tiene su sitio.",
+		"tip_typing": "Escribe «aguacates»: la sección y la cantidad ya vienen propuestas.",
+		"tip_frozen": "¿Lo congelas? La fecha se pone en pausa."
+	},
+	"shopping": {
+		"title": "Comprar sin olvidar nada",
+		"lead": "Lo que se acaba <mark>se añade solo a tu lista</mark>. Lo marcas en la tienda y, de vuelta, <mark>todo se guarda de una vez</mark>.",
+		"tip_cheapest": "Ves <mark>la tienda más barata</mark>, según tus últimas compras.",
+		"tip_prices": "Escanea tu tique al guardar: <mark>cada precio queda registrado</mark>.",
+		"tip_receipt": "Escanea tu tique al guardar y la app lee tus compras.",
+		"tip_aisles": "La lista sigue las secciones, sin idas y vueltas."
+	},
+	"recipe": {
+		"title": "¿Qué cenamos hoy?",
+		"lead": "Cada receta te muestra <mark>lo que ya tienes</mark> y pone <mark>el resto en tu lista</mark>. En la cocina, las cantidades te siguen en cada paso.",
+		"tip_cost": "Sabes <mark>cuánto cuesta una ración</mark>, según tus últimas compras.",
+		"tip_guests": "Los tuyos siguen la receta en su móvil, sin cuenta.",
+		"tip_assistant": "Tu IA favorita puede escribir la receta por ti."
+	},
+	"prices": {
+		"title": "¿Adónde va el dinero de la compra?",
+		"lead": "Haz <mark>una foto de tu tique</mark>: la app sigue el precio de cada producto y te muestra <mark>qué sube y qué baja</mark>.",
+		"off_title": "Comprar sin echar cuentas",
+		"off_lead": "Sin los precios, la app guarda <mark>tus visitas a la tienda</mark>, pero no muestra ningún importe.",
+		"tip_dearest": "Sabes <mark>qué te cuesta más</mark>.",
+		"tip_season": "Cada fruta y verdura tiene <mark>su mejor temporada</mark>.",
+		"tip_check": "Revisas cada tique antes de guardarlo."
+	},
+	"phone": {
+		"computer_title": "Llévate la lista a la tienda",
+		"computer_lead": "Escanea este código con la cámara de tu móvil: se conecta <mark>sin contraseña</mark>.",
+		"tip_store": "No necesitas la App Store ni Google Play.",
+		"tip_reminders": "Una vez en él, activa las notificaciones para tus avisos de las 8.",
+		"tip_household": "Una vez en él, activa las notificaciones para seguir a tu hogar.",
+		"phone_title": "Ten la app siempre a mano",
+		"phone_lead": "En tu pantalla de inicio se abre <mark>con un solo toque</mark>."
+	}
 }

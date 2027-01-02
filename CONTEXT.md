@@ -18,6 +18,8 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Phone sign-in code**: a single use, hashed link shown as a QR code on a signed-in device ("Connecter un téléphone"), valid two minutes, which signs a phone in to the same account once its user confirms. A new code, a new password or a device signed out ends it ([ADR 0023](docs/adr/0023-sign-a-phone-in-with-a-code.md)).
 
+**Welcome** ("Accueil"): the steps an account goes through once, before its pantry opens for the first time: who it is, what would help the most, what the application does, and its phone. It is over once the step of the phone is reached, or when it is skipped. What is chosen there is saved at once. Its examples come from a made-up kitchen, never from a household ([ADR 0024](docs/adr/0024-welcome-with-the-components-of-the-application.md)).
+
 **Connected application**: an assistant the user authorized on the consent page to call the MCP endpoint, an OAuth connection in the code. Revoked from the account page.
 
 ## Households
@@ -31,6 +33,8 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 **Member**: a user who belongs to a household. A person may belong to several. A member leaves, or is removed by the creator, taking nothing: what they added stays with the household, and the last one out deletes it. Once removed, they only come back with a new invitation.
 
 **Creator**: the member who created a household, who manages it and is never removed from it: its name, its invitations, its warning days, and whether it follows dates and prices. A household whose creator deleted their account has none, and nobody manages it.
+
+**Guest** ("invité"): in the welcome, somebody who already belongs to a household besides their own. They are told who created it, and are offered neither its settings nor to invite, which are for its creator.
 
 **Invitation**: a link its creator makes to join a household, open seven days to whoever holds it, mailed to an address or handed out. One mailed also waits at the top of the bell of its address, and is pushed to its devices, until that address joins or declines it. Once expired, it is deleted the next night, with the address it holds. Removing a member ends the links and the invitation of their address. Joining needs a confirmed address.
 

@@ -196,9 +196,6 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 									<RichText id="legal.privacy.cookie_household" values={{ name: (chunks) => <code>{chunks}</code> }} />
 								</li>
 								<li>
-									<RichText id="legal.privacy.cookie_welcome" values={{ name: (chunks) => <code>{chunks}</code> }} />
-								</li>
-								<li>
 									<RichText id="legal.privacy.cookie_locale" values={{ name: (chunks) => <code>{chunks}</code> }} />
 								</li>
 								<li>

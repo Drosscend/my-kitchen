@@ -74,7 +74,6 @@
 		"cookie_csrf": "<name>XSRF-TOKEN</name> protege os formulários contra a falsificação de solicitações;",
 		"cookie_google": "<name>google_oauth_state</name> protege o login com o Google e desaparece quando você volta ao site;",
 		"cookie_household": "<name>household</name> guarda por 400 dias a última casa aberta neste aparelho;",
-		"cookie_welcome": "<name>pantry-welcome</name> guarda por um ano que você fechou a janela de boas-vindas;",
 		"cookie_locale": "<name>locale</name> guarda por um ano o idioma da última página pública aberta;",
 		"cookie_oauth": "os cookies do servidor de autorização, em <name>/oauth</name>, durante a autorização de um assistente."
 	},

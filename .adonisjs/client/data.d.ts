@@ -42,6 +42,7 @@ import type RecipesRecipeCostTransformer from '#app/recipes/transformers/recipe_
 import type RecipesRecipePantryTransformer from '#app/recipes/transformers/recipe_pantry_transformer'
 import type RecipesRecipeSummaryTransformer from '#app/recipes/transformers/recipe_summary_transformer'
 import type RecipesRecipeTransformer from '#app/recipes/transformers/recipe_transformer'
+import type WelcomeSampleKitchenTransformer from '#app/welcome/transformers/sample_kitchen_transformer'
 import type InertiaMiddleware from '#app/shared/middleware/inertia_middleware'
 
 export namespace Data {
@@ -199,6 +200,12 @@ export namespace Data {
     export type Recipe = InferData<RecipesRecipeTransformer>
     export namespace Recipe {
       export type Variants = InferVariants<RecipesRecipeTransformer>
+    }
+  }
+  export namespace Welcome {
+    export type SampleKitchen = InferData<WelcomeSampleKitchenTransformer>
+    export namespace SampleKitchen {
+      export type Variants = InferVariants<WelcomeSampleKitchenTransformer>
     }
   }
   export type SharedProps = InferSharedProps<InertiaMiddleware>

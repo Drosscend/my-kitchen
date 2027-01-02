@@ -1,0 +1,15 @@
+{
+	"products": {
+		"mushrooms": "Champignons",
+		"avocados": "Avocado’s",
+		"carrots": "Worteltjes",
+		"cucumber": "Komkommer",
+		"leeks": "Prei",
+		"bananas": "Bananen",
+		"seasonal_fruit": "Mandarijnen"
+	},
+	"shops": {
+		"market": "Markt",
+		"supermarket": "Supermarkt"
+	}
+}

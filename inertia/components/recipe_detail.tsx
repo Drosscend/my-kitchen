@@ -40,7 +40,7 @@ interface RecipeIngredientProps {
 	departureDelay: number;
 }
 
-function RecipeIngredient({ ingredient, departureDelay }: RecipeIngredientProps) {
+export function RecipeIngredient({ ingredient, departureDelay }: RecipeIngredientProps) {
 	const { name, amount, unit, isInStock, isListed } = ingredient;
 	const t = useTranslate();
 	const { locale } = usePage().props;

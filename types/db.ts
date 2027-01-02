@@ -349,6 +349,7 @@ export interface Users {
   password: string | null;
   time_zone: string;
   updated_at: Timestamp | null;
+  welcomed_at: Timestamp | null;
 }
 
 export interface DB {

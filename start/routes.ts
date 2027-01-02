@@ -6,4 +6,5 @@ import '#app/cooking/routes';
 import '#app/notifications/routes';
 import '#app/mcp/routes';
 import '#app/oauth/routes';
+import '#app/welcome/routes';
 import '#app/shared/routes';

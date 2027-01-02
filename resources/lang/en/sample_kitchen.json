@@ -1,0 +1,15 @@
+{
+	"products": {
+		"mushrooms": "Mushrooms",
+		"avocados": "Avocados",
+		"carrots": "Carrots",
+		"cucumber": "Cucumber",
+		"leeks": "Leeks",
+		"bananas": "Bananas",
+		"seasonal_fruit": "Clementines"
+	},
+	"shops": {
+		"market": "Market",
+		"supermarket": "Supermarket"
+	}
+}

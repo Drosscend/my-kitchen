@@ -190,6 +190,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/oauth/controllers/connection_error_controller').default['render']>>>
     }
   }
+  'welcome.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/welcome'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/welcome/controllers/welcome_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/welcome/controllers/welcome_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/welcome/controllers/welcome_controller').default['render']>>>
+    }
+  }
+  'welcome.finish': {
+    methods: ["POST"]
+    pattern: '/welcome'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/welcome/controllers/finish_welcome_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/welcome/controllers/finish_welcome_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/welcome/controllers/finish_welcome_controller').default['execute']>>>
+    }
+  }
   'home': {
     methods: ["GET","HEAD"]
     pattern: '/'

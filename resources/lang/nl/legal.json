@@ -74,7 +74,6 @@
 		"cookie_csrf": "<name>XSRF-TOKEN</name> beschermt formulieren tegen vervalste verzoeken;",
 		"cookie_google": "<name>google_oauth_state</name> beveiligt het inloggen met Google en verdwijnt zodra je terug bent op de site;",
 		"cookie_household": "<name>household</name> onthoudt 400 dagen welk huishouden je het laatst op dit apparaat hebt geopend;",
-		"cookie_welcome": "<name>pantry-welcome</name> onthoudt een jaar dat je het welkomstvenster hebt gesloten;",
 		"cookie_locale": "<name>locale</name> onthoudt een jaar de taal van de laatste openbare pagina die je hebt geopend;",
 		"cookie_oauth": "de cookies van de autorisatieserver, onder <name>/oauth</name>, zolang je bezig bent een assistent toe te staan."
 	},

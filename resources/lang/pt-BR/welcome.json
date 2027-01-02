@@ -1,14 +1,69 @@
 {
-	"title": "Por onde começar?",
-	"ingredient": "Adicionar um ingrediente",
-	"ingredient_why": "O que vence primeiro aparece primeiro.",
-	"shopping": "Fazer sua lista de compras",
-	"shopping_why": "Suas compras enchem a despensa.",
-	"recipe": "Adicionar uma receita",
-	"recipe_why": "Cada passo mostra as quantidades.",
-	"household": "Convidar sua casa",
-	"household_why": "Basta um e-mail ou um link.",
-	"assistant": "Conectar Claude ou ChatGPT",
-	"assistant_why": "Uma foto das compras, e ele anota tudo.",
-	"later": "Mais tarde"
+	"page": "Boas-vindas",
+	"skip": "Pular",
+	"next": "Avançar",
+	"previous": "Etapa anterior",
+	"steps": "Etapas",
+	"step": "Etapa {step} de {count}",
+	"invited": "{name} convidou você para a casa",
+	"hello": {
+		"title": "Sinta-se em casa",
+		"lead": "Seu nome, sua carinha, e <mark>esta despensa é sua</mark>.",
+		"first_name": "Seu nome",
+		"all_avatars": "Ver os {count} avatares"
+	},
+	"reasons": {
+		"title": "{name}, o que mais ajudaria você?",
+		"lead": "Escolha tudo o que tem a ver com você, <mark>vamos começar por aí</mark>.",
+		"pantry": "Desperdiçar menos",
+		"pantry_why": "Saber o que é urgente antes que seja tarde",
+		"shopping": "Fazer compras melhor",
+		"shopping_why": "Não esquecer nada nem comprar em dobro",
+		"recipe": "Saber o que cozinhar",
+		"recipe_why": "Partir do que eu já tenho",
+		"prices": "Acompanhar meus gastos",
+		"prices_why": "Ver os preços que sobem"
+	},
+	"pantry": {
+		"title": "Chega de abacates esquecidos",
+		"lead": "Anote o que você tem, com a data. <mark>O que é urgente sobe para o topo</mark>, e <mark>às 8h um lembrete espera por você</mark> por e-mail ou notificação.",
+		"undated_title": "Você sabe o que tem",
+		"undated_lead": "Sem as datas, o app conta <mark>o que você tem e o que falta</mark>. Ele não envia nenhum lembrete.",
+		"tip_household": "Sabão, papel higiênico, ração: a casa toda tem seu lugar.",
+		"tip_typing": "Digite “avocados”: o corredor e a quantidade já vêm sugeridos.",
+		"tip_frozen": "Congelou? A data fica em pausa."
+	},
+	"shopping": {
+		"title": "Compras sem esquecer nada",
+		"lead": "O que acaba <mark>entra sozinho na sua lista</mark>. Você marca no mercado e, na volta, <mark>guarda tudo de uma vez</mark>.",
+		"tip_cheapest": "Você vê <mark>a loja mais barata</mark>, pelas suas últimas compras.",
+		"tip_prices": "Escaneie o cupom na hora de guardar: <mark>cada preço fica registrado</mark>.",
+		"tip_receipt": "Escaneie o cupom na hora de guardar, o app lê suas compras.",
+		"tip_aisles": "A lista segue os corredores, sem idas e vindas."
+	},
+	"recipe": {
+		"title": "O que tem para o jantar?",
+		"lead": "Cada receita mostra <mark>o que você já tem</mark> e coloca <mark>o resto na sua lista</mark>. Na cozinha, as quantidades acompanham você em cada etapa.",
+		"tip_cost": "Você sabe <mark>quanto custa uma porção</mark>, pelas suas últimas compras.",
+		"tip_guests": "Quem está com você segue a receita no celular, sem conta.",
+		"tip_assistant": "Sua IA favorita pode escrever a receita para você."
+	},
+	"prices": {
+		"title": "Para onde vai o dinheiro das compras?",
+		"lead": "Tire <mark>uma foto do cupom</mark>: o app acompanha o preço de cada produto e mostra <mark>o que sobe e o que desce</mark>.",
+		"off_title": "Compras sem fazer contas",
+		"off_lead": "Sem os preços, o app guarda <mark>suas idas ao mercado</mark>, mas não mostra nenhum valor.",
+		"tip_dearest": "Você sabe <mark>o que mais pesa no bolso</mark>.",
+		"tip_season": "Cada fruta e legume tem <mark>sua melhor época</mark>.",
+		"tip_check": "Você confere cada cupom antes de salvar."
+	},
+	"phone": {
+		"computer_title": "Leve sua lista ao mercado",
+		"computer_lead": "Escaneie este código com a câmera do celular: ele entra <mark>sem senha</mark>.",
+		"tip_store": "Não precisa da App Store nem do Google Play.",
+		"tip_reminders": "Já no celular, ative as notificações para os lembretes das 8h.",
+		"tip_household": "Já no celular, ative as notificações para acompanhar sua casa.",
+		"phone_title": "Deixe o app sempre à mão",
+		"phone_lead": "Na sua tela de início, ele abre <mark>com um só toque</mark>."
+	}
 }

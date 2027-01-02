@@ -1,0 +1,15 @@
+{
+	"products": {
+		"mushrooms": "Champignons",
+		"avocados": "Avocados",
+		"carrots": "Cenouras",
+		"cucumber": "Pepino",
+		"leeks": "Alho-poró",
+		"bananas": "Bananas",
+		"seasonal_fruit": "Limões"
+	},
+	"shops": {
+		"market": "Feira",
+		"supermarket": "Supermercado"
+	}
+}
