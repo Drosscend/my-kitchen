@@ -86,7 +86,6 @@ export const brazilianProducts: ProductList = {
 				aspargo
 				batata bolinha
 				batata-yacon
-				brócolos
 				broto de bambu
 				broto de feijão
 				cará
@@ -128,6 +127,9 @@ export const brazilianProducts: ProductList = {
 			`,
 		},
 		examples: {
+			fresh: `
+				brócolos
+			`,
 			frozen: `
 				feijão verde congelado
 			`,
@@ -176,6 +178,7 @@ export const brazilianProducts: ProductList = {
 				caju
 				carambola
 				cereja
+				coco seco
 				damasco
 				figo
 				framboesa
@@ -187,7 +190,7 @@ export const brazilianProducts: ProductList = {
 				lichia
 				lima da pérsia
 				limão siciliano
-				maca fuji
+				maçã fuji
 				maçã gala
 				maçã verde
 				mamão papaia
@@ -224,7 +227,6 @@ export const brazilianProducts: ProductList = {
 			dry: `
 				ameixa seca
 				banana passa
-				coco seco
 				cranberry seco
 				damasco seco
 				figo seco
@@ -333,7 +335,7 @@ export const brazilianProducts: ProductList = {
 			frozen: `
 				almôndega congelada
 				frango congelado
-				hamburguer bovino congelado
+				hambúrguer bovino congelado
 				hambúrguer congelado
 				hambúrguer de frango congelado
 				peito de frango congelado
@@ -486,7 +488,6 @@ export const brazilianProducts: ProductList = {
 			`,
 			frozen: `
 				camarão cinza descascado
-				empanado de peixe
 				iscas de peixe
 				iscas de peixe congeladas
 			`,
@@ -573,7 +574,7 @@ export const brazilianProducts: ProductList = {
 			{ name: 'Queijo parmesão', quantity: 200, unit: 'g', aliases: ['parmesão'] },
 			{ name: 'Queijo prato', quantity: 200, unit: 'g' },
 			{ name: 'Queijo provolone', quantity: 200, unit: 'g', aliases: ['provolone'] },
-			{ name: 'Queijo ralado', quantity: 50, unit: 'g', container: 'packet' },
+			{ name: 'Queijo ralado', quantity: 50, unit: 'g', container: 'packet', state: 'dry' },
 			{ name: 'Requeijão', quantity: 200, unit: 'g', container: 'jar', aliases: ['catupiry'] },
 			{ name: 'Ricota', quantity: 400, unit: 'g' },
 		],
@@ -702,7 +703,6 @@ export const brazilianProducts: ProductList = {
 				ricota fresca
 				Saint Agur
 				Tirolez
-				Toddynho gelado
 				Vigor
 				vigor iogurte
 				yogurte
@@ -751,6 +751,7 @@ export const brazilianProducts: ProductList = {
 			{ name: 'Açúcar mascavo', quantity: 500, unit: 'g', container: 'packet', state: 'dry' },
 			{ name: 'Adoçante', quantity: 80, unit: 'mL', container: 'bottle', state: 'dry', aliases: ['stevia'] },
 			{ name: 'Amido de milho', quantity: 200, unit: 'g', container: 'packet', state: 'dry', aliases: ['maisena'] },
+			{ name: 'Bicarbonato de sódio', quantity: 80, unit: 'g', container: 'packet', state: 'dry' },
 			{ name: 'Bisnaguinhas', quantity: 300, unit: 'g', container: 'packet' },
 			{ name: 'Broa', quantity: 1, unit: 'piece' },
 			{ name: 'Cacau em pó', quantity: 200, unit: 'g', container: 'packet', state: 'dry', aliases: ['cacau'] },
@@ -791,7 +792,7 @@ export const brazilianProducts: ProductList = {
 				state: 'dry',
 				aliases: ['fermento químico', 'fermento'],
 			},
-			{ name: 'Fubá', quantity: 500, unit: 'g', container: 'packet', state: 'dry', aliases: ['polenta'] },
+			{ name: 'Fubá', quantity: 500, unit: 'g', container: 'packet', state: 'dry' },
 			{ name: 'Mistura para bolo', quantity: 400, unit: 'g', container: 'packet', state: 'dry' },
 			{ name: 'Pães de hambúrguer', quantity: 4, unit: 'piece', aliases: ['pão de hambúrguer'] },
 			{ name: 'Pães de hot dog', quantity: 6, unit: 'piece', aliases: ['pão de hot dog', 'pão de cachorro-quente'] },
@@ -822,7 +823,6 @@ export const brazilianProducts: ProductList = {
 				broa de milho
 				ciabatta
 				focaccia
-				pandoro
 				panini
 				pão australiano
 				pão de batata
@@ -855,6 +855,7 @@ export const brazilianProducts: ProductList = {
 				biscoito de arroz
 				cristais de açúcar
 				essência de baunilha
+				estévia
 				extrato de baunilha
 				farinha de amêndoas
 				farinha de arroz
@@ -873,7 +874,6 @@ export const brazilianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
-				bolo caseiro
 				broa de fubá
 				pão de alho com queijo
 				pão de forma caseiro
@@ -884,7 +884,6 @@ export const brazilianProducts: ProductList = {
 				Pullman
 				rosca
 				Seven Boys
-				sonho
 				tortilha de milho
 				tortilha integral
 				Visconti
@@ -1055,7 +1054,6 @@ export const brazilianProducts: ProductList = {
 				frango com catupiry
 				frango com quiabo
 				frango xadrez
-				guacamole
 				hambúrguer caseiro
 				hot dog
 				macarrão à carbonara
@@ -1138,7 +1136,6 @@ export const brazilianProducts: ProductList = {
 				yakisoba pronto
 			`,
 			frozen: `
-				batata smiles
 				bolinho de bacalhau
 				bolinho de peixe
 				caldo verde congelado
@@ -1146,6 +1143,7 @@ export const brazilianProducts: ProductList = {
 				coxinha de frango congelada
 				croquete de carne
 				empada de frango congelada
+				empanado de peixe
 				enroladinho de salsicha congelado
 				esfiha de carne congelada
 				filé de frango empanado congelado
@@ -1173,12 +1171,9 @@ export const brazilianProducts: ProductList = {
 			dry: `
 				Cremogema
 				Cup Noodles
-				mingau em pó
 				Mucilon
 				Nestlé papinha
-				Nissin lámen
 				papinha
-				purê de batata em flocos
 				sopa em pó
 				sopa instantânea de galinha
 				sopa instantânea de tomate
@@ -1219,7 +1214,6 @@ export const brazilianProducts: ProductList = {
 				aliases: ['flocão', 'cuscuz', 'cuscuz nordestino'],
 			},
 			{ name: 'Folhas de lasanha', quantity: 500, unit: 'g', container: 'packet', aliases: ['lasanha'] },
-			{ name: 'Grão-de-bico', quantity: 1, unit: 'piece', container: 'box' },
 			{ name: 'Grão-de-bico seco', quantity: 500, unit: 'g', container: 'packet' },
 			{ name: 'Lentilha', quantity: 500, unit: 'g', container: 'packet' },
 			{ name: 'Lentilha vermelha', quantity: 500, unit: 'g', container: 'packet' },
@@ -1278,6 +1272,7 @@ export const brazilianProducts: ProductList = {
 				macarrão talharim
 				macarrão udon
 				painço
+				polenta
 				sêmola
 				soja em grão
 				trigo espelta
@@ -1291,6 +1286,7 @@ export const brazilianProducts: ProductList = {
 				ravioli de queijo
 			`,
 			frozen: `
+				batata smiles
 				macarrão udon congelado
 				massa de tapioca congelada
 				tortelini congelado
@@ -1324,14 +1320,17 @@ export const brazilianProducts: ProductList = {
 				macarrão de letrinha
 				macarrão ninho cru
 				macarrão para lasanha
+				mingau em pó
 				mingau instantâneo
 				mistura para cuscuz
 				mistura para tapioca
+				Nissin lámen
 				Panzani
 				parafuso massa
 				pct de macarrão
 				polenta instantânea
 				proteína de soja
+				purê de batata em flocos
 				Quaker aveia
 				Renata massa
 				Rummo
@@ -1349,6 +1348,7 @@ export const brazilianProducts: ProductList = {
 			{ name: 'Ervilha em lata', quantity: 1, unit: 'piece', container: 'box' },
 			{ name: 'Extrato de tomate', quantity: 340, unit: 'g', container: 'box', aliases: ['massa de tomate'] },
 			{ name: 'Feijoada em lata', quantity: 1, unit: 'piece', container: 'box', aliases: ['feijoada'] },
+			{ name: 'Grão-de-bico', quantity: 1, unit: 'piece', container: 'box' },
 			{ name: 'Milho em lata', quantity: 1, unit: 'piece', container: 'box', aliases: ['milho', 'milho em conserva'] },
 			{ name: 'Palmito', quantity: 300, unit: 'g', container: 'jar' },
 			{ name: 'Sardinhas em lata', quantity: 1, unit: 'piece', container: 'box', aliases: ['sardinha'] },
@@ -1410,11 +1410,11 @@ export const brazilianProducts: ProductList = {
 				lata de feijão
 				lata de grão de bico
 				lata de milho verde
-				lata de molho de tomate
 				lata de salsicha
 				lata de seleta
 				milho verde em lata 200g
 				Oderich
+				pasta de tomate
 				patê
 				Predilecta
 				Quero milho
@@ -1439,7 +1439,6 @@ export const brazilianProducts: ProductList = {
 				aliases: ['azeite de oliva', 'azeite extravirgem'],
 			},
 			{ name: 'Azeite de dendê', quantity: 200, unit: 'mL', container: 'bottle', aliases: ['dendê'] },
-			{ name: 'Bicarbonato de sódio', quantity: 80, unit: 'g', container: 'packet' },
 			{
 				name: 'Caldo em cubos',
 				quantity: 1,
@@ -1503,11 +1502,10 @@ export const brazilianProducts: ProductList = {
 		],
 		names: {
 			fresh: `
-				aneto
 				cebolinha verde
+				endro
 				estragão
 				maionese caseira
-				molho chimichurri
 				tempero verde
 				vinagrete
 			`,
@@ -1530,6 +1528,7 @@ export const brazilianProducts: ProductList = {
 				limão em conserva
 				manjericão seco
 				molho agridoce
+				molho chimichurri
 				molho de alho
 				molho de ostra
 				molho de peixe
@@ -1621,6 +1620,7 @@ export const brazilianProducts: ProductList = {
 				canela em pau de 5cm
 				cardamomo
 				Castelo vinagre
+				cebola crocante
 				cebola de picles
 				cebola desidratada
 				chimichurri
@@ -1644,6 +1644,7 @@ export const brazilianProducts: ProductList = {
 				Kikkoman
 				Kitano
 				Knorr caldo
+				lata de molho de tomate
 				Lea & Perrins
 				Liza óleo
 				Maggi
@@ -1672,7 +1673,6 @@ export const brazilianProducts: ProductList = {
 				óleo de soja 900ml
 				orégano desidratado
 				pasta de missô
-				pasta de tomate
 				picles de cebola
 				pimenta calabresa em flocos
 				pimenta de cheiro em conserva
@@ -1709,7 +1709,7 @@ export const brazilianProducts: ProductList = {
 			{ name: 'Balas', quantity: 1, unit: 'piece', container: 'packet', aliases: ['bala'] },
 			{ name: 'Barras de cereal', quantity: 3, unit: 'piece', aliases: ['barrinha'] },
 			{ name: 'Biscoitos', quantity: 1, unit: 'piece', container: 'packet', aliases: ['bolacha', 'biscoito recheado'] },
-			{ name: 'Bolo', quantity: 1, unit: 'piece' },
+			{ name: 'Bolo', quantity: 1, unit: 'piece', state: 'fresh' },
 			{ name: 'Cereal matinal', quantity: 300, unit: 'g', container: 'packet', aliases: ['sucrilhos'] },
 			{ name: 'Chocolate', quantity: 90, unit: 'g', aliases: ['chocolate ao leite', 'barra de chocolate'] },
 			{ name: 'Chocolate amargo', quantity: 100, unit: 'g', aliases: ['chocolate meio amargo'] },
@@ -1759,7 +1759,6 @@ export const brazilianProducts: ProductList = {
 				balas de menta
 				biscoito de aveia
 				biscoito de coco
-				biscoito de polvilho doce
 				biscoito integral
 				biscoito maisena
 				biscoito wafer
@@ -1786,7 +1785,6 @@ export const brazilianProducts: ProductList = {
 				doce de amendoim
 				doce de coco
 				drops
-				estévia
 				farinha láctea
 				figo em calda
 				frutas em calda
@@ -1801,6 +1799,7 @@ export const brazilianProducts: ProductList = {
 				marshmallow
 				mel de abelha
 				melado
+				pandoro
 				panetone
 				pé de moleque
 				pera em calda
@@ -1817,6 +1816,7 @@ export const brazilianProducts: ProductList = {
 				baba de moça
 				beijinho
 				bolinho de chuva
+				bolo caseiro
 				bolo de aipim
 				bolo de banana
 				bolo de cenoura com chocolate
@@ -1844,6 +1844,7 @@ export const brazilianProducts: ProductList = {
 				pavê de morango
 				quindim
 				sagu de vinho
+				sonho
 				sonho de creme
 				torta de limão
 				torta holandesa
@@ -1899,7 +1900,6 @@ export const brazilianProducts: ProductList = {
 				Chocapic
 				Chokito
 				Chupa Chups
-				Club Social
 				Coco Pops
 				compota de maçã
 				compota de pêssego
@@ -2035,6 +2035,7 @@ export const brazilianProducts: ProductList = {
 				amendoim torrado
 				biscoito cream cracker
 				biscoito de água e sal
+				biscoito de polvilho doce
 				biscoito salgado
 				carne seca em tiras
 				castanha de baru
@@ -2054,6 +2055,7 @@ export const brazilianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				guacamole
 				molho tzatziki
 			`,
 			dry: `
@@ -2066,7 +2068,6 @@ export const brazilianProducts: ProductList = {
 				biscoito de queijo
 				castanha de caju salgada
 				castanha de caju torrada
-				cebola crocante
 				Cebolitos
 				cheetos
 				chips de alho
@@ -2074,6 +2075,7 @@ export const brazilianProducts: ProductList = {
 				chips de batata doce
 				chips de cebola
 				chips de mandioca
+				Club Social
 				Elma Chips
 				fandangos
 				gergelim preto
@@ -2190,6 +2192,7 @@ export const brazilianProducts: ProductList = {
 				caipirinha de limão
 				caipirosca
 				copo de suco de laranja
+				Innocent
 				limonada
 				limonada de limão
 				limonada suíça
@@ -2198,6 +2201,7 @@ export const brazilianProducts: ProductList = {
 				suco de melancia
 				suco verde
 				sucos naturais
+				Toddynho gelado
 			`,
 			dry: `
 				3 Corações
@@ -2259,7 +2263,6 @@ export const brazilianProducts: ProductList = {
 				Havana Club
 				heineken
 				Illy
-				Innocent
 				itaipava
 				Jack Daniel’s
 				Jägermeister
@@ -2454,7 +2457,7 @@ export const brazilianProducts: ProductList = {
 				limpa-vidro
 				limpador multiuso
 				lixa de unha
-				lustra móveis
+				lustra-móveis
 				luva de borracha
 				magnésio em comprimidos
 				mamadeira

@@ -419,7 +419,7 @@ export const italianProducts: ProductList = {
 				coppa
 				cosce d’anatra
 				cosce di tacchino
-				coscetti di pollo
+				coscette di pollo
 				costata di maiale
 				costolette di agnello
 				culatello
@@ -450,6 +450,7 @@ export const italianProducts: ProductList = {
 				petto d’anatra
 				petto di pollo affettato
 				pollo ruspante
+				polpette di carne
 				porchetta
 				prosciutto cotto affumicato
 				prosciutto cotto alta qualità
@@ -511,6 +512,7 @@ export const italianProducts: ProductList = {
 				mezzo etto di salame
 				mortadela
 				Negroni
+				ossobuco
 				pancetta affumicatta
 				Parmacotto
 				prosc. cotto
@@ -636,9 +638,6 @@ export const italianProducts: ProductList = {
 				rombo
 				sarde
 				un kg di pesce
-			`,
-			frozen: `
-				platessa impanata
 			`,
 		},
 	},
@@ -917,6 +916,7 @@ export const italianProducts: ProductList = {
 		usual: [
 			{ name: 'Amido di mais', quantity: 250, unit: 'g', container: 'packet', state: 'dry', aliases: ['maizena'] },
 			{ name: 'Baguette', quantity: 1, unit: 'piece', aliases: ['filone', 'sfilatino'] },
+			{ name: 'Bicarbonato', quantity: 500, unit: 'g', container: 'packet', state: 'dry' },
 			{ name: 'Brioche', quantity: 6, unit: 'piece' },
 			{
 				name: 'Cacao in polvere',
@@ -942,7 +942,7 @@ export const italianProducts: ProductList = {
 				unit: 'g',
 				container: 'packet',
 				state: 'dry',
-				aliases: ['polenta', 'farina per polenta', 'polenta istantanea'],
+				aliases: ['farina per polenta'],
 			},
 			{ name: 'Farina integrale', quantity: 1000, unit: 'g', container: 'packet', state: 'dry' },
 			{ name: 'Farina Manitoba', quantity: 1000, unit: 'g', container: 'packet', state: 'dry', aliases: ['manitoba'] },
@@ -1058,7 +1058,6 @@ export const italianProducts: ProductList = {
 				piadina integrale
 				piadina romagnola
 				rosetta
-				stollen
 				tortilla di grano
 			`,
 			frozen: `
@@ -1081,6 +1080,7 @@ export const italianProducts: ProductList = {
 				farina di grano saraceno
 				farina di riso
 				farina di segale
+				farina di semola
 				farina per pizza
 				fette biscottate integrali
 				friselle
@@ -1095,6 +1095,7 @@ export const italianProducts: ProductList = {
 				mandorle in scaglie
 				pane azzimo
 				pane croccante
+				semola rimacinata
 				stevia
 				vaniglia in bacche
 				zucchero di cocco
@@ -1104,7 +1105,6 @@ export const italianProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
-				ciambelle
 				cornetto alla crema
 				crescentine
 				lievito di birrra
@@ -1227,7 +1227,6 @@ export const italianProducts: ProductList = {
 				pollo al forno
 				pollo arrosto
 				polpette al sugo
-				polpette di carne
 				polpette di pesce
 				polpette vegetali
 				ratatouille
@@ -1334,9 +1333,7 @@ export const italianProducts: ProductList = {
 				minestrone fresco
 				olive all’ascolana
 				olive ascolane
-				olive ripiene
 				onigiri
-				ossobuco
 				ossobuco alla milanese
 				pad thai
 				panini al prosciutto
@@ -1450,6 +1447,7 @@ export const italianProducts: ProductList = {
 				capesante gratinate
 				filetti di platessa impanati
 				Findus bastoncini
+				platessa impanata
 				Sofficini
 			`,
 			dry: `
@@ -1546,7 +1544,7 @@ export const italianProducts: ProductList = {
 				quantity: 1000,
 				unit: 'g',
 				container: 'packet',
-				aliases: ['semola rimacinata', 'semolino', 'farina di semola'],
+				aliases: ['semolino'],
 			},
 			{ name: 'Spaghetti', quantity: 500, unit: 'g', container: 'packet', aliases: ['spaghettini', 'vermicelli'] },
 			{ name: 'Tagliatelle', quantity: 250, unit: 'g', container: 'packet', aliases: ['fettuccine', 'pappardelle'] },
@@ -1602,6 +1600,8 @@ export const italianProducts: ProductList = {
 				penne integrali
 				penne lisce
 				piselli secchi
+				polenta
+				polenta istantanea
 				polenta taragna
 				purè istantaneo
 				ramen
@@ -1632,7 +1632,6 @@ export const italianProducts: ProductList = {
 			fresh: `
 				gnocchi di paatate
 				gnochi
-				pizzoccheri
 				ravioli di ricota
 				tortelini
 				trofie
@@ -1667,6 +1666,7 @@ export const italianProducts: ProductList = {
 				mix di legumi
 				Panzani
 				penne rig.
+				pizzoccheri
 				rigat.
 				Riso Scotti
 				Rummo
@@ -1746,8 +1746,6 @@ export const italianProducts: ProductList = {
 				bisque di astice
 				carciofi sott’olio
 				ceci cotti
-				cipolline in agrodolce
-				cipolline sott’aceto
 				corned beef
 				cuori di palma
 				doppio concentrato di pomodoro
@@ -1837,7 +1835,6 @@ export const italianProducts: ProductList = {
 			{ name: 'Aglio in polvere', quantity: 50, unit: 'g', container: 'jar' },
 			{ name: 'Alloro', quantity: 1, unit: 'piece', container: 'packet', aliases: ['foglie di alloro', 'lauro'] },
 			{ name: 'Basilico', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
-			{ name: 'Bicarbonato', quantity: 500, unit: 'g', container: 'packet' },
 			{ name: 'Cannella', quantity: 40, unit: 'g', container: 'jar' },
 			{ name: 'Capperi', quantity: 100, unit: 'g', container: 'jar', aliases: ['cappero'] },
 			{ name: 'Cetriolini', quantity: 300, unit: 'g', container: 'jar', aliases: ['cetriolini sottaceto'] },
@@ -1909,15 +1906,9 @@ export const italianProducts: ProductList = {
 				basilico fresco
 				coriandolo fresco
 				kimchi
-				maionese light
 				menta fresca
 				origano fresco
-				pesto di rucola
-				pesto rosso
 				prezzemolo fresco
-				salsa aioli
-				salsa rosa
-				salsa tartara
 				salsa verde
 				zenzero fresco
 			`,
@@ -1944,6 +1935,8 @@ export const italianProducts: ProductList = {
 				cinque spezie
 				cipolla in polvere
 				cipolle fritte croccanti
+				cipolline in agrodolce
+				cipolline sott’aceto
 				colatura di alici
 				cumino in polvere
 				curry in polvere
@@ -1954,6 +1947,7 @@ export const italianProducts: ProductList = {
 				lievito alimentare in scaglie
 				limoni sotto sale
 				maggiorana
+				maionese light
 				miso
 				mix di spezie
 				mostarda
@@ -1974,6 +1968,8 @@ export const italianProducts: ProductList = {
 				pepe rosa
 				peperoncino in polvere
 				peperoncino secco
+				pesto di rucola
+				pesto rosso
 				ragù in barattolo
 				ras el hanout
 				rosmarino secco
@@ -1981,11 +1977,14 @@ export const italianProducts: ProductList = {
 				sale integrale
 				sale marino
 				sale rosa dell’Himalaya
+				salsa aioli
 				salsa al formaggio
 				salsa di pesce
 				salsa di pomodoro
 				salsa hoisin
 				salsa olandese
+				salsa rosa
+				salsa tartara
 				salsa teriyaki
 				salsa Worcestershire
 				salvia secca
@@ -2008,8 +2007,6 @@ export const italianProducts: ProductList = {
 		examples: {
 			fresh: `
 				basilicoo
-				Calvè
-				Hellmann’s
 				mazzetto di menta
 				mazzetto di prezzemolo
 				mix di erbe fresche
@@ -2043,6 +2040,7 @@ export const italianProducts: ProductList = {
 				brodo di pollo granulare
 				bustina di zafferano
 				Calvé
+				Calvè
 				Cannamela
 				cannella in poolvere
 				crema al tartufo
@@ -2056,6 +2054,7 @@ export const italianProducts: ProductList = {
 				Gemma di Mare
 				glassa di aceto
 				Heinz ketchup
+				Hellmann’s
 				Kikkoman
 				Knorr dado
 				Kraft maionese
@@ -2243,6 +2242,7 @@ export const italianProducts: ProductList = {
 				sciroppo d’acero
 				sciroppo d’agave
 				sciroppo di agave
+				stollen
 				torrone
 			`,
 		},
@@ -2258,6 +2258,7 @@ export const italianProducts: ProductList = {
 				castagnaccio
 				cheesecake
 				cheesecake ai frutti di bosco
+				ciambelle
 				ciambellone
 				ciambellone al limone
 				ciambellone allo yogurt
@@ -2463,8 +2464,8 @@ export const italianProducts: ProductList = {
 				carne secca
 				chips di banana
 				cracker di riso
+				cracker integrali
 				cracker salati
-				crackers integrali
 				frutta secca mista
 				mandorle pelate
 				nachos
@@ -2518,6 +2519,7 @@ export const italianProducts: ProductList = {
 				olive al limone
 				olive al peperoncino
 				olive farcite
+				olive ripiene
 				patatine all’aglio
 				Pavesi cracker
 				pistacci
@@ -2639,6 +2641,7 @@ export const italianProducts: ProductList = {
 			fresh: `
 				frullato ai frutti di bosco
 				frullato di frutta
+				Innocent
 				smoothie ai frutti di bosco
 			`,
 			dry: `
@@ -2703,7 +2706,6 @@ export const italianProducts: ProductList = {
 				Ichnusa
 				Illy
 				infuso al limone
-				Innocent
 				Jack Daniel’s
 				Jägermeister
 				Johnnie Walker
@@ -2993,7 +2995,7 @@ export const italianProducts: ProductList = {
 				preservativi
 				profumo
 				prolunga elettrica
-				pulisci forno
+				pulisciforno
 				quaderno
 				rossetto
 				rotolo di carta assorbente

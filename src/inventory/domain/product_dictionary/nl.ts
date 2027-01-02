@@ -71,10 +71,8 @@ export const dutchProducts: ProductList = {
 		],
 		names: {
 			fresh: `
-				aardapelen
 				aardperen
 				artisjok
-				auberginen
 				babyspinazie
 				bakaardappelen
 				bos radijs
@@ -101,7 +99,6 @@ export const dutchProducts: ProductList = {
 				oesterzwammen
 				pak choi
 				paksoi
-				parika
 				pastinaak
 				peultjes
 				portobello
@@ -178,11 +175,15 @@ export const dutchProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				aardapelen
 				aardappelen gekookt
+				auberginen
 				courgettenoedels
 				courgetti
 				gekookte aardappelen
 				gekookte aardappelen zak
+				krieltjes
+				parika
 				rodekool
 				stamppotaardappelen
 			`,
@@ -285,7 +286,6 @@ export const dutchProducts: ProductList = {
 			{ name: 'Achterham', quantity: 150, unit: 'g', aliases: ['ham', 'gekookte ham'] },
 			{ name: 'Biefstuk', quantity: 2, unit: 'piece', aliases: ['biefstukken', 'kogelbiefstuk'] },
 			{ name: 'Filet americain', quantity: 150, unit: 'g' },
-			{ name: 'Frikandellen', quantity: 10, unit: 'piece', state: 'frozen', aliases: ['frikandel', 'frikadellen'] },
 			{ name: 'Gehakt', quantity: 500, unit: 'g', aliases: ['half-om-halfgehakt', 'half om half gehakt'] },
 			{ name: 'Gehaktballen', quantity: 4, unit: 'piece', aliases: ['gehaktbal', 'gehaktballetjes'] },
 			{ name: 'Gerookte kipfilet', quantity: 125, unit: 'g', aliases: ['kip beleg'] },
@@ -454,7 +454,6 @@ export const dutchProducts: ProductList = {
 				kipdobbelstukjes
 				kipfilé
 				kipkluifjes
-				kipknakworst
 				kippenbout
 				kippenvleugeltjes
 				kippenvleugeltjes marinade
@@ -495,14 +494,17 @@ export const dutchProducts: ProductList = {
 				Zwanenberg
 			`,
 			frozen: `
-				frikadel
 				gehaktballetjes diepvries
 				kipfilé diepvries
 				kipfilets diepvries
 				kipreepjes diepvries
+				kipspies diepvries
 				spekjes diepvries
 				spekreepjes diepvries
 				worstjes diepvries
+			`,
+			dry: `
+				kipknakworst
 			`,
 		},
 	},
@@ -625,6 +627,7 @@ export const dutchProducts: ProductList = {
 				gamba
 				gamba’s diepvries
 				Iglo vissticks
+				kibbeling
 				lekkerbekjes
 				scampi diepvries
 				visblokjes diepvries
@@ -740,7 +743,6 @@ export const dutchProducts: ProductList = {
 				volle kwark
 				yoghurt aardbei
 				yoghurt naturel
-				yogurt
 			`,
 			dry: `
 				amandeldrink
@@ -789,7 +791,6 @@ export const dutchProducts: ProductList = {
 				Galbani
 				geitenkaasblokje
 				gekookte eieren
-				gepocheerde eieren
 				geraspte mozzarella
 				gouda belegen
 				gouda jong
@@ -841,9 +842,9 @@ export const dutchProducts: ProductList = {
 				rookkaas
 				Saint Agur
 				sojayoghurt
-				spiegeleieren
 				tex mex kaas
 				Yakult
+				yogurt
 			`,
 			dry: `
 				amandelmelk
@@ -942,8 +943,6 @@ export const dutchProducts: ProductList = {
 				naan
 				naanbrood
 				pain au chocolat
-				pandoro
-				panettone
 				pistolet
 				pistoletten
 				pita
@@ -977,9 +976,12 @@ export const dutchProducts: ProductList = {
 				kandijsuiker
 				kokosrasp
 				maizenabloem
+				pandoro
+				panettone
 				rietsuiker
 				rijstwafels
 				speltbloem
+				stevia
 				vanille
 				vanille-extract
 				vanillestokje
@@ -1041,6 +1043,7 @@ export const dutchProducts: ProductList = {
 				ontbijtcrackers
 				pannenkoekenmix
 				pannenkoekmix
+				Peijnenburg
 				pizzabodem mix
 				pizzameel
 				pizzamix
@@ -1063,6 +1066,7 @@ export const dutchProducts: ProductList = {
 			{ name: 'Bladerdeeg', quantity: 10, unit: 'piece', state: 'frozen' },
 			{ name: 'Diepvriespizza', quantity: 1, unit: 'piece', state: 'frozen', aliases: ['pizza'] },
 			{ name: 'Erwtensoep', quantity: 800, unit: 'g', aliases: ['snert'] },
+			{ name: 'Frikandellen', quantity: 10, unit: 'piece', state: 'frozen', aliases: ['frikandel', 'frikadellen'] },
 			{ name: 'Kaassoufflés', quantity: 6, unit: 'piece', state: 'frozen' },
 			{ name: 'Kant-en-klaarmaaltijd', quantity: 1, unit: 'piece', aliases: ['maaltijd', 'magnetronmaaltijd'] },
 			{ name: 'Kipnuggets', quantity: 300, unit: 'g', container: 'packet', state: 'frozen', aliases: ['nuggets'] },
@@ -1093,6 +1097,10 @@ export const dutchProducts: ProductList = {
 				diepvries kipnuggets
 				diepvries pizzadeeg
 				diepvries ravioli
+			`,
+			dry: `
+				instant noedels
+				instantnoedels
 			`,
 		},
 		examples: {
@@ -1152,6 +1160,7 @@ export const dutchProducts: ProductList = {
 				gehaktballetjes in saus
 				gehaktballetjes in tomatensaus
 				gehaktbrood
+				gepocheerde eieren
 				goulash
 				griekse salade
 				groene salade
@@ -1250,6 +1259,7 @@ export const dutchProducts: ProductList = {
 				souvlaki
 				spaghetti bolognese
 				spaghetti met gehaktsaus
+				spiegeleieren
 				stamppot
 				stamppot andijvie
 				stamppot boerenkool
@@ -1307,6 +1317,7 @@ export const dutchProducts: ProductList = {
 				falafel diepvries
 				fish & chips
 				fish and chips
+				frikadel
 				frikadel speciaal
 				frikandel speciaal
 				garnalenkroketten
@@ -1314,13 +1325,11 @@ export const dutchProducts: ProductList = {
 				kaaskroket
 				kabeljauw nuggets
 				kabeljauwnuggets
-				kibbeling
 				kip kroket
 				kip nuggets
 				kipkorn
 				kipnuggets diepvries
 				kipsaté diepvries
-				kipspies diepvries
 				lasagneschotel diepvries
 				loempia kip
 				loempia vega
@@ -1356,10 +1365,14 @@ export const dutchProducts: ProductList = {
 				babyvoeding potje
 				Cup-a-Soup
 				Knorr wereldgerechten
+				lasagne kit
 				macaronimix
 				Olvarit
+				paella kit
+				risotto kit
 				soja gehakt
 				sojagehakt
+				taco kit
 				Unox Good Noodles
 				Unox soep in blik
 			`,
@@ -1430,12 +1443,10 @@ export const dutchProducts: ProductList = {
 				farfalle
 				fonio
 				gele linzen
-				gele split erwten
+				gele spliterwten
 				gierst
 				glasnoedels
 				havervlokken
-				instant noedels
-				instantnoedels
 				konjacnoedels
 				mungbonen
 				parelgort
@@ -1447,7 +1458,7 @@ export const dutchProducts: ProductList = {
 				sobanoedels
 				spaghettini
 				spelt
-				splitérwten
+				spliterwten
 				tagliatelle
 				tapioca
 				udon
@@ -1465,7 +1476,6 @@ export const dutchProducts: ProductList = {
 		examples: {
 			fresh: `
 				aardappelpuree pot
-				krieltjes
 				lasagnebladen verse
 				puree kant en klaar
 				puree pot
@@ -1493,14 +1503,12 @@ export const dutchProducts: ProductList = {
 				kokos rijst
 				kokos rijst pot
 				kokosrijst
-				lasagne kit
 				lasagne pakket
 				lasagnebladen droog
 				Lassie rijst
 				linzenpasta
 				mihoen
 				nasi pakket
-				paella kit
 				Panzani
 				pasta pakje
 				pasta zakje
@@ -1509,7 +1517,6 @@ export const dutchProducts: ProductList = {
 				puree zak
 				rijst pakje
 				rijst zakje
-				risotto kit
 				Rummo
 				sojabrokken
 				sojavlokken
@@ -1592,7 +1599,6 @@ export const dutchProducts: ProductList = {
 				ansjovis
 				ansjovis in olie
 				ansjovisfilets
-				appelmoes Hak
 				Bonduelle
 				doperwten in pot
 				gegrilde paprika
@@ -1602,10 +1608,10 @@ export const dutchProducts: ProductList = {
 				Hak
 				John West tonijn
 				paprika’s in pot
-				perziken op siroop
 				Princes zalm
 				sardines in blik
 				tomatenpuree blik
+				tomatenpuree in tube
 			`,
 		},
 	},
@@ -1999,7 +2005,6 @@ export const dutchProducts: ProductList = {
 				sweet chili
 				sweet chili saus
 				sweet chilisaus
-				taco kit
 				taco kruiden
 				tandoori kruiden
 				tandoori pakket
@@ -2016,7 +2021,6 @@ export const dutchProducts: ProductList = {
 				tomatenketchup pot
 				tomatenpesto
 				tomatenpesto pot
-				tomatenpuree in tube
 				tomatensaus basilicum
 				tomatensaus blik
 				tomatensaus kruiden
@@ -2128,7 +2132,7 @@ export const dutchProducts: ProductList = {
 				frambozenjam
 				fruitcocktail
 				gekonfijte kastanjes
-				gummibears
+				gummibeertjes
 				halva
 				haribo
 				hazelnootpasta
@@ -2160,7 +2164,6 @@ export const dutchProducts: ProductList = {
 				speculaas
 				speculaasjes
 				speculaaspasta
-				stevia
 				suikerbonen
 				taaitaai
 				turks fruit
@@ -2174,9 +2177,13 @@ export const dutchProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				appel cake
+				appelcake
 				appelflap
 				appelgebak
+				carrot cake
 				cheesecake
+				citroencake
 				citroentaart
 				fruitsalade
 				kersenvlaai
@@ -2184,10 +2191,12 @@ export const dutchProducts: ProductList = {
 				kwark taart
 				kwarktaart
 				limburgse vlaai
+				red velvet
 				slagroomgebak
 				tiramisu
 				tompouce
 				vlaai
+				wortelcake
 			`,
 			frozen: `
 				Ben & Jerry’s
@@ -2198,8 +2207,7 @@ export const dutchProducts: ProductList = {
 			`,
 			dry: `
 				After Eight
-				appel cake
-				appelcake
+				appelmoes Hak
 				Autodrop
 				bananenbrood
 				banketstaaf
@@ -2210,14 +2218,12 @@ export const dutchProducts: ProductList = {
 				broodbeleg zoet
 				brownie
 				brusselse wafel
-				carrot cake
 				Celebrations
 				Cheerios
 				Chocapic
 				chocoladeletter
 				chocoladepudding poeder
 				Chupa Chups
-				citroencake
 				confiture
 				confituur
 				Côte d’Or
@@ -2266,12 +2272,11 @@ export const dutchProducts: ProductList = {
 				Napoleon snoep
 				Nature Valley
 				paaseieren
-				Peijnenburg
+				perziken op siroop
 				pindakaas pot
 				Quality Street
 				Raffaello
 				Red Band
-				red velvet
 				Ricola
 				schuddebuikjes
 				Skittles
@@ -2288,7 +2293,6 @@ export const dutchProducts: ProductList = {
 				Venz hagelslag
 				Verkade
 				Werther’s Original
-				wortelcake
 			`,
 		},
 	},
@@ -2311,7 +2315,6 @@ export const dutchProducts: ProductList = {
 			dry: `
 				bananenchips
 				beef jerky
-				bugels
 				chiazaad
 				chiazaden
 				chips paprika
@@ -2363,6 +2366,7 @@ export const dutchProducts: ProductList = {
 			dry: `
 				3D Bugles
 				borrelnoten
+				bugels
 				Bugles
 				Cheetos
 				Croky
@@ -2507,13 +2511,16 @@ export const dutchProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				CoolBest
 				flat white
 				ijskoffie
+				Innocent
 				koffie drank
 				koffiedrank
 				latte
 				latte macchiato
 				ontbijtdrank
+				Tropicana
 			`,
 			dry: `
 				Absolut
@@ -2561,7 +2568,6 @@ export const dutchProducts: ProductList = {
 				Coca Zero
 				Coca-Cola Light
 				Cointreau
-				CoolBest
 				Corona
 				Desperados
 				Dolce Gusto
@@ -2591,7 +2597,6 @@ export const dutchProducts: ProductList = {
 				Heineken
 				Hertog Jan
 				Illy
-				Innocent
 				Jack Daniel’s
 				Jägermeister
 				Johnnie Walker
@@ -2657,7 +2662,6 @@ export const dutchProducts: ProductList = {
 				Taksi
 				Tassimo
 				Teisseire siroop
-				Tropicana
 				Twinings
 				Van Nelle
 				Vittel
@@ -2731,7 +2735,7 @@ export const dutchProducts: ProductList = {
 				dekbed
 				deodorant
 				dettol
-				diepvriezakjes
+				diepvrieszakjes
 				douchegel
 				dreft
 				dweil

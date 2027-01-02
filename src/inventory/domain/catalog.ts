@@ -113,7 +113,7 @@ export const INGREDIENT_CATEGORIES = {
  * What the names of the categories leave open, for the models that file a product.
  */
 export const CATEGORY_GUIDE =
-	'What one bakes with, such as flour, sugar, yeast, bitter cocoa or ground almonds, goes in bakery with the bread. Coconut milk and plant milks go in dairy. A vegetable, a fish or a pulse in a can or a jar goes in canned; jam, compote and fruit in syrup in sweets. Salt, spices, herbs, oils and sauces go in condiments. Crisps, crackers, nuts, olives and dips go in snacks. What nobody eats or drinks goes in household, such as cleaning, hygiene, medicine, stationery, pet or kitchen supplies: it is always dry and never has a date. Only what fits nowhere else goes in other.';
+	'What one bakes with, such as flour, sugar, sweetener, yeast, baking soda, bitter cocoa or ground almonds, goes in bakery with the bread. Coconut milk and plant milks go in dairy. A vegetable, a fish or a pulse in a can or a jar goes in canned; jam, compote and fruit in syrup in sweets. Salt, spices, herbs, oils, sauces, gherkins and what is pickled in vinegar go in condiments. Crisps, crackers, nuts, olives and dips go in snacks. What nobody eats or drinks goes in household, such as cleaning, hygiene, medicine, stationery, pet or kitchen supplies: it is always dry and never has a date. Only what fits nowhere else goes in other.';
 
 export const INGREDIENT_UNIT_VALUES = ['g', 'mL', 'piece'] as const;
 

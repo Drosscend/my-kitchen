@@ -139,7 +139,6 @@ export const germanProducts: ProductList = {
 			frozen: `
 				Blumenkohl TK
 				Brokkoli TK
-				Gemüsepfanne TK
 				Rosenkohl TK
 				Suppengemüse TK
 				Tiefkühl-Gemüse
@@ -431,6 +430,7 @@ export const germanProducts: ProductList = {
 				Rindfleisch
 				Ringelwurst
 				Rohschinken
+				Rouladen
 				Salamistreifen
 				Schinkenspeck
 				Schinkenspeck Würfel
@@ -494,6 +494,7 @@ export const germanProducts: ProductList = {
 				Packung Schinken
 				Pfund Hack
 				Reh
+				Rinderrouladen
 				Rügenwalder
 				Schweinebr.
 				Schwienefilet
@@ -594,9 +595,6 @@ export const germanProducts: ProductList = {
 				Steinbutt
 				Surimi
 			`,
-			frozen: `
-				Schlemmerfilet
-			`,
 		},
 	},
 	dairy: {
@@ -651,8 +649,8 @@ export const germanProducts: ProductList = {
 				Burrata
 				Butterkäse
 				Buttermilch
-				Creme brûlée
-				Crème dessert
+				Crème brûlée
+				Cremedessert
 				Dessert Vanille
 				Edamer
 				Freilandeier
@@ -674,6 +672,8 @@ export const germanProducts: ProductList = {
 				Magermilch
 				Manchego
 				Munster
+				Obatzda
+				Obatzter
 				Obers
 				Panna cotta
 				Parmigiano
@@ -791,7 +791,6 @@ export const germanProducts: ProductList = {
 				Pfund Butter
 				Président Camembert
 				Rama
-				Rote Grütze mit Vanillesoße
 				Rotkäppchen Camembert
 				Sa. Rahm
 				Sahne 30%
@@ -917,8 +916,6 @@ export const germanProducts: ProductList = {
 				Milchbrötchen
 				Mohnbrötchen
 				Naan
-				Pandoro
-				Panettone
 				Pita
 				Pitabrot
 				Pizzabrötchen
@@ -950,9 +947,9 @@ export const germanProducts: ProductList = {
 				Dinkelmehl
 				Feinkristallzucker
 				Fondant
-				Früchtebrot
 				Gelatine
 				Gelierzucker
+				gemahlene Haselnüsse
 				Grissini
 				Hagelzucker
 				Hellbrauner Zucker
@@ -965,6 +962,7 @@ export const germanProducts: ProductList = {
 				Kokosflocken
 				Kokosraspel
 				Kristallzucker
+				Kuvertüre
 				Maismehl
 				Mandelstifte
 				Marzipanrohmasse
@@ -975,6 +973,7 @@ export const germanProducts: ProductList = {
 				Mehl Type 405
 				Mohn
 				Muscovado
+				Natron
 				Orangenschale
 				Pizzamehl
 				Reiswaffeln
@@ -988,7 +987,7 @@ export const germanProducts: ProductList = {
 				Schokostreusel
 				Schokotropfen
 				Staubzucker
-				Tapioka
+				Stevia
 				Tapiokastärke
 				Tipo 00
 				Tortenguss
@@ -1003,7 +1002,9 @@ export const germanProducts: ProductList = {
 				Weizenmehl Typ 405
 				Xanthan
 				Zartbitterdrops
+				Zartbitterkuvertüre
 				Zitronenschale
+				Zuckerdekor
 				Zuckerguss
 				Zwieback
 			`,
@@ -1031,6 +1032,7 @@ export const germanProducts: ProductList = {
 				Schokocroissant
 				Tomatenbrot
 				Würfel Hefe
+				Zimtschnecke
 				Zimtschnecken
 				Zucchinibrot
 				Zwiebelbrot
@@ -1038,7 +1040,6 @@ export const germanProducts: ProductList = {
 			dry: `
 				Aurora Mehl
 				Backmischung
-				Blätterkrokant
 				Brandt Zwieback
 				Brotcroûtons
 				Croûtons
@@ -1139,9 +1140,6 @@ export const germanProducts: ProductList = {
 				Mürbeteig
 				Naturtofu
 				Nudelsalat
-				Obatzda
-				Obatzter
-				Pelmeni
 				Pfannkuchen
 				Pizza Margherita
 				Pizza Salami
@@ -1150,13 +1148,10 @@ export const germanProducts: ProductList = {
 				Quiche
 				Ratatouille
 				Reissalat
-				Rouladen
 				Schaschlik
 				Schnitzel paniert
 				Seidentofu
 				Seitan
-				Semmelknödel
-				Serviettenknödel
 				Spaghetti Bolognese
 				Strudelteig
 				Suppe frisch
@@ -1175,8 +1170,10 @@ export const germanProducts: ProductList = {
 			frozen: `
 				Dumplings
 				Frühlingsrollen
+				Gemüsepfanne TK
 				Gyoza
 				Maultaschen TK
+				Pelmeni
 				Pfannengerichte TK
 				Tiefkühl-Blätterteig
 				Tiefkühl-Maultaschen
@@ -1273,6 +1270,7 @@ export const germanProducts: ProductList = {
 				Lahmacun
 				Leberkäsesemmel
 				Leberknödelsuppe
+				Linseneintopf
 				Linseneintopf mit Würstchen
 				Mapo Tofu
 				Matjes mit Salzkartoffeln
@@ -1305,7 +1303,6 @@ export const germanProducts: ProductList = {
 				Reste Suppe
 				Ribollita
 				Rinderbraten mit Soße
-				Rinderrouladen
 				Risotto
 				Rote Linsensuppe
 				Rote-Bete-Salat
@@ -1357,6 +1354,7 @@ export const germanProducts: ProductList = {
 				Pizza Salami TK
 				Ristorante Pizza
 				Samosas TK
+				Schlemmerfilet
 				Tiefkühl-Lachsfilet in Sahne
 				Tiefkühl-Lasagne
 				Tiefkühlpizza Salami
@@ -1377,7 +1375,6 @@ export const germanProducts: ProductList = {
 				TK Pad Thai
 				TK Reispfanne
 				TK Rinderroulade
-				TK Semmelknödel
 				TK Spinatknödel
 				TK Tacos
 				TK Wraps
@@ -1390,7 +1387,6 @@ export const germanProducts: ProductList = {
 				Heiße Tasse
 				Hipp Gläschen
 				Kartoffelpüreepulver
-				Knödel im Kochbeutel
 				Miracoli
 				Päckchen Suppe
 				Tütensuppe
@@ -1466,6 +1462,8 @@ export const germanProducts: ProductList = {
 				Kartoffelpuffer
 				Reibekuchen
 				Schupfnudeln
+				Semmelknödel
+				Serviettenknödel
 				Tortellini
 				Tortellini frisch
 			`,
@@ -1548,6 +1546,7 @@ export const germanProducts: ProductList = {
 				Spaghettini
 				Suppennudeln
 				Sushireis
+				Tapioka
 				Udonnudeln
 				Vollkorncouscous
 				Vollkornnudeln
@@ -1571,6 +1570,7 @@ export const germanProducts: ProductList = {
 				TK Pommes Fr.
 				TK Pommes Schranke
 				TK Schupfnudeln
+				TK Semmelknödel
 				TK Spätzle
 				Tüte Pommes
 			`,
@@ -1585,6 +1585,7 @@ export const germanProducts: ProductList = {
 				Haferfl. zart
 				Instantnudeln
 				Kartoffelpuffer Mix
+				Knödel im Kochbeutel
 				Kölln
 				Kölln Haferflocken
 				Milchreis roh
@@ -1639,6 +1640,7 @@ export const germanProducts: ProductList = {
 				Champignons Glas
 				Corned Beef
 				Dorschleber
+				Eingelegte Artischocken
 				Erbsen Dose
 				Gemüsemais
 				Hering Glas
@@ -1658,7 +1660,6 @@ export const germanProducts: ProductList = {
 				Muscheln Dose
 				Palmherzen
 				Paprika Glas
-				Peperoni Glas
 				Pizzatomaten
 				Ravioli
 				Rote Bete Glas
@@ -1691,12 +1692,9 @@ export const germanProducts: ProductList = {
 				Glas Rotkohl
 				Hawesta
 				Hengstenberg Sauerkraut
-				Linseneintopf
-				Mandarinen in der Dose
 				Ravioli aus der Dose
 				Rotkohl im Glas
 				Sardienen
-				Spreewälder Gurken
 				Thunfish
 			`,
 		},
@@ -1783,7 +1781,6 @@ export const germanProducts: ProductList = {
 				Bärlauch
 				Basilikum frisch
 				Currykraut
-				Dillspitzen
 				Estragon
 				Frischer Koriander
 				Frischer Pesto
@@ -1835,9 +1832,9 @@ export const germanProducts: ProductList = {
 				Curry Madras
 				Currypaste
 				Dijon-Senf
+				Dillspitzen
 				Dressing
 				Düsseldorfer Senf
-				Eingelegte Artischocken
 				Eingelegte Peperoni
 				Erdnussöl
 				Essiggurke
@@ -1904,14 +1901,14 @@ export const germanProducts: ProductList = {
 				Meerrettich Glas
 				Muskatblüte
 				Natives Olivenöl
-				Natron
 				Nelken
 				Olivenöl extra vergine
 				Oregano getrocknet
 				Panko
 				Paprikapaste
 				Paprikapulver edelsüß
-				Pepperoni eingelegt
+				Peperoni eingelegt
+				Peperoni Glas
 				Perlzwiebeln
 				Petersilie getrocknet
 				Pfeffer gemahlen
@@ -1945,10 +1942,10 @@ export const germanProducts: ProductList = {
 				Scharfer Senf
 				Schmalz
 				Selleriesalz
-				Semmelbrößel
 				Senfkörner
 				Senfpulver
 				Sesamöl
+				Sesampaste
 				Sherryessig
 				Silberzwiebeln
 				Sonnengetrocknete Tomaten
@@ -1962,6 +1959,7 @@ export const germanProducts: ProductList = {
 				Süß-saure Sauce
 				Sweet Chili Sauce
 				Tabasco
+				Tahin
 				Tahini
 				Teriyakisauce
 				Thymian getrocknet
@@ -2053,9 +2051,11 @@ export const germanProducts: ProductList = {
 				Salatkräuter
 				Salsa
 				Schwarzkümmel
+				Semmelbrößel
 				Sojasauce Kikkoman
 				Sojasoße dunkel
 				Sojasoße hell
+				Spreewälder Gurken
 				Sriracha Hot Chili
 				Sriracha Huy Fong
 				Stange Zimt
@@ -2164,6 +2164,7 @@ export const germanProducts: ProductList = {
 				Erdbeermarmelade
 				Fruchtaufstrich
 				Fruchtbonbons
+				Früchtebrot
 				Früchtecocktail Dose
 				Früchtemüsli
 				Frühstücksflocken
@@ -2188,7 +2189,6 @@ export const germanProducts: ProductList = {
 				Kirschmarmelade
 				Kokosmakronen
 				Kokosmus
-				Kuvertüre
 				Lakritz
 				Lakritzschnecken
 				Lebkuchen
@@ -2210,6 +2210,8 @@ export const germanProducts: ProductList = {
 				Nussmus
 				Nussnougatcreme
 				Orangenmarmelade
+				Pandoro
+				Panettone
 				Pfefferminzbonbons
 				Pfirsiche Dose
 				Pflaumenmus
@@ -2228,11 +2230,8 @@ export const germanProducts: ProductList = {
 				Schokopuddingpulver
 				Schokoriegel
 				Schokotafel
-				Sesampaste
 				Spekulatius
-				Stevia
 				Stollen
-				Tahin
 				Toffee
 				Vanillepuddingpulver
 				Waffeln
@@ -2241,8 +2240,6 @@ export const germanProducts: ProductList = {
 				Weihnachtsplätzchen
 				Weingummi
 				Weiße Schokolade
-				Zartbitterkuvertüre
-				Zuckerdekor
 				Zuckerrübensirup
 				Zwetschgenmus
 			`,
@@ -2282,12 +2279,12 @@ export const germanProducts: ProductList = {
 				Quarkkuchen
 				Rhabarberkuchen
 				Rote Grütze
+				Rote Grütze mit Vanillesoße
 				Sachertorte
 				Schokoladentorte
 				Schokomuffin
 				Topfenstrudel
 				Wackelpudding
-				Zimtschnecke
 				Zitronenkuchen
 				Zitronentorte
 			`,
@@ -2316,7 +2313,9 @@ export const germanProducts: ProductList = {
 				Bahlsen
 				Balisto
 				Belvita
+				Blätterkrokant
 				Bounty
+				Brause Pulver
 				Brausepulver
 				Celebrations
 				Cheerios
@@ -2371,6 +2370,7 @@ export const germanProducts: ProductList = {
 				Lotus Speculoos
 				M&M’s
 				Maltesers
+				Mandarinen in der Dose
 				Mandelkrokant
 				Mandelsplitter
 				Manner
@@ -2450,7 +2450,7 @@ export const germanProducts: ProductList = {
 			{ name: 'Cashewkerne', quantity: 200, unit: 'g', container: 'packet', aliases: ['Cashews', 'Cashewnüsse'] },
 			{ name: 'Erdnüsse', quantity: 200, unit: 'g', container: 'packet' },
 			{ name: 'Grüne Oliven', quantity: 350, unit: 'g', container: 'jar', aliases: ['Oliven'] },
-			{ name: 'Haselnüsse', quantity: 200, unit: 'g', container: 'packet', aliases: ['gemahlene Haselnüsse'] },
+			{ name: 'Haselnüsse', quantity: 200, unit: 'g', container: 'packet' },
 			{ name: 'Hummus', quantity: 200, unit: 'g', state: 'fresh' },
 			{ name: 'Kartoffelchips', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Chips'] },
 			{ name: 'Mandeln', quantity: 200, unit: 'g', container: 'packet' },
@@ -2539,13 +2539,13 @@ export const germanProducts: ProductList = {
 			{ name: 'Apfelsaft', quantity: 1000, unit: 'mL', container: 'carton' },
 			{ name: 'Apfelschorle', quantity: 1500, unit: 'mL', container: 'bottle' },
 			{ name: 'Bier', quantity: 6, unit: 'piece', container: 'bottle', aliases: ['Pils', 'Weizenbier', 'Helles'] },
-			{ name: 'Cola', quantity: 1500, unit: 'mL', container: 'bottle', aliases: ['Coca-Cola', 'Limo'] },
+			{ name: 'Cola', quantity: 1500, unit: 'mL', container: 'bottle', aliases: ['Coca-Cola'] },
 			{ name: 'Filterkaffee', quantity: 500, unit: 'g', container: 'packet', aliases: ['Kaffee', 'gemahlener Kaffee'] },
 			{ name: 'Grüner Tee', quantity: 1, unit: 'piece', container: 'packet', aliases: ['Grüntee'] },
 			{ name: 'Kaffeebohnen', quantity: 1000, unit: 'g', container: 'packet', aliases: ['ganze Bohnen'] },
 			{ name: 'Kaffeekapseln', quantity: 10, unit: 'piece', aliases: ['Kaffeepads'] },
 			{ name: 'Kräutertee', quantity: 1, unit: 'piece', container: 'packet' },
-			{ name: 'Limonade', quantity: 1500, unit: 'mL', container: 'bottle', aliases: ['Fanta', 'Sprite'] },
+			{ name: 'Limonade', quantity: 1500, unit: 'mL', container: 'bottle', aliases: ['Limo', 'Fanta', 'Sprite'] },
 			{
 				name: 'Mineralwasser',
 				quantity: 1500,
@@ -2565,6 +2565,7 @@ export const germanProducts: ProductList = {
 				Buttermilchgetränk
 				Frischer Orangensaft
 				Molke
+				Molkegetränk
 				Multivitamin Smoothie
 				Orangensaft frisch
 				Smoothie
@@ -2653,7 +2654,6 @@ export const germanProducts: ProductList = {
 				Merlot
 				Met
 				Mojito
-				Molkegetränk
 				Multivitamin Saft
 				Multivitaminsaft
 				Obstler
@@ -2705,6 +2705,7 @@ export const germanProducts: ProductList = {
 		examples: {
 			fresh: `
 				Eiskaffee
+				Innocent
 				Latte macchiato
 				Milchkaffee
 				Wasser mit Zitrone
@@ -2735,7 +2736,6 @@ export const germanProducts: ProductList = {
 				Bionade
 				Bitburger
 				Bombay Sapphire
-				Brause Pulver
 				Brausetablette
 				Budweiser
 				Cabernet Sauvignon
@@ -2783,7 +2783,6 @@ export const germanProducts: ProductList = {
 				Holunderlimonade
 				Holundersaft Konzentrat
 				Illy
-				Innocent
 				Jack Daniel’s
 				Jacobs
 				Jacobs Krönung
@@ -3107,7 +3106,7 @@ export const germanProducts: ProductList = {
 				Matratzenschoner
 				Mausefallen
 				Menstruationstasse
-				Microfasertücher
+				Mikrofasertücher
 				Möbelpolitur
 				Mopp
 				Motoröl

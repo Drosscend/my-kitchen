@@ -498,7 +498,7 @@ export const englishProducts: ProductList = {
 				turbot
 			`,
 			frozen: `
-				Birds Eye fish fingers
+				battered cod
 				breaded haddock
 				scampi
 				Young’s scampi
@@ -661,7 +661,6 @@ export const englishProducts: ProductList = {
 				mozz
 				mozzerella
 				muller
-				oatly
 				Oikos
 				paneer
 				parm
@@ -690,6 +689,7 @@ export const englishProducts: ProductList = {
 				ghee
 				growing up milk
 				Nido
+				oatly
 			`,
 		},
 	},
@@ -698,6 +698,14 @@ export const englishProducts: ProductList = {
 			{ name: 'Bagels', quantity: 5, unit: 'piece' },
 			{ name: 'Baguette', quantity: 1, unit: 'piece' },
 			{ name: 'Baking powder', quantity: 170, unit: 'g', container: 'box', state: 'dry' },
+			{
+				name: 'Bicarbonate of soda',
+				quantity: 200,
+				unit: 'g',
+				container: 'packet',
+				state: 'dry',
+				aliases: ['baking soda'],
+			},
 			{ name: 'Bread', quantity: 1, unit: 'piece', aliases: ['sliced bread', 'loaf'] },
 			{ name: 'Brioche', quantity: 1, unit: 'piece' },
 			{ name: 'Brown sugar', quantity: 500, unit: 'g', container: 'packet', state: 'dry' },
@@ -757,7 +765,6 @@ export const englishProducts: ProductList = {
 				muffins
 				multiseed bread
 				pancakes
-				pandoro
 				pita bread
 				pizza base
 				potato farls
@@ -783,6 +790,8 @@ export const englishProducts: ProductList = {
 				agar agar
 				almond flour
 				besan
+				bicarb
+				bicarbonate
 				chickpea flour
 				coconut flour
 				corn flour
@@ -805,6 +814,7 @@ export const englishProducts: ProductList = {
 				light brown sugar
 				marzipan
 				muscovado sugar
+				pandoro
 				pizza flour
 				ready to roll icing
 				rice flour
@@ -815,6 +825,7 @@ export const englishProducts: ProductList = {
 				sourdough starter
 				spelt flour
 				sprinkles
+				stevia
 				sugar cubes
 				vanilla essence
 				vanilla pod
@@ -925,7 +936,6 @@ export const englishProducts: ProductList = {
 				bacon butty
 				bangers and mash
 				banh mi
-				battered cod
 				beans on toast
 				beef and dumplings
 				beef bourguignon
@@ -1064,6 +1074,7 @@ export const englishProducts: ProductList = {
 				ploughman’s lunch
 				poke bowl
 				pork pie
+				pork pies snack pack
 				potato salad
 				prawn curry
 				prawn toast
@@ -1123,6 +1134,7 @@ export const englishProducts: ProductList = {
 				yorkshire puddings
 			`,
 			frozen: `
+				Birds Eye fish fingers
 				fishfingers
 				frozen dumplings
 				frozen falafel
@@ -1136,21 +1148,18 @@ export const englishProducts: ProductList = {
 			`,
 			dry: `
 				baby food pouch
-				cream of tomato soup
 				cup a soup
 				cup noodles
 				Ella’s Kitchen
 				fajita kit
 				instant noodles
 				mug shot
-				oxtail soup
 				pastry case
 				pot noodle
 				risotto kit
 				soup kit
 				Super Noodles
 				taco kit
-				tomato soup
 			`,
 		},
 	},
@@ -1249,6 +1258,7 @@ export const englishProducts: ProductList = {
 				pilau rice
 				puy lentils
 				ramen noodles
+				ready brek
 				rice pudding rice
 				rigatoni
 				semolina
@@ -1324,7 +1334,6 @@ export const englishProducts: ProductList = {
 				anchovies
 				artichoke hearts
 				bamboo shoots
-				beetroot in vinegar
 				cannellini beans
 				chilli con carne tin
 				chopped tomatoes tin
@@ -1370,14 +1379,17 @@ export const englishProducts: ProductList = {
 		},
 		examples: {
 			dry: `
+				cream of tomato soup
 				Green Giant sweetcorn
 				heinz beans
 				John West
+				oxtail soup
 				passatta
 				Princes tuna
 				refried beans
 				Spam
 				tom puree
+				tomato soup
 				tunna
 			`,
 		},
@@ -1388,7 +1400,6 @@ export const englishProducts: ProductList = {
 			{ name: 'Barbecue sauce', quantity: 450, unit: 'g', container: 'bottle', aliases: ['bbq sauce'] },
 			{ name: 'Basil', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
 			{ name: 'Bay leaves', quantity: 5, unit: 'g', container: 'jar' },
-			{ name: 'Bicarbonate of soda', quantity: 200, unit: 'g', container: 'packet', aliases: ['baking soda'] },
 			{ name: 'Black pepper', quantity: 50, unit: 'g', container: 'jar', aliases: ['pepper'] },
 			{ name: 'Breadcrumbs', quantity: 250, unit: 'g', container: 'packet' },
 			{ name: 'Brown sauce', quantity: 450, unit: 'g', container: 'bottle' },
@@ -1459,6 +1470,7 @@ export const englishProducts: ProductList = {
 				lemongrass
 				mint pot
 				parsley pot
+				tarragon
 			`,
 			dry: `
 				allspice
@@ -1468,8 +1480,7 @@ export const englishProducts: ProductList = {
 				bbq rub
 				beef stock
 				beef stock cubes
-				bicarb
-				bicarbonate
+				beetroot in vinegar
 				bisto
 				bolognese sauce
 				bouillon
@@ -1577,7 +1588,6 @@ export const englishProducts: ProductList = {
 				tabasco
 				table salt
 				taco seasoning
-				tarragon
 				teriyaki sauce
 				tikka masala paste
 				tikka masala sauce
@@ -1674,7 +1684,7 @@ export const englishProducts: ProductList = {
 	sweets: {
 		usual: [
 			{ name: 'Biscuits', quantity: 1, unit: 'piece', container: 'packet', aliases: ['cookies'] },
-			{ name: 'Cake', quantity: 1, unit: 'piece' },
+			{ name: 'Cake', quantity: 1, unit: 'piece', state: 'fresh' },
 			{ name: 'Cereal', quantity: 500, unit: 'g', container: 'packet', aliases: ['muesli', 'granola'] },
 			{ name: 'Cereal bars', quantity: 6, unit: 'piece' },
 			{ name: 'Chocolate chips', quantity: 100, unit: 'g', container: 'packet' },
@@ -1814,7 +1824,6 @@ export const englishProducts: ProductList = {
 				polo mints
 				protein bars
 				raspberry jam
-				ready brek
 				rhubarb and custard sweets
 				rice krispies
 				rich tea
@@ -1828,7 +1837,6 @@ export const englishProducts: ProductList = {
 				smooth peanut butter
 				snickers
 				special k
-				stevia
 				sugared almonds
 				swiss roll
 				tinned fruit
@@ -2096,7 +2104,6 @@ export const englishProducts: ProductList = {
 				Mini Cheddars
 				pom bears
 				Popchips
-				pork pies snack pack
 				prawn crackers
 				ritz
 				Skips crisps
@@ -2230,8 +2237,10 @@ export const englishProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				Innocent
 				innocent smoothie
 				strawberry milkshake
+				Tropicana
 			`,
 			dry: `
 				Absolut
@@ -2288,7 +2297,6 @@ export const englishProducts: ProductList = {
 				Highland Spring
 				iced coffee
 				Illy
-				Innocent
 				instant cofee
 				Jack Daniel’s
 				jack daniels
@@ -2346,7 +2354,6 @@ export const englishProducts: ProductList = {
 				Syrah
 				tango orange
 				Tassimo
-				Tropicana
 				typhoo
 				Vittel
 				vodkka
@@ -2475,7 +2482,6 @@ export const englishProducts: ProductList = {
 				insect repellent
 				kitchen towel
 				light bulbs
-				light string
 				lighter
 				limescale remover
 				lip balm
@@ -2537,6 +2543,7 @@ export const englishProducts: ProductList = {
 				stamps
 				sticky tape
 				string
+				string lights
 				sun cream
 				sunglasses
 				super glue

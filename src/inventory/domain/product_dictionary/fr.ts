@@ -753,7 +753,7 @@ export const frenchProducts: ProductList = {
 			{ name: 'Lait d’avoine', quantity: 1000, unit: 'mL', container: 'carton', state: 'dry' },
 			{ name: 'Lait de coco', quantity: 450, unit: 'mL', container: 'box', state: 'dry' },
 			{ name: 'Lait de soja', quantity: 1000, unit: 'mL', container: 'carton', state: 'dry' },
-			{ name: 'Lait demi-écrémé', quantity: 1000, unit: 'mL', container: 'carton', state: 'dry', aliases: ['lait'] },
+			{ name: 'Lait demi-écrémé', quantity: 1000, unit: 'mL', container: 'carton', state: 'dry' },
 			{ name: 'Lait écrémé', quantity: 1000, unit: 'mL', container: 'carton', state: 'dry' },
 			{ name: 'Lait entier', quantity: 1000, unit: 'mL', container: 'carton', state: 'dry' },
 			{ name: 'Margarine', quantity: 250, unit: 'g' },
@@ -984,6 +984,14 @@ export const frenchProducts: ProductList = {
 	bakery: {
 		usual: [
 			{ name: 'Baguette', quantity: 1, unit: 'piece' },
+			{
+				name: 'Bicarbonate alimentaire',
+				quantity: 250,
+				unit: 'g',
+				container: 'packet',
+				state: 'dry',
+				aliases: ['bicarbonate'],
+			},
 			{ name: 'Biscottes', quantity: 1, unit: 'piece', container: 'packet', state: 'dry' },
 			{ name: 'Brioche', quantity: 1, unit: 'piece' },
 			{ name: 'Cacao en poudre', quantity: 250, unit: 'g', container: 'box', state: 'dry' },
@@ -1060,11 +1068,8 @@ export const frenchProducts: ProductList = {
 				pains à hamburger
 				pains à hot-dog
 				pains aux raisins
-				pandoro
-				panettone
 				petits pains
 				préfou
-				stollen
 				viennoiseries
 			`,
 			dry: `
@@ -1102,11 +1107,15 @@ export const frenchProducts: ProductList = {
 				pain grillé
 				pain précuit
 				pains suédois
+				pandoro
+				panettone
 				poudre à lever
 				pralin
 				préparation pour crêpes
 				préparation pour gâteau
 				sachet de levure
+				stévia
+				stollen
 				sucre de canne
 				sucre gélifiant
 				sucre perlé
@@ -1497,7 +1506,6 @@ export const frenchProducts: ProductList = {
 				kit tacos
 				Knorr soupe
 				Liebig
-				Mousline
 				Royco
 				soupe instantanée
 				soupe Liebig
@@ -1652,7 +1660,7 @@ export const frenchProducts: ProductList = {
 				lentilles beluga
 				lentilles vertes du Puy
 				Lustucru
-				mélange de céréales
+				Mousline
 				Panzani
 				pâtes aux oeufs
 				perles du Japon
@@ -1807,7 +1815,6 @@ export const frenchProducts: ProductList = {
 			{ name: 'Aneth', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
 			{ name: 'Badiane', quantity: 50, unit: 'g', container: 'jar', aliases: ['anis étoilé'] },
 			{ name: 'Basilic', quantity: 1, unit: 'piece', container: 'packet', state: 'fresh' },
-			{ name: 'Bicarbonate alimentaire', quantity: 250, unit: 'g', container: 'packet', aliases: ['bicarbonate'] },
 			{
 				name: 'Bouillon en cubes',
 				quantity: 8,
@@ -2225,7 +2232,6 @@ export const frenchProducts: ProductList = {
 				rochers au chocolat
 				sablés
 				spéculoos
-				stévia
 				sucettes
 				truffes au chocolat
 				tuiles aux amandes
@@ -2265,7 +2271,6 @@ export const frenchProducts: ProductList = {
 				barres de céréales Grany
 				barres de chocolat
 				Belvita
-				Benco
 				biscuits au beurre
 				BN fraise
 				Bonne Maman
@@ -2572,8 +2577,10 @@ export const frenchProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				Innocent
 				lait de poule
 				smoothie mangue passion
+				Tropicana
 			`,
 			dry: `
 				1664
@@ -2591,6 +2598,7 @@ export const frenchProducts: ProductList = {
 				Banania
 				Banga
 				beaujolais
+				Benco
 				bière blonde
 				blanquette de Limoux
 				boisson en canettes
@@ -2653,7 +2661,6 @@ export const frenchProducts: ProductList = {
 				Hoegaarden
 				Ice Tea pêche
 				Illy
-				Innocent
 				Jack Daniel’s
 				Jacques Vabre
 				Jägermeister
@@ -2736,7 +2743,6 @@ export const frenchProducts: ProductList = {
 				Teisseire fraise
 				thé vert à la menthe
 				tisane camomille
-				Tropicana
 				Twinings
 				Vichy Célestins
 				vin de pays

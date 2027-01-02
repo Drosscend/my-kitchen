@@ -7,7 +7,7 @@ export const polishProducts: ProductList = {
 			{ name: 'Bakłażan', quantity: 1, unit: 'piece', aliases: ['bakłażany', 'oberżyna'] },
 			{ name: 'Bataty', quantity: 2, unit: 'piece', aliases: ['batat', 'słodkie ziemniaki'] },
 			{ name: 'Brokuł', quantity: 1, unit: 'piece', aliases: ['brokuły'] },
-			{ name: 'Buraki', quantity: 1000, unit: 'g', aliases: ['burak', 'buraki czerwone', 'ćwikła'] },
+			{ name: 'Buraki', quantity: 1000, unit: 'g', aliases: ['burak', 'buraki czerwone'] },
 			{ name: 'Cebula', quantity: 1000, unit: 'g', aliases: ['cebule', 'cebuli', 'czerwona cebula'] },
 			{ name: 'Cukinie', quantity: 2, unit: 'piece', aliases: ['cukinia', 'kabaczek'] },
 			{ name: 'Czosnek', quantity: 1, unit: 'piece', aliases: ['czosnku'] },
@@ -130,7 +130,7 @@ export const polishProducts: ProductList = {
 				mrożona kapusta
 				mrożona kukurydza
 				mrożona marchew
-				mrożona mieszanka do wok
+				mrożona mieszanka do woka
 				mrożona mieszanka warzyw
 				mrożona papryka
 				mrożone brokuły
@@ -312,9 +312,6 @@ export const polishProducts: ProductList = {
 				Hortex mieszanka leśna
 				Hortex wiśnie
 			`,
-			dry: `
-				chipsy jabłkowe
-			`,
 		},
 	},
 	meat: {
@@ -448,6 +445,7 @@ export const polishProducts: ProductList = {
 				0,5 kg filetów z kurczaka
 				1 kurczak 1,5 kg
 				baranina
+				befsztyk tatarski
 				Berlinki
 				Drobimex
 				dziczyzna
@@ -592,14 +590,12 @@ export const polishProducts: ProductList = {
 				mule
 				raki
 				rolmopsy
-				sałatka śledziowa
 				sola
 				szprotki wędzone
 				węgorz
 			`,
 			frozen: `
 				filety z mintaja mrożone
-				Frosta paluszki
 			`,
 		},
 	},
@@ -738,6 +734,7 @@ export const polishProducts: ProductList = {
 				Boursin
 				bryndza
 				budyń gotowy
+				budyń waniliowy na mleku
 				ćwiartka masła
 				ćwierć kilo sera
 				Danette
@@ -776,7 +773,6 @@ export const polishProducts: ProductList = {
 				kefir 2%
 				kefor
 				Kiri
-				kisiel gotowy
 				kostka masła 200 g
 				kostka masła 82%
 				La Vache qui rit
@@ -937,11 +933,11 @@ export const polishProducts: ProductList = {
 			{ name: 'Pączki', quantity: 4, unit: 'piece', aliases: ['pączek'] },
 			{ name: 'Proszek do pieczenia', quantity: 1, unit: 'piece', container: 'packet', state: 'dry' },
 			{ name: 'Rogale', quantity: 4, unit: 'piece', aliases: ['rogal', 'rogaliki', 'croissanty'] },
+			{ name: 'Soda oczyszczona', quantity: 1, unit: 'piece', container: 'packet', state: 'dry', aliases: ['soda'] },
 			{ name: 'Tortille', quantity: 6, unit: 'piece', aliases: ['tortilla', 'wrapy', 'placki tortilla'] },
 		],
 		names: {
 			fresh: `
-				babka
 				bajgiel
 				bajgle
 				bliny
@@ -982,8 +978,6 @@ export const polishProducts: ProductList = {
 				focaccia
 				kajzerka pełnoziarnista
 				naan
-				pandoro
-				panettone
 				pieczywo żytnie
 				pita
 				pumpernikiel
@@ -1009,6 +1003,7 @@ export const polishProducts: ProductList = {
 				guma ksantanowa
 				kakao gorzkie
 				ksylitol
+				laska wanilii
 				lukier
 				lukier w tubce
 				mak
@@ -1027,18 +1022,20 @@ export const polishProducts: ProductList = {
 				mąka ryżowa
 				mąka z ciecierzycy
 				mąka żytnia
+				pandoro
+				panettone
 				pektyna
 				pieczywo chrupkie
 				polewa czekoladowa
 				posypka
 				słodzik
 				stevia
+				stewia
 				sucharki
 				suchary
 				syrop glukozowy
 				wafle kukurydziane
 				wafle ryżowe
-				wanilia laska
 				wiórki czekoladowe
 				zakwas
 				żelatyna
@@ -1053,7 +1050,6 @@ export const polishProducts: ProductList = {
 				6 bułek kajzerek
 				8 tortilli
 				bułka cynamonowa
-				bułka tarta świeża
 				bułka z jagodami
 				bułka z powidłami
 				bułka z rodzynkami
@@ -1070,7 +1066,6 @@ export const polishProducts: ProductList = {
 				pół bochenka chleba
 				rogal z makiem
 				rogalik z czekoladą
-				zapiekanka bagietka
 			`,
 			dry: `
 				2 kg mąki pszennej
@@ -1118,10 +1113,8 @@ export const polishProducts: ProductList = {
 			{ name: 'Bigos', quantity: 500, unit: 'g' },
 			{ name: 'Ciasto francuskie', quantity: 1, unit: 'piece' },
 			{ name: 'Ciasto na pizzę', quantity: 1, unit: 'piece' },
-			{ name: 'Fasolka po bretońsku', quantity: 1, unit: 'piece', container: 'box' },
 			{ name: 'Gołąbki', quantity: 2, unit: 'piece', aliases: ['gołąbek'] },
 			{ name: 'Gotowe danie', quantity: 1, unit: 'piece', aliases: ['danie gotowe'] },
-			{ name: 'Kopytka', quantity: 500, unit: 'g' },
 			{ name: 'Naleśniki', quantity: 4, unit: 'piece', aliases: ['naleśnik'] },
 			{ name: 'Paluszki rybne', quantity: 300, unit: 'g', container: 'packet', state: 'frozen' },
 			{ name: 'Pierogi', quantity: 400, unit: 'g', aliases: ['pierogi ruskie', 'pierogi z mięsem'] },
@@ -1177,7 +1170,6 @@ export const polishProducts: ProductList = {
 			`,
 			frozen: `
 				burger wołowy mrożony
-				kopytka mrożone
 				kotlety panierowane mrożone
 				krokiety mrożone
 				nuggetsy
@@ -1187,8 +1179,12 @@ export const polishProducts: ProductList = {
 				pierogi bezglutenowe
 				pierogi mrożone
 				pierogi ruskie mrożone
+				placki ziemniaczane mrożone
 				tortellini mrożone
 				uszka mrożone
+			`,
+			dry: `
+				zupki instant
 			`,
 		},
 		examples: {
@@ -1196,7 +1192,6 @@ export const polishProducts: ProductList = {
 				bagietka z szynką
 				barszcz biały
 				barszcz z uszkami
-				befsztyk tatarski
 				bibimbap
 				bigos domowy
 				bigos staropolski
@@ -1320,6 +1315,7 @@ export const polishProducts: ProductList = {
 				ryba w occie
 				sajgonki świeże
 				sałatka caprese
+				sałatka śledziowa
 				sałatka z buraczkami
 				sałatka z fetą
 				sałatka z kurczakiem
@@ -1340,6 +1336,7 @@ export const polishProducts: ProductList = {
 				uszka
 				wok z kurczakiem
 				zapiekane ziemniaki
+				zapiekanka bagietka
 				zapiekanka z pieczarkami
 				zielone curry
 				zrazy wołowe
@@ -1366,6 +1363,7 @@ export const polishProducts: ProductList = {
 				danie gotowe mrożone
 				dim sum mrożone
 				falafele mrożone
+				Frosta paluszki
 				gołąbki mrożone
 				gotowy obiad mrożony
 				Guseppe pizza
@@ -1433,13 +1431,14 @@ export const polishProducts: ProductList = {
 	},
 	starches: {
 		usual: [
-			{ name: 'Fasola biała', quantity: 1, unit: 'piece', container: 'box', aliases: ['fasola', 'fasola w puszce'] },
+			{ name: 'Fasola biała', quantity: 400, unit: 'g', container: 'packet', aliases: ['fasola'] },
 			{ name: 'Frytki mrożone', quantity: 750, unit: 'g', container: 'packet', state: 'frozen', aliases: ['frytki'] },
 			{ name: 'Kasza gryczana', quantity: 400, unit: 'g', container: 'packet', aliases: ['gryczana'] },
 			{ name: 'Kasza jaglana', quantity: 400, unit: 'g', container: 'packet', aliases: ['jaglana', 'proso'] },
 			{ name: 'Kasza jęczmienna', quantity: 400, unit: 'g', container: 'packet', aliases: ['kasza', 'pęczak'] },
 			{ name: 'Kasza manna', quantity: 500, unit: 'g', container: 'packet', aliases: ['manna', 'grysik'] },
 			{ name: 'Komosa ryżowa', quantity: 250, unit: 'g', container: 'packet', aliases: ['quinoa'] },
+			{ name: 'Kopytka', quantity: 500, unit: 'g', container: 'packet', state: 'fresh' },
 			{ name: 'Kuskus', quantity: 400, unit: 'g', container: 'packet', aliases: ['couscous'] },
 			{ name: 'Makaron', quantity: 500, unit: 'g', container: 'packet', aliases: ['makaron nitki', 'kluski suche'] },
 			{ name: 'Penne', quantity: 500, unit: 'g', container: 'packet', aliases: ['makaron penne', 'rurki'] },
@@ -1475,7 +1474,7 @@ export const polishProducts: ProductList = {
 			`,
 			frozen: `
 				gnocchi mrożone
-				placki ziemniaczane mrożone
+				kopytka mrożone
 			`,
 			dry: `
 				amarantus
@@ -1493,19 +1492,19 @@ export const polishProducts: ProductList = {
 				groch łuskany
 				groch suchy
 				kasza kukurydziana
-				kasza kuskus pełnoziarnisty
 				kasza perłowa
 				kasza pęczak
 				kluski na rosół
 				kotlet sojowy
+				kuskus pełnoziarnisty
 				makaron farfalle
 				makaron fusilli
 				makaron gniazdka
 				makaron jajeczny
 				makaron kokardki
 				makaron konjac
-				makaron lazanki
 				makaron linguine
+				makaron łazanki
 				makaron muszelki
 				makaron orzo
 				makaron pappardelle
@@ -1536,12 +1535,11 @@ export const polishProducts: ProductList = {
 				ryż dziki
 				ryż kleisty
 				ryż parboiled
-				soczewica beługa
+				soczewica beluga
 				soczewica zielona
 				tapioka
 				zarodki pszenne
 				ziemniaki suszone
-				zupki instant
 			`,
 		},
 		examples: {
@@ -1598,6 +1596,7 @@ export const polishProducts: ProductList = {
 				aliases: ['cieciorka', 'ciecierzyca w puszce'],
 			},
 			{ name: 'Fasola czerwona', quantity: 1, unit: 'piece', container: 'box', aliases: ['czerwona fasola'] },
+			{ name: 'Fasolka po bretońsku', quantity: 1, unit: 'piece', container: 'box' },
 			{ name: 'Groszek konserwowy', quantity: 1, unit: 'piece', container: 'box', aliases: ['groszek w puszce'] },
 			{
 				name: 'Konserwa mięsna',
@@ -1645,6 +1644,7 @@ export const polishProducts: ProductList = {
 				fasola czarna w puszce
 				fasola czerwona w puszce
 				fasola konserwowa
+				fasola w puszce
 				fasola w sosie pomidorowym
 				grillowana papryka w słoiku
 				groszek cukrowy w puszce
@@ -1703,14 +1703,11 @@ export const polishProducts: ProductList = {
 				Graal
 				groch z kiełbasą w puszce
 				groszek konserw.
-				Krakus ogórki
 				kukur. konserw.
 				leczo w słoiku
 				Lisner konserwa
-				ogórki kiszone w słoiku
 				papryka konserwowa
 				pasta z tuńczyka
-				pieczarki marynowane
 				pom. krojone
 				pomid. krojone
 				pomid. w puszce
@@ -1804,7 +1801,6 @@ export const polishProducts: ProductList = {
 				container: 'packet',
 				aliases: ['pieprz', 'pieprz mielony', 'pieprzu'],
 			},
-			{ name: 'Soda oczyszczona', quantity: 1, unit: 'piece', container: 'packet', aliases: ['soda'] },
 			{
 				name: 'Sos do makaronu',
 				quantity: 400,
@@ -1837,13 +1833,7 @@ export const polishProducts: ProductList = {
 				olej lniany
 				oregano świeże
 				rozmaryn świeży
-				sos czosnkowy
-				sos czosnkowy do kebaba
-				sos ogórkowy
-				sos ostry do kebaba
-				sos pesto
 				sos śmietanowy
-				sos tatarski
 				szałwia świeża
 				tymianek świeży
 			`,
@@ -1862,6 +1852,7 @@ export const polishProducts: ProductList = {
 				cynamon mielony
 				cząber
 				czosnek granulowany
+				ćwikła
 				estragon
 				fond drobiowy
 				garam masala
@@ -1928,14 +1919,19 @@ export const polishProducts: ProductList = {
 				sos bolognese gotowy
 				sos carbonara gotowy
 				sos chili
+				sos czosnkowy
+				sos czosnkowy do kebaba
 				sos do makaronu gotowy
 				sos do pizzy
 				sos do sushi
 				sos hoisin
 				sos holenderski
 				sos ketchupowy
+				sos ogórkowy
 				sos ostry
+				sos ostry do kebaba
 				sos ostrygowy
+				sos pesto
 				sos piri piri
 				sos pomidorowy gotowy
 				sos rybny
@@ -1943,6 +1939,7 @@ export const polishProducts: ProductList = {
 				sos sweet chili
 				sos śliwkowy
 				sos tabasco
+				sos tatarski
 				sos teriyaki
 				sos worcestershire
 				sos z ananasem
@@ -1961,8 +1958,6 @@ export const polishProducts: ProductList = {
 		examples: {
 			fresh: `
 				czosnek w oleju
-				dressing cezar
-				dressing vinaigrette
 				kimchi domowe
 				kiszony ogor.
 				kolendra świeża
@@ -1973,22 +1968,21 @@ export const polishProducts: ProductList = {
 				ogurki kiszonne
 				pasta imbirowa
 				pasta z czosnku
-				pesto czerwone
-				pesto z bazylii
 				pęczek koperku
 				pęczek natki
 				pęczek szczypiorku
-				słoik 370 ml ogórków kiszonych
-				sos do burgera
 			`,
 			dry: `
 				bulion drobiowy w kartonie
 				bulion wołowy w kartonie
 				bułka tart.
+				bułka tarta świeża
 				cebulka smażona do posypania
 				cebulka smażona w płatkach
 				Cieszyńska sól
 				czarnuszka
+				dressing cezar
+				dressing vinaigrette
 				Heinz ketchup
 				Heinz majonez
 				Heinz musztarda
@@ -2009,6 +2003,7 @@ export const polishProducts: ProductList = {
 				kostka bulionowa
 				Kotlin
 				Krakus ketchup
+				Krakus ogórki
 				Kujawski
 				Lea & Perrins
 				Maggi
@@ -2026,6 +2021,7 @@ export const polishProducts: ProductList = {
 				ocet do sałatek
 				ocet malinowy
 				ocet z miodem
+				ogórki kiszone w słoiku
 				oliw. extra
 				oliw. z oliwek
 				Oliwa Monini
@@ -2033,6 +2029,9 @@ export const polishProducts: ProductList = {
 				pasta sezamowa
 				pasta z pomidorów suszonych
 				Pesto Barilla
+				pesto czerwone
+				pesto z bazylii
+				pieczarki marynowane
 				pom. koncentrat
 				pom. suszone
 				pomidory suszone w oleju
@@ -2048,9 +2047,11 @@ export const polishProducts: ProductList = {
 				Pudliszki koncentrat
 				Roleski
 				rosół w kostce
+				słoik 370 ml ogórków kiszonych
 				słoik 480 g ogórków konserwowych
 				słoik 900 g ogórków
 				sos chilli słodki
+				sos do burgera
 				sos do grilla
 				sos do sałatek
 				sos do spaghetti w proszku
@@ -2107,6 +2108,7 @@ export const polishProducts: ProductList = {
 		],
 		names: {
 			fresh: `
+				babka
 				eklery
 				karpatka
 				ptysie
@@ -2167,7 +2169,6 @@ export const polishProducts: ProductList = {
 				praliny
 				rachatłukum
 				rurki waflowe
-				stewia
 				syrop klonowy
 				syrop z agawy
 				wafelek
@@ -2177,12 +2178,17 @@ export const polishProducts: ProductList = {
 		examples: {
 			fresh: `
 				babeczki czekoladowe
-				budyń waniliowy na mleku
+				babka cytrynowa
+				babka piaskowa
+				brownie
+				brownie domowe
 				ciasto bananowe
 				ciasto marchewkowe
 				deser z musem czekoladowym
 				eklerki z kremem
 				gofry
+				Kinder Pingui
+				kisiel gotowy
 				kremówka papieska
 				makowiec z rodzynkami
 				muffinki
@@ -2216,12 +2222,8 @@ export const polishProducts: ProductList = {
 			dry: `
 				After Eight
 				ananas w syropie
-				babka cytrynowa
-				babka piaskowa
 				Belvita
 				Bounty
-				brownie
-				brownie domowe
 				brzoskwinie w syropie
 				Celebrations
 				Cheerios
@@ -2272,7 +2274,6 @@ export const polishProducts: ProductList = {
 				Kinder Bueno
 				Kinder Delice
 				Kinder Maxi
-				Kinder Pingui
 				Kinder Surprise
 				kisiel owocowy
 				kisiel w proszku
@@ -2412,6 +2413,7 @@ export const polishProducts: ProductList = {
 				Chio
 				chipsy cebulowe
 				chipsy czosnkowe
+				chipsy jabłkowe
 				chipsy paprykowe
 				Crunchips
 				Doritos
@@ -2586,6 +2588,7 @@ export const polishProducts: ProductList = {
 		},
 		examples: {
 			fresh: `
+				Innocent
 				kawa mrożona
 				kawa z mlekiem
 				lemoniada domowa
@@ -2661,7 +2664,6 @@ export const polishProducts: ProductList = {
 				Hortex
 				Illy
 				Inka
-				Innocent
 				izotonik
 				Jack Daniel’s
 				Jacobs 3w1
@@ -2734,6 +2736,7 @@ export const polishProducts: ProductList = {
 				Saga herbata
 				San Pellegrino
 				Sauvignon
+				scotch
 				Senseo
 				Smirnoff
 				sok z cytryny w butelce
@@ -3189,7 +3192,6 @@ export const polishProducts: ProductList = {
 				Rutinoscorbin
 				salaterka
 				Sanex
-				scotch
 				segregator
 				sekator
 				Sensodyne

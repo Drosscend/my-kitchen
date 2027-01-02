@@ -40,6 +40,16 @@ test.group('Product dictionary', () => {
 			{ name: 'NUTELLA', locale: 'pt-BR', category: 'sweets', state: 'dry' },
 			{ name: 'Escargots', locale: 'fr', category: 'fish', state: 'fresh' },
 			{ name: 'Cigarettes russes', locale: 'fr', category: 'sweets', state: 'dry' },
+			{ name: 'Bicarbonate', locale: 'fr', category: 'bakery', state: 'dry' },
+			{ name: 'Purée Mousline', locale: 'fr', category: 'starches', state: 'dry' },
+			{ name: 'Mousline', locale: 'fr', category: 'starches', state: 'dry' },
+			{ name: 'Tahin', locale: 'de', category: 'condiments', state: 'dry' },
+			{ name: 'Nesquik', locale: 'es', category: 'drinks', state: 'dry' },
+			{ name: 'Ossobuco', locale: 'it', category: 'meat', state: 'fresh' },
+			{ name: 'Cipolline sott’aceto', locale: 'it', category: 'condiments', state: 'dry' },
+			{ name: 'Frikandellen', locale: 'nl', category: 'meals', state: 'frozen' },
+			{ name: 'Fasola w puszce', locale: 'pl', category: 'canned', state: 'dry' },
+			{ name: 'Grão-de-bico', locale: 'pt-BR', category: 'canned', state: 'dry' },
 		] as const)
 		.run(({ assert }, { name, locale, category, state }) => {
 			assert.containsSubset(recognizeProduct(name, locale), { category, state, isGuess: false });

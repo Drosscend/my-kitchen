@@ -38,14 +38,6 @@ export const spanishProducts: ProductList = {
 				aliases: ['menestra', 'menestra de verduras'],
 			},
 			{ name: 'Patatas', quantity: 2000, unit: 'g', aliases: ['papas'] },
-			{
-				name: 'Patatas congeladas',
-				quantity: 1000,
-				unit: 'g',
-				container: 'packet',
-				state: 'frozen',
-				aliases: ['patatas fritas congeladas'],
-			},
 			{ name: 'Pepinos', quantity: 2, unit: 'piece' },
 			{ name: 'Pimientos rojos', quantity: 2, unit: 'piece', aliases: ['pimiento', 'morrón', 'pimiento morrón'] },
 			{ name: 'Pimientos verdes', quantity: 3, unit: 'piece', aliases: ['pimiento italiano'] },
@@ -513,7 +505,6 @@ export const spanishProducts: ProductList = {
 				Campofrío
 				Campofrío jamón York
 				Campofrío pavo
-				Casa Tarradellas fuet
 				ciervo
 				cochinillo
 				contramuslos
@@ -535,6 +526,9 @@ export const spanishProducts: ProductList = {
 				riñones
 				salchichas frankfurt
 				torreznos
+			`,
+			dry: `
+				Casa Tarradellas fuet
 			`,
 		},
 	},
@@ -789,7 +783,6 @@ export const spanishProducts: ProductList = {
 				postre de soja
 				postre de vainilla
 				queso brie
-				queso burgos
 				queso cheddar
 				queso cottage
 				queso de cabrales
@@ -805,7 +798,6 @@ export const spanishProducts: ProductList = {
 				queso halloumi
 				queso havarti
 				queso idiazábal
-				queso lonchas
 				queso manchego curado
 				queso manchego semicurado
 				queso para fundir
@@ -870,7 +862,6 @@ export const spanishProducts: ProductList = {
 				Babybel
 				batido de frutas
 				batido de plátano
-				batido de vainilla
 				Bocconcini
 				Bolas de mozzarella
 				Boursin
@@ -956,6 +947,7 @@ export const spanishProducts: ProductList = {
 				Queso azul danés
 				Queso azul en porciones
 				Queso Beaufort
+				queso burgos
 				Queso burrata de Andria
 				Queso cheddar blanco
 				Queso cheddar curado
@@ -1004,6 +996,7 @@ export const spanishProducts: ProductList = {
 				Queso fresco de vaca
 				Queso gouda en lonchas
 				Queso Gruyère
+				queso lonchas
 				Queso mahonés
 				Queso Manchego de oveja
 				Queso mezcla de cuatro quesos
@@ -1062,6 +1055,7 @@ export const spanishProducts: ProductList = {
 				arroz con leche en lata
 				batido de chocolate proteico
 				batido de proteínas
+				batido de vainilla
 				batido proteico
 				Bebida de almendra sin azúcar
 				Bebida de arroz con vainilla
@@ -1119,7 +1113,7 @@ export const spanishProducts: ProductList = {
 				unit: 'g',
 				container: 'packet',
 				state: 'dry',
-				aliases: ['cacao', 'Cola Cao', 'Nesquik'],
+				aliases: ['cacao'],
 			},
 			{ name: 'Croissants', quantity: 4, unit: 'piece', aliases: ['cruasanes', 'cruasán'] },
 			{ name: 'Harina', quantity: 1000, unit: 'g', container: 'packet', state: 'dry', aliases: ['harina de trigo'] },
@@ -1182,10 +1176,8 @@ export const spanishProducts: ProductList = {
 				pan naan
 				pan rústico
 				pan sin gluten
-				pandoro
 				panecillo
 				panecillos de hamburguesa
-				stollen
 				tortilla de maíz
 				wraps integrales
 			`,
@@ -1203,6 +1195,8 @@ export const spanishProducts: ProductList = {
 				azúcar de caña
 				azúcar de coco
 				azúcar vainillado
+				bicarbonato
+				bicarbonato sódico
 				biscotes integrales
 				cacao amargo
 				cacao puro
@@ -1211,6 +1205,7 @@ export const spanishProducts: ProductList = {
 				colorante alimentario
 				cremor tártaro
 				edulcorante
+				estevia
 				extracto de vainilla
 				fécula de maíz
 				fécula de patata
@@ -1361,7 +1356,6 @@ export const spanishProducts: ProductList = {
 				hamburguesas veganas
 				hamburguesas vegetales
 				hojas de parra rellenas
-				lasagna
 				masa brisa
 				masa de empanada
 				masa de pizza fresca
@@ -1512,6 +1506,7 @@ export const spanishProducts: ProductList = {
 				gambas con ajo
 				gambas en salsa
 				garbanzos con espinacas
+				gazpacho de bebida
 				gnocchi a la romana
 				goulash
 				guiso de garbanzos
@@ -1524,6 +1519,7 @@ export const spanishProducts: ProductList = {
 				huevos rotos
 				kebab
 				kit de ensalada
+				lasagna
 				lasaña de carne casera
 				lasaña de pollo
 				lasaña de verduras
@@ -1671,7 +1667,6 @@ export const spanishProducts: ProductList = {
 				Buitoni pizza
 				burritos congelados
 				calamares rebozados
-				churros congelados
 				dumplings
 				empanadillas de atún
 				empanadillas de carne
@@ -1739,6 +1734,14 @@ export const spanishProducts: ProductList = {
 			{ name: 'Ñoquis', quantity: 500, unit: 'g', container: 'packet', state: 'fresh', aliases: ['gnocchi'] },
 			{ name: 'Pasta', quantity: 500, unit: 'g', container: 'packet' },
 			{ name: 'Pasta fresca', quantity: 250, unit: 'g', container: 'packet', state: 'fresh' },
+			{
+				name: 'Patatas congeladas',
+				quantity: 1000,
+				unit: 'g',
+				container: 'packet',
+				state: 'frozen',
+				aliases: ['patatas fritas congeladas'],
+			},
 			{ name: 'Placas de lasaña', quantity: 200, unit: 'g', container: 'packet' },
 			{ name: 'Quinoa', quantity: 500, unit: 'g', container: 'packet' },
 			{
@@ -1917,6 +1920,7 @@ export const spanishProducts: ProductList = {
 				champiñones en bote
 				champiñones en lata
 				cocido en lata
+				concentrado de tomate
 				corazones de alcachofa
 				corned beef
 				espárragos blancos en bote
@@ -1949,7 +1953,6 @@ export const spanishProducts: ProductList = {
 				pimientos asados
 				pimientos asados en bote
 				pimientos de piquillo
-				pimientos en vinagre
 				pisto
 				pisto manchego
 				potaje en bote
@@ -1962,6 +1965,7 @@ export const spanishProducts: ProductList = {
 				sardinillas en aceite
 				sepia en su tinta
 				setas en bote
+				tomate concentrado en tubo
 				tomate en dados
 				tomate entero en lata
 				tomate natural
@@ -2062,7 +2066,6 @@ export const spanishProducts: ProductList = {
 			fresh: `
 				albahaca fresca
 				alioli
-				bechamel
 				cebollino
 				cilantro fresco
 				eneldo
@@ -2077,16 +2080,11 @@ export const spanishProducts: ProductList = {
 				orégano fresco
 				perejil fresco
 				romero fresco
-				salsa bechamel
 				salsa de queso
 				salsa de tomate casera
 				salsa de yogur
-				salsa pesto
-				salsa tártara
-				sofrito
 				sofrito casero
 				tomillo fresco
-				vinagreta
 			`,
 			dry: `
 				aceite de aguacate
@@ -2109,8 +2107,7 @@ export const spanishProducts: ProductList = {
 				anís en grano
 				anís estrellado
 				azafrán en hebras
-				bicarbonato
-				bicarbonato sódico
+				bechamel
 				caldo concentrado
 				caldo de ave
 				caldo de carne
@@ -2134,7 +2131,6 @@ export const spanishProducts: ProductList = {
 				comino en grano
 				comino molido
 				concentrado de carne
-				concentrado de tomate
 				copos de chile
 				copos de guindilla
 				curry en polvo
@@ -2183,10 +2179,11 @@ export const spanishProducts: ProductList = {
 				pimienta blanca
 				pimienta de Cayena
 				pimienta de Jamaica
+				pimienta de Sichuan
 				pimienta negra molida
 				pimienta rosa
-				pimienta sichuan
 				pimienta verde
+				pimientos en vinagre
 				ras el hanout
 				romero seco
 				sal ahumada
@@ -2198,6 +2195,7 @@ export const spanishProducts: ProductList = {
 				sal rosa del Himalaya
 				sal yodada
 				salsa agridulce
+				salsa bechamel
 				salsa brava
 				salsa de chile
 				salsa de chipotle
@@ -2209,7 +2207,9 @@ export const spanishProducts: ProductList = {
 				salsa hoisin
 				salsa holandesa
 				salsa inglesa
+				salsa pesto
 				salsa rosa
+				salsa tártara
 				salsa teriyaki
 				salsa Worcestershire
 				salvia
@@ -2218,10 +2218,10 @@ export const spanishProducts: ProductList = {
 				semillas de cilantro
 				semillas de hinojo
 				semillas de mostaza
+				sofrito
 				sofrito en tarro
 				sriracha
 				tahini
-				tomate concentrado en tubo
 				tomate seco
 				tomates secos en aceite
 				tomillo seco
@@ -2231,6 +2231,7 @@ export const spanishProducts: ProductList = {
 				vinagre de sidra
 				vinagre de vino blanco
 				vinagre de vino tinto
+				vinagreta
 				wasabi
 				zaatar
 				zumaque
@@ -2241,10 +2242,6 @@ export const spanishProducts: ProductList = {
 				caldo casero
 				caldo de pollo casero
 				cebolla caramelizada
-				Pesto de albahaca
-				Pesto de pistacho
-				Pesto de rúcula
-				Pesto genovés
 				Raita
 				Salsa allioli
 				salsa de ajo
@@ -2310,6 +2307,10 @@ export const spanishProducts: ProductList = {
 				Orlando
 				pasta de miso
 				Pasta de sésamo
+				Pesto de albahaca
+				Pesto de pistacho
+				Pesto de rúcula
+				Pesto genovés
 				pimienta negr
 				pimineta negra
 				Prima kétchup
@@ -2380,6 +2381,9 @@ export const spanishProducts: ProductList = {
 				milhojas
 				petisús
 				profiteroles
+				roscón de Reyes
+				tarta de chocolate
+				tarta de manzana
 				tarta de queso
 				tarta de Santiago
 			`,
@@ -2447,7 +2451,6 @@ export const spanishProducts: ProductList = {
 				dulce de leche
 				dulce de membrillo
 				ensaimada
-				estevia
 				Ferrero Rocher
 				frutas en almíbar
 				galletas con pepitas de chocolate
@@ -2478,7 +2481,6 @@ export const spanishProducts: ProductList = {
 				melocotón en almíbar
 				melocotón en lata
 				melocotones en almíbar
-				membrillo en dulce
 				mermelada de albaricoque
 				mermelada de frambuesa
 				mermelada de melocotón
@@ -2493,6 +2495,7 @@ export const spanishProducts: ProductList = {
 				palmeras
 				palmeras de chocolate
 				palmeras de hojaldre
+				pandoro
 				panettone
 				peladillas
 				pepitas de chocolate
@@ -2503,12 +2506,10 @@ export const spanishProducts: ProductList = {
 				polvorones
 				regaliz
 				rodajas de piña en almíbar
-				roscón de Reyes
 				sirope de agave
 				sirope de arce
 				sirope de chocolate
-				tarta de chocolate
-				tarta de manzana
+				stollen
 				turrón de Alicante
 				turrón de chocolate
 				turrón de Jijona
@@ -2540,11 +2541,13 @@ export const spanishProducts: ProductList = {
 				pastel de nata
 				pastel de yogur
 				pastel de zanahoria
+				tarta de almendra
 				tarta de chocolate y naranja
 				tarta de fresas
 				tarta de frutas
 				tarta de galleta
 				tarta de galleta y chocolate
+				tarta de hojaldre
 				tarta de la abuela
 				tarta de limón
 				tarta de manzana casera
@@ -2554,6 +2557,7 @@ export const spanishProducts: ProductList = {
 				tarta de nata y chocolate
 				tarta de queso al horno
 				tarta de queso y frutos rojos
+				tarta de Santiago casera
 				tarta de tres leches
 				tarta de yogur
 				tarta de zanahoria
@@ -2566,6 +2570,7 @@ export const spanishProducts: ProductList = {
 			`,
 			frozen: `
 				Ben & Jerry’s
+				churros congelados
 				Frigo
 				Frigo helado
 				Frigo polo
@@ -2754,6 +2759,7 @@ export const spanishProducts: ProductList = {
 				Mantequilla de cacahuete natural
 				Mars
 				Martínez magdalenas
+				membrillo en dulce
 				Mentos
 				Merci
 				merengue
@@ -2833,9 +2839,6 @@ export const spanishProducts: ProductList = {
 				Sugus caramelos
 				Sugus de fresa
 				tableta de chocolate 100 g
-				tarta de almendra
-				tarta de hojaldre
-				tarta de Santiago casera
 				Tic Tac
 				Toblerone
 				Tortas de aceite
@@ -3177,11 +3180,11 @@ export const spanishProducts: ProductList = {
 				zumo de limón concentrado
 				zumo de manzana
 				zumo de melocotón
-				zumo de multifrutas
 				zumo de piña
 				zumo de pomelo
 				zumo de tomate
 				zumo de uva
+				zumo multifrutas
 			`,
 		},
 		examples: {
@@ -3193,6 +3196,7 @@ export const spanishProducts: ProductList = {
 				café con leche
 				café frío
 				cold brew
+				Innocent
 				Kéfir de agua
 				Kombucha de jengibre
 				limonada casera
@@ -3278,6 +3282,7 @@ export const spanishProducts: ProductList = {
 				Coca Zero
 				Coca-Cola light
 				Coca-Cola sin azúcar
+				Cola Cao
 				Cola Cao Antiox
 				Cola Cao efecto frío
 				Cola Cao Light
@@ -3298,7 +3303,6 @@ export const spanishProducts: ProductList = {
 				Font Vella
 				Fuze Tea
 				Gatorade
-				gazpacho de bebida
 				Get 27
 				Gewurztraminer
 				Gordon’s
@@ -3316,7 +3320,6 @@ export const spanishProducts: ProductList = {
 				infusión de manzanilla
 				infusión de menta
 				infusión de tila
-				Innocent
 				Jack Daniel’s
 				Jägermeister
 				jarabe de flor de saúco
@@ -3352,6 +3355,7 @@ export const spanishProducts: ProductList = {
 				Nescafé soluble
 				Nespresso
 				Nesquick
+				Nesquik
 				Nesquik de fresa
 				Nesquik en polvo
 				Nestea
