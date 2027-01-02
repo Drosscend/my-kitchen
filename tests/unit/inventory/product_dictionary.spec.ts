@@ -75,6 +75,29 @@ test.group('Product dictionary', () => {
 		assert.containsSubset(recognizeProduct('papier toilette', 'fr')?.amount, { unit: 'piece', container: 'roll' });
 	});
 
+	test('sells "{name}" ({locale}) by the {container}')
+		.with([
+			{ name: 'Vinaigre blanc', locale: 'fr', container: 'bottle', quantity: 1000, unit: 'mL' },
+			{ name: 'Lait de soja', locale: 'fr', container: 'carton', quantity: 1000, unit: 'mL' },
+			{ name: 'Confiture', locale: 'fr', container: 'jar', quantity: 350, unit: 'g' },
+			{ name: 'Nudeln', locale: 'de', container: 'packet', quantity: 500, unit: 'g' },
+			{ name: 'Acqua naturale', locale: 'it', container: 'bottle', quantity: 1500, unit: 'mL' },
+			{ name: 'Leite condensado', locale: 'pt-BR', container: 'box', quantity: 395, unit: 'g' },
+		] as const)
+		.run(({ assert }, { name, locale, container, quantity, unit }) => {
+			assert.deepEqual(recognizeProduct(name, locale)?.amount, { quantity, unit, container, size: quantity });
+		});
+
+	test('sells every drink in something', ({ assert }) => {
+		for (const locale of locales) {
+			const loose = commonProducts(locale).filter(
+				({ category, unit, container }) => category === 'drinks' && unit !== 'piece' && container === null,
+			);
+
+			assert.deepEqual(loose, [], locale);
+		}
+	});
+
 	test('files a name where the household does, before the dictionary', ({ assert }) => {
 		const products = [
 			{ name: 'farine', category: 'starches' },

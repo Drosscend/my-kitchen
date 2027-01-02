@@ -503,7 +503,7 @@ test.group('Recipe operations', (group) => {
 
 		const items = await listed();
 		assert.sameDeepMembers(items, [
-			['Pâtes', 200, 'g'],
+			['Pâtes', 500, 'g'],
 			['Pâté', 100, 'g'],
 		]);
 	});

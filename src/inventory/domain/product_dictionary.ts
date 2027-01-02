@@ -69,7 +69,7 @@ export function commonProducts(locale: Locale): CommonProduct[] {
 			quantity,
 			unit,
 			container,
-			size: null,
+			size: container === null || unit === 'piece' ? null : quantity,
 		})),
 	);
 

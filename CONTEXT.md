@@ -70,7 +70,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Catalog**: the fixed categories, units, states and expiry kinds, with the defaults of each category. Constants of the code.
 
-**Product dictionary**: the names of each language, each with its category and state. The most usual ones also have the amount people buy, and are suggested with the basic products while somebody types; dishes, brands and slips only teach where such a name goes. A name goes where the household already files it, else where the dictionary does, a number, a container or a portion before it aside, "Boîte de 6 œufs". A household product is known in the language of any member, unless its name is food in another one.
+**Product dictionary**: the names of each language, each with its category and state. The most usual ones also have the amount people buy, in the container it comes in ("1 bouteille de 1 L"), and are suggested with the basic products while somebody types; dishes, brands and slips only teach where such a name goes. A name goes where the household already files it, else where the dictionary does, a number, a container or a portion before it aside, "Boîte de 6 œufs". A household product is known in the language of any member, unless its name is food in another one.
 
 **Guess**: the category and state of a name the dictionary does not hold, given by the names that look the most like it. The form of the pantry shows it for the person to check. A name that looks like none goes to "Autres".
 

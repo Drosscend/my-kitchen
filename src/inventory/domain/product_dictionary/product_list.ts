@@ -1,7 +1,8 @@
 import type { Container, IngredientCategory, IngredientState, IngredientUnit } from '#inventory/domain/catalog';
 
 /**
- * A product with the amount people usually buy. The state is left out when the one of the category fits.
+ * A product with the amount people usually buy: in a container, its weight or volume is what one holds. The state is
+ * left out when the one of the category fits.
  */
 interface UsualProduct {
 	name: string;
