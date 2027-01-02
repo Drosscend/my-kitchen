@@ -23,7 +23,7 @@ import type { HouseholdNotFoundError } from '#households/domain/household';
 import type { User } from '#identity/domain/user';
 import type { ExpiryKind } from '#inventory/domain/catalog';
 import type { Ingredient } from '#inventory/domain/ingredient';
-import type { MissingQuantityError, ShoppingItem, ShoppingItemNotFoundError } from '#inventory/domain/shopping_item';
+import type { ShoppingItem, ShoppingItemNotFoundError } from '#inventory/domain/shopping_item';
 import type { InferInput } from '@vinejs/vine/types';
 
 interface StoredPurchases {
@@ -36,7 +36,7 @@ interface StoredPurchases {
 
 type StorePurchasesResult = Result<
 	StoredPurchases,
-	HouseholdNotFoundError | ShoppingItemNotFoundError | InvalidPackError | MissingQuantityError | InvalidExpiryDateError
+	HouseholdNotFoundError | ShoppingItemNotFoundError | InvalidPackError | InvalidExpiryDateError
 >;
 
 interface Purchase {
@@ -108,14 +108,10 @@ export class StorePurchases {
 					return err({ type: 'shopping_item_not_found' });
 				}
 
-				const said = amount ? amountOf(amount) : ok(item.taken ?? item.wanted);
+				const said = amount ? amountOf(amount) : ok(item.taken ?? item.amountToBuy(actor.locale));
 
 				if (!said.ok) {
 					return said;
-				}
-
-				if (!said.value) {
-					return err({ type: 'missing_quantity', name: item.name });
 				}
 
 				const date = expiresOn ? validateExpiryDate(expiresOn) : ok(null);
@@ -131,8 +127,9 @@ export class StorePurchases {
 			const stored: Ingredient[] = [];
 
 			for (const purchase of bought) {
-				const { item } = purchase;
+				const { item, amount } = purchase;
 				const { ingredientId, name, category, state } = item;
+				await this.purchases.putInBasket(householdId, [item], amount);
 
 				const ingredient = await this.purchases.store(actor, householdId, {
 					...purchase,
@@ -142,13 +139,9 @@ export class StorePurchases {
 					state,
 				});
 
+				await this.purchases.takeOffList(householdId, [item], amount, ingredient.isLow);
 				stored.push(ingredient);
 			}
-
-			await this.shoppingItems.delete(
-				householdId,
-				bought.map(({ item }) => item.id),
-			);
 
 			await this.shoppingItems.takeOff(householdId, left);
 			const tripId = await this.#remember(actor, householdId, { bought, stored, left });
@@ -188,7 +181,7 @@ export class StorePurchases {
 					name: item.name,
 					category: item.category,
 					isFood: false,
-					amount: item.taken ?? item.wanted,
+					amount: item.taken ?? item.askedAmount,
 					price: null,
 				})),
 			],

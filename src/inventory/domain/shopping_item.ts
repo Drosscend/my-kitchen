@@ -2,8 +2,16 @@ import { Entity } from '#core/domain/entity';
 import { roundQuantity } from '#core/quantity';
 import { capitalize } from '#core/text';
 import { defaultState, stateOf, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
-import { quantityInUnit, shortageOf, type Ingredient } from '#inventory/domain/ingredient';
+import {
+	packsLeft,
+	quantityInUnit,
+	shortageOf,
+	usualAmount,
+	wholePacks,
+	type Ingredient,
+} from '#inventory/domain/ingredient';
 import { fileProduct, findProduct } from '#inventory/domain/pantry_product';
+import { ONE_PIECE, recognizeProduct } from '#inventory/domain/product_dictionary';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import type { Locale } from '#core/domain/locale';
 import type { HouseholdIdentifier } from '#households/domain/household_identifier';
@@ -19,28 +27,45 @@ interface Need {
 	isAnswered: boolean;
 }
 
+type Stock = Pick<PantryProduct, 'quantity' | 'unit' | 'lowStockThreshold' | 'lastPack'>;
+
+function commonAmount(name: string, locale: Locale) {
+	return recognizeProduct(name, locale)?.amount ?? ONE_PIECE;
+}
+
 /**
- * Buying less than what the recipes need takes a member who says so knowing it. An amount nobody said is what the
- * stock lacks, unless the recipes need more.
+ * What a member said stands, unless the recipes need more and nobody knew it. Otherwise it is the largest of what the
+ * recipes need and of what was asked: the shortage when the pantry did, one usual purchase when a member did.
  */
-export function amountToBuy({
-	wanted,
-	askedBy,
-	need,
-	shortage,
-}: Pick<ShoppingItemProperties, 'wanted' | 'askedBy' | 'need' | 'shortage'>) {
-	const needed = need?.amount ?? null;
-	const isShort = wanted && needed?.unit === wanted.unit && wanted.quantity < needed.quantity;
+export function amountToBuy(
+	{
+		name,
+		wanted,
+		askedBy,
+		need,
+		stock,
+	}: Pick<ShoppingItemProperties, 'name' | 'wanted' | 'askedBy' | 'need' | 'stock'>,
+	locale: Locale,
+): Amount {
+	const lacking = need?.amount;
+	const isShort = wanted && lacking?.unit === wanted.unit && wanted.quantity < lacking.quantity;
 
 	if (wanted && (!isShort || need?.isAnswered)) {
 		return wanted;
 	}
 
-	if (!askedBy || !shortage) {
+	const usual = stock ? usualAmount(stock.unit, stock.lastPack) : commonAmount(name, locale);
+
+	const needed = lacking ? wholePacks(lacking, usual) : usual;
+
+	if (wanted || !askedBy) {
 		return needed;
 	}
 
-	return needed && (needed.unit !== shortage.unit || needed.quantity >= shortage.quantity) ? needed : shortage;
+	const asked = (askedBy === 'pantry' && stock && shortageOf(stock)) || usual;
+	const isNeededMore = lacking && (needed.unit !== asked.unit || needed.quantity >= asked.quantity);
+
+	return isNeededMore ? needed : asked;
 }
 
 export const ASKER_VALUES = ['member', 'pantry'] as const;
@@ -73,13 +98,13 @@ interface ShoppingItemProperties {
 	category: IngredientCategory;
 	state: IngredientState;
 	/**
-	 * Null until a member says how much.
+	 * Null until a member says how much: the amount to buy is then computed, never stored.
 	 */
 	wanted: Amount | null;
 	/**
-	 * What its ingredient lacks to be back at its threshold, read from the stock and never stored.
+	 * What the pantry holds of its ingredient, null without one.
 	 */
-	shortage: Amount | null;
+	stock: Stock | null;
 	/**
 	 * What went in the basket, null while the item is still to buy.
 	 */
@@ -99,15 +124,7 @@ export interface NewShoppingItem {
 	state?: IngredientState;
 }
 
-/**
- * Nobody said how much was taken.
- */
-export interface MissingQuantityError {
-	type: 'missing_quantity';
-	name: string;
-}
-
-export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'householdId' | 'need' | 'shortage'>;
+export type RemovedShoppingItem = Omit<ShoppingItemProperties, 'id' | 'householdId' | 'need' | 'stock'>;
 
 type ShoppingItemChanges = Partial<Pick<ShoppingItemProperties, 'wanted' | 'taken' | 'category' | 'state'>>;
 
@@ -123,10 +140,7 @@ export interface NameFromRecipeError {
 	type: 'name_from_recipe';
 }
 
-type Product = Pick<
-	PantryProduct,
-	'id' | 'name' | 'category' | 'state' | 'quantity' | 'unit' | 'lowStockThreshold' | 'lastPack'
->;
+type Product = Pick<PantryProduct, 'id' | 'name' | 'category' | 'state'> & Stock;
 
 /**
  * The item that stands for a product: the one linked to it, else one of the same name.
@@ -156,10 +170,6 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	get name() {
 		return this.props.name;
-	}
-
-	get wanted() {
-		return amountToBuy(this.props);
 	}
 
 	get askedAmount() {
@@ -205,6 +215,13 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		return this.props.need ? { type: 'name_from_recipe' } : null;
 	}
 
+	/**
+	 * The locale is the one its name is written in, for a product the pantry does not know.
+	 */
+	amountToBuy(locale: Locale) {
+		return amountToBuy(this.props, locale);
+	}
+
 	static create(properties: ShoppingItemProperties) {
 		return new ShoppingItem(properties);
 	}
@@ -223,7 +240,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			category: product.category,
 			state: product.state,
 			wanted,
-			shortage: shortageOf(product),
+			stock: product,
 			taken: null,
 			askedBy,
 			need: null,
@@ -252,7 +269,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			category,
 			state: stateOf(category, input.state ?? (filed?.category === category ? filed.state : undefined)),
 			wanted: input.amount ?? null,
-			shortage: null,
+			stock: null,
 			taken: null,
 			askedBy: 'member',
 			need: null,
@@ -270,7 +287,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			householdId,
 			askedBy: removed.askedBy ?? 'member',
 			need: null,
-			shortage: product ? shortageOf(product) : null,
+			stock: product ?? null,
 			...(product
 				? {
 						ingredientId: product.id,
@@ -291,7 +308,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			name,
 			category,
 			state,
-			shortage: shortageOf(product),
+			stock: product,
 		});
 	}
 
@@ -312,10 +329,15 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
-	 * Asked for again: it leaves the basket, and gets a quantity if it had none.
+	 * Asked for again: it leaves the basket, and gets a quantity if nobody said one. What the pantry asks for while its
+	 * stock is low stays its own, or it would no longer be wanted for its shortage.
 	 */
-	backToList(wanted: Amount | null = null) {
-		return this.#asked('member', { wanted: this.props.wanted ?? wanted, taken: null });
+	backToList(said: Amount | null = null) {
+		const { askedBy, stock } = this.props;
+		const wanted = this.props.wanted ?? said;
+		const isForShortage = askedBy === 'pantry' && !wanted && stock !== null && shortageOf(stock) !== null;
+
+		return this.#asked(isForShortage ? 'pantry' : 'member', { wanted, taken: null });
 	}
 
 	/**
@@ -357,7 +379,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		}
 
 		if (!wanted) {
-			return reason === 'purchase' ? this.#noLongerAsked() : this;
+			return reason === 'purchase' ? this.#afterUnsaidPurchase(ingredient.isLow) : this;
 		}
 
 		const expected = quantityInUnit(wanted, ingredient.unit, ingredient.lastPack);
@@ -373,6 +395,22 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		const left = roundQuantity(wanted.quantity * (1 - added / expected));
 
 		return reason === 'purchase' ? new ShoppingItem({ ...this.props, wanted: { ...wanted, quantity: left } }) : this;
+	}
+
+	/**
+	 * What is left of it once it is bought and put away, or null when it leaves the list. Only a quantity a member said
+	 * is counted down.
+	 */
+	afterPurchase(bought: Amount, isStillLow: boolean) {
+		const { wanted } = this.props;
+
+		if (!wanted) {
+			return this.#afterUnsaidPurchase(isStillLow);
+		}
+
+		const left = packsLeft(wanted, bought);
+
+		return left ? new ShoppingItem({ ...this.props, wanted: left, taken: null }) : this.#noLongerAsked();
 	}
 
 	/**
@@ -416,8 +454,22 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 		});
 	}
 
+	#afterUnsaidPurchase(isStillLow: boolean) {
+		return isStillLow ? this.#asked('pantry', { taken: null }) : this.#noLongerAsked();
+	}
+
 	#noLongerAsked() {
-		return this.props.need ? new ShoppingItem({ ...this.props, askedBy: null, wanted: null }) : null;
+		const { need } = this.props;
+
+		return need
+			? new ShoppingItem({
+					...this.props,
+					askedBy: null,
+					wanted: null,
+					taken: null,
+					need: { ...need, isAnswered: false },
+				})
+			: null;
 	}
 
 	#asked(askedBy: Asker, changes: Partial<ShoppingItemProperties>) {

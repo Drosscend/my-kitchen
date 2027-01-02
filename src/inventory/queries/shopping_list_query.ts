@@ -3,8 +3,7 @@ import { HouseholdRoleQuery } from '#households/queries/household_role_query';
 import { AISLE_VALUES, type Aisle } from '#inventory/domain/aisle';
 import { parseAmount, parseNeededAmount, parseTakenAmount, type Amount } from '#inventory/domain/amount';
 import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
-import { batchAmount, parsePack, shortageOf, usualAmount } from '#inventory/domain/ingredient';
-import { ONE_PIECE, recognizeProduct } from '#inventory/domain/product_dictionary';
+import { batchAmount, parsePack } from '#inventory/domain/ingredient';
 import { amountToBuy, parseAsker } from '#inventory/domain/shopping_item';
 import { placesWith } from '#inventory/domain/shopping_place';
 import { ShoppingPlaceRepository } from '#inventory/repositories/shopping_place_repository';
@@ -20,12 +19,11 @@ export interface ShoppingItemView {
 	category: IngredientCategory;
 	state: IngredientState;
 	aisle: Aisle;
-	wanted: Amount | null;
+	wanted: Amount;
 	taken: Amount | null;
 	/**
 	 * Where the choice of a quantity starts, never what to buy.
 	 */
-	usualAmount: Amount;
 	isHousehold: boolean;
 	/**
 	 * A planned recipe lacks it.
@@ -125,23 +123,22 @@ export class ShoppingListQuery {
 				name: record.name,
 				category,
 				state,
-				wanted: amountToBuy({
-					wanted: parseAmount(record),
-					askedBy: parseAsker(record.asked_by),
-					need: record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
-					shortage:
-						stockUnit &&
-						shortageOf({
+				wanted: amountToBuy(
+					{
+						name: record.name,
+						wanted: parseAmount(record),
+						askedBy: parseAsker(record.asked_by),
+						need: record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,
+						stock: stockUnit && {
 							quantity: stock.reduce((total, { quantity }) => total + quantity, 0),
 							unit: stockUnit,
 							lowStockThreshold: record.low_stock_threshold ?? 0,
 							lastPack,
-						}),
-				}),
+						},
+					},
+					actor.locale,
+				),
 				taken: parseTakenAmount(record),
-				usualAmount: stockUnit
-					? usualAmount(stockUnit, lastPack)
-					: (recognizeProduct(record.name, actor.locale)?.amount ?? ONE_PIECE),
 				isNeeded: record.is_needed,
 				isHousehold: record.ingredient_id === null && category === 'household',
 				stock: stockUnit

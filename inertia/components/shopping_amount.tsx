@@ -31,13 +31,13 @@ export function ShoppingAmount({ item, kind, onOpen }: ShoppingAmountProps) {
 	const format = useQuantityFormat();
 	const { change, take, putBack } = useShoppingItemActions(item);
 	const value = useRef<HTMLButtonElement>(null);
-	const amount = item[kind];
-	const isToTake = kind === 'taken' && amount === null;
-	const [count, unit] = amount ? format.short(amount).split(' ') : ['?'];
-	const fewer = amount ? roundQuantity(amount.quantity - stockStep(amount, 'minus')) : 0;
+	const isToTake = kind === 'taken' && item.taken === null;
+	const amount = item[kind] ?? item.wanted;
+	const [count, unit] = format.short(amount).split(' ');
+	const fewer = roundQuantity(amount.quantity - stockStep(amount, 'minus'));
 
 	function lower() {
-		if (amount && fewer > 0) {
+		if (fewer > 0) {
 			change({ [kind]: { ...amount, quantity: fewer } });
 		} else {
 			putBack();
@@ -46,11 +46,7 @@ export function ShoppingAmount({ item, kind, onOpen }: ShoppingAmountProps) {
 	}
 
 	function raise() {
-		change({
-			[kind]: amount
-				? { ...amount, quantity: roundQuantity(amount.quantity + stockStep(amount, 'plus')) }
-				: item.usualAmount,
-		});
+		change({ [kind]: { ...amount, quantity: roundQuantity(amount.quantity + stockStep(amount, 'plus')) } });
 	}
 
 	return (
@@ -73,7 +69,7 @@ export function ShoppingAmount({ item, kind, onOpen }: ShoppingAmountProps) {
 			<button
 				ref={value}
 				type="button"
-				onClick={() => (isToTake && item.wanted && !usesTouch() ? take(item.wanted) : onOpen())}
+				onClick={() => (isToTake && !usesTouch() ? take(item.wanted) : onOpen())}
 				className="flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center rounded-lg leading-tight tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @shopping:flex-row @shopping:gap-1"
 			>
 				{isToTake ? (

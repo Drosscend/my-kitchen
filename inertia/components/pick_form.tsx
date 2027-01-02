@@ -22,7 +22,7 @@ export function PickForm({ item, catalog, onDone }: PickFormProps) {
 	const t = useTranslate();
 	const format = useQuantityFormat();
 	const { take, putBack } = useShoppingItemActions(item);
-	const [choice, setChoice] = useState(() => choiceOf(item.taken ?? item.wanted ?? item.usualAmount));
+	const [choice, setChoice] = useState(() => choiceOf(item.taken ?? item.wanted));
 	const taken = amountOfChoice(choice);
 
 	return (
@@ -36,11 +36,7 @@ export function PickForm({ item, catalog, onDone }: PickFormProps) {
 			className="flex flex-col gap-4"
 		>
 			<AmountQuestion kind="taken" />
-			{item.wanted && (
-				<p className="text-base text-muted-foreground">
-					{t('shopping.i_wanted', { amount: format.short(item.wanted) })}
-				</p>
-			)}
+			<p className="text-base text-muted-foreground">{t('shopping.i_wanted', { amount: format.short(item.wanted) })}</p>
 			<AmountField choice={choice} catalog={catalog} measure={measureOf(item)} onChange={setChoice} />
 			{!item.isHousehold && (
 				<p className="flex items-center justify-center gap-3.5 rounded-lg bg-note-ok px-3 py-2.5 text-base text-sage-foreground">

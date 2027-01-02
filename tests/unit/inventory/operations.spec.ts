@@ -670,14 +670,14 @@ test.group('Inventory operations', (group) => {
 		const { added, alreadyListed } = valueOf(result);
 
 		assert.deepEqual(
-			added.map(({ name, wanted }) => [name, wanted?.quantity]),
+			added.map((item) => [item.name, item.askedAmount?.quantity]),
 			[
 				['Farine', 700],
 				['Beurre', undefined],
 			],
 		);
 		assert.deepEqual(
-			alreadyListed.map(({ name, wanted }) => [name, wanted?.quantity]),
+			alreadyListed.map((item) => [item.name, item.askedAmount?.quantity]),
 			[['Lait', 9000]],
 		);
 	});
@@ -751,7 +751,7 @@ test.group('Inventory operations', (group) => {
 		assert.sameDeepMembers(
 			(listed ?? []).map(({ name, ingredientId, wanted }) => [name, ingredientId, wanted?.quantity ?? null]),
 			[
-				['Lait', null, null],
+				['Lait', null, 1000],
 				['riz', valueOf(rice).id, 300],
 				['Skyr', id, 3],
 			],
@@ -921,9 +921,9 @@ test.group('Inventory operations', (group) => {
 		await update.execute(ada, { householdId, id, quantity: 0 });
 		const said = await wanted();
 
-		assert.deepEqual([low, askedAgain, empty, lessNeeded, moreNeeded, said], [1, 1, 2, 2, 5, 6]);
-		assert.containsSubset(valueOf(written).added, [{ wanted: { quantity: 1 } }]);
-		assert.deepEqual(stored, [2]);
+		assert.deepEqual([low, askedAgain, empty, lessNeeded, moreNeeded, said], [1, 1, 1, 1, 5, 6]);
+		assert.containsSubset(valueOf(written).added, [{ askedBy: 'member', askedAmount: null }]);
+		assert.deepEqual(stored, [1]);
 	});
 
 	test('keeps what a member asked for until enough of it comes in', async ({ assert }) => {
@@ -991,11 +991,65 @@ test.group('Inventory operations', (group) => {
 		assert.sameDeepMembers(
 			(listed ?? []).map(({ name, wanted }) => [name, wanted?.quantity ?? null]),
 			[
-				['Lait', null],
+				['Lait', 1000],
 				['Farine', 2],
 				['Poireaux', 2],
 			],
 		);
+	});
+
+	test('keeps on the list what a purchase put away leaves to buy', async ({ assert }) => {
+		const { ada, household, householdId, id, itemId } = await sharedKitchen();
+		const update = await app.container.make(UpdateIngredient);
+		const addItems = await app.container.make(AddShoppingItems);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const removeItems = await app.container.make(RemoveShoppingItems);
+		const store = await app.container.make(StorePurchases);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+		await removeItems.execute(ada, { householdId, ids: [itemId] });
+		await update.execute(ada, { householdId, id, lowStockThreshold: 3, quantity: 0 });
+		const jars = (count: number) => ({ quantity: count * 420, unit: 'g', container: 'jar', size: 420 }) as const;
+
+		const added = await addItems.execute(ada, {
+			householdId,
+			items: [
+				{ name: 'Sauce basquaise', amount: jars(3) },
+				{ name: 'Jambon', amount: { quantity: 500, unit: 'g' } },
+				{ name: 'Bidule' },
+			],
+		});
+
+		const [sauce, ham, thing] = valueOf(added).added;
+
+		const listed = async () => {
+			const items = await shoppingList.execute(ada, household);
+
+			return (items ?? []).map(({ name, wanted, taken }) => [name, wanted.quantity, taken]);
+		};
+
+		const before = await shoppingList.execute(ada, household);
+		const yogurts = before?.find(({ ingredientId }) => ingredientId === id)?.id ?? '';
+		await updateItem.execute(ada, { householdId, id: sauce.id, taken: jars(1) });
+
+		await store.execute(ada, {
+			householdId,
+			purchases: [
+				{ id: sauce.id },
+				{ id: ham.id, amount: { quantity: 480, unit: 'g' } },
+				{ id: thing.id },
+				{ id: yogurts, amount: { quantity: 1, unit: 'piece' } },
+			],
+		});
+
+		const left = await listed();
+		await store.execute(ada, { householdId, purchases: [{ id: sauce.id }, { id: yogurts }] });
+		const emptied = await listed();
+
+		assert.sameDeepMembers(left, [
+			['Yaourts', 2, null],
+			['Sauce basquaise', 840, null],
+		]);
+		assert.deepEqual(emptied, []);
 	});
 
 	test('leaves in the basket what somebody took, whatever comes in', async ({ assert }) => {

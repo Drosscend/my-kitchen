@@ -48,7 +48,6 @@
 	"authorization_expired": "Prośba o połączenie wygasła: rozpocznij ją ponownie w asystencie",
 	"signed_out": "Zaloguj się, aby kontynuować",
 	"too_many_attempts": "Zbyt wiele prób, spróbuj później",
-	"missing_quantity": "Podaj, ile wzięto",
 	"already_taken_out": "Składniki tego przepisu zostały już wyjęte ze spiżarni",
 	"shopping_trip_not_found": "Nie znaleziono zakupów",
 	"non_food_over_total": "Artykuły nieżywnościowe przekraczają sumę",

@@ -2,7 +2,7 @@ import { inject } from '@adonisjs/core';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { parseAmount, parseNeededAmount, parseTakenAmount } from '#inventory/domain/amount';
 import { parseCatalogValues, parseUnit } from '#inventory/domain/catalog';
-import { parsePack, shortageOf } from '#inventory/domain/ingredient';
+import { parsePack } from '#inventory/domain/ingredient';
 import { parseAsker, ShoppingItem } from '#inventory/domain/shopping_item';
 import { ShoppingItemIdentifier } from '#inventory/domain/shopping_item_identifier';
 import { TransactionManager } from '#shared/services/transaction_manager';
@@ -95,10 +95,10 @@ export class ShoppingItemRepository {
 				name: record.name,
 				...parseCatalogValues(record),
 				wanted: parseAmount(record),
-				shortage:
+				stock:
 					record.stock_unit === null
 						? null
-						: shortageOf({
+						: {
 								quantity: record.stock_quantity ?? 0,
 								unit: parseUnit(record.stock_unit),
 								lowStockThreshold: record.low_stock_threshold ?? 0,
@@ -107,7 +107,7 @@ export class ShoppingItemRepository {
 									size: record.last_batch_size,
 									size_unit: record.last_batch_size_unit,
 								}),
-							}),
+							},
 				taken: parseTakenAmount(record),
 				askedBy: parseAsker(record.asked_by),
 				need: record.is_needed ? { amount: parseNeededAmount(record), isAnswered: record.is_answered } : null,

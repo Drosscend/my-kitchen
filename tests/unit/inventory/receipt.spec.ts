@@ -330,6 +330,34 @@ test.group('Receipts', (group) => {
 		assert.containsSubset(trip?.items, [{ price: 899 }, { price: 199 }]);
 	});
 
+	test('counts down each line of a product from what a member asked for', async ({ assert }) => {
+		const { ada, householdId, chickenId } = await kitchen();
+		const addItems = await app.container.make(AddShoppingItems);
+		const storeReceipt = await app.container.make(StoreReceipt);
+		const four = { quantity: 4000, unit: 'g', container: 'packet', size: 1000 } as const;
+		await addItems.execute(ada, { householdId, items: [{ name: 'Poulet', amount: four }] });
+
+		const stored = await storeReceipt.execute(ada, {
+			householdId,
+			shop: null,
+			boughtOn: today(ada.timeZone),
+			total: null,
+			lines: [
+				{ ...BOUGHT_CHICKEN, productId: chickenId },
+				{ ...BOUGHT_CHICKEN, productId: chickenId },
+			],
+		});
+
+		const items = await db
+			.selectFrom('shopping_items')
+			.select(['quantity', 'taken_quantity'])
+			.where('ingredient_id', '=', chickenId)
+			.execute();
+
+		assert.isTrue(stored.ok);
+		assert.deepEqual(items, [{ quantity: 2000, taken_quantity: null }]);
+	});
+
 	test('only remembers an old receipt', async ({ assert }) => {
 		const { ada, household, householdId, chickenId } = await kitchen();
 		const storeReceipt = await app.container.make(StoreReceipt);

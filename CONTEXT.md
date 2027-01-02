@@ -80,11 +80,13 @@ Part of the inventory capability.
 
 **Shopping item** ("Article"): something to buy. An item linked to an ingredient takes its name, its category and its state from it; an ingredient has one item at most. A member renames any other, unless a planned recipe needs it. The new name links the item to the ingredient that bears it, gives way to an item already on the list, and brings the category and state of a product somebody knows, unless a member chose others. An item written by hand is linked in turn once its product reaches the pantry.
 
-**Wanted quantity** ("voulu"): how much to buy, once somebody says it, and at least what the planned recipes need, unless a member says less knowing it. Until then, a product low in stock is wanted for its shortage, unless the recipes need more. The list never guesses any other.
+**Wanted quantity** ("voulu"): how much to buy. What a member says stands, and is at least what the planned recipes need, unless the member says less knowing it. Until then, the list fills it in: what a member added is wanted for one usual purchase, whatever the stock lacks, and what the pantry put there for its shortage, unless the recipes need more. It is computed on each read, and never stored.
+
+**Usual purchase**: one of what was bought last, 500 g or 500 mL of what is sold loose, or one piece. For a product the pantry does not know, the amount of the dictionary, or one piece.
 
 **Shortage**: what a low stock lacks to be back at its threshold, in whole containers of the last purchase. It follows the stock and is never stored. A product without a threshold has none.
 
-**Need** ("Pour …"): what the planned recipes lack together, the stock deducted. It follows the stock. An item only they need leaves the list with them, unless it is in the basket.
+**Need** ("Pour …"): what the planned recipes lack together, the stock deducted. It is bought in whole containers of the usual purchase. It follows the stock. An item only they need leaves the list with them, unless it is in the basket.
 
 **Declined item**: one a member took off the list although a planned recipe needs it. It stays off until the recipes need more, or somebody asks for it.
 
@@ -94,7 +96,7 @@ Part of the inventory capability.
 
 **Asker**: who put an item on the list, a member or the pantry. What the pantry put there leaves once the stock is back at its threshold; naming a quantity makes the item that of a member.
 
-**Restock**: stock coming in, by a purchase, by a correction of the count, or by an undo that puts a removed batch back. A purchase is deducted from what a member asked for, a correction only answers it when it covers the whole quantity, and an undo never does. What is in the basket waits for the purchases to be put away.
+**Restock**: stock coming in, by a purchase, by a correction of the count, or by an undo that puts a removed batch back. A purchase is deducted from what a member asked for, a correction only answers it when it covers the whole quantity, and an undo never does. What is in the basket waits for the purchases to be put away. The item then leaves the list, unless whole containers or pieces are left of what a member said, or, when nobody said how much, the stock is still low. What the recipes still lack stays too.
 
 **Aisle** ("Rayon"): where an item is found in a shop, from its category and state, until a member moves it to another one. Its items are grouped by category, until a member places them otherwise.
 

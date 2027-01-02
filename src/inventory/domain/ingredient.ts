@@ -202,7 +202,45 @@ export function quantityInUnit({ quantity, unit, container, size }: Amount, stoc
 }
 
 /**
- * What brings a low stock back to its threshold, in whole packs of what was bought last: nobody buys half a jar.
+ * Nobody buys half a jar nor half an onion. What is sold loose, or cannot be counted in packs of the usual amount, is
+ * bought as it is.
+ */
+export function wholePacks(amount: Amount, usual: Amount): Amount {
+	const isPacked = usual.size !== null || usual.unit === 'piece';
+	const quantity = isPacked ? quantityInUnit(amount, usual.unit, packOf(usual)) : null;
+	const { unit, container, size } = quantity === null || usual.size === null ? amount : usual;
+
+	if (unit !== 'piece' && size === null) {
+		return amount;
+	}
+
+	const packSize = size ?? 1;
+	const packs = Math.max(1, Math.ceil(((quantity ?? amount.quantity) - DUST_QUANTITY) / packSize));
+
+	return { quantity: roundQuantity(packs * packSize), unit, container, size };
+}
+
+/**
+ * What is left to buy in whole packs, or null when nothing is, or nothing tells: the weight of something loose never
+ * falls right, and a box says nothing of the eggs it holds.
+ */
+export function packsLeft(wanted: Amount, bought: Amount): Amount | null {
+	const isCounted = wanted.unit === 'piece' || wanted.size !== null;
+	const isOtherPack = wanted.unit === 'piece' && bought.unit === 'piece' && wanted.container !== bought.container;
+	const quantity = isCounted && !isOtherPack ? quantityInUnit(bought, wanted.unit, packOf(wanted)) : null;
+
+	if (quantity === null) {
+		return null;
+	}
+
+	const packSize = wanted.size ?? 1;
+	const packs = Math.floor(roundQuantity((wanted.quantity - quantity) / packSize));
+
+	return packs > 0 ? { ...wanted, quantity: roundQuantity(packs * packSize) } : null;
+}
+
+/**
+ * What brings a low stock back to its threshold, in whole packs of what was bought last.
  */
 export function shortageOf({
 	quantity,
@@ -215,20 +253,13 @@ export function shortageOf({
 	}
 
 	const missing = roundQuantity(lowStockThreshold - quantity);
-	const packSize = lastPack.sizeUnit === unit ? lastPack.size : null;
+	const container = unit === 'piece' ? lastPack.container : null;
 
-	if (unit !== 'piece' && packSize === null) {
-		return { quantity: missing, unit, container: null, size: null };
-	}
-
-	const size = packSize ?? 1;
-	const packs = Math.max(1, Math.ceil((missing - DUST_QUANTITY) / size));
-
-	return { quantity: roundQuantity(packs * size), unit, container: lastPack.container, size: packSize };
+	return wholePacks({ quantity: missing, unit, container, size: null }, usualAmount(unit, lastPack));
 }
 
 /**
- * One of what was bought last: where a choice starts, never what to buy.
+ * One of what was bought last.
  */
 export function usualAmount(unit: IngredientUnit, lastPack: Pack): Amount {
 	return batchAmount({ ...lastPack, quantity: unit === 'piece' ? 1 : (lastPack.size ?? 500) }, unit);

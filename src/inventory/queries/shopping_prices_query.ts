@@ -66,9 +66,7 @@ export class ShoppingPricesQuery {
 			const product = { id: item.ingredientId, name: item.name };
 			const comparison = book.comparisonOf(product);
 
-			return comparison
-				? [{ item, comparison, cost: item.taken ? null : book.costOf(product, item.wanted ?? item.usualAmount) }]
-				: [];
+			return comparison ? [{ item, comparison, cost: item.taken ? null : book.costOf(product, item.wanted) }] : [];
 		});
 
 		const unlisted = (pantry ?? [])

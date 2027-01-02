@@ -405,11 +405,6 @@ test.group('MCP', (group) => {
 			arguments: {},
 		});
 
-		const unknown = await rpc(client, token, 'tools/call', {
-			name: 'store_purchases',
-			arguments: { purchases: [{ id: leeks.id }, { id: sponges.id }] },
-		});
-
 		const stored = await rpc(client, token, 'tools/call', {
 			name: 'store_purchases',
 			arguments: { purchases: [{ id: flour.id }, { id: leeks.id, expiresOn: inDays(0) }] },
@@ -428,14 +423,13 @@ test.group('MCP', (group) => {
 		assert.containsSubset(structured(added), {
 			added: [
 				{ name: 'Farine', wanted: { quantity: 1000, unit: 'g' }, taken: null },
-				{ name: 'Poireaux', wanted: null },
+				{ name: 'Poireaux', wanted: { quantity: 3 } },
 			],
 			alreadyListed: [],
 		});
 		assert.containsSubset(structured(listed), {
-			items: [{ name: 'Poireaux', wanted: null, taken: { quantity: 4 }, aisle: 'Fruits et légumes' }],
+			items: [{ name: 'Poireaux', wanted: { quantity: 3 }, taken: { quantity: 4 }, aisle: 'Fruits et légumes' }],
 		});
-		assert.equal(errorText(unknown), 'Dis combien tu en as pris (Éponges)');
 		assert.containsSubset(structured(stored), {
 			ingredients: [
 				{ name: 'Farine', quantity: 1500 },

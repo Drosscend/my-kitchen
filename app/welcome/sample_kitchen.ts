@@ -94,7 +94,6 @@ export function sampleKitchen(i18n: I18n, today: string) {
 			aisle: 'produce',
 			wanted: amount,
 			taken: null,
-			usualAmount: amount,
 			isNeeded: false,
 			isHousehold: false,
 			stock: [],

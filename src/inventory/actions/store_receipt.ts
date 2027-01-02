@@ -159,24 +159,24 @@ export class StoreReceipt {
 				const product = products.find(({ id }) => id === line.productId);
 				const { category, isFood } = filedLine(line, product);
 				let ingredientId = product?.id ?? null;
+				let isStillLow = false;
+
+				const namesakes = itemsBoughtAs(listed, { ingredientId, name });
+				const isBought = isStocked || isRecent;
+
+				const bought = listed.filter((item) => isBought && (item.id === line.itemId || namesakes.includes(item)));
+
+				await this.purchases.putInBasket(householdId, bought, amount);
 
 				if (isStocked) {
 					const purchase = { ingredientId, name, category, state, amount, expiresOn };
 					const ingredient = await this.purchases.store(actor, householdId, purchase);
 					ingredientId = ingredient.id;
+					isStillLow = ingredient.isLow;
 					storedIds.add(ingredient.id);
 				}
 
-				if (isStocked || isRecent) {
-					const namesakes = itemsBoughtAs(listed, { ingredientId, name });
-					const bought = listed.filter((item) => item.id === line.itemId || namesakes.includes(item));
-
-					await this.shoppingItems.delete(
-						householdId,
-						bought.map((item) => item.id),
-					);
-				}
-
+				await this.purchases.takeOffList(householdId, bought, amount, isStillLow);
 				items.push({ ingredientId, text: text || null, name: product?.name ?? name, category, isFood, amount, price });
 			}
 

@@ -34,7 +34,7 @@ interface ItemDialogProps {
 function ItemForm({ item, recipes, prices, catalog, onOpenChange }: Omit<ItemDialogProps, 'open'>) {
 	const household = useHousehold();
 	const { change, remove } = useShoppingItemActions(item);
-	const [initialChoice] = useState(() => choiceOf(item.wanted ?? item.usualAmount));
+	const [initialChoice] = useState(() => choiceOf(item.wanted));
 	const [choice, setChoice] = useState(initialChoice);
 	const [details, setDetails] = useState<ItemDetails>({});
 	const [isEditing, setEditing] = useState(false);

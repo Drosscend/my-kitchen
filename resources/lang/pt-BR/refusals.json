@@ -48,7 +48,6 @@
 	"authorization_expired": "O pedido de conexão expirou: inicie de novo a partir do assistente",
 	"signed_out": "Entre na sua conta para continuar",
 	"too_many_attempts": "Muitas tentativas, tente de novo mais tarde",
-	"missing_quantity": "Diga quanto você pegou",
 	"already_taken_out": "Os ingredientes desta receita já foram retirados da despensa",
 	"shopping_trip_not_found": "Compra não encontrada",
 	"non_food_over_total": "Os não alimentares passam do total",

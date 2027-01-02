@@ -7,6 +7,7 @@ import { ShopMark } from '~/components/shop_mark';
 import { ShoppingAmount } from '~/components/shopping_amount';
 import { type Catalog } from '~/lib/catalog';
 import { type ShoppingPrices } from '~/lib/prices';
+import { useQuantityFormat } from '~/lib/quantities';
 import { type PlannedRecipe, type Shop, type ShoppingItem } from '~/lib/shopping_types';
 
 export interface ShoppingLineProps {
@@ -19,6 +20,7 @@ export interface ShoppingLineProps {
 
 export function ShoppingLine({ item, recipes, prices, catalog, children }: ShoppingLineProps) {
 	const [dialog, setDialog] = useState<'pick' | 'edit' | null>(null);
+	const format = useQuantityFormat();
 	const isTaken = item.taken !== null;
 
 	const drawing = useDeparture(isTaken, {
@@ -35,6 +37,9 @@ export function ShoppingLine({ item, recipes, prices, catalog, children }: Shopp
 			>
 				<span className="text-lg leading-snug font-semibold wrap-break-word @shopping:flex-1">
 					<span className="struck in-data-taken:text-muted-foreground">{item.name}</span>
+					{item.wanted.size !== null && (
+						<span className="block text-base font-normal text-muted-foreground">{format.packs(item.wanted)}</span>
+					)}
 				</span>
 				<span className="flex min-w-0 text-base text-muted-foreground tabular-nums @shopping:w-(--price-column)">
 					{children}

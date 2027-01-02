@@ -2,7 +2,7 @@ import { test } from '@japa/runner';
 import { HouseholdIdentifier } from '#households/domain/household_identifier';
 import { aisleOf } from '#inventory/domain/aisle';
 import { addAmounts, amountOf, changedAmount } from '#inventory/domain/amount';
-import { Ingredient, NO_PACK, shortageOf } from '#inventory/domain/ingredient';
+import { Ingredient, NO_PACK, packsLeft, shortageOf, wholePacks } from '#inventory/domain/ingredient';
 import { IngredientIdentifier } from '#inventory/domain/ingredient_identifier';
 import { ShoppingItem, type NewShoppingItem } from '#inventory/domain/shopping_item';
 import { placesAfterRename, placesWith, type ShoppingPlace } from '#inventory/domain/shopping_place';
@@ -25,15 +25,60 @@ function placed(name: string, category: IngredientCategory): ShoppingPlace {
 }
 
 test.group('Shopping item', () => {
-	test('never guesses a quantity, and keeps the one it is given', ({ assert }) => {
+	test('fills in one usual purchase, whatever the stock lacks, and keeps the quantity it is given', ({ assert }) => {
 		const householdId = HouseholdIdentifier.generate();
 		const three = { quantity: 3, unit: 'piece', container: null, size: null } as const;
-		const flour = ShoppingItem.forProduct(householdId, FLOUR, 'member');
-		const milk = ShoppingItem.unlinked(householdId, { name: 'Lait' }, 'fr', []);
+		const packet = { quantity: 1000, unit: 'g', container: 'packet', size: 1000 } as const;
+		const lastPack = { container: 'packet', size: 1000, sizeUnit: 'g' } as const;
+		const peppers = { ...FLOUR, quantity: 200, lowStockThreshold: 200, lastPack };
+		const low = { ...peppers, lowStockThreshold: 3000 };
+		const wanted = (item: ShoppingItem) => item.amountToBuy('fr');
+		const named = (name: string) => wanted(ShoppingItem.unlinked(householdId, { name }, 'fr', []));
 
-		assert.isNull(flour.wanted);
-		assert.isNull(milk.wanted);
-		assert.deepEqual(ShoppingItem.forProduct(householdId, FLOUR, 'member', three).wanted, three);
+		assert.deepEqual(wanted(ShoppingItem.forProduct(householdId, peppers, 'member')), packet);
+		assert.deepEqual(wanted(ShoppingItem.forProduct(householdId, low, 'member')), packet);
+		assert.deepEqual(wanted(ShoppingItem.forProduct(householdId, low, 'pantry')), { ...packet, quantity: 3000 });
+		assert.containsSubset(wanted(ShoppingItem.forProduct(householdId, FLOUR, 'member')), { quantity: 500, size: null });
+		assert.containsSubset(named('Lait'), { quantity: 1000, unit: 'mL' });
+		assert.containsSubset(named('Bidule'), { quantity: 1, unit: 'piece' });
+		assert.deepEqual(wanted(ShoppingItem.forProduct(householdId, low, 'member', three)), three);
+	});
+
+	test('wants the largest of what was asked and of what the recipes need, in whole packs', ({ assert }) => {
+		const lastPack = { container: 'packet', size: 1000, sizeUnit: 'g' } as const;
+		const flour = { ...FLOUR, lowStockThreshold: 2000, lastPack };
+
+		const wanted = (askedBy: 'member' | 'pantry' | null, needed: number) =>
+			ShoppingItem.forProduct(HouseholdIdentifier.generate(), flour, askedBy)
+				.needing({ quantity: needed, unit: 'g', container: null, size: null })
+				.amountToBuy('fr').quantity;
+
+		assert.deepEqual([wanted(null, 500), wanted('pantry', 500), wanted('member', 1500)], [1000, 2000, 2000]);
+	});
+
+	test('counts in whole packs, unless nothing links the two amounts', ({ assert }) => {
+		const packet = { quantity: 1000, unit: 'g', container: 'packet', size: 1000 } as const;
+		const grams = { quantity: 1200, unit: 'g', container: null, size: null } as const;
+		const carrots = { quantity: 2.5, unit: 'piece', container: null, size: null } as const;
+
+		assert.deepEqual(wholePacks(grams, packet), { ...packet, quantity: 2000 });
+		assert.deepEqual(wholePacks({ ...carrots, container: 'packet' }, packet), { ...packet, quantity: 3000 });
+		assert.deepEqual(wholePacks(carrots, packet), { ...carrots, quantity: 3 });
+		assert.deepEqual(wholePacks(grams, { ...grams, quantity: 500 }), grams);
+		assert.deepEqual(wholePacks(grams, { ...carrots, quantity: 1 }), grams);
+	});
+
+	test('counts down the packs and the pieces bought, never a loose weight', ({ assert }) => {
+		const packets = { quantity: 3000, unit: 'g', container: 'packet', size: 1000 } as const;
+		const grams = { quantity: 900, unit: 'g', container: null, size: null } as const;
+		const eggs = { quantity: 6, unit: 'piece', container: null, size: null } as const;
+
+		assert.deepEqual(packsLeft(packets, { ...packets, quantity: 1000 }), { ...packets, quantity: 2000 });
+		assert.isNull(packsLeft({ ...packets, quantity: 1000 }, grams));
+		assert.isNull(packsLeft({ ...grams, quantity: 1000 }, grams));
+		assert.containsSubset(packsLeft(eggs, { ...eggs, quantity: 4 }), { quantity: 2 });
+		assert.isNull(packsLeft(eggs, { ...eggs, quantity: 1, container: 'box' }));
+		assert.isNull(packsLeft(eggs, grams));
 	});
 
 	test('counts what a low stock lacks in whole packs of the last purchase', ({ assert }) => {
@@ -61,9 +106,9 @@ test.group('Shopping item', () => {
 		const taken = ShoppingItem.forProduct(HouseholdIdentifier.generate(), FLOUR, 'member').with({ taken: three });
 		const asked = taken.backToList(three);
 
-		assert.deepEqual([taken.wanted, taken.taken], [null, three]);
-		assert.deepEqual([asked.wanted, asked.taken], [three, null]);
-		assert.deepEqual(asked.backToList({ ...three, quantity: 9 }).wanted, three);
+		assert.deepEqual([taken.askedAmount, taken.taken], [null, three]);
+		assert.deepEqual([asked.askedAmount, asked.taken], [three, null]);
+		assert.deepEqual(asked.backToList({ ...three, quantity: 9 }).askedAmount, three);
 	});
 
 	test('stays for the recipes that need it once nobody else asks for it', ({ assert }) => {
@@ -86,7 +131,8 @@ test.group('Shopping item', () => {
 		const item = ShoppingItem.forProduct(householdId, FLOUR, 'pantry').needing(need);
 		const left = item.afterRestock(flour, 200, 'purchase');
 
-		assert.deepInclude(left, { askedBy: null, wanted: need });
+		assert.isNull(left?.askedBy);
+		assert.deepEqual(left?.amountToBuy('fr'), need);
 	});
 
 	test('keeps the state of a common product in its own category only', ({ assert }) => {

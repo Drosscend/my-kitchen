@@ -27,8 +27,8 @@ import { CURRENCY_VALUES } from '#inventory/domain/spending';
 import { InventorySettingsQuery } from '#inventory/queries/inventory_settings_query';
 import { ShoppingListQuery } from '#inventory/queries/shopping_list_query';
 import { ShoppingTripsQuery } from '#inventory/queries/shopping_trips_query';
+import type { Amount } from '#inventory/domain/amount';
 import type { ShoppingItem } from '#inventory/domain/shopping_item';
-import type { ShoppingItemView } from '#inventory/queries/shopping_list_query';
 
 const shopTownHint = {
 	description: 'The town or the district of this shop, as the receipt or the user says; null when unknown',
@@ -48,9 +48,9 @@ const itemOutput = vine.object({
 		.nullable()
 		.meta({ description: 'The ingredient of the pantry to buy again, null if it is not in there yet' }),
 	name: vine.string(),
-	wanted: amountOutput.clone().nullable().meta({
+	wanted: amountOutput.clone().meta({
 		description:
-			'How much to buy: what somebody said, or else what the planned recipes need or a low stock lacks; null if unknown',
+			'How much to buy: what somebody said, or else whole packs for what the planned recipes need or a low stock lacks, or one usual purchase',
 	}),
 	taken: amountOutput
 		.clone()
@@ -60,12 +60,15 @@ const itemOutput = vine.object({
 	state: vine.enum(INGREDIENT_STATE_VALUES).meta(stateHint),
 });
 
-function toItemOutput(item: ShoppingItem | ShoppingItemView) {
+function toItemOutput(
+	item: Pick<ShoppingItem, 'id' | 'ingredientId' | 'name' | 'taken' | 'category' | 'state'>,
+	wanted: Amount,
+) {
 	return {
 		id: item.id,
 		ingredientId: item.ingredientId,
 		name: item.name,
-		wanted: item.wanted,
+		wanted,
 		taken: item.taken,
 		category: item.category,
 		state: item.state,
@@ -119,7 +122,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 
 				return toolbox.result({
 					items: items.map((item) => ({
-						...toItemOutput(item),
+						...toItemOutput(item, item.wanted),
 						aisle: toolbox.i18n.t(`catalog.aisles.${item.aisle}`),
 					})),
 				});
@@ -131,7 +134,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		'add_shopping_items',
 		{
 			title: toolbox.i18n.t('tools.add_shopping_items'),
-			description: `Adds items to the shopping list. A name the pantry knows takes its category. Give an amount only when the user does: without one, a product low in stock is wanted for what it lacks, and any other says no quantity. An item already on the list is not added twice: it keeps its quantity, if it has one, and leaves the basket if it was in it. For a recipe, use plan_recipe instead: the list then holds what the pantry lacks. Categories: ${toolbox.categoryHelp}`,
+			description: `Adds items to the shopping list. A name the pantry knows takes its category. Give an amount only when the user does: without one, the list wants one usual purchase, of the size bought last or of a common one. An item already on the list is not added twice: it keeps its quantity and leaves the basket if it was in it. For a recipe, use plan_recipe instead: the list then holds what the pantry lacks. Categories: ${toolbox.categoryHelp}`,
 			inputSchema: operationInput(AddShoppingItems.validator, {
 				'items': { minItems: 1 },
 				'items.amount': { description: 'Quantity to buy, not the one of the recipe when that is smaller' },
@@ -150,8 +153,10 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 
 				return result.ok
 					? toolbox.result({
-							added: result.value.added.map(toItemOutput),
-							alreadyListed: result.value.alreadyListed.map(toItemOutput),
+							added: result.value.added.map((item) => toItemOutput(item, item.amountToBuy(actor.locale))),
+							alreadyListed: result.value.alreadyListed.map((item) =>
+								toItemOutput(item, item.amountToBuy(actor.locale)),
+							),
 						})
 					: toolbox.refusal(result.error);
 			}),
@@ -187,7 +192,9 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 			toolbox.inHousehold(household, async (householdId) => {
 				const result = await updateShoppingItem.execute(actor, { ...input, householdId: householdId.toString() });
 
-				return result.ok ? toolbox.result({ item: toItemOutput(result.value) }) : toolbox.refusal(result.error);
+				return result.ok
+					? toolbox.result({ item: toItemOutput(result.value, result.value.amountToBuy(actor.locale)) })
+					: toolbox.refusal(result.error);
 			}),
 		),
 	);
@@ -220,7 +227,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		{
 			title: toolbox.i18n.t('tools.store_purchases'),
 			description:
-				'Stores the items bought in the pantry and takes them off the list, at once. amount is what was bought: without it, the item counts what is in the basket, or else what was wanted, and is refused if neither is known. A fresh product without expiresOn is stored without a date: ask for the dates the user can read, unless tracksExpiry of list_ingredients is false. The trip stays in the purchases of the household.',
+				'Stores the items bought in the pantry and takes them off the list, at once. What is still missing stays on it: the packs left of a quantity somebody said, or what a low stock or a planned recipe lacks. amount is what was bought: without it, the item counts what is in the basket, or else what was wanted. A fresh product without expiresOn is stored without a date: ask for the dates the user can read, unless tracksExpiry of list_ingredients is false. The trip stays in the purchases of the household.',
 			inputSchema: operationInput(vine.create(StorePurchases.validator.schema.omit(['discarded'])), {
 				'purchases': { minItems: 1 },
 				'purchases.id': { description: 'The id of the item in the shopping list' },

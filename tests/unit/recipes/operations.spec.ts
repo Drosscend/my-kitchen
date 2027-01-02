@@ -338,12 +338,12 @@ test.group('Recipe operations', (group) => {
 
 		assert.deepEqual(alone, [
 			['Riz', 500, 'g'],
-			['Sel', null, null],
+			['Sel', 1000, 'g'],
 		]);
 		assert.deepEqual(together, [
 			['Oignons', 1, 'piece'],
-			['Riz', 800, 'g'],
-			['Sel', null, null],
+			['Riz', 1000, 'g'],
+			['Sel', 1000, 'g'],
 		]);
 		assert.deepEqual(
 			recipes?.map(({ title, toBuyCount }) => [title, toBuyCount]),
@@ -354,8 +354,8 @@ test.group('Recipe operations', (group) => {
 		);
 		assert.deepEqual(restocked, [
 			['Oignons', 1, 'piece'],
-			['Riz', 100, 'g'],
-			['Sel', null, null],
+			['Riz', 500, 'g'],
+			['Sel', 1000, 'g'],
 		]);
 		assert.deepEqual(left, []);
 	});
@@ -372,8 +372,8 @@ test.group('Recipe operations', (group) => {
 
 		const left = await listed();
 		assert.deepEqual(left, [
-			['Riz', null, null],
-			['Sel', null, null],
+			['Riz', 500, 'g'],
+			['Sel', 1000, 'g'],
 		]);
 	});
 
@@ -391,7 +391,7 @@ test.group('Recipe operations', (group) => {
 
 		const left = await listed();
 		assert.deepEqual(refused, { ok: false, error: { type: 'name_from_recipe' } });
-		assert.deepEqual(left, [['Gros sel', null, null]]);
+		assert.deepEqual(left, [['Gros sel', 1000, 'g']]);
 	});
 
 	test('buys at least what the recipes need, unless a member then says less', async ({ assert }) => {
@@ -412,7 +412,7 @@ test.group('Recipe operations', (group) => {
 
 		assert.deepInclude(needed, ['Riz', 500, 'g']);
 		assert.deepInclude(less, ['Riz', 400, 'g']);
-		assert.deepInclude(more, ['Riz', 800, 'g']);
+		assert.deepInclude(more, ['Riz', 1000, 'g']);
 		assert.deepEqual(left, [['Riz', 400, 'g']]);
 	});
 
@@ -448,13 +448,13 @@ test.group('Recipe operations', (group) => {
 		await plan('risotto', true);
 		const more = await listed();
 
-		assert.deepEqual(declined, [['Sel', null, null]]);
+		assert.deepEqual(declined, [['Sel', 1000, 'g']]);
 		assert.isTrue(valueOf(restored).isRestored);
 		assert.deepEqual(undone, [
 			['Riz', 500, 'g'],
-			['Sel', null, null],
+			['Sel', 1000, 'g'],
 		]);
-		assert.deepInclude(more, ['Riz', 800, 'g']);
+		assert.deepInclude(more, ['Riz', 1000, 'g']);
 		await plan('risotto', false);
 		await plan('stew', false);
 		const left = await db.selectFrom('shopping_items').selectAll().execute();
@@ -530,7 +530,7 @@ test.group('Recipe operations', (group) => {
 
 		assert.deepEqual(lacking, [
 			['Riz', 300, 'g'],
-			['Sel', null, null],
+			['Sel', 1000, 'g'],
 		]);
 		assert.deepEqual(cooked, []);
 		assert.isTrue(recipes?.every(({ isPlanned }) => !isPlanned));
