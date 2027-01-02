@@ -206,18 +206,14 @@ export function quantityInUnit({ quantity, unit, container, size }: Amount, stoc
  * bought as it is.
  */
 export function wholePacks(amount: Amount, usual: Amount): Amount {
-	const isPacked = usual.size !== null || usual.unit === 'piece';
-	const quantity = isPacked ? quantityInUnit(amount, usual.unit, packOf(usual)) : null;
-	const { unit, container, size } = quantity === null || usual.size === null ? amount : usual;
+	const wholeCount = (quantity: number, size: number) => Math.max(1, Math.ceil((quantity - DUST_QUANTITY) / size));
+	const packed = usual.size === null ? null : quantityInUnit(amount, usual.unit, packOf(usual));
 
-	if (unit !== 'piece' && size === null) {
-		return amount;
+	if (usual.size !== null && packed !== null) {
+		return { ...usual, quantity: roundQuantity(wholeCount(packed, usual.size) * usual.size) };
 	}
 
-	const packSize = size ?? 1;
-	const packs = Math.max(1, Math.ceil(((quantity ?? amount.quantity) - DUST_QUANTITY) / packSize));
-
-	return { quantity: roundQuantity(packs * packSize), unit, container, size };
+	return amount.unit === 'piece' ? { ...amount, quantity: wholeCount(amount.quantity, 1) } : amount;
 }
 
 /**

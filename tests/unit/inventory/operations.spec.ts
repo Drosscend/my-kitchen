@@ -730,7 +730,7 @@ test.group('Inventory operations', (group) => {
 		const shoppingList = await app.container.make(ShoppingListQuery);
 
 		const items = [
-			{ name: 'Riz', amount: { quantity: 500, unit: 'g' } },
+			{ name: 'Riz', amount: { quantity: 1500, unit: 'g', container: 'packet', size: 500 } },
 			{ name: 'Yaourts' },
 			{ name: 'Skyr', amount: { quantity: 3, unit: 'piece' } },
 		] as const;
@@ -740,8 +740,10 @@ test.group('Inventory operations', (group) => {
 		const rice = await addIngredient.execute(ada, {
 			householdId,
 			name: 'riz',
-			quantity: 200,
+			quantity: 500,
 			unit: 'g',
+			container: 'packet',
+			size: 500,
 			category: 'starches',
 		});
 
@@ -752,7 +754,7 @@ test.group('Inventory operations', (group) => {
 			(listed ?? []).map(({ name, ingredientId, wanted }) => [name, ingredientId, wanted?.quantity ?? null]),
 			[
 				['Lait', null, 1000],
-				['riz', valueOf(rice).id, 300],
+				['riz', valueOf(rice).id, 1000],
 				['Skyr', id, 3],
 			],
 		);
@@ -896,7 +898,7 @@ test.group('Inventory operations', (group) => {
 				needs: [{ ingredientId: id, name: 'Yaourts', amount: { quantity, unit: 'piece', container: null } }],
 			});
 
-		await update.execute(ada, { householdId, id, lowStockThreshold: 2, quantity: 2 });
+		await update.execute(ada, { householdId, id, lowStockThreshold: 3, quantity: 3 });
 		await update.execute(ada, { householdId, id, quantity: 1 });
 		const low = await wanted();
 		await addItems.execute(ada, { householdId, items: [{ name: 'Yaourts' }] });
@@ -921,7 +923,7 @@ test.group('Inventory operations', (group) => {
 		await update.execute(ada, { householdId, id, quantity: 0 });
 		const said = await wanted();
 
-		assert.deepEqual([low, askedAgain, empty, lessNeeded, moreNeeded, said], [1, 1, 1, 1, 5, 6]);
+		assert.deepEqual([low, askedAgain, empty, lessNeeded, moreNeeded, said], [2, 2, 1, 1, 5, 6]);
 		assert.containsSubset(valueOf(written).added, [{ askedBy: 'member', askedAmount: null }]);
 		assert.deepEqual(stored, [1]);
 	});
@@ -960,13 +962,20 @@ test.group('Inventory operations', (group) => {
 		await update.execute(ada, { householdId, id, quantity: 10 });
 		const allAdded = await listedYogurts(id);
 
+		await update.execute(ada, { householdId, id, quantity: 0 });
+		await db.deleteFrom('shopping_items').where('ingredient_id', '=', id).execute();
+		await ask();
+		await buy(1);
+		const stillLow = await listedYogurts(id);
+
+		assert.deepEqual(stillLow, [{ quantity: null, asked_by: 'pantry' }]);
 		assert.deepEqual(corrected, [{ quantity: null, asked_by: 'member' }]);
 		assert.deepEqual(partlyCorrected, [{ quantity: 2, asked_by: 'member' }]);
 		assert.deepEqual(partlyBought, [{ quantity: 1, asked_by: 'member' }]);
 		assert.deepEqual([bought, allBought, allAdded], [[], [], []]);
 	});
 
-	test('counts what comes in as it was asked for, and leaves what nothing compares', async ({ assert }) => {
+	test('counts what comes in as it was asked for, and takes off what nothing compares', async ({ assert }) => {
 		const { ada, household, householdId } = await sharedKitchen();
 		const addIngredient = await app.container.make(AddIngredient);
 		const addItems = await app.container.make(AddShoppingItems);
@@ -993,7 +1002,6 @@ test.group('Inventory operations', (group) => {
 			[
 				['Lait', 1000],
 				['Farine', 2],
-				['Poireaux', 2],
 			],
 		);
 	});

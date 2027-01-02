@@ -1,8 +1,8 @@
 import { Entity } from '#core/domain/entity';
-import { roundQuantity } from '#core/quantity';
 import { capitalize } from '#core/text';
 import { defaultState, stateOf, type IngredientCategory, type IngredientState } from '#inventory/domain/catalog';
 import {
+	batchAmount,
 	packsLeft,
 	quantityInUnit,
 	shortageOf,
@@ -55,7 +55,6 @@ export function amountToBuy(
 	}
 
 	const usual = stock ? usualAmount(stock.unit, stock.lastPack) : commonAmount(name, locale);
-
 	const needed = lacking ? wholePacks(lacking, usual) : usual;
 
 	if (wanted || !askedBy) {
@@ -378,23 +377,16 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 			return this;
 		}
 
-		if (!wanted) {
-			return reason === 'purchase' ? this.#afterUnsaidPurchase(ingredient.isLow) : this;
+		if (reason === 'purchase') {
+			return this.afterPurchase(
+				batchAmount({ ...ingredient.lastPack, quantity: added }, ingredient.unit),
+				ingredient.isLow,
+			);
 		}
 
-		const expected = quantityInUnit(wanted, ingredient.unit, ingredient.lastPack);
+		const expected = wanted && quantityInUnit(wanted, ingredient.unit, ingredient.lastPack);
 
-		if (expected === null) {
-			return this;
-		}
-
-		if (added >= expected) {
-			return this.#noLongerAsked();
-		}
-
-		const left = roundQuantity(wanted.quantity * (1 - added / expected));
-
-		return reason === 'purchase' ? new ShoppingItem({ ...this.props, wanted: { ...wanted, quantity: left } }) : this;
+		return expected !== null && added >= expected ? this.#noLongerAsked() : this;
 	}
 
 	/**

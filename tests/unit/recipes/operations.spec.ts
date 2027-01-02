@@ -513,7 +513,9 @@ test.group('Recipe operations', (group) => {
 		const storePurchases = await app.container.make(StorePurchases);
 		const takeOut = await app.container.make(TakeOutRecipe);
 		const library = await app.container.make(RecipeLibraryQuery);
+		const updateItem = await app.container.make(UpdateShoppingItem);
 		await plan('stew', true);
+		await updateItem.execute(ada, { householdId, id: await itemOf('Riz'), wanted: { quantity: 200, unit: 'g' } });
 
 		const bought = { amount: { quantity: 200, unit: 'g' }, expiresOn: null } as const;
 		await storePurchases.execute(ada, { householdId, purchases: [{ id: await itemOf('Riz'), ...bought }] });

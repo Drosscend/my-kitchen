@@ -94,9 +94,9 @@ Part of the inventory capability.
 
 **Running out**: an ingredient reaching zero or falling under its threshold. It then joins the list, wanted for its shortage.
 
-**Asker**: who put an item on the list, a member or the pantry. What the pantry put there leaves once the stock is back at its threshold; naming a quantity makes the item that of a member.
+**Asker**: who put an item on the list, a member or the pantry. What the pantry put there leaves once the stock is back at its threshold; naming a quantity makes the item that of a member, adding it again without one does not while the stock is low.
 
-**Restock**: stock coming in, by a purchase, by a correction of the count, or by an undo that puts a removed batch back. A purchase is deducted from what a member asked for, a correction only answers it when it covers the whole quantity, and an undo never does. What is in the basket waits for the purchases to be put away. The item then leaves the list, unless whole containers or pieces are left of what a member said, or, when nobody said how much, the stock is still low. What the recipes still lack stays too.
+**Restock**: stock coming in, by a purchase, by a correction of the count, or by an undo that puts a removed batch back. A purchase is deducted in whole containers or pieces from what a member asked for, a correction only answers it when it covers the whole quantity, and an undo never does. What is in the basket waits for the purchases to be put away. Once bought, an item leaves the list, unless whole containers or pieces are left of what a member said, or, when nobody said how much, the stock is still low. A loose weight never falls right: it leaves. What the recipes still lack stays too.
 
 **Aisle** ("Rayon"): where an item is found in a shop, from its category and state, until a member moves it to another one. Its items are grouped by category, until a member places them otherwise.
 
