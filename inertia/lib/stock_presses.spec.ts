@@ -23,6 +23,22 @@ test.group('Stock presses', () => {
 		]);
 	});
 
+	test('leave one change after the other', async ({ assert }) => {
+		const steps: string[] = [];
+
+		const send = (batchId: string) => async () => {
+			steps.push(`${batchId} sent`);
+			await new Promise((resolve) => setTimeout(resolve, 100));
+			steps.push(`${batchId} saved`);
+		};
+
+		pressStock('milk', -1, { send: send('milk'), sendOnExit: () => {} });
+		pressStock('rice', -1, { send: send('rice'), sendOnExit: () => {} });
+		await new Promise((resolve) => setTimeout(resolve, 2500));
+
+		assert.deepEqual(steps, ['milk sent', 'milk saved', 'rice sent', 'rice saved']);
+	}).timeout(4000);
+
 	test('wait for the last one', async ({ assert }) => {
 		const sent: number[] = [];
 		const press = () => pressStock('milk', -1, { send: async (sum) => void sent.push(sum), sendOnExit: () => {} });

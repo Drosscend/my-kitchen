@@ -23,6 +23,8 @@ const waiting = new Map<Batch['id'], Presses>();
 const listeners = new Set<() => void>();
 const NO_DELTAS: ReadonlyMap<Batch['id'], number> = new Map();
 let deltas = NO_DELTAS;
+let isSending = false;
+let lastTurn = Promise.resolve();
 
 function changed() {
 	deltas = new Map([...waiting].map(([batchId, { delta }]) => [batchId, delta]));
@@ -55,9 +57,19 @@ function takePresses(batchIds = [...waiting.keys()]) {
 }
 
 export async function sendPresses(batchIds?: Batch['id'][]) {
-	const sent = takePresses(batchIds).map(({ delta, send }) => send(delta));
+	const presses = takePresses(batchIds);
+	isSending = true;
+	const sent = presses.map(({ delta, send }) => send(delta));
+	isSending = false;
 	changed();
 	await Promise.all(sent);
+}
+
+/**
+ * The session holds the message of one change at a time: two sent together would lose one.
+ */
+function sendInTurn(batchId: Batch['id']) {
+	lastTurn = lastTurn.then(() => sendPresses([batchId]));
 }
 
 function sendPressesOnExit() {
@@ -72,6 +84,10 @@ function sendPressesOnExit() {
  * The next page shows the stock or the list: it loads once the presses are saved.
  */
 function sendPressesBefore(event: GlobalEvent<'before'>) {
+	if (isSending) {
+		return;
+	}
+
 	const { visit } = event.detail;
 	const isLeaving = visit.method === 'get' && !visit.async && !visit.prefetch;
 
@@ -99,7 +115,7 @@ export function pressStock(batchId: Batch['id'], delta: number, senders: Senders
 	waiting.set(batchId, {
 		delta: roundQuantity((former?.delta ?? 0) + delta),
 		...senders,
-		timeout: setTimeout(() => void sendPresses([batchId]), GROUPING_DELAY_MS),
+		timeout: setTimeout(() => sendInTurn(batchId), GROUPING_DELAY_MS),
 	});
 
 	changed();

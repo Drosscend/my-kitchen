@@ -22,7 +22,7 @@ type RestoreIngredientBatchResult = Result<
 >;
 
 /**
- * Puts a removed batch back, and takes off the list the item its removal had put there.
+ * Puts a removed batch back. An undo also takes off the list the item its removal had put there.
  */
 @inject()
 export class RestoreIngredientBatch {
@@ -38,6 +38,7 @@ export class RestoreIngredientBatch {
 			.regex(/^\d{4}-\d{2}-\d{2}$/)
 			.nullable(),
 		expiryKind: vine.enum(EXPIRY_KIND_VALUES).optional(),
+		reason: vine.enum(['correction', 'undo']),
 		listedId: vine.string().optional(),
 	});
 
@@ -54,7 +55,7 @@ export class RestoreIngredientBatch {
 		actor: User,
 		input: InferInput<typeof RestoreIngredientBatch.validator>,
 	): Promise<RestoreIngredientBatchResult> {
-		const { householdId, id, listedId, ...batch } = await RestoreIngredientBatch.validator.validate(input);
+		const { householdId, id, reason, listedId, ...batch } = await RestoreIngredientBatch.validator.validate(input);
 		const expiresOn = batch.expiresOn ? validateExpiryDate(batch.expiresOn) : ok(null);
 
 		if (!expiresOn.ok) {
@@ -83,7 +84,7 @@ export class RestoreIngredientBatch {
 			const items = await this.shoppingItems.listForHousehold(householdId);
 			const listed = items.filter((item) => item.id === listedId && item.askedBy === 'pantry' && !item.taken);
 			await this.shoppingItems.takeOff(householdId, listed);
-			const change = await this.stock.save(actor, ingredient, restored.value, 'undo');
+			const change = await this.stock.save(actor, ingredient, restored.value, reason);
 
 			return ok(change);
 		});

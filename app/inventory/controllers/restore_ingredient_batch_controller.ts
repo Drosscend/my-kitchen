@@ -11,7 +11,7 @@ export default class RestoreIngredientBatchController {
 
 	async execute({ request, response, auth, householdId, params }: HttpContext) {
 		const result = await this.restoreIngredientBatch.execute(auth.getUserOrFail(), {
-			...request.only(['quantity', 'unit', 'container', 'size', 'expiresOn', 'expiryKind', 'listedId']),
+			...request.only(['quantity', 'unit', 'container', 'size', 'expiresOn', 'expiryKind', 'reason', 'listedId']),
 			householdId: householdId.toString(),
 			id: params.id,
 		});

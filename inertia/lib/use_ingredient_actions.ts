@@ -128,6 +128,7 @@ export function useIngredientActions(ingredient: Ingredient) {
 					size,
 					expiresOn,
 					expiryKind: expiryKind ?? undefined,
+					reason: 'correction',
 				},
 			},
 		);

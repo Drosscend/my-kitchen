@@ -109,7 +109,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 	function putBack(householdId: string, { ingredientId, batch }: RemovedBatch, listedId?: string) {
 		router.visit(
 			{ route: 'inventory.batches.restore', routeParams: { household: householdId, id: ingredientId } },
-			{ data: { ...batch, listedId }, preserveScroll: true, preserveState: true },
+			{ data: { ...batch, reason: 'undo', listedId }, preserveScroll: true, preserveState: true },
 		);
 	}
 

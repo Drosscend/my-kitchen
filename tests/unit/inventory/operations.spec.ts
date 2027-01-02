@@ -138,6 +138,7 @@ test.group('Inventory operations', (group) => {
 				container: null,
 				size: null,
 				expiresOn: null,
+				reason: 'undo',
 				listedId: itemId,
 			}),
 			await update.execute(eve, { householdId, id, name: 'Volés' }),
@@ -1141,6 +1142,7 @@ test.group('Inventory operations', (group) => {
 				...amount,
 				expiresOn: expiry?.on ?? null,
 				expiryKind: expiry?.kind,
+				reason: 'undo',
 				listedId: listed?.id,
 			});
 
@@ -1155,6 +1157,31 @@ test.group('Inventory operations', (group) => {
 		assert.deepEqual(after, before);
 		assert.deepEqual(undone, []);
 		assert.deepEqual(asked, [{ quantity: 1, asked_by: 'member' }]);
+	});
+
+	test('takes off the list what ran out once its batch is counted again, unless the stock is still low', async ({
+		assert,
+	}) => {
+		const { ada, householdId, id } = await sharedKitchen();
+		const update = await app.container.make(UpdateIngredient);
+		const restoreBatch = await app.container.make(RestoreIngredientBatch);
+
+		const countAgain = async (lowStockThreshold: number) => {
+			await update.execute(ada, { householdId, id, quantity: 4, lowStockThreshold });
+			await update.execute(ada, { householdId, id, quantity: 0 });
+			const ranOut = await listedYogurts(id);
+			const batch = { quantity: 1, unit: 'piece', container: null, size: null, expiresOn: inDays(3) } as const;
+			await restoreBatch.execute(ada, { householdId, id, ...batch, reason: 'correction' });
+
+			return [ranOut, await listedYogurts(id)];
+		};
+
+		const byPantry = [{ quantity: null, asked_by: 'pantry' }];
+		const enough = await countAgain(0);
+		const low = await countAgain(3);
+
+		assert.deepEqual(enough, [byPantry, []]);
+		assert.deepEqual(low, [byPantry, byPantry]);
 	});
 
 	test('keeps the item of a member when the removal that raised it is undone', async ({ assert }) => {
@@ -1178,6 +1205,7 @@ test.group('Inventory operations', (group) => {
 			id,
 			...amount,
 			expiresOn: expiry?.on ?? null,
+			reason: 'undo',
 			listedId: listed?.id,
 		});
 		const undone = await listedYogurts(id);
