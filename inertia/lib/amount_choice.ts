@@ -80,6 +80,10 @@ export function withKind(choice: AmountChoice, kind: Kind, measure: SizeUnit | n
 		return { ...choice, kind, size: 500, sizeUnit };
 	}
 
+	if (choice.kind !== 'loose' && choice.size !== null) {
+		return { ...choice, kind };
+	}
+
 	return { ...choice, kind, size: measure && USUAL_SIZES[kind][measure], sizeUnit };
 }
 

@@ -39,6 +39,15 @@ test.group('Amount choice', () => {
 		assert.deepEqual(withKind(pieces, 'jar', 'g'), { count: 2, kind: 'jar', size: 420, sizeUnit: 'g' });
 	});
 
+	test('keeps the size already chosen from one container to another', ({ assert }) => {
+		const bottles = { count: 2, kind: 'bottle', size: 750, sizeUnit: 'mL' } as const;
+		const loose = { count: 1, kind: 'loose', size: 1370, sizeUnit: 'g' } as const;
+
+		assert.deepEqual(withKind(bottles, 'jar', null), { ...bottles, kind: 'jar' });
+		assert.deepEqual(withKind(bottles, 'jar', 'g'), { ...bottles, kind: 'jar' });
+		assert.isNull(withKind(loose, 'jar', null).size);
+	});
+
 	test('keeps the count when the product becomes loose', ({ assert }) => {
 		const jars = { count: 3, kind: 'jar', size: 420, sizeUnit: 'g' } as const;
 
