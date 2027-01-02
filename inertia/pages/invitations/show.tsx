@@ -87,7 +87,7 @@ export default function ShowInvitation({ token, status, invitation }: PageProps)
 								)}
 							</Form>
 							<Button variant="outline" size="lg" render={<PublicLink page="home" />}>
-								{t('welcome.later')}
+								{t('invitations.later')}
 							</Button>
 						</>
 					)}

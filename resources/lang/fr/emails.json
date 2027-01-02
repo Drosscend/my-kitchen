@@ -44,14 +44,13 @@
 		"new": "Nouvelle",
 		"advice": "Réponds à cet e-mail pour qu’on bloque le compte."
 	},
-	"email_verification": {
-		"subject": "Confirme ton adresse e-mail",
-		"preheader": "Un clic et ton garde-manger est prêt.",
+	"email_code": {
+		"subject": "{code} est ton code Mon Garde-Manger",
+		"preheader": "Entre-le pour confirmer ton adresse.",
 		"title": "{highlight}, {name}",
 		"highlight": "Bienvenue",
-		"lead": "Il reste une étape avant de remplir ton garde-manger : confirmer que cette adresse est bien la tienne.",
-		"action": "Confirmer mon adresse",
-		"note": "Le lien est valable 24 heures. Si tu n’as pas créé de compte, ignore ce message.",
+		"lead": "Entre ce code pour confirmer ton adresse.",
+		"note": "Il est valable 1 heure. Si tu n’as pas créé de compte, ignore ce message.",
 		"signature": "À bientôt en cuisine"
 	},
 	"google_linked": {

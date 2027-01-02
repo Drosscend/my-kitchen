@@ -308,11 +308,17 @@ const routes = {
     tokens: [[0,"verify-email"]],
     types: placeholder as Registry['verification.notice']['types'],
   },
-  'verification.resend': {
+  'verification.enter': {
     methods: ["POST"],
-    pattern: '/verify-email/resend',
-    tokens: [[0,"verify-email"],[0,"resend"]],
-    types: placeholder as Registry['verification.resend']['types'],
+    pattern: '/verify-email',
+    tokens: [[0,"verify-email"]],
+    types: placeholder as Registry['verification.enter']['types'],
+  },
+  'verification.send': {
+    methods: ["POST"],
+    pattern: '/verify-email/send',
+    tokens: [[0,"verify-email"],[0,"send"]],
+    types: placeholder as Registry['verification.send']['types'],
   },
   'session.destroy': {
     methods: ["POST"],

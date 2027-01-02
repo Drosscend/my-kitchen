@@ -44,14 +44,13 @@
 		"new": "Neu",
 		"advice": "Antworte auf diese E-Mail, dann sperren wir das Konto."
 	},
-	"email_verification": {
-		"subject": "Bestätige deine E-Mail-Adresse",
-		"preheader": "Ein Klick, und dein Vorrat ist startklar.",
+	"email_code": {
+		"subject": "{code} ist dein Code für Mon Garde-Manger",
+		"preheader": "Gib ihn ein, um deine Adresse zu bestätigen.",
 		"title": "{highlight}, {name}",
 		"highlight": "Willkommen",
-		"lead": "Bevor du deinen Vorrat füllst, fehlt nur noch ein Schritt: Bestätige, dass diese Adresse dir gehört.",
-		"action": "Meine Adresse bestätigen",
-		"note": "Der Link ist 24 Stunden gültig. Wenn du kein Konto erstellt hast, ignorier diese Nachricht.",
+		"lead": "Gib diesen Code ein, um deine Adresse zu bestätigen.",
+		"note": "Er ist 1 Stunde gültig. Wenn du kein Konto erstellt hast, ignorier diese Nachricht.",
 		"signature": "Bis bald in der Küche"
 	},
 	"google_linked": {

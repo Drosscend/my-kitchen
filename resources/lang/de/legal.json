@@ -81,7 +81,7 @@
 		"title": "Speicherdauer",
 		"account": "Konto: solange du es nicht auf der Kontoseite löschst. Damit wird es sofort und endgültig entfernt.",
 		"content": "Vorrat, Einkaufsliste, Einkäufe und Rezepte: solange ihr Haushalt besteht. Ein Haushalt, in dem du das einzige Mitglied bist, wird mit deinem Konto gelöscht. Ein geteilter Haushalt bleibt mit seinem gesamten Inhalt den anderen Mitgliedern erhalten.",
-		"links": "Links zur Bestätigung der Adresse: 24 Stunden. Links zum Zurücksetzen des Passworts: 1 Stunde. Codes zum Anmelden eines Handys: 2 Minuten.",
+		"links": "Codes zur Bestätigung der Adresse: 1 Stunde. Links zum Ändern der Adresse: 24 Stunden. Links zum Zurücksetzen des Passworts: 1 Stunde. Codes zum Anmelden eines Handys: 2 Minuten.",
 		"cooking": "Geteilte Kochsitzungen: 6 Stunden nach der letzten Änderung nicht mehr zugänglich, oder am Ende des letzten Timers, falls dieser später abläuft, und beim Start einer anderen Sitzung gelöscht.",
 		"sessions": "Angemeldete Geräte: bis zur Abmeldung oder bis zur Nacht nach 30 Tagen ohne Nutzung.",
 		"devices": "Mitteilungen eines Geräts: bis sie beendet werden, das Gerät abgemeldet wird oder der Browser das Abonnement beendet.",

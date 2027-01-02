@@ -81,7 +81,7 @@
 		"title": "Durées de conservation",
 		"account": "Compte : tant que tu ne le supprimes pas depuis la page compte, ce qui l’efface immédiatement et définitivement.",
 		"content": "Garde-manger, liste de courses, achats et recettes : tant que leur foyer existe. Un foyer dont tu es le seul membre est supprimé avec ton compte. Un foyer partagé reste à ses autres membres, avec tout ce qu’il contient.",
-		"links": "Liens de confirmation d’adresse : 24 heures. Liens de réinitialisation du mot de passe : 1 heure. Codes de connexion d’un téléphone : 2 minutes.",
+		"links": "Codes de confirmation d’adresse : 1 heure. Liens de changement d’adresse : 24 heures. Liens de réinitialisation du mot de passe : 1 heure. Codes de connexion d’un téléphone : 2 minutes.",
 		"cooking": "Sessions de cuisine partagées : inaccessibles 6 heures après leur dernière modification, ou à la fin du dernier minuteur s’il se termine plus tard, puis supprimées au lancement d’une autre session.",
 		"sessions": "Appareils connectés : jusqu’à leur déconnexion, ou jusqu’à la nuit qui suit 30 jours sans utilisation.",
 		"devices": "Notifications d’un appareil : jusqu’à leur arrêt, jusqu’à sa déconnexion, ou jusqu’à ce que le navigateur annule l’abonnement.",

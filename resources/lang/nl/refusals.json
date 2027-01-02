@@ -11,6 +11,7 @@
 	"invalid_credentials": "Onjuist wachtwoord",
 	"same_email": "Dit is al het adres van het account",
 	"invalid_token": "Deze link is ongeldig of verlopen",
+	"invalid_email_code": "Deze code klopt niet of is verlopen",
 	"oauth_connection_not_found": "App niet gevonden",
 	"email_mismatch": "Dit is niet het adres van het account",
 	"google_account_taken": "Dit Google-account is al gekoppeld aan een ander Mon Garde-Manger-account",

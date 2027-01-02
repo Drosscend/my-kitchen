@@ -44,14 +44,13 @@
 		"new": "Nowy",
 		"advice": "Odpowiedz na tę wiadomość, a zablokujemy konto."
 	},
-	"email_verification": {
-		"subject": "Potwierdź swój adres e-mail",
-		"preheader": "Jedno kliknięcie i Twoja spiżarnia jest gotowa.",
+	"email_code": {
+		"subject": "{code} to Twój kod do Mon Garde-Manger",
+		"preheader": "Wpisz go, aby potwierdzić swój adres.",
 		"title": "{highlight}, {name}",
 		"highlight": "Witaj",
-		"lead": "Zanim zapełnisz spiżarnię, został jeden krok: potwierdź, że ten adres należy do Ciebie.",
-		"action": "Potwierdź mój adres",
-		"note": "Link jest ważny 24 godziny. Jeśli to nie Ty zakładasz konto, zignoruj tę wiadomość.",
+		"lead": "Wpisz ten kod, aby potwierdzić swój adres.",
+		"note": "Kod jest ważny 1 godzinę. Jeśli to nie Ty zakładasz konto, zignoruj tę wiadomość.",
 		"signature": "Do zobaczenia w kuchni"
 	},
 	"google_linked": {

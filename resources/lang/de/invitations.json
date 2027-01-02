@@ -6,9 +6,10 @@
 	"join_household": "{household} beitreten",
 	"valid_until": "Einladung gültig bis {day}",
 	"text": "{inviter} lädt dich ein, Vorrat, Einkaufsliste und Rezepte dieses Haushalts zu teilen. Deinen eigenen Haushalt behältst du: Nichts daraus wird vermischt.",
-	"verify": "Bestätige zuerst deine E-Mail-Adresse über den Link, den du bei der Registrierung bekommen hast, und komm dann hierher zurück.",
+	"verify": "Bestätige zuerst deine Adresse mit dem Code aus der E-Mail.",
 	"verify_action": "Meine Adresse bestätigen",
 	"already_member": "Du gehörst schon zu diesem Haushalt.",
 	"open": "Haushalt öffnen",
-	"join": "Haushalt beitreten"
+	"join": "Haushalt beitreten",
+	"later": "Später"
 }

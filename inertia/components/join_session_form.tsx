@@ -1,8 +1,8 @@
 import { Form, type FormRef } from '@adonisjs/inertia/react';
-import { createOTPInputController, OTPInput, OTPInputGroup, OTPInputSlot } from '@ui-sdk/react/otp-input';
+import { createOTPInputController } from '@ui-sdk/react/otp-input';
 import { ScanQrCodeIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { FormField } from '~/components/form_field';
+import { CodeField } from '~/components/code_field';
 import { Button } from '~/components/ui/button';
 import { readSessionCode } from '~/lib/session_code_photo';
 import { useTranslate } from '~/lib/translate';
@@ -27,25 +27,14 @@ export function JoinSessionForm() {
 		<Form ref={form} route="cooking.join.store" className="flex w-full flex-col gap-6">
 			{({ errors, clearErrors }) => (
 				<>
-					<FormField label={t('cooking.join.code')} error={errors.code} className="*:data-[slot=field-label]:sr-only">
-						<OTPInput
-							name="code"
-							controller={codeInput}
-							autoComplete="off"
-							onValueChange={() => clearErrors('code')}
-							onValueCommit={() => form.current?.submit()}
-						>
-							<OTPInputGroup className="grid grid-cols-6 gap-2.5">
-								{[0, 1, 2, 3, 4, 5].map((index) => (
-									<OTPInputSlot
-										key={index}
-										index={index}
-										className="relative flex h-13 items-center justify-center border-b-2 border-input text-3xl font-extrabold tabular-nums group-data-[invalid=true]/field:border-destructive data-active:border-primary data-fake-caret:after:h-7 data-fake-caret:after:w-0.5 data-fake-caret:after:rounded-full data-fake-caret:after:bg-primary motion-safe:data-fake-caret:after:animate-caret-blink"
-									/>
-								))}
-							</OTPInputGroup>
-						</OTPInput>
-					</FormField>
+					<CodeField
+						label={t('cooking.join.code')}
+						error={errors.code}
+						controller={codeInput}
+						autoComplete="off"
+						onValueChange={() => clearErrors('code')}
+						onValueCommit={() => form.current?.submit()}
+					/>
 					<Button size="lg" variant="outline" className="pointer-fine:hidden" onClick={() => photo.current?.click()}>
 						<ScanQrCodeIcon data-icon="inline-start" />
 						{t('cooking.join.scan')}

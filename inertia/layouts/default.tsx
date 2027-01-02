@@ -94,6 +94,8 @@ export default function Layout({ children }: { children: ReactElement }) {
 	const currentSection = SECTIONS.findIndex(({ section }) => isInSection(url, sectionUrl(section, household)));
 	// The welcome fills the screen, and shows by itself what each gesture changed.
 	const isWelcome = component === 'welcome/show';
+	// Nothing opens before the address is confirmed.
+	const hasMenu = props.user !== undefined && component !== 'auth/verify_email';
 	const isOnShoppingList = isInSection(url, sectionUrl('shopping', household));
 
 	useEffect(() => {
@@ -220,7 +222,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 						<HouseholdMenu />
 					</div>
 
-					{props.user ? (
+					{hasMenu && (
 						<nav
 							aria-label={t('layout.navigation')}
 							className="relative isolate ml-auto hidden auto-cols-fr grid-flow-col self-end md:grid"
@@ -243,7 +245,8 @@ export default function Layout({ children }: { children: ReactElement }) {
 								);
 							})}
 						</nav>
-					) : (
+					)}
+					{!props.user && (
 						<div className="flex items-center gap-2">
 							{props.seo && (
 								<div className="max-sm:hidden">
@@ -268,7 +271,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 			<div className="flex flex-1 flex-col">{children}</div>
 
 			<footer
-				data-tabs={props.user ? '' : undefined}
+				data-tabs={hasMenu ? '' : undefined}
 				className="border-t py-5 data-tabs:max-md:pb-[calc(5.25rem+env(safe-area-inset-bottom))]"
 			>
 				<div className="page-width flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -331,7 +334,7 @@ export default function Layout({ children }: { children: ReactElement }) {
 				)}
 			</footer>
 
-			{props.user && (
+			{hasMenu && (
 				<nav
 					aria-label={t('layout.navigation')}
 					className="fixed inset-x-0 bottom-0 isolate z-40 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"

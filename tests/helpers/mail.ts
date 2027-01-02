@@ -1,3 +1,4 @@
+import EmailCodeMail from '#identity/mails/email_code_mail';
 import type { BaseMail, FakeMailer } from '@adonisjs/mail';
 
 /**
@@ -38,4 +39,12 @@ export async function queuedLink(mailer: FakeMailer, pattern: RegExp) {
 	}
 
 	return match[1];
+}
+
+export async function emailCode(mailer: FakeMailer) {
+	const message = await queuedMessageOf(mailer, EmailCodeMail);
+	// SAFETY: every mail of the application has a text for a subject.
+	const subject = message.nodeMailerMessage.subject as string;
+
+	return subject.slice(0, 6);
 }

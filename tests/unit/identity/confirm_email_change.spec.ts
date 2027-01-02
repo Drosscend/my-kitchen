@@ -1,9 +1,10 @@
 import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { ConfirmEmailChange } from '#identity/actions/confirm_email_change';
 import { RequestEmailChange } from '#identity/actions/request_email_change';
 import { RequestPasswordReset } from '#identity/actions/request_password_reset';
-import { VerifyEmail } from '#identity/actions/verify_email';
+import EmailChangeMail from '#identity/mails/email_change_mail';
 import EmailChangedMail from '#identity/mails/email_changed_mail';
 import PasswordResetMail from '#identity/mails/password_reset_mail';
 import { db } from '#shared/services/db';
@@ -21,7 +22,7 @@ async function emailChangeToken(mailer: FakeMailer, user: User) {
 	return queuedLink(mailer, /\/verify-email\/(\S+)/);
 }
 
-test.group('VerifyEmail', (group) => {
+test.group('ConfirmEmailChange', (group) => {
 	group.each.setup(async () => {
 		await resetState();
 
@@ -31,11 +32,11 @@ test.group('VerifyEmail', (group) => {
 	test('reports an address taken by another account since the link was sent', async ({ assert }) => {
 		const mailer = mail.fake();
 		const ada = await createUser('ada@example.com');
-		const verifyEmail = await app.container.make(VerifyEmail);
+		const confirmEmailChange = await app.container.make(ConfirmEmailChange);
 		const token = await emailChangeToken(mailer, ada);
 		await createUser('new@example.com');
 
-		const result = await verifyEmail.execute({ token });
+		const result = await confirmEmailChange.execute({ token });
 
 		assert.deepEqual(result, { ok: false, error: { type: 'email_already_taken' } });
 		const adaAccount = await storedUser('ada@example.com');
@@ -46,10 +47,10 @@ test.group('VerifyEmail', (group) => {
 	test('mails the previous address once a new one is confirmed', async ({ assert }) => {
 		const mailer = mail.fake();
 		const ada = await createUser('ada@example.com');
-		const verifyEmail = await app.container.make(VerifyEmail);
+		const confirmEmailChange = await app.container.make(ConfirmEmailChange);
 		const token = await emailChangeToken(mailer, ada);
 
-		const result = await verifyEmail.execute({ token });
+		const result = await confirmEmailChange.execute({ token });
 
 		assert.isTrue(result.ok);
 		mailer.mails.assertQueuedCount(EmailChangedMail, 1);
@@ -62,12 +63,12 @@ test.group('VerifyEmail', (group) => {
 	test('cancels the reset link mailed to the previous address', async ({ assert }) => {
 		const mailer = mail.fake();
 		const ada = await createUser('ada@example.com');
-		const verifyEmail = await app.container.make(VerifyEmail);
+		const confirmEmailChange = await app.container.make(ConfirmEmailChange);
 		const requestPasswordReset = await app.container.make(RequestPasswordReset);
 		const token = await emailChangeToken(mailer, ada);
 		await requestPasswordReset.execute({ email: 'ada@example.com' });
 
-		await verifyEmail.execute({ token });
+		await confirmEmailChange.execute({ token });
 
 		const resetTokens = await db.selectFrom('password_reset_tokens').select('id').execute();
 		assert.lengthOf(resetTokens, 0);
@@ -76,12 +77,12 @@ test.group('VerifyEmail', (group) => {
 	test('sends no reset link to an address the account is leaving', async ({ assert }) => {
 		const mailer = mail.fake();
 		const ada = await createUser('ada@example.com');
-		const verifyEmail = await app.container.make(VerifyEmail);
+		const confirmEmailChange = await app.container.make(ConfirmEmailChange);
 		const requestPasswordReset = await app.container.make(RequestPasswordReset);
 		const token = await emailChangeToken(mailer, ada);
 
 		await overlap(
-			() => verifyEmail.execute({ token }),
+			() => confirmEmailChange.execute({ token }),
 			() => requestPasswordReset.execute({ email: 'ada@example.com' }),
 		);
 
@@ -93,12 +94,12 @@ test.group('VerifyEmail', (group) => {
 	test('confirms an address once, even opened twice at the same time', async ({ assert }) => {
 		const mailer = mail.fake();
 		const ada = await createUser('ada@example.com');
-		const verifyEmail = await app.container.make(VerifyEmail);
+		const confirmEmailChange = await app.container.make(ConfirmEmailChange);
 		const token = await emailChangeToken(mailer, ada);
 
 		const second = await overlap(
-			() => verifyEmail.execute({ token }),
-			() => verifyEmail.execute({ token }),
+			() => confirmEmailChange.execute({ token }),
+			() => confirmEmailChange.execute({ token }),
 		);
 
 		assert.deepEqual(second, { ok: false, error: { type: 'invalid_token' } });
@@ -107,30 +108,31 @@ test.group('VerifyEmail', (group) => {
 
 	test('refuses a link that has expired', async ({ assert }) => {
 		const mailer = mail.fake();
-		await createUser('ada@example.com', false);
-		const verifyEmail = await app.container.make(VerifyEmail);
-		const token = await queuedLink(mailer, /\/verify-email\/(\S+)/);
+		const ada = await createUser('ada@example.com');
+		const confirmEmailChange = await app.container.make(ConfirmEmailChange);
+		const token = await emailChangeToken(mailer, ada);
 		await db
 			.updateTable('email_verification_tokens')
 			.set({ expires_at: new Date(Date.now() - 1000) })
 			.execute();
 
-		const result = await verifyEmail.execute({ token });
+		const result = await confirmEmailChange.execute({ token });
 
 		assert.deepEqual(result, { ok: false, error: { type: 'invalid_token' } });
 		const adaAccount = await storedUser('ada@example.com');
-		assert.isNull(adaAccount?.email_verified_at);
+		assert.equal(adaAccount?.id, ada.id);
 	});
 
-	test('sends no security mail when a signup address is confirmed', async ({ assert }) => {
+	test('mails the link to the new address only', async ({ assert }) => {
 		const mailer = mail.fake();
-		await createUser('ada@example.com', false);
-		const verifyEmail = await app.container.make(VerifyEmail);
-		const token = await queuedLink(mailer, /\/verify-email\/(\S+)/);
+		const ada = await createUser('ada@example.com');
 
-		const result = await verifyEmail.execute({ token });
+		await emailChangeToken(mailer, ada);
 
-		assert.isTrue(result.ok);
-		mailer.mails.assertQueuedCount(EmailChangedMail, 0);
+		const message = await queuedMessageOf(mailer, EmailChangeMail);
+		message.assertTo('new@example.com');
+		assert.isFalse(message.hasTo('ada@example.com'));
+		message.assertSubject('Confirme ta nouvelle adresse e-mail');
+		message.assertHtmlIncludes('<strong>ada@example.com</strong>');
 	});
 });

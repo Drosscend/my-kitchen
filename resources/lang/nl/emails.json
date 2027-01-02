@@ -44,14 +44,13 @@
 		"new": "Nieuw",
 		"advice": "Beantwoord deze mail, dan blokkeren we het account."
 	},
-	"email_verification": {
-		"subject": "Bevestig je e-mailadres",
-		"preheader": "Eén klik en je voorraadkast staat klaar.",
+	"email_code": {
+		"subject": "{code} is je code voor Mon Garde-Manger",
+		"preheader": "Vul hem in om je adres te bevestigen.",
 		"title": "{highlight}, {name}",
 		"highlight": "Welkom",
-		"lead": "Nog één stap voordat je je voorraadkast vult: bevestigen dat dit adres van jou is.",
-		"action": "Mijn adres bevestigen",
-		"note": "De link is 24 uur geldig. Heb je geen account aangemaakt? Negeer dan dit bericht.",
+		"lead": "Vul deze code in om je adres te bevestigen.",
+		"note": "De code is 1 uur geldig. Heb je geen account aangemaakt? Negeer dan dit bericht.",
 		"signature": "Tot gauw in de keuken"
 	},
 	"google_linked": {

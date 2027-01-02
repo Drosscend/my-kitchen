@@ -3,7 +3,7 @@ import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
 import { errors } from '@vinejs/vine';
 import { RegisterUser } from '#identity/actions/register_user';
-import EmailVerificationMail from '#identity/mails/email_verification_mail';
+import EmailCodeMail from '#identity/mails/email_code_mail';
 import { queuedMessage } from '#tests/helpers/mail';
 import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
@@ -34,7 +34,7 @@ test.group('RegisterUser', (group) => {
 		assert.equal(stored?.name, 'Ada Lovelace');
 		assert.notEqual(stored?.password, 'a-secure-password');
 		assert.isNull(stored?.email_verified_at);
-		mailer.mails.assertQueuedCount(EmailVerificationMail, 1);
+		mailer.mails.assertQueuedCount(EmailCodeMail, 1);
 		const message = await queuedMessage(mailer);
 		message.assertTo('ada@example.com');
 	});

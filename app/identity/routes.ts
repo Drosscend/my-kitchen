@@ -1,6 +1,13 @@
 import router from '@adonisjs/core/services/router';
 import { middleware } from '#start/kernel';
-import { accountThrottle, guestThrottle, mailThrottle, passwordThrottle, signupThrottle } from '#start/limiter';
+import {
+	accountThrottle,
+	emailCodeThrottle,
+	guestThrottle,
+	mailThrottle,
+	passwordThrottle,
+	signupThrottle,
+} from '#start/limiter';
 
 const LoginController = () => import('#app/identity/controllers/login_controller');
 const RegisterUserController = () => import('#app/identity/controllers/register_user_controller');
@@ -17,8 +24,9 @@ const RequestEmailChangeController = () => import('#app/identity/controllers/req
 const ChangePasswordController = () => import('#app/identity/controllers/change_password_controller');
 const DeleteAccountController = () => import('#app/identity/controllers/delete_account_controller');
 const RevokeOAuthConnectionController = () => import('#app/identity/controllers/revoke_oauth_connection_controller');
-const EmailVerificationController = () => import('#app/identity/controllers/email_verification_controller');
-const VerifyEmailController = () => import('#app/identity/controllers/verify_email_controller');
+const EnterEmailCodeController = () => import('#app/identity/controllers/enter_email_code_controller');
+const SendEmailCodeController = () => import('#app/identity/controllers/send_email_code_controller');
+const ConfirmEmailChangeController = () => import('#app/identity/controllers/confirm_email_change_controller');
 const ForgotPasswordController = () => import('#app/identity/controllers/forgot_password_controller');
 const ResetPasswordController = () => import('#app/identity/controllers/reset_password_controller');
 const GoogleRedirectController = () => import('#app/identity/controllers/google_redirect_controller');
@@ -47,9 +55,9 @@ router
 router.get('auth/google/callback', [GoogleCallbackController, 'execute']).as('google.callback').use(guestThrottle);
 
 /**
- * The confirmation link may be opened from a browser without a session.
+ * The link of an address change may be opened from a browser without a session.
  */
-router.get('verify-email/:token', [VerifyEmailController, 'execute']).as('verification.verify');
+router.get('verify-email/:token', [ConfirmEmailChangeController, 'execute']).as('account.email.confirm');
 
 /**
  * The phone may be signed in already, to the same account or to another one.
@@ -60,11 +68,9 @@ router.post('phone/:token', [PhoneSignInController, 'execute']).as('phone.sign_i
 
 router
 	.group(() => {
-		router.get('verify-email', [EmailVerificationController, 'render']).as('verification.notice');
-		router
-			.post('verify-email/resend', [EmailVerificationController, 'execute'])
-			.as('verification.resend')
-			.use(mailThrottle);
+		router.get('verify-email', [EnterEmailCodeController, 'render']).as('verification.notice');
+		router.post('verify-email', [EnterEmailCodeController, 'execute']).as('verification.enter').use(emailCodeThrottle);
+		router.post('verify-email/send', [SendEmailCodeController, 'execute']).as('verification.send').use(mailThrottle);
 		router.post('logout', [LogoutController, 'execute']).as('session.destroy');
 	})
 	.use(middleware.auth());

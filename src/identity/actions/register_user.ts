@@ -1,6 +1,5 @@
 import { inject } from '@adonisjs/core';
 import hash from '@adonisjs/core/services/hash';
-import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
 import { randomAvatar } from '#core/domain/avatar';
 import { defaultLocale, locales } from '#core/domain/locale';
@@ -11,7 +10,7 @@ import { MAX_NAME_LENGTH, validateFirstName, type InvalidFirstNameError, type Us
 import { UserIdentifier } from '#identity/domain/user_identifier';
 import { AccountCreated } from '#identity/events/account_created';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
-import { EmailVerificationLink } from '#identity/services/email_verification_link';
+import { EmailCodeSender } from '#identity/services/email_code_sender';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { Result } from '#core/result';
 import type { InferInput } from '@vinejs/vine/types';
@@ -35,7 +34,7 @@ export class RegisterUser {
 
 	constructor(
 		private readonly users: UserRepository,
-		private readonly verificationLink: EmailVerificationLink,
+		private readonly codes: EmailCodeSender,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -78,8 +77,7 @@ export class RegisterUser {
 			await AccountCreated.dispatch(created.value);
 
 			if (!isEmailVerified) {
-				const verificationMail = await this.verificationLink.issue(created.value);
-				await mail.sendLater(verificationMail);
+				await this.codes.send(created.value, email.value);
 			}
 
 			return created;

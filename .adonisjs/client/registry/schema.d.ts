@@ -653,22 +653,35 @@ export interface Registry {
       paramsTuple: []
       params: {}
       query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/email_verification_controller').default['render']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/email_verification_controller').default['render']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/email_verification_controller').default['render']>>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/enter_email_code_controller').default['render']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/enter_email_code_controller').default['render']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/enter_email_code_controller').default['render']>>>
     }
   }
-  'verification.resend': {
+  'verification.enter': {
     methods: ["POST"]
-    pattern: '/verify-email/resend'
+    pattern: '/verify-email'
     types: {
-      body: {}
+      body: ExtractBody<InferInput<(typeof import('#app/identity/controllers/enter_email_code_controller').default)['validator']>>
       paramsTuple: []
       params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/email_verification_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/email_verification_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/email_verification_controller').default['execute']>>>
+      query: ExtractQuery<InferInput<(typeof import('#app/identity/controllers/enter_email_code_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/enter_email_code_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/enter_email_code_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/enter_email_code_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'verification.send': {
+    methods: ["POST"]
+    pattern: '/verify-email/send'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#app/identity/controllers/send_email_code_controller').default)['validator']>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#app/identity/controllers/send_email_code_controller').default)['validator']>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/send_email_code_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/send_email_code_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/send_email_code_controller').default['execute']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'session.destroy': {

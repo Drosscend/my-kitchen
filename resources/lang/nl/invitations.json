@@ -6,9 +6,10 @@
 	"join_household": "Meedoen met {household}",
 	"valid_until": "Uitnodiging geldig tot {day}",
 	"text": "{inviter} nodigt je uit om de voorraadkast, de boodschappenlijst en de recepten van dit huishouden te delen. Je houdt je eigen huishouden: er wordt niets samengevoegd.",
-	"verify": "Bevestig eerst je e-mailadres met de link die je kreeg toen je je account aanmaakte, en kom daarna hier terug.",
+	"verify": "Bevestig eerst je adres met de code uit de e-mail.",
 	"verify_action": "Mijn adres bevestigen",
 	"already_member": "Je hoort al bij dit huishouden.",
 	"open": "Huishouden openen",
-	"join": "Meedoen met het huishouden"
+	"join": "Meedoen met het huishouden",
+	"later": "Later"
 }

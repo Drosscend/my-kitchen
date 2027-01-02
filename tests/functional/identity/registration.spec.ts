@@ -1,9 +1,12 @@
+import app from '@adonisjs/core/services/app';
 import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
+import { RequestEmailChange } from '#identity/actions/request_email_change';
+import EmailCodeMail from '#identity/mails/email_code_mail';
 import { assertRedirectedTo } from '#tests/helpers/http';
-import { queuedLink, queuedMessage } from '#tests/helpers/mail';
+import { emailCode, queuedLink } from '#tests/helpers/mail';
 import { resetState } from '#tests/helpers/state';
-import { createUser, storedUser } from '#tests/helpers/users';
+import { createUser, storedUser, TEST_PASSWORD } from '#tests/helpers/users';
 
 const SIGNUP_FORM = {
 	name: 'Ada',
@@ -19,7 +22,7 @@ test.group('Registration', (group) => {
 		return () => mail.restore();
 	});
 
-	test('creates an unverified account and queues the confirmation link', async ({ client, assert }) => {
+	test('creates an unverified account and mails its code', async ({ client, assert }) => {
 		const mailer = mail.fake();
 
 		const response = await client.post('/signup').form(SIGNUP_FORM);
@@ -28,9 +31,7 @@ test.group('Registration', (group) => {
 		response.assertFlashMessage('event', { name: 'signup-complete', data: { method: 'email' } });
 		const adaAccount = await storedUser('ada@example.com');
 		assert.isNull(adaAccount?.email_verified_at);
-		const message = await queuedMessage(mailer);
-		message.assertTo('ada@example.com');
-		message.assertTextIncludes('/verify-email/');
+		mailer.mails.assertQueued(EmailCodeMail);
 	});
 
 	test('refuses a signup without a first name', async ({ client, assert }) => {
@@ -68,9 +69,57 @@ test.group('Registration', (group) => {
 		assert.isUndefined(adaAccount);
 	});
 
-	test('the confirmation link verifies the address once', async ({ client, assert }) => {
+	test('the code opens the application, where the sign-up was going', async ({ client, assert }) => {
 		const mailer = mail.fake();
-		await client.post('/signup').form(SIGNUP_FORM);
+		const ada = await createUser('ada@example.com', false);
+		const code = await emailCode(mailer);
+
+		const response = await client
+			.post('/verify-email')
+			.loginAs(ada)
+			.withSession({ redirect: { intendedUrl: '/invitations/a-token' } })
+			.form({ code });
+
+		assertRedirectedTo(response, '/invitations/a-token');
+		response.assertFlashMessage('event', { name: 'email-verify' });
+		const adaAccount = await storedUser('ada@example.com');
+		assert.isNotNull(adaAccount?.email_verified_at);
+	});
+
+	test('a code is guessed five times at most', async ({ client }) => {
+		mail.fake();
+		const ada = await createUser('ada@example.com', false);
+
+		for (let attempt = 0; attempt < 5; attempt++) {
+			const wrong = await client.post('/verify-email').loginAs(ada).form({ code: 'abcdef' });
+			wrong.assertFlashMissing('error');
+		}
+
+		const blocked = await client
+			.post('/verify-email')
+			.loginAs(ada)
+			.header('referer', '/verify-email')
+			.form({ code: '123456' });
+
+		blocked.assertFlashMessage('error', 'Trop de tentatives, réessaie plus tard');
+	});
+
+	test('shows the address the last code went to', async ({ client }) => {
+		mail.fake();
+		const ada = await createUser('ada@exmaple.com', false);
+
+		const sent = await client.post('/verify-email/send').loginAs(ada).form({ email: 'ada@example.com' });
+		const page = await client.get('/verify-email').loginAs(ada).withInertia();
+
+		assertRedirectedTo(sent, '/verify-email');
+		page.assertInertiaPropsContains({ email: 'ada@example.com' });
+	});
+
+	test('the link of an address change works once, without a session, and counts as no sign-up', async ({ client }) => {
+		const ada = await createUser('ada@example.com');
+		const mailer = mail.fake();
+		const requestEmailChange = await app.container.make(RequestEmailChange);
+		await requestEmailChange.execute(ada, { email: 'new@example.com', password: TEST_PASSWORD });
 		const link = `/verify-email/${await queuedLink(mailer, /\/verify-email\/(\S+)/)}`;
 
 		const first = await client.get(link);
@@ -78,11 +127,8 @@ test.group('Registration', (group) => {
 
 		assertRedirectedTo(first, '/login');
 		first.assertFlashMessage('success', 'Adresse e-mail confirmée');
-		first.assertFlashMessage('event', { name: 'email-verify' });
+		first.assertFlashMissing('event');
 		second.assertFlashMessage('error', 'Ce lien est invalide ou a expiré');
-		second.assertFlashMissing('event');
-		const adaAccount = await storedUser('ada@example.com');
-		assert.isNotNull(adaAccount?.email_verified_at);
 	});
 
 	test('tells a confirmed account that a link has expired on its account page', async ({ client }) => {

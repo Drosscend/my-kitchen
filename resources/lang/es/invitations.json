@@ -6,9 +6,10 @@
 	"join_household": "Unirme a {household}",
 	"valid_until": "Invitación válida hasta el {day}",
 	"text": "{inviter} te invita a compartir la despensa, la lista de la compra y las recetas de este hogar. Conservas tu propio hogar: nada de lo que contiene se mezcla.",
-	"verify": "Confirma antes tu correo electrónico con el enlace que recibiste al registrarte y vuelve aquí.",
+	"verify": "Confirma antes tu correo con el código que has recibido.",
 	"verify_action": "Confirmar mi correo",
 	"already_member": "Ya formas parte de este hogar.",
 	"open": "Abrir el hogar",
-	"join": "Unirme al hogar"
+	"join": "Unirme al hogar",
+	"later": "Más tarde"
 }

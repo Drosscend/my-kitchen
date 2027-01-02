@@ -30,7 +30,6 @@ export default class RegisterUserController {
 		}
 
 		await auth.use('web').login(result.value);
-		session.flash('success', i18n.t('notices.verification_sent'));
 		session.flash('event', { name: 'signup-complete', data: { method: 'email' } });
 
 		return response.redirect().toRoute('verification.notice');

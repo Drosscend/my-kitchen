@@ -11,6 +11,9 @@
   @if(facts)
     @!email.facts({ rows: facts })
   @end
+  @if(code)
+    @!email.code({ value: code })
+  @end
   @if(comment)
     <p style="margin: 0; white-space: pre-line">{{ comment }}</p>
   @end

@@ -11,6 +11,7 @@
 	"invalid_credentials": "Nieprawidłowe hasło",
 	"same_email": "To już jest adres tego konta",
 	"invalid_token": "Ten link jest nieprawidłowy lub wygasł",
+	"invalid_email_code": "Ten kod jest nieprawidłowy lub wygasł",
 	"oauth_connection_not_found": "Nie znaleziono aplikacji",
 	"email_mismatch": "To nie jest adres tego konta",
 	"google_account_taken": "To konto Google jest już połączone z innym kontem Mon Garde-Manger",

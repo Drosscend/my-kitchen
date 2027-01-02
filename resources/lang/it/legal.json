@@ -81,7 +81,7 @@
 		"title": "Periodi di conservazione",
 		"account": "Account: finché non lo elimini dalla pagina dell’account, cosa che lo cancella subito e definitivamente.",
 		"content": "Dispensa, lista della spesa, acquisti e ricette: finché esiste la loro casa. Una casa senza altri membri è eliminata insieme al tuo account. Una casa condivisa resta agli altri membri, con tutto ciò che contiene.",
-		"links": "Link di conferma dell’indirizzo: 24 ore. Link di reimpostazione della password: 1 ora. Codici di accesso da telefono: 2 minuti.",
+		"links": "Codici di conferma dell’indirizzo: 1 ora. Link per cambiare indirizzo: 24 ore. Link di reimpostazione della password: 1 ora. Codici di accesso da telefono: 2 minuti.",
 		"cooking": "Sessioni di cucina condivise: inaccessibili 6 ore dopo l’ultima modifica, o alla fine dell’ultimo timer se termina più tardi, poi eliminate all’avvio di un’altra sessione.",
 		"sessions": "Dispositivi connessi: fino alla disconnessione, o fino alla notte successiva a 30 giorni senza utilizzo.",
 		"devices": "Notifiche di un dispositivo: fino alla loro interruzione, fino alla sua disconnessione, o finché il browser non annulla l’iscrizione.",

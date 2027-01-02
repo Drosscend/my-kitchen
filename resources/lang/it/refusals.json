@@ -11,6 +11,7 @@
 	"invalid_credentials": "Password errata",
 	"same_email": "È già l’indirizzo dell’account",
 	"invalid_token": "Questo link non è valido o è scaduto",
+	"invalid_email_code": "Questo codice è sbagliato o è scaduto",
 	"oauth_connection_not_found": "App non trovata",
 	"email_mismatch": "L’indirizzo inserito non è quello dell’account",
 	"google_account_taken": "Questo account Google è già collegato a un altro account Mon Garde-Manger",

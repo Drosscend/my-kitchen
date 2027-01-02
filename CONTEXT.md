@@ -12,7 +12,9 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Session**: a browser signed in to an account. It ends when the user signs out of it, from there or from another device, when their password changes on another device, or after thirty days without use. Never the cooking session, which needs no account.
 
-**E-mail verification token**: a single use, hashed link mailed to confirm an address, at signup or when changing it.
+**E-mail code**: six digits mailed at sign-up, valid for an hour, that confirm the address and open the application ([ADR 0025](docs/adr/0025-confirm-an-address-with-a-code.md)).
+
+**Address change link**: a single use link mailed to the new address of an account, which takes it once the link is opened.
 
 **Password reset token**: a single use, hashed link mailed to a user who forgot their password. A change of password or address ends it.
 

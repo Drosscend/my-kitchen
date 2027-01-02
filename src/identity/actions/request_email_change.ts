@@ -1,11 +1,16 @@
 import { inject } from '@adonisjs/core';
 import mail from '@adonisjs/mail/services/main';
 import vine from '@vinejs/vine';
+import { DateTime } from 'luxon';
+import { appUrl } from '#config/app';
 import { err, type Result } from '#core/result';
 import { EmailAddress, MAX_EMAIL_LENGTH, type InvalidEmailAddressError } from '#identity/domain/email_address';
 import { confirmCurrentPassword, type InvalidCredentialsError } from '#identity/domain/password';
+import { generateSecureToken } from '#identity/domain/secure_token';
+import { TokenIdentifier } from '#identity/domain/token_identifier';
+import EmailChangeMail from '#identity/mails/email_change_mail';
+import { EmailVerificationTokenRepository } from '#identity/repositories/email_verification_token_repository';
 import { UserRepository, type EmailAlreadyTakenError } from '#identity/repositories/user_repository';
-import { EmailVerificationLink } from '#identity/services/email_verification_link';
 import { TransactionManager } from '#shared/services/transaction_manager';
 import type { User } from '#identity/domain/user';
 import type { InferInput } from '@vinejs/vine/types';
@@ -29,7 +34,7 @@ export class RequestEmailChange {
 
 	constructor(
 		private readonly users: UserRepository,
-		private readonly verificationLink: EmailVerificationLink,
+		private readonly tokens: EmailVerificationTokenRepository,
 		private readonly transactions: TransactionManager,
 	) {}
 
@@ -67,9 +72,18 @@ export class RequestEmailChange {
 				return err({ type: 'email_already_taken' });
 			}
 
-			const verificationMail = await this.verificationLink.issue(user, email.value);
+			const token = generateSecureToken();
 
-			await mail.sendLater(verificationMail);
+			await this.tokens.replaceForUser({
+				id: TokenIdentifier.generate(),
+				userId: user.getIdentifier(),
+				email: email.value,
+				tokenHash: token.hash,
+				expiresAt: DateTime.now().plus({ days: 1 }).toJSDate(),
+			});
+
+			const recipient = { email: email.value.toString(), locale: user.locale, timeZone: user.timeZone };
+			await mail.sendLater(new EmailChangeMail(recipient, `${appUrl}/verify-email/${token.value}`, user.email));
 
 			return email;
 		});

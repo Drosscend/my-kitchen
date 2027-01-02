@@ -15,6 +15,7 @@ export interface MailContent {
 	title: MarkedText[];
 	lead?: MarkedText[];
 	facts?: { label: string; value: string }[];
+	code?: string;
 	comment?: string;
 	advice?: string;
 	action?: { label: string; url: string };

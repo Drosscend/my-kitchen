@@ -11,6 +11,7 @@
 	"invalid_credentials": "Contraseña incorrecta",
 	"same_email": "Esa ya es la dirección de la cuenta",
 	"invalid_token": "Este enlace no es válido o ha caducado",
+	"invalid_email_code": "Este código no es correcto o ha caducado",
 	"oauth_connection_not_found": "Aplicación no encontrada",
 	"email_mismatch": "Esa no es la dirección de la cuenta",
 	"google_account_taken": "Esta cuenta de Google ya está vinculada a otra cuenta de Mon Garde-Manger",

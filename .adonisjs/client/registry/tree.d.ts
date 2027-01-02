@@ -82,7 +82,8 @@ export interface ApiDefinition {
   verification: {
     verify: typeof routes['verification.verify']
     notice: typeof routes['verification.notice']
-    resend: typeof routes['verification.resend']
+    enter: typeof routes['verification.enter']
+    send: typeof routes['verification.send']
   }
   phone: {
     show: typeof routes['phone.show']

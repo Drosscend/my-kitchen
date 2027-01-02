@@ -39,6 +39,13 @@ export const passwordThrottle = limiter.define('password', ({ auth }) =>
 	limiter.allowRequests(10).every('15 minutes').usingKey(`password_${auth.getUserOrFail().id}`),
 );
 
+/**
+ * A six digit code is guessable, and the address may be that of somebody else.
+ */
+export const emailCodeThrottle = limiter.define('email_code', ({ auth }) =>
+	limiter.allowRequests(5).every('15 minutes').usingKey(`email_code_${auth.getUserOrFail().id}`),
+);
+
 export const signupThrottle = limiter.define('signup', ({ request }) =>
 	limiter
 		.allowRequests(5)

@@ -143,8 +143,12 @@ export default boringnodePreset({
 			rules: { 'jsx-a11y/control-has-associated-label': 'off' },
 		},
 		{
-			// The focus follows what was just asked for: a new recipe, step, title or timer.
-			files: ['inertia/components/recipe_editor.tsx', 'inertia/components/step_editor.tsx'],
+			// The focus follows what was just asked for: a new recipe, step, title or timer, or the code of a mail.
+			files: [
+				'inertia/components/recipe_editor.tsx',
+				'inertia/components/step_editor.tsx',
+				'inertia/pages/auth/verify_email.tsx',
+			],
 			rules: { 'jsx-a11y/no-autofocus': 'off' },
 		},
 		{

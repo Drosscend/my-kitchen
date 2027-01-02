@@ -6,9 +6,10 @@
 	"join_household": "Dołącz do domu „{household}”",
 	"valid_until": "Zaproszenie ważne do {day}",
 	"text": "{inviter} zaprasza cię do wspólnej spiżarni, listy zakupów i przepisów tego domu. Twój dom zostaje bez zmian: nic się nie miesza.",
-	"verify": "Najpierw potwierdź swój adres e-mail linkiem otrzymanym przy rejestracji, a potem wróć tutaj.",
+	"verify": "Najpierw potwierdź swój adres kodem z e-maila.",
 	"verify_action": "Potwierdź mój adres",
 	"already_member": "Należysz już do tego domu.",
 	"open": "Otwórz dom",
-	"join": "Dołącz do domu"
+	"join": "Dołącz do domu",
+	"later": "Później"
 }

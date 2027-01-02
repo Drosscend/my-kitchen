@@ -11,6 +11,7 @@
 	"invalid_credentials": "Wrong password",
 	"same_email": "That is already the address of the account",
 	"invalid_token": "This link is invalid or has expired",
+	"invalid_email_code": "This code is wrong or has expired",
 	"oauth_connection_not_found": "App not found",
 	"email_mismatch": "This is not the address of the account",
 	"google_account_taken": "This Google account is already linked to another Mon Garde-Manger account",

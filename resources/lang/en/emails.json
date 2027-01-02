@@ -44,14 +44,13 @@
 		"new": "New",
 		"advice": "Reply to this email and we will block the account."
 	},
-	"email_verification": {
-		"subject": "Confirm your email address",
-		"preheader": "One click and your pantry is ready.",
+	"email_code": {
+		"subject": "{code} is your Mon Garde-Manger code",
+		"preheader": "Enter it to confirm your address.",
 		"title": "{highlight}, {name}",
 		"highlight": "Welcome",
-		"lead": "One step left before you fill your pantry: confirming that this address is yours.",
-		"action": "Confirm my address",
-		"note": "The link is valid for 24 hours. If you did not create an account, ignore this message.",
+		"lead": "Enter this code to confirm your address.",
+		"note": "It is valid for 1 hour. If you did not create an account, ignore this message.",
 		"signature": "See you in the kitchen"
 	},
 	"google_linked": {

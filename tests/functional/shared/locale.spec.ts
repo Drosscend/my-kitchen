@@ -84,7 +84,7 @@ test.group('Language', (group) => {
 	});
 
 	test('keeps the language and the time zone of whoever signs up', async ({ client, assert }) => {
-		const response = await client.post('/signup').header('accept-language', ENGLISH_BROWSER).form({
+		await client.post('/signup').header('accept-language', ENGLISH_BROWSER).form({
 			name: 'Ada',
 			email: 'ada@example.com',
 			password: 'a-secure-password',
@@ -92,7 +92,6 @@ test.group('Language', (group) => {
 			timeZone: 'America/New_York',
 		});
 
-		response.assertFlashMessage('success', 'A confirmation email has just been sent to you');
 		const stored = await db.selectFrom('users').select(['locale', 'time_zone']).executeTakeFirstOrThrow();
 		assert.deepEqual(stored, { locale: 'en', time_zone: 'America/New_York' });
 	});

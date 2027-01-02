@@ -11,6 +11,7 @@
 	"invalid_credentials": "Mot de passe incorrect",
 	"same_email": "C’est déjà l’adresse du compte",
 	"invalid_token": "Ce lien est invalide ou a expiré",
+	"invalid_email_code": "Ce code est incorrect ou a expiré",
 	"oauth_connection_not_found": "Application introuvable",
 	"email_mismatch": "L’adresse saisie n’est pas celle du compte",
 	"google_account_taken": "Ce compte Google est déjà lié à un autre compte Mon Garde-Manger",

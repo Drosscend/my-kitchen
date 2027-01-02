@@ -81,7 +81,7 @@
 		"title": "Okresy przechowywania danych",
 		"account": "Konto: dopóki nie usuniesz go na stronie konta, co kasuje je natychmiast i bezpowrotnie.",
 		"content": "Spiżarnia, lista zakupów, zakupy i przepisy: dopóki istnieje ich dom. Dom, w którym nie ma nikogo poza tobą, jest usuwany razem z kontem. Wspólny dom zostaje u pozostałych domowników, z całą zawartością.",
-		"links": "Linki potwierdzające adres: 24 godziny. Linki do resetowania hasła: 1 godzina. Kody logowania telefonu: 2 minuty.",
+		"links": "Kody potwierdzające adres: 1 godzina. Linki do zmiany adresu: 24 godziny. Linki do resetowania hasła: 1 godzina. Kody logowania telefonu: 2 minuty.",
 		"cooking": "Udostępnione sesje gotowania: niedostępne 6 godzin po ostatniej zmianie albo po zakończeniu ostatniego minutnika, jeśli nastąpi ono później, a następnie usuwane przy uruchomieniu innej sesji.",
 		"sessions": "Zalogowane urządzenia: do wylogowania albo do nocy po 30 dniach bez użycia.",
 		"devices": "Powiadomienia urządzenia: do ich zatrzymania, do jego wylogowania albo do anulowania subskrypcji przez przeglądarkę.",

@@ -54,7 +54,8 @@ export type ScannedRoutes = {
     'phone.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'phone.sign_in': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'verification.notice': { paramsTuple?: []; params?: {} }
-    'verification.resend': { paramsTuple?: []; params?: {} }
+    'verification.enter': { paramsTuple?: []; params?: {} }
+    'verification.send': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
     'account.show': { paramsTuple?: []; params?: {} }
     'account.profile.show': { paramsTuple?: []; params?: {} }
@@ -297,7 +298,8 @@ export type ScannedRoutes = {
     'password.email': { paramsTuple?: []; params?: {} }
     'password.update': { paramsTuple?: []; params?: {} }
     'phone.sign_in': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
-    'verification.resend': { paramsTuple?: []; params?: {} }
+    'verification.enter': { paramsTuple?: []; params?: {} }
+    'verification.send': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
     'account.profile.update': { paramsTuple?: []; params?: {} }
     'account.email.update': { paramsTuple?: []; params?: {} }
