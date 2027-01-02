@@ -1,5 +1,6 @@
 import app from '@adonisjs/core/services/app';
 import { defineConfig } from '@adonisjs/shield';
+import { SESSION_VALIDITY_DAYS } from '#identity/domain/session';
 import env from '#start/env';
 
 /**
@@ -44,6 +45,10 @@ const shieldConfig = defineConfig({
 		 */
 		exceptRoutes: ['/cook/:code/state', '/cook/demo', '/mcp', '/notifications/unsubscribe/:token'],
 		enableXsrfCookie: true,
+		/**
+		 * As long as the session: a change made without the network is sent hours later.
+		 */
+		cookieOptions: { maxAge: `${SESSION_VALIDITY_DAYS} days` },
 		methods: ['POST', 'PUT', 'PATCH', 'DELETE'],
 	},
 	xFrame: {

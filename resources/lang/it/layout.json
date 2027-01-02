@@ -15,5 +15,8 @@
 		"account": "Account"
 	},
 	"language": "Lingua",
-	"prices": "Prezzi della spesa"
+	"prices": "Prezzi della spesa",
+	"offline": "{count, plural, =0 {Offline} one {Offline · # modifica da inviare} other {Offline · # modifiche da inviare}}",
+	"unreachable": "Nessuna connessione",
+	"refused_offline": "Una modifica fatta senza connessione non è stata salvata"
 }

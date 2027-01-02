@@ -15,5 +15,8 @@
 		"account": "Cuenta"
 	},
 	"language": "Idioma",
-	"prices": "Precios de la compra"
+	"prices": "Precios de la compra",
+	"offline": "{count, plural, =0 {Sin conexión} one {Sin conexión · # cambio por enviar} other {Sin conexión · # cambios por enviar}}",
+	"unreachable": "Sin conexión",
+	"refused_offline": "Un cambio hecho sin conexión no se pudo guardar"
 }

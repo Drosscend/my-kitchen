@@ -75,7 +75,8 @@
 		"cookie_google": "<name>google_oauth_state</name> sécurise la connexion avec Google et disparaît à ton retour sur le site ;",
 		"cookie_household": "<name>household</name> retient pendant 400 jours le dernier foyer ouvert sur cet appareil ;",
 		"cookie_locale": "<name>locale</name> retient pendant un an la langue de la dernière page publique ouverte ;",
-		"cookie_oauth": "les cookies du serveur d’autorisation, sous <name>/oauth</name>, le temps d’autoriser un assistant."
+		"cookie_oauth": "les cookies du serveur d’autorisation, sous <name>/oauth</name>, le temps d’autoriser un assistant.",
+		"offline_copy": "Pour fonctionner sans réseau, l’application garde sur ton appareil une copie de ton garde-manger et de ta liste de courses, effacée à la déconnexion. Seules les modifications pas encore envoyées y restent, jusqu’à ta prochaine connexion."
 	},
 	"retention": {
 		"title": "Durées de conservation",

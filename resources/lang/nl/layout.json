@@ -15,5 +15,8 @@
 		"account": "Account"
 	},
 	"language": "Taal",
-	"prices": "Boodschappenprijzen"
+	"prices": "Boodschappenprijzen",
+	"offline": "{count, plural, =0 {Offline} one {Offline · # wijziging te verzenden} other {Offline · # wijzigingen te verzenden}}",
+	"unreachable": "Geen verbinding",
+	"refused_offline": "Een wijziging zonder verbinding kon niet worden opgeslagen"
 }

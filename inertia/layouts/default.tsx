@@ -1,5 +1,6 @@
 import { Link, useHttp, useRouter } from '@adonisjs/inertia/react';
-import { usePage } from '@inertiajs/react';
+import { HttpNetworkError, type GlobalEvent } from '@inertiajs/core';
+import { router as events, usePage } from '@inertiajs/react';
 import { BookOpenIcon, CircleUserRoundIcon, type LucideIcon, ShelvingUnitIcon, ShoppingBasketIcon } from 'lucide-react';
 import { type ReactElement, useEffect, useEffectEvent } from 'react';
 import { type Data } from '@generated/data';
@@ -10,6 +11,7 @@ import { HouseholdMenu } from '~/components/household_menu';
 import { LanguageMenu } from '~/components/language_menu';
 import { MotionProvider } from '~/components/motion_provider';
 import { NotificationBell } from '~/components/notification_bell';
+import { OfflineBand } from '~/components/offline_band';
 import { PublicLink } from '~/components/public_link';
 import { type SeoMeta } from '~/components/seo';
 import { Button } from '~/components/ui/button';
@@ -122,6 +124,16 @@ export default function Layout({ children }: { children: ReactElement }) {
 		}
 	}
 
+	const announceUnreachable = useEffectEvent((event: GlobalEvent<'networkError'>) => {
+		// A page that fails to open fires this event too.
+		if (event.detail.error instanceof HttpNetworkError) {
+			event.preventDefault();
+			toast.error(t('layout.unreachable'));
+		}
+	});
+
+	useEffect(() => events.on('networkError', announceUnreachable), []);
+
 	const announce = useEffectEvent(() => {
 		if (flash.hasSignedIn) {
 			// Without an answer, the account page still offers to turn them on.
@@ -203,8 +215,9 @@ export default function Layout({ children }: { children: ReactElement }) {
 			<Toaster />
 		</>
 	) : (
-		<div className="flex min-h-dvh flex-col">
-			<header className="border-b bg-card pt-[env(safe-area-inset-top)]">
+		<div className="group/layout flex min-h-dvh flex-col has-data-offline-band:[--band-height:calc(1.75rem+env(safe-area-inset-top))]">
+			<OfflineBand />
+			<header className="border-b bg-card pt-[env(safe-area-inset-top)] group-has-data-offline-band/layout:pt-0">
 				<div className="page-width flex h-14 items-center justify-between gap-3 sm:gap-6 md:h-15">
 					<div className="flex min-w-0 items-center gap-3">
 						<PublicLink

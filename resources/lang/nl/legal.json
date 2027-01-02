@@ -75,7 +75,8 @@
 		"cookie_google": "<name>google_oauth_state</name> beveiligt het inloggen met Google en verdwijnt zodra je terug bent op de site;",
 		"cookie_household": "<name>household</name> onthoudt 400 dagen welk huishouden je het laatst op dit apparaat hebt geopend;",
 		"cookie_locale": "<name>locale</name> onthoudt een jaar de taal van de laatste openbare pagina die je hebt geopend;",
-		"cookie_oauth": "de cookies van de autorisatieserver, onder <name>/oauth</name>, zolang je bezig bent een assistent toe te staan."
+		"cookie_oauth": "de cookies van de autorisatieserver, onder <name>/oauth</name>, zolang je bezig bent een assistent toe te staan.",
+		"offline_copy": "Om zonder verbinding te werken, bewaart de app op je apparaat een kopie van je voorraad en je boodschappenlijst, die bij het uitloggen wordt verwijderd. Alleen wijzigingen die nog niet zijn verzonden blijven daar staan, tot je weer inlogt."
 	},
 	"retention": {
 		"title": "Bewaartermijnen",

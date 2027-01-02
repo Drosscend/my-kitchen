@@ -202,6 +202,7 @@ export default function Legal({ seo }: InertiaProps<{ seo: SeoMeta }>) {
 									<RichText id="legal.privacy.cookie_oauth" values={{ name: (chunks) => <code>{chunks}</code> }} />
 								</li>
 							</ul>
+							<p>{t('legal.privacy.offline_copy')}</p>
 						</Subsection>
 
 						<Subsection title={t('legal.retention.title')}>

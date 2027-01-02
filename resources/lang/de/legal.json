@@ -75,7 +75,8 @@
 		"cookie_google": "<name>google_oauth_state</name> sichert die Anmeldung mit Google ab und verschwindet, sobald du auf die Website zurückkehrst;",
 		"cookie_household": "<name>household</name> merkt sich 400 Tage lang den zuletzt auf diesem Gerät geöffneten Haushalt;",
 		"cookie_locale": "<name>locale</name> merkt sich ein Jahr lang die Sprache der zuletzt geöffneten öffentlichen Seite;",
-		"cookie_oauth": "die Cookies des Autorisierungsservers unter <name>/oauth</name>, solange du einem Assistenten den Zugriff erlaubst."
+		"cookie_oauth": "die Cookies des Autorisierungsservers unter <name>/oauth</name>, solange du einem Assistenten den Zugriff erlaubst.",
+		"offline_copy": "Damit sie auch ohne Netz funktioniert, speichert die Anwendung auf deinem Gerät eine Kopie deines Vorrats und deiner Einkaufsliste, die beim Abmelden gelöscht wird. Nur noch nicht gesendete Änderungen bleiben dort bis zu deiner nächsten Anmeldung."
 	},
 	"retention": {
 		"title": "Speicherdauer",

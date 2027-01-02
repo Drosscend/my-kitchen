@@ -75,7 +75,8 @@
 		"cookie_google": "<name>google_oauth_state</name> zabezpiecza logowanie przez Google i znika po powrocie do serwisu;",
 		"cookie_household": "<name>household</name> przez 400 dni pamięta dom ostatnio otwarty na tym urządzeniu;",
 		"cookie_locale": "<name>locale</name> przez rok pamięta język ostatnio otwartej strony publicznej;",
-		"cookie_oauth": "pliki cookie serwera autoryzacji, pod adresem <name>/oauth</name>, na czas udzielania zgody asystentowi."
+		"cookie_oauth": "pliki cookie serwera autoryzacji, pod adresem <name>/oauth</name>, na czas udzielania zgody asystentowi.",
+		"offline_copy": "Aby działać bez sieci, aplikacja przechowuje na twoim urządzeniu kopię twojej spiżarni i listy zakupów, usuwaną przy wylogowaniu. Zostają na nim tylko zmiany, które nie zostały jeszcze wysłane, do twojego następnego logowania."
 	},
 	"retention": {
 		"title": "Okresy przechowywania danych",

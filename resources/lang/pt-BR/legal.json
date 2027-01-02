@@ -75,7 +75,8 @@
 		"cookie_google": "<name>google_oauth_state</name> protege o login com o Google e desaparece quando você volta ao site;",
 		"cookie_household": "<name>household</name> guarda por 400 dias a última casa aberta neste aparelho;",
 		"cookie_locale": "<name>locale</name> guarda por um ano o idioma da última página pública aberta;",
-		"cookie_oauth": "os cookies do servidor de autorização, em <name>/oauth</name>, durante a autorização de um assistente."
+		"cookie_oauth": "os cookies do servidor de autorização, em <name>/oauth</name>, durante a autorização de um assistente.",
+		"offline_copy": "Para funcionar sem conexão, o aplicativo guarda no seu aparelho uma cópia da sua despensa e da sua lista de compras, apagada quando você sai da conta. Só ficam nele as alterações ainda não enviadas, até você entrar de novo."
 	},
 	"retention": {
 		"title": "Prazos de conservação",

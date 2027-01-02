@@ -3,6 +3,6 @@ import type { User } from '#identity/domain/user';
 
 export default class UserTransformer extends BaseTransformer<User> {
 	toObject() {
-		return this.pick(this.resource, ['name', 'email', 'avatar']);
+		return this.pick(this.resource, ['id', 'name', 'email', 'avatar']);
 	}
 }

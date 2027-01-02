@@ -15,5 +15,8 @@
 		"account": "Konto"
 	},
 	"language": "Sprache",
-	"prices": "Einkaufspreise"
+	"prices": "Einkaufspreise",
+	"offline": "{count, plural, =0 {Offline} one {Offline · # Änderung zu senden} other {Offline · # Änderungen zu senden}}",
+	"unreachable": "Kein Netz",
+	"refused_offline": "Eine Änderung ohne Netz konnte nicht gespeichert werden"
 }

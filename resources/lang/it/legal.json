@@ -75,7 +75,8 @@
 		"cookie_google": "<name>google_oauth_state</name> protegge l’accesso con Google e sparisce quando torni sul sito;",
 		"cookie_household": "<name>household</name> ricorda per 400 giorni l’ultima casa aperta su questo dispositivo;",
 		"cookie_locale": "<name>locale</name> ricorda per un anno la lingua dell’ultima pagina pubblica aperta;",
-		"cookie_oauth": "i cookie del server di autorizzazione, sotto <name>/oauth</name>, per il tempo necessario ad autorizzare un assistente."
+		"cookie_oauth": "i cookie del server di autorizzazione, sotto <name>/oauth</name>, per il tempo necessario ad autorizzare un assistente.",
+		"offline_copy": "Per funzionare senza connessione, l’applicazione conserva sul tuo dispositivo una copia della tua dispensa e della tua lista della spesa, cancellata alla disconnessione. Vi restano solo le modifiche non ancora inviate, fino al tuo prossimo accesso."
 	},
 	"retention": {
 		"title": "Periodi di conservazione",

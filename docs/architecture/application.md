@@ -20,6 +20,8 @@ A route on the content of a household lives under `/households/:household`. Afte
 
 `render` composes Queries and renders the Inertia page. `execute` calls an Action and turns its outcome into a redirect and a flash. The layout shows the flashed messages, and sends to Umami the outcome flashed under `event`.
 
+Without the network, `OfflineClient` answers the visits to the shopping list in the browser, and sends its writes later ([ADR 0026](../adr/0026-play-the-server-while-it-cannot-be-reached.md)).
+
 ## A call of an assistant
 
 The route of the MCP endpoint checks the access token, loads its owner as `ctx.tokenOwner`, counts the request against the limit of its account, and only then reads the body. `McpController` gives each request an MCP server of its own, whose tools share one `McpToolbox`: it finds the household among those of the owner, turns a `Result` error into its French message, and logs an unexpected failure, of which the assistant only reads a generic message.

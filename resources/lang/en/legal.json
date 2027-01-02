@@ -75,7 +75,8 @@
 		"cookie_google": "<name>google_oauth_state</name> secures signing in with Google and disappears when you come back to the site;",
 		"cookie_household": "<name>household</name> remembers for 400 days the last household opened on this device;",
 		"cookie_locale": "<name>locale</name> remembers for a year the language of the last public page you opened;",
-		"cookie_oauth": "the cookies of the authorisation server, under <name>/oauth</name>, while you allow an assistant."
+		"cookie_oauth": "the cookies of the authorisation server, under <name>/oauth</name>, while you allow an assistant.",
+		"offline_copy": "To work without a network, the application keeps a copy of your pantry and your shopping list on your device, deleted when you sign out. Only the changes not sent yet stay there, until you next sign in."
 	},
 	"retention": {
 		"title": "How long data is kept",

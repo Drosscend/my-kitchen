@@ -15,5 +15,8 @@
 		"account": "Compte"
 	},
 	"language": "Langue",
-	"prices": "Prix des courses"
+	"prices": "Prix des courses",
+	"offline": "{count, plural, =0 {Hors ligne} one {Hors ligne · # modification à envoyer} other {Hors ligne · # modifications à envoyer}}",
+	"unreachable": "Pas de réseau",
+	"refused_offline": "Une modification faite sans réseau n’a pas pu être enregistrée"
 }

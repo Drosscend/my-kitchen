@@ -15,5 +15,8 @@
 		"account": "Account"
 	},
 	"language": "Language",
-	"prices": "Grocery prices"
+	"prices": "Grocery prices",
+	"offline": "{count, plural, =0 {Offline} one {Offline · # change to send} other {Offline · # changes to send}}",
+	"unreachable": "No network",
+	"refused_offline": "A change made without a network could not be saved"
 }
