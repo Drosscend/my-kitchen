@@ -64,6 +64,20 @@
 		"tip_reminders": "Una vez en él, activa las notificaciones para tus avisos de las 8.",
 		"tip_household": "Una vez en él, activa las notificaciones para seguir a tu hogar.",
 		"phone_title": "Ten la app siempre a mano",
-		"phone_lead": "En tu pantalla de inicio se abre <mark>con un solo toque</mark>."
+		"phone_lead": "En tu pantalla de inicio se abre <mark>con un solo toque</mark>.",
+		"reminders": "¿Y tus avisos de las 8?",
+		"news": "¿Y las novedades del hogar?",
+		"notify": "Activar las notificaciones",
+		"notified": "Notificaciones activadas",
+		"install_first": "<strong>En iPhone, añade primero la app.</strong> Ábrela luego desde su icono y te lo volveremos a proponer."
+	},
+	"household": {
+		"title": "Mejor en compañía",
+		"lead": "Invita a la gente con la que vives: tendréis <mark>la misma despensa y la misma lista</mark>, cada uno con su cuenta.",
+		"tip_later": "¿No hay nadie a quien invitar? Sigue, podrás hacerlo más tarde.",
+		"email": "Su correo electrónico",
+		"invite": "Invitar",
+		"link": "Compartir un enlace",
+		"sent": "Invitación enviada"
 	}
 }

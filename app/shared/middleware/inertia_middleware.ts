@@ -5,6 +5,7 @@ import InventorySettingsTransformer from '#app/inventory/transformers/inventory_
 import NotificationTransformer from '#app/notifications/transformers/notification_transformer';
 import { applicationTexts, publicPageTexts } from '#app/shared/page_texts';
 import { publicPageOf } from '#app/shared/public_pages';
+import { webPushConfig } from '#config/web_push';
 import { today } from '#core/dates';
 import { localeOf } from '#core/domain/locale';
 import { defaultTimeZone } from '#core/domain/time_zone';
@@ -40,6 +41,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 			receivedNotifications: ctx.inertia.always(
 				receivedNotifications && NotificationTransformer.transform(receivedNotifications),
 			),
+			vapidPublicKey: webPushConfig?.publicKey ?? null,
 			today: today(auth?.user?.timeZone ?? defaultTimeZone),
 			locale: localeOf(ctx.i18n.locale),
 			translations: page

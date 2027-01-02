@@ -1,15 +1,18 @@
-import { DownloadIcon } from 'lucide-react';
+import { usePage } from '@inertiajs/react';
+import { BellPlusIcon, DownloadIcon } from 'lucide-react';
 import { InstallSteps } from '~/components/install_steps';
 import { PhoneCode } from '~/components/phone_code';
 import { ReadyPhoneDrawing } from '~/components/ready_phone_drawing';
+import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
-import { WelcomeStep } from '~/components/welcome_step';
-import { useInstallPrompt } from '~/lib/install_prompt';
+import { WelcomeDone, WelcomeStep } from '~/components/welcome_step';
+import { isInstalled, useInstallPrompt } from '~/lib/install_prompt';
 import { usesTouch } from '~/lib/touch';
 import { useTranslate } from '~/lib/translate';
 import { useDeviceName } from '~/lib/use_device_name';
 import { useInventorySettings } from '~/lib/use_inventory_settings';
 import { usePhoneCode } from '~/lib/use_phone_code';
+import { usePushSubscription } from '~/lib/use_push_subscription';
 
 function PhoneCodeCard() {
 	const t = useTranslate();
@@ -31,10 +34,46 @@ function PhoneCodeCard() {
 	);
 }
 
-export function WelcomePhone() {
+function Notified({ vapidPublicKey, isNotified }: { vapidPublicKey: string; isNotified: boolean }) {
 	const t = useTranslate();
+	const push = usePushSubscription();
+
+	if (isNotified) {
+		return <WelcomeDone>{t('welcome.phone.notified')}</WelcomeDone>;
+	}
+
+	switch (push.support) {
+		case 'available':
+			return (
+				<Button variant="outline" size="lg" onClick={() => push.notifyThisDevice(vapidPublicKey)}>
+					<BellPlusIcon data-icon="inline-start" />
+					{t('welcome.phone.notify')}
+				</Button>
+			);
+		case 'install_app':
+			return (
+				<p className="text-base">
+					<RichText id="welcome.phone.install_first" />
+				</p>
+			);
+		case 'blocked':
+			return (
+				<p className="text-base">
+					<strong>{t('account.notifications.blocked_title')}</strong> {t('account.notifications.blocked_description')}
+				</p>
+			);
+		case 'checking':
+		case 'unsupported':
+			return null;
+	}
+}
+
+export function WelcomePhone({ isNotified }: { isNotified: boolean }) {
+	const t = useTranslate();
+	const { vapidPublicKey } = usePage().props;
 	const { tracksExpiry } = useInventorySettings();
 	const install = useInstallPrompt();
+	const notificationsTitle = t(tracksExpiry ? 'welcome.phone.reminders' : 'welcome.phone.news');
 
 	if (!usesTouch()) {
 		return (
@@ -44,6 +83,14 @@ export function WelcomePhone() {
 				tips={['welcome.phone.tip_store', `welcome.phone.${tracksExpiry ? 'tip_reminders' : 'tip_household'}`]}
 				scene={<PhoneCodeCard />}
 			/>
+		);
+	}
+
+	if (isInstalled() && vapidPublicKey) {
+		return (
+			<WelcomeStep title={notificationsTitle}>
+				<Notified vapidPublicKey={vapidPublicKey} isNotified={isNotified} />
+			</WelcomeStep>
 		);
 	}
 
@@ -57,6 +104,12 @@ export function WelcomePhone() {
 					<DownloadIcon data-icon="inline-start" />
 					{t('phone.install.action')}
 				</Button>
+			)}
+			{vapidPublicKey && (
+				<>
+					<h2 className="mt-2 text-2xl">{notificationsTitle}</h2>
+					<Notified vapidPublicKey={vapidPublicKey} isNotified={isNotified} />
+				</>
 			)}
 		</WelcomeStep>
 	);

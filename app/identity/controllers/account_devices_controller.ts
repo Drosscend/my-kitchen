@@ -2,7 +2,6 @@ import { inject } from '@adonisjs/core';
 import { AccountMenu } from '#app/identity/account_menu';
 import { currentSessionId } from '#app/identity/current_session';
 import DeviceTransformer from '#app/notifications/transformers/device_transformer';
-import { webPushConfig } from '#config/web_push';
 import { DevicesQuery } from '#notifications/queries/devices_query';
 import type { HttpContext } from '@adonisjs/core/http';
 
@@ -22,7 +21,6 @@ export default class AccountDevicesController {
 		return ctx.inertia.render('account/devices', {
 			menu,
 			devices: DeviceTransformer.transform(devices),
-			vapidPublicKey: webPushConfig?.publicKey ?? null,
 		});
 	}
 }

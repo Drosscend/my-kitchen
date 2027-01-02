@@ -7,6 +7,7 @@ import { SettingsCard, SettingsRow } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { Switch } from '~/components/ui/switch';
 import { WelcomeHello } from '~/components/welcome_hello';
+import { WelcomeHousehold } from '~/components/welcome_household';
 import { WelcomePhone } from '~/components/welcome_phone';
 import { type Explanation, EXPLANATIONS, WelcomeReasons } from '~/components/welcome_reasons';
 import { PantryScene, PriceScene, RecipeScene, ShoppingScene } from '~/components/welcome_scenes';
@@ -23,11 +24,13 @@ type PageProps = InertiaProps<{
 	 * The own household of the account, or the one a guest joined, which they do not manage.
 	 */
 	overview: Data.Households.HouseholdOverview;
+	invitationLink?: string;
+	isThisDeviceNotified: boolean;
 	sample: Data.Welcome.SampleKitchen;
 	catalog: Catalog;
 }>;
 
-type Step = 'hello' | 'reasons' | Explanation | 'phone';
+type Step = 'hello' | 'reasons' | Explanation | 'household' | 'phone';
 
 const HELLO_FORM = 'welcome-hello';
 
@@ -128,16 +131,25 @@ function WelcomeExplanation({
 	}
 }
 
-export default function Welcome({ user, account, overview, sample, catalog }: PageProps) {
+export default function Welcome({
+	user,
+	account,
+	overview,
+	invitationLink,
+	isThisDeviceNotified,
+	sample,
+	catalog,
+}: PageProps) {
 	const t = useTranslate();
 	const router = useRouter();
 	const finishing = useHttp({ route: 'welcome.finish' });
+	const isGuest = !overview.canManage;
 	const [step, setStep] = useState<Step>('hello');
 	const [reasons, setReasons] = useState<Explanation[]>([]);
 
 	// What would help the most is explained first.
 	const explanations = EXPLANATIONS.toSorted((a, b) => Number(reasons.includes(b)) - Number(reasons.includes(a)));
-	const steps: Step[] = ['hello', 'reasons', ...explanations, 'phone'];
+	const steps: Step[] = ['hello', 'reasons', ...explanations, ...(isGuest ? [] : ['household' as const]), 'phone'];
 	const index = steps.indexOf(step);
 	const pantry = { route: 'households.section', routeParams: { section: 'inventory' } } as const;
 
@@ -201,13 +213,14 @@ export default function Welcome({ user, account, overview, sample, catalog }: Pa
 							<WelcomeExplanation
 								key={explanation}
 								explanation={explanation}
-								isGuest={!overview.canManage}
+								isGuest={isGuest}
 								sample={sample}
 								catalog={catalog}
 							/>
 						),
 				)}
-				{step === 'phone' && <WelcomePhone />}
+				{step === 'household' && <WelcomeHousehold household={overview} invitationLink={invitationLink} />}
+				{step === 'phone' && <WelcomePhone isNotified={isThisDeviceNotified} />}
 
 				<div className="sticky bottom-0 -mx-5 mt-6 flex flex-col gap-2 bg-background px-5 pt-1 pb-[calc(1rem+env(safe-area-inset-bottom))] md:flex-row-reverse md:items-center md:justify-between md:bg-transparent md:pb-6">
 					<nav aria-label={t('welcome.steps')} className="flex justify-center">

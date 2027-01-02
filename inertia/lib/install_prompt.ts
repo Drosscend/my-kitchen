@@ -35,6 +35,10 @@ function subscribe(listener: () => void) {
 	return () => listeners.delete(listener);
 }
 
+export function isInstalled() {
+	return window.matchMedia('(display-mode: standalone)').matches;
+}
+
 /**
  * Null while the browser offers no installation: Chrome waits for a tap and thirty seconds of visit, iPhone never does.
  */

@@ -64,6 +64,20 @@
 		"tip_reminders": "Zet daar de meldingen aan voor je herinneringen van 8 uur.",
 		"tip_household": "Zet daar de meldingen aan om je huishouden te volgen.",
 		"phone_title": "Houd de app binnen handbereik",
-		"phone_lead": "Op je beginscherm open je hem <mark>met één tik</mark>."
+		"phone_lead": "Op je beginscherm open je hem <mark>met één tik</mark>.",
+		"reminders": "En je herinneringen van 8 uur?",
+		"news": "En het nieuws uit je huishouden?",
+		"notify": "Meldingen aanzetten",
+		"notified": "Meldingen staan aan",
+		"install_first": "<strong>Voeg op iPhone eerst de app toe.</strong> Open hem daarna via het icoon, dan vragen we het opnieuw."
+	},
+	"household": {
+		"title": "Samen is beter",
+		"lead": "Nodig de mensen uit met wie je woont: jullie delen <mark>dezelfde voorraad en dezelfde lijst</mark>, ieder met een eigen account.",
+		"tip_later": "Niemand om uit te nodigen? Ga verder, het kan later ook.",
+		"email": "E-mailadres van die persoon",
+		"invite": "Uitnodigen",
+		"link": "Link delen",
+		"sent": "Uitnodiging verstuurd"
 	}
 }

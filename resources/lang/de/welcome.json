@@ -64,6 +64,20 @@
 		"tip_reminders": "Schalte dort die Mitteilungen für deine 8-Uhr-Erinnerungen ein.",
 		"tip_household": "Schalte dort die Mitteilungen ein, um deinem Haushalt zu folgen.",
 		"phone_title": "Hab die App immer griffbereit",
-		"phone_lead": "Auf deinem Startbildschirm öffnet sie sich <mark>mit einem Tipp</mark>."
+		"phone_lead": "Auf deinem Startbildschirm öffnet sie sich <mark>mit einem Tipp</mark>.",
+		"reminders": "Und deine 8-Uhr-Erinnerungen?",
+		"news": "Und Neues aus dem Haushalt?",
+		"notify": "Mitteilungen einschalten",
+		"notified": "Mitteilungen eingeschaltet",
+		"install_first": "<strong>Auf dem iPhone fügst du zuerst die App hinzu.</strong> Öffne sie dann über ihr Symbol, wir fragen dich noch einmal."
+	},
+	"household": {
+		"title": "Zusammen ist es besser",
+		"lead": "Lade die Menschen ein, mit denen du lebst: Ihr habt <mark>denselben Vorrat und dieselbe Liste</mark>, jeder mit eigenem Konto.",
+		"tip_later": "Niemanden einzuladen? Geh weiter, das geht auch später.",
+		"email": "E-Mail-Adresse der Person",
+		"invite": "Einladen",
+		"link": "Link teilen",
+		"sent": "Einladung gesendet"
 	}
 }

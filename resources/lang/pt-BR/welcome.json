@@ -64,6 +64,20 @@
 		"tip_reminders": "Já no celular, ative as notificações para os lembretes das 8h.",
 		"tip_household": "Já no celular, ative as notificações para acompanhar sua casa.",
 		"phone_title": "Deixe o app sempre à mão",
-		"phone_lead": "Na sua tela de início, ele abre <mark>com um só toque</mark>."
+		"phone_lead": "Na sua tela de início, ele abre <mark>com um só toque</mark>.",
+		"reminders": "E os lembretes das 8h?",
+		"news": "E as novidades da casa?",
+		"notify": "Ativar as notificações",
+		"notified": "Notificações ativadas",
+		"install_first": "<strong>No iPhone, adicione primeiro o app.</strong> Depois abra pelo ícone, e vamos perguntar de novo."
+	},
+	"household": {
+		"title": "Junto é melhor",
+		"lead": "Convide quem mora com você: vocês terão <mark>a mesma despensa e a mesma lista</mark>, cada um com sua conta.",
+		"tip_later": "Ninguém para convidar? Siga em frente, dá para fazer depois.",
+		"email": "O e-mail da pessoa",
+		"invite": "Convidar",
+		"link": "Compartilhar um link",
+		"sent": "Convite enviado"
 	}
 }

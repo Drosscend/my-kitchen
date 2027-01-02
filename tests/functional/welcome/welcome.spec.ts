@@ -1,3 +1,4 @@
+import mail from '@adonisjs/mail/services/main';
 import { test } from '@japa/runner';
 import { db } from '#shared/services/db';
 import { householdPath, joinHousehold } from '#tests/helpers/households';
@@ -6,7 +7,12 @@ import { resetState } from '#tests/helpers/state';
 import { createNewcomer, createUser, storedUser } from '#tests/helpers/users';
 
 test.group('Welcome', (group) => {
-	group.each.setup(() => resetState());
+	group.each.setup(async () => {
+		await resetState();
+		mail.fake();
+
+		return () => mail.restore();
+	});
 
 	test('comes before the pantry until it is finished or skipped', async ({ client }) => {
 		const ada = await createNewcomer('ada@example.com');
@@ -85,6 +91,33 @@ test.group('Welcome', (group) => {
 		const response = await client.get('/welcome').loginAs(ada).withInertia();
 
 		response.assertInertiaPropsContains({ overview: { canManage: false, hasCreator: false } });
+	});
+
+	test('shows who was invited from there, and a link once', async ({ assert, client }) => {
+		const ada = await createNewcomer('ada@example.com');
+		const path = await householdPath(ada);
+
+		const sent = await client
+			.post(`${path}/invitations`)
+			.loginAs(ada)
+			.header('referer', '/welcome')
+			.form({ email: 'sam@example.com' });
+
+		const made = await client.post(`${path}/invitation-links`).loginAs(ada).header('referer', '/welcome');
+		const link = made.flashMessage('invitationLink');
+		const page = await client.get('/welcome').loginAs(ada).withFlashMessages({ invitationLink: link }).withInertia();
+		const reloaded = await client.get('/welcome').loginAs(ada).withInertia();
+		const invitations: { email: string | null }[] = page.inertiaProps.overview.invitations;
+
+		assertRedirectedTo(sent, '/welcome');
+		assertRedirectedTo(made, '/welcome');
+		assert.isString(link);
+		assert.equal(page.inertiaProps.invitationLink, link);
+		assert.notProperty(reloaded.inertiaProps, 'invitationLink');
+		assert.deepEqual(
+			invitations.map(({ email }) => email),
+			['sam@example.com', null],
+		);
 	});
 
 	test('shows a made-up kitchen, nothing of the one of the account', async ({ assert, client }) => {

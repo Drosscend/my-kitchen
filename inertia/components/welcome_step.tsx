@@ -22,6 +22,15 @@ function WelcomeText({ id }: { id: string }) {
 	);
 }
 
+export function WelcomeDone({ children }: { children: ReactNode }) {
+	return (
+		<output className="flex items-center gap-2 text-base font-bold text-sage-foreground">
+			<CheckIcon aria-hidden className="size-5" />
+			{children}
+		</output>
+	);
+}
+
 interface WelcomeStepProps {
 	title: string;
 	/**

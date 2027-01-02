@@ -64,6 +64,20 @@
 		"tip_reminders": "Włącz tam powiadomienia, aby dostawać przypomnienia o 8:00.",
 		"tip_household": "Włącz tam powiadomienia, aby wiedzieć, co słychać w domu.",
 		"phone_title": "Miej aplikację pod ręką",
-		"phone_lead": "Na ekranie początkowym otwiera się <mark>jednym dotknięciem</mark>."
+		"phone_lead": "Na ekranie początkowym otwiera się <mark>jednym dotknięciem</mark>.",
+		"reminders": "A przypomnienia o 8:00?",
+		"news": "A wieści z domu?",
+		"notify": "Włącz powiadomienia",
+		"notified": "Powiadomienia włączone",
+		"install_first": "<strong>Na iPhonie najpierw dodaj aplikację.</strong> Potem otwórz ją z ikony, zapytamy ponownie."
+	},
+	"household": {
+		"title": "Razem raźniej",
+		"lead": "Zaproś osoby, z którymi mieszkasz: będziecie mieć <mark>tę samą spiżarnię i tę samą listę</mark>, każdy na swoim koncie.",
+		"tip_later": "Nie masz kogo zaprosić? Idź dalej, zrobisz to później.",
+		"email": "Adres e-mail tej osoby",
+		"invite": "Zaproś",
+		"link": "Udostępnij link",
+		"sent": "Zaproszenie wysłane"
 	}
 }

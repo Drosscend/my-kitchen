@@ -12,7 +12,6 @@ type PageProps = InertiaProps<{
 	notifications: Data.Notifications.NotificationSettings;
 	isSharingKitchen: boolean;
 	isThisDeviceNotified: boolean;
-	vapidPublicKey: string | null;
 }>;
 
 export default function AccountNotificationsPage({

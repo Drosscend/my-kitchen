@@ -2,7 +2,6 @@ import { inject } from '@adonisjs/core';
 import { AccountMenu } from '#app/identity/account_menu';
 import { currentSessionId } from '#app/identity/current_session';
 import NotificationSettingsTransformer from '#app/notifications/transformers/notification_settings_transformer';
-import { webPushConfig } from '#config/web_push';
 import { UpdateNotificationSettings } from '#notifications/actions/update_notification_settings';
 import { DevicesQuery } from '#notifications/queries/devices_query';
 import { HouseholdAlertsQuery } from '#notifications/queries/household_alerts_query';
@@ -36,7 +35,6 @@ export default class UpdateNotificationSettingsController {
 			notifications: NotificationSettingsTransformer.transform(notifications),
 			isSharingKitchen: alerts.some(({ isShared }) => isShared),
 			isThisDeviceNotified: devices.some((device) => device.isCurrent && device.isNotified),
-			vapidPublicKey: webPushConfig?.publicKey ?? null,
 		});
 	}
 

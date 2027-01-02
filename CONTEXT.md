@@ -18,7 +18,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Phone sign-in code**: a single use, hashed link shown as a QR code on a signed-in device ("Connecter un téléphone"), valid two minutes, which signs a phone in to the same account once its user confirms. A new code, a new password or a device signed out ends it ([ADR 0023](docs/adr/0023-sign-a-phone-in-with-a-code.md)).
 
-**Welcome** ("Accueil"): the steps an account goes through once, before its pantry opens for the first time: who it is, what would help the most, what the application does, and its phone. It is over once the step of the phone is reached, or when it is skipped. What is chosen there is saved at once. Its examples come from a made-up kitchen, never from a household ([ADR 0024](docs/adr/0024-welcome-with-the-components-of-the-application.md)).
+**Welcome** ("Accueil"): the steps an account goes through once, before its pantry opens for the first time: who it is, what would help the most, what the application does, who shares the kitchen, and its phone. It is over once the step of the phone is reached, or when it is skipped. What is chosen there is saved at once. Its examples come from a made-up kitchen, never from a household ([ADR 0024](docs/adr/0024-welcome-with-the-components-of-the-application.md)).
 
 **Connected application**: an assistant the user authorized on the consent page to call the MCP endpoint, an OAuth connection in the code. Revoked from the account page.
 
@@ -160,7 +160,7 @@ Part of the inventory capability.
 
 **Notification**: something the application tells a user, kept thirty days under the bell of the header whatever the channels they chose, and also sent to their devices unless they turned that alert off. It holds facts, put into words in the language its reader has when they open the bell.
 
-**Bell**: the panel of the header with the notifications of a user, counting those they have not seen and the invitations they have not answered. Opening it marks them all as read; one that arrives meanwhile stays unread.
+**Bell**: the panel of the header with the notifications of a user, counting those they have not seen and the invitations they have not answered. In the application installed on a phone, it also offers to turn the notifications on until its user lets the browser know. Opening it marks them all as read; one that arrives meanwhile stays unread.
 
 **Expiry digest** ("Point du matin"): the morning mail, push and notification listing the batches of the households a user follows that became expiring soon, expired or to check since the previous one, named by household once there are several. The bell holds one for each household.
 

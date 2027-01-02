@@ -95,5 +95,12 @@ export function usePushSubscription() {
 		);
 	}
 
-	return { support, notifyThisDevice };
+	return {
+		support,
+		/**
+		 * The browser asks only once: after an answer, only its settings change it.
+		 */
+		isUndecided: support === 'available' && Notification.permission === 'default',
+		notifyThisDevice,
+	};
 }

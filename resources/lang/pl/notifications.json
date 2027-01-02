@@ -18,5 +18,9 @@
 	"published": {
 		"news": "Nowość, {day}",
 		"information": "Informacja, {day}"
+	},
+	"offer": {
+		"title": "Odbierać powiadomienia na tym telefonie?",
+		"action": "Włącz"
 	}
 }

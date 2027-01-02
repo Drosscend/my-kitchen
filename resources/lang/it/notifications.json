@@ -18,5 +18,9 @@
 	"published": {
 		"news": "Novità, {day}",
 		"information": "Informazione, {day}"
+	},
+	"offer": {
+		"title": "Ricevere le notifiche su questo telefono?",
+		"action": "Attiva"
 	}
 }

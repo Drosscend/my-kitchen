@@ -18,5 +18,9 @@
 	"published": {
 		"news": "Neuigkeit, {day}",
 		"information": "Information, {day}"
+	},
+	"offer": {
+		"title": "Mitteilungen auf diesem Handy erhalten?",
+		"action": "Einschalten"
 	}
 }

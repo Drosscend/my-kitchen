@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent } from 'react';
 import { CenteredCard } from '~/components/centered_card';
 import { InstallSteps } from '~/components/install_steps';
 import { Button } from '~/components/ui/button';
-import { useInstallPrompt } from '~/lib/install_prompt';
+import { isInstalled, useInstallPrompt } from '~/lib/install_prompt';
 import { useTranslate } from '~/lib/translate';
 
 export default function InstallApplication() {
@@ -14,7 +14,7 @@ export default function InstallApplication() {
 	const install = useInstallPrompt();
 
 	const skipWhenInstalled = useEffectEvent(() => {
-		if (window.matchMedia('(display-mode: standalone)').matches) {
+		if (isInstalled()) {
 			router.visit({ route: 'households.section', routeParams: { section: 'inventory' } }, { replace: true });
 		}
 	});

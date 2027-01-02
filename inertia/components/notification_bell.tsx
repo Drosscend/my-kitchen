@@ -6,9 +6,12 @@ import { useRef, useState } from 'react';
 import { type Data } from '@generated/data';
 import { AnnouncementDetail } from '~/components/announcement_detail';
 import { NotificationList } from '~/components/notification_list';
+import { NotificationOffer } from '~/components/notification_offer';
 import { ReceivedInvitations } from '~/components/received_invitations';
 import { Button } from '~/components/ui/button';
+import { isInstalled } from '~/lib/install_prompt';
 import { useTranslate } from '~/lib/translate';
+import { usePushSubscription } from '~/lib/use_push_subscription';
 
 /**
  * The address a pushed announcement opens. A push always loads its page anew.
@@ -29,7 +32,9 @@ function forgetAnnouncementInAddress() {
 
 export function NotificationBell({ notifications }: { notifications: Data.Notifications.Notification[] }) {
 	const t = useTranslate();
-	const { invitations = [] } = usePage().props;
+	const { invitations = [], vapidPublicKey } = usePage().props;
+	const push = usePushSubscription();
+	const isOffered = vapidPublicKey !== null && push.isUndecided && isInstalled();
 	const [announcementId, setAnnouncementId] = useState(announcementInAddress);
 	const [isOpen, setIsOpen] = useState(announcementId !== null);
 	const [readUntil, setReadUntil] = useState('');
@@ -38,7 +43,7 @@ export function NotificationBell({ notifications }: { notifications: Data.Notifi
 
 	const unreadCount = notifications.filter(({ isUnread, createdAt }) => isUnread && createdAt > readUntil).length;
 
-	const pendingCount = unreadCount + invitations.length;
+	const pendingCount = unreadCount + invitations.length + Number(isOffered);
 
 	function handleOpenChange(willBeOpen: boolean) {
 		setIsOpen(willBeOpen);
@@ -117,6 +122,7 @@ export function NotificationBell({ notifications }: { notifications: Data.Notifi
 						/>
 					) : (
 						<>
+							{isOffered && <NotificationOffer onAccept={() => push.notifyThisDevice(vapidPublicKey)} />}
 							{invitations.length > 0 && (
 								<ReceivedInvitations invitations={invitations} onJoin={() => handleOpenChange(false)} />
 							)}

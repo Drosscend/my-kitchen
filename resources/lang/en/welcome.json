@@ -64,6 +64,20 @@
 		"tip_reminders": "Once there, turn on notifications for your 8 am reminders.",
 		"tip_household": "Once there, turn on notifications to follow your household.",
 		"phone_title": "Keep the app within reach",
-		"phone_lead": "On your home screen, it opens <mark>with a single tap</mark>."
+		"phone_lead": "On your home screen, it opens <mark>with a single tap</mark>.",
+		"reminders": "And your 8 am reminders?",
+		"news": "And news from your household?",
+		"notify": "Turn on notifications",
+		"notified": "Notifications on",
+		"install_first": "<strong>On iPhone, add the app first.</strong> Then open it from its icon, we’ll ask you again."
+	},
+	"household": {
+		"title": "Better together",
+		"lead": "Invite the people you live with: you’ll share <mark>the same pantry and the same list</mark>, each with your own account.",
+		"tip_later": "Nobody to invite? Move on, you can do it later.",
+		"email": "Their email address",
+		"invite": "Invite",
+		"link": "Share a link",
+		"sent": "Invitation sent"
 	}
 }

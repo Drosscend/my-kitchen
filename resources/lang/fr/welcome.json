@@ -64,6 +64,20 @@
 		"tip_reminders": "Une fois dessus, active les notifications pour tes rappels de 8 h.",
 		"tip_household": "Une fois dessus, active les notifications pour suivre ton foyer.",
 		"phone_title": "Garde l’app à portée de pouce",
-		"phone_lead": "Sur ton écran d’accueil, elle s’ouvre <mark>d’un seul geste</mark>."
+		"phone_lead": "Sur ton écran d’accueil, elle s’ouvre <mark>d’un seul geste</mark>.",
+		"reminders": "Et tes rappels de 8 h ?",
+		"news": "Et les nouvelles du foyer ?",
+		"notify": "Activer les notifications",
+		"notified": "Notifications activées",
+		"install_first": "<strong>Sur iPhone, ajoute d’abord l’app.</strong> Ouvre-la ensuite depuis son icône, on te le reproposera."
+	},
+	"household": {
+		"title": "C’est mieux à plusieurs",
+		"lead": "Invite les gens avec qui tu vis : vous aurez <mark>le même garde-manger et la même liste</mark>, chacun avec son compte.",
+		"tip_later": "Personne à inviter ? Passe, tu pourras le faire plus tard.",
+		"email": "Son adresse e-mail",
+		"invite": "Inviter",
+		"link": "Partager un lien",
+		"sent": "Invitation envoyée"
 	}
 }

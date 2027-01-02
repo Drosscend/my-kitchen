@@ -18,5 +18,9 @@
 	"published": {
 		"news": "What’s new, {day}",
 		"information": "Information, {day}"
+	},
+	"offer": {
+		"title": "Receive notifications on this phone?",
+		"action": "Turn on"
 	}
 }

@@ -7,7 +7,6 @@ import { type InertiaProps } from '~/types';
 type PageProps = InertiaProps<{
 	menu: Data.Identity.AccountMenu;
 	devices: Data.Notifications.Device[];
-	vapidPublicKey: string | null;
 }>;
 
 export default function AccountDevicesPage({ menu, devices, vapidPublicKey }: PageProps) {

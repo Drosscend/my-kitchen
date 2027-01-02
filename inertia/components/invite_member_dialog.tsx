@@ -14,7 +14,7 @@ import { Input } from '~/components/ui/input';
 import { usesTouch } from '~/lib/touch';
 import { useTranslate } from '~/lib/translate';
 
-function InviteMemberDialogLink({ url }: { url: string }) {
+export function InvitationLink({ url }: { url: string }) {
 	const t = useTranslate();
 	const isShareFirst = usesTouch() && 'share' in navigator;
 
@@ -30,7 +30,13 @@ function InviteMemberDialogLink({ url }: { url: string }) {
 	return (
 		<div className="flex flex-col gap-5">
 			<p className="font-semibold">{t('households.invite.shown_once')}</p>
-			<Input readOnly value={url} aria-label={t('households.invite.link')} onFocus={(event) => event.target.select()} />
+			<Input
+				readOnly
+				value={url}
+				className="bg-card"
+				aria-label={t('households.invite.link')}
+				onFocus={(event) => event.target.select()}
+			/>
 			<div className="flex flex-wrap gap-2">
 				{isShareFirst && shareButton}
 				<CopyButton
@@ -80,7 +86,7 @@ export function InviteMemberDialog({
 					</DialogTitle>
 				</DialogHeader>
 				{invitationLink ? (
-					<InviteMemberDialogLink url={invitationLink} />
+					<InvitationLink url={invitationLink} />
 				) : (
 					<div className="flex flex-col gap-5">
 						<Form

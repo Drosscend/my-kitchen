@@ -18,5 +18,9 @@
 	"published": {
 		"news": "Nieuw, {day}",
 		"information": "Informatie, {day}"
+	},
+	"offer": {
+		"title": "Meldingen ontvangen op deze telefoon?",
+		"action": "Aanzetten"
 	}
 }
