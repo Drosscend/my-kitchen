@@ -8,106 +8,106 @@
 	"invited": "{name} heeft je uitgenodigd in het huishouden",
 	"hello": {
 		"title": "Welkom thuis",
-		"lead": "Je naam, je gezicht, en <mark>deze voorraad is van jou</mark>.",
+		"lead": "Vertel ons hoe je heet en kies een gezicht. <mark>Zo ziet je huishouden je</mark>.",
 		"first_name": "Je voornaam",
 		"all_avatars": "Alle {count} avatars bekijken"
 	},
 	"reasons": {
 		"title": "{name}, wat zou je het meest helpen?",
-		"lead": "Kies alles wat je aanspreekt, <mark>daar beginnen we mee</mark>.",
+		"lead": "Je mag er meer kiezen, <mark>die laten we je eerst zien</mark>.",
 		"pantry": "Minder weggooien",
-		"pantry_why": "Weten wat snel op moet voor het te laat is",
+		"pantry_why": "Weten wat ik moet opeten voor het bederft",
 		"shopping": "Slimmer boodschappen doen",
-		"shopping_why": "Niets vergeten, niets dubbel kopen",
+		"shopping_why": "Niets vergeten en niets dubbel kopen",
 		"recipe": "Weten wat ik kook",
-		"recipe_why": "Met wat ik al heb",
+		"recipe_why": "Met wat ik al in huis heb",
 		"prices": "Mijn uitgaven volgen",
-		"prices_why": "Zien welke prijzen stijgen"
+		"prices_why": "En zien welke prijzen stijgen"
 	},
 	"pantry": {
-		"title": "Nooit meer vergeten avocado’s",
-		"lead": "Noteer wat je hebt, met de datum. <mark>Wat snel op moet, komt bovenaan</mark>, en <mark>om 8 uur wacht er een herinnering</mark> per e-mail of melding.",
-		"undated_title": "Je weet wat je hebt",
-		"undated_lead": "Zonder datums telt de app <mark>wat je hebt en wat er ontbreekt</mark>. Je krijgt geen herinneringen.",
-		"tip_household": "Wasmiddel, toiletpapier, brokjes: het hele huis heeft hier een plek.",
-		"tip_typing": "Typ “avocado’s”: het schap en de hoeveelheid staan al klaar.",
-		"tip_frozen": "Vries je iets in? De datum staat stil."
+		"title": "Geen vergeten avocado’s meer",
+		"lead": "Je noteert wat je in huis hebt, met de datum. <mark>Wat snel op moet, zie je het eerst</mark>, en <mark>om 8 uur laten we het je weten</mark> per e-mail of melding.",
+		"undated_title": "Je weet altijd wat je in huis hebt",
+		"undated_lead": "Zonder datums houd je <mark>de lijst van wat je hebt en wat er ontbreekt</mark>, maar krijg je ’s ochtends geen herinnering meer.",
+		"tip_household": "Je kunt er ook wasmiddel, toiletpapier of kattenvoer in zetten.",
+		"tip_typing": "Als je “avocado’s” typt, stelt de app al het schap en een hoeveelheid voor.",
+		"tip_frozen": "Als je iets invriest, telt de datum niet zolang het in de vriezer ligt."
 	},
 	"shopping": {
-		"title": "Boodschappen zonder iets te vergeten",
-		"lead": "Wat op is, <mark>komt vanzelf op je lijst</mark>. Je vinkt af in de winkel en thuis <mark>ruim je alles in één keer op</mark>.",
-		"tip_cheapest": "Je ziet <mark>de goedkoopste winkel</mark>, op basis van je laatste aankopen.",
-		"tip_prices": "Scan je kassabon bij het opruimen: <mark>elke prijs wordt onthouden</mark>.",
-		"tip_receipt": "Scan je kassabon bij het opruimen, de app leest je aankopen.",
-		"tip_aisles": "De lijst volgt de schappen, geen heen-en-weergeloop meer."
+		"title": "Vergeet niets meer bij het boodschappen doen",
+		"lead": "Als iets op is, <mark>komt het vanzelf op je lijst</mark>. In de winkel vink je af wat je pakt, en thuis <mark>ruim je alles in één keer op</mark>.",
+		"tip_cheapest": "De app zegt je in welke winkel <mark>het het goedkoopst is</mark>, op basis van je laatste aankopen.",
+		"tip_prices": "Scan thuis je kassabon om <mark>de prijzen te bewaren</mark>.",
+		"tip_receipt": "Thuis kun je je kassabon scannen om alles sneller op te ruimen.",
+		"tip_aisles": "De artikelen staan per schap, dat scheelt heen en weer lopen."
 	},
 	"recipe": {
 		"title": "Wat eten we vanavond?",
-		"lead": "Elk recept laat zien <mark>wat je al hebt</mark> en zet <mark>de rest op je lijst</mark>. In de keuken volgen de hoeveelheden je bij elke stap.",
-		"tip_cost": "Je weet <mark>wat een portie kost</mark>, op basis van je laatste aankopen.",
-		"tip_guests": "Je naasten volgen het recept op hun telefoon, zonder account.",
-		"tip_assistant": "Je favoriete AI kan het recept voor je schrijven."
+		"lead": "Bij elk recept zie je <mark>wat je al hebt</mark>, en je kunt <mark>wat ontbreekt op je lijst zetten</mark>. Tijdens het koken herinnert elke stap je aan de hoeveelheden.",
+		"tip_cost": "Je ziet ook <mark>wat een portie je kost</mark>, op basis van je laatste aankopen.",
+		"tip_guests": "Als jullie samen koken, volgen de anderen het recept op hun telefoon, ook zonder account.",
+		"tip_assistant": "Als je geen zin hebt om een recept te schrijven, doet je favoriete AI het voor je."
 	},
 	"prices": {
 		"title": "Waar blijft het boodschappengeld?",
-		"lead": "Maak <mark>een foto van je kassabon</mark>: de app volgt de prijs van elk product en laat zien <mark>wat stijgt en wat daalt</mark>.",
-		"off_title": "Boodschappen zonder rekenen",
-		"off_lead": "Zonder prijzen bewaart de app <mark>je winkelbezoeken</mark>, maar toont geen bedragen.",
-		"tip_dearest": "Je weet <mark>wat je het meest kost</mark>.",
-		"tip_season": "Elke groente en vrucht heeft <mark>zijn beste seizoen</mark>.",
-		"tip_check": "Je controleert elke kassabon voor je hem opslaat."
+		"lead": "<mark>Maak een foto van je kassabon</mark> en de app onthoudt de prijs van elk product. Daarna zie je <mark>wat duurder en wat goedkoper is geworden</mark>.",
+		"off_title": "Je boodschappen, zonder prijzen",
+		"off_lead": "De app bewaart nog steeds <mark>de lijst van je aankopen</mark>, maar toont gewoon geen prijzen meer.",
+		"tip_dearest": "Je kunt zien <mark>wat je dit jaar het meest heeft gekost</mark>.",
+		"tip_season": "Bij groente en fruit weet je na een tijdje <mark>wanneer ze het goedkoopst zijn</mark>.",
+		"tip_check": "Je kunt de kassabon verbeteren voor je hem opslaat."
 	},
 	"phone": {
 		"computer_title": "Neem je lijst mee naar de winkel",
-		"computer_lead": "Scan deze code met de camera van je telefoon: die logt in <mark>zonder wachtwoord</mark>.",
-		"tip_store": "Je hebt de App Store of Google Play niet nodig.",
-		"tip_reminders": "Zet daar de meldingen aan voor je herinneringen van 8 uur.",
-		"tip_household": "Zet daar de meldingen aan om je huishouden te volgen.",
-		"phone_title": "Houd de app binnen handbereik",
-		"phone_lead": "Op je beginscherm open je hem <mark>met één tik</mark>.",
-		"reminders": "En je herinneringen van 8 uur?",
-		"news": "En het nieuws uit je huishouden?",
+		"computer_lead": "Scan deze code met de camera van je telefoon, <mark>je hoeft niet eens een wachtwoord in te typen</mark>.",
+		"tip_store": "Je hoeft niets te downloaden uit de App Store of Google Play.",
+		"tip_reminders": "Denk eraan om op je telefoon de meldingen aan te zetten voor de herinnering van 8 uur.",
+		"tip_household": "Denk eraan om op je telefoon de meldingen aan te zetten voor nieuws uit je huishouden.",
+		"phone_title": "Zet de app op je beginscherm",
+		"phone_lead": "Je opent hem dan <mark>net als je andere apps</mark>, zonder via de browser te gaan.",
+		"reminders": "Wil je de herinnering van 8 uur krijgen?",
+		"news": "Wil je nieuws uit je huishouden krijgen?",
 		"notify": "Meldingen aanzetten",
 		"notified": "Meldingen staan aan",
-		"install_first": "<strong>Voeg op iPhone eerst de app toe.</strong> Open hem daarna via het icoon, dan vragen we het opnieuw."
+		"install_first": "<strong>Op iPhone moet je eerst de app toevoegen.</strong> Open hem daarna vanaf je beginscherm, dan vragen we het nog een keer."
 	},
 	"household": {
 		"title": "Samen is beter",
-		"lead": "Nodig de mensen uit met wie je woont: jullie delen <mark>dezelfde voorraad en dezelfde lijst</mark>, ieder met een eigen account.",
-		"tip_later": "Niemand om uit te nodigen? Ga verder, het kan later ook.",
+		"lead": "Nodig de mensen uit met wie je woont. Jullie hebben dan <mark>dezelfde voorraad en dezelfde boodschappenlijst</mark>, ieder met een eigen account.",
+		"tip_later": "Als je nu niemand wilt uitnodigen, kan dat later ook.",
 		"email": "E-mailadres van die persoon",
 		"invite": "Uitnodigen",
 		"link": "Link delen",
 		"sent": "Uitnodiging verstuurd"
 	},
 	"assistant": {
-		"title": "En met je favoriete AI?",
-		"lead": "Je praat er gewoon mee, en die <mark>leest je voorraad en werkt hem bij</mark> voor jou.",
-		"tip_cook": "“Wat kook ik vanavond met wat snel op moet?”",
-		"tip_photo": "“Hier is een foto van mijn boodschappen, ruim ze op.”",
-		"tip_list": "“Maak mijn lijst voor de week.”",
+		"title": "Je favoriete AI kan je helpen",
+		"lead": "Als je hem koppelt, ziet hij <mark>wat je in huis hebt</mark> en kan hij <mark>alles voor je bijwerken</mark>. Je praat ermee zoals je gewend bent.",
+		"tip_cook": "“Wat kan ik vanavond koken met wat bijna bederft?”",
+		"tip_photo": "“Hier is de foto van mijn boodschappen, kun je ze opruimen?”",
+		"tip_list": "“Maak de lijst voor deze week voor me.”",
 		"choice": "Je AI",
 		"other": "Een andere",
 		"connect": "{assistant} koppelen",
 		"connect_other": "Je AI koppelen",
-		"access": "Die heeft toegang tot je voorraad, boodschappen en recepten. Je trekt de toegang in wanneer je wilt.",
-		"on_computer": "ChatGPT koppel je op een computer: je vindt het in je account.",
+		"access": "Die kan dan je voorraad, je boodschappenlijst en je recepten zien en wijzigen. Je kunt de toegang altijd weer intrekken.",
+		"on_computer": "Voor ChatGPT heb je een computer nodig. Je kunt het later koppelen via je account.",
 		"claude": {
-			"open": "Claude gaat open, <mark>alles is al ingevuld</mark>: tik twee keer op “Continue”.",
-			"connect": "Tik op “Connect”."
+			"open": "Claude gaat open en <mark>alles is al ingevuld</mark>. Tik twee keer op “Continue”.",
+			"connect": "Tik daarna op “Connect”."
 		},
-		"allow": "Kies “Toestaan” en kom hier terug.",
+		"allow": "Kies “Toestaan” en kom dan hier terug.",
 		"chatgpt": {
-			"open": "Klik in de plugins van ChatGPT op “Add” en dan op “Add custom MCP server”.",
-			"paste": "Geef het een naam en <mark>plak het adres, dat al gekopieerd is</mark>.",
+			"open": "Klik op de pagina die opengaat op “Add” en dan op “Add custom MCP server”.",
+			"paste": "Geef het een naam en <mark>plak het adres, het is al gekopieerd</mark>.",
 			"create": "Vink “I understand” aan en kies “Create as a plugin”.",
 			"connect": "Klik op “Connect”, dan op “Toestaan”, en kom hier terug."
 		},
 		"any": {
-			"open": "Open de connectoren, of MCP-servers, in de instellingen van je AI.",
-			"paste": "<mark>Plak het adres, dat al gekopieerd is</mark>."
+			"open": "Zoek in de instellingen van je AI naar connectoren of MCP-servers.",
+			"paste": "<mark>Plak het adres, het is al gekopieerd</mark>."
 		},
-		"waiting": "We wachten op je toestemming…",
+		"waiting": "We wachten tot je akkoord gaat…",
 		"change": "Andere AI kiezen",
 		"connected": "{assistant} is gekoppeld",
 		"connected_other": "Je AI is gekoppeld"

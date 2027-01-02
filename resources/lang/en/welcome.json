@@ -8,106 +8,106 @@
 	"invited": "{name} invited you to their household",
 	"hello": {
 		"title": "Welcome home",
-		"lead": "Your name, your face, and <mark>this pantry is yours</mark>.",
+		"lead": "Tell us what to call you and pick a face. <mark>That’s how your household will see you</mark>.",
 		"first_name": "Your first name",
 		"all_avatars": "See all {count} avatars"
 	},
 	"reasons": {
 		"title": "{name}, what would help you most?",
-		"lead": "Pick everything that speaks to you, <mark>we’ll start there</mark>.",
+		"lead": "You can pick several, <mark>we’ll show you those first</mark>.",
 		"pantry": "Waste less",
-		"pantry_why": "Know what’s urgent before it’s too late",
+		"pantry_why": "Know what to eat before it goes off",
 		"shopping": "Shop smarter",
-		"shopping_why": "Forget nothing, buy nothing twice",
+		"shopping_why": "Forget nothing and never buy the same thing twice",
 		"recipe": "Know what to cook",
-		"recipe_why": "Start from what I already have",
+		"recipe_why": "With what I already have at home",
 		"prices": "Follow my spending",
-		"prices_why": "See which prices go up"
+		"prices_why": "And see which prices are going up"
 	},
 	"pantry": {
 		"title": "No more forgotten avocados",
-		"lead": "Note what you have, with its date. <mark>What’s urgent moves to the top</mark>, and <mark>at 8 am, a reminder is waiting</mark> by email or notification.",
-		"undated_title": "You know what you have",
-		"undated_lead": "Without dates, the app counts <mark>what you have and what’s missing</mark>. It sends you no reminder.",
-		"tip_household": "Detergent, toilet paper, pet food: the whole house has its place here.",
-		"tip_typing": "Type “avocados”: the aisle and the quantity are already suggested.",
-		"tip_frozen": "Freezing it? The date is paused."
+		"lead": "You note what you have at home, with its date. <mark>What you need to eat soon shows first</mark>, and <mark>at 8 am we let you know</mark> by email or notification.",
+		"undated_title": "You always know what you have at home",
+		"undated_lead": "Without dates, you keep <mark>the list of what you have and what’s missing</mark>, but you no longer get a reminder in the morning.",
+		"tip_household": "You can also add laundry liquid, toilet paper or the cat’s food.",
+		"tip_typing": "When you type “avocados”, the app already suggests the aisle and a quantity.",
+		"tip_frozen": "If you freeze something, its date no longer counts while it’s in the freezer."
 	},
 	"shopping": {
-		"title": "Shopping with nothing forgotten",
-		"lead": "A finished product <mark>adds itself to your list</mark>. You tick it in the shop and, back home, <mark>everything is put away in one go</mark>.",
-		"tip_cheapest": "You see <mark>the cheapest shop</mark>, from your latest purchases.",
-		"tip_prices": "Scan your receipt when you put things away: <mark>every price is remembered</mark>.",
-		"tip_receipt": "Scan your receipt when you put things away, the app reads your purchases.",
-		"tip_aisles": "The list follows the aisles, no more going back and forth."
+		"title": "Never forget anything at the shop again",
+		"lead": "When you finish something, <mark>it goes on your list by itself</mark>. At the shop you tick what you take, and back home <mark>you put it all away in one go</mark>.",
+		"tip_cheapest": "The app tells you which shop <mark>is the cheapest</mark>, from what you last bought.",
+		"tip_prices": "Back home, scan your receipt to <mark>keep the prices</mark>.",
+		"tip_receipt": "Back home, you can scan your receipt to put everything away faster.",
+		"tip_aisles": "Items are sorted by aisle, so you don’t have to walk back and forth."
 	},
 	"recipe": {
 		"title": "What’s for dinner tonight?",
-		"lead": "Each recipe shows <mark>what you already have</mark> and puts <mark>the rest on your list</mark>. In the kitchen, the quantities follow you at every step.",
-		"tip_cost": "You know <mark>what a serving costs</mark>, from your latest purchases.",
-		"tip_guests": "Your family and friends follow the recipe on their phone, without an account.",
-		"tip_assistant": "Your favourite AI can write the recipe for you."
+		"lead": "On each recipe you see <mark>what you already have</mark>, and you can add <mark>what’s missing to your list</mark>. While you cook, each step reminds you of the quantities.",
+		"tip_cost": "You also see <mark>what a serving costs you</mark>, from what you last bought.",
+		"tip_guests": "If you cook together, the others can follow the recipe on their phone, even without an account.",
+		"tip_assistant": "If you don’t feel like writing a recipe, your favourite AI can do it for you."
 	},
 	"prices": {
 		"title": "Where does the food money go?",
-		"lead": "Take <mark>a photo of your receipt</mark>: the app follows the price of each product and shows you <mark>what goes up and what goes down</mark>.",
-		"off_title": "Shopping without counting",
-		"off_lead": "Without prices, the app keeps <mark>your shopping trips</mark>, but shows no amount.",
-		"tip_dearest": "You know <mark>what costs you the most</mark>.",
-		"tip_season": "Every fruit and vegetable has <mark>its best season</mark>.",
-		"tip_check": "You check every receipt before saving it."
+		"lead": "<mark>Take a photo of your receipt</mark> and the app remembers the price of each product. You can then see <mark>what went up and what went down</mark>.",
+		"off_title": "Your shopping, without the prices",
+		"off_lead": "The app still keeps <mark>the list of what you bought</mark>, it just doesn’t show any price.",
+		"tip_dearest": "You can see <mark>what cost you the most</mark> over the year.",
+		"tip_season": "For fruit and vegetables, you end up knowing <mark>when they’re cheapest</mark>.",
+		"tip_check": "You can correct the receipt before you save it."
 	},
 	"phone": {
 		"computer_title": "Take your list to the shop",
-		"computer_lead": "Scan this code with your phone’s camera: it signs in <mark>without a password</mark>.",
-		"tip_store": "No need for the App Store or Google Play.",
-		"tip_reminders": "Once there, turn on notifications for your 8 am reminders.",
-		"tip_household": "Once there, turn on notifications to follow your household.",
-		"phone_title": "Keep the app within reach",
-		"phone_lead": "On your home screen, it opens <mark>with a single tap</mark>.",
-		"reminders": "And your 8 am reminders?",
-		"news": "And news from your household?",
+		"computer_lead": "Scan this code with your phone’s camera, <mark>you won’t even have to type a password</mark>.",
+		"tip_store": "There’s nothing to download from the App Store or Google Play.",
+		"tip_reminders": "On your phone, remember to turn on notifications to get the 8 am reminder.",
+		"tip_household": "On your phone, remember to turn on notifications to get news from your household.",
+		"phone_title": "Add the app to your home screen",
+		"phone_lead": "You’ll open it <mark>like any of your other apps</mark>, without going through the browser.",
+		"reminders": "Want to get the 8 am reminder?",
+		"news": "Want news from your household?",
 		"notify": "Turn on notifications",
 		"notified": "Notifications on",
-		"install_first": "<strong>On iPhone, add the app first.</strong> Then open it from its icon, we’ll ask you again."
+		"install_first": "<strong>On iPhone, you need to add the app first.</strong> Then open it from your home screen and we’ll ask you again."
 	},
 	"household": {
 		"title": "Better together",
-		"lead": "Invite the people you live with: you’ll share <mark>the same pantry and the same list</mark>, each with your own account.",
-		"tip_later": "Nobody to invite? Move on, you can do it later.",
+		"lead": "Invite the people you live with. You’ll have <mark>the same pantry and the same shopping list</mark>, each from your own account.",
+		"tip_later": "If you have nobody to invite for now, you can do it later.",
 		"email": "Their email address",
 		"invite": "Invite",
 		"link": "Share a link",
 		"sent": "Invitation sent"
 	},
 	"assistant": {
-		"title": "And with your favourite AI?",
-		"lead": "You talk to it normally, and it <mark>reads your pantry and updates it</mark> for you.",
-		"tip_cook": "“What do I cook tonight with what’s urgent?”",
-		"tip_photo": "“Here’s a photo of my shopping, put it away.”",
-		"tip_list": "“Get my list ready for the week.”",
+		"title": "Your favourite AI can help",
+		"lead": "Once connected, it sees <mark>what you have at home</mark> and can <mark>keep everything up to date for you</mark>. You talk to it as you usually do.",
+		"tip_cook": "“What can I cook tonight with what’s about to go off?”",
+		"tip_photo": "“Here’s a photo of my shopping, can you put it away?”",
+		"tip_list": "“Make me a list for the week.”",
 		"choice": "Your AI",
 		"other": "Another one",
 		"connect": "Connect {assistant}",
 		"connect_other": "Connect your AI",
-		"access": "It can access your pantry, your shopping and your recipes. You cut its access whenever you want.",
-		"on_computer": "ChatGPT connects from a computer: you’ll find it in your account.",
+		"access": "It will be able to see and change your pantry, your shopping list and your recipes. You can take its access away whenever you want.",
+		"on_computer": "For ChatGPT you need a computer. You can connect it later from your account.",
 		"claude": {
-			"open": "Claude opens, <mark>everything is already filled in</mark>: press “Continue” twice.",
-			"connect": "Press “Connect”."
+			"open": "Claude opens and <mark>everything is already filled in</mark>. Press “Continue” twice.",
+			"connect": "Then press “Connect”."
 		},
-		"allow": "Choose “Allow”, and come back here.",
+		"allow": "Choose “Allow”, then come back here.",
 		"chatgpt": {
-			"open": "In ChatGPT’s plugins, press “Add”, then “Add custom MCP server”.",
-			"paste": "Give it a name and <mark>paste the address, already copied</mark>.",
+			"open": "On the page that opens, press “Add”, then “Add custom MCP server”.",
+			"paste": "Give it a name and <mark>paste the address, it’s already copied</mark>.",
 			"create": "Tick “I understand”, then “Create as a plugin”.",
 			"connect": "Press “Connect”, then “Allow”, and come back here."
 		},
 		"any": {
-			"open": "Open the connectors, or MCP servers, in the settings of your AI.",
-			"paste": "<mark>Paste the address, already copied</mark>."
+			"open": "In the settings of your AI, look for connectors or MCP servers.",
+			"paste": "<mark>Paste the address, it’s already copied</mark>."
 		},
-		"waiting": "Waiting for your approval…",
+		"waiting": "Waiting for you to accept…",
 		"change": "Choose another AI",
 		"connected": "{assistant} is connected",
 		"connected_other": "Your AI is connected"

@@ -8,106 +8,106 @@
 	"invited": "{name} ti ha invitato nella sua casa",
 	"hello": {
 		"title": "Benvenuto a casa tua",
-		"lead": "Il tuo nome, la tua faccia, e <mark>questa dispensa è tua</mark>.",
+		"lead": "Dicci come ti chiami e scegli la tua faccia. <mark>È così che ti vedrà la tua casa</mark>.",
 		"first_name": "Il tuo nome",
 		"all_avatars": "Vedi i {count} avatar"
 	},
 	"reasons": {
 		"title": "{name}, cosa ti aiuterebbe di più?",
-		"lead": "Scegli tutto quello che fa per te, <mark>cominceremo da lì</mark>.",
+		"lead": "Puoi sceglierne più di una, <mark>te le mostreremo per prime</mark>.",
 		"pantry": "Sprecare meno",
-		"pantry_why": "Sapere cosa è urgente prima che sia tardi",
+		"pantry_why": "Sapere cosa mangiare prima che vada a male",
 		"shopping": "Fare meglio la spesa",
-		"shopping_why": "Non dimenticare niente, non comprare doppioni",
+		"shopping_why": "Non dimenticare niente e non comprare due volte la stessa cosa",
 		"recipe": "Sapere cosa cucinare",
-		"recipe_why": "Partire da quello che ho già",
+		"recipe_why": "Con quello che ho già in casa",
 		"prices": "Seguire le mie spese",
-		"prices_why": "Vedere i prezzi che salgono"
+		"prices_why": "E vedere quali prezzi aumentano"
 	},
 	"pantry": {
-		"title": "Basta avocado dimenticati",
-		"lead": "Segna quello che hai, con la sua data. <mark>Ciò che è urgente sale in cima</mark> e <mark>alle 8 ti aspetta un promemoria</mark> via e-mail o notifica.",
-		"undated_title": "Sai cosa hai",
-		"undated_lead": "Senza le date, l’app conta <mark>quello che hai e quello che manca</mark>. Non ti invia nessun promemoria.",
-		"tip_household": "Detersivo, carta igienica, crocchette: tutta la casa ci trova posto.",
-		"tip_typing": "Scrivi “avocado”: il reparto e la quantità sono già proposti.",
-		"tip_frozen": "Lo congeli? La data va in pausa."
+		"title": "Niente più avocado dimenticati",
+		"lead": "Segni quello che hai in casa, con la data. <mark>Quello da mangiare presto compare per primo</mark>, e <mark>alle 8 ti avvisiamo</mark> via e-mail o notifica.",
+		"undated_title": "Sai sempre cosa hai in casa",
+		"undated_lead": "Senza le date, ti resta <mark>l’elenco di quello che hai e di quello che manca</mark>, ma non ricevi più il promemoria del mattino.",
+		"tip_household": "Puoi metterci anche il detersivo, la carta igienica o le crocchette del gatto.",
+		"tip_typing": "Quando scrivi “avocado”, l’app ti propone già il reparto e una quantità.",
+		"tip_frozen": "Se congeli un prodotto, la sua data non conta finché resta nel congelatore."
 	},
 	"shopping": {
-		"title": "La spesa senza dimenticare niente",
-		"lead": "Un prodotto finito <mark>si aggiunge da solo alla lista</mark>. Lo spunti al negozio e, a casa, <mark>riponi tutto in un solo gesto</mark>.",
-		"tip_cheapest": "Vedi <mark>il negozio più conveniente</mark>, in base agli ultimi acquisti.",
-		"tip_prices": "Scansiona lo scontrino quando riponi: <mark>ogni prezzo resta in memoria</mark>.",
-		"tip_receipt": "Scansiona lo scontrino quando riponi, l’app legge i tuoi acquisti.",
-		"tip_aisles": "La lista segue i reparti, senza avanti e indietro."
+		"title": "Non dimenticare più niente quando fai la spesa",
+		"lead": "Quando finisci un prodotto, <mark>si aggiunge da solo alla tua lista</mark>. Al negozio spunti quello che prendi e, quando torni, <mark>metti via tutto in una volta</mark>.",
+		"tip_cheapest": "L’app ti dice in quale negozio <mark>costa meno</mark>, in base ai tuoi ultimi acquisti.",
+		"tip_prices": "Quando torni, scansiona lo scontrino per <mark>conservare i prezzi</mark>.",
+		"tip_receipt": "Quando torni, puoi scansionare lo scontrino per mettere via tutto più in fretta.",
+		"tip_aisles": "Gli articoli sono divisi per reparto, così eviti di andare avanti e indietro."
 	},
 	"recipe": {
 		"title": "Cosa si mangia stasera?",
-		"lead": "Ogni ricetta ti mostra <mark>quello che hai già</mark> e mette <mark>il resto sulla lista</mark>. In cucina, le quantità ti seguono a ogni passo.",
-		"tip_cost": "Sai <mark>quanto costa una porzione</mark>, in base agli ultimi acquisti.",
-		"tip_guests": "Chi è con te segue la ricetta sul telefono, senza account.",
-		"tip_assistant": "La tua IA preferita può scrivere la ricetta per te."
+		"lead": "In ogni ricetta vedi <mark>quello che hai già</mark> e puoi aggiungere <mark>quello che manca alla lista</mark>. Mentre cucini, ogni passo ti ricorda le quantità.",
+		"tip_cost": "Vedi anche <mark>quanto ti costa una porzione</mark>, in base ai tuoi ultimi acquisti.",
+		"tip_guests": "Se cucinate insieme, gli altri seguono la ricetta sul loro telefono, anche senza account.",
+		"tip_assistant": "Se non hai voglia di scrivere una ricetta, può farlo la tua IA preferita."
 	},
 	"prices": {
 		"title": "Dove vanno i soldi della spesa?",
-		"lead": "<mark>Fotografa lo scontrino</mark>: l’app segue il prezzo di ogni prodotto e ti mostra <mark>cosa sale e cosa scende</mark>.",
-		"off_title": "La spesa senza fare i conti",
-		"off_lead": "Senza i prezzi, l’app conserva <mark>le tue spese al negozio</mark>, ma non mostra nessun importo.",
-		"tip_dearest": "Sai <mark>cosa ti costa di più</mark>.",
-		"tip_season": "Ogni frutto e verdura ha <mark>la sua stagione migliore</mark>.",
-		"tip_check": "Controlli ogni scontrino prima di salvarlo."
+		"lead": "<mark>Fai una foto allo scontrino</mark> e l’app ricorda il prezzo di ogni prodotto. Poi vedi <mark>cosa è aumentato e cosa è sceso</mark>.",
+		"off_title": "La tua spesa, senza i prezzi",
+		"off_lead": "L’app conserva comunque <mark>l’elenco dei tuoi acquisti</mark>, solo che non mostra più nessun prezzo.",
+		"tip_dearest": "Puoi vedere <mark>cosa ti è costato di più</mark> durante l’anno.",
+		"tip_season": "Per frutta e verdura, col tempo sai <mark>quando costano meno</mark>.",
+		"tip_check": "Puoi correggere lo scontrino prima di salvarlo."
 	},
 	"phone": {
 		"computer_title": "Porta la lista al negozio",
-		"computer_lead": "Inquadra questo codice con la fotocamera del telefono: accede <mark>senza password</mark>.",
-		"tip_store": "Non servono né l’App Store né Google Play.",
-		"tip_reminders": "Una volta lì, attiva le notifiche per i promemoria delle 8.",
-		"tip_household": "Una volta lì, attiva le notifiche per seguire la tua casa.",
-		"phone_title": "Tieni l’app a portata di mano",
-		"phone_lead": "Nella schermata Home si apre <mark>con un solo tocco</mark>.",
-		"reminders": "E i promemoria delle 8?",
-		"news": "E le novità di casa?",
+		"computer_lead": "Inquadra questo codice con la fotocamera del telefono, <mark>non dovrai nemmeno scrivere una password</mark>.",
+		"tip_store": "Non devi scaricare niente dall’App Store o da Google Play.",
+		"tip_reminders": "Sul telefono, ricordati di attivare le notifiche per ricevere il promemoria delle 8.",
+		"tip_household": "Sul telefono, ricordati di attivare le notifiche per avere notizie della tua casa.",
+		"phone_title": "Aggiungi l’app alla schermata Home",
+		"phone_lead": "La aprirai <mark>come tutte le altre app</mark>, senza passare dal browser.",
+		"reminders": "Vuoi ricevere il promemoria delle 8?",
+		"news": "Vuoi avere notizie della tua casa?",
 		"notify": "Attiva le notifiche",
 		"notified": "Notifiche attivate",
-		"install_first": "<strong>Su iPhone, aggiungi prima l’app.</strong> Poi aprila dalla sua icona, te lo riproporremo."
+		"install_first": "<strong>Su iPhone bisogna prima aggiungere l’app.</strong> Poi aprila dalla schermata Home e te lo chiederemo di nuovo."
 	},
 	"household": {
 		"title": "Insieme è meglio",
-		"lead": "Invita le persone con cui vivi: avrete <mark>la stessa dispensa e la stessa lista</mark>, ognuno con il proprio account.",
-		"tip_later": "Nessuno da invitare? Vai avanti, potrai farlo più tardi.",
+		"lead": "Invita le persone con cui vivi. Avrete <mark>la stessa dispensa e la stessa lista della spesa</mark>, ognuno dal proprio account.",
+		"tip_later": "Se per ora non hai nessuno da invitare, potrai farlo più tardi.",
 		"email": "Il suo indirizzo e-mail",
 		"invite": "Invita",
 		"link": "Condividi un link",
 		"sent": "Invito inviato"
 	},
 	"assistant": {
-		"title": "E con la tua IA preferita?",
-		"lead": "Le parli normalmente, e lei <mark>legge la tua dispensa e la aggiorna</mark> per te.",
-		"tip_cook": "“Cosa cucino stasera con quello che è urgente?”",
-		"tip_photo": "“Ecco una foto della mia spesa, mettila a posto.”",
-		"tip_list": "“Prepara la mia lista per la settimana.”",
+		"title": "La tua IA preferita può aiutarti",
+		"lead": "Una volta collegata, vede <mark>quello che hai in casa</mark> e può <mark>aggiornare tutto al posto tuo</mark>. Le parli come sempre.",
+		"tip_cook": "“Cosa posso cucinare stasera con quello che sta per andare a male?”",
+		"tip_photo": "“Ecco la foto della mia spesa, puoi metterla via?”",
+		"tip_list": "“Preparami la lista per la settimana.”",
 		"choice": "La tua IA",
 		"other": "Un’altra",
 		"connect": "Collega {assistant}",
 		"connect_other": "Collega la tua IA",
-		"access": "Accede alla tua dispensa, alla spesa e alle ricette. Togli l’accesso quando vuoi.",
-		"on_computer": "ChatGPT si collega da un computer: lo ritrovi nel tuo account.",
+		"access": "Potrà vedere e modificare la tua dispensa, la lista della spesa e le tue ricette. Puoi toglierle l’accesso quando vuoi.",
+		"on_computer": "Per ChatGPT serve un computer. Potrai collegarlo più tardi dal tuo account.",
 		"claude": {
-			"open": "Claude si apre, <mark>è già tutto compilato</mark>: tocca due volte “Continue”.",
-			"connect": "Tocca “Connect”."
+			"open": "Claude si apre ed <mark>è già tutto compilato</mark>. Tocca due volte “Continue”.",
+			"connect": "Poi tocca “Connect”."
 		},
-		"allow": "Scegli “Autorizza” e torna qui.",
+		"allow": "Scegli “Autorizza”, poi torna qui.",
 		"chatgpt": {
-			"open": "Nei plugin di ChatGPT, premi “Add”, poi “Add custom MCP server”.",
-			"paste": "Dagli un nome e <mark>incolla l’indirizzo, già copiato</mark>.",
+			"open": "Nella pagina che si apre, premi “Add”, poi “Add custom MCP server”.",
+			"paste": "Dagli un nome e <mark>incolla l’indirizzo, è già copiato</mark>.",
 			"create": "Spunta “I understand”, poi “Create as a plugin”.",
 			"connect": "Premi “Connect”, poi “Autorizza”, e torna qui."
 		},
 		"any": {
-			"open": "Apri i connettori, o server MCP, nelle impostazioni della tua IA.",
-			"paste": "<mark>Incolla l’indirizzo, già copiato</mark>."
+			"open": "Nelle impostazioni della tua IA, cerca i connettori o i server MCP.",
+			"paste": "<mark>Incolla l’indirizzo, è già copiato</mark>."
 		},
-		"waiting": "Aspettiamo la tua autorizzazione…",
+		"waiting": "Aspettiamo che tu accetti…",
 		"change": "Cambia IA",
 		"connected": "{assistant} è collegato",
 		"connected_other": "La tua IA è collegata"

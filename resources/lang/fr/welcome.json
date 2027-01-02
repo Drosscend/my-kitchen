@@ -8,106 +8,106 @@
 	"invited": "{name} t’a invité dans son foyer",
 	"hello": {
 		"title": "Bienvenue chez toi",
-		"lead": "Ton prénom, ta bouille, et <mark>ce garde-manger est à toi</mark>.",
+		"lead": "Dis-nous comment t’appeler et choisis ta tête. <mark>C’est comme ça que ton foyer te verra</mark>.",
 		"first_name": "Ton prénom",
 		"all_avatars": "Voir les {count} avatars"
 	},
 	"reasons": {
 		"title": "{name}, qu’est-ce qui t’aiderait le plus ?",
-		"lead": "Choisis tout ce qui te parle, <mark>on commencera par là</mark>.",
+		"lead": "Tu peux en choisir plusieurs, <mark>on te montrera ça en premier</mark>.",
 		"pantry": "Jeter moins",
-		"pantry_why": "Savoir ce qui presse avant qu’il soit trop tard",
+		"pantry_why": "Savoir quoi manger avant que ça se perde",
 		"shopping": "Mieux faire mes courses",
-		"shopping_why": "Ne rien oublier, ne rien acheter en double",
+		"shopping_why": "Ne rien oublier et ne rien acheter en double",
 		"recipe": "Savoir quoi cuisiner",
-		"recipe_why": "Partir de ce que j’ai déjà",
+		"recipe_why": "Avec ce que j’ai déjà à la maison",
 		"prices": "Suivre mes dépenses",
-		"prices_why": "Voir les prix qui montent"
+		"prices_why": "Et voir quels prix augmentent"
 	},
 	"pantry": {
-		"title": "Fini, les avocats oubliés",
-		"lead": "Note ce que tu as, avec sa date. <mark>Ce qui presse remonte en haut</mark>, et <mark>à 8 h, un rappel t’attend</mark> par e-mail ou notification.",
-		"undated_title": "Tu sais ce que tu as",
-		"undated_lead": "Sans les dates, l’app compte <mark>ce que tu as et ce qui manque</mark>. Elle ne t’envoie aucun rappel.",
-		"tip_household": "Lessive, papier toilette, croquettes : toute la maison y a sa place.",
-		"tip_typing": "Tape « avocats » : le rayon et la quantité sont déjà proposés.",
-		"tip_frozen": "Tu congèles ? La date se met en pause."
+		"title": "Plus d’avocats oubliés",
+		"lead": "Tu notes ce que tu as chez toi, avec la date. <mark>Ce qu’il faut manger vite s’affiche en premier</mark>, et <mark>à 8 h, on te prévient</mark> par e-mail ou notification.",
+		"undated_title": "Tu sais toujours ce que tu as chez toi",
+		"undated_lead": "Sans les dates, tu gardes <mark>la liste de ce que tu as et de ce qui manque</mark>, mais tu ne reçois plus de rappel le matin.",
+		"tip_household": "Tu peux aussi y mettre la lessive, le papier toilette ou les croquettes du chat.",
+		"tip_typing": "Quand tu écris « avocats », l’app propose déjà le rayon et une quantité.",
+		"tip_frozen": "Si tu congèles un produit, sa date ne compte plus tant qu’il est au congélateur."
 	},
 	"shopping": {
-		"title": "Des courses sans rien oublier",
-		"lead": "Un produit terminé <mark>s’ajoute tout seul à ta liste</mark>. Tu coches au magasin et, de retour, <mark>tout se range d’un seul geste</mark>.",
-		"tip_cheapest": "Tu vois <mark>le magasin le moins cher</mark>, d’après tes derniers achats.",
-		"tip_prices": "Scanne ton ticket au moment de ranger : <mark>chaque prix est retenu</mark>.",
-		"tip_receipt": "Scanne ton ticket au moment de ranger, l’app y lit tes achats.",
-		"tip_aisles": "La liste suit les rayons, tu ne fais plus d’allers-retours."
+		"title": "N’oublie plus rien en faisant tes courses",
+		"lead": "Quand tu finis un produit, <mark>il s’ajoute tout seul à ta liste</mark>. Au magasin, tu coches ce que tu prends, et en rentrant <mark>tu ranges tout en une fois</mark>.",
+		"tip_cheapest": "L’app te dit dans quel magasin <mark>c’est le moins cher</mark>, d’après tes derniers achats.",
+		"tip_prices": "En rentrant, scanne ton ticket de caisse pour <mark>garder les prix</mark>.",
+		"tip_receipt": "En rentrant, tu peux scanner ton ticket de caisse pour tout ranger plus vite.",
+		"tip_aisles": "Les articles sont classés par rayon, ça évite les allers-retours."
 	},
 	"recipe": {
 		"title": "On mange quoi ce soir ?",
-		"lead": "Chaque recette te montre <mark>ce que tu as déjà</mark> et met <mark>le reste sur ta liste</mark>. En cuisine, les quantités te suivent à chaque étape.",
-		"tip_cost": "Tu sais <mark>combien coûte une portion</mark>, d’après tes derniers achats.",
-		"tip_guests": "Tes proches suivent la recette sur leur téléphone, sans compte.",
-		"tip_assistant": "Ton IA préférée peut écrire la recette pour toi."
+		"lead": "Sur chaque recette, tu vois <mark>ce que tu as déjà</mark>, et tu peux ajouter <mark>ce qui manque à ta liste</mark>. Quand tu cuisines, chaque étape te rappelle les quantités.",
+		"tip_cost": "Tu vois aussi <mark>combien te coûte une portion</mark>, d’après tes derniers achats.",
+		"tip_guests": "Si vous cuisinez à plusieurs, les autres suivent la recette sur leur téléphone, même sans compte.",
+		"tip_assistant": "Si tu n’as pas envie d’écrire une recette, ton IA préférée peut le faire pour toi."
 	},
 	"prices": {
 		"title": "Où part l’argent des courses ?",
-		"lead": "Prends <mark>ton ticket en photo</mark> : l’app suit le prix de chaque produit et te montre <mark>ce qui monte et ce qui baisse</mark>.",
-		"off_title": "Des courses sans compter",
-		"off_lead": "Sans les prix, l’app garde <mark>tes passages en magasin</mark>, mais n’affiche aucun montant.",
-		"tip_dearest": "Tu sais <mark>ce qui te coûte le plus</mark>.",
-		"tip_season": "Chaque fruit et légume a <mark>sa meilleure saison</mark>.",
-		"tip_check": "Tu vérifies chaque ticket avant d’enregistrer."
+		"lead": "<mark>Prends ton ticket de caisse en photo</mark> et l’app retient le prix de chaque produit. Tu vois ensuite <mark>ce qui a augmenté et ce qui a baissé</mark>.",
+		"off_title": "Tes courses, sans les prix",
+		"off_lead": "L’app garde quand même <mark>la liste de tes achats</mark>, elle n’affiche simplement plus aucun prix.",
+		"tip_dearest": "Tu peux voir <mark>ce qui t’a coûté le plus cher</mark> dans l’année.",
+		"tip_season": "Pour les fruits et légumes, tu finis par savoir <mark>quand ils sont les moins chers</mark>.",
+		"tip_check": "Tu peux corriger le ticket avant de l’enregistrer."
 	},
 	"phone": {
 		"computer_title": "Emmène ta liste au magasin",
-		"computer_lead": "Scanne ce code avec l’appareil photo de ton téléphone : il se connecte <mark>sans mot de passe</mark>.",
-		"tip_store": "Pas besoin de l’App Store ni de Google Play.",
-		"tip_reminders": "Une fois dessus, active les notifications pour tes rappels de 8 h.",
-		"tip_household": "Une fois dessus, active les notifications pour suivre ton foyer.",
-		"phone_title": "Garde l’app à portée de pouce",
-		"phone_lead": "Sur ton écran d’accueil, elle s’ouvre <mark>d’un seul geste</mark>.",
-		"reminders": "Et tes rappels de 8 h ?",
-		"news": "Et les nouvelles du foyer ?",
+		"computer_lead": "Scanne ce code avec l’appareil photo de ton téléphone, <mark>tu n’auras même pas de mot de passe à taper</mark>.",
+		"tip_store": "Tu n’as rien à télécharger sur l’App Store ou Google Play.",
+		"tip_reminders": "Sur ton téléphone, pense à activer les notifications pour recevoir le rappel de 8 h.",
+		"tip_household": "Sur ton téléphone, pense à activer les notifications pour avoir des nouvelles de ton foyer.",
+		"phone_title": "Ajoute l’app à ton écran d’accueil",
+		"phone_lead": "Tu l’ouvriras <mark>comme toutes tes autres apps</mark>, sans passer par le navigateur.",
+		"reminders": "Tu veux recevoir le rappel de 8 h ?",
+		"news": "Tu veux des nouvelles de ton foyer ?",
 		"notify": "Activer les notifications",
 		"notified": "Notifications activées",
-		"install_first": "<strong>Sur iPhone, ajoute d’abord l’app.</strong> Ouvre-la ensuite depuis son icône, on te le reproposera."
+		"install_first": "<strong>Sur iPhone, il faut d’abord ajouter l’app.</strong> Ouvre-la ensuite depuis ton écran d’accueil et on te reposera la question."
 	},
 	"household": {
 		"title": "C’est mieux à plusieurs",
-		"lead": "Invite les gens avec qui tu vis : vous aurez <mark>le même garde-manger et la même liste</mark>, chacun avec son compte.",
-		"tip_later": "Personne à inviter ? Passe, tu pourras le faire plus tard.",
+		"lead": "Invite les gens avec qui tu vis. Vous aurez <mark>le même garde-manger et la même liste de courses</mark>, chacun depuis son compte.",
+		"tip_later": "Si tu n’as personne à inviter pour l’instant, tu pourras le faire plus tard.",
 		"email": "Son adresse e-mail",
 		"invite": "Inviter",
 		"link": "Partager un lien",
 		"sent": "Invitation envoyée"
 	},
 	"assistant": {
-		"title": "Et avec ton IA préférée ?",
-		"lead": "Tu lui parles normalement, elle <mark>lit ton garde-manger et le met à jour</mark> pour toi.",
-		"tip_cook": "« Je cuisine quoi ce soir avec ce qui presse ? »",
-		"tip_photo": "« Voici mes courses en photo, range-les. »",
-		"tip_list": "« Prépare ma liste pour la semaine. »",
+		"title": "Ton IA préférée peut t’aider",
+		"lead": "Une fois connectée, elle voit <mark>ce que tu as chez toi</mark> et peut <mark>tout mettre à jour à ta place</mark>. Tu lui parles comme d’habitude.",
+		"tip_cook": "« Qu’est-ce que je peux cuisiner ce soir avec ce qui va se perdre ? »",
+		"tip_photo": "« Voilà la photo de mes courses, tu peux les ranger ? »",
+		"tip_list": "« Prépare-moi la liste pour la semaine. »",
 		"choice": "Ton IA",
 		"other": "Une autre",
 		"connect": "Connecter {assistant}",
 		"connect_other": "Connecter ton IA",
-		"access": "Elle accède à ton garde-manger, tes courses et tes recettes. Tu coupes l’accès quand tu veux.",
-		"on_computer": "ChatGPT se connecte depuis un ordinateur : tu le retrouveras dans ton compte.",
+		"access": "Elle pourra voir et modifier ton garde-manger, ta liste de courses et tes recettes. Tu peux lui retirer l’accès quand tu veux.",
+		"on_computer": "Pour ChatGPT, il faut un ordinateur. Tu pourras le connecter plus tard depuis ton compte.",
 		"claude": {
-			"open": "Claude s’ouvre, <mark>tout est déjà rempli</mark> : touche deux fois « Continue ».",
-			"connect": "Touche « Connect »."
+			"open": "Claude s’ouvre et <mark>tout est déjà rempli</mark>. Touche deux fois « Continue ».",
+			"connect": "Touche ensuite « Connect »."
 		},
-		"allow": "Choisis « Autoriser », et reviens ici.",
+		"allow": "Choisis « Autoriser », puis reviens ici.",
 		"chatgpt": {
-			"open": "Dans les plugins de ChatGPT, touche « Add », puis « Add custom MCP server ».",
-			"paste": "Donne-lui un nom et <mark>colle l’adresse, déjà copiée</mark>.",
+			"open": "Sur la page qui s’ouvre, touche « Add », puis « Add custom MCP server ».",
+			"paste": "Donne-lui un nom et <mark>colle l’adresse, elle est déjà copiée</mark>.",
 			"create": "Coche « I understand », puis « Create as a plugin ».",
 			"connect": "Touche « Connect », puis « Autoriser », et reviens ici."
 		},
 		"any": {
-			"open": "Ouvre les connecteurs, ou serveurs MCP, dans les réglages de ton IA.",
-			"paste": "<mark>Colle l’adresse, déjà copiée</mark>."
+			"open": "Dans les réglages de ton IA, cherche les connecteurs ou les serveurs MCP.",
+			"paste": "<mark>Colle l’adresse, elle est déjà copiée</mark>."
 		},
-		"waiting": "On attend ton accord…",
+		"waiting": "On attend que tu acceptes…",
 		"change": "Changer d’IA",
 		"connected": "{assistant} est connecté",
 		"connected_other": "Ton IA est connectée"
