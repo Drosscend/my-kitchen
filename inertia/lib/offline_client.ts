@@ -60,12 +60,12 @@ export class OfflineClient implements HttpClient {
 		const first = await this.#received(isShell && this.#kept.page ? this.#kept.page : page);
 
 		if (isShell) {
-			this.#missServer();
+			this.#server.miss();
 		}
 
 		router.once('navigate', () => this.#server.catchUp());
 		window.addEventListener('online', () => this.#server.catchUp());
-		window.addEventListener('offline', () => this.#missServer());
+		window.addEventListener('offline', () => this.#server.miss());
 
 		document.addEventListener('visibilitychange', () => {
 			if (document.visibilityState === 'visible') {
@@ -89,7 +89,7 @@ export class OfflineClient implements HttpClient {
 		}
 
 		const { method } = config;
-		const data = config.data instanceof FormData ? config.data : this.#queue.named(config.data);
+		const data = this.#queue.named(config.data);
 		const gesture = { id: crypto.randomUUID(), route: route.name, params: route.params, method, url, data };
 		const shown = this.#kept.isAt(window.location.pathname) ? this.#kept.page : null;
 
@@ -102,7 +102,7 @@ export class OfflineClient implements HttpClient {
 		const response = await xhrHttpClient.request({
 			...config,
 			url: this.#queue.named(url),
-			data: data instanceof FormData ? data : this.#queue.named(data),
+			data: this.#queue.named(data),
 		});
 
 		// It may have changed the list, as a product added from the pantry does.
@@ -115,7 +115,13 @@ export class OfflineClient implements HttpClient {
 		const refusals = this.#server.takeRefusals();
 
 		try {
-			const response = await (kept ? this.#server.reach(config) : xhrHttpClient.request(config));
+			const isQuick = kept !== null || this.#server.isMissing;
+			const response = await (isQuick ? this.#server.reach(config) : xhrHttpClient.request(config));
+
+			// The device does not always tell that its network is back.
+			if (this.#server.isMissing) {
+				this.#server.catchUp();
+			}
 
 			return await this.#answer(response, refusals);
 		} catch (error) {
@@ -123,7 +129,7 @@ export class OfflineClient implements HttpClient {
 				throw error;
 			}
 
-			this.#missServer();
+			this.#server.miss();
 
 			return answerWith(withRefusals(this.#shown(kept), refusals));
 		}
@@ -159,6 +165,7 @@ export class OfflineClient implements HttpClient {
 	}
 
 	async #received(page: Page) {
+		this.#kept.remember(page);
 		const userId = page.props.user?.id ?? null;
 
 		if (!userId && !this.#routes.isSignIn(page.url)) {
@@ -205,15 +212,6 @@ export class OfflineClient implements HttpClient {
 
 		if (isNew && !this.#queue.isEmpty) {
 			this.#server.sendLater();
-		}
-	}
-
-	/**
-	 * A visitor has nothing to send nor to bring up to date.
-	 */
-	#missServer() {
-		if (this.#queue.userId) {
-			this.#server.miss();
 		}
 	}
 

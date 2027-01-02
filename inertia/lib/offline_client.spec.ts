@@ -48,7 +48,7 @@ function fakeBrowser(
 		match: async (file: string) => files.get(file)?.clone(),
 		put: async (file: string, answer: Response) => void files.set(file, answer),
 		keys: async () => [],
-		addAll: async () => undefined,
+		add: async (_file: string) => undefined,
 	};
 
 	const globals = {
@@ -67,6 +67,7 @@ function fakeBrowser(
 		},
 		caches: { match: cache.match, open: async () => cache, delete: async () => files.clear() },
 		fetch: async () => new Response('<html>"version":"1"</html>'),
+		performance: { getEntriesByType: () => [{ name: 'http://kitchen.test/assets/app.js' }] },
 	};
 
 	for (const [name, value] of Object.entries(globals)) {
@@ -82,7 +83,7 @@ function fakeBrowser(
 		});
 	}
 
-	return { page, storage, files };
+	return { page, storage, files, cache };
 }
 
 function rowsOf({ items }: PageProps) {
@@ -244,7 +245,7 @@ test.group('Offline client', (group) => {
 		);
 	});
 
-	test('names what it created even when a new build came out meanwhile', async ({ assert, cleanup }) => {
+	test('holds its gestures when a new build came out meanwhile', async ({ assert, cleanup }) => {
 		const { storage } = fakeBrowser(cleanup);
 		const client = newClient();
 		await client.firstPage();
@@ -301,6 +302,20 @@ test.group('Offline client', (group) => {
 		assert.equal(url, LIST);
 	}).timeout(4000);
 
+	test('keeps a page that opens alone, with what the server had already sent', async ({ assert, cleanup }) => {
+		const { page, files } = fakeBrowser(cleanup);
+		const onceProps = { texts: { prop: 'texts', expiresAt: null } };
+		const list = { ...page, onceProps };
+		Object.assign(page, { url: '/households/home/inventory', onceProps, props: { ...page.props, texts: 'Courses' } });
+		const client = newClient();
+		await client.firstPage();
+		serve(() => list);
+		await client.request(write('get'));
+		const kept = await files.get('/offline-page')?.json();
+
+		assert.equal(kept.props.texts, 'Courses');
+	});
+
 	test('holds the gestures of an ended session', async ({ assert, cleanup }) => {
 		const { page, storage } = fakeBrowser(cleanup);
 		const client = newClient();
@@ -327,6 +342,21 @@ test.group('Offline client', (group) => {
 
 		await assert.rejects(() => next.request(write('get')));
 		assert.lengthOf(held(storage), 1);
+	});
+
+	test('sends what waits as soon as a page opens', async ({ assert, cleanup }) => {
+		const { page, storage } = fakeBrowser(cleanup);
+		const client = newClient();
+		await client.firstPage();
+		serve(() => null);
+		await client.request(write('patch', `${LIST}/milk`));
+		const isSent = Promise.withResolvers<void>();
+		router.reload = () => isSent.resolve();
+		serve(() => page);
+		await client.request(write('get'));
+		await isSent.promise;
+
+		assert.deepEqual(held(storage), []);
 	});
 
 	test('sends two writes made at once in the order they were made', async ({ assert, cleanup }) => {
@@ -449,20 +479,29 @@ test.group('Offline client', (group) => {
 		assert.deepEqual(rows, ['2']);
 	});
 
-	test('finishes sending on a device too full to keep the files', async ({ assert, cleanup }) => {
-		const { page, storage } = fakeBrowser(cleanup);
+	test('finishes sending on a device too full to keep the files, and keeps no shell without them', async ({
+		assert,
+		cleanup,
+	}) => {
+		const { page, storage, files, cache } = fakeBrowser(cleanup);
 		const client = newClient();
 		await client.firstPage();
 		serve(() => null);
 		await client.request(write('post'));
 		serve(() => page);
+		const isTried = Promise.withResolvers<void>();
 
-		globalThis.fetch = async () => {
+		cache.add = async () => {
+			isTried.resolve();
+
 			throw new DOMException('The device is full', 'QuotaExceededError');
 		};
 
 		await reconnect();
+		await isTried.promise;
+		await new Promise((resolve) => setTimeout(resolve, 20));
 
 		assert.deepEqual(held(storage), []);
+		assert.isFalse(files.has('/offline-shell'));
 	});
 });

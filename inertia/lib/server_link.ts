@@ -14,6 +14,7 @@ import { setOfflineStatus } from './offline_status.js';
 
 const SENDING_LOCK = 'offline-send';
 const PATIENCE_MS = 6000;
+const OFFLINE_PATIENCE_MS = 1000;
 const REFRESH_DELAY_MS = 1500;
 const FIRST_RETRY_MS = 10_000;
 const LONGEST_RETRY_MS = 60_000;
@@ -60,11 +61,16 @@ export class ServerLink {
 		this.#kept = kept;
 	}
 
+	get isMissing() {
+		return this.#isMissing;
+	}
+
 	/**
-	 * A network that lets nothing through never fails by itself: past some time, it counts as none.
+	 * A network that lets nothing through never fails by itself: past some time, it counts as none. That time is short
+	 * when the device says it has none, as in airplane mode, where a request may still hang.
 	 */
 	async reach(config: HttpRequestConfig) {
-		const timeout = AbortSignal.timeout(PATIENCE_MS);
+		const timeout = AbortSignal.timeout(navigator.onLine ? PATIENCE_MS : OFFLINE_PATIENCE_MS);
 		const signal = config.signal ? AbortSignal.any([config.signal, timeout]) : timeout;
 
 		try {
@@ -102,7 +108,14 @@ export class ServerLink {
 		}
 	}
 
+	/**
+	 * A visitor has nothing to send nor to bring up to date.
+	 */
 	miss() {
+		if (!this.#queue.userId) {
+			return;
+		}
+
 		this.#isMissing = true;
 		this.tellStatus();
 		this.sendLater();
@@ -262,7 +275,10 @@ export class ServerLink {
 			}
 
 			if (page.props.user?.id !== this.#queue.userId) {
-				router.reload();
+				// Signed out from here, the page to sign in already shows.
+				if (this.#queue.userId) {
+					router.reload();
+				}
 
 				// The gestures wait for their author to sign in again, as they wait for the network.
 				throw new HttpNetworkError('The session ended', url);

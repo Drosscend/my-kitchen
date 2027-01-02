@@ -2,7 +2,7 @@
 
 A shop often has no network, or one that lets nothing through. The shopping list opens there all the same, and is ticked, filled and sorted. The rest of the application is used at home and says that there is no network, and so does putting the purchases away: what was ticked waits for it.
 
-`OfflineClient` takes the place of the HTTP client of Inertia, its own extension point. When the server cannot be reached, fails, or stays silent for six seconds, it answers with the page it kept, changed by what the user just did. Forms, links and dialogs get an ordinary answer, so none of them knows about the network. Keeping the changes in the page instead would have made each form handle two cases. `GestureQueue` holds what waits, `ServerLink` sends it, and `OfflineRules` is all the three know of the application.
+`OfflineClient` takes the place of the HTTP client of Inertia, its own extension point. When the server cannot be reached, fails, or stays silent for six seconds, one in airplane mode, it answers with the page it kept, changed by what the user just did. Forms, links and dialogs get an ordinary answer, so none of them knows about the network. Keeping the changes in the page instead would have made each form handle two cases. `GestureQueue` holds what waits, `ServerLink` sends it, and `OfflineRules` is all the three know of the application.
 
 A **gesture** is a write held in the browser. `shopping_gestures.ts` says what each one shows, and nothing the server derives from it. A write it does not name needs the network, and leaves after the gestures, since it may speak of what they changed.
 

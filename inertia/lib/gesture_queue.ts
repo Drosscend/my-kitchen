@@ -52,9 +52,14 @@ export class GestureQueue {
 	}
 
 	/**
-	 * The value with the names of the server in place of the first ones. Only plain data goes through here.
+	 * The value with the names of the server in place of the first ones. A form with a file, such as the photo of a
+	 * receipt, speaks of no gesture.
 	 */
 	named<TValue>(value: TValue): TValue {
+		if (value instanceof FormData) {
+			return value;
+		}
+
 		let text = JSON.stringify(value ?? null);
 
 		for (const [id, name] of this.#names) {

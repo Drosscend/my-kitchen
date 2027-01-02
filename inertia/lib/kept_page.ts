@@ -24,6 +24,10 @@ export class KeptPage {
 	#page: Page | null = null;
 	#address: string | null = null;
 	#version: string | null = null;
+	/**
+	 * What the server sends once and then leaves out of its answers, such as the texts, from any page that held it.
+	 */
+	readonly #once = new Map<string, [prop: string, value: unknown]>();
 
 	get page() {
 		return this.#page;
@@ -44,11 +48,8 @@ export class KeptPage {
 		return this.#version;
 	}
 
-	/**
-	 * The props the server sends once, which it may leave out of its next answers.
-	 */
 	get onceKeys() {
-		return Object.keys(this.#page?.onceProps ?? {});
+		return [...this.#once.keys()];
 	}
 
 	/**
@@ -83,12 +84,22 @@ export class KeptPage {
 		await caches.delete(CACHE);
 	}
 
+	remember({ onceProps, props }: Page) {
+		for (const [key, { prop }] of Object.entries(onceProps ?? {})) {
+			const sent = Object.entries(props).find(([name]) => name === prop);
+
+			if (sent) {
+				this.#once.set(key, sent);
+			}
+		}
+	}
+
 	/**
-	 * The server leaves out the props the browser already has: the page gets them back, to open alone.
+	 * The page gets back what the server left out, to open alone.
 	 */
 	async keep(page: Page) {
-		const once = new Set(Object.values(page.onceProps ?? {}).map(({ prop }) => prop));
-		const known = Object.entries(this.props ?? {}).filter(([name]) => once.has(name));
+		this.remember(page);
+		const known = [...this.#once].flatMap(([key, sent]) => (key in (page.onceProps ?? {}) ? [sent] : []));
 		const complete = { ...page, props: { ...Object.fromEntries(known), ...page.props } };
 
 		// Neither a message nor a refused field comes back with the page.
@@ -106,11 +117,14 @@ export class KeptPage {
 
 	async keepFiles(address: string) {
 		const cache = await caches.open(CACHE);
-		const shell = await cache.match(SHELL);
-		const html = await shell?.text();
+		const former = await cache.match(SHELL);
+		const formerHtml = await former?.text();
+		const shell = formerHtml && this.#isOfThisBuild(formerHtml) ? null : await this.#fetchShell(address);
 
-		if (!html || !this.#isOfThisBuild(html)) {
-			await this.#keepShell(cache, address);
+		if (shell) {
+			const formerFiles = await cache.keys();
+
+			await Promise.all(formerFiles.filter(({ url }) => !url.endsWith(PAGE)).map((file) => cache.delete(file)));
 		}
 
 		const keptFiles = await cache.keys();
@@ -122,15 +136,19 @@ export class KeptPage {
 			.filter((url) => url.startsWith(window.location.origin) && BUILT_FILE.test(new URL(url).pathname))
 			.filter((url) => !known.has(url));
 
-		// One by one: a file that fails leaves the others kept.
-		await Promise.allSettled([...new Set(missing)].map((url) => cache.add(url)));
+		await Promise.all([...new Set(missing)].map((url) => cache.add(url)));
+
+		// Last: without its files, it would open on an empty page.
+		if (shell) {
+			await cache.put(SHELL, shell);
+		}
 	}
 
 	#isOfThisBuild(html: string) {
 		return html.includes(`"version":${JSON.stringify(this.#version)}`);
 	}
 
-	async #keepShell(cache: Cache, address: string) {
+	async #fetchShell(address: string) {
 		const answer = await fetch(address, { headers: { Accept: 'text/html' } });
 		const html = await answer.text();
 
@@ -138,10 +156,6 @@ export class KeptPage {
 			throw new Error('The server answers with another build than the one of this page');
 		}
 
-		const formerFiles = await cache.keys();
-
-		await Promise.all(formerFiles.filter(({ url }) => !url.endsWith(PAGE)).map((file) => cache.delete(file)));
-
-		await cache.put(SHELL, new Response(html.replace('<html', '<html data-offline'), { headers: answer.headers }));
+		return new Response(html.replace('<html', '<html data-offline'), { headers: answer.headers });
 	}
 }
