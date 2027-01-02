@@ -192,7 +192,7 @@ export interface Registry {
   }
   'welcome.show': {
     methods: ["GET","HEAD"]
-    pattern: '/welcome'
+    pattern: '/welcome/:step?'
     types: {
       body: {}
       paramsTuple: []
@@ -606,7 +606,7 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/google_callback_controller').default['execute']>>>
     }
   }
-  'verification.verify': {
+  'account.email.confirm': {
     methods: ["GET","HEAD"]
     pattern: '/verify-email/:token'
     types: {
@@ -614,9 +614,9 @@ export interface Registry {
       paramsTuple: [ParamValue]
       params: { token: ParamValue }
       query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/verify_email_controller').default['execute']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/verify_email_controller').default['execute']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/verify_email_controller').default['execute']>>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/identity/controllers/confirm_email_change_controller').default['execute']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/identity/controllers/confirm_email_change_controller').default['execute']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#app/identity/controllers/confirm_email_change_controller').default['execute']>>>
     }
   }
   'phone.show': {

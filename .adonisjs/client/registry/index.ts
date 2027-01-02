@@ -94,8 +94,8 @@ const routes = {
   },
   'welcome.show': {
     methods: ["GET","HEAD"],
-    pattern: '/welcome',
-    tokens: [[0,"welcome"]],
+    pattern: '/welcome/:step?',
+    tokens: [[0,"welcome"],[3,"step"]],
     types: placeholder as Registry['welcome.show']['types'],
   },
   'welcome.finish': {
@@ -284,11 +284,11 @@ const routes = {
     tokens: [[0,"auth"],[0,"google"],[0,"callback"]],
     types: placeholder as Registry['google.callback']['types'],
   },
-  'verification.verify': {
+  'account.email.confirm': {
     methods: ["GET","HEAD"],
     pattern: '/verify-email/:token',
     tokens: [[0,"verify-email"],[1,"token"]],
-    types: placeholder as Registry['verification.verify']['types'],
+    types: placeholder as Registry['account.email.confirm']['types'],
   },
   'phone.show': {
     methods: ["GET","HEAD"],

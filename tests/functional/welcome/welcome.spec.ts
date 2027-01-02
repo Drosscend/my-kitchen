@@ -132,18 +132,20 @@ test.group('Welcome', (group) => {
 		assert.deepEqual(items, [{ name: 'Rutabaga' }]);
 	});
 
-	test('a choice made there is saved at once and comes back to it', async ({ assert, client }) => {
+	test('a choice made there is saved at once and comes back to its step', async ({ assert, client }) => {
 		const ada = await createNewcomer('ada@example.com');
 
 		const response = await client
 			.post('/account/profile')
 			.loginAs(ada)
-			.header('referer', '/welcome')
+			.header('referer', '/welcome/hello')
 			.form({ name: 'Camille', locale: 'de', timeZone: 'Europe/Paris' });
 
+		const page = await client.get('/welcome/hello').loginAs(ada);
 		const stored = await storedUser('ada@example.com');
 
-		assertRedirectedTo(response, '/welcome');
+		page.assertStatus(200);
+		assertRedirectedTo(response, '/welcome/hello');
 		assert.include(stored, { name: 'Camille', locale: 'de', welcomed_at: null });
 	});
 });

@@ -1,9 +1,9 @@
 import { useHttp, useRouter } from '@adonisjs/inertia/react';
-import { Head } from '@inertiajs/react';
+import { Head, router as pages, usePage, useRemember } from '@inertiajs/react';
 import { ArrowLeftIcon } from 'lucide-react';
-import { useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { useEffect } from 'react';
 import { type Data } from '@generated/data';
+import { client } from '~/client';
 import { SettingsCard, SettingsRow } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { Switch } from '~/components/ui/switch';
@@ -135,6 +135,10 @@ function WelcomeExplanation({
 	}
 }
 
+function focusHeading(shown: HTMLDivElement | null) {
+	shown?.querySelector('h1')?.focus({ preventScroll: true });
+}
+
 export default function Welcome({
 	user,
 	account,
@@ -150,9 +154,8 @@ export default function Welcome({
 	const router = useRouter();
 	const finishing = useHttp({ route: 'welcome.finish' });
 	const isGuest = !overview.canManage;
-	const page = useRef<HTMLElement>(null);
-	const [step, setStep] = useState<Step>('hello');
-	const [reasons, setReasons] = useState<Explanation[]>([]);
+	const { url } = usePage();
+	const [reasons, setReasons] = useRemember<Explanation[]>([], 'reasons');
 
 	// What would help the most is explained first.
 	const explanations = EXPLANATIONS.toSorted((a, b) => Number(reasons.includes(b)) - Number(reasons.includes(a)));
@@ -166,6 +169,7 @@ export default function Welcome({
 		'phone',
 	];
 
+	const step = steps.find((name) => url === client.urlFor('welcome.show', { step: name })) ?? 'hello';
 	const index = steps.indexOf(step);
 	const explanation = EXPLANATIONS.find((name) => name === step);
 	const pantry = { route: 'households.section', routeParams: { section: 'inventory' } } as const;
@@ -180,10 +184,11 @@ export default function Welcome({
 			void finishing.submit().catch(() => undefined);
 		}
 
-		flushSync(() => setStep(to));
-		window.scrollTo(0, 0);
-		page.current?.querySelector('h1')?.focus({ preventScroll: true });
+		pages.push({ url: client.urlFor('welcome.show', { step: to }), preserveState: true });
 	}
+
+	// A step found again in the history shows what was known when it was left.
+	useEffect(() => pages.reload(), []);
 
 	async function leave() {
 		await finishing.submit().catch(() => undefined);
@@ -197,7 +202,7 @@ export default function Welcome({
 	return (
 		<>
 			<Head title={t('welcome.page')} />
-			<main ref={page} className="mx-auto flex min-h-dvh max-w-280 flex-col px-5 pt-[env(safe-area-inset-top)] md:px-8">
+			<main className="mx-auto flex min-h-dvh max-w-280 flex-col px-5 pt-[env(safe-area-inset-top)] md:px-8">
 				<div className="flex h-16 shrink-0 items-center justify-between md:h-20">
 					<span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight font-stretch-[88%]">
 						<img src="/logo.svg" alt="" className="size-8" />
@@ -215,20 +220,16 @@ export default function Welcome({
 					</Button>
 				</div>
 
-				{step === 'hello' && <WelcomeHello user={user} account={account} household={overview} />}
-				{step === 'reasons' && <WelcomeReasons firstName={user.name} reasons={reasons} onChange={setReasons} />}
-				{explanation && (
-					<WelcomeExplanation
-						key={explanation}
-						explanation={explanation}
-						isGuest={isGuest}
-						sample={sample}
-						catalog={catalog}
-					/>
-				)}
-				{step === 'household' && <WelcomeHousehold household={overview} invitationLink={invitationLink} />}
-				{step === 'assistant' && <WelcomeAssistant connections={oauthConnections} mcpUrl={mcpUrl} />}
-				{step === 'phone' && <WelcomePhone isNotified={isThisDeviceNotified} />}
+				<div key={step} ref={focusHeading} className="contents">
+					{step === 'hello' && <WelcomeHello user={user} account={account} household={overview} />}
+					{step === 'reasons' && <WelcomeReasons firstName={user.name} reasons={reasons} onChange={setReasons} />}
+					{explanation && (
+						<WelcomeExplanation explanation={explanation} isGuest={isGuest} sample={sample} catalog={catalog} />
+					)}
+					{step === 'household' && <WelcomeHousehold household={overview} invitationLink={invitationLink} />}
+					{step === 'assistant' && <WelcomeAssistant connections={oauthConnections} mcpUrl={mcpUrl} />}
+					{step === 'phone' && <WelcomePhone isNotified={isThisDeviceNotified} />}
+				</div>
 
 				<div className="-mx-5 mt-6 flex flex-col gap-2 px-5 pt-1 pb-[calc(1rem+env(safe-area-inset-bottom))] max-md:sticky max-md:bottom-0 max-md:bg-background md:flex-row-reverse md:items-center md:justify-between md:pb-6">
 					<nav aria-label={t('welcome.steps')} className="flex justify-center">

@@ -18,7 +18,7 @@ export type ScannedRoutes = {
     'oauth.authorization.approve': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.authorization.deny': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.error': { paramsTuple?: []; params?: {} }
-    'welcome.show': { paramsTuple?: []; params?: {} }
+    'welcome.show': { paramsTuple?: [ParamValue?]; params?: {'step'?: ParamValue} }
     'welcome.finish': { paramsTuple?: []; params?: {} }
     'home': { paramsTuple?: []; params?: {} }
     'features.recipes': { paramsTuple?: []; params?: {} }
@@ -50,7 +50,7 @@ export type ScannedRoutes = {
     'password.update': { paramsTuple?: []; params?: {} }
     'google.redirect': { paramsTuple?: []; params?: {} }
     'google.callback': { paramsTuple?: []; params?: {} }
-    'verification.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'account.email.confirm': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'phone.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'phone.sign_in': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'verification.notice': { paramsTuple?: []; params?: {} }
@@ -153,7 +153,7 @@ export type ScannedRoutes = {
     'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.error': { paramsTuple?: []; params?: {} }
-    'welcome.show': { paramsTuple?: []; params?: {} }
+    'welcome.show': { paramsTuple?: [ParamValue?]; params?: {'step'?: ParamValue} }
     'home': { paramsTuple?: []; params?: {} }
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
@@ -180,7 +180,7 @@ export type ScannedRoutes = {
     'password.reset': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'google.redirect': { paramsTuple?: []; params?: {} }
     'google.callback': { paramsTuple?: []; params?: {} }
-    'verification.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'account.email.confirm': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'phone.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'verification.notice': { paramsTuple?: []; params?: {} }
     'account.show': { paramsTuple?: []; params?: {} }
@@ -224,7 +224,7 @@ export type ScannedRoutes = {
     'recipes.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'household': ParamValue,'id': ParamValue} }
     'oauth.authorization.show': { paramsTuple: [ParamValue]; params: {'uid': ParamValue} }
     'oauth.error': { paramsTuple?: []; params?: {} }
-    'welcome.show': { paramsTuple?: []; params?: {} }
+    'welcome.show': { paramsTuple?: [ParamValue?]; params?: {'step'?: ParamValue} }
     'home': { paramsTuple?: []; params?: {} }
     'features.recipes': { paramsTuple?: []; params?: {} }
     'features.expiry': { paramsTuple?: []; params?: {} }
@@ -251,7 +251,7 @@ export type ScannedRoutes = {
     'password.reset': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'google.redirect': { paramsTuple?: []; params?: {} }
     'google.callback': { paramsTuple?: []; params?: {} }
-    'verification.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
+    'account.email.confirm': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'phone.show': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'verification.notice': { paramsTuple?: []; params?: {} }
     'account.show': { paramsTuple?: []; params?: {} }

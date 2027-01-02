@@ -79,18 +79,11 @@ export interface ApiDefinition {
     redirect: typeof routes['google.redirect']
     callback: typeof routes['google.callback']
   }
-  verification: {
-    verify: typeof routes['verification.verify']
-    notice: typeof routes['verification.notice']
-    enter: typeof routes['verification.enter']
-    send: typeof routes['verification.send']
-  }
-  phone: {
-    show: typeof routes['phone.show']
-    signIn: typeof routes['phone.sign_in']
-    install: typeof routes['phone.install']
-  }
   account: {
+    email: {
+      confirm: typeof routes['account.email.confirm']
+      update: typeof routes['account.email.update']
+    }
     show: typeof routes['account.show']
     profile: {
       show: typeof routes['account.profile.show']
@@ -109,9 +102,6 @@ export interface ApiDefinition {
     }
     avatar: {
       update: typeof routes['account.avatar.update']
-    }
-    email: {
-      update: typeof routes['account.email.update']
     }
     password: {
       update: typeof routes['account.password.update']
@@ -146,6 +136,16 @@ export interface ApiDefinition {
       destroy: typeof routes['account.push_devices.destroy']
       test: typeof routes['account.push_devices.test']
     }
+  }
+  phone: {
+    show: typeof routes['phone.show']
+    signIn: typeof routes['phone.sign_in']
+    install: typeof routes['phone.install']
+  }
+  verification: {
+    notice: typeof routes['verification.notice']
+    enter: typeof routes['verification.enter']
+    send: typeof routes['verification.send']
   }
   households: {
     section: typeof routes['households.section']
