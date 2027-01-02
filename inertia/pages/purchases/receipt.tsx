@@ -1,7 +1,7 @@
 import { Link, useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { ArrowLeftIcon, ChevronDownIcon, PackageCheckIcon, PencilIcon, Trash2Icon, UnlinkIcon } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 import { isSameName } from '#core/text';
 import { BasketNotFound } from '~/components/basket_not_found';
 import { CategoryMark } from '~/components/category_mark';
@@ -10,6 +10,7 @@ import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { FloatingBar } from '~/components/floating_bar';
 import { FreshDates } from '~/components/fresh_dates';
+import { stateIcon } from '~/components/option_icons';
 import { Page } from '~/components/page';
 import { ReceiptLineDialog } from '~/components/receipt_line_dialog';
 import { ReceiptPaymentDialog, type ReceiptPayment } from '~/components/receipt_payment_dialog';
@@ -68,6 +69,7 @@ interface LineRowProps {
 }
 
 function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink, onChoose }: LineRowProps) {
+	const id = useId();
 	const settings = useInventorySettings();
 	const t = useTranslate();
 	const quantities = useQuantityFormat();
@@ -89,7 +91,9 @@ function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink, onChoose 
 			>
 				<CategoryMark category={line.category} className="size-7" />
 				<span className="min-w-0 flex-1">
-					<span className="block text-base leading-snug font-semibold wrap-break-word">{line.name}</span>
+					<span id={`${id}-name`} className="block text-base leading-snug font-semibold wrap-break-word">
+						{line.name}
+					</span>
 					<span className="block truncate text-muted-foreground">
 						{line.isSure || line.choices.length > 0 ? quantities.toBuy(line.amount) : line.text}
 					</span>
@@ -98,7 +102,9 @@ function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink, onChoose 
 					)}
 				</span>
 				{settings.tracksPrices && (
-					<span className="shrink-0 text-base font-bold tabular-nums">{money(line.price)}</span>
+					<span id={`${id}-price`} className="shrink-0 text-base font-bold tabular-nums">
+						{money(line.price)}
+					</span>
 				)}
 			</button>
 			{line.unlinked && (
@@ -113,7 +119,7 @@ function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink, onChoose 
 				</Button>
 			)}
 			{line.choices.length > 0 && (
-				<div className="flex w-full flex-wrap gap-2 pb-3 pl-9">
+				<fieldset aria-labelledby={`${id}-name ${id}-price`} className="flex w-full flex-wrap gap-2 pb-3 pl-9">
 					{line.choices.map((choice) => (
 						<Chip
 							key={choice.productId ?? choice.name}
@@ -121,13 +127,19 @@ function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink, onChoose 
 							className="max-w-full"
 							onPressedChange={() => onChoose(choice)}
 						>
+							{line.choices.some((other) => other !== choice && isSameName(other.name, choice.name)) && (
+								<>
+									{stateIcon(choice.state)}
+									<span className="sr-only">{t(`catalog.states.${choice.state}`)}</span>
+								</>
+							)}
 							<span className="truncate">{choice.name}</span>
 						</Chip>
 					))}
 					<Chip pressed={false} onPressedChange={onEdit}>
 						{t('receipts.other_product')}
 					</Chip>
-				</div>
+				</fieldset>
 			)}
 		</li>
 	);

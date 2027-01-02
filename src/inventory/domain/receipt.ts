@@ -4,7 +4,7 @@ import { capitalize, normalizeText, productKey } from '#core/text';
 import { amountOf, type Amount } from '#inventory/domain/amount';
 import { stateOf } from '#inventory/domain/catalog';
 import { validateExpiryDate } from '#inventory/domain/expiry';
-import { itemsBoughtAs } from '#inventory/domain/pantry_product';
+import { findProduct } from '#inventory/domain/pantry_product';
 import type { IngredientCategory, IngredientState } from '#inventory/domain/catalog';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
 import type { RawReceipt } from '#inventory/domain/receipt_schema';
@@ -139,12 +139,9 @@ export function filedLine(
 	return { category, isFood: line.isFood && category !== 'household' };
 }
 
-interface BasketEntry {
-	id: string;
-	name: string;
-	ingredientId: string | null;
-	state: IngredientState;
-}
+type RawLine = RawReceipt['lines'][number];
+
+type BasketItem = Pick<PantryProduct, 'id' | 'name' | 'state'> & { ingredientId: string | null };
 
 /**
  * Two products under one text on a single receipt: the shop prints them alike. From one receipt to the next, it is a
@@ -159,34 +156,34 @@ function choicesAmong(stored: { tripId: string; choice: ProductChoice }[]) {
 }
 
 /**
- * As many products in the basket as lines: each line is one of them, and which one does not matter when the lines are
- * alike. Empty when a member has to say.
+ * As many products in the basket as lines alike: each line is one of them, whichever it is. A line alone also needs the
+ * model to agree: the basket may hold a product never stored under this text.
  */
-function choicesTaken(lines: RawReceipt['lines'], choices: ProductChoice[], basket: BasketEntry[]) {
-	const taken = choices.flatMap((choice) => {
-		const [item] = itemsBoughtAs(basket, { ingredientId: choice.productId, name: choice.name });
+function choicesTaken(lines: RawLine[], choices: ProductChoice[], basket: BasketItem[]) {
+	const taken = basket.flatMap((item) => {
+		const choice =
+			choices.find(({ productId }) => productId !== null && productId === item.ingredientId) ??
+			findProduct(choices, item.name, item.state);
 
-		return item ? [{ choice, item }] : [];
+		return choice ? [{ choice, item }] : [];
 	});
 
 	const kinds = new Set(lines.map((line) => JSON.stringify([line.price, readAmount(line)])));
 
-	const isAnotherItem = lines.some(
-		({ basketItem }) =>
-			basket.some(({ name }) => name === basketItem) && !taken.some(({ item }) => item.name === basketItem),
+	const isPlausible = lines.every(({ basketItem }) =>
+		basketItem === null ? lines.length > 1 : taken.some(({ item }) => item.name === basketItem),
 	);
 
-	return taken.length === lines.length && kinds.size === 1 && !isAnotherItem ? taken : [];
+	return taken.length === lines.length && kinds.size === 1 && isPlausible ? taken : [];
 }
 
 /**
  * The model never decides alone: what a member stored under the same text wins over the name it gives, a product it names must
- * exist, and a date to come is the one of today. A text that stands for several products is settled by the basket, or
- * left to a member. The remembered lines come the last one first.
+ * exist, and a date to come is the one of today. The remembered lines come the last one first.
  */
 export function checkedReceipt(
 	raw: RawReceipt,
-	{ products, basket, remembered }: { products: PantryProduct[]; basket: BasketEntry[]; remembered: RememberedLine[] },
+	{ products, basket, remembered }: { products: PantryProduct[]; basket: BasketItem[]; remembered: RememberedLine[] },
 	today: string,
 ): Receipt {
 	const shop = raw.shop?.trim().slice(0, 60) || null;
@@ -196,10 +193,8 @@ export function checkedReceipt(
 	const boughtOn = raw.boughtOn && validateExpiryDate(raw.boughtOn).ok && raw.boughtOn <= today ? raw.boughtOn : today;
 	const currentBasket = isRecentPurchase(boughtOn, today) ? basket : [];
 
-	const textOf = (line: RawReceipt['lines'][number]) => line.text.trim().slice(0, 200);
-
-	const keyOf = (line: RawReceipt['lines'][number]) =>
-		shop === null || textOf(line) === '' ? null : printedKey({ shop, text: textOf(line) });
+	const textOf = (line: RawLine) => line.text.trim().slice(0, 200);
+	const keyOf = (line: RawLine) => printedKey({ shop: shop ?? '', text: textOf(line) });
 
 	function filedProduct(
 		{ name, ingredientId, ...read }: Omit<RememberedLine, 'tripId' | 'shop' | 'text'>,
@@ -223,18 +218,6 @@ export function checkedReceipt(
 		};
 	}
 
-	const settledByText = new Map(
-		[...Map.groupBy(raw.lines, keyOf)].map(([key, lines]) => {
-			const stored = (key !== null && storedByText.get(key)) || [];
-
-			const choices = choicesAmong(
-				stored.map((line) => ({ tripId: line.tripId, choice: filedProduct(line, lines[0].state) })),
-			);
-
-			return [key, { known: stored.at(0), choices, taken: choicesTaken(lines, choices, currentBasket) }];
-		}),
-	);
-
 	return {
 		shop: shop === null ? null : { name: shop, town: raw.town?.trim().slice(0, 60) || null },
 		boughtOn,
@@ -242,8 +225,14 @@ export function checkedReceipt(
 		lines: raw.lines.map((line) => {
 			const text = textOf(line);
 			const read = { text, amount: readAmount(line), price: Math.max(0, line.price) };
-			const { known, choices = [], taken = [] } = settledByText.get(keyOf(line)) ?? {};
-			const settled = taken.shift();
+			const stored = storedByText.get(keyOf(line)) ?? [];
+
+			const choices = choicesAmong(
+				stored.map(({ tripId, ...known }) => ({ tripId, choice: filedProduct(known, line.state) })),
+			);
+
+			const sameText = raw.lines.filter((other) => keyOf(other) === keyOf(line));
+			const settled = choicesTaken(sameText, choices, currentBasket).at(sameText.indexOf(line));
 
 			if (settled) {
 				return { ...read, ...settled.choice, isSure: true, itemId: settled.item.id };
@@ -263,8 +252,8 @@ export function checkedReceipt(
 
 			return {
 				...read,
-				...filedProduct(known ?? { ...line, name: line.product ?? line.name, ingredientId: null }, line.state),
-				isSure: line.isSure || known !== undefined,
+				...filedProduct(stored.at(0) ?? { ...line, name: line.product ?? line.name, ingredientId: null }, line.state),
+				isSure: line.isSure || stored.length > 0,
 				itemId: basket.find(({ name }) => name === line.basketItem)?.id ?? null,
 			};
 		}),

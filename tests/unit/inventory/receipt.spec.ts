@@ -92,7 +92,8 @@ async function stockAndList() {
  * Aldi prints all its sauces alike.
  */
 function sauceReceipt(prices: number[], basketItem: string | null = null): RawReceipt {
-	const line = { ...CHICKEN_LINE, text: 'SAUCES POUR PATES 400 ML', product: null, basketItem, name: 'Sauce' };
+	const text = 'SAUCES POUR PATES 400 ML';
+	const line = { ...CHICKEN_LINE, text, product: null, basketItem, name: 'Sauce', state: 'dry' as const };
 
 	return { ...RECEIPT, shop: 'Aldi', lines: prices.map((price) => ({ ...line, price })) };
 }
@@ -204,11 +205,24 @@ test.group('Reading checked', () => {
 	test('lets the basket settle lines printed alike: {title}')
 		.with([
 			{ title: 'one of each', prices: [115, 115], taken: ['Basquaise', 'Arrabbiata'], isSettled: true },
-			{ title: 'the only one taken', prices: [115], taken: ['Basquaise'], isSettled: true },
+			{
+				title: 'the one the model sees',
+				prices: [115],
+				taken: ['Basquaise'],
+				basketItem: 'Basquaise',
+				isSettled: true,
+			},
+			{ title: 'a sauce the model doubts', prices: [115], taken: ['Basquaise', 'Pesto'], isSettled: false },
 			{ title: 'one line for two', prices: [115], taken: ['Basquaise', 'Arrabbiata'], isSettled: false },
 			{ title: 'two lines for one', prices: [115, 115], taken: ['Basquaise'], isSettled: false },
 			{ title: 'not at the same price', prices: [115, 230], taken: ['Basquaise', 'Arrabbiata'], isSettled: false },
-			{ title: 'an old receipt', prices: [115], taken: ['Basquaise'], today: '2026-12-30', isSettled: false },
+			{
+				title: 'an old receipt',
+				prices: [115, 115],
+				taken: ['Basquaise', 'Arrabbiata'],
+				today: '2026-12-30',
+				isSettled: false,
+			},
 			{ title: 'a new sauce', prices: [115], taken: ['Basquaise', 'Pesto'], basketItem: 'Pesto', isSettled: false },
 		])
 		.run(({ assert }, { prices, taken, basketItem = null, today: day = '2026-12-17', isSettled }) => {
@@ -228,6 +242,31 @@ test.group('Reading checked', () => {
 				);
 			}
 		});
+
+	test('tells the fresh product of the basket from the frozen one of the same name', ({ assert }) => {
+		const products = [
+			{ ...product, id: 'fresh', state: 'fresh' as const },
+			{ ...product, id: 'frozen', state: 'frozen' as const },
+		];
+
+		const remembered = products.map(({ id, name }) => ({ ...sauce('trip', name), ingredientId: id }));
+		const basket = [{ id: 'item', name: product.name, ingredientId: 'frozen', state: 'frozen' as const }];
+
+		const known = { products, basket, remembered };
+
+		const { lines } = checkedReceipt(sauceReceipt([115, 115]), known, '2026-12-17');
+		const alone = checkedReceipt(sauceReceipt([115], product.name), known, '2026-12-17');
+
+		assert.containsSubset(alone.lines, [{ productId: 'frozen', isSure: true }]);
+
+		assert.deepEqual(
+			lines.map(({ choices }) => choices?.map(({ state }) => state)),
+			[
+				['fresh', 'frozen'],
+				['fresh', 'frozen'],
+			],
+		);
+	});
 
 	test('takes the sum of the lines for a total cut off the picture', ({ assert }) => {
 		const lines = [CHICKEN_LINE, { ...CHICKEN_LINE, price: 101 }];

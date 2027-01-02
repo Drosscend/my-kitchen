@@ -35,8 +35,6 @@ export interface ReceiptView extends ReceiptToCheck {
 	}[];
 }
 
-const MAX_CHOICES = 3;
-
 @inject()
 export class ReceiptQuery {
 	constructor(
@@ -71,7 +69,7 @@ export class ReceiptQuery {
 						item: itemsBoughtAs(items, { ingredientId: choice.productId, name: choice.name }).at(0),
 					}))
 					.toSorted((a, b) => rankOf(b.item) - rankOf(a.item))
-					.slice(0, MAX_CHOICES)
+					.slice(0, 3)
 					.map(({ choice, item }) => ({ ...choice, itemId: item?.id ?? null }));
 
 				return { ...line, choices, itemId, isStocked: isRecent && (isFood || itemId !== null || productId !== null) };
