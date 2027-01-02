@@ -2,6 +2,7 @@ import { Link } from '@adonisjs/inertia/react';
 import { Head, usePage } from '@inertiajs/react';
 import { ChevronRightIcon, ReceiptTextIcon, SearchXIcon } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { useDebounce } from 'use-debounce';
 import { type Data } from '@generated/data';
 import { CatalogSelect } from '~/components/catalog_select';
 import { CategoryMark } from '~/components/category_mark';
@@ -151,15 +152,16 @@ export default function PurchasedProducts({ products, receipts }: PageProps) {
 	const t = useTranslate();
 	const { tracksPrices } = useInventorySettings();
 	const [query, setQuery] = useState('');
+	const [settledQuery] = useDebounce(query, 200);
 	const [sort, setSort] = useState<ProductSort>('category');
 	const sorts: ProductSort[] = tracksPrices ? ['category', 'rise', 'recent'] : ['category', 'recent'];
 
 	const found = sortProducts(
-		search(products, query, ({ name }) => [name]),
+		search(products, settledQuery, ({ name }) => [name]),
 		sort,
 	);
 
-	const isGrouped = sort === 'category' && query.trim() === '';
+	const isGrouped = sort === 'category' && settledQuery.trim() === '';
 
 	return (
 		<>

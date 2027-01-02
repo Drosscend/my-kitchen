@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import { useState } from 'react';
+import { useDebounce } from 'use-debounce';
 import { type Ingredient } from '~/lib/catalog';
 import { useQuantityFormat } from '~/lib/quantities';
 import { search } from '~/lib/search';
@@ -97,6 +98,7 @@ export function useInventoryFilter(ingredients: Ingredient[]) {
 	const { locale } = usePage().props;
 	const { stockParts, unitLabel } = useQuantityFormat();
 	const [filters, setFilters] = useState(DEFAULT_FILTERS);
+	const [settledSearch] = useDebounce(filters.search, 200);
 	const [sort, setSort] = useState<InventorySort>({ field: 'name', isDescending: false });
 
 	function labelOf(ingredient: Ingredient, field: 'unit' | 'category' | 'state') {
@@ -110,7 +112,7 @@ export function useInventoryFilter(ingredients: Ingredient[]) {
 		}
 	}
 
-	const filtered = search(ingredients, filters.search, (ingredient) => [ingredient.name])
+	const filtered = search(ingredients, settledSearch, (ingredient) => [ingredient.name])
 		.filter((ingredient) => filters.category === 'all' || ingredient.category === filters.category)
 		.filter((ingredient) => filters.state === 'all' || ingredient.state === filters.state)
 		.filter((ingredient) => !filters.lowStockOnly || ingredient.isLowStock)
