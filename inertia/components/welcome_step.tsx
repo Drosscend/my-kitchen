@@ -31,12 +31,13 @@ interface WelcomeStepProps {
 	 */
 	lead?: string;
 	tips?: string[];
+	titleAction?: ReactNode;
 	intro?: ReactNode;
 	scene?: ReactNode;
 	children?: ReactNode;
 }
 
-export function WelcomeStep({ title, lead, tips = [], intro, scene, children }: WelcomeStepProps) {
+export function WelcomeStep({ title, lead, tips = [], titleAction, intro, scene, children }: WelcomeStepProps) {
 	return (
 		<div
 			data-scene={scene ? '' : undefined}
@@ -45,18 +46,21 @@ export function WelcomeStep({ title, lead, tips = [], intro, scene, children }: 
 			{scene && <div className="mx-auto w-full max-w-96 min-w-0 md:order-2 md:max-w-none">{scene}</div>}
 			<div className="flex min-w-0 flex-col gap-4 md:gap-5">
 				{intro}
-				<h1 tabIndex={-1} className="text-3xl leading-tight outline-none md:text-5xl md:leading-none">
-					{title}
-				</h1>
+				<div className="flex items-center gap-2">
+					<h1 tabIndex={-1} className="text-3xl leading-tight outline-none md:text-5xl md:leading-none">
+						{title}
+					</h1>
+					{titleAction}
+				</div>
 				{lead && (
 					<p className="text-lg text-pretty md:text-xl">
 						<WelcomeText id={lead} />
 					</p>
 				)}
 				{tips.length > 0 && (
-					<ul className="grid gap-2 text-base text-muted-foreground">
+					<ul className="grid gap-2 text-base text-muted-foreground max-md:order-last">
 						{tips.map((tip) => (
-							<li key={tip} className="flex gap-2.5 text-pretty max-md:nth-[n+2]:hidden">
+							<li key={tip} className="flex gap-2.5 text-pretty max-md:nth-[n+3]:hidden">
 								<CheckIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-sage-foreground" />
 								<span>
 									<WelcomeText id={tip} />

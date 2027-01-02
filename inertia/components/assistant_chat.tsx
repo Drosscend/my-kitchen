@@ -32,7 +32,7 @@ function UserMessage({ children }: { children: ReactNode }) {
 	);
 }
 
-export function AssistantChat({ assistant }: { assistant: string }) {
+function ChatWindow({ assistant, children }: { assistant: string; children: ReactNode }) {
 	const t = useTranslate();
 
 	return (
@@ -42,6 +42,50 @@ export function AssistantChat({ assistant }: { assistant: string }) {
 				<span className="text-[#6f6a62]">{assistant}</span>
 			</div>
 
+			{children}
+
+			<div className="mx-3 mb-3 rounded-2xl border border-[#e0ddd4] bg-white p-3 shadow-[0_2px_6px_-4px_rgb(0_0_0/0.2)]">
+				<p className="px-1 pb-3 text-[15px] text-[#6f6a62]">{t('assistant_chat.reply')}</p>
+				<div className="flex items-center gap-2 text-[#5e5a54]">
+					<span className="grid size-8 place-items-center rounded-lg border border-[#e0ddd4]">
+						<PlusIcon className="size-4" />
+					</span>
+					<span className="grid size-8 place-items-center rounded-lg border border-[#e0ddd4]">
+						<SlidersHorizontalIcon className="size-4" />
+					</span>
+					<span className="ml-auto grid size-8 place-items-center rounded-lg bg-[#c9c5bb] text-white">
+						<ArrowUpIcon className="size-4" />
+					</span>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function SuggestedRecipes() {
+	return (
+		<ul className="list-disc space-y-1 pl-5">
+			<li>
+				<RichText
+					id="assistant_chat.first_recipe"
+					values={{ strong: (chunks) => <strong className="font-semibold">{chunks}</strong> }}
+				/>
+			</li>
+			<li>
+				<RichText
+					id="assistant_chat.second_recipe"
+					values={{ strong: (chunks) => <strong className="font-semibold">{chunks}</strong> }}
+				/>
+			</li>
+		</ul>
+	);
+}
+
+export function AssistantChat() {
+	const t = useTranslate();
+
+	return (
+		<ChatWindow assistant="Claude">
 			<div className="flex flex-col gap-4 px-4 py-5 text-[15px] leading-relaxed sm:px-6">
 				<UserMessage>{t('assistant_chat.question')}</UserMessage>
 
@@ -65,20 +109,7 @@ export function AssistantChat({ assistant }: { assistant: string }) {
   … ] }`}
 					/>
 					<p>{t('assistant_chat.answer')}</p>
-					<ul className="list-disc space-y-1 pl-5">
-						<li>
-							<RichText
-								id="assistant_chat.first_recipe"
-								values={{ strong: (chunks) => <strong className="font-semibold">{chunks}</strong> }}
-							/>
-						</li>
-						<li>
-							<RichText
-								id="assistant_chat.second_recipe"
-								values={{ strong: (chunks) => <strong className="font-semibold">{chunks}</strong> }}
-							/>
-						</li>
-					</ul>
+					<SuggestedRecipes />
 				</div>
 
 				<UserMessage>{t('assistant_chat.follow_up')}</UserMessage>
@@ -97,21 +128,27 @@ export function AssistantChat({ assistant }: { assistant: string }) {
 					<p>{t('assistant_chat.done')}</p>
 				</div>
 			</div>
+		</ChatWindow>
+	);
+}
 
-			<div className="mx-3 mb-3 rounded-2xl border border-[#e0ddd4] bg-white p-3 shadow-[0_2px_6px_-4px_rgb(0_0_0/0.2)]">
-				<p className="px-1 pb-3 text-[15px] text-[#6f6a62]">{t('assistant_chat.reply')}</p>
-				<div className="flex items-center gap-2 text-[#5e5a54]">
-					<span className="grid size-8 place-items-center rounded-lg border border-[#e0ddd4]">
-						<PlusIcon className="size-4" />
-					</span>
-					<span className="grid size-8 place-items-center rounded-lg border border-[#e0ddd4]">
-						<SlidersHorizontalIcon className="size-4" />
-					</span>
-					<span className="ml-auto grid size-8 place-items-center rounded-lg bg-[#c9c5bb] text-white">
-						<ArrowUpIcon className="size-4" />
-					</span>
+/**
+ * What somebody and their assistant say, without what the assistant calls in between.
+ */
+export function AssistantConversation({ assistant }: { assistant: string }) {
+	const t = useTranslate();
+
+	return (
+		<ChatWindow assistant={assistant}>
+			<div className="flex flex-col gap-4 px-4 py-5 text-[15px] leading-relaxed sm:px-6">
+				<UserMessage>{t('assistant_chat.question')}</UserMessage>
+				<div className="flex flex-col gap-2">
+					<p>{t('assistant_chat.answer')}</p>
+					<SuggestedRecipes />
 				</div>
+				<UserMessage>{t('assistant_chat.follow_up')}</UserMessage>
+				<p>{t('assistant_chat.done')}</p>
 			</div>
-		</div>
+		</ChatWindow>
 	);
 }

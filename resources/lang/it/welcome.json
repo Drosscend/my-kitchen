@@ -7,10 +7,10 @@
 	"step": "Passo {step} di {count}",
 	"invited": "{name} ti ha invitato nella sua casa",
 	"hello": {
-		"title": "Benvenuto a casa tua",
-		"lead": "Dicci come ti chiami e scegli la tua faccia. <mark>È così che ti vedrà la tua casa</mark>.",
-		"first_name": "Il tuo nome",
-		"all_avatars": "Vedi i {count} avatar"
+		"title": "Ciao {name}",
+		"lead": "Scegli il tuo avatar, <mark>è così che ti vedrà la tua casa</mark>.",
+		"all_avatars": "Vedi i {count} avatar",
+		"rename": "Modifica il mio nome"
 	},
 	"reasons": {
 		"title": "{name}, cosa ti aiuterebbe di più?",
@@ -78,7 +78,8 @@
 		"email": "Il suo indirizzo e-mail",
 		"invite": "Invita",
 		"link": "Condividi un link",
-		"sent": "Invito inviato"
+		"sent": "Invito inviato",
+		"tip_list": "Ognuno aggiunge quello che manca, e tutto finisce nella stessa lista della spesa."
 	},
 	"assistant": {
 		"title": "La tua IA preferita può aiutarti",
@@ -86,12 +87,8 @@
 		"tip_cook": "“Cosa posso cucinare stasera con quello che sta per andare a male?”",
 		"tip_photo": "“Ecco la foto della mia spesa, puoi metterla via?”",
 		"tip_list": "“Preparami la lista per la settimana.”",
-		"choice": "La tua IA",
-		"other": "Un’altra",
-		"connect": "Collega {assistant}",
-		"connect_other": "Collega la tua IA",
-		"access": "Potrà vedere e modificare la tua dispensa, la lista della spesa e le tue ricette. Puoi toglierle l’accesso quando vuoi.",
-		"on_computer": "Per ChatGPT serve un computer. Potrai collegarlo più tardi dal tuo account.",
+		"other": "Un’altra IA",
+		"on_computer": "Solo da un computer, lo ritrovi nel tuo account",
 		"claude": {
 			"open": "Claude si apre ed <mark>è già tutto compilato</mark>. Tocca due volte “Continue”.",
 			"connect": "Poi tocca “Connect”."
@@ -109,7 +106,12 @@
 		},
 		"waiting": "Aspettiamo che tu accetti…",
 		"change": "Cambia IA",
-		"connected": "{assistant} è collegato",
-		"connected_other": "La tua IA è collegata"
-	}
+		"connected": "Collegata",
+		"yours": "La tua IA",
+		"claude_why": "È quasi tutto già compilato",
+		"chatgpt_why": "Copiamo l’indirizzo, devi solo incollarlo",
+		"other_why": "Se accetta i server MCP",
+		"reopen": "Riapri {assistant}"
+	},
+	"tip_follow_later": "Se cambi idea, potrai riattivarli dalla pagina della tua casa."
 }

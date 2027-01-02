@@ -36,8 +36,6 @@ type PageProps = InertiaProps<{
 
 type Step = 'hello' | 'reasons' | Explanation | 'household' | 'assistant' | 'phone';
 
-const HELLO_FORM = 'welcome-hello';
-
 function FollowSwitch({ setting, label }: { setting: 'tracksExpiry' | 'tracksPrices'; label: string }) {
 	const settings = useInventorySettings();
 	const update = useUpdateInventorySettings();
@@ -75,7 +73,7 @@ function WelcomeExplanation({
 					tips={[
 						'welcome.pantry.tip_household',
 						'welcome.pantry.tip_typing',
-						...(tracksExpiry ? ['welcome.pantry.tip_frozen'] : []),
+						tracksExpiry ? 'welcome.pantry.tip_frozen' : 'welcome.tip_follow_later',
 					]}
 					scene={<PantryScene notes={sample.notes} tracksExpiry={tracksExpiry} />}
 				>
@@ -119,7 +117,9 @@ function WelcomeExplanation({
 					title={t(tracksPrices ? 'welcome.prices.title' : 'welcome.prices.off_title')}
 					lead={tracksPrices ? 'welcome.prices.lead' : 'welcome.prices.off_lead'}
 					tips={
-						tracksPrices ? ['welcome.prices.tip_dearest', 'welcome.prices.tip_season', 'welcome.prices.tip_check'] : []
+						tracksPrices
+							? ['welcome.prices.tip_dearest', 'welcome.prices.tip_season', 'welcome.prices.tip_check']
+							: ['welcome.tip_follow_later']
 					}
 					scene={
 						tracksPrices && sample.fruitPrices ? (
@@ -215,15 +215,7 @@ export default function Welcome({
 					</Button>
 				</div>
 
-				{step === 'hello' && (
-					<WelcomeHello
-						user={user}
-						account={account}
-						household={overview}
-						formId={HELLO_FORM}
-						onNext={() => go('reasons')}
-					/>
-				)}
+				{step === 'hello' && <WelcomeHello user={user} account={account} household={overview} />}
 				{step === 'reasons' && <WelcomeReasons firstName={user.name} reasons={reasons} onChange={setReasons} />}
 				{explanation && (
 					<WelcomeExplanation
@@ -238,7 +230,7 @@ export default function Welcome({
 				{step === 'assistant' && <WelcomeAssistant connections={oauthConnections} mcpUrl={mcpUrl} />}
 				{step === 'phone' && <WelcomePhone isNotified={isThisDeviceNotified} />}
 
-				<div className="sticky bottom-0 -mx-5 mt-6 flex flex-col gap-2 bg-background px-5 pt-1 pb-[calc(1rem+env(safe-area-inset-bottom))] md:flex-row-reverse md:items-center md:justify-between md:bg-transparent md:pb-6">
+				<div className="-mx-5 mt-6 flex flex-col gap-2 px-5 pt-1 pb-[calc(1rem+env(safe-area-inset-bottom))] max-md:sticky max-md:bottom-0 max-md:bg-background md:flex-row-reverse md:items-center md:justify-between md:pb-6">
 					<nav aria-label={t('welcome.steps')} className="flex justify-center">
 						{steps.map((name, position) => (
 							<button
@@ -270,13 +262,7 @@ export default function Welcome({
 								{t('phone.open')}
 							</Button>
 						) : (
-							<Button
-								type={step === 'hello' ? 'submit' : 'button'}
-								form={step === 'hello' ? HELLO_FORM : undefined}
-								size="lg"
-								className="flex-1 md:min-w-40"
-								onClick={step === 'hello' ? undefined : () => go(steps[index + 1])}
-							>
+							<Button size="lg" className="flex-1 md:min-w-40" onClick={() => go(steps[index + 1])}>
 								{t('welcome.next')}
 							</Button>
 						)}

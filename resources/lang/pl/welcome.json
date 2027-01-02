@@ -7,10 +7,10 @@
 	"step": "Krok {step} z {count}",
 	"invited": "{name} zaprasza cię do swojego domu",
 	"hello": {
-		"title": "Witaj u siebie",
-		"lead": "Powiedz, jak masz na imię, i wybierz sobie buźkę. <mark>Tak zobaczą cię domownicy</mark>.",
-		"first_name": "Twoje imię",
-		"all_avatars": "Zobacz wszystkie awatary ({count})"
+		"title": "Cześć, {name}",
+		"lead": "Wybierz swój awatar, <mark>tak zobaczą cię domownicy</mark>.",
+		"all_avatars": "Zobacz wszystkie awatary ({count})",
+		"rename": "Zmień moje imię"
 	},
 	"reasons": {
 		"title": "{name}, co pomogłoby ci najbardziej?",
@@ -78,7 +78,8 @@
 		"email": "Adres e-mail tej osoby",
 		"invite": "Zaproś",
 		"link": "Udostępnij link",
-		"sent": "Zaproszenie wysłane"
+		"sent": "Zaproszenie wysłane",
+		"tip_list": "Każdy dopisuje to, czego brakuje, a wszystko trafia na tę samą listę zakupów."
 	},
 	"assistant": {
 		"title": "Twoja ulubiona AI może ci pomóc",
@@ -86,12 +87,8 @@
 		"tip_cook": "„Co mogę dziś ugotować z tego, co zaraz się zepsuje?”",
 		"tip_photo": "„Oto zdjęcie moich zakupów, możesz je odłożyć?”",
 		"tip_list": "„Przygotuj mi listę na cały tydzień.”",
-		"choice": "Twoja AI",
-		"other": "Inna",
-		"connect": "Połącz {assistant}",
-		"connect_other": "Połącz swoją AI",
-		"access": "Będzie mogła zobaczyć i zmieniać twoją spiżarnię, listę zakupów i przepisy. Dostęp możesz odebrać w każdej chwili.",
-		"on_computer": "Do ChatGPT potrzebny jest komputer. Połączysz go później na swoim koncie.",
+		"other": "Inna AI",
+		"on_computer": "Tylko na komputerze, znajdziesz go na swoim koncie",
 		"claude": {
 			"open": "Claude się otworzy i <mark>wszystko będzie już wypełnione</mark>. Naciśnij dwa razy „Continue”.",
 			"connect": "Potem naciśnij „Connect”."
@@ -109,7 +106,12 @@
 		},
 		"waiting": "Czekamy, aż się zgodzisz…",
 		"change": "Zmień AI",
-		"connected": "Połączono: {assistant}",
-		"connected_other": "Twoja AI jest połączona"
-	}
+		"connected": "Połączono",
+		"yours": "Twoja AI",
+		"claude_why": "Prawie wszystko jest już wypełnione",
+		"chatgpt_why": "Kopiujemy adres, wystarczy go wkleić",
+		"other_why": "Jeśli obsługuje serwery MCP",
+		"reopen": "Otwórz ponownie: {assistant}"
+	},
+	"tip_follow_later": "Jeśli zmienisz zdanie, włączysz je ponownie na stronie swojego domu."
 }

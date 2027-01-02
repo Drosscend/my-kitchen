@@ -23,7 +23,7 @@ export default function AiAssistant({ mcpUrl, seo }: PageProps) {
 					<p className="max-w-xl text-lg text-pretty text-muted-foreground sm:text-xl">{t('feature_assistant.lead')}</p>
 					<SignupActions location="hero" />
 				</div>
-				<AssistantChat assistant="Claude" />
+				<AssistantChat />
 			</section>
 
 			<section className="border-y bg-card py-16 sm:py-24">

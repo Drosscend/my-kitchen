@@ -1,5 +1,6 @@
 import { useRouter } from '@adonisjs/inertia/react';
 import { usePage } from '@inertiajs/react';
+import { PencilIcon } from 'lucide-react';
 import { useState } from 'react';
 import { AVATARS, type AvatarName } from '#core/domain/avatar';
 import { localeNames, locales } from '#core/domain/locale';
@@ -23,25 +24,27 @@ function orderedAvatars(own: AvatarName) {
 	return [...new Set([own, ...varied, ...AVATARS])];
 }
 
+function selectText(input: HTMLInputElement | null) {
+	input?.select();
+}
+
 interface WelcomeHelloProps {
 	user: Data.Identity.User;
 	account: Data.Identity.AccountDetails;
 	household: Data.Households.HouseholdOverview;
-	formId: string;
-	onNext: () => void;
 }
 
-export function WelcomeHello({ user, account, household, formId, onNext }: WelcomeHelloProps) {
+export function WelcomeHello({ user, account, household }: WelcomeHelloProps) {
 	const t = useTranslate();
 	const router = useRouter();
 	const { errors } = usePage().props;
 	const inviter = household.canManage ? undefined : household.members.find(({ isCreator }) => isCreator);
-	const [name, setName] = useState(user.name);
+	const [isRenaming, setRenaming] = useState(false);
 	const [avatars] = useState(() => orderedAvatars(user.avatar));
 	const [isShowingAll, setShowingAll] = useState(false);
 
-	function save(locale = account.locale) {
-		const profile = { name: name.trim() || user.name, locale, timeZone: account.timeZone };
+	function save(changes: { name?: string; locale?: string }) {
+		const profile = { name: user.name, locale: account.locale, timeZone: account.timeZone, ...changes };
 
 		router.visit(
 			{ route: 'account.profile.update' },
@@ -55,10 +58,14 @@ export function WelcomeHello({ user, account, household, formId, onNext }: Welco
 		);
 	}
 
-	function saveName() {
-		if (name.trim() && name.trim() !== user.name) {
-			save();
+	function rename(typed: string) {
+		const name = typed.trim();
+
+		if (name && name !== user.name) {
+			save({ name });
 		}
+
+		setRenaming(false);
 	}
 
 	return (
@@ -76,7 +83,20 @@ export function WelcomeHello({ user, account, household, formId, onNext }: Welco
 					/>
 				</div>
 			}
-			title={t('welcome.hello.title')}
+			title={t('welcome.hello.title', { name: user.name })}
+			titleAction={
+				!isRenaming && (
+					<Button
+						variant="ghost"
+						size="icon"
+						aria-label={t('welcome.hello.rename')}
+						onClick={() => setRenaming(true)}
+						className="text-muted-foreground"
+					>
+						<PencilIcon />
+					</Button>
+				)
+			}
 			lead="welcome.hello.lead"
 			intro={
 				<>
@@ -84,41 +104,40 @@ export function WelcomeHello({ user, account, household, formId, onNext }: Welco
 						ariaLabel={t('account.language')}
 						options={locales.map((value) => ({ value, label: localeNames[value] }))}
 						value={account.locale}
-						onValueChange={save}
+						onValueChange={(locale) => save({ locale })}
 						triggerClassName="w-fit bg-card"
 					/>
 					{inviter && <p className="text-lg font-semibold">{t('welcome.invited', { name: inviter.name })}</p>}
 				</>
 			}
 		>
-			<form
-				id={formId}
-				onSubmit={(event) => {
-					event.preventDefault();
-					saveName();
-					onNext();
-				}}
-				className="flex max-w-120 flex-col gap-4"
-			>
-				<TextField
-					label={t('welcome.hello.first_name')}
-					value={name}
-					onChange={(event) => setName(event.target.value)}
-					onBlur={saveName}
-					autoComplete="given-name"
-					maxLength={100}
-					pattern=".*\S.*"
-					required
-					error={errors.name}
-					className="[&_input]:bg-card"
-				/>
+			<div className="flex max-w-120 flex-col gap-4">
+				{(isRenaming || errors.name) && (
+					<TextField
+						ref={selectText}
+						label={t('common.first_name')}
+						defaultValue={user.name}
+						onBlur={(event) => rename(event.target.value)}
+						onKeyDown={(event) => {
+							if (event.key === 'Enter') {
+								rename(event.currentTarget.value);
+							} else if (event.key === 'Escape') {
+								setRenaming(false);
+							}
+						}}
+						autoComplete="given-name"
+						maxLength={100}
+						error={errors.name}
+						className="[&_input]:bg-card"
+					/>
+				)}
 				<AvatarPicker user={user} avatars={isShowingAll ? avatars : avatars.slice(0, FIRST_AVATAR_COUNT)} />
 				{!isShowingAll && (
 					<Button variant="link" className="self-start px-0" onClick={() => setShowingAll(true)}>
 						{t('welcome.hello.all_avatars', { count: avatars.length })}
 					</Button>
 				)}
-			</form>
+			</div>
 		</WelcomeStep>
 	);
 }

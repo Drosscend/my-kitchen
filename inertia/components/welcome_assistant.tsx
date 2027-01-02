@@ -1,14 +1,13 @@
 import { usePoll } from '@inertiajs/react';
-import { PlugIcon } from 'lucide-react';
+import { ChevronRightIcon, ExternalLinkIcon } from 'lucide-react';
 import { useState } from 'react';
 import { type Data } from '@generated/data';
-import { AssistantChat } from '~/components/assistant_chat';
-import { Chip } from '~/components/chip';
+import { AssistantConversation } from '~/components/assistant_chat';
 import { ConnectorAddress } from '~/components/connector_address';
 import { ConnectorSteps } from '~/components/connector_guide';
+import { Stamp } from '~/components/stamp';
 import { Button } from '~/components/ui/button';
-import { ToggleGroup } from '~/components/ui/toggle-group';
-import { WelcomeDone, WelcomeStep, WelcomeText } from '~/components/welcome_step';
+import { WelcomeStep, WelcomeText } from '~/components/welcome_step';
 import { CHATGPT_PLUGINS_URL, claudeConnectorUrl } from '~/lib/assistants';
 import { usesTouch } from '~/lib/touch';
 import { trackEvent } from '~/lib/track_event';
@@ -33,44 +32,18 @@ const STEPS = {
 
 const POLL_INTERVAL_MS = 3000;
 
-function ConnectButton({
-	assistant,
-	mcpUrl,
-	onConnect,
-}: {
-	assistant: Assistant;
-	mcpUrl: string;
-	onConnect: () => void;
-}) {
-	const t = useTranslate();
+const WINDOW_WIDTH = 820;
+const WINDOW_MARGIN = 40;
 
-	function connect() {
-		if (assistant !== 'claude') {
-			// The address stays on the page for a browser that refuses to copy it.
-			void navigator.clipboard?.writeText(mcpUrl).catch(() => undefined);
-		}
+/**
+ * Beside this page on a computer, so the steps to follow stay in sight.
+ */
+function openAssistant(url: string) {
+	const { availWidth, availHeight } = window.screen;
+	const width = Math.min(WINDOW_WIDTH, availWidth / 2);
+	const placement = `popup,width=${width},height=${availHeight - WINDOW_MARGIN * 2},left=${availWidth - width - WINDOW_MARGIN},top=${WINDOW_MARGIN}`;
 
-		trackEvent('connector-open', { assistant });
-		onConnect();
-	}
-
-	if (assistant === 'other') {
-		return (
-			<Button variant="outline" size="lg" onClick={connect}>
-				<PlugIcon data-icon="inline-start" />
-				{t('welcome.assistant.connect_other')}
-			</Button>
-		);
-	}
-
-	const url = assistant === 'claude' ? claudeConnectorUrl(mcpUrl) : CHATGPT_PLUGINS_URL;
-
-	return (
-		<Button variant="outline" size="lg" render={<a href={url} target="_blank" rel="noreferrer" />} onClick={connect}>
-			<PlugIcon data-icon="inline-start" />
-			{t('welcome.assistant.connect', { assistant: NAMES[assistant] })}
-		</Button>
-	);
+	window.open(url, '_blank', usesTouch() ? 'noreferrer' : `noreferrer,${placement}`);
 }
 
 /**
@@ -80,10 +53,17 @@ function focusGuide(guide: HTMLDivElement | null) {
 	guide?.focus({ preventScroll: true });
 }
 
-/**
- * Mounted while the approval is awaited in another tab.
- */
-function WaitingGuide({ assistant, mcpUrl, onChange }: { assistant: Assistant; mcpUrl: string; onChange: () => void }) {
+function AssistantGuide({
+	assistant,
+	mcpUrl,
+	onReopen,
+	onChange,
+}: {
+	assistant: Assistant;
+	mcpUrl: string;
+	onReopen?: () => void;
+	onChange: () => void;
+}) {
 	const t = useTranslate();
 	usePoll(POLL_INTERVAL_MS, { only: ['oauthConnections'] });
 
@@ -97,10 +77,19 @@ function WaitingGuide({ assistant, mcpUrl, onChange }: { assistant: Assistant; m
 						</li>
 					))}
 				</ConnectorSteps>
+				<output className="mt-4 flex items-center gap-2.5 border-t border-dashed pt-3.5 font-semibold text-sage-foreground">
+					<span aria-hidden className="size-2.5 rounded-full bg-sage motion-safe:animate-pulse" />
+					{t('welcome.assistant.waiting')}
+				</output>
 			</div>
 			{assistant !== 'claude' && <ConnectorAddress mcpUrl={mcpUrl} assistant={assistant} />}
-			<div className="flex flex-wrap items-center justify-between gap-x-4">
-				<output className="text-base text-muted-foreground">{t('welcome.assistant.waiting')}</output>
+			<div className="flex flex-wrap gap-x-5">
+				{onReopen && (
+					<Button variant="link" className="px-0" onClick={onReopen}>
+						<ExternalLinkIcon data-icon="inline-start" />
+						{t('welcome.assistant.reopen', { assistant: NAMES[assistant] })}
+					</Button>
+				)}
 				<Button variant="link" className="px-0" onClick={onChange}>
 					{t('welcome.assistant.change')}
 				</Button>
@@ -116,58 +105,86 @@ interface WelcomeAssistantProps {
 
 export function WelcomeAssistant({ connections, mcpUrl }: WelcomeAssistantProps) {
 	const t = useTranslate();
-	const [assistant, setAssistant] = useState<Assistant>('claude');
-	const [isWaiting, setWaiting] = useState(false);
+	const [assistant, setAssistant] = useState<Assistant | null>(null);
 	const connection = connections.at(0);
-	const isOnComputerOnly = assistant === 'chatgpt' && usesTouch();
+	const urls = { claude: claudeConnectorUrl(mcpUrl), chatgpt: CHATGPT_PLUGINS_URL, other: null };
+	const url = assistant && urls[assistant];
+
+	function connect(choice: Assistant) {
+		if (choice !== 'claude') {
+			// The address stays on the page for a browser that refuses to copy it.
+			void navigator.clipboard?.writeText(mcpUrl).catch(() => undefined);
+		}
+
+		if (urls[choice]) {
+			openAssistant(urls[choice]);
+		}
+
+		trackEvent('connector-open', { assistant: choice });
+		setAssistant(choice);
+	}
 
 	return (
 		<WelcomeStep
 			title={t('welcome.assistant.title')}
 			lead="welcome.assistant.lead"
 			tips={
-				isWaiting && !connection
+				assistant && !connection
 					? []
 					: ['welcome.assistant.tip_cook', 'welcome.assistant.tip_photo', 'welcome.assistant.tip_list']
 			}
 			scene={
-				<div inert className="max-h-56 overflow-hidden mask-b-from-70% md:max-h-120">
-					<AssistantChat assistant={connection?.clientName ?? NAMES[assistant] ?? t('welcome.assistant.choice')} />
+				<div inert className="max-h-120 overflow-hidden mask-b-from-80% max-md:hidden">
+					<AssistantConversation
+						assistant={connection?.clientName ?? (assistant && NAMES[assistant]) ?? t('welcome.assistant.yours')}
+					/>
 				</div>
 			}
 		>
 			<div className="flex max-w-120 flex-col gap-3">
 				{connection && (
-					<WelcomeDone>
-						{connection.clientName
-							? t('welcome.assistant.connected', { assistant: connection.clientName })
-							: t('welcome.assistant.connected_other')}
-					</WelcomeDone>
+					<output className="flex min-h-16 items-center justify-between gap-3 rounded-xl border bg-card px-4 text-base font-semibold">
+						{connection.clientName ?? t('welcome.assistant.yours')}
+						<Stamp tone="ok">{t('welcome.assistant.connected')}</Stamp>
+					</output>
 				)}
-				{!connection && isWaiting && (
-					<WaitingGuide assistant={assistant} mcpUrl={mcpUrl} onChange={() => setWaiting(false)} />
+				{!connection && assistant && (
+					<AssistantGuide
+						assistant={assistant}
+						mcpUrl={mcpUrl}
+						onReopen={url ? () => openAssistant(url) : undefined}
+						onChange={() => setAssistant(null)}
+					/>
 				)}
-				{!connection && !isWaiting && (
-					<>
-						<ToggleGroup
-							variant="outline"
-							aria-label={t('welcome.assistant.choice')}
-							value={[assistant]}
-							onValueChange={([pressed]) => setAssistant(ASSISTANTS.find((name) => name === pressed) ?? assistant)}
-						>
-							{ASSISTANTS.map((name) => (
-								<Chip key={name} value={name}>
-									{NAMES[name] ?? t('welcome.assistant.other')}
-								</Chip>
-							))}
-						</ToggleGroup>
-						{!isOnComputerOnly && (
-							<ConnectButton assistant={assistant} mcpUrl={mcpUrl} onConnect={() => setWaiting(true)} />
-						)}
-						<p className="text-base text-pretty text-muted-foreground">
-							{t(isOnComputerOnly ? 'welcome.assistant.on_computer' : 'welcome.assistant.access')}
-						</p>
-					</>
+				{!connection && !assistant && (
+					<ul className="divide-y rounded-xl border bg-card">
+						{ASSISTANTS.map((choice) => {
+							const isOnComputerOnly = choice === 'chatgpt' && usesTouch();
+
+							return (
+								<li key={choice}>
+									<button
+										type="button"
+										disabled={isOnComputerOnly}
+										onClick={() => connect(choice)}
+										className="flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left outline-none not-disabled:hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-default in-[li:first-child]:rounded-t-xl in-[li:last-child]:rounded-b-xl"
+									>
+										<span className="flex-1">
+											<span className="block text-base font-semibold">
+												{NAMES[choice] ?? t('welcome.assistant.other')}
+											</span>
+											<span className="block text-base leading-snug text-muted-foreground">
+												{t(isOnComputerOnly ? 'welcome.assistant.on_computer' : `welcome.assistant.${choice}_why`)}
+											</span>
+										</span>
+										{!isOnComputerOnly && (
+											<ChevronRightIcon aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+										)}
+									</button>
+								</li>
+							);
+						})}
+					</ul>
 				)}
 			</div>
 		</WelcomeStep>

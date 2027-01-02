@@ -7,10 +7,10 @@
 	"step": "Schritt {step} von {count}",
 	"invited": "{name} hat dich in den eigenen Haushalt eingeladen",
 	"hello": {
-		"title": "Willkommen zu Hause",
-		"lead": "Sag uns, wie du heißt, und such dir ein Gesicht aus. <mark>So sieht dich dein Haushalt</mark>.",
-		"first_name": "Dein Vorname",
-		"all_avatars": "Alle {count} Avatare ansehen"
+		"title": "Hallo {name}",
+		"lead": "Such dir einen Avatar aus, <mark>so sieht dich dein Haushalt</mark>.",
+		"all_avatars": "Alle {count} Avatare ansehen",
+		"rename": "Meinen Vornamen ändern"
 	},
 	"reasons": {
 		"title": "{name}, was würde dir am meisten helfen?",
@@ -78,7 +78,8 @@
 		"email": "E-Mail-Adresse der Person",
 		"invite": "Einladen",
 		"link": "Link teilen",
-		"sent": "Einladung gesendet"
+		"sent": "Einladung gesendet",
+		"tip_list": "Jeder trägt ein, was fehlt, und alles landet auf derselben Einkaufsliste."
 	},
 	"assistant": {
 		"title": "Deine Lieblings-KI kann dir helfen",
@@ -86,12 +87,8 @@
 		"tip_cook": "„Was kann ich heute Abend aus dem kochen, was bald schlecht wird?“",
 		"tip_photo": "„Hier ist ein Foto von meinem Einkauf, kannst du ihn einräumen?“",
 		"tip_list": "„Mach mir die Liste für die Woche.“",
-		"choice": "Deine KI",
-		"other": "Eine andere",
-		"connect": "{assistant} verbinden",
-		"connect_other": "Deine KI verbinden",
-		"access": "Sie kann dann deinen Vorrat, deine Einkaufsliste und deine Rezepte sehen und ändern. Du kannst ihr den Zugriff jederzeit entziehen.",
-		"on_computer": "Für ChatGPT brauchst du einen Computer. Du kannst es später über dein Konto verbinden.",
+		"other": "Eine andere KI",
+		"on_computer": "Nur am Computer, du findest es in deinem Konto",
 		"claude": {
 			"open": "Claude öffnet sich und <mark>alles ist schon ausgefüllt</mark>. Tippe zweimal auf „Continue“.",
 			"connect": "Tippe dann auf „Connect“."
@@ -109,7 +106,12 @@
 		},
 		"waiting": "Wir warten, bis du zustimmst …",
 		"change": "Andere KI wählen",
-		"connected": "{assistant} ist verbunden",
-		"connected_other": "Deine KI ist verbunden"
-	}
+		"connected": "Verbunden",
+		"yours": "Deine KI",
+		"claude_why": "Fast alles ist schon ausgefüllt",
+		"chatgpt_why": "Wir kopieren die Adresse, du fügst sie nur ein",
+		"other_why": "Wenn sie MCP-Server unterstützt",
+		"reopen": "{assistant} erneut öffnen"
+	},
+	"tip_follow_later": "Wenn du es dir anders überlegst, kannst du sie auf der Seite deines Haushalts wieder einschalten."
 }

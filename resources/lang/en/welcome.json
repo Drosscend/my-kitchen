@@ -7,10 +7,10 @@
 	"step": "Step {step} of {count}",
 	"invited": "{name} invited you to their household",
 	"hello": {
-		"title": "Welcome home",
-		"lead": "Tell us what to call you and pick a face. <mark>That’s how your household will see you</mark>.",
-		"first_name": "Your first name",
-		"all_avatars": "See all {count} avatars"
+		"title": "Hello {name}",
+		"lead": "Pick your avatar, <mark>that’s how your household will see you</mark>.",
+		"all_avatars": "See all {count} avatars",
+		"rename": "Change my first name"
 	},
 	"reasons": {
 		"title": "{name}, what would help you most?",
@@ -78,7 +78,8 @@
 		"email": "Their email address",
 		"invite": "Invite",
 		"link": "Share a link",
-		"sent": "Invitation sent"
+		"sent": "Invitation sent",
+		"tip_list": "Everyone adds what’s missing, and it all ends up on the same shopping list."
 	},
 	"assistant": {
 		"title": "Your favourite AI can help",
@@ -86,12 +87,8 @@
 		"tip_cook": "“What can I cook tonight with what’s about to go off?”",
 		"tip_photo": "“Here’s a photo of my shopping, can you put it away?”",
 		"tip_list": "“Make me a list for the week.”",
-		"choice": "Your AI",
-		"other": "Another one",
-		"connect": "Connect {assistant}",
-		"connect_other": "Connect your AI",
-		"access": "It will be able to see and change your pantry, your shopping list and your recipes. You can take its access away whenever you want.",
-		"on_computer": "For ChatGPT you need a computer. You can connect it later from your account.",
+		"other": "Another AI",
+		"on_computer": "Only from a computer, you’ll find it in your account",
 		"claude": {
 			"open": "Claude opens and <mark>everything is already filled in</mark>. Press “Continue” twice.",
 			"connect": "Then press “Connect”."
@@ -109,7 +106,12 @@
 		},
 		"waiting": "Waiting for you to accept…",
 		"change": "Choose another AI",
-		"connected": "{assistant} is connected",
-		"connected_other": "Your AI is connected"
-	}
+		"connected": "Connected",
+		"yours": "Your AI",
+		"claude_why": "Almost everything is filled in for you",
+		"chatgpt_why": "We copy the address, you just paste it",
+		"other_why": "If it supports MCP servers",
+		"reopen": "Open {assistant} again"
+	},
+	"tip_follow_later": "If you change your mind, you can turn them back on from your household page."
 }

@@ -7,10 +7,10 @@
 	"step": "Stap {step} van {count}",
 	"invited": "{name} heeft je uitgenodigd in het huishouden",
 	"hello": {
-		"title": "Welkom thuis",
-		"lead": "Vertel ons hoe je heet en kies een gezicht. <mark>Zo ziet je huishouden je</mark>.",
-		"first_name": "Je voornaam",
-		"all_avatars": "Alle {count} avatars bekijken"
+		"title": "Hallo {name}",
+		"lead": "Kies je avatar, <mark>zo ziet je huishouden je</mark>.",
+		"all_avatars": "Alle {count} avatars bekijken",
+		"rename": "Mijn voornaam wijzigen"
 	},
 	"reasons": {
 		"title": "{name}, wat zou je het meest helpen?",
@@ -78,7 +78,8 @@
 		"email": "E-mailadres van die persoon",
 		"invite": "Uitnodigen",
 		"link": "Link delen",
-		"sent": "Uitnodiging verstuurd"
+		"sent": "Uitnodiging verstuurd",
+		"tip_list": "Iedereen voegt toe wat er ontbreekt, en alles komt op dezelfde boodschappenlijst."
 	},
 	"assistant": {
 		"title": "Je favoriete AI kan je helpen",
@@ -86,12 +87,8 @@
 		"tip_cook": "“Wat kan ik vanavond koken met wat bijna bederft?”",
 		"tip_photo": "“Hier is de foto van mijn boodschappen, kun je ze opruimen?”",
 		"tip_list": "“Maak de lijst voor deze week voor me.”",
-		"choice": "Je AI",
-		"other": "Een andere",
-		"connect": "{assistant} koppelen",
-		"connect_other": "Je AI koppelen",
-		"access": "Die kan dan je voorraad, je boodschappenlijst en je recepten zien en wijzigen. Je kunt de toegang altijd weer intrekken.",
-		"on_computer": "Voor ChatGPT heb je een computer nodig. Je kunt het later koppelen via je account.",
+		"other": "Een andere AI",
+		"on_computer": "Alleen op een computer, je vindt het in je account",
 		"claude": {
 			"open": "Claude gaat open en <mark>alles is al ingevuld</mark>. Tik twee keer op “Continue”.",
 			"connect": "Tik daarna op “Connect”."
@@ -109,7 +106,12 @@
 		},
 		"waiting": "We wachten tot je akkoord gaat…",
 		"change": "Andere AI kiezen",
-		"connected": "{assistant} is gekoppeld",
-		"connected_other": "Je AI is gekoppeld"
-	}
+		"connected": "Gekoppeld",
+		"yours": "Je AI",
+		"claude_why": "Bijna alles is al ingevuld",
+		"chatgpt_why": "Wij kopiëren het adres, jij hoeft het alleen te plakken",
+		"other_why": "Als die MCP-servers ondersteunt",
+		"reopen": "{assistant} opnieuw openen"
+	},
+	"tip_follow_later": "Als je van gedachten verandert, zet je ze weer aan op de pagina van je huishouden."
 }

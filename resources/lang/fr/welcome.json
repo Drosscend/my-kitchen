@@ -7,10 +7,10 @@
 	"step": "Étape {step} sur {count}",
 	"invited": "{name} t’a invité dans son foyer",
 	"hello": {
-		"title": "Bienvenue chez toi",
-		"lead": "Dis-nous comment t’appeler et choisis ta tête. <mark>C’est comme ça que ton foyer te verra</mark>.",
-		"first_name": "Ton prénom",
-		"all_avatars": "Voir les {count} avatars"
+		"title": "Bonjour {name}",
+		"lead": "Choisis ton avatar, <mark>c’est comme ça que ton foyer te verra</mark>.",
+		"all_avatars": "Voir les {count} avatars",
+		"rename": "Modifier mon prénom"
 	},
 	"reasons": {
 		"title": "{name}, qu’est-ce qui t’aiderait le plus ?",
@@ -78,7 +78,8 @@
 		"email": "Son adresse e-mail",
 		"invite": "Inviter",
 		"link": "Partager un lien",
-		"sent": "Invitation envoyée"
+		"sent": "Invitation envoyée",
+		"tip_list": "Chacun ajoute ce qu’il manque, et tout arrive sur la même liste de courses."
 	},
 	"assistant": {
 		"title": "Ton IA préférée peut t’aider",
@@ -86,12 +87,8 @@
 		"tip_cook": "« Qu’est-ce que je peux cuisiner ce soir avec ce qui va se perdre ? »",
 		"tip_photo": "« Voilà la photo de mes courses, tu peux les ranger ? »",
 		"tip_list": "« Prépare-moi la liste pour la semaine. »",
-		"choice": "Ton IA",
-		"other": "Une autre",
-		"connect": "Connecter {assistant}",
-		"connect_other": "Connecter ton IA",
-		"access": "Elle pourra voir et modifier ton garde-manger, ta liste de courses et tes recettes. Tu peux lui retirer l’accès quand tu veux.",
-		"on_computer": "Pour ChatGPT, il faut un ordinateur. Tu pourras le connecter plus tard depuis ton compte.",
+		"other": "Une autre IA",
+		"on_computer": "Seulement depuis un ordinateur, tu le retrouveras dans ton compte",
 		"claude": {
 			"open": "Claude s’ouvre et <mark>tout est déjà rempli</mark>. Touche deux fois « Continue ».",
 			"connect": "Touche ensuite « Connect »."
@@ -109,7 +106,12 @@
 		},
 		"waiting": "On attend que tu acceptes…",
 		"change": "Changer d’IA",
-		"connected": "{assistant} est connecté",
-		"connected_other": "Ton IA est connectée"
-	}
+		"connected": "Connectée",
+		"yours": "Ton IA",
+		"claude_why": "Presque tout est rempli d’avance",
+		"chatgpt_why": "On copie l’adresse, tu n’as qu’à la coller",
+		"other_why": "Si elle accepte les serveurs MCP",
+		"reopen": "Rouvrir {assistant}"
+	},
+	"tip_follow_later": "Si tu changes d’avis, tu pourras les réactiver sur la page de ton foyer."
 }

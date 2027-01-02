@@ -28,7 +28,7 @@ export function WelcomeHousehold({ household, invitationLink }: WelcomeHousehold
 		<WelcomeStep
 			title={t('welcome.household.title')}
 			lead="welcome.household.lead"
-			tips={household.invitations.length === 0 ? ['welcome.household.tip_later'] : []}
+			tips={['welcome.household.tip_list', 'welcome.household.tip_later']}
 			scene={
 				<div inert>
 					<HouseholdMembers household={{ ...household, canManage: false }} />

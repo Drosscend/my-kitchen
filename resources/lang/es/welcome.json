@@ -7,10 +7,10 @@
 	"step": "Paso {step} de {count}",
 	"invited": "{name} te ha invitado a su hogar",
 	"hello": {
-		"title": "Estás en tu casa",
-		"lead": "Dinos cómo te llamas y elige tu cara. <mark>Así te verá tu hogar</mark>.",
-		"first_name": "Tu nombre",
-		"all_avatars": "Ver los {count} avatares"
+		"title": "Hola, {name}",
+		"lead": "Elige tu avatar, <mark>así te verá tu hogar</mark>.",
+		"all_avatars": "Ver los {count} avatares",
+		"rename": "Cambiar mi nombre"
 	},
 	"reasons": {
 		"title": "{name}, ¿qué te ayudaría más?",
@@ -78,7 +78,8 @@
 		"email": "Su correo electrónico",
 		"invite": "Invitar",
 		"link": "Compartir un enlace",
-		"sent": "Invitación enviada"
+		"sent": "Invitación enviada",
+		"tip_list": "Cada uno añade lo que falta y todo llega a la misma lista de la compra."
 	},
 	"assistant": {
 		"title": "Tu IA favorita puede ayudarte",
@@ -86,12 +87,8 @@
 		"tip_cook": "«¿Qué puedo cocinar esta noche con lo que se va a estropear?»",
 		"tip_photo": "«Aquí tienes la foto de mi compra, ¿puedes guardarla?»",
 		"tip_list": "«Prepárame la lista para la semana.»",
-		"choice": "Tu IA",
-		"other": "Otra",
-		"connect": "Conectar {assistant}",
-		"connect_other": "Conectar tu IA",
-		"access": "Podrá ver y modificar tu despensa, tu lista de la compra y tus recetas. Puedes quitarle el acceso cuando quieras.",
-		"on_computer": "Para ChatGPT hace falta un ordenador. Podrás conectarlo más tarde desde tu cuenta.",
+		"other": "Otra IA",
+		"on_computer": "Solo desde un ordenador, lo encontrarás en tu cuenta",
 		"claude": {
 			"open": "Claude se abre y <mark>ya está todo relleno</mark>. Pulsa dos veces «Continue».",
 			"connect": "Después pulsa «Connect»."
@@ -109,7 +106,12 @@
 		},
 		"waiting": "Esperando a que aceptes…",
 		"change": "Cambiar de IA",
-		"connected": "{assistant} está conectado",
-		"connected_other": "Tu IA está conectada"
-	}
+		"connected": "Conectada",
+		"yours": "Tu IA",
+		"claude_why": "Casi todo viene ya relleno",
+		"chatgpt_why": "Copiamos la dirección, solo tienes que pegarla",
+		"other_why": "Si admite servidores MCP",
+		"reopen": "Volver a abrir {assistant}"
+	},
+	"tip_follow_later": "Si cambias de idea, podrás reactivarlas en la página de tu hogar."
 }
