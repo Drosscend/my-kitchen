@@ -72,6 +72,18 @@ export class HouseholdRepository {
 			.execute();
 	}
 
+	async replaceName(creatorId: UserIdentifier, { from, to }: { from: string; to: string }) {
+		const result = await this.transactions
+			.currentDatabase()
+			.updateTable('households')
+			.set({ name: to })
+			.where('creator_id', '=', creatorId.toString())
+			.where('name', '=', from)
+			.executeTakeFirst();
+
+		return result.numUpdatedRows > 0n;
+	}
+
 	async addMember(id: HouseholdIdentifier, userId: UserIdentifier) {
 		const result = await this.transactions
 			.currentDatabase()

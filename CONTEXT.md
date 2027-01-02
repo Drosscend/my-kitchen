@@ -24,7 +24,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 ## Households
 
-**Household** ("Foyer"): the people who share a kitchen, with its pantry, shopping list and recipes. Every account has one of its own from its sign-up, named after its first name.
+**Household** ("Foyer"): the people who share a kitchen, with its pantry, shopping list and recipes. Every account has one of its own from its sign-up, named after its first name and renamed with it, until its creator names it.
 
 **Own household**: the one an account opened at sign-up, listed first wherever the user picks a household. The assistant works on every household of its user and asks which one when a request does not say.
 

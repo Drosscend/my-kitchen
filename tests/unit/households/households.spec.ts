@@ -2,10 +2,12 @@ import app from '@adonisjs/core/services/app';
 import { test } from '@japa/runner';
 import { StartCookingSession } from '#cooking/actions/start_cooking_session';
 import { CreateHousehold } from '#households/actions/create_household';
+import { RenameHousehold } from '#households/actions/rename_household';
 import { HouseholdRepository } from '#households/repositories/household_repository';
 import { DeleteAccount } from '#identity/actions/delete_account';
 import { RegisterUser } from '#identity/actions/register_user';
 import { SignInWithGoogle } from '#identity/actions/sign_in_with_google';
+import { UpdateProfile } from '#identity/actions/update_profile';
 import { AddShoppingItems } from '#inventory/actions/add_shopping_items';
 import { UpdateExpiryWarnings } from '#inventory/actions/update_expiry_warnings';
 import { db } from '#shared/services/db';
@@ -48,6 +50,34 @@ test.group('Households', (group) => {
 			{ name: 'Foyer de Ada', creator_id: grace.id, user_id: grace.id },
 			{ name: 'Foyer de Ada Lovelace', creator_id: ada.id, user_id: ada.id },
 		]);
+	});
+
+	test('renames the own household with its creator, in the language it was named in', async ({ assert }) => {
+		const ada = await createUser('ada@example.com', true, { locale: 'en' });
+		const bob = await createUser('bob@example.com');
+		await joinHousehold(ada, bob);
+		const updateProfile = await app.container.make(UpdateProfile);
+
+		await updateProfile.execute(ada, { name: 'Augusta', locale: 'fr', timeZone: 'Europe/Paris' });
+
+		const households = await db.selectFrom('households').select(['name', 'creator_id']).orderBy('name').execute();
+		assert.sameDeepMembers(households, [
+			{ name: 'Augusta’s household', creator_id: ada.id },
+			{ name: 'Foyer de Ada Lovelace', creator_id: bob.id },
+		]);
+	});
+
+	test('keeps the name given to a household when its creator is renamed', async ({ assert }) => {
+		const ada = await createUser('ada@example.com');
+		const household = await ownHousehold(ada);
+		const renameHousehold = await app.container.make(RenameHousehold);
+		const updateProfile = await app.container.make(UpdateProfile);
+		await renameHousehold.execute(ada, { householdId: household.toString(), name: 'Chez nous' });
+
+		await updateProfile.execute(ada, { name: 'Augusta', locale: 'fr', timeZone: 'Europe/Paris' });
+
+		const [stored] = await storedHouseholds();
+		assert.equal(stored?.name, 'Chez nous');
 	});
 
 	test('names the household of a Google account without a name after its address', async ({ assert }) => {

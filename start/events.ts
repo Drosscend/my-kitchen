@@ -6,11 +6,14 @@ import { MemberLeft } from '#households/events/member_left';
 import { AccountAlert } from '#identity/events/account_alert';
 import { AccountCreated } from '#identity/events/account_created';
 import { AccountDeleted } from '#identity/events/account_deleted';
+import { UserRenamed } from '#identity/events/user_renamed';
 import { StockChanged } from '#inventory/events/stock_changed';
 
 emitter.listen(AccountCreated, [() => import('#households/listeners/create_own_household_on_account_created')]);
 
 emitter.listen(AccountDeleted, [() => import('#households/listeners/leave_households_on_account_deleted')]);
+
+emitter.listen(UserRenamed, [() => import('#households/listeners/rename_own_household_on_user_renamed')]);
 
 emitter.listen(StockChanged, [() => import('#recipes/listeners/update_shopping_needs_on_stock_changed')]);
 
