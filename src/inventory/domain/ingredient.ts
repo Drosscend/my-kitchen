@@ -126,6 +126,13 @@ export function isLowStock(quantity: number, lowStockThreshold: number) {
 	return roundQuantity(quantity) < roundQuantity(lowStockThreshold);
 }
 
+function latestOf(batches: IngredientBatchProperties[]) {
+	return batches.reduce<IngredientBatchProperties | null>(
+		(latest, batch) => (latest && latest.createdAt > batch.createdAt ? latest : batch),
+		null,
+	);
+}
+
 function byExpiry(a: IngredientBatchProperties, b: IngredientBatchProperties) {
 	if (a.expiry?.on !== b.expiry?.on) {
 		if (!a.expiry) {
@@ -325,14 +332,14 @@ export class Ingredient extends Entity<IngredientProperties> {
 		const previous = this.#quantityOf(before);
 		const wasEnough = previous > 0 && !isLowStock(previous, this.lowStockThreshold);
 
-		return this.quantity < previous && (this.quantity === 0 || (wasEnough && this.isLow));
+		return this.changeSince(before) < 0 && (this.quantity === 0 || (wasEnough && this.isLow));
 	}
 
 	/**
-	 * What came in, in the unit of the ingredient: nothing when the stock went down.
+	 * In the unit of the ingredient, negative when the stock went down.
 	 */
-	addedSince(before: Ingredient) {
-		return roundQuantity(Math.max(0, this.quantity - this.#quantityOf(before)));
+	changeSince(before: Ingredient) {
+		return roundQuantity(this.quantity - this.#quantityOf(before));
 	}
 
 	/**
@@ -422,7 +429,6 @@ export class Ingredient extends Entity<IngredientProperties> {
 						})
 					: batches,
 				at,
-				{ lastPack: packOf(amount.value) },
 			),
 		);
 	}
@@ -545,14 +551,12 @@ export class Ingredient extends Entity<IngredientProperties> {
 			return ok(this.#withBatches(batches, at));
 		}
 
-		const { lowStockThreshold, lastPack } = this.props;
-		const threshold = expressed(lowStockThreshold, this.unit, newUnit, this.#sizedPack(batches));
+		const threshold = expressed(this.lowStockThreshold, this.unit, newUnit, this.#sizedPack(batches));
 
 		return ok(
 			this.#withBatches(batches, at, {
 				unit: newUnit,
 				lowStockThreshold: roundQuantity(threshold ?? 0),
-				lastPack: lastPack.size === null ? NO_PACK : lastPack,
 			}),
 		);
 	}
@@ -582,10 +586,7 @@ export class Ingredient extends Entity<IngredientProperties> {
 			return this.#withBatches(this.props.batches, at);
 		}
 
-		const latest = this.props.batches.reduce<IngredientBatchProperties | null>(
-			(newest, batch) => (newest && newest.createdAt >= batch.createdAt ? newest : batch),
-			null,
-		);
+		const latest = latestOf(this.props.batches);
 
 		if (!latest) {
 			return this.#withBatches(
@@ -618,15 +619,21 @@ export class Ingredient extends Entity<IngredientProperties> {
 		return current && { on: current.on, kind };
 	}
 
+	/**
+	 * What is bought next comes in the pack of the latest batch, and an empty shelf remembers the one it had.
+	 */
 	#withBatches(batches: IngredientBatchProperties[], at: Date, changes: Partial<IngredientProperties> = {}) {
 		const properties = { ...this.props, ...changes };
 		const formerState = canExpire(this.props.category) ? this.props.state : undefined;
 		const rounded = batches.map((batch) => ({ ...batch, quantity: roundQuantity(batch.quantity) }));
+		const stocked = rounded.filter((batch) => batch.quantity > 0);
+		const { container, size, sizeUnit } = latestOf(stocked) ?? properties.lastPack;
 
 		return new Ingredient({
 			...properties,
 			state: stateOf(properties.category, changes.state ?? formerState),
-			batches: rounded.filter((batch) => batch.quantity > 0),
+			lastPack: { container, size, sizeUnit },
+			batches: stocked,
 			updatedAt: at,
 		});
 	}

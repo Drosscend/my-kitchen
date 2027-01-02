@@ -25,7 +25,7 @@ function placed(name: string, category: IngredientCategory): ShoppingPlace {
 }
 
 test.group('Shopping item', () => {
-	test('fills in one usual purchase, whatever the stock lacks, and keeps the quantity it is given', ({ assert }) => {
+	test('fills in what the stock lacks, or one usual purchase, and keeps the quantity it is given', ({ assert }) => {
 		const householdId = HouseholdIdentifier.generate();
 		const three = { quantity: 3, unit: 'piece', container: null, size: null } as const;
 		const packet = { quantity: 1000, unit: 'g', container: 'packet', size: 1000 } as const;
@@ -36,8 +36,7 @@ test.group('Shopping item', () => {
 		const named = (name: string) => wanted(ShoppingItem.unlinked(householdId, { name }, 'fr', []));
 
 		assert.deepEqual(wanted(ShoppingItem.forProduct(householdId, peppers, 'member')), packet);
-		assert.deepEqual(wanted(ShoppingItem.forProduct(householdId, low, 'member')), packet);
-		assert.deepEqual(wanted(ShoppingItem.forProduct(householdId, low, 'pantry')), { ...packet, quantity: 3000 });
+		assert.deepEqual(wanted(ShoppingItem.forProduct(householdId, low, 'member')), { ...packet, quantity: 3000 });
 		assert.containsSubset(wanted(ShoppingItem.forProduct(householdId, FLOUR, 'member')), { quantity: 500, size: null });
 		assert.containsSubset(named('Lait'), { quantity: 1000, unit: 'mL' });
 		assert.containsSubset(named('Bidule'), { quantity: 1, unit: 'piece' });

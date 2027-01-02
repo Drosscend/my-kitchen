@@ -31,7 +31,7 @@ export class StockWriter {
 			await this.ingredients.update(after);
 			await this.#linkItem(after);
 			const listed = after.ranOutSince(before) ? await this.#list(after) : null;
-			await this.#updateItem(after, after.addedSince(before), reason);
+			await this.#updateItem(before, after, reason);
 			await StockChanged.dispatch(actor, after.householdId);
 
 			return { ingredient: after, listed };
@@ -45,7 +45,7 @@ export class StockWriter {
 		await this.transactions.run(async () => {
 			await (before ? this.ingredients.update(after) : this.ingredients.insert(after));
 			await this.#linkItem(after);
-			await this.#updateItem(after, before ? after.addedSince(before) : after.quantity, 'purchase');
+			await this.#updateItem(before, after, 'purchase');
 			await StockChanged.dispatch(actor, after.householdId);
 		});
 	}
@@ -77,8 +77,10 @@ export class StockWriter {
 		}
 	}
 
-	async #updateItem(ingredient: Ingredient, added: number, reason: RestockReason) {
-		if (added === 0) {
+	async #updateItem(before: Ingredient | null, ingredient: Ingredient, reason: RestockReason) {
+		const change = before ? ingredient.changeSince(before) : ingredient.quantity;
+
+		if (change === 0) {
 			return;
 		}
 
@@ -89,7 +91,7 @@ export class StockWriter {
 			return;
 		}
 
-		const left = item.afterRestock(ingredient, added, reason);
+		const left = change > 0 ? item.afterRestock(ingredient, change, reason) : item.afterUse(ingredient);
 
 		await (left ? this.shoppingItems.update(left) : this.shoppingItems.delete(ingredient.householdId, [item.id]));
 	}

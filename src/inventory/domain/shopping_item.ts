@@ -35,7 +35,7 @@ function commonAmount(name: string, locale: Locale) {
 
 /**
  * What a member said stands, unless the recipes need more and nobody knew it. Otherwise it is the largest of what the
- * recipes need and of what was asked: the shortage when the pantry did, one usual purchase when a member did.
+ * recipes need and of what was asked: the shortage while the stock is low, one usual purchase otherwise.
  */
 export function amountToBuy(
 	{
@@ -61,7 +61,7 @@ export function amountToBuy(
 		return needed;
 	}
 
-	const asked = (askedBy === 'pantry' && stock && shortageOf(stock)) || usual;
+	const asked = (stock && shortageOf(stock)) || usual;
 	const isNeededMore = lacking && (needed.unit !== asked.unit || needed.quantity >= asked.quantity);
 
 	return isNeededMore ? needed : asked;
@@ -329,7 +329,7 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 
 	/**
 	 * Asked for again: it leaves the basket, and gets a quantity if nobody said one. What the pantry asks for while its
-	 * stock is low stays its own, or it would no longer be wanted for its shortage.
+	 * stock is low stays its own, or it would no longer leave once the stock is back.
 	 */
 	backToList(said: Amount | null = null) {
 		const { askedBy, stock } = this.props;
@@ -359,22 +359,32 @@ export class ShoppingItem extends Entity<ShoppingItemProperties> {
 	}
 
 	/**
+	 * A quantity a member said before the stock went down no longer counts once it is less than what the stock lacks:
+	 * the item is then wanted for its shortage, as if the pantry had put it there.
+	 */
+	afterUse(ingredient: Ingredient): ShoppingItem {
+		const { taken, wanted } = this.props;
+		const shortage = shortageOf(ingredient);
+		const said = wanted && quantityInUnit(wanted, ingredient.unit, ingredient.lastPack);
+
+		const isTooLittle = shortage !== null && said !== null && said < shortage.quantity;
+
+		return isTooLittle && !taken ? this.#asked('pantry', { wanted: null }) : this;
+	}
+
+	/**
 	 * What is left of it once stock came in, or null when it leaves the list. A correction that covers only a part of what
 	 * a member asked for changes nothing: it may put right an old mistake.
 	 */
 	afterRestock(ingredient: Ingredient, added: number, reason: RestockReason): ShoppingItem | null {
 		const { taken, askedBy, wanted } = this.props;
 
-		if (taken || !askedBy) {
+		if (taken || !askedBy || reason === 'undo') {
 			return this;
 		}
 
 		if (askedBy === 'pantry') {
 			return ingredient.isLow ? this : this.#noLongerAsked();
-		}
-
-		if (reason === 'undo') {
-			return this;
 		}
 
 		if (reason === 'purchase') {

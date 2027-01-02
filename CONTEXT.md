@@ -80,9 +80,11 @@ Part of the inventory capability.
 
 **Shopping item** ("Article"): something to buy. An item linked to an ingredient takes its name, its category and its state from it; an ingredient has one item at most. A member renames any other, unless a planned recipe needs it. The new name links the item to the ingredient that bears it, gives way to an item already on the list, and brings the category and state of a product somebody knows, unless a member chose others. An item written by hand is linked in turn once its product reaches the pantry.
 
-**Wanted quantity** ("voulu"): how much to buy. What a member says stands, and is at least what the planned recipes need, unless the member says less knowing it. Until then, the list fills it in: what a member added is wanted for one usual purchase, whatever the stock lacks, and what the pantry put there for its shortage, unless the recipes need more. It is computed on each read, and never stored.
+**Wanted quantity** ("voulu"): how much to buy. What a member says stands, and is at least what the planned recipes need, unless the member says less knowing it. Until then, the list fills it in: the shortage of a low stock, one usual purchase otherwise, unless the recipes need more. Each time the stock goes down, a quantity said that is less than the shortage gives way to it. What the list fills in is computed on each read, and never stored.
 
-**Usual purchase**: one of what was bought last, 500 g or 500 mL of what is sold loose, or one piece. For a product the pantry does not know, the amount of the dictionary, or one piece.
+**Last purchase**: the pack of the latest batch in stock, whatever corrects it. Once nothing is left, the pack of the last batch there was.
+
+**Usual purchase**: one of the last purchase, 500 g or 500 mL of what is sold loose, or one piece. For a product the pantry does not know, the amount of the dictionary, or one piece.
 
 **Shortage**: what a low stock lacks to be back at its threshold, in whole containers of the last purchase. It follows the stock and is never stored. A product without a threshold has none.
 
@@ -94,9 +96,9 @@ Part of the inventory capability.
 
 **Running out**: an ingredient reaching zero or falling under its threshold. It then joins the list, wanted for its shortage.
 
-**Asker**: who put an item on the list, a member or the pantry. What the pantry put there leaves once the stock is back at its threshold; naming a quantity makes the item that of a member, adding it again without one does not while the stock is low.
+**Asker**: who put an item on the list, a member or the pantry. What the pantry put there, or raised to the shortage, leaves once the stock is back at its threshold; naming a quantity makes the item that of a member, adding it again without one does not while the stock is low.
 
-**Restock**: stock coming in, by a purchase, by a correction of the count, or by an undo that puts a removed batch back. A purchase is deducted in whole containers or pieces from what a member asked for, a correction only answers it when it covers the whole quantity, and an undo never does. What is in the basket waits for the purchases to be put away. Once bought, an item leaves the list, unless whole containers or pieces are left of what a member said, or, when nobody said how much, the stock is still low. A loose weight never falls right: it leaves. What the recipes still lack stays too.
+**Restock**: stock coming in, by a purchase, by a correction of the count, or by an undo that puts a removed batch back. A purchase is deducted in whole containers or pieces from what a member asked for, a correction only answers it when it covers the whole quantity, and an undo never does: it takes off only the item the removal had listed. What is in the basket waits for the purchases to be put away. Once bought, an item leaves the list, unless whole containers or pieces are left of what a member said, or, when nobody said how much, the stock is still low. A loose weight never falls right: it leaves. What the recipes still lack stays too.
 
 **Aisle** ("Rayon"): where an item is found in a shop, from its category and state, until a member moves it to another one. Its items are grouped by category, until a member places them otherwise.
 

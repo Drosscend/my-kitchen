@@ -134,7 +134,7 @@ export async function registerShoppingTools(toolbox: McpToolbox) {
 		'add_shopping_items',
 		{
 			title: toolbox.i18n.t('tools.add_shopping_items'),
-			description: `Adds items to the shopping list. A name the pantry knows takes its category. Give an amount only when the user does: without one, the list wants one usual purchase, of the size bought last or of a common one. An item already on the list is not added twice: it keeps its quantity and leaves the basket if it was in it. For a recipe, use plan_recipe instead: the list then holds what the pantry lacks. Categories: ${toolbox.categoryHelp}`,
+			description: `Adds items to the shopping list. A name the pantry knows takes its category. Give an amount only when the user does: without one, the list wants what a low stock lacks, or one usual purchase, of the size bought last or of a common one. An item already on the list is not added twice: it keeps its quantity and leaves the basket if it was in it. For a recipe, use plan_recipe instead: the list then holds what the pantry lacks. Categories: ${toolbox.categoryHelp}`,
 			inputSchema: operationInput(AddShoppingItems.validator, {
 				'items': { minItems: 1 },
 				'items.amount': { description: 'Quantity to buy, not the one of the recipe when that is smaller' },

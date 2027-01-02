@@ -79,6 +79,24 @@ test.group('Ingredient', () => {
 		assert.deepEqual(makeIngredient([]).adjustedBy(1, at).lastPack, NO_PACK);
 	});
 
+	test('buys next in the pack of the latest batch left, or of the last one once nothing is', ({ assert }) => {
+		const at = (day: number) => new Date(Date.UTC(2026, 1, day));
+		const box = (size: number) => ({ quantity: size, unit: 'g', container: 'box', size }) as const;
+		const large = valueOf(makeIngredient([]).withBatch({ quantity: 1, unit: 'piece', container: 'box' }, at(1)));
+		const sized = valueOf(large.withBatchChanges(large.batches[0].id, box(560), at(2)));
+		const both = valueOf(sized.withBatch(box(400), at(3)));
+		const small = both.batches.find(({ size }) => size === 400)?.id ?? '';
+		const corrected = valueOf(both.withBatchChanges(small, box(460), at(4)));
+		const left = valueOf(both.withoutBatch(small, at(4))).ingredient;
+		const empty = left.adjustedBy(-560, at(5));
+
+		assert.deepEqual(
+			[large, sized, both, corrected, left, empty].map(({ lastPack }) => lastPack.size),
+			[null, 560, 400, 460, 560, 560],
+		);
+		assert.deepEqual(empty.lastPack, { container: 'box', size: 560, sizeUnit: 'g' });
+	});
+
 	test('consumes the batches that expire first, undated ones last', ({ assert }) => {
 		const ingredient = makeIngredient([
 			batch('undated', 4, null),

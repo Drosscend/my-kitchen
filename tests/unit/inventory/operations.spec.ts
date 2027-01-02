@@ -923,9 +923,48 @@ test.group('Inventory operations', (group) => {
 		await update.execute(ada, { householdId, id, quantity: 0 });
 		const said = await wanted();
 
-		assert.deepEqual([low, askedAgain, empty, lessNeeded, moreNeeded, said], [2, 2, 1, 1, 5, 6]);
+		assert.deepEqual([low, askedAgain, empty, lessNeeded, moreNeeded, said], [2, 2, 3, 3, 5, 6]);
 		assert.containsSubset(valueOf(written).added, [{ askedBy: 'member', askedAmount: null }]);
-		assert.deepEqual(stored, [1]);
+		assert.deepEqual(stored, [3]);
+	});
+
+	test('wants at least what the stock lacks each time it goes down, even for an item of a member', async ({
+		assert,
+	}) => {
+		const { ada, household, householdId, id } = await sharedKitchen();
+		const update = await app.container.make(UpdateIngredient);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const addItems = await app.container.make(AddShoppingItems);
+		const shoppingList = await app.container.make(ShoppingListQuery);
+
+		const yogurts = async () => {
+			const items = await shoppingList.execute(ada, household);
+
+			return items?.find(({ ingredientId }) => ingredientId === id);
+		};
+
+		const ask = (quantity: number) =>
+			addItems.execute(ada, { householdId, items: [{ name: 'Yaourts', amount: { quantity, unit: 'piece' } }] });
+
+		const wantedAt = async (quantity: number) => {
+			await update.execute(ada, { householdId, id, quantity });
+
+			return (await yogurts())?.wanted?.quantity;
+		};
+
+		await update.execute(ada, { householdId, id, lowStockThreshold: 4, quantity: 4 });
+		await ask(2);
+		const enough = await wantedAt(3);
+		const raised = await wantedAt(1);
+		const itemId = (await yogurts())?.id ?? '';
+		await updateItem.execute(ada, { householdId, id: itemId, wanted: { quantity: 1, unit: 'piece' } });
+		const less = (await yogurts())?.wanted?.quantity;
+		const raisedAgain = await wantedAt(0);
+		const back = await wantedAt(4);
+		await ask(9);
+		const more = await wantedAt(0);
+
+		assert.deepEqual([enough, raised, less, raisedAgain, back, more], [2, 3, 1, 4, undefined, 9]);
 	});
 
 	test('keeps what a member asked for until enough of it comes in', async ({ assert }) => {
@@ -1116,6 +1155,35 @@ test.group('Inventory operations', (group) => {
 		assert.deepEqual(after, before);
 		assert.deepEqual(undone, []);
 		assert.deepEqual(asked, [{ quantity: 1, asked_by: 'member' }]);
+	});
+
+	test('keeps the item of a member when the removal that raised it is undone', async ({ assert }) => {
+		const { ada, householdId } = await sharedKitchen();
+		const addIngredient = await app.container.make(AddIngredient);
+		const addItems = await app.container.make(AddShoppingItems);
+		const removeBatch = await app.container.make(RemoveIngredientBatch);
+		const restoreBatch = await app.container.make(RestoreIngredientBatch);
+		const rice = { name: 'Riz', unit: 'piece', category: 'starches', state: 'dry' } as const;
+		const added = await addIngredient.execute(ada, { ...rice, householdId, quantity: 3, lowStockThreshold: 3 });
+		const { id, batches } = valueOf(added);
+		await addItems.execute(ada, { householdId, items: [{ name: 'Riz', amount: { quantity: 1, unit: 'piece' } }] });
+
+		const removal = await removeBatch.execute(ada, { householdId, id, batchId: batches[0].id });
+		const raised = await listedYogurts(id);
+		const { removed, listed } = valueOf(removal);
+		const { expiry, ...amount } = removed;
+
+		await restoreBatch.execute(ada, {
+			householdId,
+			id,
+			...amount,
+			expiresOn: expiry?.on ?? null,
+			listedId: listed?.id,
+		});
+		const undone = await listedYogurts(id);
+
+		assert.deepEqual(raised, [{ quantity: null, asked_by: 'pantry' }]);
+		assert.deepEqual(undone, raised);
 	});
 
 	test('keeps two sizes of a product in one ingredient, and says what each batch holds', async ({ assert }) => {
