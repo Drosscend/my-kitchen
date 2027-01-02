@@ -28,6 +28,13 @@ function selectText(input: HTMLInputElement | null) {
 	input?.select();
 }
 
+/**
+ * The button that had the focus is gone.
+ */
+function focusAvatars(list: HTMLDivElement | null) {
+	list?.focus({ preventScroll: true });
+}
+
 interface WelcomeHelloProps {
 	user: Data.Identity.User;
 	account: Data.Identity.AccountDetails;
@@ -131,7 +138,14 @@ export function WelcomeHello({ user, account, household }: WelcomeHelloProps) {
 						className="[&_input]:bg-card"
 					/>
 				)}
-				<AvatarPicker user={user} avatars={isShowingAll ? avatars : avatars.slice(0, FIRST_AVATAR_COUNT)} />
+				<div
+					ref={isShowingAll ? focusAvatars : undefined}
+					tabIndex={-1}
+					data-all={isShowingAll ? '' : undefined}
+					className="-m-2 p-2 outline-none data-all:aspect-2/1 data-all:overflow-y-auto data-all:overscroll-contain data-all:mask-b-from-85% data-all:pb-8 md:data-all:aspect-9/4"
+				>
+					<AvatarPicker user={user} avatars={isShowingAll ? avatars : avatars.slice(0, FIRST_AVATAR_COUNT)} />
+				</div>
 				{!isShowingAll && (
 					<Button variant="link" className="self-start px-0" onClick={() => setShowingAll(true)}>
 						{t('welcome.hello.all_avatars', { count: avatars.length })}
