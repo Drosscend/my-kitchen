@@ -36,8 +36,21 @@ export class GestureQueue {
 		this.#userId = userId;
 	}
 
+	/**
+	 * A patch replaces the one that waits to change the same fields of the same thing, unless a gesture of another kind
+	 * came between them. On other fields each one leaves, or the refusal of one would take the other away.
+	 */
 	add(gesture: Gesture) {
-		this.#store([...this.gestures, gesture]);
+		const gestures = this.gestures;
+		const lastOther = gestures.findLastIndex(({ method }) => method !== 'patch');
+
+		const isReplaced = ({ url, data }: Gesture, index: number) =>
+			gesture.method === 'patch' &&
+			index > lastOther &&
+			url === gesture.url &&
+			Object.keys(Object(data)).every((field) => field in Object(gesture.data));
+
+		this.#store([...gestures.filter((former, index) => !isReplaced(former, index)), gesture]);
 	}
 
 	/**

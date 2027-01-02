@@ -344,6 +344,24 @@ test.group('Offline client', (group) => {
 		assert.lengthOf(held(storage), 1);
 	});
 
+	test('replaces a change of the same field, except around a gesture of another kind', async ({ assert, cleanup }) => {
+		const { storage } = fakeBrowser(cleanup);
+		const client = newClient();
+		await client.firstPage();
+		serve(() => null);
+		await client.request(write('patch', `${LIST}/milk`, { taken: true }));
+		await client.request(write('patch', `${LIST}/milk`, { wanted: 2 }));
+		await client.request(write('patch', `${LIST}/bread`, { taken: true }));
+		await client.request(write('patch', `${LIST}/milk`, { taken: false }));
+		await client.request(write('post'));
+		await client.request(write('patch', `${LIST}/milk`, { taken: true }));
+
+		assert.deepEqual(
+			held(storage).map(({ data }) => data),
+			[{ wanted: 2 }, { taken: true }, { taken: false }, {}, { taken: true }],
+		);
+	});
+
 	test('sends what waits as soon as a page opens', async ({ assert, cleanup }) => {
 		const { page, storage } = fakeBrowser(cleanup);
 		const client = newClient();
@@ -373,15 +391,15 @@ test.group('Offline client', (group) => {
 			return isLost ? isSecondMade.promise.then(() => null) : page;
 		});
 
-		const ticked = client.request(write('patch', `${LIST}/milk`, { taken: true }));
-		const unticked = client.request(write('patch', `${LIST}/milk`, { taken: false }));
+		const ticked = client.request(write('patch', `${LIST}/milk`));
+		const removed = client.request(write('delete', `${LIST}/milk`));
 		isSecondMade.resolve();
-		await Promise.all([ticked, unticked]);
+		await Promise.all([ticked, removed]);
 		await new Promise((resolve) => setTimeout(resolve, 50));
 
 		assert.deepEqual(
-			exchanges.filter(({ method }) => method === 'patch').map(({ data }) => data),
-			[{ taken: true }, { taken: true }, { taken: false }],
+			exchanges.filter(({ method }) => method !== 'get').map(({ method }) => method),
+			['patch', 'patch', 'delete'],
 		);
 	});
 
