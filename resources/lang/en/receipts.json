@@ -26,6 +26,7 @@
 	"store": "{count, plural, =0 {Record the purchase} one {Put away # product} other {Put away # products}}",
 	"edit_payment": "Edit the shop, the date and the total",
 	"sum_differs": "The lines add up to {sum}",
+	"other_product": "Other…",
 	"edit_line": "Receipt line",
 	"price": "Price paid",
 	"remove_line": "Remove this line",

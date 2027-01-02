@@ -26,6 +26,7 @@
 	"store": "{count, plural, =0 {Registra l’acquisto} one {Riponi # prodotto} other {Riponi # prodotti}}",
 	"edit_payment": "Modifica il negozio, la data e il totale",
 	"sum_differs": "Le righe fanno {sum} in tutto",
+	"other_product": "Altro…",
 	"edit_line": "Riga dello scontrino",
 	"price": "Prezzo pagato",
 	"remove_line": "Rimuovi questa riga",

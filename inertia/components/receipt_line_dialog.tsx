@@ -33,7 +33,7 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 	const options = useCatalogOptions(catalog);
 	const settings = useInventorySettings();
 	const format = useMoneyFormat(settings.currency);
-	const [draft, setDraft] = useState(line);
+	const [draft, setDraft] = useState(() => (line.choices.length > 0 ? { ...line, name: '' } : line));
 	const [choice, setChoice] = useState(() => choiceOf(line.amount));
 	const [price, setPrice] = useState(() => format.field(line.price));
 	const cents = settings.tracksPrices ? parseMoney(price) : line.price;
@@ -82,7 +82,14 @@ function ReceiptLineForm({ line, pantry, catalog, onSave, onRemove }: ReceiptLin
 				event.preventDefault();
 
 				if (cents !== null && draft.name.trim()) {
-					onSave({ ...draft, name: draft.name.trim(), amount: amountOfChoice(choice), price: cents, isSure: true });
+					onSave({
+						...draft,
+						name: draft.name.trim(),
+						amount: amountOfChoice(choice),
+						price: cents,
+						isSure: true,
+						choices: [],
+					});
 				}
 			}}
 			className="flex flex-col gap-4"

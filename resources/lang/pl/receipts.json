@@ -26,6 +26,7 @@
 	"store": "{count, plural, =0 {Zapisz zakup} one {Schowaj # produkt} few {Schowaj # produkty} many {Schowaj # produktów} other {Schowaj # produktu}}",
 	"edit_payment": "Zmień sklep, datę i sumę",
 	"sum_differs": "Pozycje dają razem {sum}",
+	"other_product": "Inny…",
 	"edit_line": "Pozycja z paragonu",
 	"price": "Zapłacona cena",
 	"remove_line": "Usuń tę pozycję",

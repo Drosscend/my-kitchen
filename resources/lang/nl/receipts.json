@@ -26,6 +26,7 @@
 	"store": "{count, plural, =0 {Aankoop noteren} one {# product opbergen} other {# producten opbergen}}",
 	"edit_payment": "Winkel, datum en totaal wijzigen",
 	"sum_differs": "De regels zijn samen {sum}",
+	"other_product": "Ander…",
 	"edit_line": "Regel van de kassabon",
 	"price": "Betaalde prijs",
 	"remove_line": "Deze regel verwijderen",

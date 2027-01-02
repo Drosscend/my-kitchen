@@ -5,6 +5,7 @@ import { type ReactNode, useState } from 'react';
 import { isSameName } from '#core/text';
 import { BasketNotFound } from '~/components/basket_not_found';
 import { CategoryMark } from '~/components/category_mark';
+import { Chip } from '~/components/chip';
 import { ConfirmDeleteDialog } from '~/components/confirm_delete_dialog';
 import { DialogSheet, DialogSheetContent } from '~/components/dialog_sheet';
 import { FloatingBar } from '~/components/floating_bar';
@@ -52,6 +53,7 @@ function linkedTo(line: CheckedLine, { id, name, productId, category, state }: B
 		state,
 		isFood: canExpire(category),
 		isStocked: true,
+		choices: [],
 		unlinked: { ...line, itemId: null },
 	};
 }
@@ -62,16 +64,17 @@ interface LineRowProps {
 	onStock: (isStocked: boolean) => void;
 	onEdit: () => void;
 	onUnlink: () => void;
+	onChoose: (choice: ReceiptLine['choices'][number]) => void;
 }
 
-function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink }: LineRowProps) {
+function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink, onChoose }: LineRowProps) {
 	const settings = useInventorySettings();
 	const t = useTranslate();
 	const quantities = useQuantityFormat();
 	const { money } = useMoneyFormat(settings.currency);
 
 	return (
-		<li className="flex items-center">
+		<li className="flex flex-wrap items-center">
 			<Checkbox
 				aria-label={t('receipts.store_line', { name: line.name })}
 				checked={line.isStocked}
@@ -88,7 +91,7 @@ function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink }: LineRow
 				<span className="min-w-0 flex-1">
 					<span className="block text-base leading-snug font-semibold wrap-break-word">{line.name}</span>
 					<span className="block truncate text-muted-foreground">
-						{line.isSure ? quantities.toBuy(line.amount) : line.text}
+						{line.isSure || line.choices.length > 0 ? quantities.toBuy(line.amount) : line.text}
 					</span>
 					{(line.unlinked || isGrouped) && line.isSure && (
 						<span className="block truncate text-muted-foreground">{line.text}</span>
@@ -108,6 +111,23 @@ function LineRow({ line, isGrouped = false, onStock, onEdit, onUnlink }: LineRow
 				>
 					<UnlinkIcon />
 				</Button>
+			)}
+			{line.choices.length > 0 && (
+				<div className="flex w-full flex-wrap gap-2 pb-3 pl-9">
+					{line.choices.map((choice) => (
+						<Chip
+							key={choice.productId ?? choice.name}
+							pressed={false}
+							className="max-w-full"
+							onPressedChange={() => onChoose(choice)}
+						>
+							<span className="truncate">{choice.name}</span>
+						</Chip>
+					))}
+					<Chip pressed={false} onPressedChange={onEdit}>
+						{t('receipts.other_product')}
+					</Chip>
+				</div>
 			)}
 		</li>
 	);
@@ -182,11 +202,15 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 	const sum = lines.reduce((amount, { price }) => amount + price, 0);
 	const stocked = lines.filter(({ isStocked }) => isStocked);
 	const unsure = lines.filter(({ isSure }) => !isSure);
+	const undecided = lines.filter(({ choices }) => choices.length > 0);
 	const listed = lines.filter(({ isSure, itemId }) => isSure && itemId !== null);
 	const others = lines.filter(({ isSure, itemId }) => isSure && itemId === null);
 
 	const notFound = receipt.basket.filter((item) =>
-		lines.every(({ itemId, name }) => itemId !== item.id && !isSameName(name, item.name)),
+		lines.every(
+			({ itemId, name, choices }) =>
+				itemId !== item.id && !isSameName(name, item.name) && choices.every((choice) => choice.itemId !== item.id),
+		),
 	);
 
 	const products = groupLines(stocked, ({ state }) => state);
@@ -243,6 +267,11 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 				isGrouped={isGrouped}
 				onStock={(isStocked) => stock([line.key], isStocked)}
 				onEdit={() => setEditedKey(line.key)}
+				onChoose={(choice) =>
+					setLines((current) =>
+						current.map((item) => (item.key === line.key ? { ...item, ...choice, isSure: true, choices: [] } : item)),
+					)
+				}
 				onUnlink={() => setLines((current) => current.map((item) => (item.key === line.key && item.unlinked) || item))}
 			/>
 		);
@@ -367,11 +396,13 @@ export default function CheckReceipt({ receipt, pantry, shops, catalog }: PagePr
 					<Button
 						size="lg"
 						className="flex-1"
-						disabled={processing || lines.length === 0}
+						disabled={processing || lines.length === 0 || undecided.length > 0}
 						onClick={() => (asksForDates ? setDating(true) : store())}
 					>
 						<PackageCheckIcon data-icon="inline-start" />
-						{t('receipts.store', { count: products.length })}
+						{undecided.length > 0
+							? t('receipts.lines_to_check', { count: undecided.length })
+							: t('receipts.store', { count: products.length })}
 					</Button>
 				</FloatingBar>
 				<ReceiptPaymentDialog

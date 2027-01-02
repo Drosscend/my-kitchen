@@ -23,6 +23,8 @@ import { valueOf } from '#tests/helpers/results';
 import { resetState } from '#tests/helpers/state';
 import { createUser } from '#tests/helpers/users';
 import type { PantryProduct } from '#inventory/domain/pantry_product';
+import type { RememberedLine } from '#inventory/domain/receipt';
+import type { RawReceipt } from '#inventory/domain/receipt_schema';
 
 const FILES = [{ mediaType: 'image/jpeg', data: 'cGhvdG8=' } as const];
 
@@ -86,6 +88,21 @@ async function stockAndList() {
 	return { quantities: batches.map(({ quantity }) => quantity), listed: items.map(({ name }) => name) };
 }
 
+/**
+ * Aldi prints all its sauces alike.
+ */
+function sauceReceipt(prices: number[], basketItem: string | null = null): RawReceipt {
+	const line = { ...CHICKEN_LINE, text: 'SAUCES POUR PATES 400 ML', product: null, basketItem, name: 'Sauce' };
+
+	return { ...RECEIPT, shop: 'Aldi', lines: prices.map((price) => ({ ...line, price })) };
+}
+
+function sauce(tripId: string, name: string): RememberedLine {
+	const text = 'SAUCES POUR PATES 400 ML';
+
+	return { tripId, shop: 'Aldi', text, ingredientId: null, name, category: 'condiments', isFood: true };
+}
+
 test.group('Reading checked', () => {
 	const product: PantryProduct = {
 		id: 'chicken',
@@ -138,6 +155,7 @@ test.group('Reading checked', () => {
 		const line = { ...CHICKEN_LINE, product: null, basketItem: 'Volaille', name: 'Volaille', isSure: false };
 
 		const remembered = {
+			tripId: 'trip',
 			shop: 'Carrefour Market',
 			text: line.text,
 			ingredientId: null,
@@ -149,13 +167,67 @@ test.group('Reading checked', () => {
 		const linesOf = (shop: string) =>
 			checkedReceipt(
 				{ ...RECEIPT, shop, lines: [line] },
-				{ products: [], basket: [{ id: 'item', name: 'Volaille' }], remembered: [remembered] },
+				{
+					products: [],
+					basket: [{ id: 'item', name: 'Volaille', ingredientId: null, state: 'fresh' }],
+					remembered: [remembered],
+				},
 				'2026-12-30',
 			).lines;
 
 		assert.containsSubset(linesOf('CARREFOUR CITY'), [{ name: 'Pintade', isSure: true, itemId: 'item' }]);
 		assert.containsSubset(linesOf('Lidl'), [{ name: 'Volaille', isSure: false, itemId: 'item' }]);
 	});
+
+	test('asks for the product when one receipt had several under the same text, the last one first', ({ assert }) => {
+		const [line] = sauceReceipt([115]).lines;
+		const remembered = [sauce('later', 'Arrabbiata'), sauce('first', 'Basquaise'), sauce('first', 'Arrabbiata')];
+
+		const { lines } = checkedReceipt(sauceReceipt([115]), { products: [], basket: [], remembered }, '2026-12-17');
+
+		assert.containsSubset(lines, [{ name: line.text, productId: null, isSure: false, itemId: null }]);
+		assert.deepEqual(
+			lines[0].choices?.map(({ name }) => name),
+			['Arrabbiata', 'Basquaise'],
+		);
+	});
+
+	test('takes a product stored otherwise on a later receipt for a correction', ({ assert }) => {
+		const remembered = [sauce('later', 'Arrabbiata'), sauce('first', 'Basquaise'), sauce('first', 'Basquaise')];
+
+		const { lines } = checkedReceipt(sauceReceipt([115]), { products: [], basket: [], remembered }, '2026-12-17');
+
+		assert.containsSubset(lines, [{ name: 'Arrabbiata', isSure: true }]);
+		assert.isUndefined(lines[0].choices);
+	});
+
+	test('lets the basket settle lines printed alike: {title}')
+		.with([
+			{ title: 'one of each', prices: [115, 115], taken: ['Basquaise', 'Arrabbiata'], isSettled: true },
+			{ title: 'the only one taken', prices: [115], taken: ['Basquaise'], isSettled: true },
+			{ title: 'one line for two', prices: [115], taken: ['Basquaise', 'Arrabbiata'], isSettled: false },
+			{ title: 'two lines for one', prices: [115, 115], taken: ['Basquaise'], isSettled: false },
+			{ title: 'not at the same price', prices: [115, 230], taken: ['Basquaise', 'Arrabbiata'], isSettled: false },
+			{ title: 'an old receipt', prices: [115], taken: ['Basquaise'], today: '2026-12-30', isSettled: false },
+			{ title: 'a new sauce', prices: [115], taken: ['Basquaise', 'Pesto'], basketItem: 'Pesto', isSettled: false },
+		])
+		.run(({ assert }, { prices, taken, basketItem = null, today: day = '2026-12-17', isSettled }) => {
+			const remembered = [sauce('trip', 'Arrabbiata'), sauce('trip', 'Basquaise')];
+			const basket = taken.map((name) => ({ id: name, name, ingredientId: null, state: 'dry' as const }));
+
+			const { lines } = checkedReceipt(sauceReceipt(prices, basketItem), { products: [], basket, remembered }, day);
+
+			assert.isTrue(
+				lines.every(({ isSure, choices }) => isSure === isSettled && (choices === undefined) === isSettled),
+			);
+
+			if (isSettled) {
+				assert.sameMembers(
+					lines.map(({ itemId }) => itemId),
+					taken,
+				);
+			}
+		});
 
 	test('takes the sum of the lines for a total cut off the picture', ({ assert }) => {
 		const lines = [CHICKEN_LINE, { ...CHICKEN_LINE, price: 101 }];
@@ -501,6 +573,48 @@ test.group('Receipts', (group) => {
 		assert.deepEqual(
 			receipt?.lines.map(({ itemId }) => itemId),
 			[milk, detergent],
+		);
+	});
+
+	test('offers three products at most under a text that stands for several, those of the list first', async ({
+		assert,
+	}) => {
+		const { ada, household, householdId } = await kitchen();
+		const storeReceipt = await app.container.make(StoreReceipt);
+		const addItems = await app.container.make(AddShoppingItems);
+		const updateItem = await app.container.make(UpdateShoppingItem);
+		const receiptQuery = await app.container.make(ReceiptQuery);
+		const { text } = sauceReceipt([115]).lines[0];
+		const names = ['Sauce basilic', 'Sauce arrabbiata', 'Sauce basquaise', 'Sauce pesto', 'Sauce ricotta'];
+
+		const stored = await storeReceipt.execute(ada, {
+			householdId,
+			shop: { name: 'Aldi', town: 'Gimont' },
+			boughtOn: '2026-11-01',
+			total: null,
+			lines: names.map((name) => ({ ...BOUGHT_CHICKEN, text, name, category: 'condiments', state: 'dry' })),
+		});
+
+		await addItems.execute(ada, {
+			householdId,
+			items: [{ name: 'Sauce basilic' }, { name: 'Sauce arrabbiata' }, { name: 'Sauce basquaise' }],
+		});
+
+		const items = await db.selectFrom('shopping_items').select(['id', 'name']).execute();
+		const idOf = (name: string) => items.find((item) => item.name === name)?.id ?? '';
+		const taken = { quantity: 400, unit: 'mL', container: 'jar', size: 400 } as const;
+		await updateItem.execute(ada, { householdId, id: idOf('Sauce basquaise'), taken });
+		await updateItem.execute(ada, { householdId, id: idOf('Sauce basilic'), taken });
+		fakeReceiptReader(ok({ ...sauceReceipt([115]), boughtOn: today(ada.timeZone) }));
+		const readReceipt = await app.container.make(ReadReceipt);
+		const reading = await readReceipt.execute(ada, { householdId, files: FILES });
+
+		const receipt = await receiptQuery.execute(ada, household, valueOf(reading).id);
+
+		assert.isTrue(stored.ok);
+		assert.deepEqual(
+			receipt?.lines[0].choices.map(({ name, itemId }) => [name, itemId]),
+			['Sauce basquaise', 'Sauce basilic', 'Sauce arrabbiata'].map((name) => [name, idOf(name)]),
 		);
 	});
 

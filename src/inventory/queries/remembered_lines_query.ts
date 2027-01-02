@@ -28,6 +28,7 @@ export class RememberedLinesQuery {
 			.selectFrom('shopping_trip_items')
 			.innerJoin('shopping_trips', 'shopping_trips.id', 'shopping_trip_items.trip_id')
 			.select([
+				'shopping_trip_items.trip_id as tripId',
 				'shopping_trips.shop',
 				'shopping_trip_items.text',
 				'shopping_trip_items.ingredient_id as ingredientId',

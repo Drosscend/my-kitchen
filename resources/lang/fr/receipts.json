@@ -26,6 +26,7 @@
 	"store": "{count, plural, =0 {Noter l’achat} one {Ranger # produit} other {Ranger # produits}}",
 	"edit_payment": "Modifier le magasin, la date et le total",
 	"sum_differs": "Les lignes font {sum} en tout",
+	"other_product": "Autre…",
 	"edit_line": "Ligne du ticket",
 	"price": "Prix payé",
 	"remove_line": "Retirer cette ligne",

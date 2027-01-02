@@ -105,7 +105,7 @@ export class ReadReceipt {
 		}
 
 		const names = new Set([...items.filter(({ taken }) => !taken), ...products].map(({ name }) => name));
-		const basket = items.flatMap(({ taken, ...item }) => (taken ? { id: item.id, name: item.name, taken } : []));
+		const basket = items.flatMap(({ taken, ...item }) => (taken ? { ...item, taken } : []));
 		const raw = await this.reader.read(files, { products: [...names], basket, shops }, actor.locale);
 
 		if (!raw.ok) {
