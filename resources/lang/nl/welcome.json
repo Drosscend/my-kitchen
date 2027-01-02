@@ -79,5 +79,37 @@
 		"invite": "Uitnodigen",
 		"link": "Link delen",
 		"sent": "Uitnodiging verstuurd"
+	},
+	"assistant": {
+		"title": "En met je favoriete AI?",
+		"lead": "Je praat er gewoon mee, en die <mark>leest je voorraad en werkt hem bij</mark> voor jou.",
+		"tip_cook": "“Wat kook ik vanavond met wat snel op moet?”",
+		"tip_photo": "“Hier is een foto van mijn boodschappen, ruim ze op.”",
+		"tip_list": "“Maak mijn lijst voor de week.”",
+		"choice": "Je AI",
+		"other": "Een andere",
+		"connect": "{assistant} koppelen",
+		"connect_other": "Je AI koppelen",
+		"access": "Die heeft toegang tot je voorraad, boodschappen en recepten. Je trekt de toegang in wanneer je wilt.",
+		"on_computer": "ChatGPT koppel je op een computer: je vindt het in je account.",
+		"claude": {
+			"open": "Claude gaat open, <mark>alles is al ingevuld</mark>: tik twee keer op “Continue”.",
+			"connect": "Tik op “Connect”."
+		},
+		"allow": "Kies “Toestaan” en kom hier terug.",
+		"chatgpt": {
+			"open": "Klik in de plugins van ChatGPT op “Add” en dan op “Add custom MCP server”.",
+			"paste": "Geef het een naam en <mark>plak het adres, dat al gekopieerd is</mark>.",
+			"create": "Vink “I understand” aan en kies “Create as a plugin”.",
+			"connect": "Klik op “Connect”, dan op “Toestaan”, en kom hier terug."
+		},
+		"any": {
+			"open": "Open de connectoren, of MCP-servers, in de instellingen van je AI.",
+			"paste": "<mark>Plak het adres, dat al gekopieerd is</mark>."
+		},
+		"waiting": "We wachten op je toestemming…",
+		"change": "Andere AI kiezen",
+		"connected": "{assistant} is gekoppeld",
+		"connected_other": "Je AI is gekoppeld"
 	}
 }

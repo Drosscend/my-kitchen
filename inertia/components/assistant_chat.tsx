@@ -32,14 +32,14 @@ function UserMessage({ children }: { children: ReactNode }) {
 	);
 }
 
-export function AssistantChat() {
+export function AssistantChat({ assistant }: { assistant: string }) {
 	const t = useTranslate();
 
 	return (
 		<div className="flex flex-col overflow-hidden rounded-2xl border border-[#e5e2da] bg-[#faf9f5] font-[system-ui,sans-serif] text-[#2b2925] shadow-[0_40px_60px_-40px_rgb(41_35_30/0.5)]">
 			<div className="flex items-center justify-between border-b border-[#ebe8e0] px-4 py-3 text-sm">
 				<span className="font-medium">{t('assistant_chat.title')}</span>
-				<span className="text-[#6f6a62]">Claude</span>
+				<span className="text-[#6f6a62]">{assistant}</span>
 			</div>
 
 			<div className="flex flex-col gap-4 px-4 py-5 text-[15px] leading-relaxed sm:px-6">

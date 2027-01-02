@@ -79,5 +79,37 @@
 		"invite": "Invite",
 		"link": "Share a link",
 		"sent": "Invitation sent"
+	},
+	"assistant": {
+		"title": "And with your favourite AI?",
+		"lead": "You talk to it normally, and it <mark>reads your pantry and updates it</mark> for you.",
+		"tip_cook": "“What do I cook tonight with what’s urgent?”",
+		"tip_photo": "“Here’s a photo of my shopping, put it away.”",
+		"tip_list": "“Get my list ready for the week.”",
+		"choice": "Your AI",
+		"other": "Another one",
+		"connect": "Connect {assistant}",
+		"connect_other": "Connect your AI",
+		"access": "It can access your pantry, your shopping and your recipes. You cut its access whenever you want.",
+		"on_computer": "ChatGPT connects from a computer: you’ll find it in your account.",
+		"claude": {
+			"open": "Claude opens, <mark>everything is already filled in</mark>: press “Continue” twice.",
+			"connect": "Press “Connect”."
+		},
+		"allow": "Choose “Allow”, and come back here.",
+		"chatgpt": {
+			"open": "In ChatGPT’s plugins, press “Add”, then “Add custom MCP server”.",
+			"paste": "Give it a name and <mark>paste the address, already copied</mark>.",
+			"create": "Tick “I understand”, then “Create as a plugin”.",
+			"connect": "Press “Connect”, then “Allow”, and come back here."
+		},
+		"any": {
+			"open": "Open the connectors, or MCP servers, in the settings of your AI.",
+			"paste": "<mark>Paste the address, already copied</mark>."
+		},
+		"waiting": "Waiting for your approval…",
+		"change": "Choose another AI",
+		"connected": "{assistant} is connected",
+		"connected_other": "Your AI is connected"
 	}
 }

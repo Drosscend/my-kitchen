@@ -34,7 +34,7 @@ function PhoneCodeCard() {
 	);
 }
 
-function Notified({ vapidPublicKey, isNotified }: { vapidPublicKey: string; isNotified: boolean }) {
+function PhoneNotifications({ vapidPublicKey, isNotified }: { vapidPublicKey: string; isNotified: boolean }) {
 	const t = useTranslate();
 	const push = usePushSubscription();
 
@@ -89,7 +89,7 @@ export function WelcomePhone({ isNotified }: { isNotified: boolean }) {
 	if (isInstalled() && vapidPublicKey) {
 		return (
 			<WelcomeStep title={notificationsTitle}>
-				<Notified vapidPublicKey={vapidPublicKey} isNotified={isNotified} />
+				<PhoneNotifications vapidPublicKey={vapidPublicKey} isNotified={isNotified} />
 			</WelcomeStep>
 		);
 	}
@@ -108,7 +108,7 @@ export function WelcomePhone({ isNotified }: { isNotified: boolean }) {
 			{vapidPublicKey && (
 				<>
 					<h2 className="mt-2 text-2xl">{notificationsTitle}</h2>
-					<Notified vapidPublicKey={vapidPublicKey} isNotified={isNotified} />
+					<PhoneNotifications vapidPublicKey={vapidPublicKey} isNotified={isNotified} />
 				</>
 			)}
 		</WelcomeStep>

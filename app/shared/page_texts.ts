@@ -21,7 +21,6 @@ const SERVER_TEXTS = [
  * The texts no page behind a session shows.
  */
 const PRESENTATION_TEXTS = [
-	'assistant_chat',
 	'cooking_devices',
 	'emails_shown',
 	'faq',

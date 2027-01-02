@@ -2,14 +2,7 @@ import { CheckIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { RichText } from '~/components/rich_text';
 
-function focusUnlessFirst(title: HTMLHeadingElement | null) {
-	// The first step leaves the focus to the page: nobody moved yet.
-	if (title?.dataset.first === undefined) {
-		title?.focus({ preventScroll: true });
-	}
-}
-
-function WelcomeText({ id }: { id: string }) {
+export function WelcomeText({ id }: { id: string }) {
 	return (
 		<RichText
 			id={id}
@@ -39,12 +32,11 @@ interface WelcomeStepProps {
 	lead?: string;
 	tips?: string[];
 	intro?: ReactNode;
-	isFirst?: boolean;
 	scene?: ReactNode;
 	children?: ReactNode;
 }
 
-export function WelcomeStep({ title, lead, tips = [], intro, isFirst, scene, children }: WelcomeStepProps) {
+export function WelcomeStep({ title, lead, tips = [], intro, scene, children }: WelcomeStepProps) {
 	return (
 		<div
 			data-scene={scene ? '' : undefined}
@@ -53,12 +45,7 @@ export function WelcomeStep({ title, lead, tips = [], intro, isFirst, scene, chi
 			{scene && <div className="mx-auto w-full max-w-96 min-w-0 md:order-2 md:max-w-none">{scene}</div>}
 			<div className="flex min-w-0 flex-col gap-4 md:gap-5">
 				{intro}
-				<h1
-					ref={focusUnlessFirst}
-					tabIndex={-1}
-					data-first={isFirst ? '' : undefined}
-					className="text-3xl leading-tight outline-none md:text-5xl md:leading-none"
-				>
+				<h1 tabIndex={-1} className="text-3xl leading-tight outline-none md:text-5xl md:leading-none">
 					{title}
 				</h1>
 				{lead && (

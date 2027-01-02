@@ -136,6 +136,7 @@ export default boringnodePreset({
 			// The Button or the menu item that renders these links gives them their text.
 			files: [
 				'inertia/components/connector_guide.tsx',
+				'inertia/components/welcome_assistant.tsx',
 				'inertia/components/google_sign_in.tsx',
 				'inertia/components/language_menu.tsx',
 			],

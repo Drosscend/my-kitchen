@@ -18,7 +18,7 @@ The words of the domain, as the code and the interface use them. The kitchen bel
 
 **Phone sign-in code**: a single use, hashed link shown as a QR code on a signed-in device ("Connecter un téléphone"), valid two minutes, which signs a phone in to the same account once its user confirms. A new code, a new password or a device signed out ends it ([ADR 0023](docs/adr/0023-sign-a-phone-in-with-a-code.md)).
 
-**Welcome** ("Accueil"): the steps an account goes through once, before its pantry opens for the first time: who it is, what would help the most, what the application does, who shares the kitchen, and its phone. It is over once the step of the phone is reached, or when it is skipped. What is chosen there is saved at once. Its examples come from a made-up kitchen, never from a household ([ADR 0024](docs/adr/0024-welcome-with-the-components-of-the-application.md)).
+**Welcome** ("Accueil"): the steps an account goes through once, before its pantry opens for the first time: who it is, what would help the most, what the application does, who shares the kitchen, its assistant, and its phone. It is over once the step of the phone is reached, or when it is skipped. What is chosen there is saved at once. Its examples come from a made-up kitchen, never from a household ([ADR 0024](docs/adr/0024-welcome-with-the-components-of-the-application.md)).
 
 **Connected application**: an assistant the user authorized on the consent page to call the MCP endpoint, an OAuth connection in the code. Revoked from the account page.
 

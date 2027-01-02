@@ -40,8 +40,8 @@ export function WelcomeHello({ user, account, household, formId, onNext }: Welco
 	const [avatars] = useState(() => orderedAvatars(user.avatar));
 	const [isShowingAll, setShowingAll] = useState(false);
 
-	function save(changes: { name?: string; locale?: string }) {
-		const profile = { name: name.trim() || user.name, locale: account.locale, timeZone: account.timeZone, ...changes };
+	function save(locale = account.locale) {
+		const profile = { name: name.trim() || user.name, locale, timeZone: account.timeZone };
 
 		router.visit(
 			{ route: 'account.profile.update' },
@@ -57,13 +57,12 @@ export function WelcomeHello({ user, account, household, formId, onNext }: Welco
 
 	function saveName() {
 		if (name.trim() && name.trim() !== user.name) {
-			save({});
+			save();
 		}
 	}
 
 	return (
 		<WelcomeStep
-			isFirst
 			scene={
 				<div inert className="max-md:hidden">
 					<HouseholdMembers
@@ -85,7 +84,7 @@ export function WelcomeHello({ user, account, household, formId, onNext }: Welco
 						ariaLabel={t('account.language')}
 						options={locales.map((value) => ({ value, label: localeNames[value] }))}
 						value={account.locale}
-						onValueChange={(locale) => save({ locale })}
+						onValueChange={save}
 						triggerClassName="w-fit bg-card"
 					/>
 					{inviter && <p className="text-lg font-semibold">{t('welcome.invited', { name: inviter.name })}</p>}

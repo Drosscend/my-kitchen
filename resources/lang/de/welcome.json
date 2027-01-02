@@ -79,5 +79,37 @@
 		"invite": "Einladen",
 		"link": "Link teilen",
 		"sent": "Einladung gesendet"
+	},
+	"assistant": {
+		"title": "Und mit deiner Lieblings-KI?",
+		"lead": "Du sprichst ganz normal mit ihr, und sie <mark>liest deinen Vorrat und hält ihn aktuell</mark>.",
+		"tip_cook": "„Was koche ich heute Abend mit dem, was dringend wegmuss?“",
+		"tip_photo": "„Hier ist ein Foto von meinem Einkauf, räum ihn ein.“",
+		"tip_list": "„Mach meine Liste für die Woche fertig.“",
+		"choice": "Deine KI",
+		"other": "Eine andere",
+		"connect": "{assistant} verbinden",
+		"connect_other": "Deine KI verbinden",
+		"access": "Sie hat Zugriff auf deinen Vorrat, deinen Einkauf und deine Rezepte. Du beendest den Zugriff, wann du willst.",
+		"on_computer": "ChatGPT verbindest du am Computer: Du findest es in deinem Konto.",
+		"claude": {
+			"open": "Claude öffnet sich, <mark>alles ist schon ausgefüllt</mark>: Tippe zweimal auf „Continue“.",
+			"connect": "Tippe auf „Connect“."
+		},
+		"allow": "Wähle „Erlauben“ und komm hierher zurück.",
+		"chatgpt": {
+			"open": "Klick in den Plugins von ChatGPT auf „Add“, dann auf „Add custom MCP server“.",
+			"paste": "Gib ihm einen Namen und <mark>füge die schon kopierte Adresse ein</mark>.",
+			"create": "Hake „I understand“ an, dann „Create as a plugin“.",
+			"connect": "Klick auf „Connect“, dann auf „Erlauben“, und komm hierher zurück."
+		},
+		"any": {
+			"open": "Öffne die Konnektoren oder MCP-Server in den Einstellungen deiner KI.",
+			"paste": "<mark>Füge die schon kopierte Adresse ein</mark>."
+		},
+		"waiting": "Wir warten auf deine Zustimmung …",
+		"change": "Andere KI wählen",
+		"connected": "{assistant} ist verbunden",
+		"connected_other": "Deine KI ist verbunden"
 	}
 }

@@ -1,11 +1,13 @@
 import { useHttp, useRouter } from '@adonisjs/inertia/react';
 import { Head } from '@inertiajs/react';
 import { ArrowLeftIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { type Data } from '@generated/data';
 import { SettingsCard, SettingsRow } from '~/components/settings';
 import { Button } from '~/components/ui/button';
 import { Switch } from '~/components/ui/switch';
+import { WelcomeAssistant } from '~/components/welcome_assistant';
 import { WelcomeHello } from '~/components/welcome_hello';
 import { WelcomeHousehold } from '~/components/welcome_household';
 import { WelcomePhone } from '~/components/welcome_phone';
@@ -26,11 +28,13 @@ type PageProps = InertiaProps<{
 	overview: Data.Households.HouseholdOverview;
 	invitationLink?: string;
 	isThisDeviceNotified: boolean;
+	oauthConnections: Data.Identity.OauthConnection[];
+	mcpUrl: string;
 	sample: Data.Welcome.SampleKitchen;
 	catalog: Catalog;
 }>;
 
-type Step = 'hello' | 'reasons' | Explanation | 'household' | 'phone';
+type Step = 'hello' | 'reasons' | Explanation | 'household' | 'assistant' | 'phone';
 
 const HELLO_FORM = 'welcome-hello';
 
@@ -137,6 +141,8 @@ export default function Welcome({
 	overview,
 	invitationLink,
 	isThisDeviceNotified,
+	oauthConnections,
+	mcpUrl,
 	sample,
 	catalog,
 }: PageProps) {
@@ -144,13 +150,24 @@ export default function Welcome({
 	const router = useRouter();
 	const finishing = useHttp({ route: 'welcome.finish' });
 	const isGuest = !overview.canManage;
+	const page = useRef<HTMLElement>(null);
 	const [step, setStep] = useState<Step>('hello');
 	const [reasons, setReasons] = useState<Explanation[]>([]);
 
 	// What would help the most is explained first.
 	const explanations = EXPLANATIONS.toSorted((a, b) => Number(reasons.includes(b)) - Number(reasons.includes(a)));
-	const steps: Step[] = ['hello', 'reasons', ...explanations, ...(isGuest ? [] : ['household' as const]), 'phone'];
+
+	const steps: Step[] = [
+		'hello',
+		'reasons',
+		...explanations,
+		...(isGuest ? [] : ['household' as const]),
+		'assistant',
+		'phone',
+	];
+
 	const index = steps.indexOf(step);
+	const explanation = EXPLANATIONS.find((name) => name === step);
 	const pantry = { route: 'households.section', routeParams: { section: 'inventory' } } as const;
 
 	function go(to: Step) {
@@ -163,8 +180,9 @@ export default function Welcome({
 			void finishing.submit().catch(() => undefined);
 		}
 
-		setStep(to);
+		flushSync(() => setStep(to));
 		window.scrollTo(0, 0);
+		page.current?.querySelector('h1')?.focus({ preventScroll: true });
 	}
 
 	async function leave() {
@@ -179,7 +197,7 @@ export default function Welcome({
 	return (
 		<>
 			<Head title={t('welcome.page')} />
-			<main className="mx-auto flex min-h-dvh max-w-280 flex-col px-5 pt-[env(safe-area-inset-top)] md:px-8">
+			<main ref={page} className="mx-auto flex min-h-dvh max-w-280 flex-col px-5 pt-[env(safe-area-inset-top)] md:px-8">
 				<div className="flex h-16 shrink-0 items-center justify-between md:h-20">
 					<span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight font-stretch-[88%]">
 						<img src="/logo.svg" alt="" className="size-8" />
@@ -207,19 +225,17 @@ export default function Welcome({
 					/>
 				)}
 				{step === 'reasons' && <WelcomeReasons firstName={user.name} reasons={reasons} onChange={setReasons} />}
-				{EXPLANATIONS.map(
-					(explanation) =>
-						step === explanation && (
-							<WelcomeExplanation
-								key={explanation}
-								explanation={explanation}
-								isGuest={isGuest}
-								sample={sample}
-								catalog={catalog}
-							/>
-						),
+				{explanation && (
+					<WelcomeExplanation
+						key={explanation}
+						explanation={explanation}
+						isGuest={isGuest}
+						sample={sample}
+						catalog={catalog}
+					/>
 				)}
 				{step === 'household' && <WelcomeHousehold household={overview} invitationLink={invitationLink} />}
+				{step === 'assistant' && <WelcomeAssistant connections={oauthConnections} mcpUrl={mcpUrl} />}
 				{step === 'phone' && <WelcomePhone isNotified={isThisDeviceNotified} />}
 
 				<div className="sticky bottom-0 -mx-5 mt-6 flex flex-col gap-2 bg-background px-5 pt-1 pb-[calc(1rem+env(safe-area-inset-bottom))] md:flex-row-reverse md:items-center md:justify-between md:bg-transparent md:pb-6">
@@ -227,7 +243,7 @@ export default function Welcome({
 						{steps.map((name, position) => (
 							<button
 								key={name}
-								type={step === 'hello' ? 'submit' : 'button'}
+								type="button"
 								aria-label={t('welcome.step', { step: position + 1, count: steps.length })}
 								aria-current={name === step ? 'step' : undefined}
 								onClick={() => go(name)}
@@ -255,7 +271,6 @@ export default function Welcome({
 							</Button>
 						) : (
 							<Button
-								key={step === 'hello' ? 'submit' : 'next'}
 								type={step === 'hello' ? 'submit' : 'button'}
 								form={step === 'hello' ? HELLO_FORM : undefined}
 								size="lg"

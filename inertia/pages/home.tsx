@@ -184,7 +184,7 @@ export default function Home({ mcpUrl, seo }: PageProps) {
 			<section className="py-16 sm:py-24">
 				<div className="page-width flex flex-col gap-16 sm:gap-20">
 					<div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
-						<AssistantChat />
+						<AssistantChat assistant="Claude" />
 						<div className="flex flex-col gap-5 lg:sticky lg:top-8">
 							<h2 className="text-4xl sm:text-5xl">{t('home.assistant.title')}</h2>
 							<p className="text-lg text-muted-foreground">{t('home.assistant.text')}</p>

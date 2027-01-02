@@ -79,5 +79,37 @@
 		"invite": "Convidar",
 		"link": "Compartilhar um link",
 		"sent": "Convite enviado"
+	},
+	"assistant": {
+		"title": "E com a sua IA favorita?",
+		"lead": "Você fala com ela normalmente, e ela <mark>lê sua despensa e a atualiza</mark> para você.",
+		"tip_cook": "“O que eu cozinho hoje com o que é urgente?”",
+		"tip_photo": "“Aqui está uma foto das minhas compras, guarde tudo.”",
+		"tip_list": "“Prepare minha lista para a semana.”",
+		"choice": "Sua IA",
+		"other": "Outra",
+		"connect": "Conectar {assistant}",
+		"connect_other": "Conectar sua IA",
+		"access": "Ela acessa sua despensa, suas compras e suas receitas. Você corta o acesso quando quiser.",
+		"on_computer": "O ChatGPT se conecta pelo computador: você o encontra na sua conta.",
+		"claude": {
+			"open": "O Claude abre, <mark>tudo já está preenchido</mark>: toque duas vezes em “Continue”.",
+			"connect": "Toque em “Connect”."
+		},
+		"allow": "Escolha “Autorizar” e volte aqui.",
+		"chatgpt": {
+			"open": "Nos plugins do ChatGPT, clique em “Add” e depois em “Add custom MCP server”.",
+			"paste": "Dê um nome e <mark>cole o endereço, já copiado</mark>.",
+			"create": "Marque “I understand” e depois “Create as a plugin”.",
+			"connect": "Clique em “Connect”, depois em “Autorizar”, e volte aqui."
+		},
+		"any": {
+			"open": "Abra os conectores, ou servidores MCP, nas configurações da sua IA.",
+			"paste": "<mark>Cole o endereço, já copiado</mark>."
+		},
+		"waiting": "Aguardando sua autorização…",
+		"change": "Trocar de IA",
+		"connected": "{assistant} está conectado",
+		"connected_other": "Sua IA está conectada"
 	}
 }

@@ -1,10 +1,11 @@
 import { ExternalLinkIcon } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { Chip } from '~/components/chip';
-import { CopyButton } from '~/components/copy_button';
+import { ConnectorAddress } from '~/components/connector_address';
 import { RichText } from '~/components/rich_text';
 import { Button } from '~/components/ui/button';
 import { ToggleGroup } from '~/components/ui/toggle-group';
+import { CHATGPT_PLUGINS_URL, claudeConnectorUrl } from '~/lib/assistants';
 import { trackEvent } from '~/lib/track_event';
 import { useTranslate } from '~/lib/translate';
 
@@ -16,7 +17,7 @@ function Label({ children }: { children: ReactNode }) {
 	);
 }
 
-function Steps({ children }: { children: ReactNode }) {
+export function ConnectorSteps({ children }: { children: ReactNode }) {
 	return (
 		<ol className="grid gap-4 [counter-reset:step] *:relative *:pl-11 *:leading-relaxed *:[counter-increment:step] *:before:absolute *:before:top-0 *:before:left-0 *:before:grid *:before:size-8 *:before:place-items-center *:before:rounded-full *:before:border-2 *:before:border-primary *:before:text-sm *:before:font-extrabold *:before:text-primary *:before:content-[counter(step)]">
 			{children}
@@ -27,12 +28,6 @@ function Steps({ children }: { children: ReactNode }) {
 export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?: boolean }) {
 	const t = useTranslate();
 	const [assistant, setAssistant] = useState<'claude' | 'chatgpt'>('claude');
-
-	const claudeLink = `https://claude.ai/customize/connectors?${new URLSearchParams({
-		modal: 'add-custom-connector',
-		connectorName: 'Mon Garde-Manger',
-		connectorUrl: mcpUrl,
-	})}`;
 
 	return (
 		<div
@@ -54,27 +49,13 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 					<Chip value="chatgpt">ChatGPT</Chip>
 				</ToggleGroup>
 
-				<div className="flex flex-col gap-2">
-					<p className="text-sm font-medium">{t('connector.address')}</p>
-					<div className="flex items-center gap-2">
-						<code className="min-w-0 flex-1 truncate rounded-md bg-card px-3 py-2.5 font-mono text-sm shadow-[inset_0_0_0_1px_var(--color-input)]">
-							{mcpUrl}
-						</code>
-						<CopyButton
-							text={() => mcpUrl}
-							onCopy={() => trackEvent('connector-copy', { assistant })}
-							label={t('connector.copy_address')}
-						>
-							{t('connector.copy')}
-						</CopyButton>
-					</div>
-				</div>
+				<ConnectorAddress mcpUrl={mcpUrl} assistant={assistant} />
 
 				{assistant === 'claude' ? (
 					<Button
 						size="lg"
 						className="w-fit px-5"
-						render={<a href={claudeLink} target="_blank" rel="noreferrer" />}
+						render={<a href={claudeConnectorUrl(mcpUrl)} target="_blank" rel="noreferrer" />}
 						onClick={() => trackEvent('connector-open', { assistant })}
 					>
 						{t('connector.add_to_claude')} <ExternalLinkIcon data-icon="inline-end" />
@@ -83,7 +64,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 					<Button
 						size="lg"
 						className="w-fit px-5"
-						render={<a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer" />}
+						render={<a href={CHATGPT_PLUGINS_URL} target="_blank" rel="noreferrer" />}
 						onClick={() => trackEvent('connector-open', { assistant })}
 					>
 						{t('connector.open_chatgpt')} <ExternalLinkIcon data-icon="inline-end" />
@@ -97,7 +78,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 			>
 				{assistant === 'claude' ? (
 					<>
-						<Steps>
+						<ConnectorSteps>
 							<li>
 								<RichText id="connector.claude.open" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
@@ -113,12 +94,12 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 							<li>
 								<RichText id="connector.claude.use" values={{ icon: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
-						</Steps>
+						</ConnectorSteps>
 						<p className="mt-6 border-t pt-4 text-sm text-muted-foreground">{t('connector.claude.free')}</p>
 					</>
 				) : (
 					<>
-						<Steps>
+						<ConnectorSteps>
 							<li>
 								<RichText id="connector.chatgpt.open" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
@@ -134,7 +115,7 @@ export function ConnectorGuide({ mcpUrl, embedded }: { mcpUrl: string; embedded?
 							<li>
 								<RichText id="connector.chatgpt.use" values={{ label: (chunks) => <Label>{chunks}</Label> }} />
 							</li>
-						</Steps>
+						</ConnectorSteps>
 						<p className="mt-6 border-t pt-4 text-sm text-muted-foreground">{t('connector.chatgpt.free')}</p>
 					</>
 				)}

@@ -79,5 +79,37 @@
 		"invite": "Zaproś",
 		"link": "Udostępnij link",
 		"sent": "Zaproszenie wysłane"
+	},
+	"assistant": {
+		"title": "A z twoją ulubioną AI?",
+		"lead": "Rozmawiasz z nią normalnie, a ona <mark>czyta twoją spiżarnię i ją aktualizuje</mark>.",
+		"tip_cook": "„Co ugotować dziś z tego, co pilne?”",
+		"tip_photo": "„Oto zdjęcie moich zakupów, odłóż je na miejsce.”",
+		"tip_list": "„Przygotuj moją listę na tydzień.”",
+		"choice": "Twoja AI",
+		"other": "Inna",
+		"connect": "Połącz {assistant}",
+		"connect_other": "Połącz swoją AI",
+		"access": "Ma dostęp do spiżarni, zakupów i przepisów. Odbierzesz go, kiedy zechcesz.",
+		"on_computer": "ChatGPT łączy się z komputera: znajdziesz go na swoim koncie.",
+		"claude": {
+			"open": "Claude się otwiera, <mark>wszystko jest już wypełnione</mark>: naciśnij dwa razy „Continue”.",
+			"connect": "Naciśnij „Connect”."
+		},
+		"allow": "Wybierz „Zezwól” i wróć tutaj.",
+		"chatgpt": {
+			"open": "We wtyczkach ChatGPT naciśnij „Add”, a potem „Add custom MCP server”.",
+			"paste": "Nadaj nazwę i <mark>wklej skopiowany już adres</mark>.",
+			"create": "Zaznacz „I understand”, a potem „Create as a plugin”.",
+			"connect": "Naciśnij „Connect”, potem „Zezwól”, i wróć tutaj."
+		},
+		"any": {
+			"open": "Otwórz konektory lub serwery MCP w ustawieniach swojej AI.",
+			"paste": "<mark>Wklej skopiowany już adres</mark>."
+		},
+		"waiting": "Czekamy na twoją zgodę…",
+		"change": "Zmień AI",
+		"connected": "Połączono: {assistant}",
+		"connected_other": "Twoja AI jest połączona"
 	}
 }
