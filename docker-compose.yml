@@ -3,9 +3,8 @@
 # Mailpit, and `docker compose up -d` picks that one up first.
 #
 # Conventions this file follows:
-#   - no `ports:` and no routing labels: the reverse proxy reaches the
-#     app through the shared network, the domain is configured outside
-#     this file;
+#   - no `ports:` and no routing labels: the domain is configured
+#     outside this file, on port 80 of the `proxy` service;
 #   - no secret in here, every variable is referenced as ${VAR} and set
 #     in the deployment platform's own environment settings.
 #
@@ -14,6 +13,15 @@
 # outgoing SMTP and is never exposed publicly.
 
 services:
+  # Stays up while `app` restarts: a deployment does not recreate it as
+  # long as its image is unchanged.
+  proxy:
+    build: ./proxy
+    restart: always
+    networks:
+      - dokploy-network
+      - front
+
   app:
     build: .
     restart: always
@@ -21,9 +29,12 @@ services:
       db:
         condition: service_healthy
     networks:
-      - dokploy-network
-      - internal
-      - mail
+      front:
+        # On `dokploy-network`, `app` names the containers of every project.
+        aliases:
+          - my-kitchen-app
+      internal:
+      mail:
     environment:
       - TZ=UTC
       - LOG_LEVEL=${LOG_LEVEL:-info}
@@ -86,4 +97,5 @@ networks:
     external: true
   mail:
     external: true
+  front:
   internal:

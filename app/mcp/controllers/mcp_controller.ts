@@ -40,6 +40,8 @@ export default class McpController {
 						],
 					},
 					{
+						// The tools only change with a deployment: a client told otherwise holds a stream open, which blocks the shutdown.
+						capabilities: { tools: { listChanged: false } },
 						instructions:
 							'Mon Garde-Manger keeps the pantry, the shopping list and the recipes of each household of the user. When list_households gives several and the request does not say which, ask in which household to act, then pass its id in household. Write names, recipes and notes in the language of the user.',
 					},

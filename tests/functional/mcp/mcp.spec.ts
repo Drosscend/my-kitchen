@@ -79,6 +79,33 @@ test.group('MCP', (group) => {
 		assert.include(rpcResult(response).instructions, 'list_households');
 	});
 
+	test('holds no stream open for changes it never announces', async ({ client, assert }) => {
+		const ada = await createUser('ada@example.com');
+		const token = await issueToken(client, ada);
+
+		const response = await client
+			.post('/mcp')
+			.bearerToken(token)
+			.header('accept', 'application/json, text/event-stream')
+			.header('mcp-protocol-version', '2026-07-28')
+			.header('mcp-method', 'subscriptions/listen')
+			.json({
+				jsonrpc: '2.0',
+				id: 1,
+				method: 'subscriptions/listen',
+				params: {
+					notifications: { toolsListChanged: true },
+					_meta: {
+						'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+						'io.modelcontextprotocol/clientCapabilities': {},
+					},
+				},
+			});
+
+		response.assertStatus(200);
+		assert.include(response.text(), '"resultType":"complete"');
+	}).timeout(5000);
+
 	test('lists the tools and reads the pantry of the token owner only', async ({ client, assert }) => {
 		const ada = await createUser('ada@example.com');
 		const bob = await createUser('bob@example.com');

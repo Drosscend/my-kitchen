@@ -14,6 +14,7 @@ tools
 oxlint.config.ts
 oxfmt.config.ts
 compose.yaml
+proxy
 Dockerfile
 .dockerignore
 *.md

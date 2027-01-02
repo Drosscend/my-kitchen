@@ -98,7 +98,7 @@ Tools: `list_households`, `list_ingredients`, `add_ingredients`, `update_ingredi
 
 ## Deployment
 
-`docker-compose.yml` is the production stack read by Dokploy: the application image built from `Dockerfile` and a PostgreSQL 17 service on an internal network. Every variable it references is set in the Dokploy environment, see `.env.example` for the list. Migrations run when the container starts.
+`docker-compose.yml` is the production stack read by Dokploy: the application image built from `Dockerfile`, a PostgreSQL 17 service on an internal network, and the Caddy of `proxy/`, which the domain points to on port 80. It holds the requests while the application restarts, then shows `proxy/maintenance.html` ([ADR 0027](docs/adr/0027-hold-the-requests-while-the-application-restarts.md)). Every variable it references is set in the Dokploy environment, see `.env.example` for the list. Migrations run when the container starts.
 
 ## Documentation
 

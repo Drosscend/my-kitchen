@@ -1,0 +1,25 @@
+{
+	admin off
+	auto_https off
+	servers {
+		# Traefik: without it, the application would read its address as the one of every visitor.
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	reverse_proxy my-kitchen-app:3333 {
+		lb_try_duration 10s
+	}
+
+	# Only the errors of the proxy itself: those of the application go through untouched.
+	handle_errors 502 503 504 {
+		root * /srv
+		rewrite * /maintenance.html
+		header Cache-Control no-store
+		header Retry-After 5
+		file_server {
+			status 503
+		}
+	}
+}
